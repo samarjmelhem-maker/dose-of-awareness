@@ -91,6 +91,30 @@ DW.myths = [
     claim: { ar: "أنا شاب وبصحة جيدة، والسحايا تصيب الضعفاء.", en: "I am young and healthy, and meningitis strikes the weak." },
     fact: { ar: "المكورات السحائية تصيب الأصحاء أيضاً وتتطور في ساعات. ومن يعود حاملاً للبكتيريا قد ينقلها إلى أطفاله ووالديه.", en: "Meningococcal disease also strikes healthy people and develops within hours. Someone who returns carrying the bacteria can pass them to children and parents." } },
 
+  { v: "hepa", s: "who-hepa-fs",
+    claim: { ar: "التهاب الكبد (أ) مرض أطفال بسيط، فلا حاجة للمطعوم.", en: "Hepatitis A is a mild childhood illness, so the vaccine is not needed." },
+    fact: { ar: "أغلب الأطفال الصغار لا تظهر عليهم أعراض واضحة، لكنهم ينقلون العدوى إلى الكبار، والمرض أشد كلما كبر عمر المصاب، ويسبب في حالات نادرة فشلاً حاداً في الكبد. جرعتا المطعوم تحميان الطفل وتقطعان طريق العدوى في البيت والمدرسة.", en: "Most young children show no clear symptoms yet pass the infection to adults, the illness is more severe the older the patient, and in rare cases it causes acute liver failure. Two doses protect the child and cut the path of infection at home and at school." } },
+  { v: "hepa", s: "who-hepa-fs",
+    claim: { ar: "من يغسل يديه جيداً لا يحتاج المطعوم.", en: "Anyone who washes their hands well does not need the vaccine." },
+    fact: { ar: "غسل اليدين وسلامة الطعام والماء أساس الوقاية، لكن العدوى قد تصل من طعام أعدّه شخص آخر أو من مخالطة مصاب لا تظهر عليه أعراض. المطعوم والنظافة يكمل أحدهما الآخر.", en: "Handwashing and safe food and water are the basis of prevention, but infection can still arrive in food someone else prepared or from a person with no symptoms. The vaccine and good hygiene work together." } },
+  { v: "hepa", s: "who-hepa-fs",
+    claim: { ar: "مطعوم التهاب الكبد (ب) يحمي من التهاب الكبد (أ) أيضاً.", en: "The hepatitis B vaccine also protects against hepatitis A." },
+    fact: { ar: "هما فيروسان مختلفان: (أ) ينتقل بالطعام والماء الملوثين، و(ب) ينتقل بالدم وسوائل الجسم. لكل واحد مطعومه، والبرنامج الوطني يعطي الاثنين.", en: "They are two different viruses: A spreads through contaminated food and water, B through blood and body fluids. Each has its own vaccine, and the national programme gives both." } },
+  { v: "hepa", s: "moh-hepa-20",
+    claim: { ar: "هذا مطعوم للمسافرين فقط.", en: "This vaccine is only for travellers." },
+    fact: { ar: "في الأردن يُعطى لكل طفل ضمن البرنامج الوطني منذ تموز 2020، بجرعتين في عمر سنة وسنة ونصف، لأن العدوى تحدث داخل البلد أيضاً. المسافرون غير المحصَّنين فئة أخرى يُنصح بتطعيمها.", en: "In Jordan every child has received it through the national programme since July 2020, in two doses at one year and at eighteen months, because infection happens inside the country too. Unprotected travellers are a further group advised to be vaccinated." } },
+  { v: "varicella", t: "natural", s: "cdc-var-about",
+    claim: { ar: "جدري الماء مرض بسيط، والإصابة به أفضل من المطعوم.", en: "Chickenpox is mild, and catching it is better than the vaccine." },
+    fact: { ar: "أغلب الحالات تمرّ بسلام، لكن المرض قد يكون خطيراً عند الرضّع والبالغين والحوامل وأصحاب ضعف المناعة، والطفل المصاب ينقل العدوى قبل ظهور الطفح بيوم أو يومين. المطعوم يعطي الحماية دون المرور بالمرض.", en: "Most cases pass safely, but the disease can be serious in infants, adults, pregnant women and people with weakened immunity, and a child is contagious one to two days before the rash appears. The vaccine gives protection without going through the illness." } },
+  { v: "varicella", s: "who-var-pp",
+    claim: { ar: "الأفضل أن يُعدى الطفل من أخيه المصاب ليكتسب المناعة.", en: "It is better to let a child catch it from a sick sibling and become immune." },
+    fact: { ar: "تعريض طفل للعدوى عمداً يعرّضه لمرض لا يمكن توقّع شدته، ويعرّض من حوله ممن لا يستطيعون أخذ المطعوم، مثل الحامل والرضيع. المطعوم يُستخدم منذ عام 1995 وأعراضه الشائعة خفيفة.", en: "Exposing a child on purpose risks an illness whose severity cannot be predicted, and endangers people nearby who cannot be vaccinated, such as a pregnant woman or a baby. The vaccine has been in use since 1995 and its common effects are mild." } },
+  { v: "varicella", t: "impossible", s: "who-var-pp",
+    claim: { ar: "جرعة واحدة لا تفيد ما دامت لا تمنع كل الإصابات.", en: "One dose is pointless if it does not prevent every case." },
+    fact: { ar: "جرعة واحدة تمنع نحو 81% من الإصابات و98% من الحالات المتوسطة والشديدة، في مراجعة منهجية أوردتها منظمة الصحة العالمية. ومن يصاب بعد المطعوم يكون مرضه أخف في الغالب.", en: "One dose prevents about 81% of cases and 98% of moderate and severe disease, in a systematic review cited by WHO. Those who catch chickenpox after vaccination usually have a milder illness." } },
+  { v: "varicella", t: "falsecause", s: "who-var-pp",
+    claim: { ar: "مطعوم جدري الماء يسبب الحزام الناري لاحقاً.", en: "The chickenpox vaccine causes shingles later in life." },
+    fact: { ar: "الحزام الناري يسببه الفيروس الذي يبقى كامناً في الجسم بعد الإصابة بجدري الماء. وبحسب منظمة الصحة العالمية لا يوجد دليل واضح على أن برامج التطعيم ترفع الإصابة به.", en: "Shingles is caused by the virus that stays dormant in the body after chickenpox. According to WHO there is no clear evidence that vaccination programmes raise the number of shingles cases." } },
   { v: "all", t: "natural", s: "who-hepb-fs",
     claim: { ar: "المناعة الطبيعية أفضل من مناعة المطاعيم.", en: "Natural immunity is better than vaccine immunity." },
     fact: { ar: "المناعة بعد المرض لها ثمن: الحصبة قد تسبب التهاب الدماغ، والتهاب الكبد (ب) قد ينتهي بسرطان. المطعوم يدرّب المناعة دون المرور بالمرض.", en: "Immunity after illness has a price: measles can inflame the brain, and hepatitis B can end in cancer. A vaccine trains immunity without the disease." } },
@@ -119,7 +143,19 @@ DW.truths = [
   { v: "pneumo", s: "moh-pcv-25", q: { ar: "مطعوم المكورات الرئوية مجاني في الأردن للمواليد من 1 كانون الثاني 2025.", en: "The pneumococcal vaccine is free in Jordan for children born from 1 January 2025." } },
   { v: "pneumo", s: "cdc-adult", q: { ar: "يمكن أخذ مطعوم المكورات الرئوية ومطعوم الإنفلونزا في الزيارة نفسها.", en: "The pneumococcal and flu vaccines can be given at the same visit." } },
   { v: "mening", s: "ksa-1447", q: { ar: "تشترط السعودية أخذ مطعوم السحايا قبل الوصول بعشرة أيام على الأقل.", en: "Saudi Arabia requires the meningitis vaccine at least ten days before arrival." } },
-  { v: "mening", s: "moh-hajj-26", q: { ar: "تعطي مراكز وزارة الصحة الأردنية مطعوم السحايا للحجاج والمعتمرين.", en: "Jordanian Ministry of Health centres give the meningitis vaccine to Hajj and Umrah pilgrims." } }
+  { v: "mening", s: "moh-hajj-26", q: { ar: "تعطي مراكز وزارة الصحة الأردنية مطعوم السحايا للحجاج والمعتمرين.", en: "Jordanian Ministry of Health centres give the meningitis vaccine to Hajj and Umrah pilgrims." } },
+  { v: "flu", s: "who-flu-pp", q: { ar: "الحامل تستطيع أخذ مطعوم الإنفلونزا في أي شهر من الحمل.", en: "A pregnant woman can have the flu vaccine at any stage of pregnancy." } },
+  { v: "flu", s: "who-flu-pp", q: { ar: "فيروسات الإنفلونزا تتغير، ولهذا تُحدَّث تركيبة المطعوم كل موسم.", en: "Flu viruses change, which is why the vaccine formula is updated every season." } },
+  { v: "flu", s: "who-flu-pp", q: { ar: "الأطفال من 6 أشهر إلى 5 سنوات من الفئات ذات الأولوية لمطعوم الإنفلونزا.", en: "Children aged 6 months to 5 years are a priority group for the flu vaccine." } },
+  { v: "pneumo", s: "moh-pcv-25", q: { ar: "جرعات مطعوم المكورات الرئوية للرضّع في الأردن في الأشهر 2 و4 و12.", en: "In Jordan the infant pneumococcal doses are given at 2, 4 and 12 months." } },
+  { v: "pneumo", s: "cdc-adult", q: { ar: "توصي CDC بمطعوم المكورات الرئوية للبالغين من عمر 50 عاماً.", en: "The CDC recommends the pneumococcal vaccine for adults from age 50." } },
+  { v: "pneumo", s: "moh-pcv-25", q: { ar: "دخل مطعوم المكورات الرئوية البرنامج الوطني الأردني في أيلول 2025.", en: "The pneumococcal vaccine joined Jordan's national programme in September 2025." } },
+  { v: "hepa", s: "moh-hepa-20", q: { ar: "مطعوم التهاب الكبد (أ) ضمن البرنامج الوطني الأردني منذ تموز 2020.", en: "The hepatitis A vaccine has been in Jordan's national programme since July 2020." } },
+  { v: "hepa", s: "who-hepa-fs", q: { ar: "التهاب الكبد (أ) لا يتحول إلى مرض مزمن.", en: "Hepatitis A does not become a chronic disease." } },
+  { v: "hepa", s: "who-hepa-fs", q: { ar: "أغلب الأطفال دون السادسة المصابين بالتهاب الكبد (أ) لا تظهر عليهم أعراض واضحة.", en: "Most children under six infected with hepatitis A show no clear symptoms." } },
+  { v: "varicella", s: "jn-var-26", q: { ar: "مطعوم جدري الماء هو المطعوم الرابع عشر في البرنامج الوطني الأردني.", en: "The chickenpox vaccine is the fourteenth vaccine in Jordan's national programme." } },
+  { v: "varicella", s: "cdc-var-about", q: { ar: "المصاب بجدري الماء ينقل العدوى قبل ظهور الطفح بيوم أو يومين.", en: "A person with chickenpox is contagious one to two days before the rash appears." } },
+  { v: "varicella", s: "who-var-pp", q: { ar: "مطعوم جدري الماء لا يُعطى أثناء الحمل.", en: "The chickenpox vaccine is not given during pregnancy." } }
 ];
 
 /* "Spot the trick": invented posts written in the style of real misinformation. They are examples for teaching, not real posts. */
@@ -217,5 +253,41 @@ DW.cases = [
       { ar: "انشره، لن يضر.", en: "Share it, it will do no harm." },
       { ar: "أنت ساذج إن صدّقت هذا.", en: "You are naive if you believe that." }
     ],
-    why: { ar: "إعادة النشر «للاحتياط» هي ما يصنع انتشار الإشاعة. تعليم الأسئلة الثلاثة يحمي صاحبك من الإشاعة التالية أيضاً، والسخرية تجعله يتمسك بها.", en: "Sharing 'just in case' is exactly how rumours spread. Teaching the three questions protects your friend from the next rumour as well, and mockery makes people hold on tighter." } }
+    why: { ar: "إعادة النشر «للاحتياط» هي ما يصنع انتشار الإشاعة. تعليم الأسئلة الثلاثة يحمي صاحبك من الإشاعة التالية أيضاً، والسخرية تجعله يتمسك بها.", en: "Sharing 'just in case' is exactly how rumours spread. Teaching the three questions protects your friend from the next rumour as well, and mockery makes people hold on tighter." } },
+  { v: ["pneumo"], best: 1,
+    who: { ar: "شابة تصرف أدوية والدها، 71 عاماً، مصاب بمرض رئوي مزمن.", en: "A young woman collecting medicines for her father, 71, who has chronic lung disease." },
+    says: { ar: "أخذ والدي مطعوم الإنفلونزا الشهر الماضي. هل بقي عليه شيء؟", en: "My father had his flu vaccine last month. Is there anything else he needs?" },
+    opts: [
+      { ar: "لا، مطعوم الإنفلونزا يكفيه هذا الشتاء.", en: "No, the flu vaccine is enough for this winter." },
+      { ar: "أحسنتم في مطعوم الإنفلونزا. بقي مطعوم المكورات الرئوية: عمره ومرضه الرئوي يرفعان خطر الالتهاب الرئوي، وجرعة واحدة تكفي أغلب البالغين. اسألوا طبيبه عنه في الزيارة القادمة.", en: "Well done on the flu vaccine. The pneumococcal vaccine is still to come: his age and lung disease raise the risk of pneumonia, and one dose is enough for most adults. Ask his doctor about it at the next visit." },
+      { ar: "عليه أن يأخذ كل المطاعيم المتوفرة فوراً.", en: "He must have every available vaccine straight away." }
+    ],
+    why: { ar: "مطعوم الإنفلونزا ضد فيروس ومطعوم المكورات الرئوية ضد بكتيريا، وكبار السن وأصحاب الأمراض المزمنة يحتاجون الاثنين. الرد الثاني يثني على ما فُعل، ويسمّي المطعوم الناقص وسببه، ويحيل إلى الطبيب.", en: "The flu vaccine works against a virus and the pneumococcal vaccine against a bacterium, and older adults and people with chronic conditions need both. The second reply praises what was done, names the missing vaccine and the reason, and refers to the doctor." } },
+  { v: ["flu"], best: 0,
+    who: { ar: "رجل، 45 عاماً، مصاب بالربو، يشتري بخاخه في أول أيام رمضان.", en: "A man, 45, with asthma, buying his inhaler in the first days of Ramadan." },
+    says: { ar: "كنت أنوي أخذ مطعوم الإنفلونزا، لكنني صائم. سأؤجله إلى ما بعد العيد.", en: "I meant to have the flu vaccine, but I am fasting. I will leave it until after Eid." },
+    opts: [
+      { ar: "الربو يضعك في الفئات ذات الأولوية، والموسم ما زال قائماً. إن شئت أعطيتك المطعوم بعد الإفطار اليوم، وفي مسألة الصيام نفسها المرجع دائرة الإفتاء.", en: "Asthma puts you in a priority group, and the season is still on. If you like, I can give you the vaccine after iftar today, and on the fasting question itself the Iftaa Department is the reference." },
+      { ar: "كما تشاء، بعد العيد لا بأس.", en: "As you wish, after Eid is fine." },
+      { ar: "المطعوم لا يفطّر، خذه الآن ولا تناقش.", en: "The vaccine does not break the fast. Take it now and do not argue." }
+    ],
+    why: { ar: "الرد الأول يربط المطعوم بحالته، ويقترح حلاً عملياً يحترم صيامه، ويحيل السؤال الشرعي إلى أهله. التأجيل شهراً يتركه بلا حماية في الموسم، والإلزام يغلق الحوار.", en: "The first reply links the vaccine to his condition, offers a practical way that respects his fast, and leaves the religious question to the right authority. A month's delay leaves him unprotected during the season, and an order ends the conversation." } },
+  { v: ["hepa"], best: 2,
+    who: { ar: "أب يستعد للسفر مع أسرته في العطلة الصيفية، ومعه طفلان في السابعة والعاشرة.", en: "A father preparing to travel with his family in the summer holiday, with children aged seven and ten." },
+    says: { ar: "سمعت عن التهاب الكبد من الطعام في السفر. هل أولادي محميون؟", en: "I have heard about hepatitis from food when travelling. Are my children protected?" },
+    opts: [
+      { ar: "لا تقلق، هذا مرض بسيط عند الأطفال.", en: "Do not worry, it is a mild illness in children." },
+      { ar: "ما داموا يغسلون أيديهم فلا حاجة لشيء.", en: "As long as they wash their hands, nothing is needed." },
+      { ar: "سؤال في محله. دخل المطعوم البرنامج الوطني في تموز 2020، فافتح بطاقتيهما وتأكد إن كانا أخذا الجرعتين. إن لم يأخذاهما فاسأل طبيب الأطفال قبل السفر بوقت كافٍ، مع الحرص على الماء والطعام المأمونين.", en: "A fair question. The vaccine joined the national programme in July 2020, so open their cards and check whether they had the two doses. If not, ask the paediatrician well before you travel, and keep to safe water and food." }
+    ],
+    why: { ar: "الرد الثالث يعطي الحقيقة مع تاريخها، ويطلب خطوة محددة هي فتح البطاقة، ويحيل إلى الطبيب، ويذكّر بأن المطعوم والنظافة يكمل أحدهما الآخر.", en: "The third reply gives the fact with its date, asks for one specific step, opening the card, refers to the doctor, and recalls that the vaccine and hygiene work together." } },
+  { v: ["varicella"], best: 1,
+    who: { ar: "أمّ لطفل عمره 11 شهراً، تشتري حليباً وحفاضات.", en: "The mother of an 11-month-old, buying formula and nappies." },
+    says: { ar: "جارتي تقول إن جدري الماء مرض بسيط وإن المطعوم الجديد لا لزوم له.", en: "My neighbour says chickenpox is mild and the new vaccine is not needed." },
+    opts: [
+      { ar: "جارتك مخطئة تماماً.", en: "Your neighbour is completely wrong." },
+      { ar: "أغلب الحالات تمرّ بسلام فعلاً، لكن المرض قد يكون خطيراً عند الرضّع والحوامل، والطفل ينقل العدوى قبل ظهور الطفح. المطعوم صار مجانياً في المراكز الصحية ويُعطى في زيارة عمر السنة. اسألي عنه في موعد الشهر القادم.", en: "Most cases do pass safely, but the disease can be serious for babies and pregnant women, and a child spreads it before the rash appears. The vaccine is now free at health centres and is given at the twelve-month visit. Ask about it at next month's appointment." },
+      { ar: "القرار لك، فهو مطعوم اختياري.", en: "It is up to you. It is an optional vaccine." }
+    ],
+    why: { ar: "الرد الثاني يبدأ بما هو صحيح في كلام الجارة ثم يكمل الصورة، ويذكر أن المطعوم مجاني وموعده قريب، وينتهي بخطوة واحدة. تخطئة الجارة تستفز، ووصف مطعوم البرنامج الوطني بأنه اختياري غير صحيح.", en: "The second reply starts with what is true in the neighbour's remark and then completes the picture, mentions that the vaccine is free and due soon, and ends in one step. Calling the neighbour wrong provokes, and describing a national programme vaccine as optional is not accurate." } }
 ];

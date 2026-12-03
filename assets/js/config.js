@@ -23,8 +23,9 @@ DW.config = {
   ],
   copyright: { ar: "© 2026 الدكتورة سمر ملحم ومركز الأمراض المعدية والمطاعيم، الجامعة الأردنية. جميع الحقوق محفوظة.", en: "© 2026 Dr Samar J. Melhem and the Infectious Disease and Vaccine Center, The University of Jordan. All rights reserved." },
 
-  // true shows a "pre-launch preview" ribbon and asks search engines not to list the site. Set to false on go-live.
-  preview: true,
+  // "auto" shows the "pre-launch preview" ribbon until the launch date, then removes it by itself.
+  // true keeps the ribbon on, false removes it. After launch, run tools/build-pages.mjs once so search engines may list the site.
+  preview: "auto",
 
   // Public address of the site once it is live, without a trailing slash.
   // Used by the QR tool, the share buttons and the phone apps. Example: "https://vaccines.ju.edu.jo"
@@ -37,8 +38,43 @@ DW.config = {
   //   ""      no server: stamps, scores and pledges stay on the visitor's own device
   apiBase: "auto",
 
-  // Launch date of the campaign (YYYY-MM-DD) and the date of the workshop.
+  // Launch date of the campaign (YYYY-MM-DD). The site starts by itself on this day.
   launch: "2026-12-27",
+
+  // THE CAMPAIGN YEAR. Four campaigns of three months, two vaccines in each.
+  // A campaign opens by itself on its "from" date and stays open for the rest of the year.
+  // To move a vaccine to another season, move its id from one list to the other.
+  // Vaccine ids: flu, pneumo, mening, hepa, measles, varicella, hpv, hepb
+  yearEnds: "2027-12-31",
+  quarters: [
+    { id: "q1", from: "2026-12-27", to: "2027-03-31", vaccines: ["flu", "pneumo"] },
+    { id: "q2", from: "2027-04-01", to: "2027-06-30", vaccines: ["mening", "hepa"] },
+    { id: "q3", from: "2027-07-01", to: "2027-09-30", vaccines: ["measles", "varicella"] },
+    { id: "q4", from: "2027-10-01", to: "2027-12-31", vaccines: ["hpv", "hepb"] }
+  ],
+  // true opens every campaign at once, whatever the date.
+  openAll: false,
+  // Reviewers see every campaign before it opens by adding ?review=THIS-CODE to the address. Change the code as you like.
+  reviewCode: "jo2027",
+
+  // Dr Omar, the campaign's virtual pharmacist.
+  omar: {
+    name: { ar: "د. عمر", en: "Dr Omar" },
+    role: { ar: "الصيدلاني الافتراضي للحملة", en: "The campaign's virtual pharmacist" },
+    // Optional real picture or looping videos. Save the files under these names and they replace the drawing.
+    photo: "assets/omar/dr-omar.jpg",
+    videoIdle: "",   // for example "assets/omar/idle.mp4"
+    videoTalk: "",   // for example "assets/omar/talk.mp4"
+    // Recorded answers. List of files made with tools/omar-voice.mjs, or recorded by a person. Empty: the phone's own Arabic voice reads the answers.
+    clips: "assets/omar/clips.json",
+    // Language tags for listening and speaking. ar-JO is Jordanian Arabic.
+    listen: { ar: "ar-JO", en: "en-GB" },
+    speak: { ar: "ar-JO", en: "en-GB" }
+  },
+
+  // Feedback form. Paste the web app address of the Google Sheet script (tools/feedback-sheet.gs) to collect answers.
+  // Empty: answers go to the campaign server when it is connected, otherwise they stay on the visitor's own device.
+  feedbackUrl: "",
 
   // Social channels. Paste the full links once the accounts exist.
   social: { instagram: "", facebook: "", youtube: "", tiktok: "" },
@@ -52,9 +88,6 @@ DW.config = {
   submitFormUrl: "",
   // Short knowledge and attitude survey (before and after), if used.
   surveyUrl: "",
-
-  // Which vaccine is featured on the home page. One of: flu, hpv, measles, hepb, pneumo, mening
-  featured: "flu",
 
   // Date the medical content was last reviewed (YYYY-MM-DD) and by whom.
   reviewed: "2026-11-25",
@@ -77,6 +110,8 @@ DW.config = {
     measles: { file: "assets/video/measles.mp4", poster: "assets/video/measles.jpg", ready: true,  youtube: "" },
     hepb:    { file: "assets/video/hepb.mp4",    poster: "assets/video/hepb.jpg",    ready: true,  youtube: "" },
     pneumo:  { file: "assets/video/pneumo.mp4",  poster: "assets/video/pneumo.jpg",  ready: true,  youtube: "" },
-    mening:  { file: "assets/video/mening.mp4",  poster: "assets/video/mening.jpg",  ready: true,  youtube: "" }
+    mening:  { file: "assets/video/mening.mp4",  poster: "assets/video/mening.jpg",  ready: true,  youtube: "" },
+    hepa:      { file: "assets/video/hepa.mp4",      poster: "assets/video/hepa.jpg",      ready: false, youtube: "" },
+    varicella: { file: "assets/video/varicella.mp4", poster: "assets/video/varicella.jpg", ready: false, youtube: "" }
   }
 };

@@ -17,8 +17,10 @@
     b[id] = dayKey(); store.set("dw-badges", b); A.send("badge", { k: id }); toast(L("شارة جديدة: ", "New badge: ") + T(def.name)); return true;
   }
   function syncBadges() {
-    var st = A.stamps(), n = A.VIDS.filter(function (id) { return st[id]; }).length;
-    if (n >= 1) award("first"); if (n === 6) award("card"); if (store.get("dw-pledge", null) !== null) award("pledge");
+    var st = A.stamps(), n = A.VIDS.filter(function (id) { return st[id]; }).length, cs = A.currentSeason(), pl = false;
+    A.QS.forEach(function (q) { if (store.get("dw-pledge-" + q.id, null) !== null) pl = true; });
+    if (n >= 1) award("first"); if (n === A.VIDS.length) award("card"); if (pl || store.get("dw-pledge", null) !== null) award("pledge");
+    if (cs && cs.vaccines.length && cs.vaccines.every(function (id) { return st[id]; })) award("season");
   }
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function best(k, score) { var b = store.get("dw-best", {}); if (!(k in b) || score > b[k]) { b[k] = score; store.set("dw-best", b); } }
@@ -39,7 +41,7 @@
 
   /* =============================== TODAY =============================== */
   function pool() {
-    return DW.myths.map(function (m) { return { text: m.claim, a: false, exp: m.fact, s: m.s }; }).concat(DW.truths.map(function (t) { return { text: t.q, a: true, exp: null, s: t.s }; }));
+    return DW.openPool.myths().map(function (m) { return { text: m.claim, a: false, exp: m.fact, s: m.s }; }).concat(DW.openPool.truths().map(function (t) { return { text: t.q, a: true, exp: null, s: t.s }; }));
   }
   function dailyItem() { var p = pool(), n = Math.floor((A.today() - new Date(2026, 0, 1)) / 86400000); return p[(((n * 7 + 3) % p.length) + p.length) % p.length]; }
   function streak() { return store.get("dw-streak", { n: 0, last: "", days: [] }); }
@@ -66,8 +68,8 @@
     var live = s.last === dayKey() || s.last === dayKey(y) ? s.n : 0;
     return '<section class="today"><div class="wrap"><div class="tgrid"><div class="dose"><div class="row" style="justify-content:space-between"><h1>' + L("جرعة اليوم", "Today's dose") + '</h1><span class="small">' + A.fmtDate(A.today()) + "</span></div>" + doseHTML(dailyItem(), d) + "</div>" +
       '<div class="stack side"><div class="streak"><span>' + L("الأيام المتتالية", "Days in a row") + "</span><b>" + live + "</b>" + weekDots(s) + "</div>" +
-      '<a class="progress" href="' + link("home") + '"><span>' + L("بطاقة الوعي", "Awareness card") + "</span><b>" + L(n + " من 6", n + " of 6") + '</b><span class="pips">' + DW.vaccines.map(function (v) { return '<i style="--deep:' + v.deep + '" class="' + (st[v.id] ? "on" : "") + '"></i>'; }).join("") + "</span></a></div></div>" +
-      '<div class="quick">' + [["play", L("العب", "Play"), L("ثماني ألعاب قصيرة", "Eight short games")], ["checker", L("أي مطعوم أسأل عنه؟", "Which vaccine?"), L("قائمة تأخذها إلى الصيدلاني", "A list to take to the pharmacist")], ["videos", L("الأفلام", "Films"), L("فيلم لكل مطعوم", "One film per vaccine")], ["teams", L("فريقي", "My team"), L("المواضيع ورفع الروابط", "Topics and submissions")]].map(function (q) { return '<a href="' + link(q[0]) + '"><b>' + q[1] + "</b><span>" + q[2] + "</span></a>"; }).join("") + "</div>" +
+      '<a class="progress" href="' + link("home") + '"><span>' + L("بطاقة الوعي", "Awareness card") + "</span><b>" + L(n + " من " + A.VIDS.length, n + " of " + A.VIDS.length) + '</b><span class="pips">' + DW.vaccines.map(function (v) { return '<i style="--deep:' + v.deep + '" class="' + (st[v.id] ? "on" : A.isOpen(v.id) ? "" : "shut") + '"></i>'; }).join("") + "</span></a></div></div>" +
+      '<div class="quick">' + [["omar", L("اسأل د. عمر", "Ask Dr Omar"), L("بصوتك أو بالكتابة", "By voice or by typing")], ["play", L("العب", "Play"), gameWord()], ["videos", L("الأفلام", "Films"), L("فيلم لكل مطعوم", "One film per vaccine")], ["checker", L("أي مطعوم أسأل عنه؟", "Which vaccine?"), L("قائمة تأخذها إلى الصيدلاني", "A list to take to the pharmacist")], ["year", L("مواسم الحملة", "The seasons"), L("أربع حملات في 2027", "Four campaigns in 2027")], ["feedback", L("رأيك وخلاصتك", "Feedback and summary"), L("دقيقة واحدة، وخلاصة تأخذها معك", "One minute, and a summary to take home")]].map(function (q) { return '<a href="' + link(q[0]) + '"><b>' + q[1] + "</b><span>" + q[2] + "</span></a>"; }).join("") + "</div>" +
       "<h2>" + L("الشارات", "Badges") + '</h2><div class="badges">' + DW.badges.map(function (x) { return '<div class="badge' + (b[x.id] ? " on" : "") + '"><i aria-hidden="true"></i><b>' + T(x.name) + "</b><span>" + (b[x.id] ? L("نلتها في ", "Earned on ") + b[x.id] : T(x.how)) + "</span></div>"; }).join("") + '</div><div id="install-slot"></div></div></section>';
   };
   DW.after.today = function () { syncBadges(); if (DW.installSlot) DW.installSlot(); };
@@ -85,27 +87,33 @@
   };
   var XG = {
     race: { name: function () { return L("سباق الدقيقة", "The one-minute race"); }, desc: function () { return L("ستون ثانية. احكم على أكبر عدد من العبارات: حقيقة أم إشاعة؟", "Sixty seconds. Judge as many statements as you can: fact or rumour?"); } },
-    memory: { name: function () { return L("ذاكرة المطاعيم", "Vaccine memory"); }, desc: function () { return L("اقلب البطاقات وطابق كل مطعوم مع رسالته.", "Turn the cards and match each vaccine with its message."); } },
-    when: { name: function () { return L("في أي وقت؟", "When?"); }, desc: function () { return L("تسعة أسئلة عن مواعيد الجرعات في الأردن.", "Nine questions on when doses are due in Jordan."); } },
-    shield: { name: function () { return L("أوقف العدوى", "Stop the outbreak"); }, desc: function () { return L("مئة شخص في حيّ واحد وخمس عشرة جرعة. من تحمي أولاً؟", "One hundred people in a neighbourhood and fifteen doses. Who do you protect first?"); } }
+    memory: { name: function () { return L("ذاكرة المطاعيم", "Vaccine memory"); }, desc: function () { return L("اقلب البطاقات وطابق كل مطعوم من مطاعيم السنة الثمانية مع رسالته.", "Turn the cards and match each of the year's eight vaccines with its message."); } },
+    when: { name: function () { return L("في أي وقت؟", "When?"); }, desc: function () { return L("أسئلة عن مواعيد جرعات مطاعيم المواسم المفتوحة في الأردن.", "Questions on when the doses of the open seasons' vaccines are due in Jordan."); } },
+    shield: { need: "measles", name: function () { return L("أوقف العدوى", "Stop the outbreak"); }, desc: function () { return L("مئة شخص في حيّ واحد وخمس عشرة جرعة. من تحمي أولاً؟", "One hundred people in a neighbourhood and fifteen doses. Who do you protect first?"); } }
   };
   DW.gameName = function (k) { return XG[k] ? XG[k].name() : DW.baseGames[k] ? DW.baseGames[k].name() : ""; };
   DW.titles.play = function () { return L("العب وتعلّم", "Play and learn"); };
+  /* A game tied to one vaccine opens with that vaccine's season. */
+  function shut(g) { return !!(g && g.need && !A.isOpen(g.need)); }
+  function gameCount() { return Object.keys(XG).filter(function (k) { return !shut(XG[k]); }).length + Object.keys(DW.baseGames).length; }
+  function gameWord() { var n = gameCount(), ar = { 4: "أربع", 5: "خمس", 6: "ست", 7: "سبع", 8: "ثماني" }, en = { 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight" }; return L((ar[n] || n) + " ألعاب قصيرة", (en[n] || n) + " short games"); }
+  DW.gameWord = gameWord;
   function tile(k, g, act, tint) {
     var b = store.get("dw-best", {});
+    if (shut(g)) return '<div class="gtile shut" style="--deep:' + tint + '"><svg class="pict" viewBox="0 0 48 48" aria-hidden="true">' + GLYPH[k] + "</svg><b>" + g.name() + "</b><span>" + L("لعبة عن الحصبة تُفتح مع موسمها. ", "A game about measles that opens with its season. ") + A.lockNote(g.need) + ".</span></div>";
     return '<div class="gtile" style="--deep:' + tint + '"><svg class="pict" viewBox="0 0 48 48" aria-hidden="true">' + GLYPH[k] + "</svg><b>" + g.name() + "</b><span>" + g.desc() + '</span><div class="row"><button class="btn" data-act="' + act + '" data-k="' + k + '">' + L("ابدأ", "Start") + "</button>" + (k in b ? '<span class="small muted">' + L("أفضل نتيجة ", "Best ") + b[k] + "</span>" : "") + "</div></div>";
   }
   DW.pages.play = function () {
     stopRace();
     var tints = ["#0B67B2", "#4A3FB5", "#8A6A00", "#0A7F63", "#C22D38", "#00796B", "#C8442B"], i = 0;
-    return '<section class="band first"><div class="wrap"><h1>' + L("العب وتعلّم", "Play and learn") + '</h1><p class="lead">' + L("ثماني ألعاب قصيرة، كل واحدة في دقيقتين أو ثلاث. كل جواب موثق بمصدره.", "Eight short games, two or three minutes each. Every answer carries its source.") + '</p><a class="dailybar" href="' + link("today") + '"><b>' + L("جرعة اليوم", "Today's dose") + "</b><span>" + L("سؤال واحد كل يوم، وشارة لمن يواظب.", "One question a day, and a badge for keeping it up.") + '</span></a><div class="arcade">' +
+    return '<section class="band first"><div class="wrap"><h1>' + L("العب وتعلّم", "Play and learn") + '</h1><p class="lead">' + gameWord() + L("، كل واحدة في دقيقتين أو ثلاث. كل جواب موثق بمصدره، وتدخل أسئلة كل مطعوم مع افتتاح موسمه.", ", two or three minutes each. Every answer carries its source, and each vaccine's questions join when its season opens.") + '</p><a class="dailybar" href="' + link("today") + '"><b>' + L("جرعة اليوم", "Today's dose") + "</b><span>" + L("سؤال واحد كل يوم، وشارة لمن يواظب.", "One question a day, and a badge for keeping it up.") + '</span></a><div class="arcade">' +
       Object.keys(XG).map(function (k) { return tile(k, XG[k], "x-start", tints[i++]); }).join("") + Object.keys(DW.baseGames).map(function (k) { return tile(k, DW.baseGames[k], "g-start", tints[i++]); }).join("") +
       '</div><div id="g-area"></div><div id="g-board" class="stack"></div></div></section>';
   };
   DW.after.play = function () { if (DW.board) DW.board(); };
   DW.pages.games = DW.pages.play; DW.after.games = DW.after.play;
   DW.acts["x-close"] = function () { stopRace(); var a = qs("#g-area"); if (a) a.innerHTML = ""; window.scrollTo(0, 0); };
-  DW.acts["x-start"] = function (el) { stopRace(); ({ race: raceStart, memory: memStart, when: whenStart, shield: shieldStart })[el.getAttribute("data-k")](); };
+  DW.acts["x-start"] = function (el) { var k = el.getAttribute("data-k"); if (shut(XG[k])) return; stopRace(); ({ race: raceStart, memory: memStart, when: whenStart, shield: shieldStart })[k](); };
 
   /* ---------- one-minute race ---------- */
   var R = null;
@@ -158,13 +166,13 @@
     } else { M.lock = true; setTimeout(function () { if (els[a]) els[a].classList.remove("up"); if (els[b]) els[b].classList.remove("up"); M.open = []; M.lock = false; }, 950); }
   };
   function memEnd() {
-    var score = Math.max(10, 100 - (M.turns - 6) * 8); best("memory", score); A.send("game", { k: "memory", score: score, pct: score }); if (M.turns <= 10) award("memory");
-    area(resultBox("memory", M.turns, L("عدد المحاولات لمطابقة ستة أزواج", "turns taken to match six pairs"), "<p>" + L("أفضل نتيجة ممكنة ست محاولات.", "The best possible result is six turns.") + "</p>", score));
+    var pairs = M.cards.length / 2, score = Math.max(10, 100 - (M.turns - pairs) * 6); best("memory", score); A.send("game", { k: "memory", score: score, pct: score }); if (M.turns <= pairs + 6) award("memory");
+    area(resultBox("memory", M.turns, L("عدد المحاولات لمطابقة " + pairs + " أزواج", "turns taken to match " + pairs + " pairs"), "<p>" + L("أفضل نتيجة ممكنة " + pairs + " محاولات.", "The best possible result is " + pairs + " turns.") + "</p>", score));
   }
 
   /* ---------- when? ---------- */
   var W = null;
-  function whenStart() { W = { q: shuffle(DW.when), i: 0, right: 0 }; whenDraw(); }
+  function whenStart() { W = { q: shuffle(DW.openPool.when()), i: 0, right: 0 }; whenDraw(); }
   function whenDraw() {
     var q = W.q[W.i];
     area('<div class="game"><div class="row" style="justify-content:space-between"><b>' + XG.when.name() + '</b><div class="score"><span>' + (W.i + 1) + L(" من ", " of ") + W.q.length + "</span><span>" + W.right + '</span></div></div><div class="bar"><i style="width:' + Math.round((W.i / W.q.length) * 100) + '%"></i></div><div class="gcard">' + T(q.q) + '</div><div class="tline" id="w-opts">' + q.o.map(function (o, i) { return '<button class="opt" data-act="w-ans" data-i="' + i + '">' + T(o) + "</button>"; }).join("") + '</div><div id="w-fb" role="status"></div></div>');

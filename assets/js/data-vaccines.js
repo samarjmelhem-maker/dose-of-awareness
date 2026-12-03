@@ -1,4 +1,4 @@
-/* A Dose of Awareness: medical content for the six vaccines. Arabic and English. Every claim carries a source id. */
+/* A Dose of Awareness: medical content for the eight vaccines of the campaign year. Arabic and English. Every claim carries a source id. */
 window.DW = window.DW || {};
 
 DW.sources = {
@@ -33,7 +33,20 @@ DW.sources = {
   "ksa-1447": { t: "Saudi Ministry of Health. Health requirements and recommendations for travellers to Saudi Arabia for Hajj 1447H (2026).", u: "https://www.moh.gov.sa/HealthAwareness/Pilgrims-Health/Documents/Hajj-Health-Requirements-English-language.pdf" },
   "nathnac-ksa": { t: "NaTHNaC TravelHealthPro. Saudi Arabia: certificate requirements for Hajj and Umrah.", u: "https://travelhealthpro.org.uk/countries/saudi-arabia" },
   "who-don-25": { t: "WHO. Disease Outbreak News: invasive meningococcal disease, Kingdom of Saudi Arabia. 2025.", u: "https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON563" },
-  "moh-hajj-26": { t: "Jordan Ministry of Health, Communicable Diseases Directorate: statement on the Hajj meningitis vaccine. 5 May 2026.", u: "https://jo24.net/article/565916" }
+  "moh-hajj-26": { t: "Jordan Ministry of Health, Communicable Diseases Directorate: statement on the Hajj meningitis vaccine. 5 May 2026.", u: "https://jo24.net/article/565916" },
+  "who-hepa-fs": { t: "WHO. Hepatitis A: fact sheet. 28 July 2026.", u: "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a" },
+  "who-hepa-pp": { t: "WHO. Hepatitis A vaccines: WHO position paper, October 2022. Wkly Epidemiol Rec 97(40):493-512.", u: "https://www.who.int/publications/i/item/who-wer9740-493-512" },
+  "moh-hepa-20": { t: "Jordan Ministry of Health: hepatitis A vaccine added to the national immunisation programme. Ammon News, 1 July 2020.", u: "https://en.ammonnews.net/article/43522" },
+  "petra-21": { t: "Jordan News Agency (Petra). Ministry of Health receives a vaccine shipment: ages and doses of the national programme vaccines. 15 December 2021.", u: "https://petra.gov.jo/ar/news/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D8%AA%D8%AA%D8%B3%D9%84%D9%85-%D8%B4%D8%AD%D9%86%D8%A9-%D9%85%D8%B7%D8%A7%D8%B9%D9%8A%D9%85" },
+  "just-hepa-26": { t: "Hospitalized hepatitis A cases in Jordan: a 10-year retrospective comparison between pediatric and adult populations. Turk Arch Pediatr 2026;61(9):807-814.", u: "https://pubmed.ncbi.nlm.nih.gov/42721393/" },
+  "hayajneh-18": { t: "Hayajneh WA, et al. Public health impact and cost effectiveness of routine childhood vaccination for hepatitis A in Jordan: a dynamic model approach. BMC Infect Dis 2018;18:119.", u: "https://doi.org/10.1186/s12879-018-3034-8" },
+  "cdc-hepa-vis": { t: "CDC. Hepatitis A vaccine: what you need to know. Vaccine Information Statement, 31 January 2025.", u: "https://www.cdc.gov/vaccines/hcp/current-vis/hepatitis-a.html" },
+  "cdc-hepa": { t: "CDC. Hepatitis A vaccine.", u: "https://www.cdc.gov/hepatitis-a/vaccination/index.html" },
+  "jt-mafraq-17": { t: "The Jordan Times. Mafraq's Akeider area records rise in hepatitis A cases. 26 September 2017.", u: "https://jordantimes.com/news/local/mafraq%E2%80%99s-akeider-area-records-rise-hepatitis-cases" },
+  "jn-var-26": { t: "Jordan News. Ministry of Health: chickenpox vaccine added to the national vaccination programme. 26 April 2026.", u: "https://www.jordannews.jo/Section-109/News/Ministry-of-Health-Chickenpox-Vaccine-Added-to-the-National-Vaccination-Program-50886" },
+  "who-var-pp": { t: "WHO. Varicella vaccines: WHO position paper, November 2025. Wkly Epidemiol Rec 100(47):567-590.", u: "https://www.who.int/publications/i/item/who-wer10047-567-590" },
+  "cdc-var-about": { t: "CDC. About chickenpox. Reviewed 24 April 2024.", u: "https://www.cdc.gov/chickenpox/about/index.html" },
+  "cdc-var-vac": { t: "CDC. About the varicella vaccines.", u: "https://www.cdc.gov/vaccines/vpd/varicella/hcp/about-vaccine.html" }
 };
 
 DW.vaccines = [
@@ -294,5 +307,91 @@ DW.vaccines = [
   cta: { ar: "حجزت العمرة؟ احسب آخر موعد للمطعوم", en: "Booked Umrah? Work out your vaccination deadline" },
   check: { q: { ar: "يكفي أخذ مطعوم السحايا ليلة السفر إلى العمرة.", en: "Having the meningitis vaccine the night before travelling for Umrah is enough." }, a: false },
   src: ["who-mening-fs", "ksa-1447", "nathnac-ksa", "who-don-25", "moh-hajj-26", "cdc-adult"]
+},
+/* ------------------------------------------------------------------ HEPATITIS A (added December 2026, awaiting faculty review) */
+{
+  id: "hepa", bg: "#FAD4E4", deep: "#A61E66", pending: true,
+  name: { ar: "التهاب الكبد (أ)", en: "Hepatitis A" },
+  vac: { ar: "مطعوم التهاب الكبد (أ)", en: "Hepatitis A vaccine" },
+  tag: { ar: "حماية من عدوى الطعام والماء", en: "Protection from a food and water infection" },
+  intro: {
+    ar: "التهاب الكبد (أ) فيروس يصيب الكبد وينتقل بالطعام والماء الملوثين وبالأيدي غير المغسولة. أغلب الأطفال الصغار لا تظهر عليهم أعراض واضحة، لكنهم ينقلون العدوى، والمرض أشد كلما كبر عمر المصاب. لا يتحول إلى مرض مزمن، لكنه يسبب في حالات نادرة فشلاً حاداً في الكبد.",
+    en: "Hepatitis A is a virus that infects the liver and spreads through contaminated food and water and unwashed hands. Most young children show no clear symptoms yet still pass it on, and the illness is more severe the older the patient. It does not become chronic, but in rare cases it causes acute liver failure."
+  },
+  stats: [
+    { n: { ar: "35,569", en: "35,569" }, l: { ar: "وفاة بالتهاب الكبد (أ) في العالم عام 2023، بحسب تقدير منظمة الصحة العالمية", en: "deaths from hepatitis A worldwide in 2023, as estimated by WHO" }, s: "who-hepa-fs" },
+    { n: { ar: "تموز 2020", en: "July 2020" }, l: { ar: "دخل المطعوم البرنامج الوطني الأردني مجاناً لكل طفل مهما كانت جنسيته", en: "the vaccine joined Jordan's national programme, free for every child whatever their nationality" }, s: "moh-hepa-20" },
+    { n: { ar: "67.8%", en: "67.8%" }, l: { ar: "ممن أُدخلوا المستشفى بالمرض في شمال الأردن خلال عشر سنوات كانوا أطفالاً", en: "of people admitted to hospital with the disease in northern Jordan over ten years were children" }, s: "just-hepa-26" }
+  ],
+  who: {
+    ar: ["جميع الأطفال ضمن البرنامج الوطني: جرعتان في عمر سنة وسنة ونصف", "الأطفال الأكبر سناً واليافعون الذين لم يتلقوا المطعوم: اسأل طبيب الأطفال عن التطعيم الاستدراكي", "المسافرون غير المحصَّنين إلى مناطق ينتشر فيها المرض", "البالغون الذين لم يتطعموا ويرغبون في الحماية: بتوصية الطبيب"],
+    en: ["All children, through the national programme: two doses at one year and at eighteen months", "Older children and adolescents who never had the vaccine: ask the paediatrician about catch-up vaccination", "Unprotected travellers to areas where the disease is common", "Adults who were never vaccinated and want protection: on a doctor's advice"]
+  },
+  whoSrc: ["petra-21", "moh-hepa-20", "cdc-hepa-vis", "cdc-hepa"],
+  dose: {
+    ar: ["البرنامج الوطني الأردني: جرعتان، الأولى في عمر سنة والثانية في عمر سنة ونصف.", "خارج البرنامج: جرعتان بينهما ستة أشهر على الأقل.", "يبدأ التطعيم من عمر سنة.", "مسافر قريباً؟ خطّط للجرعة بأبكر وقت ممكن، وللتطعيم المتأخر فائدة أيضاً. اسأل طبيبك."],
+    en: ["Jordan's national programme: two doses, the first at one year and the second at eighteen months.", "Outside the programme: two doses at least six months apart.", "Vaccination starts at one year of age.", "Travelling soon? Plan the dose as early as you can, and a late dose still helps. Ask your doctor."]
+  },
+  doseSrc: ["petra-21", "cdc-hepa-vis", "who-hepa-pp", "cdc-hepa"],
+  jordan: {
+    ar: ["مجاني في مراكز وزارة الصحة لكل طفل في الأردن بصرف النظر عن جنسيته، منذ تموز 2020.", "يُعطى في عمر سنة وسنة ونصف مع مطاعيم البرنامج الأخرى.", "للأطفال الأكبر سناً والبالغين: خارج البرنامج الوطني. اسأل طبيبك أو الصيدلاني عن التوفر والسعر.", "عام 2017، قبل إدخال المطعوم، سُجّلت 32 إصابة بين طلبة منطقة أكيدر في المفرق خلال خمسة أسابيع."],
+    en: ["Free at Ministry of Health centres for every child in Jordan, whatever their nationality, since July 2020.", "Given at one year and at eighteen months, alongside the other programme vaccines.", "For older children and adults: outside the national programme. Ask your doctor or pharmacist about availability and price.", "In 2017, before the vaccine was introduced, 32 cases were recorded among school students in the Akeider area of Mafraq within five weeks."]
+  },
+  jordanSrc: ["moh-hepa-20", "petra-21", "jt-mafraq-17"],
+  safety: {
+    ar: ["مطعوم معطَّل لا يحتوي على فيروس حيّ، ومأمونيته جيدة جداً بحسب منظمة الصحة العالمية.", "الأعراض الشائعة: ألم أو احمرار مكان الحقنة، وأحياناً صداع أو تعب أو حرارة خفيفة.", "الحماية بعد الجرعتين طويلة الأمد.", "المطعوم يكمّل غسل اليدين وسلامة الطعام والماء ولا يغني عنها."],
+    en: ["An inactivated vaccine with no live virus, and a very favourable safety profile according to WHO.", "Common effects: soreness or redness where the injection was given, and sometimes a headache, tiredness or a mild fever.", "Protection after two doses is long-lasting.", "The vaccine works alongside handwashing and safe food and water. It does not replace them."]
+  },
+  safetySrc: ["who-hepa-pp", "cdc-hepa-vis", "who-hepa-fs"],
+  story: {
+    ar: "سلمى في الصف الثالث. عادت من المدرسة متعبة وقد اصفرّ بياض عينيها. بعد أسبوعين مرض أخوها الأكبر ثم والدها، وكان مرض الأب أشدّهم. في المركز الصحي تشرح الطبيبة أن العدوى تنتقل بالأيدي والطعام داخل البيت الواحد، وأن أختهم الصغرى، وهي من مواليد 2023، أخذت جرعتيها ضمن البرنامج الوطني. تسأل الأم عن مطعوم بقية أبنائها.",
+    en: "Salma is in third grade. She comes home from school tired, the whites of her eyes turned yellow. Two weeks later her older brother falls ill, then her father, who is hit hardest. At the health centre the doctor explains that the infection travels on hands and food within a household, and that their youngest sister, born in 2023, had both doses through the national programme. The mother asks about the vaccine for her other children."
+  },
+  cta: { ar: "طفلك أتمّ سنته الأولى؟ تأكد من جرعتي التهاب الكبد (أ)", en: "Has your child turned one? Check the two hepatitis A doses" },
+  check: { q: { ar: "التهاب الكبد (أ) ينتقل بالطعام والماء الملوثين.", en: "Hepatitis A spreads through contaminated food and water." }, a: true },
+  src: ["who-hepa-fs", "who-hepa-pp", "moh-hepa-20", "petra-21", "just-hepa-26", "hayajneh-18", "cdc-hepa-vis", "cdc-hepa", "jt-mafraq-17"]
+},
+/* ------------------------------------------------------------------ VARICELLA (added December 2026, awaiting faculty review) */
+{
+  id: "varicella", bg: "#CDEBF0", deep: "#0E6E7E", pending: true,
+  name: { ar: "جدري الماء (الحماق)", en: "Chickenpox (varicella)" },
+  vac: { ar: "مطعوم جدري الماء", en: "Chickenpox vaccine" },
+  tag: { ar: "المطعوم الرابع عشر في البرنامج الوطني", en: "The fourteenth vaccine in the national programme" },
+  intro: {
+    ar: "جدري الماء عدوى فيروسية سريعة الانتشار: حتى 90% ممن يخالطون المصاب عن قرب يصابون إن لم تكن لديهم مناعة. يظهر طفح حاكّ من حويصلات قد يبلغ عددها 500، ويغيب الطفل عن المدرسة خمسة أو ستة أيام. المرض أخطر عند الرضّع والبالغين والحوامل وأصحاب ضعف المناعة، ويبقى الفيروس كامناً في الجسم وقد يعود بعد سنوات على شكل الحزام الناري.",
+    en: "Chickenpox is a fast-spreading viral infection: up to 90% of people in close contact with a case catch it if they are not immune. It brings an itchy rash of up to 500 blisters and keeps a child out of school for five or six days. It is more dangerous for infants, adults, pregnant women and people with weakened immunity, and the virus stays dormant in the body and can return years later as shingles."
+  },
+  stats: [
+    { n: { ar: "حتى 90%", en: "Up to 90%" }, l: { ar: "من المخالطين عن قرب يصابون بالعدوى إن لم تكن لديهم مناعة", en: "of close contacts catch the infection if they are not immune" }, s: "cdc-var-about" },
+    { n: { ar: "9 أيار 2026", en: "9 May 2026" }, l: { ar: "بدء إعطاء المطعوم في جميع المراكز الصحية ضمن البرنامج الوطني", en: "the day all health centres began giving the vaccine within the national programme" }, s: "jn-var-26" },
+    { n: { ar: "98%", en: "98%" }, l: { ar: "فعالية جرعة واحدة في الوقاية من الحالات المتوسطة والشديدة، في مراجعة منهجية أوردتها منظمة الصحة العالمية", en: "effectiveness of one dose against moderate and severe disease, in a systematic review cited by WHO" }, s: "who-var-pp" }
+  ],
+  who: {
+    ar: ["كل طفل وُلد في 1 كانون الثاني 2025 أو بعده وأتمّ سنته الأولى: ضمن البرنامج الوطني", "الأطفال الأكبر سناً واليافعون والبالغون الذين لم يصابوا بجدري الماء ولم يتطعموا: جرعتان، بتوصية الطبيب", "العاملون الصحيون الذين يرعون مرضى معرّضين للخطر، إن لم تكن لديهم مناعة", "النساء قبل الحمل إن لم تكن لديهن مناعة، فالمطعوم لا يُعطى أثناء الحمل"],
+    en: ["Every child born on or after 1 January 2025 who has turned one: through the national programme", "Older children, adolescents and adults who never had chickenpox or the vaccine: two doses, on a doctor's advice", "Health workers who care for patients at high risk, if they are not immune", "Women before pregnancy if they are not immune, since the vaccine is not given during pregnancy"]
+  },
+  whoSrc: ["jn-var-26", "who-var-pp"],
+  dose: {
+    ar: ["البرنامج الوطني الأردني: جرعة واحدة في عمر 12 شهراً.", "جرعة واحدة تقلل الحالات الشديدة والوفيات. وللوقاية الأوسع توصي منظمة الصحة العالمية بجرعتين بينهما أربعة أسابيع على الأقل. اسأل طبيب الأطفال عن الجرعة الثانية.", "يمكن إعطاؤه في الزيارة نفسها مع المطعوم الثلاثي (MMR).", "اليافعون والبالغون غير المحصَّنين: جرعتان."],
+    en: ["Jordan's national programme: a single dose at 12 months.", "One dose reduces severe disease and deaths. For wider protection WHO recommends two doses at least four weeks apart. Ask the paediatrician about a second dose.", "It can be given at the same visit as the MMR vaccine.", "Unprotected adolescents and adults: two doses."]
+  },
+  doseSrc: ["jn-var-26", "who-var-pp"],
+  jordan: {
+    ar: ["مجاني في جميع المراكز الصحية عبر أقسام الأمومة والطفولة منذ 9 أيار 2026، للمواليد من 1 كانون الثاني 2025 ممن أتمّوا عامهم الأول.", "هو المطعوم الرابع عشر في البرنامج الوطني، وأُدخل بتوصية اللجنة الفنية الوطنية للتطعيم بعد دراسات محلية أظهرت عبء المرض الاقتصادي.", "للأطفال الأكبر سناً والبالغين: خارج البرنامج الوطني. اسأل طبيبك أو الصيدلاني عن التوفر والسعر."],
+    en: ["Free at all health centres through their maternal and child health departments since 9 May 2026, for children born from 1 January 2025 who have turned one.", "It is the fourteenth vaccine in the national programme, added on the advice of the national immunisation advisory committee after local studies showed the economic burden of the disease.", "For older children and adults: outside the national programme. Ask your doctor or pharmacist about availability and price."]
+  },
+  jordanSrc: ["jn-var-26", "moh-var-26"],
+  safety: {
+    ar: ["يُستخدم في العالم منذ عام 1995.", "الأعراض الشائعة خفيفة: ألم أو احمرار مكان الحقنة، وأحياناً طفح خفيف.", "مطعوم حيّ مُضعَّف: لا يُعطى للحوامل ولا لأصحاب نقص المناعة الشديد، ويُؤجَّل الحمل أربعة أسابيع على الأقل بعد الجرعة.", "لا يوجد دليل واضح على أن برامج التطعيم ترفع الإصابة بالحزام الناري."],
+    en: ["It has been in use around the world since 1995.", "Common effects are mild: soreness or redness where the injection was given, and sometimes a mild rash.", "A live attenuated vaccine: it is not given during pregnancy or to people with severely weakened immunity, and pregnancy is delayed for at least four weeks after a dose.", "There is no clear evidence that vaccination programmes raise the number of shingles cases."]
+  },
+  safetySrc: ["jn-var-26", "who-var-pp"],
+  story: {
+    ar: "يزن يُتمّ عامه الأول هذا الشهر. في مجموعة الأمهات تكتب إحداهن: «جدري الماء مرض بسيط، دعوه يُصاب وينتهي الأمر». والدته تتذكر ابن أختها الذي غاب أسبوعاً عن المدرسة ونقل العدوى إلى خالته الحامل. في زيارة عمر السنة تسأل الممرضة، فتخبرها أن المطعوم صار ضمن البرنامج الوطني وأنه يُعطى مع مطاعيم هذا العمر في الزيارة نفسها.",
+    en: "Yazan turns one this month. In the mothers' group someone writes: 'Chickenpox is a mild illness, let him catch it and be done.' His mother remembers her nephew, who missed a week of school and passed the infection to his pregnant aunt. At the twelve-month visit she asks the nurse, who tells her the vaccine is now part of the national programme and is given at the same visit as the other vaccines due at this age."
+  },
+  cta: { ar: "طفلك أتمّ عامه الأول؟ اسأل عن مطعوم جدري الماء في المركز الصحي", en: "Has your child turned one? Ask about the chickenpox vaccine at the health centre" },
+  check: { q: { ar: "جدري الماء مرض بسيط دائماً ولا يحتاج إلى مطعوم.", en: "Chickenpox is always mild and needs no vaccine." }, a: false },
+  src: ["jn-var-26", "moh-var-26", "who-var-pp", "cdc-var-about", "cdc-var-vac"]
 }
 ];
