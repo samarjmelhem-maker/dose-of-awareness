@@ -1,0 +1,81 @@
+# Records the voices of Dr Omar and Dr Sarah with ElevenLabs and saves the sound files on a new branch.
+# Before the first run: Settings, Secrets and variables, Actions, New repository secret.
+# Name: ELEVENLABS_API_KEY. Value: the key from the ElevenLabs website (Developers, API keys).
+# To run: Actions, "Record the voices", Run workflow. Then follow the link in the run's summary.
+name: Record the voices
+
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: Language to record
+        type: choice
+        options: [ar, en, "ar,en"]
+        default: ar
+      season:
+        description: Season to record, 1 to 4, or all
+        default: "1"
+      voice_omar:
+        description: ElevenLabs voice id for Dr Omar (the default is Samir, a Jordanian voice)
+        default: dtZya8QgrkOnEbmiQOmI
+      voice_sarah:
+        description: ElevenLabs voice id for Dr Sarah (the default is Naya, a Jordanian voice)
+        default: pG78raDdMo3wMovvBZyC
+      model:
+        description: ElevenLabs model
+        default: eleven_v4
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LANGS: ${{ inputs.language }}
+      SEASON: ${{ inputs.season }}
+      VOICE_OMAR: ${{ inputs.voice_omar }}
+      VOICE_SARAH: ${{ inputs.voice_sarah }}
+      MODEL: ${{ inputs.model }}
+      BRANCH: voice-${{ github.run_number }}
+      BASE: ${{ github.ref_name }}
+      WHO: ${{ github.actor }}
+      WHO_ID: ${{ github.actor_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Record the lines
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ -z "$ELEVENLABS_API_KEY" ]; then
+            echo "The secret ELEVENLABS_API_KEY is missing. Add it under Settings, Secrets and variables, Actions, then run again." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          set -- --service elevenlabs --lang "$LANGS" --voice-omar "$VOICE_OMAR" --voice-sarah "$VOICE_SARAH" --model "$MODEL"
+          if [ "$SEASON" != "all" ]; then set -- "$@" --season "$SEASON"; fi
+          node tools/omar-voice.mjs "$@" | tee voice.log
+          node tools/omar-lines.mjs
+          node tools/build-pages.mjs
+      - name: Save the recordings on a branch
+        run: |
+          git config user.name "$WHO"
+          git config user.email "${WHO_ID}+${WHO}@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A assets/omar assets/sarah sw.js manifest.webmanifest ./*.html
+          if git diff --cached --quiet; then
+            echo "Nothing new was recorded: every line already has a current recording." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "Voices of Dr Omar and Dr Sarah: recordings for season $SEASON ($LANGS)"
+          git push origin "$BRANCH"
+          {
+            echo "### The recordings are ready"
+            tail -n 3 voice.log
+            echo ""
+            echo "To put them on the site: open the link below, press **Create pull request**, then **Merge pull request**."
+            echo "https://github.com/${GITHUB_REPOSITORY}/compare/${BASE}...${BRANCH}?expand=1"
+          } >> "$GITHUB_STEP_SUMMARY"

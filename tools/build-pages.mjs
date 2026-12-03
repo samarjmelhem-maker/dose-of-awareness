@@ -1,0 +1,120 @@
+// A Dose of Awareness: page builder.
+// Run from the site folder after changing a page title, adding a page, or at go-live:   node tools/build-pages.mjs
+// It rewrites the small HTML shell of every page, the offline list (sw.js) and the app manifest. It does not touch the content.
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = f => fs.readFileSync(path.join(root, f), "utf8");
+const ctx = { window: {} }; ctx.window.DW = {}; ctx.DW = ctx.window.DW; vm.createContext(ctx);
+for (const f of ["config.js", "data-vaccines.js", "data-myths.js", "data-campaign.js"]) vm.runInContext(read("assets/js/" + f), ctx);
+const DW = ctx.DW, C = DW.config;
+
+const SCRIPTS = ["config", "data-vaccines", "data-myths", "data-campaign", "data-omar", "qrcode", "site", "site-more", "app-plus", "pwa", "app-omar", "app-year", "app-team", "app-cert"];
+const name = C.campaign.ar, count = DW.vaccines.length;
+const words = ["", "مطعوم واحد", "مطعومان", "ثلاثة مطاعيم", "أربعة مطاعيم", "خمسة مطاعيم", "ستة مطاعيم", "سبعة مطاعيم", "ثمانية مطاعيم", "تسعة مطاعيم", "عشرة مطاعيم"];
+const lead = `${words[count] || count + " مطعوماً"} على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك د. عمر.`;
+const first = t => (t.match(/^[^.]*\./) || [t])[0];
+const PAGES = [
+  ["index", "home", "", lead],
+  ...DW.vaccines.map(v => [v.id, v.id, v.vac.ar, first(v.intro.ar)]),
+  ["omar", "omar", "اسأل د. عمر", "اسأل رفيقك في المطاعيم بصوتك أو بالكتابة، واسمع الجواب من محتوى الحملة المراجَع."],
+  ["record", "record", "خلاصة محادثتك مع د. عمر", "خلاصة قصيرة بما يخصّك من المطاعيم، مع مصادرها، لتحتفظ بها أو ترسلها إلى أهلك."],
+  ["year", "year", "مواسم الحملة", "أربع حملات على مدار السنة، في كل واحدة مطعومان. تفتح كل حملة في موعدها وتبقى مفتوحة."],
+  ["feedback", "feedback", "رأيك وخلاصتك", "قل لنا رأيك في دقيقة، وخذ معك خلاصة ما يهمّك إلى البيت."],
+  ["checker", "checker", "أي المطاعيم أسأل عنها؟", "أجب عن بضعة أسئلة واحصل على قائمة تأخذها إلى طبيبك أو الصيدلاني."],
+  ["myths", "myths", "إشاعات وحقائق", "أكثر ما يُتداول عن المطاعيم، وردّ موثق على كل إشاعة."],
+  ["play", "play", "العب وتعلّم", "ثماني ألعاب قصيرة عن المطاعيم والإشاعات."],
+  ["games", "games", "العب وتعلّم", "ثماني ألعاب قصيرة عن المطاعيم والإشاعات."],
+  ["today", "today", "جرعة اليوم", "سؤال واحد كل يوم عن المطاعيم: حقيقة أم إشاعة؟"],
+  ["videos", "videos", "الأفلام", "أفلام قصيرة، فيلم لكل مطعوم، وأفلام الطلبة."],
+  ["teams", "teams", "فرق الطلبة وخطة الأفلام", "عشرة فرق في كل موسم، وعشرة أفلام قصيرة كل شهر يُنشر أفضلها."],
+  ["workshop", "workshop", "ورشة المهني الصحي على وسائل التواصل", "ست ساعات تدريبية عملية وأدواتها."],
+  ["students", "students", "ملتقى الطلبة", "أدوار الطلبة ومعايير المحتوى وأدوات النشر."],
+  ["impact", "impact", "أثر الحملة", "مؤشرات قياس أثر الحملة وطريقة جمعها."],
+  ["certificate", "certificate", "الشهادات", "افتح شهادتك الصادرة عن حملة جرعة وعي وتحقق منها."],
+  ["about", "about", "عن الحملة والمصادر", "القائمون على الحملة، طريقة مراجعة المعلومات، الخصوصية والمصادر."]
+];
+
+const today = new Date(), launch = new Date(C.launch + "T00:00:00");
+const hidden = C.preview === true || (C.preview === "auto" && today < launch);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const person = (C.people || []).find(p => p.orcid) || {};
+const shell = (page, title, desc) => `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title ? title + " - " + name : name)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="author" content="${esc("Dr. " + (person.name ? person.name.en.replace(/^Dr\s+/, "") : ""))}">
+<meta name="copyright" content="${esc(C.copyright.en)}">
+${hidden ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<meta name="theme-color" content="#0B67B2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title ? title + " - " + name : name)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="assets/img/share.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icons/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="assets/img/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="${esc(name)}">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="${page}">
+<a class="skip" href="#app">تخطَّ إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header id="top"></header>
+<main id="app" tabindex="-1"><noscript><p style="padding:24px">يحتاج هذا الموقع إلى تفعيل جافاسكربت في المتصفح. This site needs JavaScript enabled in the browser.</p></noscript></main>
+<footer id="foot" class="foot"></footer>
+${SCRIPTS.map(s => `<script src="assets/js/${s}.js"></script>`).join("\n")}
+</body>
+</html>
+`;
+for (const [file, page, title, desc] of PAGES) fs.writeFileSync(path.join(root, file + ".html"), shell(page, title, desc));
+
+// manifest
+const mf = JSON.parse(read("manifest.webmanifest"));
+mf.description = lead;
+mf.shortcuts = [
+  { name: "اسأل د. عمر", url: "./index.html?app=1#omar" },
+  { name: "أي مطعوم أسأل عنه؟", url: "./index.html?app=1#checker" },
+  { name: "العب وتعلّم", url: "./index.html?app=1#play" }
+];
+fs.writeFileSync(path.join(root, "manifest.webmanifest"), JSON.stringify(mf, null, 2) + "\n");
+
+// offline list: every page, style, script, font and picture the app needs without a connection. Films and recorded voice stay online.
+const core = [
+  ...PAGES.map(p => p[0] + ".html"), "manifest.webmanifest", "assets/css/site.css",
+  ...SCRIPTS.map(s => `assets/js/${s}.js`),
+  ...fs.readdirSync(path.join(root, "assets/fonts")).filter(f => f.endsWith(".woff2")).sort().map(f => "assets/fonts/" + f),
+  "assets/img/seal.svg", "assets/img/seal-light.svg", "assets/img/icons/icon-192.png", "assets/img/icons/icon.svg",
+  ...Object.values(C.videos || {}).map(v => v.poster).filter(f => f && fs.existsSync(path.join(root, f)))
+];
+const hash = crypto.createHash("sha256");
+for (const f of core) hash.update(f).update(fs.readFileSync(path.join(root, f)));
+const sw = `/* A Dose of Awareness: offline support. Generated by tools/build-pages.mjs. */
+const VERSION = "dose-${hash.digest("hex").slice(0, 10)}";
+const CORE = ${JSON.stringify(core)};
+self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("fetch", e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.includes("/api/") || url.pathname.includes("/admin") || /\\.(mp4|webm|mp3|m4a|ogg|wav)$/.test(url.pathname) || req.headers.has("range")) return;
+  const keep = r => { if (r && r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return r; };
+  if (req.mode === "navigate" || /config\\.js$/.test(url.pathname) || /clips\\.json$/.test(url.pathname)) {
+    e.respondWith(fetch(req).then(keep).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match("index.html"))));
+    return;
+  }
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => { const net = fetch(req).then(keep).catch(() => hit); return hit || net; }));
+});
+`;
+fs.writeFileSync(path.join(root, "sw.js"), sw);
+console.log(`${PAGES.length} pages, ${core.length} offline files, search engines ${hidden ? "asked not to list the site (preview)" : "may list the site"}.`);
