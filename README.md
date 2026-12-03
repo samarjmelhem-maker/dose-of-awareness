@@ -26,7 +26,7 @@ While the preview ribbon is on (before launch), add one of these to the address:
 
 After launch these need the review code first: `?review=jo2027` opens every season, and `?review=jo2027&date=2027-07-01` shows the site as on that day. The code is `reviewCode` in `config.js`. It keeps visitors from wandering into coming seasons. It is not a lock: every file of the site is public, so content that must stay private should not be uploaded.
 
-The Seasons page carries these links for reviewers.
+The Seasons page has buttons for the same views, for reviewers.
 
 ## Dr Omar
 

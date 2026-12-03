@@ -422,7 +422,7 @@
       L("كل إجابة مأخوذة من نشرات الحملة ومعها مصدرها. ما لا يجد له جواباً موثّقاً يقول فيه: لا أعرف.", "Every answer is taken from the campaign's leaflets and carries its source. Where he has no sourced answer, he says so.") + "</li><li>" +
       L("عند الضغط على الميكروفون يحوّل متصفحك صوتك إلى نص عبر خدمة التعرّف على الكلام التابعة له. الموقع لا يسجّل صوتك ولا يرسل سؤالك إلى أي جهة، وآخر أسئلتك تبقى على جهازك فقط لتظهر في خلاصتك.", "When you tap the microphone, your browser turns your voice into text through its own speech service. The site does not record your voice or send your question anywhere, and your latest questions stay on your own device only, to appear in your summary.") + "</li><li>" +
       L("لا يعطي نصيحة لحالة بعينها. في الطوارئ اتصل على 911.", "He gives no advice on individual cases. In an emergency call 911.") + "</li></ul></details>" +
-      (A.previewOn || A.review ? '<details class="ohow orev"><summary>' + L("للمراجعين: كل ما يقوله د. عمر", "For reviewers: everything Dr Omar says") + "</summary><p class=\"small\">" + L("هذه كل الإجابات الثابتة بهذه اللغة، مأخوذة من النشرات كما هي. راجعها علمياً ولغوياً، ثم نزّل الملف لتسجيلها بصوت بشري أو بخدمة صوت (انظر tools/omar-voice.mjs).", "These are all the fixed answers in this language, taken from the leaflets as they stand. Review them for content and language, then download the file to record them with a human voice or a voice service (see tools/omar-voice.mjs).") + '</p><div class="row"><button class="btn line" type="button" data-act="o-lines">' + L("اعرض النصوص", "Show the lines") + '</button><button class="btn line" type="button" data-act="o-dl">' + L("نزّل ملف النصوص", "Download the lines file") + '</button></div><div id="o-lines"></div></details>' : "") + "</div></section>";
+      (A.previewOn || A.review ? '<details class="ohow orev"><summary>' + L("للمراجعين: كل ما يقوله د. عمر", "For reviewers: everything Dr Omar says") + "</summary><p class=\"small\">" + L("هذه كل الإجابات الثابتة بهذه اللغة، مأخوذة من النشرات كما هي. راجعها علمياً ولغوياً، ثم نزّل الملف لتسجيلها بصوت بشري أو بخدمة صوت (انظر tools/omar-voice.mjs).", "These are all the fixed answers in this language, taken from the leaflets as they stand. Review them for content and language, then download the file to record them with a human voice or a voice service (see tools/omar-voice.mjs).") + '</p><div class="row"><button class="btn line" type="button" data-act="o-lines">' + L("اعرض النصوص", "Show the lines") + '</button>' + (A.framed ? "" : '<button class="btn line" type="button" data-act="o-dl">' + L("نزّل ملف النصوص", "Download the lines file") + "</button>") + '</div><div id="o-lines"></div></details>' : "") + "</div></section>";
   };
   DW.after.omar = function () {
     loadClips(); paint(false);
@@ -431,7 +431,8 @@
     if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () {};
     if (!SR) status(L("متصفحك لا يدعم التعرّف على الصوت. اكتب سؤالك، أو افتح الموقع في كروم أو سفاري.", "Your browser has no speech recognition. Type your question, or open the site in Chrome or Safari."));
     /* arriving from a leaflet: #omar?v=flu opens the conversation on that vaccine */
-    var hv = /[?&]v=([a-z]+)/.exec(location.hash || ""), v0 = hv && A.vac(hv[1]);
+    var hv = /[?&]v=([a-z]+)/.exec(location.hash || ""), v0 = A.vac(DW.omarAbout || (hv && hv[1]) || "");
+    DW.omarAbout = "";
     if (v0) {
       try { window.history.replaceState(null, "", location.pathname + location.search + "#omar"); } catch (e) {}
       var q0 = A.lang() === "ar" ? "احكيلي عن " + T(v0.vac) : "Tell me about the " + A.lc(T(v0.vac));
@@ -444,6 +445,7 @@
     if (v && A.isOpen(v)) { status(""); setState("thinking"); ctx.v = v; ctx.pending = null; var a = build(A.vac(v), i || "what", flagsOf(ctx) || {}); ctx.last = a.intent; setTimeout(function () { respond(t, a); }, 260); }
     else submit(t);
   };
+  DW.acts["o-about"] = function (el) { DW.omarAbout = el.getAttribute("data-v") || ""; };
   DW.acts["o-lines"] = function () {
     var el = qs("#o-lines"), all = DW.omarLines(), n = 0; if (!el) return;
     all.forEach(function (x) { n += x.text.length; });
@@ -459,6 +461,7 @@
     unlock();
     if (listening) { try { rec.stop(); } catch (e) {} return; }
     if (!SR) { status(L("متصفحك لا يدعم التعرّف على الصوت. اكتب سؤالك، أو افتح الموقع في كروم أو سفاري.", "Your browser has no speech recognition. Type your question, or open the site in Chrome or Safari.")); var i = qs("#o-q"); if (i) i.focus(); return; }
+    if (A.framed) { status(L("الميكروفون لا يعمل داخل صفحة معاينة مضمّنة. افتح الموقع على عنوانه المباشر لتسأل بصوتك، أو اكتب سؤالك هنا.", "The microphone does not work inside an embedded preview. Open the site at its own address to ask by voice, or type your question here.")); var fi = qs("#o-q"); if (fi) fi.focus(); return; }
     stopSpeak();
     var lang = A.lang(), heard = "", err = "";
     try { rec = new SR(); } catch (e) { status(L("تعذّر تشغيل الميكروفون. اكتب سؤالك.", "The microphone could not start. Type your question.")); return; }

@@ -41,7 +41,7 @@
   }
   function vcardHTML(v) {
     var s = v.stats[0];
-    return '<article class="vcard" style="--bg:' + v.bg + ";--deep:" + v.deep + '"><div class="vfilm">' + A.filmHTML(v.id) + '</div><div class="stack"><div class="row">' + pict(v.id) + "<h3>" + T(v.vac) + '</h3></div><div><span class="sticker">' + T(v.tag) + '</span></div><div class="stat"><b>' + T(s.n) + "</b><span>" + T(s.l) + refs([s.s]) + '</span></div><div class="row"><a class="btn" href="' + link(v.id) + '">' + L("اقرأ النشرة", "Read the leaflet") + '</a><a class="btn line" href="' + link("omar", "?v=" + v.id) + '">' + L("اسأل د. عمر", "Ask Dr Omar") + "</a></div></div></article>";
+    return '<article class="vcard" style="--bg:' + v.bg + ";--deep:" + v.deep + '"><div class="vfilm">' + A.filmHTML(v.id) + '</div><div class="stack"><div class="row">' + pict(v.id) + "<h3>" + T(v.vac) + '</h3></div><div><span class="sticker">' + T(v.tag) + '</span></div><div class="stat"><b>' + T(s.n) + "</b><span>" + T(s.l) + refs([s.s]) + '</span></div><div class="row"><a class="btn" href="' + link(v.id) + '">' + L("اقرأ النشرة", "Read the leaflet") + '</a><a class="btn line" data-act="o-about" data-v="' + v.id + '" href="' + link("omar", "?v=" + v.id) + '">' + L("اسأل د. عمر", "Ask Dr Omar") + "</a></div></div></article>";
   }
   DW.pages.home = function () {
     var cs = A.currentSeason(), nx = A.nextSeason(), two = cs ? cs.vaccines.map(A.vac) : [], pk = cs ? "dw-pledge-" + cs.id : "dw-pledge", pl = store.get(pk, null);
@@ -89,7 +89,7 @@
     var rules = DW.reelRules || {}, tools = "";
     if (A.previewOn || A.review) {
       tools = '<div class="note y noprint"><b>' + L("للمراجعين", "For reviewers") + "</b><p>" + L("اعرض الموقع كما سيكون في أول كل موسم، أو افتح المواسم كلها دفعة واحدة:", "See the site as it will be on the first day of each season, or open every season at once:") + '</p><div class="row">' +
-        A.QS.map(function (q) { return '<a class="chip" href="?date=' + C.quarters[q.n - 1].from + "#home\">" + A.fmtDate(q.from) + "</a>"; }).join("") + '<a class="chip" href="?all=1&amp;date=off#year">' + L("كل المواسم مفتوحة", "Every season open") + '</a><a class="chip" href="?all=0&amp;date=off#year">' + L("العرض العادي", "Normal view") + "</a></div></div>";
+        A.QS.map(function (q) { return '<button class="chip" data-act="rv-set" data-go="home" data-date="' + C.quarters[q.n - 1].from + '">' + A.fmtDate(q.from) + "</button>"; }).join("") + '<button class="chip" data-act="rv-set" data-all="1">' + L("كل المواسم مفتوحة", "Every season open") + '</button><button class="chip" data-act="rv-set">' + L("العرض العادي", "Normal view") + "</button></div></div>";
     }
     return '<section class="band first"><div class="wrap"><h1>' + L("مواسم الحملة", "The seasons of the campaign") + '</h1><p class="lead">' +
       L("أربع حملات على مدار 2027، في كل واحدة مطعومان اختيرا لموسمهما ولمن يحتاجهما فيه. تفتح كل حملة في موعدها وتبقى مفتوحة حتى نهاية السنة.", "Four campaigns through 2027, each with two vaccines chosen for the season and for the people who need them then. Each campaign opens on its date and stays open until the end of the year.") + "</p>" + tools +

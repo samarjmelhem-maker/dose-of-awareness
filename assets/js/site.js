@@ -40,7 +40,7 @@
   var pre = today() < launch;
   var previewOn = C.preview === true || (C.preview === "auto" && pre);
   /* Reviewers open every season with ?review=code, and add &date=YYYY-MM-DD to see the site as on that day. While the preview ribbon is on, ?all=1 and ?date= work without the code. */
-  var review = !!C.openAll, testDate = null;
+  var review = !!C.openAll, testDate = null, mayReview = false, coded = false;
   (function () {
     var m = /[?&]review=([^&#]*)/.exec(location.search), on = false, d = null;
     try { on = window.sessionStorage.getItem("dw-review") === "1"; d = window.sessionStorage.getItem("dw-date"); } catch (e) {}
@@ -51,7 +51,7 @@
     if (m && (previewOn || on)) d = m[1] === "off" ? null : m[1];
     if (!previewOn && !on) d = null;
     try { window.sessionStorage.setItem("dw-review", on ? "1" : "0"); if (d) window.sessionStorage.setItem("dw-date", d); else window.sessionStorage.removeItem("dw-date"); } catch (e) {}
-    if (on) review = true; testDate = parseDate(d);
+    if (on) review = true; testDate = parseDate(d); coded = on; mayReview = previewOn || on;
   })();
   function clock() { return testDate || today(); }
   function seasonOf(id) { for (var i = 0; i < QS.length; i++) if (QS[i].vaccines.indexOf(id) >= 0) return QS[i]; return null; }
@@ -237,7 +237,7 @@
     return '<div style="--bg:' + v.bg + ";--deep:" + v.deep + '"><section class="vhead"><div class="wrap"><div class="stack">' + vchips(id) +
       "<h1>" + T(v.vac) + '</h1><div><span class="sticker" style="background:#fff">' + T(v.tag) + "</span></div><p>" + T(v.intro) + "</p></div>" + pict(id) + "</div></section>" +
       '<div class="wrap">' + (v.pending ? '<p class="note y" style="margin-top:18px">' + L("نشرة جديدة أُضيفت للحملة السنوية. هي بانتظار مراجعة أعضاء هيئة التدريس قبل افتتاح موسمها.", "A new leaflet added for the year-long campaign. It is awaiting faculty review before its season opens.") + "</p>" : "") +
-      '<div class="row" style="padding-top:18px"><a class="btn go" href="' + link("omar", "?v=" + id) + '">' + icon("omar") + L("اسأل د. عمر عن هذا المطعوم", "Ask Dr Omar about this vaccine") + '</a></div><div class="stats" style="padding-top:18px">' + v.stats.map(function (s) { return '<div class="stat"><b>' + T(s.n) + "</b><span>" + T(s.l) + refs([s.s], o) + "</span></div>"; }).join("") + "</div>" +
+      '<div class="row" style="padding-top:18px"><a class="btn go" data-act="o-about" data-v="' + id + '" href="' + link("omar", "?v=" + id) + '">' + icon("omar") + L("اسأل د. عمر عن هذا المطعوم", "Ask Dr Omar about this vaccine") + '</a></div><div class="stats" style="padding-top:18px">' + v.stats.map(function (s) { return '<div class="stat"><b>' + T(s.n) + "</b><span>" + T(s.l) + refs([s.s], o) + "</span></div>"; }).join("") + "</div>" +
       '<div class="leaf"><nav class="toc" aria-label="' + L("أقسام النشرة", "Leaflet sections") + '">' + toc.map(function (t) { return '<a href="#' + t[0] + '" data-act="jump">' + t[1] + "</a>"; }).join("") + "</nav><div>" +
       listSec("who", toc[0][1], T(v.who), v.whoSrc, o) + listSec("dose", toc[1][1], T(v.dose), v.doseSrc, o) + listSec("jordan", toc[2][1], T(v.jordan), v.jordanSrc, o) + listSec("safety", toc[3][1], T(v.safety), v.safetySrc, o) +
       '<section class="sec" id="scene"><h2>' + toc[4][1] + '</h2><div class="scene">' + filmHTML(id) + '<div class="stack"><p class="quote">' + T(v.story) + '</p><p class="small muted">' + L("مشهد توضيحي بشخصيات متخيَّلة.", "An illustrative scene with invented characters.") + "</p></div></div></section>" +
@@ -441,7 +441,24 @@
   DW.acts["myth-q"] = function () { out("my-list", mythList()); };
 
   /* ---------- common actions ---------- */
-  DW.acts["review-off"] = function () { try { window.sessionStorage.setItem("dw-review", "0"); window.sessionStorage.removeItem("dw-date"); } catch (e) {} location.href = location.href.split(/[?#]/)[0] + location.hash; };
+  /* Reviewers switch the view in place: one day of the year, every season, or the normal view. Nothing is reloaded, so it also works where the site is shown inside another page. */
+  DW.acts["rv-set"] = function (el) {
+    var d = el.getAttribute("data-date") || "", all = el.getAttribute("data-all") === "1", go = el.getAttribute("data-go") || "", normal = !d && !all, keep;
+    if (!normal && !mayReview) return;
+    if (normal) { coded = false; mayReview = previewOn; }
+    review = !!C.openAll || all || (coded && !normal);
+    testDate = d && !all ? parseDate(d) : null;
+    DW.app.review = review;
+    try { window.sessionStorage.setItem("dw-review", all || (coded && !normal) ? "1" : "0"); if (testDate) window.sessionStorage.setItem("dw-date", d); else window.sessionStorage.removeItem("dw-date"); } catch (e) {}
+    try {
+      keep = location.search.replace(/^\?/, "").split("&").filter(function (kv) { return kv && !/^(review|date|all)=/.test(kv); }).join("&");
+      if (keep !== location.search.replace(/^\?/, "")) window.history.replaceState(null, "", location.pathname + (keep ? "?" + keep : "") + location.hash);
+    } catch (e) {}
+    if (all) coded = true;
+    if (go && route() !== go) { location.hash = "#" + go; return; }
+    render(false); window.scrollTo(0, 0);
+  };
+  DW.acts["review-off"] = function (el) { DW.acts["rv-set"](el); };
   DW.acts.lang = function () { lang = lang === "ar" ? "en" : "ar"; store.set("dw-lang", lang); render(true); };
   DW.acts.jump = function (el, e) { e.preventDefault(); var t = qs(el.getAttribute("href")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); };
   DW.acts.copy = function (el) {
