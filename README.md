@@ -109,6 +109,20 @@ node tools/build-pages.mjs
 
 This rewrites the small page shells, the app manifest and the offline list (`sw.js`), and removes the request to search engines not to list the site once the launch date has passed. Then commit and push. GitHub Pages publishes the `main` branch within a minute or two.
 
+Without a computer: on GitHub open the Actions tab, choose "Rebuild the pages" and press Run workflow. It runs the three tools (`omar-lines.mjs`, `omar-kb.mjs`, `build-pages.mjs`), saves the result on `main` and asks GitHub Pages to publish it. Use it after editing a file in the browser, after setting `siteUrl`, and once on or after launch day.
+
+A change saved without a rebuild still reaches new visitors at once, and returning visitors on their second visit.
+
+## Putting the site on another server
+
+The folder `deploy/` holds ready settings for Microsoft IIS (`web.config`), nginx (`nginx.conf`) and Apache (`htaccess.txt`), with a short note. They set the file types the site uses, five security headers, and no caching for `sw.js` and `assets/js/config.js`. The header values were tested against every page of the site.
+
+To use a name such as `idvc.ju.edu.jo` while the files stay on GitHub Pages, the DNS administrator adds one CNAME record for the name that points to `samarjmelhem-maker.github.io`, and the name is entered under Settings, Pages, Custom domain. Then set `siteUrl` in `config.js`.
+
+## Reels Lab
+
+`lab/index.html` is the workshop module for student teams: six sessions on making accurate reels, with worksheets that save on the student's own device and the team handout as a Word file. It is one self-contained file and can be opened from the site at `lab/` or sent as a file.
+
 ## Embedding in another site
 
 Any page takes `?embed=1` to hide the header and footer and report its height to the parent page, and `&lang=en` for English:
@@ -129,6 +143,9 @@ Any page takes `?embed=1` to hide the header and footer and report its height to
 - `assets/omar/`, `assets/sarah/`: recordings and optional pictures.
 - `kb/`: the knowledge files for the live conversation.
 - `tools/`: the page builder, the lines list, the voice recorder, the knowledge file writer, and the two Google Sheet scripts.
+- `deploy/`: settings for IIS, nginx and Apache.
+- `lab/`: the Reels Lab workshop module.
+- `.github/workflows/`: two buttons on GitHub, Record the voices and Rebuild the pages.
 
 ## Content rule
 

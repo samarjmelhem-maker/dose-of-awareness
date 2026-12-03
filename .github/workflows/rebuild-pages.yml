@@ -1,0 +1,50 @@
+# Rebuilds the page shells, the offline list, the list of spoken lines and the knowledge files after a change,
+# saves the result on the main branch and asks GitHub Pages to publish it.
+# To run: Actions, "Rebuild the pages", Run workflow. Use it after changing the launch date, the site address,
+# a leaflet or a rumour, and once on or after launch day.
+name: Rebuild the pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    env:
+      WHO: ${{ github.actor }}
+      WHO_ID: ${{ github.actor_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild
+        run: |
+          node tools/omar-lines.mjs
+          node tools/omar-kb.mjs
+          node tools/build-pages.mjs
+      - name: Save the result
+        id: save
+        run: |
+          git config user.name "$WHO"
+          git config user.email "${WHO_ID}+${WHO}@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to rebuild: the pages already match the settings and the content." >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Rebuild the pages, the offline list and the knowledge files"
+          git push
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Ask GitHub Pages to publish
+        if: steps.save.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null
+          echo "The pages were rebuilt and GitHub Pages was asked to publish them. Allow two minutes, then reload the site." >> "$GITHUB_STEP_SUMMARY"
