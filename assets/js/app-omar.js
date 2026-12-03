@@ -941,6 +941,19 @@
     status(""); stopSpeak(); setState("thinking");
     setTimeout(function () { respond(q, DW.omarAsk(q, ctx) || unknown()); }, 320);
   }
+  // Live conversation: two voice agents that answer in their own words from the reviewed knowledge files (kb/).
+  // It opens on the service's own page, so this site sends nothing and loads nothing from outside.
+  function liveOn() { var v = C.live || {}; if (!v.omar && !v.sarah) return false; return v.on === true || (v.on === "review" && (A.previewOn || A.review)); }
+  function liveLink(who) { var v = C.live || {}; return v[who] ? (v.talk || "") + encodeURIComponent(v[who]) : ""; }
+  function liveHTML() {
+    if (!liveOn()) return "";
+    var v = C.live, one = function (who) { var u = liveLink(who), P = persona(who); return u ? '<a class="btn ' + (who === "sarah" ? "olive-s" : "") + '" href="' + esc(u) + '" target="_blank" rel="noopener" data-live="' + who + '">' + icon("omar") + L("تحدّث مباشرة مع ", "Talk live with ") + T(P.name).replace(/,.*$/, "") + "</a>" : ""; };
+    return '<section class="olive" id="o-live" aria-labelledby="o-live-h"><h2 id="o-live-h">' + L("المحادثة الحيّة", "Live conversation") + (v.on === true ? "" : ' <span class="otag">' + L("للمراجعين", "For reviewers") + "</span>") + "</h2><p class=\"small\">" +
+      L("تحدّث بصوتك مع د. عمر أو د. سارة، وهما يجيبان بكلامهما من ملف المعلومات الذي راجعه أعضاء هيئة التدريس، بالعربية أو بالإنجليزية. تُفتح المحادثة في صفحة خارج هذا الموقع تديرها منصة ElevenLabs.", "Speak with Dr Omar or Dr Sarah. They answer in their own words from the knowledge file that faculty reviewed, in Arabic or in English. The conversation opens on a page outside this site, run by the ElevenLabs platform.") + "</p><p class=\"small\">" +
+      L("لا تذكر اسمك ولا رقم هاتفك. الصوت لا يُسجَّل، ونص المحادثة يُحفظ 30 يوماً لمراجعة جودة الإجابات ثم يُحذف. للتوعية فقط، وفي الطوارئ اتصل على 911.", "Do not give your name or phone number. The voice is not recorded, and the text of the conversation is kept for 30 days to check the quality of answers, then deleted. For awareness only. In an emergency call 911.") + '</p><div class="row">' + one("omar") + one("sarah") + "</div>" +
+      (v.on === true ? "" : '<p class="small olive-n">' + L("يرى هذه الخانة المراجعون فقط. تُفتح للجميع من ملف الإعدادات (live.on) بعد أن تختبرها الكلية.", "Only reviewers see this box. It is opened to everyone in the settings file (live.on) once faculty have tested it.") + "</p>") + "</section>";
+  }
+  DW.omarLive = { on: liveOn, link: liveLink };
   DW.pages.omar = function () {
     var two = season2(), cs = A.currentSeason(), me = ctx.me || {};
     if (talkLang !== A.lang()) { fresh(); onStage = "omar"; keep(""); talkLang = A.lang(); }
@@ -956,6 +969,7 @@
       '<div class="olog" id="o-log" aria-live="polite">' + logHTML() + '</div><div class="ochips" id="o-chips"></div>' +
       '<form class="oask" id="o-form" novalidate' + (sess.ended ? " hidden" : "") + '><button type="button" class="omic" data-act="o-mic" id="o-mic" aria-label="' + L("تكلّم", "Speak") + '">' + icon("omar") + '</button><label class="sr" for="o-q">' + L("سؤالك", "Your question") + '</label><input id="o-q" autocomplete="off" enterkeyhint="send" maxlength="240" placeholder="' + L("اضغط الميكروفون وتكلّم، أو اكتب سؤالك", "Tap the microphone and speak, or type your question") + '"><button type="submit" class="btn">' + L("اسأل", "Ask") + "</button></form>" +
       '<div class="oover" id="o-over"' + (sess.ended ? "" : " hidden") + '><button class="btn big" type="button" data-act="o-new">' + icon("omar") + T(O.label.fresh) + '</button><a class="btn line" href="' + link("feedback") + '">' + L("قل لنا رأيك", "Tell us what you think") + '</a><span class="small">' + L("المحادثة الجديدة تبدأ من أول، ويُمسح ما قيل في هذه من هذا الجهاز.", "A new conversation starts afresh, and what was said in this one is cleared from this device.") + '</span></div><p class="small" id="o-status" role="status"></p>' +
+      liveHTML() +
       '<details class="ohow"><summary>' + L("كيف يعمل د. عمر ود. سارة؟", "How Dr Omar and Dr Sarah work") + '</summary><ul class="clean"><li>' + L("د. عمر يجيب عن المرض، ومن يحتاج المطعوم، والإشاعات. د. سارة تجيب عن الدواء نفسه: الجرعات والمواعيد، أين تجده وبكم، وما بعد الجرعة. السؤال يذهب إلى صاحبه تلقائياً، ويمكنك الضغط على وجه أحدهما لتخاطبه.", "Dr Omar answers on the disease, who needs the vaccine and rumours. Dr Sarah answers on the medicine itself: doses and timing, where to find it and the price, and what follows a dose. A question goes to the right one by itself, and you can tap either face to address them.") + "</li><li>" + L("يجيب عن مطعومَي الموسم المفتوح وعن مطاعيم المواسم التي سبقته. مطاعيم المواسم القادمة تُفتح في موعدها.", "He answers on the two vaccines of the open season and on those of earlier seasons. Vaccines of coming seasons open on their dates.") + "</li><li>" +
       L("كل إجابة سطور منقولة من نشرات الحملة كما هي، واسم مصدرها مكتوب تحتها ولا يُقرأ بصوت. اسأل «شو مصدرك؟» لتظهر المراجع كاملة. ما لا يجد له جواباً موثّقاً يقول فيه: لا أعرف.", "Every answer is made of lines taken from the campaign leaflets as they stand, with the source written beneath it and not read aloud. Ask 'what is your source?' to see the full references. Where he has no sourced answer, he says so.") + "</li><li>" +
       L("يجيب بسطور قصيرة ويشرح الكلمات الصعبة. قل «كمّل» ليزيدك، أو اسأله «شو يعني...؟».", "He answers in short lines and explains difficult words. Say 'tell me more' for the rest, or ask him 'what does ... mean?'.") + "</li><li>" +

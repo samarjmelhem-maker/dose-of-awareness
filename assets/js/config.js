@@ -88,7 +88,13 @@ DW.config = {
   //   on: false     nobody sees it
   //   on: "review"  only reviewers see it (with the review code, or while the preview ribbon is on)
   //   on: true      every visitor sees it
-  live: { on: "review", omar: "", sarah: "" },
+  //   talk          the address of the service's conversation page, to which the character's id is added
+  live: {
+    on: "review",
+    omar: "agent_7401m8ytqrqzeg8ayk34aa47yb56",
+    sarah: "agent_2401m8ytq1n7fxfrdg4nm0q1g1ye",
+    talk: "https://elevenlabs.io/app/talk-to?agent_id="
+  },
 
   // The centre's WhatsApp number in international form without the plus sign, for example "9627XXXXXXXX".
   // When set, the summary offers "Ask the centre on WhatsApp". Empty: the button is not shown.

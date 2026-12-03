@@ -903,3 +903,14 @@ html[lang="en"] .season .stamp { font-size: 0.7rem; padding: 5px 9px; }
 .ckline { background: #0F1D3E; color: #FFD166; padding: 10px 12px; border-radius: 8px; font-size: 0.78rem; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
 .crow li { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px dashed var(--line); }
 .crow li .row { gap: 6px; }
+
+/* Live conversation box on the Dr Omar page */
+.olive { margin: 22px 0 6px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-inline-start: 6px solid var(--blue); border-radius: 14px; }
+.olive h2 { font-size: 1.15rem; margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.olive p { margin: 0 0 10px; max-width: 68ch; }
+.olive .row { margin-top: 4px; }
+.olive .btn { min-width: 0; }
+.olive .btn.olive-s { background: var(--green); }
+.olive .btn.olive-s:hover, .olive .btn.olive-s:focus-visible { background: #086650; }
+.olive-n { margin-top: 12px !important; color: var(--ink-soft); }
+@media print { .olive { display: none; } }
