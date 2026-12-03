@@ -8,7 +8,7 @@ DW.config = {
   // Names shown in the header and footer
   campaign: { ar: "جرعة وعي", en: "A Dose of Awareness" },
   slogan: { ar: "قبل المطعوم، جرعة وعي", en: "Before the vaccine, a dose of awareness" },
-  owner: { ar: "حملة توعية رقمية يقودها طلبة كلية الصيدلة", en: "A digital awareness campaign led by students of the Faculty of Pharmacy" },
+  owner: { ar: "حملة توعية رقمية يقودها طلبة التخصصات الصحية", en: "A digital awareness campaign led by healthcare students" },
   unit: { ar: "مركز الأمراض المعدية والمطاعيم، الجامعة الأردنية", en: "Infectious Disease and Vaccine Center, The University of Jordan" },
 
   // People credited in the footer and on the About page
@@ -57,10 +57,12 @@ DW.config = {
   // Reviewers see every campaign before it opens by adding ?review=THIS-CODE to the address. Change the code as you like.
   reviewCode: "jo2027",
 
-  // Dr Omar, the campaign's virtual pharmacist.
+  // Dr Omar, a virtual character: the visitor's vaccine champion.
   omar: {
     name: { ar: "د. عمر", en: "Dr Omar" },
-    role: { ar: "الصيدلاني الافتراضي للحملة", en: "The campaign's virtual pharmacist" },
+    role: { ar: "رفيقك في المطاعيم", en: "Your vaccine champion" },
+    // A conversation is short on purpose. After `nudge` minutes Dr Omar offers the summary, after `end` minutes he closes with it. Set both to 0 for no limit.
+    session: { nudge: 5, end: 7 },
     // Optional real picture or looping videos. Save the files under these names and they replace the drawing.
     photo: "assets/omar/dr-omar.jpg",
     videoIdle: "",   // for example "assets/omar/idle.mp4"

@@ -150,13 +150,13 @@
     DW.vaccines.forEach(function (v) { cards.push({ id: v.id, side: "a", v: v }); cards.push({ id: v.id, side: "b", v: v }); });
     M = { cards: shuffle(cards), open: [], done: {}, turns: 0, lock: false };
     area('<div class="game"><div class="row" style="justify-content:space-between"><b>' + XG.memory.name() + '</b><div class="score"><span>' + L("المحاولات ", "Turns ") + '<span id="m-turns">0</span></span></div></div><div class="mem">' + M.cards.map(function (c, i) {
-      return '<button class="mcard" data-act="m-flip" data-i="' + i + '" style="--bg:' + c.v.bg + ";--deep:" + c.v.deep + '" aria-label="' + L("بطاقة مقلوبة", "Face-down card") + '"><span class="face">' + (c.side === "a" ? A.pict(c.id) + "<b>" + T(c.v.name) + "</b>" : "<em>" + T(c.v.tag) + "</em>") + "</span></button>";
+      return '<button class="mcard" data-act="m-flip" data-i="' + i + '" style="--bg:' + c.v.bg + ";--deep:" + c.v.deep + '" aria-label="' + L("بطاقة مقلوبة", "Face-down card") + '"><span class="face">' + (c.side === "a" ? A.pict(c.id) + "<b>" + A.short(T(c.v.name)) + "</b>" : "<em>" + T(c.v.tag) + "</em>") + "</span></button>";
     }).join("") + '</div><p class="small muted">' + L("طابق اسم المطعوم مع رسالته.", "Match each vaccine with its message.") + "</p></div>");
   }
   DW.acts["m-flip"] = function (el) {
     if (!M || M.lock) return; var i = +el.getAttribute("data-i"), c = M.cards[i];
     if (M.done[i] || M.open.indexOf(i) >= 0) return;
-    el.classList.add("up"); el.setAttribute("aria-label", c.side === "a" ? T(c.v.name) : T(c.v.tag)); M.open.push(i);
+    el.classList.add("up"); el.setAttribute("aria-label", c.side === "a" ? A.short(T(c.v.name)) : T(c.v.tag)); M.open.push(i);
     if (M.open.length < 2) return;
     M.turns++; qs("#m-turns").textContent = M.turns;
     var a = M.open[0], b = M.open[1], els = qsa(".mcard");

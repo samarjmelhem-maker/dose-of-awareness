@@ -31,7 +31,7 @@
   function trackHTML() {
     return '<ol class="track">' + A.QS.map(function (q) {
       return '<li class="' + stateOf(q) + '"><a href="' + link("year") + '"><span class="qn">' + q.n + "</span><b>" + T(q.s.name) + '</b><span class="small">' + A.fmtMonths(q) + '</span><span class="two">' +
-        q.vaccines.map(function (id) { var v = A.vac(id); return '<span class="sticker" style="--bg:' + v.bg + '">' + T(v.name) + "</span>"; }).join("") + '</span><span class="st">' + stateText(q) + "</span></a></li>";
+        q.vaccines.map(function (id) { var v = A.vac(id); return '<span class="sticker" style="--bg:' + v.bg + '">' + A.short(T(v.name)) + "</span>"; }).join("") + '</span><span class="st">' + stateText(q) + "</span></a></li>";
     }).join("") + "</ol>";
   }
   function goHTML() {
@@ -41,22 +41,22 @@
   }
   function vcardHTML(v) {
     var s = v.stats[0];
-    return '<article class="vcard" style="--bg:' + v.bg + ";--deep:" + v.deep + '"><div class="vfilm">' + A.filmHTML(v.id) + '</div><div class="stack"><div class="row">' + pict(v.id) + "<h3>" + T(v.vac) + '</h3></div><div><span class="sticker">' + T(v.tag) + '</span></div><div class="stat"><b>' + T(s.n) + "</b><span>" + T(s.l) + refs([s.s]) + '</span></div><div class="row"><a class="btn" href="' + link(v.id) + '">' + L("اقرأ النشرة", "Read the leaflet") + '</a><a class="btn line" data-act="o-about" data-v="' + v.id + '" href="' + link("omar", "?v=" + v.id) + '">' + L("اسأل د. عمر", "Ask Dr Omar") + "</a></div></div></article>";
+    return '<article class="vcard" style="--bg:' + v.bg + ";--deep:" + v.deep + '"><div class="vfilm">' + A.filmHTML(v.id) + '</div><div class="stack"><div class="row">' + pict(v.id) + "<h3>" + A.nameHTML(T(v.vac)) + '</h3></div><div><span class="sticker">' + T(v.tag) + "</span></div>" + A.plainHTML(v) + '<div class="stat"><b>' + T(s.n) + "</b><span>" + T(s.l) + refs([s.s]) + '</span></div><div class="row"><a class="btn" href="' + link(v.id) + '">' + L("اقرأ النشرة", "Read the leaflet") + '</a><a class="btn line" data-act="o-about" data-v="' + v.id + '" href="' + link("omar", "?v=" + v.id) + '">' + L("اسأل د. عمر", "Ask Dr Omar") + "</a></div></div></article>";
   }
   DW.pages.home = function () {
     var cs = A.currentSeason(), nx = A.nextSeason(), two = cs ? cs.vaccines.map(A.vac) : [], pk = cs ? "dw-pledge-" + cs.id : "dw-pledge", pl = store.get(pk, null);
-    var pledges = cs && cs.s.pledges ? cs.s.pledges : [], hello = DW.omarHello ? DW.omarHello(true).blocks[0].p : "";
+    var pledges = cs && cs.s.pledges ? cs.s.pledges : [], hello = DW.omarHello ? DW.omarText(DW.omarHello(true)) : "";
     var before = cs ? A.QS.filter(function (q) { return q.n < cs.n; }) : [], rules = DW.reelRules || {};
     return '<section class="hero"><div class="wrap"><div class="stack">' +
       (cs ? '<a class="spill" href="' + link("year") + '"><i></i>' + (A.pre ? L("ينطلق يوم ", "Starting on ") + A.fmtDate(A.launch) + L(" بموسم ", " with ") : L("الموسم المفتوح الآن: ", "Open now: ")) + "<b>" + T(cs.s.name) + "</b></a>" : "") +
       "<h1>" + L("قبل المطعوم، جرعة وعي", "Before the vaccine, a dose of awareness") + '</h1><p class="lead">' +
-      L("ثمانية مطاعيم على مدار 2027، مطعومان في كل موسم. معلومات تستند إلى وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة الصيدلة بلغة واضحة.", "Eight vaccines through 2027, two in each season. Information grounded in the Ministry of Health and WHO, explained in plain language by pharmacy students.") +
+      L("ثمانية مطاعيم على مدار 2027، مطعومان في كل موسم. معلومات تستند إلى وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية بلغة واضحة.", "Eight vaccines through 2027, two in each season. Information grounded in the Ministry of Health and WHO, explained in plain language by healthcare students.") +
       '</p><div class="row"><a class="btn light big" href="' + link("omar") + '">' + icon("omar") + L("اسأل د. عمر", "Ask Dr Omar") + '</a><a class="btn ghost big" href="' + link("videos") + '">' + icon("films") + L("شاهد الأفلام", "Watch the films") + "</a></div></div>" +
       '<a class="ocard" href="' + link("omar") + '">' + (DW.omarFigure ? DW.omarFigure("h") : "") + '<span class="obubble">' + esc(hello) + '</span><span class="oname"><b>' + T(CO.name) + "</b><small>" + T(CO.role) + '</small></span><span class="otap">' + icon("omar") + L("اضغط واسأل بصوتك", "Tap and ask by voice") + "</span></a></div></section>" +
 
       (cs ? '<section class="band"><div class="wrap"><div class="shead"><h2>' + L("موسم ", "The season: ") + T(cs.s.name) + '</h2><span class="small muted">' + A.fmtMonths(cs) + '</span></div><p class="lead">' + T(cs.s.line) + '</p><div class="duo">' + two.map(vcardHTML).join("") + "</div>" +
-        (before.length ? '<div class="row earlier"><span class="small">' + L("ما زال مفتوحاً من المواسم السابقة:", "Still open from earlier seasons:") + "</span>" + before.map(function (q) { return q.vaccines.map(function (id) { var v = A.vac(id); return '<a class="sticker" style="--bg:' + v.bg + '" href="' + link(id) + '">' + T(v.name) + "</a>"; }).join(""); }).join("") + "</div>" : "") +
-        (nx ? '<a class="nextup" href="' + link("year") + '"><b>' + L("الموسم القادم: ", "Next season: ") + T(nx.s.name) + "</b><span>" + L("يفتح يوم " + A.fmtDate(nx.from) + "، بعد " + A.daysTo(nx.from) + " يوماً: ", "Opens on " + A.fmtDate(nx.from) + ", in " + A.daysTo(nx.from) + " days: ") + nx.vaccines.map(function (id) { return T(A.vac(id).name); }).join(L(" و", " and ")) + "</span></a>" : "") +
+        (before.length ? '<div class="row earlier"><span class="small">' + L("ما زال مفتوحاً من المواسم السابقة:", "Still open from earlier seasons:") + "</span>" + before.map(function (q) { return q.vaccines.map(function (id) { var v = A.vac(id); return '<a class="sticker" style="--bg:' + v.bg + '" href="' + link(id) + '">' + A.short(T(v.name)) + "</a>"; }).join(""); }).join("") + "</div>" : "") +
+        (nx ? '<a class="nextup" href="' + link("year") + '"><b>' + L("الموسم القادم: ", "Next season: ") + T(nx.s.name) + "</b><span>" + L("يفتح يوم " + A.fmtDate(nx.from) + "، بعد " + A.daysTo(nx.from) + " يوماً: ", "Opens on " + A.fmtDate(nx.from) + ", in " + A.daysTo(nx.from) + " days: ") + nx.vaccines.map(function (id) { return A.short(T(A.vac(id).name)); }).join(L(" و", " and ")) + "</span></a>" : "") +
         "</div></section>" : "") +
 
       '<section class="band folk"><div class="wrap split"><div class="stack"><h2>' + L("مئة شخص من حيّنا", "One hundred people from our neighbourhood") + "</h2><p>" +
@@ -74,13 +74,15 @@
       '<div class="note y"><b>' + L("جديد البرنامج الوطني للتطعيم", "New in the national immunisation programme") + "</b><p>" +
       L("دخل مطعوم المكورات الرئوية (PCV13) البرنامج في 20 أيلول 2025 للمواليد من 1 كانون الثاني 2025، ودخل مطعوم جدري الماء في نيسان 2026 ليصبح المطعوم الرابع عشر.", "The pneumococcal vaccine (PCV13) joined the programme on 20 September 2025 for children born from 1 January 2025, and the varicella vaccine joined in April 2026 as the fourteenth vaccine.") + refs(["moh-pcv-25", "moh-var-26"]) + "</p></div></div></div></section>" +
 
-      '<section class="band tint"><div class="wrap"><h2>' + L("طلبة الصيدلة يقودون الحملة", "Pharmacy students lead the campaign") + "</h2><p>" +
-      L("في كل موسم " + (rules.teamsPerSeason || 10) + " فرق من طلبة السنوات الرابعة والخامسة والسادسة وطلبة الماجستير. يتدرب الطلبة في ورشة «الصيدلاني على وسائل التواصل»، ثم يصنع كل فريق فيلماً قصيراً كل شهر، مدته دقيقة أو أقل. يراجع أعضاء هيئة التدريس الأفلام، ويُنشر أفضلها على قنوات الحملة.", "Each season has " + (rules.teamsPerSeason || 10) + " teams of fourth, fifth and sixth-year students and Masters students. They train in the Social Media Pharmacist workshop, then each team makes one reel a month, a minute or less. Faculty review the reels, and the best are published on the campaign channels.") +
+      '<section class="band tint"><div class="wrap"><h2>' + L("طلبة التخصصات الصحية يقودون الحملة", "Healthcare students lead the campaign") + "</h2><p>" +
+      L("في كل موسم " + (rules.teamsPerSeason || 10) + " فرق من طلبة التخصصات الصحية: نواتها طلبة الصيدلة، ومعهم طلبة التمريض والطب وتخصصات أخرى مثل الطب البيطري عند الحاجة. يتدرب الطلبة في ورشة «المهني الصحي على وسائل التواصل»، ثم يصنع كل فريق فيلماً قصيراً كل شهر، مدته دقيقة أو أقل. يراجع أعضاء هيئة التدريس الأفلام، ويُنشر أفضلها على قنوات الحملة.", "Each season has " + (rules.teamsPerSeason || 10) + " teams of healthcare students: pharmacy students at the core, joined by nursing and medical students and others, such as veterinary medicine, where needed. They train in the Health Professional on Social Media workshop, then each team makes one reel a month, a minute or less. Faculty review the reels, and the best are published on the campaign channels.") +
       '</p><div class="row"><a class="btn" href="' + link("teams") + '">' + L("خطة الأفلام ولوحة الفرق", "Reels plan and teams board") + '</a><a class="btn line" href="' + link("workshop") + '">' + L("برنامج الورشة وأدواتها", "Workshop programme and tools") + "</a></div></div></section>";
   };
   DW.after.home = function () {
     paintField(95); if (DW.installSlot) DW.installSlot();
     qsa(".ofig img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
+    /* Dr Omar greets the visitor once */
+    setTimeout(function () { if (DW.omarGesture && A.route() === A.homeId()) DW.omarGesture("wave", 2300); }, 1100);
   };
 
   /* =============================== THE YEAR =============================== */
@@ -97,7 +99,7 @@
         var st = stateOf(q), s = q.s;
         return '<section class="season ' + st + '" id="s-' + q.id + '"><header><span class="qn">' + q.n + '</span><div><h2>' + T(s.name) + '</h2><span class="small">' + A.fmtDate(q.from) + L(" إلى ", " to ") + A.fmtDate(q.to) + '</span></div><span class="stamp' + (st === "shut" ? " no" : "") + '">' + (st === "shut" ? L("قريباً", "Soon") : st === "now" ? L("الآن", "Now") : L("مفتوح", "Open")) + "</span></header>" +
           "<p>" + T(s.line) + '</p><p class="small"><b>' + L("لمن: ", "For: ") + "</b>" + T(s.who) + '</p><div class="two">' +
-          q.vaccines.map(function (id) { var v = A.vac(id), open = A.isOpen(id); return '<a class="tile" style="--deep:' + v.deep + '" href="' + link(id) + '"><div class="row">' + pict(id) + "<b>" + T(v.vac) + "</b></div><span>" + T(v.tag) + '</span><span class="small">' + (open ? L("افتح النشرة والفيلم", "Open the leaflet and the film") : A.lockNote(id)) + "</span></a>"; }).join("") + "</div>" +
+          q.vaccines.map(function (id) { var v = A.vac(id), open = A.isOpen(id); return '<a class="tile" style="--deep:' + v.deep + '" href="' + link(id) + '"><div class="row">' + pict(id) + "<b>" + A.nameHTML(T(v.vac)) + "</b></div><span>" + T(v.tag) + '</span><span class="small">' + (open ? L("افتح النشرة والفيلم", "Open the leaflet and the film") : A.lockNote(id)) + "</span></a>"; }).join("") + "</div>" +
           (s.hooks && s.hooks.length ? '<ul class="hooks">' + s.hooks.map(function (h) { var d = A.parseDate(h.d); return "<li><b>" + (h.approx ? L("نحو ", "About ") : "") + A.fmtDay(d) + "</b><span>" + T(h.t) + (h.approx ? ' <i class="small">' + L("(موعد متوقع)", "(expected date)") + "</i>" : "") + (h.recap ? ' <i class="small">' + L("(تذكير بحملة سابقة ما زالت مفتوحة)", "(a reminder of an earlier campaign that is still open)") + "</i>" : "") + "</span></li>"; }).join("") + "</ul>" : "") +
           '<p class="small muted">' + L("أفلام الطلبة في هذا الموسم: " + (rules.madePerMonth || 10) + " أفلام تُصنع كل شهر، ويُنشر أفضل " + (rules.publishMin || 4) + " إلى " + (rules.publishMax || 6) + " منها.", "Student reels this season: " + (rules.madePerMonth || 10) + " are made each month, and the best " + (rules.publishMin || 4) + " to " + (rules.publishMax || 6) + " are published.") + ' <a href="' + link("teams") + '">' + L("خطة الأفلام", "The reels plan") + "</a></p></section>";
       }).join("") +
@@ -118,7 +120,7 @@
   }
   function takeText(d) {
     var t = [L("خلاصتي من «جرعة وعي»", "My summary from A Dose of Awareness") + (d.cs ? L("، موسم ", ", season: ") + T(d.cs.s.name) : "")];
-    d.two.forEach(function (v) { t.push("• " + T(v.vac) + ": " + T(v.tag) + ". " + T(v.cta) + "."); });
+    d.two.forEach(function (v) { t.push("• " + T(v.vac) + ": " + T(v.tag) + ". " + (v.plain ? T(v.plain) + " " : "") + L("الخطوة: ", "The step: ") + T(v.cta) + "."); });
     d.log.forEach(function (m) { t.push(L("سألت: ", "I asked: ") + m.q + "\n" + m.a); });
     if (d.fb.keep) t.push(L("أهم ما أحمله معي: ", "What I take with me: ") + d.fb.keep);
     if (d.fb.step && d.fb.step !== "none") t.push(L("خطوتي: ", "My step: ") + label(STEP, d.fb.step));
@@ -130,8 +132,8 @@
     var d = takeData(), txt = takeText(d);
     return '<div class="take" id="take"><header><b>' + L("خلاصتك من «جرعة وعي»", "Your summary from A Dose of Awareness") + "</b><span>" + A.fmtDate(A.today()) + "</span></header>" +
       (d.cs ? '<p class="tseason">' + L("موسم ", "Season: ") + T(d.cs.s.name) + "</p>" : "") +
-      d.two.map(function (v) { return '<div class="trow" style="--bg:' + v.bg + ";--deep:" + v.deep + '">' + pict(v.id) + "<div><b>" + T(v.vac) + "</b><span>" + T(v.tag) + "</span><span>" + L("الخطوة: ", "The step: ") + T(v.cta) + "</span></div></div>"; }).join("") +
-      (d.log.length ? '<div class="tsec"><b>' + L("ما سألت عنه د. عمر", "What you asked Dr Omar") + "</b>" + d.log.map(function (m) { return '<p><span class="tq">' + esc(m.q) + "</span>" + esc(m.a) + "</p>"; }).join("") + "</div>" : "") +
+      d.two.map(function (v) { return '<div class="trow" style="--bg:' + v.bg + ";--deep:" + v.deep + '">' + pict(v.id) + "<div><b>" + A.nameHTML(T(v.vac)) + "</b><span>" + T(v.tag) + "</span>" + (v.plain ? "<span>" + esc(T(v.plain)) + "</span>" : "") + "<span>" + L("الخطوة: ", "The step: ") + T(v.cta) + "</span></div></div>"; }).join("") +
+      (d.log.length ? '<div class="tsec"><b>' + L("ما سألت عنه د. عمر", "What you asked Dr Omar") + "</b>" + d.log.map(function (m) { return '<p><span class="tq">' + esc(m.q) + "</span>" + esc(m.a) + "</p>"; }).join("") + (DW.omarRecord && DW.omarRecord.kept() ? '<p class="noprint"><a href="' + link("record") + '">' + L("خلاصة محادثتك كاملة مع مصادرها", "The full summary of your conversation, with its sources") + "</a></p>" : "") + "</div>" : "") +
       (d.fb.keep ? '<div class="tsec"><b>' + L("أهم ما تحمله معك", "What you take with you") + "</b><p>" + esc(d.fb.keep) + "</p></div>" : "") +
       (d.fb.step && d.fb.step !== "none" ? '<div class="tsec"><b>' + L("خطوتك", "Your step") + "</b><p>" + label(STEP, d.fb.step) + "</p></div>" : "") +
       '<footer><span>' + L("المعلومات للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني. كل معلومة في الموقع موثّقة بمصدرها.", "This information is for awareness and does not replace advice from your doctor or pharmacist. Every fact on the site carries its source.") + "</span><span>" + T(C.campaign) + " " + T(C.hashtag) + "</span></footer></div>" +

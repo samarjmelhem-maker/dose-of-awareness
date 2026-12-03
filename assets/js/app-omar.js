@@ -8,7 +8,7 @@
   DW.titles.omar = function () { return L("اسأل د. عمر", "Ask Dr Omar"); };
 
   /* =============================== THE DRAWING =============================== */
-  var SVG = '<svg class="omar-svg" viewBox="0 0 400 440" role="img" aria-label="__LABEL__"><defs><linearGradient id="obg__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9E2FB"/><stop offset="1" stop-color="#52A5E5"/></linearGradient><linearGradient id="osk__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8BB96"/><stop offset=".5" stop-color="#DFAC86"/><stop offset="1" stop-color="#CE956E"/></linearGradient><linearGradient id="oct__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7EEF7"/></linearGradient><linearGradient id="ohr__U__" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B302C"/><stop offset="1" stop-color="#1C1716"/></linearGradient><clipPath id="odc__U__"><circle cx="200" cy="220" r="200"/></clipPath><clipPath id="oel__U__"><path d="M152 168C159 160.5 179 160 186 168C179 174 159 174.5 152 168Z"/></clipPath><clipPath id="oer__U__"><path d="M214 168C221 160 241 160.5 248 168C241 174.5 221 174 214 168Z"/></clipPath><clipPath id="om1__U__"><path d="M182 222C192 227 208 227 218 222C213 235 187 235 182 222Z"/></clipPath><clipPath id="om2__U__"><path d="M184 220.500C193 224 207 224 216 220.500C217 241 183 241 184 220.500Z"/></clipPath></defs><circle cx="200" cy="220" r="200" fill="url(#obg__U__)"/><g clip-path="url(#odc__U__)"><g class="o-body"><path d="M18 440C22 356 74 322 146 304L254 304C326 322 378 356 382 440Z" fill="url(#oct__U__)"/><path d="M158 304L200 384L242 304Z" fill="#B7D6F4"/><path d="M191 340L200 330L209 340L205 356L195 356Z" fill="#16264F"/><path d="M195 356L205 356L211 440L189 440Z" fill="#1C3266"/><path d="M146 304L124 360L164 378L186 440L52 440C56 392 80 338 146 304Z" fill="#FFFFFF"/><path d="M254 304L276 360L236 378L214 440L348 440C344 392 320 338 254 304Z" fill="#EEF3F9"/><path d="M146 304L124 360L164 378L186 440M254 304L276 360L236 378L214 440" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M156 300L176 284L200 332L174 346Z" fill="#DCEBFB"/><path d="M244 300L224 284L200 332L226 346Z" fill="#CBE2F8"/><rect x="238" y="374" width="50" height="28" rx="5" fill="#0B67B2"/><path d="M250 380c4.4 5.2 6.2 8 6.2 11.200a6.2 6.2 0 0 1-12.4 0c0-3.2 1.8-6 6.2-11.200z" fill="#fff"/><rect x="262" y="383" width="20" height="3.6" rx="1.8" fill="#fff"/><rect x="262" y="391" width="13" height="3.6" rx="1.8" fill="#9CCBF0"/><path d="M168 244L168 298C180 322 220 322 232 298L232 244Z" fill="#CE956E"/><path d="M168 262C186 288 214 288 232 262L232 244L168 244Z" fill="#B27650"/></g></g><g class="o-head"><path d="M135 178C124 132 132 86 160 66C196 44 250 52 266 96C274 120 270 152 265 178C266 152 262 130 252 116L148 116C138 130 134 152 135 178Z" fill="#1C1716"/><path d="M138 166C126 162 122 176 126 188C129 198 136 202 141 198Z" fill="#D9A27C"/><path d="M262 166C274 162 278 176 274 188C271 198 264 202 259 198Z" fill="#C0855E"/><path d="M132 174C129 180 130 188 135 192" fill="none" stroke="#B27650" stroke-width="2" stroke-linecap="round"/><path d="M268 174C271 180 270 188 265 192" fill="none" stroke="#A66C48" stroke-width="2" stroke-linecap="round"/><path d="M137 166C135 120 160 92 200 92C240 92 265 120 263 166C263 202 255 230 238 247C226 259 212 265 200 265C188 265 174 259 162 247C145 230 137 202 137 166Z" fill="url(#osk__U__)"/><ellipse cx="186" cy="130" rx="32" ry="10" fill="#F4D2B3" opacity=".4"/><path fill-rule="evenodd" fill="#2A2321" opacity=".88" d="M138 186C141 214 150 237 165 251C177 262 190 266 200 266C210 266 223 262 235 251C250 237 259 214 262 186C260 204 254 220 244 228C238 216 224 207 200 209C176 207 162 216 156 228C146 220 140 204 138 186ZM178 222C185 213 215 213 222 222C219 243 181 243 178 222Z"/><path d="M167 216C178 205 192 205.5 200 209.500C208 205.5 222 205 233 216C222 213.5 210 214 200 217C190 214 178 213.5 167 216Z" fill="#231C1B"/><path d="M137 164C132 136 132 108 146 86C158 62 190 46 224 52C252 58 268 82 268 116C268 134 266 150 263 164C262 150 259 138 254 128C251 118 247 108 240 100C226 104 206 103 190 108C172 113 158 123 150 137C144 147 140 156 137 164Z" fill="url(#ohr__U__)"/><path d="M232 96C208 80 176 84 152 106" fill="none" stroke="#5A4A43" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M240 86C214 64 178 66 154 88" fill="none" stroke="#5A4A43" stroke-width="3.5" stroke-linecap="round" opacity=".4"/><path d="M252 104C248 84 234 70 216 64" fill="none" stroke="#5A4A43" stroke-width="3" stroke-linecap="round" opacity=".35"/><g class="o-brows"><path d="M149 153C159 144 176 143 188 149L187 155.500C176 151 162 151 151 158.500Z" fill="#221C1B"/><path d="M251 153C241 144 224 143 212 149L213 155.500C224 151 238 151 249 158.500Z" fill="#221C1B"/></g><g clip-path="url(#oel__U__)"><rect x="148" y="152" width="42" height="28" fill="#FCFCFC"/><g class="o-iris"><circle cx="169.5" cy="167" r="8.6" fill="#6B4426"/><circle cx="169.5" cy="167" r="3.8" fill="#1B1210"/><circle cx="172.2" cy="164.4" r="1.8" fill="#fff"/></g></g><g clip-path="url(#oer__U__)"><rect x="210" y="152" width="42" height="28" fill="#FCFCFC"/><g class="o-iris"><circle cx="230.5" cy="167" r="8.6" fill="#6B4426"/><circle cx="230.5" cy="167" r="3.8" fill="#1B1210"/><circle cx="233.2" cy="164.4" r="1.8" fill="#fff"/></g></g><g class="o-lids"><path d="M150 168C158 157 180 156.5 188 168C180 176 158 176.5 150 168Z" fill="#DDAA84"/><path d="M212 168C220 156.5 242 157 250 168C242 176.5 220 176 212 168Z" fill="#D29B74"/><path d="M152 169.500C160 173 178 173 186 169.500M214 169.500C222 173 240 173 248 169.5" fill="none" stroke="#221C1B" stroke-width="2.6" stroke-linecap="round"/></g><path d="M150.5 168.500C158 159 179 158.5 187.5 168M212.5 168C221 158.5 242 159 249.5 168.5" fill="none" stroke="#221C1B" stroke-width="3.2" stroke-linecap="round"/><path d="M157 176.500C165 179.5 176 179.5 183 176.500M217 176.500C224 179.5 235 179.5 243 176.5" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M204 172C206 185 211 192 209 198C206 203 196 203 191 199" fill="none" stroke="#B27650" stroke-width="3" stroke-linecap="round"/><g class="o-m o-m1"><path d="M182 222C192 227 208 227 218 222C213 235 187 235 182 222Z" fill="#5A211C"/><g clip-path="url(#om1__U__)"><path d="M180 219L220 219L220 227.500C208 231 192 231 180 227.500Z" fill="#fff"/></g><path d="M180 221.500C192 227 208 227 220 221.5" fill="none" stroke="#7A3B2E" stroke-width="2.4" stroke-linecap="round"/><path d="M190 234C196 236.5 204 236.5 210 234" fill="none" stroke="#C17A66" stroke-width="2.2" stroke-linecap="round"/></g><g class="o-m o-m0"><path d="M183 224C192 229.5 208 229.5 217 224" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/><path d="M191 233C197 235 203 235 209 233" fill="none" stroke="#C17A66" stroke-width="2" stroke-linecap="round"/></g><g class="o-m o-m2"><path d="M184 220.500C193 224 207 224 216 220.500C217 241 183 241 184 220.500Z" fill="#4A1815"/><g clip-path="url(#om2__U__)"><path d="M182 218L218 218L218 225.500C207 228.5 193 228.5 182 225.500Z" fill="#fff"/><ellipse cx="200" cy="239" rx="11" ry="6" fill="#C2665A"/></g><path d="M184 220.500C193 224 207 224 216 220.5" fill="none" stroke="#7A3B2E" stroke-width="2.2" stroke-linecap="round"/></g><g class="o-m o-m3"><ellipse cx="200" cy="227" rx="9.5" ry="8.5" fill="#4A1815"/><path d="M193 222.500C197 224.5 203 224.5 207 222.500L206 220.500C202 219.5 198 219.5 194 220.500Z" fill="#fff"/><ellipse cx="200" cy="227" rx="9.5" ry="8.5" fill="none" stroke="#7A3B2E" stroke-width="2.2"/></g></g></svg>';
+  var SVG = '<svg class="omar-svg" viewBox="0 0 400 440" role="img" aria-label="__LABEL__"><defs><linearGradient id="obg__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9E2FB"/><stop offset="1" stop-color="#52A5E5"/></linearGradient><linearGradient id="osk__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8BB96"/><stop offset=".5" stop-color="#DFAC86"/><stop offset="1" stop-color="#CE956E"/></linearGradient><linearGradient id="oct__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7EEF7"/></linearGradient><linearGradient id="ohr__U__" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B302C"/><stop offset="1" stop-color="#1C1716"/></linearGradient><clipPath id="odc__U__"><circle cx="200" cy="220" r="200"/></clipPath><clipPath id="oel__U__"><path d="M152 168C159 160.5 179 160 186 168C179 174 159 174.5 152 168Z"/></clipPath><clipPath id="oer__U__"><path d="M214 168C221 160 241 160.5 248 168C241 174.5 221 174 214 168Z"/></clipPath><clipPath id="om1__U__"><path d="M182 222C192 227 208 227 218 222C213 235 187 235 182 222Z"/></clipPath><clipPath id="om2__U__"><path d="M184 220.500C193 224 207 224 216 220.500C217 241 183 241 184 220.500Z"/></clipPath></defs><circle cx="200" cy="220" r="200" fill="url(#obg__U__)"/><g clip-path="url(#odc__U__)"><g class="o-body"><path d="M18 440C22 356 74 322 146 304L254 304C326 322 378 356 382 440Z" fill="url(#oct__U__)"/><path d="M158 304L200 384L242 304Z" fill="#B7D6F4"/><path d="M191 340L200 330L209 340L205 356L195 356Z" fill="#16264F"/><path d="M195 356L205 356L211 440L189 440Z" fill="#1C3266"/><path d="M146 304L124 360L164 378L186 440L52 440C56 392 80 338 146 304Z" fill="#FFFFFF"/><path d="M254 304L276 360L236 378L214 440L348 440C344 392 320 338 254 304Z" fill="#EEF3F9"/><path d="M146 304L124 360L164 378L186 440M254 304L276 360L236 378L214 440" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M156 300L176 284L200 332L174 346Z" fill="#DCEBFB"/><path d="M244 300L224 284L200 332L226 346Z" fill="#CBE2F8"/><rect x="238" y="374" width="50" height="28" rx="5" fill="#0B67B2"/><path d="M250 380c4.4 5.2 6.2 8 6.2 11.200a6.2 6.2 0 0 1-12.4 0c0-3.2 1.8-6 6.2-11.200z" fill="#fff"/><rect x="262" y="383" width="20" height="3.6" rx="1.8" fill="#fff"/><rect x="262" y="391" width="13" height="3.6" rx="1.8" fill="#9CCBF0"/><path d="M168 244L168 298C180 322 220 322 232 298L232 244Z" fill="#CE956E"/><path d="M168 262C186 288 214 288 232 262L232 244L168 244Z" fill="#B27650"/></g></g><g class="o-head"><path d="M135 178C124 132 132 86 160 66C196 44 250 52 266 96C274 120 270 152 265 178C266 152 262 130 252 116L148 116C138 130 134 152 135 178Z" fill="#1C1716"/><path d="M138 166C126 162 122 176 126 188C129 198 136 202 141 198Z" fill="#D9A27C"/><path d="M262 166C274 162 278 176 274 188C271 198 264 202 259 198Z" fill="#C0855E"/><path d="M132 174C129 180 130 188 135 192" fill="none" stroke="#B27650" stroke-width="2" stroke-linecap="round"/><path d="M268 174C271 180 270 188 265 192" fill="none" stroke="#A66C48" stroke-width="2" stroke-linecap="round"/><path d="M137 166C135 120 160 92 200 92C240 92 265 120 263 166C263 202 255 230 238 247C226 259 212 265 200 265C188 265 174 259 162 247C145 230 137 202 137 166Z" fill="url(#osk__U__)"/><ellipse cx="186" cy="130" rx="32" ry="10" fill="#F4D2B3" opacity=".4"/><path fill-rule="evenodd" fill="#2A2321" opacity=".88" d="M138 186C141 214 150 237 165 251C177 262 190 266 200 266C210 266 223 262 235 251C250 237 259 214 262 186C260 204 254 220 244 228C238 216 224 207 200 209C176 207 162 216 156 228C146 220 140 204 138 186ZM178 222C185 213 215 213 222 222C219 243 181 243 178 222Z"/><path d="M167 216C178 205 192 205.5 200 209.500C208 205.5 222 205 233 216C222 213.5 210 214 200 217C190 214 178 213.5 167 216Z" fill="#231C1B"/><path d="M137 164C132 136 132 108 146 86C158 62 190 46 224 52C252 58 268 82 268 116C268 134 266 150 263 164C262 150 259 138 254 128C251 118 247 108 240 100C226 104 206 103 190 108C172 113 158 123 150 137C144 147 140 156 137 164Z" fill="url(#ohr__U__)"/><path d="M232 96C208 80 176 84 152 106" fill="none" stroke="#5A4A43" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M240 86C214 64 178 66 154 88" fill="none" stroke="#5A4A43" stroke-width="3.5" stroke-linecap="round" opacity=".4"/><path d="M252 104C248 84 234 70 216 64" fill="none" stroke="#5A4A43" stroke-width="3" stroke-linecap="round" opacity=".35"/><g class="o-brows"><path d="M149 153C159 144 176 143 188 149L187 155.500C176 151 162 151 151 158.500Z" fill="#221C1B"/><path d="M251 153C241 144 224 143 212 149L213 155.500C224 151 238 151 249 158.500Z" fill="#221C1B"/></g><g clip-path="url(#oel__U__)"><rect x="148" y="152" width="42" height="28" fill="#FCFCFC"/><g class="o-iris"><circle cx="169.5" cy="167" r="8.6" fill="#6B4426"/><circle cx="169.5" cy="167" r="3.8" fill="#1B1210"/><circle cx="172.2" cy="164.4" r="1.8" fill="#fff"/></g></g><g clip-path="url(#oer__U__)"><rect x="210" y="152" width="42" height="28" fill="#FCFCFC"/><g class="o-iris"><circle cx="230.5" cy="167" r="8.6" fill="#6B4426"/><circle cx="230.5" cy="167" r="3.8" fill="#1B1210"/><circle cx="233.2" cy="164.4" r="1.8" fill="#fff"/></g></g><g class="o-lids"><path d="M150 168C158 157 180 156.5 188 168C180 176 158 176.5 150 168Z" fill="#DDAA84"/><path d="M212 168C220 156.5 242 157 250 168C242 176.5 220 176 212 168Z" fill="#D29B74"/><path d="M152 169.500C160 173 178 173 186 169.500M214 169.500C222 173 240 173 248 169.5" fill="none" stroke="#221C1B" stroke-width="2.6" stroke-linecap="round"/></g><path d="M150.5 168.500C158 159 179 158.5 187.5 168M212.5 168C221 158.5 242 159 249.5 168.5" fill="none" stroke="#221C1B" stroke-width="3.2" stroke-linecap="round"/><path d="M157 176.500C165 179.5 176 179.5 183 176.500M217 176.500C224 179.5 235 179.5 243 176.5" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M204 172C206 185 211 192 209 198C206 203 196 203 191 199" fill="none" stroke="#B27650" stroke-width="3" stroke-linecap="round"/><g class="o-m o-m1"><path d="M182 222C192 227 208 227 218 222C213 235 187 235 182 222Z" fill="#5A211C"/><g clip-path="url(#om1__U__)"><path d="M180 219L220 219L220 227.500C208 231 192 231 180 227.500Z" fill="#fff"/></g><path d="M180 221.500C192 227 208 227 220 221.5" fill="none" stroke="#7A3B2E" stroke-width="2.4" stroke-linecap="round"/><path d="M190 234C196 236.5 204 236.5 210 234" fill="none" stroke="#C17A66" stroke-width="2.2" stroke-linecap="round"/></g><g class="o-m o-m0"><path d="M183 224C192 229.5 208 229.5 217 224" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/><path d="M191 233C197 235 203 235 209 233" fill="none" stroke="#C17A66" stroke-width="2" stroke-linecap="round"/></g><g class="o-m o-m2"><path d="M184 220.500C193 224 207 224 216 220.500C217 241 183 241 184 220.500Z" fill="#4A1815"/><g clip-path="url(#om2__U__)"><path d="M182 218L218 218L218 225.500C207 228.5 193 228.5 182 225.500Z" fill="#fff"/><ellipse cx="200" cy="239" rx="11" ry="6" fill="#C2665A"/></g><path d="M184 220.500C193 224 207 224 216 220.5" fill="none" stroke="#7A3B2E" stroke-width="2.2" stroke-linecap="round"/></g><g class="o-m o-m3"><ellipse cx="200" cy="227" rx="9.5" ry="8.5" fill="#4A1815"/><path d="M193 222.500C197 224.5 203 224.5 207 222.500L206 220.500C202 219.5 198 219.5 194 220.500Z" fill="#fff"/><ellipse cx="200" cy="227" rx="9.5" ry="8.5" fill="none" stroke="#7A3B2E" stroke-width="2.2"/></g></g><g clip-path="url(#odc__U__)" class="o-hands"><g class="o-hand o-hand-e"><g transform="translate(84 348) rotate(-30)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-w"><g transform="translate(326 336) rotate(9)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-p"><g transform="translate(326 340) rotate(5)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-25 -2Q-29 -28 -24.5 -50L24 -50Q28.5 -28 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-112" width="12" height="70" rx="6" fill="#E4B48F"/><rect x="-11.5" y="-62" width="36.5" height="24" rx="10" fill="#D9A27C"/><path d="M0.5 -60L0.5 -42M12.5 -60L12.5 -42" stroke="#B27650" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><rect x="-20" y="-41" width="34" height="13" rx="6.5" transform="rotate(-10 -3 -34)" fill="#E1B08A" stroke="#C99670" stroke-width="1"/></g></g></g></svg>';
   DW.omarSVG = function (uid) { return SVG.split("__U__").join(uid).replace("__LABEL__", esc(T(CO.name) + L("، ", ", ") + T(CO.role))); };
   /* A real photograph or two looping videos replace the drawing when their files exist (see config.js). */
   DW.omarFigure = function (uid) {
@@ -45,10 +45,10 @@
   function index() {
     if (IX) return IX;
     var bare = function (k) { k = norm(k); return k.indexOf(" ") < 0 && k.indexOf("ال") === 0 && k.length > 4 ? k.slice(2) : k; };
-    IX = { topics: {}, intents: [], personal: O.personal.map(bare), rumours: [], stop: {}, heard: (O.heard || []).map(function (h) { return { id: h.id, k: h.k.map(bare) }; }), hearsay: (O.hearsay || []).map(bare), other: (O.other || []).map(norm), voc: {} };
+    IX = { topics: {}, intents: [], personal: O.personal.map(bare), rumours: [], stop: {}, heard: (O.heard || []).map(function (h) { return { id: h.id, k: h.k.map(bare) }; }), hearsay: (O.hearsay || []).map(bare), other: (O.other || []).map(norm), people: (O.people || []).map(norm), voc: {}, gloss: (O.glossary || []).map(function (g) { return { g: g, k: g.w.map(norm) }; }) };
     Object.keys(O.topics).forEach(function (v) { IX.topics[v] = O.topics[v].map(bare); });
     O.intents.forEach(function (i) { IX.intents.push([i[0], i[1].map(bare)]); });
-    var general = ["مطعوم", "لقاح", "تطعيم", "مطاعيم", "هذا", "هذه", "الذي", "التي", "vaccine", "vaccines", "that", "this", "with", "from", "have", "does"];
+    var general = ["مطعوم", "لقاح", "لقاحات", "تطعيم", "تطعيمه", "مطاعيم", "طعم", "طعوم", "ابره", "حقنه", "هذا", "هذه", "الذي", "التي", "vaccine", "vaccines", "vaccination", "shot", "jab", "that", "this", "with", "from", "have", "does"];
     general.forEach(function (w) { IX.stop[norm(w)] = 1; });
     Object.keys(IX.topics).forEach(function (v) { IX.topics[v].forEach(function (k) { k.split(" ").forEach(function (w) { IX.stop[w] = 1; }); }); });
     var byV = {};
@@ -66,9 +66,9 @@
     /* Every word Dr Omar has met: the leaflets, the rumours, the season texts and his own word lists. A question full of other words is about something else. */
     var learn = function (x) {
       if (typeof x === "string") Object.keys(tokset(norm(x), true)).forEach(function (t) { IX.voc[t] = 1; });
-      else if (x && typeof x === "object") Object.keys(x).forEach(function (k) { if (k !== "u" && k !== "s" && k !== "src") learn(x[k]); });
+      else if (x && typeof x === "object") Object.keys(x).forEach(function (k) { if (k !== "u" && k !== "s" && k !== "src" && k !== "re") learn(x[k]); });
     };
-    [DW.vaccines, DW.myths, DW.truths, DW.cases, DW.seasons, O.topics, O.intents, O.personal, O.heard, O.hearsay, O.other, O.filler, O.rumours, O.starters, O.me, general].forEach(learn);
+    [DW.vaccines, DW.myths, DW.truths, DW.cases, DW.seasons, O.topics, O.intents, O.personal, O.heard, O.hearsay, O.other, O.people, O.filler, O.rumours, O.starters, O.me, O.glossary, O.say, general].forEach(learn);
     return IX;
   }
   /* How many words of the question are new to him. Numbers always count as known. */
@@ -87,7 +87,15 @@
     if (/\d{1,2}\s*(?:شهر|اشهر|شهور|months?)|شهرين|(?:عمر\S*)\s+(?:شهر|سنه|سنتين)(?:\s|$)/.test(text)) f.parent = true;
     return f;
   }
-  function refers(text, toks) { return /(?:^| )(?:هو|هي|هاد|هاي|هذا|هذه|it|this|that|one)(?: |$)/.test(text) || ["مطعوم", "لقاح", "تطعيم", "ابره", "حقنه", "جرعه", "vaccine", "shot", "jab", "dose"].some(function (k) { return toks[k]; }); }
+  function refers(text, toks) { return /(?:^| )(?:هو|هي|هاد|هاي|هذا|هذه|it|this|that|one)(?: |$)/.test(text) || ["مطعوم", "لقاح", "تطعيم", "طعم", "ابره", "حقنه", "جرعه", "vaccine", "shot", "jab", "dose"].some(function (k) { return toks[k]; }); }
+  /* Two spellings of one word: a letter added, dropped or changed, as speech recognition and quick typing often do. */
+  function near(a, b) {
+    var la = a.length, lb = b.length, max = Math.max(la, lb) >= 8 ? 2 : 1, i, j, prev, cur, tmp;
+    if (Math.abs(la - lb) > max || Math.min(la, lb) < 5) return false;
+    prev = []; for (j = 0; j <= lb; j++) prev[j] = j;
+    for (i = 1; i <= la; i++) { cur = [i]; for (j = 1; j <= lb; j++) { tmp = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); cur[j] = tmp; } prev = cur; }
+    return prev[lb] <= max;
+  }
   function flagsOf(ctx) { var o = {}, any = false; [ctx.me, ctx.heard].forEach(function (src) { Object.keys(src || {}).forEach(function (k) { if (src[k]) { o[k] = true; any = true; } }); }); return any ? o : null; }
   function findTopics(text, toks) {
     var ix = index(), found = [], liver = false, kb = "كبدي?(?: (?:ال)?(?:وبايي|فيروسي))? ";
@@ -95,40 +103,70 @@
     else if (new RegExp(kb + "(ب|بي|باء|b)(?: |$)").test(text) || /hepatitis b(?: |$)/.test(text)) found.push("hepb");
     else if (/كبد|hepatitis|liver/.test(text)) liver = true;
     A.VIDS.forEach(function (v) { if (found.indexOf(v) < 0 && (ix.topics[v] || []).some(function (k) { return hit(text, toks, k); })) found.push(v); });
+    /* no vaccine named outright: a word he does not know may be a vaccine's name misheard or mistyped */
+    if (!found.length && !liver) {
+      var odd = Object.keys(toks).filter(function (t) { return t.length >= 5 && !ix.voc[t]; });
+      if (odd.length) A.VIDS.forEach(function (v) { if (found.indexOf(v) < 0 && (ix.topics[v] || []).some(function (k) { return k.indexOf(" ") < 0 && odd.some(function (t) { return near(t, k); }); })) found.push(v); });
+    }
     return { list: found, liver: liver && !found.some(function (v) { return v === "hepa" || v === "hepb"; }) };
   }
   function findIntent(text, toks) {
-    var ix = index(), best = null, n = 0, what = 0;
+    var ix = index(), best = null, n = 0, what = 0, base = tokset(text);
+    /* a few short words must be the word itself: "الم" (pain) is not "المي" (water) */
+    var has = function (k) { return (O.exact || []).indexOf(k) >= 0 ? !!base[k] : hit(text, toks, k); };
     ix.intents.forEach(function (i) {
-      var c = 0; i[1].forEach(function (k) { if (hit(text, toks, k)) c += k.split(" ").length; });
+      /* two forms of one word (خايف، خايفة) count once */
+      var c = 0, seen = {}; i[1].forEach(function (k) {
+        if (!has(k)) return;
+        if (k.indexOf(" ") < 0) { var s = k.replace(/^(.{3,}?)(ها|هم|كم|نا|ين|ات|ه|ي|ك)$/, "$1"); if (seen[s]) return; seen[s] = 1; }
+        c += k.split(" ").length;
+      });
       if (i[0] === "what") { what = c; return; }
       if (c > n) { n = c; best = i[0]; }
     });
     return best || (what ? "what" : null);
   }
   function findRumour(text, base, wide, v, hearsay) {
-    var ix = index(), ok = function (m) { return (m.v === "all" || A.isOpen(m.v)) && (!v || m.v === v || m.v === "all"); }, i, r, best = null, bs = 0;
-    for (i = 0; i < ix.rumours.length; i++) { r = ix.rumours[i]; if (ok(r.m) && r.k.some(function (k) { return hit(text, wide, k); })) return { m: r.m, strong: true }; }
+    var ix = index(), ok = function (m) { return (m.v === "all" || A.isOpen(m.v)) && (!v || m.v === v || m.v === "all"); }, i, r, best = null, bs = 0, shut = "";
+    for (i = 0; i < ix.rumours.length; i++) {
+      r = ix.rumours[i]; if (!r.k.some(function (k) { return hit(text, wide, k); })) continue;
+      if (ok(r.m)) return { m: r.m, strong: true };
+      if (!v && r.m.v !== "all" && !A.isOpen(r.m.v)) shut = shut || r.m.v;   /* a rumour about a vaccine whose season has not opened */
+    }
     ix.claims.forEach(function (c) {
       if (!ok(c.m) || c.n < 2) return;
       var n = 0; c.words.forEach(function (forms) { if (forms.some(function (t) { return base[t]; })) n++; });
       if ((n >= 3 || (n >= 2 && (hearsay || n / c.n >= 0.75))) && n > bs) { bs = n; best = c.m; }
     });
-    return best ? { m: best, strong: false } : null;
+    return best ? { m: best, strong: false } : shut ? { shut: shut } : null;
   }
 
-  /* =============================== ANSWERING =============================== */
-  var VINT = ["who", "dose", "where", "safety", "preg", "after", "what", "together"];
+  /* =============================== ANSWERING ===============================
+     An answer is a row of short parts. Each part is one reviewed line with a name of its own (flu.who.2, myth.flu.0, say.safety),
+     so that the same line can be shown, read aloud from its recording, kept in the visitor's summary and traced to its source. */
+  var VINT = ["who", "dose", "where", "safety", "preg", "after", "what", "together"], CAP = 3;
+  var FIELD = { who: "who", dose: "dose", where: "jordan", safety: "safety" };
   function say(k, map) { var t = T(O.say[k]); Object.keys(map || {}).forEach(function (x) { t = t.split("{" + x + "}").join(map[x]); }); return t; }
-  function nm(v) { return L(T(v.vac), A.lc(T(v.vac))); }
-  function pick(v, re) {
-    var out = []; ["safety", "who", "dose", "jordan"].forEach(function (k) { T(v[k]).forEach(function (t) { if (re.test(t) && out.indexOf(t) < 0) out.push(t); }); });
-    return out;
-  }
+  /* The vaccine and the disease as he says them: without the English in brackets. */
+  function nm(v) { var t = A.short(T(v.vac)); return L(t, A.lc(t)); }
+  function dn(v) { return A.short(T(v.name)); }
+  function stop(t) { t = String(t == null ? "" : t).replace(/\s+/g, " ").trim(); return !t || /[.!?:؟،]$/.test(t) ? t : t + "."; }
+  /* What is read aloud: Arabic drops the English in brackets, and every line ends in a stop. */
+  function spoken(t) { return stop(A.short(t)); }
+  function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
+  function mythsOf(v) { return DW.myths.filter(function (m) { return m.v === v; }); }
+  function part(k, id, t, x) { var p = { k: k, id: id, t: t }, n; for (n in x || {}) p[n] = x[n]; return p; }
+  function sp(key, map, id, k) { return part(k || "p", id || "say." + key, say(key, map)); }
+  function lead(key) { return sp(key, null, null, "lead"); }
+  function lineOf(v, f, i, x) { return part("li", v.id + "." + f + "." + i, T(v[f])[i], x); }
+  function stepOf(v) { return part("p", v.id + ".step", say("step") + " " + stop(T(v.cta))); }
+  function plainOf(v) { return part("plain", v.id + ".plain", T(v.plain), { v: v.id, s: dn(v) + ": " + T(v.plain) }); }
+  function pick(v, re) { var out = []; ["safety", "who", "dose", "jordan"].forEach(function (f) { T(v[f]).forEach(function (t, i) { if (re.test(t)) out.push({ f: f, i: i }); }); }); return out; }
   function season2() { var cs = A.currentSeason(); return cs ? cs.vaccines.map(A.vac) : []; }
-  function chipsFor(v, not) {
-    var q = { who: O.starters[0], dose: O.starters[1], where: O.starters[2], safety: O.starters[3], after: O.starters[4] };
-    return Object.keys(q).filter(function (k) { return k !== not; }).slice(0, 4).map(function (k) { return { t: T(q[k]).split("{v}").join(nm(v)), q: T(q[k]).split("{v}").join(nm(v)), v: v.id, i: k }; });
+  function chipsFor(v, not, next) {
+    var q = { who: O.starters[0], dose: O.starters[1], where: O.starters[2], safety: O.starters[3], after: O.starters[4] }, out = next ? [{ t: T(O.label.more), more: 1 }] : [];
+    Object.keys(q).filter(function (k) { return k !== not; }).slice(0, next ? 3 : 4).forEach(function (k) { out.push({ t: T(q[k]).split("{v}").join(nm(v)), v: v.id, i: k }); });
+    return out;
   }
   function startChips() {
     var two = season2(), out = [];
@@ -138,199 +176,508 @@
   }
   function vaccineChips(intent) {
     var cs = A.currentSeason(), open = A.openVids(), first = cs ? cs.vaccines : [];
-    return first.concat(open.filter(function (x) { return first.indexOf(x) < 0; })).map(function (id) { return { t: T(A.vac(id).name), v: id, i: intent || "what" }; });
+    return first.concat(open.filter(function (x) { return first.indexOf(x) < 0; })).map(function (id) { return { t: dn(A.vac(id)), v: id, i: intent || "what" }; });
   }
-  function ans(o) { o.blocks = o.blocks || []; o.chips = o.chips || []; o.refs = o.refs || []; o.crefs = o.crefs || []; return o; }
+  function ans(o) { o.parts = o.parts || []; o.chips = o.chips || []; o.refs = o.refs || []; o.crefs = o.crefs || []; return o; }
 
+  /* The lines of one leaflet section, those that match the person first. */
+  function order(v, f, me) {
+    var items = T(v[f]), mine = [];
+    if (f === "who" && me) (O.me || []).forEach(function (m) { if (me[m.id]) { var re = new RegExp(m.re, "i"); items.forEach(function (t, i) { if (re.test(t) && mine.indexOf(i) < 0) mine.push(i); }); } });
+    return { idx: mine.concat(items.map(function (t, i) { return i; }).filter(function (i) { return mine.indexOf(i) < 0; })), mine: mine.length };
+  }
+  /* An answer stays short: three lines at a time, and the rest when asked. */
+  function listInto(a, v, f, o, at) {
+    var end = Math.min(o.idx.length, at + CAP), i;
+    for (i = at; i < end; i++) {
+      if (i === at && i < o.mine) a.parts.push(part("p", "say.mine", say("mine"), { hide: true }));
+      if (i === o.mine && i > at) a.parts.push(part("p", "say.moreLead", say("moreLead"), { hide: true }));
+      a.parts.push(lineOf(v, f, o.idx[i], i < o.mine ? { mine: true } : null));
+    }
+    a.refs = (v[f + "Src"] || []).slice();
+    a.next = end < o.idx.length ? { v: v.id, i: a.intent, f: f, idx: o.idx, at: end, mine: o.mine } : null;
+  }
   function build(v, intent, me) {
-    var a = ans({ id: v.id + "." + intent, v: v.id, intent: intent, ok: true, page: v.id, chips: chipsFor(v, intent) }), items, mine = [];
-    if (intent === "who") {
-      items = T(v.who).slice();
-      (O.me || []).forEach(function (m) { if (me && me[m.id]) { var re = new RegExp(m.re, "i"); items.forEach(function (t) { if (re.test(t) && mine.indexOf(t) < 0) mine.push(t); }); } });
-      a.lead = say("who"); a.blocks.push({ ul: items, mine: mine }); a.blocks.push({ p: say("step") + " " + T(v.cta) + "." }); a.refs = v.whoSrc;
-    } else if (intent === "dose") { a.lead = say("dose"); a.blocks.push({ ul: T(v.dose).slice(0, 4) }); a.refs = v.doseSrc; }
-    else if (intent === "where") { a.lead = say("where"); a.blocks.push({ ul: T(v.jordan).slice(0, 3) }); a.refs = v.jordanSrc; }
-    else if (intent === "safety") { a.lead = say("safety"); a.blocks.push({ ul: T(v.safety).slice(0, 3) }); a.refs = v.safetySrc; }
-    else if (intent === "preg") {
-      var pre = /حمل|حامل|حوامل|pregnan/i, grp = T(v.who).filter(function (t) { return pre.test(t); });
-      items = pick(v, pre).filter(function (t) { return grp.indexOf(t) < 0; });
-      if (grp.length) items.push(say("priority") + " " + grp[0] + ".");
-      DW.myths.forEach(function (m) { if (m.v === v.id && /حمل|حامل|حوامل|pregnan/i.test(T(m.claim)) && items.indexOf(T(m.fact)) < 0) items.push(T(m.fact)); });
-      a.lead = say("preg"); if (items.length) a.blocks.push({ ul: items.slice(0, 3) }); else { a.blocks.push({ p: say("noPreg") }); a.ok = false; }
-      a.refs = v.safetySrc.concat(v.whoSrc).filter(function (x, i, arr) { return arr.indexOf(x) === i; }).slice(0, 3);
+    var a = ans({ id: v.id + "." + intent, v: v.id, intent: intent, ok: true, page: v.id }), f = FIELD[intent], hits, grp = [], pre = /حمل|حامل|حوامل|pregnan/i;
+    if (f) {
+      a.parts.push(lead(intent)); listInto(a, v, f, order(v, f, me), 0);
+      if (intent === "who") a.parts.push(stepOf(v));
+    } else if (intent === "preg") {
+      T(v.who).forEach(function (t, i) { if (pre.test(t)) grp.push(i); });
+      hits = pick(v, pre).filter(function (h) { return h.f !== "who"; });
+      a.parts.push(lead("preg"));
+      hits.slice(0, 2).forEach(function (h) { a.parts.push(lineOf(v, h.f, h.i)); });
+      if (grp.length) { a.parts.push(sp("priority")); a.parts.push(lineOf(v, "who", grp[0])); }
+      a.refs = v.safetySrc.concat(v.whoSrc);
+      mythsOf(v.id).forEach(function (m, i) { if (pre.test(T(m.claim)) && a.parts.length < 5) { a.parts.push(part("li", "myth." + v.id + "." + i, T(m.fact))); a.refs.unshift(m.s); } });
+      if (a.parts.length < 2) { a.parts.push(sp("noPreg")); a.ok = false; a.refs = []; }
+      a.refs = uniq(a.refs).slice(0, 3);
     } else if (intent === "after") {
-      items = pick(v, /الأعراض الشائعة|Common effects/i);
-      a.lead = say("after"); a.blocks.push({ ul: items.length ? items : T(v.safety).slice(0, 2) }); a.blocks.push({ p: say("redflags") }); a.refs = v.safetySrc;
-    } else if (intent === "together") { return together(v, A.seasonOf(v.id)); }
-    else { a.id = v.id + ".what"; a.intent = "what"; a.lead = say("what"); a.blocks.push({ p: T(v.intro) }); a.blocks.push({ p: say("step") + " " + T(v.cta) + "." }); a.refs = v.src.slice(0, 2); a.chips = chipsFor(v, "what"); }
+      hits = pick(v, /الأعراض الشائعة|Common effects/i).filter(function (h) { return h.f === "safety"; });
+      a.parts.push(lead("after"));
+      (hits.length ? hits.slice(0, 2) : [{ f: "safety", i: 0 }, { f: "safety", i: 1 }]).forEach(function (h) { if (T(v[h.f])[h.i]) a.parts.push(lineOf(v, h.f, h.i)); });
+      a.parts.push(sp("redflags")); a.refs = v.safetySrc.slice();
+    } else if (intent === "together") return together(v, A.seasonOf(v.id));
+    else {
+      a.id = v.id + ".what"; a.intent = "what";
+      a.parts.push(lead("what")); a.parts.push(plainOf(v)); a.parts.push(part("p", v.id + ".tag", stop(T(v.tag)))); a.parts.push(stepOf(v));
+      a.refs = v.src.slice(0, 2); a.next = { v: v.id, i: "what", f: "intro" };
+    }
+    a.chips = chipsFor(v, a.intent, a.next);
+    return a;
+  }
+  /* "Tell me more": the next lines of the section that was being read. */
+  function moreAnswer(ctx) {
+    var m = ctx.more, v = m && A.isOpen(m.v) ? A.vac(m.v) : null, a;
+    if (!v) return null;
+    a = ans({ id: v.id + "." + m.i + ".more", v: v.id, intent: m.i, ok: true, page: v.id, cont: true, parts: [lead("moreLead")] });
+    if (m.f === "intro") { a.parts.push(part("p", v.id + ".intro", T(v.intro))); a.refs = v.src.slice(0, 2); }
+    else listInto(a, v, m.f, { idx: m.idx, mine: m.mine }, m.at);
+    a.chips = chipsFor(v, m.i, a.next);
     return a;
   }
 
-  /* Two vaccines at one visit: the reviewed statements that say so, the ones naming this vaccine first. */
+  /* Two vaccines at one visit: the reviewed statement that says so, the one naming this vaccine first. */
   function together(v, season) {
-    var re = /الزيارة نفسها|الجلسة نفسها|زيارة واحدة|same visit|same session|single visit|one visit/i, lines = [], refs = [], cs = season || A.currentSeason(), pair = cs ? cs.vaccines : [];
-    var about = function (t) { return v ? t.v === v.id || T(t.q).indexOf(T(v.vac)) >= 0 || T(t.q).indexOf(A.lc(T(v.vac))) >= 0 : pair.indexOf(t.v) >= 0; };
-    DW.truths.forEach(function (t) { if (re.test(T(t.q)) && about(t) && (season || A.isOpen(t.v)) && lines.length < 1) { lines.push(T(t.q)); refs.push(t.s); } });
-    if (v && !lines.length) pick(v, re).slice(0, 1).forEach(function (t) { lines.push(t); });
-    lines.push(say("together"));
-    return ans({ id: v ? v.id + ".together" : "together." + (cs ? cs.id : "all"), v: v ? v.id : null, intent: "together", ok: true, page: v ? v.id : null, lead: say("yes"), blocks: [{ ul: lines.filter(function (t, i) { return lines.indexOf(t) === i; }) }], refs: refs.concat(v ? v.doseSrc.concat(v.safetySrc) : ["jhu-pcv", "moh-pcv-25"]).filter(function (x, i, arr) { return arr.indexOf(x) === i; }).slice(0, 3), chips: v ? chipsFor(v, "") : startChips() });
+    var re = /الزيارة نفسها|الجلسة نفسها|زيارة واحدة|same visit|same session|single visit|one visit/i, cs = season || A.currentSeason(), pair = cs ? cs.vaccines : [], hit = null, a;
+    var about = function (t) { return v ? t.v === v.id || T(t.q).indexOf(A.short(T(v.vac))) >= 0 || T(t.q).indexOf(nm(v)) >= 0 : pair.indexOf(t.v) >= 0; };
+    DW.truths.forEach(function (t, i) { if (!hit && re.test(T(t.q)) && about(t) && (season || A.isOpen(t.v))) hit = { t: t, i: i }; });
+    a = ans({ id: v ? v.id + ".together" : "together." + (cs ? cs.id : "all"), v: v ? v.id : null, intent: "together", ok: true, page: v ? v.id : null, parts: [lead("yes")] });
+    if (hit) { a.parts.push(part("li", "truth." + hit.i, T(hit.t.q))); a.refs.push(hit.t.s); }
+    else if (v) pick(v, re).slice(0, 1).forEach(function (h) { a.parts.push(lineOf(v, h.f, h.i)); });
+    a.parts.push(sp("together"));
+    a.refs = uniq(a.refs.concat(v ? v.doseSrc.concat(v.safetySrc) : ["jhu-pcv", "moh-pcv-25"])).slice(0, 3);
+    a.chips = v ? chipsFor(v, "") : startChips();
+    return a;
   }
   /* "Which vaccines does this person need?": the lines of each open leaflet that match what was said about the person. */
   function needAnswer(ctx, said) {
-    var f = flagsOf({ me: ctx.me, heard: said }), cs = A.currentSeason(), first = cs ? cs.vaccines : [], ids = first.concat(A.openVids().filter(function (x) { return first.indexOf(x) < 0; })), a, refs = [], found = 0;
-    if (!f) { ctx.pending = "need"; return ans({ id: "need.ask", intent: "need", blocks: [{ p: say("needAsk") }], chips: (O.me || []).map(function (m) { return { t: T(m.label) }; }) }); }
+    var f = flagsOf({ me: ctx.me, heard: said }), cs = A.currentSeason(), first = cs ? cs.vaccines : [], ids = first.concat(A.openVids().filter(function (x) { return first.indexOf(x) < 0; })), a, refs = [], found = 0, extra = 0;
+    if (!f) { ctx.pending = "need"; return ans({ id: "need.ask", intent: "need", parts: [sp("needAsk")], chips: (O.me || []).map(function (m) { return { t: T(m.label) }; }) }); }
     ctx.pending = null;
-    a = ans({ id: "need", intent: "need", ok: true, page: "checker", lead: say("need") });
+    a = ans({ id: "need", intent: "need", ok: true, page: "checker", parts: [lead("need")] });
     ids.forEach(function (id) {
-      var v = A.vac(id), lines = [];
-      (O.me || []).forEach(function (m) { if (f[m.id]) { var re = new RegExp(m.re, "i"); T(v.who).forEach(function (t) { if (re.test(t) && lines.indexOf(t) < 0) lines.push(t); }); } });
-      if (!lines.length || found >= 4) return;
-      found++; a.blocks.push({ p: T(v.vac) + ":", b: true }); a.blocks.push({ ul: lines.slice(0, 3) }); v.whoSrc.forEach(function (x) { if (refs.indexOf(x) < 0) refs.push(x); });
-      a.chips.push({ t: T(O.starters[2]).split("{v}").join(nm(v)) + " " + L("(", "(") + T(v.name) + ")", v: id, i: "where" });
+      var v = A.vac(id), o = order(v, "who", f);
+      if (!o.mine) return;
+      if (found >= 3) { extra++; return; }
+      found++; a.parts.push(part("h", id + ".name", T(v.vac), { v: id }));
+      o.idx.slice(0, Math.min(o.mine, 2)).forEach(function (i) { a.parts.push(lineOf(v, "who", i)); });
+      v.whoSrc.forEach(function (x) { if (refs.indexOf(x) < 0) refs.push(x); });
+      a.chips.push({ t: T(O.starters[2]) + " (" + dn(v) + ")", v: id, i: "where" });
     });
-    if (f.travel && !A.isOpen("mening")) { a.blocks.push({ p: say("lockedMening") }); if (refs.indexOf("ksa-1447") < 0) refs.push("ksa-1447"); found++; }
-    if (!found) { a.lead = ""; a.ok = false; a.blocks.push({ p: say("needNone") }); a.chips = startChips(); return a; }
-    a.blocks.push({ p: say("needEnd") }); a.refs = refs.slice(0, 4);
+    if (f.travel && !A.isOpen("mening")) { a.parts.push(sp("lockedMening")); if (refs.indexOf("ksa-1447") < 0) refs.push("ksa-1447"); found++; }
+    if (!found) { a.parts = [sp("needNone")]; a.ok = false; a.chips = startChips(); return a; }
+    if (extra) a.parts.push(sp("needMore"));
+    a.parts.push(sp("needEnd")); a.refs = refs.slice(0, 4);
     return a;
   }
-  function rumourChips(v) { return DW.myths.filter(function (m) { return v ? m.v === v : m.v === "all"; }).slice(0, 4).map(function (m) { return { t: T(m.claim) }; }); }
+  function mythAnswer(m) {
+    var i = mythsOf(m.v).indexOf(m), a = ans({ id: "myth." + m.v + "." + i, v: m.v === "all" ? null : m.v, intent: "myth", ok: true, page: "myths", parts: [lead("myth"), part("p", "myth." + m.v + "." + i, T(m.fact))], refs: [m.s] });
+    a.chips = m.v !== "all" && A.isOpen(m.v) ? chipsFor(A.vac(m.v), "") : startChips();
+    return a;
+  }
+  function rumourChips(v) { return mythsOf(v || "all").slice(0, 4).map(function (m) { return { t: T(m.claim) }; }); }
+  /* A word from the leaflets, said simply. */
+  function findTerm(text, toks, ctx) {
+    var hits = index().gloss.filter(function (x) { return anyHit(text, toks, x.k) && (!x.g.v || x.g.v.some(A.isOpen)); });
+    var mine = hits.filter(function (x) { return x.g.v && ctx.v && x.g.v.indexOf(ctx.v) >= 0; })[0];
+    return hits.length ? (mine || hits[0]).g : null;
+  }
+  function glossAnswer(g, ctx) {
+    ctx.gl = ctx.gl || {}; ctx.gl[g.k] = 1;
+    return ans({ id: "gl." + g.k, intent: "term", ok: true, parts: [part("p", "gl." + g.k, T(g.d))], refs: (g.s || []).slice(), chips: ctx.v && A.isOpen(ctx.v) ? chipsFor(A.vac(ctx.v), ctx.last || "") : startChips() });
+  }
+  /* "Where is this from?": the sources of the last answer, each by name with its full reference. */
+  function sourceAnswer(refs, key) {
+    var ids = A.srcList(refs || []), a;
+    if (!ids.length) return ans({ id: "sources", intent: "source", ok: true, page: "about", nosrc: true, parts: [sp("sourcesAll")], chips: startChips() });
+    a = ans({ id: "sources.last", intent: "source", ok: true, nosrc: true, parts: [lead(key || "sourcesLast")], refs: ids, chips: startChips() });
+    ids.slice(0, 6).forEach(function (id) { var n = A.srcName(id); a.parts.push(part("li", srcKey(n), say("src", { n: n }), { cite: id })); });
+    return a;
+  }
+  function srcKey(name) { return "src." + fingerprint(name); }
+  function srcPart(a) {
+    var ids = a.nosrc ? [] : A.srcList((a.refs || []).concat(a.crefs || [])), n = ids.length ? A.srcName(ids[0]) : "";
+    return n ? { k: "src", id: srcKey(n), t: say("src", { n: n }) } : null;
+  }
+  /* Up to two words of the answer explained in plain terms, each once in a conversation. */
+  function notesFor(a, ctx) {
+    var out = [], text;
+    if (!a.ok || a.intent === "term" || a.intent === "greet" || a.intent === "source") return out;
+    text = a.parts.filter(function (p) { return !p.hide; }).map(function (p) { return p.t; }).join(" ").replace(/[ً-ْٰ]/g, "");
+    (O.glossary || []).forEach(function (g) {
+      if (out.length >= 2 || ctx.gl[g.k] || (g.v && g.v.indexOf(a.v) < 0) || (g.not && g.not.indexOf(a.v) >= 0)) return;
+      if (new RegExp(g.re, "i").test(text)) { ctx.gl[g.k] = 1; out.push(g.k); }
+    });
+    return out;
+  }
+  /* What every answer goes through before it is shown: the plain line the first time a vaccine comes up, the plain words, and what "more" and "your source?" will mean next. */
+  function present(a, ctx) {
+    ctx.seen = ctx.seen || {}; ctx.gl = ctx.gl || {};
+    var v = a.v && a.ok && VINT.indexOf(a.intent) >= 0 ? A.vac(a.v) : null;
+    if (v) {
+      if (!ctx.seen[v.id] && a.intent !== "what" && !a.cont) a.parts.splice(a.parts[0] && a.parts[0].k === "pre" ? 1 : 0, 0, plainOf(v));
+      ctx.seen[v.id] = 1;
+    }
+    if (a.intent !== "source" && a.intent !== "term") ctx.more = a.next || null;
+    if (a.ok && a.intent !== "source" && (a.refs.length || a.crefs.length)) ctx.refs = a.refs.concat(a.crefs);
+    a.notes = notesFor(a, ctx);
+    return a;
+  }
 
-  /* The one entry point. q: the question as heard or typed. ctx: what the conversation already holds ({ v, pending, last, me, heard }). */
-  DW.omarAsk = function (q, ctx) {
-    ctx = ctx || {};
+  /* The one entry point. q: the question as heard or typed. ctx: what the conversation already holds ({ v, pending, last, me, heard, more, refs, seen, gl }). */
+  DW.omarAsk = function (q, ctx) { ctx = ctx || {}; var a = think(q, ctx); return a ? present(a, ctx) : null; };
+  /* A question that came from a button: the vaccine and the point are already known. */
+  DW.omarBuild = function (id, intent, ctx) {
+    ctx = ctx || {}; var a;
+    if (intent === "more") a = moreAnswer(ctx) || ans({ id: "more.none", intent: "more", parts: [sp("noMore")], chips: startChips() });
+    else { ctx.v = id; ctx.pending = null; a = build(A.vac(id), intent || "what", flagsOf(ctx) || {}); ctx.last = a.intent; }
+    return present(a, ctx);
+  };
+  function think(q, ctx) {
     var text = norm(q), base = tokset(text), toks = tokset(text, true); if (!text) return null;
-    var ix = index(), intent = findIntent(text, toks), tp = findTopics(text, toks), v, a, m, q2, cs = A.currentSeason(), named, odd, said = infer(text, toks);
-    if (intent === "emergency") return ans({ id: "emergency", intent: "emergency", ok: true, urgent: true, blocks: [{ p: say("emergency") }] });
-    if (Object.keys(said).length) ctx.heard = said;   /* the person described most recently */
-    var personal = anyHit(text, toks, ix.personal), hearsay = anyHit(text, toks, ix.hearsay);
+    var ix = index(), intent = findIntent(text, toks), tp = findTopics(text, toks), v, a, m, q2, cs = A.currentSeason(), named, odd, said = infer(text, toks), g, any = Object.keys(said).length > 0;
+    if (intent === "emergency") return ans({ id: "emergency", intent: "emergency", ok: true, urgent: true, parts: [sp("emergency")] });
+    if (any || anyHit(text, toks, ix.people)) ctx.heard = said;   /* the person described most recently; naming someone else starts again */
+    var personal = anyHit(text, toks, ix.personal), hearsay = anyHit(text, toks, ix.hearsay), bare = !tp.list.length && !tp.liver;
+    if (intent === "end" && bare) return ans({ id: "end", intent: "end", ok: true });
+    if (intent === "more" && bare) return moreAnswer(ctx) || ans({ id: "more.none", intent: "more", parts: [sp("noMore")], chips: ctx.v && A.isOpen(ctx.v) ? chipsFor(A.vac(ctx.v), ctx.last || "") : startChips() });
+    if (intent === "source" && bare) return sourceAnswer(ctx.refs);
+    if (intent === "end" || intent === "more") intent = null;
     if (tp.liver) {
       var lv = ["hepa", "hepb"].filter(A.isOpen);
       if (lv.length === 1) tp.list.unshift(lv[0]);
-      else if (lv.length === 2) { ctx.pending = intent; return ans({ id: "which.liver", intent: "which", blocks: [{ p: say("whichLiver") }], chips: lv.map(function (id) { return { t: T(A.vac(id).name), v: id, i: intent || "what" }; }) }); }
-      else return ans({ id: "locked.liver", intent: "locked", ok: true, page: "year", blocks: ["hepa", "hepb"].map(function (id, k) { var s2 = A.seasonOf(id); return { p: say(k ? "locked" : "lockedAlso", { v: nm(A.vac(id)), s: T(s2.s.name), d: A.fmtDate(s2.from) }) }; }), chips: startChips() });
+      else if (lv.length === 2) { ctx.pending = intent; return ans({ id: "which.liver", intent: "which", parts: [sp("whichLiver")], chips: lv.map(function (id) { return { t: dn(A.vac(id)), v: id, i: intent || "what" }; }) }); }
+      else return ans({ id: "locked.liver", intent: "locked", ok: true, page: "year", parts: ["hepa", "hepb"].map(function (id, k) { var s2 = A.seasonOf(id); return sp(k ? "locked" : "lockedAlso", { v: nm(A.vac(id)), s: T(s2.s.name), d: A.fmtDate(s2.from) }, (k ? "locked." : "lockedAlso.") + id); }), chips: startChips() });
     }
     v = tp.list[0] || null; named = !!v;
+    if (intent === "source") return v && A.isOpen(v) ? sourceAnswer(A.vac(v).src, "sourcesOf") : sourceAnswer(ctx.refs);
     /* "and the other one?" turns to the season's second vaccine and keeps the question that was being asked */
     if (!v && ctx.v && cs && cs.vaccines.indexOf(ctx.v) >= 0 && anyHit(text, toks, ix.other)) { v = cs.vaccines.filter(function (x) { return x !== ctx.v; })[0] || null; named = !!v; if (!intent || intent === "what") intent = ctx.last || intent; }
-    if (ctx.pending === "need" && !v && Object.keys(said).length) intent = "need";
+    if (ctx.pending === "need" && !v && any) intent = "need";
     if (v && !intent && ctx.pending && ctx.pending !== "need") intent = ctx.pending;
     /* a vaccine named on its own, straight after another question, repeats that question for it */
     if (named && !intent && ctx.last && text.split(" ").length <= 4) intent = ctx.last;
     if (v) ctx.pending = null;
     if (intent === "need" && v) intent = "who";
+    /* "what does ... mean?" about a word of the leaflets */
+    /* also when the word belongs to a season that has not opened but stands in an open leaflet, like "meningitis" */
+    g = (!named || (intent === "term" && !A.isOpen(v))) && !hearsay ? findTerm(text, toks, ctx) : null;
+    if (g && (intent === "what" || intent === "term")) return glossAnswer(g, ctx);
+    if (intent === "term") intent = "what";
     /* a follow-up keeps the vaccine in hand, unless the question describes a person and never points back to it */
-    if (!v && ctx.v && intent && VINT.indexOf(intent) >= 0 && (!Object.keys(said).length || refers(text, toks))) v = ctx.v;
+    if (!v && ctx.v && intent && VINT.indexOf(intent) >= 0 && (!any || refers(text, toks))) v = ctx.v;
     m = findRumour(text, base, toks, v, hearsay);
+    if (m && m.shut) { v = m.shut; named = true; m = null; }
     if (m && (m.strong || hearsay || !intent || intent === "what" || intent === "safety")) {
-      m = m.m;
-      if (m.v !== "all") ctx.v = m.v;
-      a = ans({ id: "myth." + m.v + "." + DW.myths.filter(function (x) { return x.v === m.v; }).indexOf(m), v: m.v === "all" ? null : m.v, intent: "myth", ok: true, lead: say("myth"), blocks: [{ p: T(m.fact) }], refs: [m.s], page: "myths" });
-      a.chips = m.v !== "all" ? chipsFor(A.vac(m.v), "") : startChips();
-      return a;
+      if (m.m.v !== "all") ctx.v = m.m.v;
+      return mythAnswer(m.m);
     }
-    if (intent === "identity") return ans({ id: "identity", intent: intent, ok: true, blocks: [{ p: say("identity") }], chips: startChips() });
-    if (intent === "fasting") return ans({ id: "fasting", intent: intent, ok: true, blocks: [{ p: say("fasting") }], crefs: ["iftaa-21"], chips: v && A.isOpen(v) ? chipsFor(A.vac(v), "") : startChips() });
-    if (!named && (intent === "thanks" || intent === "bye" || intent === "greet")) return intent === "greet" ? DW.omarHello(true) : ans({ id: intent, intent: intent, ok: true, blocks: [{ p: say(intent) }] });
+    if (intent === "identity") return ans({ id: "identity", intent: intent, ok: true, parts: [sp("identity")], chips: startChips() });
+    if (intent === "fasting") return ans({ id: "fasting", intent: intent, ok: true, parts: [sp("fasting")], crefs: ["iftaa-21"], chips: v && A.isOpen(v) ? chipsFor(A.vac(v), "") : startChips() });
+    if (!named && (intent === "thanks" || intent === "bye")) return ans({ id: intent, intent: intent, ok: true, parts: [sp(intent)], chips: [{ t: T(O.label.end), end: 1 }] });
+    if (!named && intent === "greet") return DW.omarHello(true);
+    if (g && !intent && !any) return glossAnswer(g, ctx);
     /* something heard from others that matches no reviewed rumour: offer the rumours he can answer */
     if (hearsay && (!intent || intent === "what") && (!v || A.isOpen(v))) {
-      var rv = v || ctx.v || null, rc = rumourChips(rv && A.isOpen(rv) ? rv : null);
-      if (rc.length) return ans({ id: "rumours." + (rv && A.isOpen(rv) ? rv : "all"), intent: "rumours", page: "myths", blocks: [{ p: rv && A.isOpen(rv) ? say("rumourList", { v: nm(A.vac(rv)) }) : say("rumourAll") }], chips: rc });
+      var rv = v || ctx.v || null, on = rv && A.isOpen(rv) ? rv : null, rc = rumourChips(on);
+      if (rc.length) return ans({ id: "rumours." + (on || "all"), intent: "rumours", page: "myths", parts: [on ? sp("rumourList", { v: nm(A.vac(on)) }, "rumours." + on) : sp("rumourAll")], chips: rc });
     }
     /* words he has never met and no vaccine named: do not guess */
     odd = strange(text);
-    if (!named && odd.vague && intent !== "campaign" && !Object.keys(said).length) {
-      if (ctx.v && A.isOpen(ctx.v) && intent && VINT.indexOf(intent) >= 0) return ans({ id: "clarify." + ctx.v, intent: "clarify", v: ctx.v, blocks: [{ p: say("clarify", { v: nm(A.vac(ctx.v)) }) }], chips: chipsFor(A.vac(ctx.v), "") });
-      if (intent !== "need") return ans({ id: "unknown", intent: "unknown", blocks: [{ p: say("unknown") }], chips: startChips() });
+    if (!named && odd.vague && intent !== "campaign" && !any) {
+      if (ctx.v && A.isOpen(ctx.v) && intent && VINT.indexOf(intent) >= 0) return ans({ id: "clarify." + ctx.v, intent: "clarify", v: ctx.v, parts: [sp("clarify", { v: nm(A.vac(ctx.v)) }, "clarify." + ctx.v)], chips: chipsFor(A.vac(ctx.v), "") });
+      if (intent !== "need") return ans({ id: "unknown", intent: "unknown", parts: [sp("unknown")], chips: startChips() });
     }
     if (intent === "need") return needAnswer(ctx, said);
     if (intent === "together" && (!v || A.isOpen(v))) { if (v) { ctx.v = v; ctx.last = intent; } return v ? build(A.vac(v), "together", {}) : together(null); }
     if (!v) {
       if (intent === "campaign") {
-        return ans({ id: "campaign", intent: intent, ok: true, lead: say("campaign"), page: "year", blocks: [{ ul: A.QS.map(function (s) { return T(s.s.name) + L("، ", ": ") + s.vaccines.map(function (id) { return T(A.vac(id).name); }).join(L(" و", " and ")) + L("، ", ", ") + (A.seasonOpen(s) ? say("open") : say("opens") + " " + A.fmtDate(s.from)) + "."; }) }], chips: startChips() });
+        a = ans({ id: "campaign", intent: intent, ok: true, page: "year", parts: [lead("campaign")], chips: startChips() });
+        A.QS.forEach(function (s) { var on = A.seasonOpen(s); a.parts.push(part("li", "campaign." + s.id + (on ? ".open" : ".soon"), T(s.s.name) + L("، ", ": ") + s.vaccines.map(function (id) { return dn(A.vac(id)); }).join(L(" و", " and ")) + L("، ", ", ") + (on ? T(O.frag.open) : T(O.frag.opens) + " " + A.fmtDate(s.from)) + ".")); });
+        return a;
       }
-      if (Object.keys(said).length && !personal && (!intent || intent === "who" || intent === "preg" || intent === "what" || intent === "dose")) return needAnswer(ctx, said);
-      if (intent && VINT.indexOf(intent) >= 0) { ctx.pending = intent; return ans({ id: personal ? "which.personal" : "which", intent: "which", blocks: [{ p: (personal ? say("personalOnly") + " " : "") + say("which") }], chips: vaccineChips(intent) }); }
-      if (personal) return ans({ id: "personal", intent: "personal", ok: true, blocks: [{ p: say("personalOnly") }], chips: startChips() });
-      return ans({ id: "unknown", intent: "unknown", blocks: [{ p: say("unknown") }], chips: startChips() });
+      if (any && !personal && (!intent || intent === "who" || intent === "preg" || intent === "what" || intent === "dose")) return needAnswer(ctx, said);
+      if (intent && VINT.indexOf(intent) >= 0) { ctx.pending = intent; return ans({ id: personal ? "which.personal" : "which", intent: "which", parts: (personal ? [sp("personalOnly")] : []).concat([sp("which")]), chips: vaccineChips(intent) }); }
+      if (personal) return ans({ id: "personal", intent: "personal", ok: true, parts: [sp("personalOnly")], chips: startChips() });
+      return ans({ id: "unknown", intent: "unknown", parts: [sp("unknown")], chips: startChips() });
     }
     if (!A.isOpen(v)) {
       q2 = A.seasonOf(v);
-      a = ans({ id: "locked." + v, v: null, intent: "locked", ok: true, page: "year", blocks: [{ p: say("locked", { v: nm(A.vac(v)), s: T(q2.s.name), d: A.fmtDate(q2.from) }) }], chips: startChips() });
-      if (v === "mening") { a.blocks.push({ p: say("lockedMening") }); a.refs = ["ksa-1447"]; a.page = "mening"; }
+      a = ans({ id: "locked." + v, v: null, intent: "locked", ok: true, page: "year", parts: [sp("locked", { v: nm(A.vac(v)), s: T(q2.s.name), d: A.fmtDate(q2.from) }, "locked." + v)], chips: startChips() });
+      if (v === "mening") { a.parts.push(sp("lockedMening")); a.refs = ["ksa-1447"]; a.page = "mening"; }
       return a;
     }
     ctx.v = v;
     /* no question word, but something was said about the person: answer who it is for */
-    if ((!intent || intent === "what") && Object.keys(said).length && !/^(?:شو|ما هو|ماهو|ايش|what is|tell me)/.test(text)) intent = said.preg && !said.old && !said.chronic && !said.parent ? "preg" : "who";
+    if ((!intent || intent === "what") && any && !/^(?:شو|ما هو|ماهو|ايش|what is|tell me)/.test(text)) intent = said.preg && !said.old && !said.chronic && !said.parent ? "preg" : "who";
     if (intent === "campaign") intent = "what";
     a = build(A.vac(v), intent || "what", flagsOf(ctx) || {});
     ctx.last = a.intent;
-    if (personal) a.pre = say("personal");
+    if (personal) a.parts.unshift(part("pre", "say.personal", say("personal")));
+    return a;
+  }
+  DW.omarHello = function (short) {
+    var two = season2(), h = new Date().getHours(), t = A.clock(), cs = A.currentSeason(), id = (short ? "hello.short." : "hello.") + (cs ? cs.id : "all"), a = ans({ id: id, intent: "greet", ok: true, chips: startChips() });
+    if (!short) {
+      (O.occasions || []).forEach(function (o, i) { var f = A.parseDate(o.from), e = A.parseDate(o.to); if (f && e && t >= f && t <= e && !a.parts.length) a.parts.push(part("p", "occ." + i, T(o.say), { join: true })); });
+      if (h < 12 || h >= 17) a.parts.push(part("p", h < 12 ? "say.morning" : "say.evening", say(h < 12 ? "morning" : "evening"), { join: true }));
+    }
+    a.parts.push(part("p", id, say(short ? "helloShort" : "hello", { a: two[0] ? nm(two[0]) : "", b: two[1] ? nm(two[1]) : "" }), { join: true }));
+    if (!short && limit().end) a.parts.push(part("p", "say.helloTime", say("helloTime"), { join: true }));
     return a;
   };
-  DW.omarHello = function (short) {
-    var two = season2(), h = new Date().getHours(), t = A.clock(), occ = "", cs = A.currentSeason(), id = (short ? "hello.short." : "hello.") + (cs ? cs.id : "all"), rec = clips && clips[A.lang()] && clips[A.lang()][id];
-    (O.occasions || []).forEach(function (o) { var f = A.parseDate(o.from), e = A.parseDate(o.to); if (f && e && t >= f && t <= e) occ = T(o.say) + " "; });
-    return ans({ id: id, intent: "greet", ok: true, blocks: [{ p: ((short || rec ? "" : occ + (h < 12 ? say("morning") : h >= 17 ? say("evening") : "") + " ") + say(short ? "helloShort" : "hello", { a: two[0] ? nm(two[0]) : "", b: two[1] ? nm(two[1]) : "" })).replace(/^\s+/, "") }], chips: startChips() });
-  };
-  /* Every fixed thing he can say, with the name its recording carries. Used by reviewers and by tools/omar-voice.mjs. */
+
+  /* What is read aloud for an answer, line by line, with the name of each line's recording. The last line names the source. */
+  function speech(a) {
+    var out = [], s = srcPart(a);
+    a.parts.forEach(function (p) { out.push({ id: p.id, text: spoken(p.s || p.t) }); });
+    if (s) out.push({ id: s.id, text: spoken(s.t) });
+    return out;
+  }
+  DW.omarSpeech = speech;
+  /* Plain text of an answer as it is shown. */
+  function shown(p) { return p.k === "plain" ? T(A.vac(p.v).name) + ": " + stop(p.t) : p.k === "h" ? p.t + ":" : stop(p.t); }
+  DW.omarText = function (a) { return a.parts.filter(function (p) { return !p.hide; }).map(shown).join(" ").replace(/\s+/g, " ").trim(); };
+
+  /* Every line he can say, with the name its recording carries and the group it belongs to. Used by reviewers and by tools/omar-voice.mjs. */
   DW.omarLines = function () {
-    var out = [], seen = {}, add = function (id, text) { text = String(text || "").replace(/\s+/g, " ").trim(); if (text && !seen[id]) { seen[id] = 1; out.push({ id: id, text: text }); } };
+    var out = [], seen = {}, add = function (id, text, g) { text = spoken(text); if (text && !seen[id]) { seen[id] = 1; out.push({ id: id, g: g, text: text }); } };
+    var re = /الزيارة نفسها|الجلسة نفسها|زيارة واحدة|same visit|same session|single visit|one visit/i, byV = {}, la = A.seasonOf("hepa");
+    Object.keys(O.say).forEach(function (k) { if (T(O.say[k]).indexOf("{") < 0) add("say." + k, say(k), "say"); });
+    (O.occasions || []).forEach(function (o, i) { add("occ." + i, T(o.say), "say"); });
     A.QS.forEach(function (q) {
-      var two = q.vaccines.map(A.vac), map = { a: two[0] ? nm(two[0]) : "", b: two[1] ? nm(two[1]) : "" };
-      add("hello." + q.id, say("hello", map)); add("hello.short." + q.id, say("helloShort", map)); add("together." + q.id, DW.omarText(together(null, q)));
+      var two = q.vaccines.map(A.vac), map = { a: two[0] ? nm(two[0]) : "", b: two[1] ? nm(two[1]) : "" }, names = q.vaccines.map(function (id) { return dn(A.vac(id)); }).join(L(" و", " and "));
+      add("hello." + q.id, say("hello", map), q.id); add("hello.short." + q.id, say("helloShort", map), q.id);
+      add("campaign." + q.id + ".open", T(q.s.name) + L("، ", ": ") + names + L("، ", ", ") + T(O.frag.open) + ".", "say");
+      if (q.n > 1) add("campaign." + q.id + ".soon", T(q.s.name) + L("، ", ": ") + names + L("، ", ", ") + T(O.frag.opens) + " " + A.fmtDate(q.from) + ".", "say");
     });
-    add("pre.personal", say("personal"));
-    [["identity", "identity"], ["fasting", "fasting"], ["thanks", "thanks"], ["bye", "bye"], ["emergency", "emergency"], ["unknown", "unknown"], ["which", "which"], ["which.liver", "whichLiver"], ["personal", "personalOnly"], ["need.ask", "needAsk"], ["rumours.all", "rumourAll"]].forEach(function (x) { add(x[0], say(x[1])); });
-    add("which.personal", say("personalOnly") + " " + say("which"));
     DW.vaccines.forEach(function (v) {
       var q = A.seasonOf(v.id), lock = q ? { v: nm(v), s: T(q.s.name), d: A.fmtDate(q.from) } : null;
-      ["what", "who", "dose", "where", "safety", "preg", "after", "together"].forEach(function (i) { var a = build(v, i, {}); add(a.id, DW.omarText(a)); });
-      add("clarify." + v.id, say("clarify", { v: nm(v) })); add("rumours." + v.id, say("rumourList", { v: nm(v) }));
-      if (lock && q.n > 1) add("locked." + v.id, say("locked", lock) + (v.id === "mening" ? " " + say("lockedMening") : ""));
+      add(v.id + ".name", T(v.vac), v.id); add(v.id + ".plain", plainOf(v).s, v.id); add(v.id + ".tag", T(v.tag), v.id); add(v.id + ".step", stepOf(v).t, v.id); add(v.id + ".intro", T(v.intro), v.id);
+      ["who", "dose", "jordan", "safety"].forEach(function (f) { T(v[f]).forEach(function (t, i) { add(v.id + "." + f + "." + i, t, v.id); }); });
+      add("clarify." + v.id, say("clarify", { v: nm(v) }), v.id); add("rumours." + v.id, say("rumourList", { v: nm(v) }), v.id);
+      if (lock && q.n > 1) add("locked." + v.id, say("locked", lock), v.id);
     });
-    var byV = {};
-    DW.myths.forEach(function (m) { byV[m.v] = byV[m.v] || 0; add("myth." + m.v + "." + byV[m.v]++, say("myth") + " " + T(m.fact)); });
-    var la = A.seasonOf("hepa"), lb = A.seasonOf("hepb");
-    if (la && lb) add("locked.liver", say("lockedAlso", { v: nm(A.vac("hepa")), s: T(la.s.name), d: A.fmtDate(la.from) }) + " " + say("locked", { v: nm(A.vac("hepb")), s: T(lb.s.name), d: A.fmtDate(lb.from) }));
+    if (la && la.n > 1) add("lockedAlso.hepa", say("lockedAlso", { v: nm(A.vac("hepa")), s: T(la.s.name), d: A.fmtDate(la.from) }), "hepa");
+    DW.myths.forEach(function (m) { byV[m.v] = byV[m.v] || 0; add("myth." + m.v + "." + byV[m.v]++, T(m.fact), m.v === "all" ? "say" : m.v); });
+    DW.truths.forEach(function (t, i) { if (re.test(T(t.q))) add("truth." + i, T(t.q), t.v || "say"); });
+    (O.glossary || []).forEach(function (g) { add("gl." + g.k, T(g.d), g.v ? g.v[0] : "say"); });
+    Object.keys(DW.sources).concat(Object.keys(DW.csources || {})).forEach(function (id) { var s = A.srcOf(id), n = s && s.n ? A.srcName(id) : ""; if (n) add(srcKey(n), say("src", { n: n }), "src"); });
     return out;
   };
-  /* Plain text of an answer: what is spoken, copied or sent on. */
-  DW.omarText = function (a) {
-    var stop = function (t) { t = String(t).trim(); return /[.!?:؟،]$/.test(t) ? t : t + "."; };
-    return [a.pre, a.lead].concat(a.blocks.map(function (b) { return b.p || b.ul.map(stop).join(" "); })).filter(function (x) { return x; }).join(" ").replace(/\s+/g, " ").trim();
+  /* A check for reviewers: an answer that states facts must name where they come from. */
+  DW.omarUnsourced = function () {
+    var bad = [];
+    DW.vaccines.forEach(function (v) { ["what", "who", "dose", "where", "safety", "preg", "after", "together"].forEach(function (i) { var a = build(v, i, {}); if (a.ok && !A.srcList(a.refs.concat(a.crefs)).length) bad.push(a.id); }); });
+    DW.myths.forEach(function (m) { if (!A.srcName(m.s)) bad.push("myth." + m.v); });
+    (O.glossary || []).forEach(function (g) { if (!A.srcList(g.s || []).length) bad.push("gl." + g.k); });
+    return bad;
   };
-  function refsHTML(a) {
-    var h = A.refs(a.refs);
-    (a.crefs || []).forEach(function (id) { var s = DW.csources[id]; if (s && s.u) h += ' <a class="ref" href="' + s.u + '" target="_blank" rel="noopener" title="' + esc(s.t) + '">[' + L("المصدر", "source") + "]</a>"; });
+
+  /* =============================== THE SUMMARY ===============================
+     The visitor's record of the conversation: the reviewed lines they were given, by name. It is put together on the device,
+     and it travels as a short code in a link, so nothing about the visitor is stored or sent by the site. */
+  var FCODE = { who: "w", dose: "d", jordan: "j", safety: "s", plain: "p", intro: "i", tag: "t", step: "c" }, FNAME = {}, SAYREC = ["fasting", "together", "redflags", "lockedMening", "emergency"], B36 = "0123456789abcdefghijklmnopqrstuvwxyz";
+  Object.keys(FCODE).forEach(function (k) { FNAME[FCODE[k]] = k; });
+  /* A line by its name: the text as it stands in the reviewed files today. */
+  function resolve(id) {
+    var m = /^([a-z]+)\.(who|dose|jordan|safety)\.(\d+)$/.exec(id), v, t;
+    if (m) { v = A.vac(m[1]); t = v && T(v[m[2]])[+m[3]]; return t ? { v: v.id, f: m[2], t: t, refs: v[m[2] + "Src"] || [] } : null; }
+    m = /^([a-z]+)\.(plain|intro|tag|step)$/.exec(id);
+    if (m) { v = A.vac(m[1]); return v ? { v: v.id, f: m[2], t: m[2] === "step" ? T(v.cta) : T(v[m[2]]), refs: [] } : null; }
+    m = /^myth\.([a-z]+)\.(\d+)$/.exec(id);
+    if (m) { t = mythsOf(m[1])[+m[2]]; return t ? { v: m[1] === "all" ? "" : m[1], f: "myth", t: T(t.fact), claim: T(t.claim), refs: [t.s] } : null; }
+    m = /^truth\.(\d+)$/.exec(id);
+    if (m) { t = DW.truths[+m[1]]; return t ? { v: A.vac(t.v) ? t.v : "", f: "truth", t: T(t.q), refs: [t.s] } : null; }
+    m = /^gl\.([a-z0-9]+)$/.exec(id);
+    if (m) { t = (O.glossary || []).filter(function (g) { return g.k === m[1]; })[0]; return t ? { v: "", f: "gl", t: T(t.d), refs: t.s || [] } : null; }
+    m = /^say\.([A-Za-z]+)$/.exec(id);
+    if (m && SAYREC.indexOf(m[1]) >= 0) return { v: "", f: "say", t: say(m[1]), refs: m[1] === "fasting" ? ["iftaa-21"] : m[1] === "lockedMening" ? ["ksa-1447"] : [] };
+    return null;
+  }
+  function dayCode(d) { return String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2); }
+  /* The names of the lines as a short code for a link: flu-w0w2d0_all-m1_x-g3_d-270105 */
+  function pack(ids, date) {
+    var grp = {}, keys = [], put = function (g, tok) { if (!grp[g]) { grp[g] = []; keys.push(g); } if (grp[g].indexOf(tok) < 0) grp[g].push(tok); }, gl = (O.glossary || []).map(function (g) { return g.k; });
+    ids.forEach(function (id) {
+      var m = /^([a-z]+)\.(who|dose|jordan|safety)\.(\d+)$/.exec(id);
+      if (m) { if (+m[3] < 36) put(m[1], FCODE[m[2]] + B36.charAt(+m[3])); return; }
+      m = /^([a-z]+)\.(plain|intro|tag|step)$/.exec(id); if (m) { put(m[1], FCODE[m[2]] + "0"); return; }
+      m = /^myth\.([a-z]+)\.(\d+)$/.exec(id); if (m) { if (+m[2] < 36) put(m[1], "m" + B36.charAt(+m[2])); return; }
+      m = /^truth\.(\d+)$/.exec(id); if (m) { if (+m[1] < 36) put("x", "q" + B36.charAt(+m[1])); return; }
+      m = /^gl\.([a-z0-9]+)$/.exec(id); if (m) { if (gl.indexOf(m[1]) >= 0 && gl.indexOf(m[1]) < 36) put("x", "g" + B36.charAt(gl.indexOf(m[1]))); return; }
+      m = /^say\.([A-Za-z]+)$/.exec(id); if (m && SAYREC.indexOf(m[1]) >= 0) put("x", "y" + SAYREC.indexOf(m[1]));
+    });
+    return keys.map(function (g) { return g + "-" + grp[g].join(""); }).concat(date ? ["d-" + dayCode(date)] : []).join("_");
+  }
+  function unpack(code) {
+    var ids = [], date = null, gl = O.glossary || [];
+    String(code || "").slice(0, 600).split("_").forEach(function (part) {
+      var m = /^([a-z]+)-([0-9a-z]+)$/.exec(part), g, toks, d;
+      if (!m) return; g = m[1]; toks = m[2].match(/.{2}/g) || [];
+      if (g === "d") { d = /^(\d\d)(\d\d)(\d\d)$/.exec(m[2]); if (d) date = new Date(2000 + +d[1], +d[2] - 1, +d[3]); return; }
+      toks.forEach(function (tk) {
+        var c = tk.charAt(0), n = B36.indexOf(tk.charAt(1)), id = "";
+        if (n < 0) return;
+        if (g === "x") id = c === "q" ? "truth." + n : c === "g" && gl[n] ? "gl." + gl[n].k : c === "y" && SAYREC[n] ? "say." + SAYREC[n] : "";
+        else if (g === "all" || A.vac(g)) id = c === "m" ? "myth." + g + "." + n : FNAME[c] && A.vac(g) ? g + "." + FNAME[c] + (/[wdjs]/.test(c) ? "." + n : "") : "";
+        if (id && ids.indexOf(id) < 0 && resolve(id)) ids.push(id);
+      });
+    });
+    return { ids: ids, date: date };
+  }
+  /* The summary laid out: one section for each vaccine that came up, then rumours, plain words and sources. */
+  function recData(ids, date) {
+    var d = { date: date || A.clock(), secs: [], rumours: [], notes: [], words: [], refs: [], n: 0 }, byV = {};
+    ids.forEach(function (id) {
+      var r = resolve(id), s;
+      if (!r || (r.v && !A.isOpen(r.v))) return;
+      d.n++; (r.refs || []).forEach(function (x) { if (d.refs.indexOf(x) < 0) d.refs.push(x); });
+      if (r.f === "gl") { d.words.push(r.t); return; }
+      if (r.f === "myth" && !r.v) { d.rumours.push(r); return; }
+      if (!r.v) { d.notes.push(r.t); return; }
+      s = byV[r.v]; if (!s) { s = byV[r.v] = { v: A.vac(r.v), lines: [], rumours: [], refs: [] }; d.secs.push(s); }
+      (r.refs || []).forEach(function (x) { if (s.refs.indexOf(x) < 0) s.refs.push(x); });
+      if (r.f === "myth") s.rumours.push(r); else if (r.f !== "plain" && r.f !== "step" && r.f !== "tag" && r.f !== "intro" && s.lines.indexOf(r.t) < 0) s.lines.push(r.t);
+    });
+    d.secs.forEach(function (s) { if (!s.refs.length) s.refs = s.v.src.slice(0, 2); s.refs.forEach(function (x) { if (d.refs.indexOf(x) < 0) d.refs.push(x); }); });
+    return d;
+  }
+  function recBase() { return (C.siteUrl || location.href.split(/[?#]/)[0].replace(/[^/]*$/, "")).replace(/\/$/, ""); }
+  function recUrl(code) { return recBase() + "/record.html?lang=" + A.lang() + "#record?r=" + code; }
+  /* The same summary as plain text. brief: short enough for a message, with a link to the full page. */
+  function recText(d, code, brief) {
+    var t = [L("خلاصة محادثتي مع د. عمر، حملة «جرعة وعي»", "My conversation with Dr Omar, A Dose of Awareness") + "\n" + A.fmtDate(d.date)], max = brief ? 3 : 99;
+    d.secs.forEach(function (s) {
+      var b = [brief ? "*" + T(s.v.vac) + "*" : T(s.v.vac), L("بكلمات بسيطة: ", "In plain words: ") + T(s.v.plain)];
+      s.lines.slice(0, max).forEach(function (x) { b.push("• " + stop(x)); });
+      if (s.lines.length > max) b.push(L("• والباقي في الخلاصة الكاملة.", "• The rest is in the full summary."));
+      s.rumours.slice(0, brief ? 1 : 9).forEach(function (r) { b.push(L("إشاعة: ", "Rumour: ") + r.claim + "\n" + L("الحقيقة: ", "The fact: ") + r.t); });
+      b.push(L("الخطوة: ", "The step: ") + stop(T(s.v.cta)));
+      if (!brief) b.push(L("المصادر: ", "Sources: ") + A.refText(s.refs));
+      t.push(b.join("\n"));
+    });
+    d.rumours.slice(0, brief ? 1 : 9).forEach(function (r) { t.push(L("إشاعة: ", "Rumour: ") + r.claim + "\n" + L("الحقيقة: ", "The fact: ") + r.t); });
+    d.notes.slice(0, brief ? 1 : 9).forEach(function (x) { t.push(x); });
+    if (!brief && d.words.length) t.push(L("بكلمات أبسط:", "In plainer words:") + "\n" + d.words.map(function (x) { return "• " + x; }).join("\n"));
+    if (brief) t.push(L("المصادر: ", "Sources: ") + A.refText(d.refs.slice(0, 5)));
+    t.push(L("للتوعية فقط، ولا تغني عن استشارة الطبيب أو الصيدلاني. الطوارئ: 911.", "For awareness only. It does not replace advice from your doctor or pharmacist. Emergencies: 911."));
+    if (code && !A.framed) t.push(L("الخلاصة كاملة مع المصادر:", "The full summary with its sources:") + "\n" + recUrl(code));
+    return t.join("\n\n");
+  }
+  function recHTML(d, code, where) {
+    var txt = recText(d, code, true), can = code && !A.framed, h;
+    h = '<div class="take rec" id="rec"><header><b>' + L("خلاصة محادثتك مع د. عمر", "Your conversation with Dr Omar") + "</b><span>" + A.fmtDate(d.date) + "</span></header>" +
+      d.secs.map(function (s) {
+        var v = s.v;
+        return '<section class="rsec" style="--bg:' + v.bg + ";--deep:" + v.deep + '"><div class="rhead">' + A.pict(v.id) + "<div><b>" + A.nameHTML(T(v.vac)) + "</b>" + A.plainHTML(v) + "</div></div>" +
+          (s.lines.length ? '<ul class="clean">' + s.lines.map(function (x) { return "<li>" + esc(stop(x)) + "</li>"; }).join("") + "</ul>" : "") +
+          s.rumours.map(function (r) { return '<p class="rrum"><b>' + L("إشاعة: ", "Rumour: ") + "</b>" + esc(r.claim) + "<br><b>" + L("الحقيقة: ", "The fact: ") + "</b>" + esc(r.t) + "</p>"; }).join("") +
+          '<p class="rstep"><b>' + L("الخطوة: ", "The step: ") + "</b>" + esc(stop(T(v.cta))) + '</p><p class="rsrc"><b>' + L("المصادر: ", "Sources: ") + "</b>" + A.refNames(s.refs) + ' <a class="noprint" href="' + link(v.id) + '">' + L("النشرة كاملة", "The full leaflet") + "</a></p></section>";
+      }).join("") +
+      (d.rumours.length ? '<div class="tsec"><b>' + L("إشاعات سألت عنها", "Rumours you asked about") + "</b>" + d.rumours.map(function (r) { return '<p class="rrum"><b>' + L("إشاعة: ", "Rumour: ") + "</b>" + esc(r.claim) + "<br><b>" + L("الحقيقة: ", "The fact: ") + "</b>" + esc(r.t) + '</p><p class="rsrc"><b>' + L("المصدر: ", "Source: ") + "</b>" + A.refNames(r.refs) + "</p>"; }).join("") + "</div>" : "") +
+      (d.notes.length ? '<div class="tsec"><b>' + L("وأيضاً", "Also") + "</b>" + d.notes.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" : "") +
+      (d.words.length ? '<div class="tsec rwords"><b>' + T(O.label.plainer) + "</b>" + d.words.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" : "") +
+      '<footer><span>' + L("كل سطر في هذه الخلاصة منقول من نشرات الحملة التي يراجعها أعضاء هيئة التدريس. هي للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني. في الطوارئ اتصل على 911.", "Every line of this summary is taken from the campaign leaflets, which faculty review. It is for awareness and does not replace advice from your doctor or pharmacist. In an emergency call 911.") + "</span><span>" + T(C.campaign) + " " + T(C.hashtag) + "</span></footer></div>";
+    h += '<div class="recgo noprint"><div class="row"><a class="btn go" data-act="rec-sent" data-k="wa" href="https://wa.me/?text=' + encodeURIComponent(txt) + '" target="_blank" rel="noopener">' + L("أرسلها إلى واتساب", "Send it to WhatsApp") + "</a>" +
+      (navigator.share && !A.framed ? '<button class="btn line" type="button" data-act="rec-share">' + L("شاركها", "Share it") + "</button>" : "") +
+      '<button class="btn line" type="button" data-act="rec-copy">' + L("انسخ النص", "Copy the text") + "</button>" +
+      (where === "page" ? (A.framed ? "" : '<button class="btn line" type="button" data-act="rec-print">' + L("اطبع أو احفظ PDF", "Print or save as PDF") + "</button>") : '<a class="btn line" href="' + link("record") + '">' + L("افتحها صفحة كاملة", "Open as a full page") + "</a>") + "</div>" +
+      (can ? '<div class="recqr"><div class="qr" id="rec-qr"></div><p class="small"><b>' + L("على جهاز غير هاتفك؟", "On a device that is not your phone?") + "</b> " + L("صوّر الرمز بكاميرا هاتفك لتفتح خلاصتك عليه، ثم أرسلها لنفسك على واتساب. الرمز يحمل أسماء السطور فقط، ولا يحمل شيئاً عنك.", "Scan the code with your phone camera to open your summary there, then send it to yourself on WhatsApp. The code carries the names of the lines only, and nothing about you.") + "</p></div>" : "") +
+      '<p class="small muted">' + L("في واتساب اختر محادثتك مع نفسك لتحفظها عندك، أو أرسلها لمن تحب من أهلك. الخلاصة تُجمع على جهازك، ولا تُحفظ عندنا، ولا نطلب رقم هاتفك.", "In WhatsApp, choose the chat with yourself to keep it, or send it to a relative. The summary is put together on your device. We do not keep it, and we do not ask for your phone number.") + '</p><div class="out" id="rec-out" role="status"></div></div>';
     return h;
   }
+  function drawQR(code) {
+    var el = qs("#rec-qr"); if (!el || !code || typeof window.qrcode !== "function") return;
+    try { var q = window.qrcode(0, "L"); q.addData(recUrl(code)); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); el.firstChild.setAttribute("role", "img"); el.firstChild.setAttribute("aria-label", L("رمز يفتح الخلاصة على الهاتف", "A code that opens the summary on a phone")); } catch (e) { el.parentNode.hidden = true; }
+  }
+  function keep(code) { lastRec = code || ""; try { if (code) window.sessionStorage.setItem("dw-omar-rec", code); else window.sessionStorage.removeItem("dw-omar-rec"); } catch (e) {} }
+  function kept() { if (lastRec) return lastRec; try { return window.sessionStorage.getItem("dw-omar-rec") || ""; } catch (e) { return ""; } }
+  var lastRec = "", shownRec = null;
+  DW.omarRecord = { pack: pack, unpack: unpack, data: recData, text: recText, url: recUrl, kept: kept };
+  DW.titles.record = function () { return L("خلاصة محادثتك مع د. عمر", "Your conversation with Dr Omar"); };
+  DW.pages.record = function () {
+    var m = /[?&]r=([0-9a-z_\-]+)/.exec(location.hash || ""), code = m ? m[1] : kept(), st = unpack(code), d = st.ids.length ? recData(st.ids, st.date) : null;
+    shownRec = d && d.n ? { d: d, code: pack(st.ids, st.date || d.date) } : null;
+    return '<section class="opage recpage"><div class="wrap">' + (shownRec ? '<h1 class="noprint">' + DW.titles.record() + "</h1>" + recHTML(d, shownRec.code, "page") :
+      "<h1>" + DW.titles.record() + '</h1><p class="lead">' + L("لا توجد خلاصة بعد. اسأل د. عمر عن مطعوم، وفي آخر المحادثة تظهر خلاصتك هنا لتأخذها معك.", "There is no summary yet. Ask Dr Omar about a vaccine, and at the end of the conversation your summary appears here to take with you.") + "</p>") +
+      '<div class="row noprint"><a class="btn' + (shownRec ? " line" : "") + '" href="' + link("omar") + '">' + icon("omar") + L("اسأل د. عمر", "Ask Dr Omar") + '</a><a class="btn line" href="' + link("feedback") + '">' + L("قل لنا رأيك", "Tell us what you think") + "</a></div></div></section>";
+  };
+  DW.after.record = function () { if (shownRec) drawQR(shownRec.code); };
+  function recNow() { return A.route() === "record" ? shownRec : sess.rec; }
+  function recSay(t) { var o = qs("#rec-out"); if (o) o.textContent = t; }
+  DW.acts["rec-sent"] = function (el) { A.send("omar-share", { k: el.getAttribute("data-k") || "wa" }); };
+  DW.acts["rec-copy"] = function () {
+    var r = recNow(), t = r ? recText(r.d, r.code, false) : "", done = function () { recSay(L("نُسخ النص. الصقه حيث تشاء.", "The text is copied. Paste it where you like.")); A.send("omar-share", { k: "copy" }); };
+    if (!t) return;
+    try { navigator.clipboard.writeText(t).then(done, function () { fallbackCopy(t, done); }); } catch (e) { fallbackCopy(t, done); }
+  };
+  function fallbackCopy(t, done) { try { var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); } catch (e) { recSay(L("تعذّر النسخ. ظلّل النص وانسخه يدوياً.", "Copying did not work. Select the text and copy it by hand.")); } }
+  DW.acts["rec-share"] = function () {
+    var r = recNow(); if (!r || !navigator.share) return;
+    try { navigator.share({ title: DW.titles.record(), text: recText(r.d, r.code, true) }).then(function () { A.send("omar-share", { k: "share" }); }, function () {}); } catch (e) {}
+  };
+  DW.acts["rec-print"] = function () { A.send("omar-share", { k: "print" }); try { window.print(); } catch (e) {} };
+
+  function refsFoot(a) {
+    var ids = a.nosrc ? [] : A.srcList(a.refs.concat(a.crefs));
+    return ids.length ? '<span class="osrc"><b>' + (ids.length > 1 ? L("المصادر: ", "Sources: ") : L("المصدر: ", "Source: ")) + "</b>" + A.refNames(ids) + "</span>" : "";
+  }
+  function citeHTML(id) { var s = A.srcOf(id); return "<b>" + esc(A.srcName(id)) + '</b><span class="small" dir="auto">' + esc(s.t) + "</span>" + (s.u ? '<a class="small" href="' + s.u + '" target="_blank" rel="noopener">' + L("افتح المصدر", "Open the source") + "</a>" : ""); }
   function answerHTML(a, i) {
-    var h = (a.pre ? "<p>" + esc(a.pre) + "</p>" : "") + (a.lead ? "<p><b>" + esc(a.lead) + "</b></p>" : "");
-    a.blocks.forEach(function (b) {
-      if (b.p) h += "<p>" + (b.b ? "<b>" + esc(b.p) + "</b>" : esc(b.p)) + "</p>";
-      else h += '<ul class="clean">' + (b.mine || []).map(function (t) { return '<li class="mine"><b>' + esc(say("mine")) + "</b> " + esc(t) + "</li>"; }).join("") + b.ul.filter(function (t) { return (b.mine || []).indexOf(t) < 0; }).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+    var h = "", list = [], run = [], v = a.v && A.vac(a.v), foot = refsFoot(a);
+    var flush = function () { if (list.length) { h += '<ul class="clean' + (a.intent === "source" ? " ocite" : "") + '">' + list.join("") + "</ul>"; list = []; } if (run.length) { h += "<p>" + run.join(" ") + "</p>"; run = []; } };
+    a.parts.forEach(function (p) {
+      if (p.hide) return;
+      if (p.k === "li") { if (run.length) flush(); list.push("<li" + (p.mine ? ' class="mine"><b>' + esc(say("mine")) + "</b> " : ">") + (p.cite ? citeHTML(p.cite) : esc(p.t)) + "</li>"); return; }
+      if (list.length) flush();
+      if (p.join) { run.push(esc(p.t)); return; }
+      flush();
+      h += p.k === "lead" ? "<p><b>" + esc(p.t) + "</b></p>" : p.k === "plain" ? '<p class="oplain"><b>' + A.nameHTML(T(A.vac(p.v).name)) + ":</b> " + esc(p.t) + "</p>" : p.k === "h" ? '<p class="oh"><b>' + A.nameHTML(p.t) + "</b></p>" : "<p>" + esc(p.t) + "</p>";
     });
-    var foot = refsHTML(a), v = a.v && A.vac(a.v);
-    return '<div class="obub him' + (a.urgent ? " urgent" : "") + '"' + (v ? ' style="--deep:' + v.deep + '"' : "") + ">" + h +
-      '<div class="ofoot">' + (foot ? '<span class="small">' + L("المصادر: ", "Sources: ") + foot + "</span>" : "") +
-      (a.page && a.intent !== "greet" ? '<a class="small" href="' + link(a.page) + '">' + (a.page === "year" ? L("مواسم الحملة", "The seasons") : a.page === "myths" ? L("كل الإشاعات والحقائق", "All rumours and facts") : a.page === "checker" ? L("أي مطعوم أسأل عنه؟ قائمة للصيدلاني", "Which vaccines? A list for the pharmacist") : L("اقرأ النشرة كاملة", "Read the full leaflet")) + "</a>" : "") +
-      '<button class="oplay" data-act="o-replay" data-i="' + i + '" aria-label="' + L("استمع إلى الإجابة", "Listen to the answer") + '">' + icon("omar") + "<span>" + L("استمع", "Listen") + "</span></button></div></div>";
+    flush();
+    if (a.notes && a.notes.length) h += '<div class="onote"><b>' + T(O.label.plainer) + "</b>" + a.notes.map(function (k) { var g = O.glossary.filter(function (x) { return x.k === k; })[0]; return g ? "<p>" + esc(T(g.d)) + "</p>" : ""; }).join("") + "</div>";
+    return '<div class="obub him' + (a.urgent ? " urgent" : "") + '"' + (v ? ' style="--deep:' + v.deep + ";--bg:" + v.bg + '"' : "") + ">" + (v && a.intent !== "clarify" ? '<span class="otag">' + A.nameHTML(T(v.vac)) + "</span>" : "") + h +
+      '<div class="ofoot">' + foot +
+      (a.page && a.intent !== "greet" ? '<a class="small" href="' + link(a.page) + '">' + (a.page === "year" ? L("مواسم الحملة", "The seasons") : a.page === "myths" ? L("كل الإشاعات والحقائق", "All rumours and facts") : a.page === "checker" ? L("أي مطعوم أسأل عنه؟ قائمة للصيدلاني", "Which vaccines? A list for the pharmacist") : a.page === "about" ? L("عن الحملة ومصادرها", "About the campaign and its sources") : L("اقرأ النشرة كاملة", "Read the full leaflet")) + "</a>" : "") +
+      (a.parts.length ? '<button class="oplay" data-act="o-replay" data-i="' + i + '" aria-label="' + L("استمع إلى الإجابة", "Listen to the answer") + '">' + icon("omar") + "<span>" + L("استمع", "Listen") + "</span></button>" : "") + "</div></div>" +
+      (a.rec ? recHTML(a.rec.d, a.rec.code, "chat") : "");
   }
 
-  /* =============================== VOICE =============================== */
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false;
-  var synth = window.speechSynthesis || null, muted = store.get("dw-omar-mute", false), unlocked = false, clips = null, audio = null, mouth = null, watch = null;
-  var ctx = { v: null, pending: null, last: null, heard: {}, me: store.get("dw-omar-me", {}) }, talk = [], asked = 0, talkLang = "";
+  /* =============================== VOICE AND GESTURES =============================== */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false, langAt = 0;
+  var synth = window.speechSynthesis || null, muted = store.get("dw-omar-mute", false), unlocked = false, clips = null, player = null, mouth = null, watch = null, state = "idle", held = "", gtimer = null;
+  var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  var ctx, talk, asked, talkLang = "", sess, ticker = null;
+  function fresh() { ctx = { v: null, pending: null, last: null, heard: {}, me: {}, more: null, refs: null, seen: {}, gl: {} }; talk = []; asked = 0; sess = { t0: 0, skew: 0, nudged: false, ended: false, ids: [], rec: null }; }
+  fresh();
+  try { window.localStorage.removeItem("dw-omar-me"); } catch (e) {}
 
   function setState(s) {
-    qsa(".ofig").forEach(function (f) { f.classList.remove("listening", "thinking", "speaking"); if (s !== "idle") f.classList.add(s); });
+    state = s;
+    qsa(".ofig").forEach(function (f) { f.classList.remove("listening", "thinking", "speaking"); if (s !== "idle") f.classList.add(s); f.removeAttribute("data-m"); });
     var stage = qs("#o-stage"); if (stage) stage.setAttribute("data-state", s);
     clearInterval(mouth); mouth = null;
-    qsa(".ofig").forEach(function (f) { f.removeAttribute("data-m"); });
     var vt = qs(".ovid.talk"), vi = qs(".ovid.idle");
     if (vt && vi) { if (s === "speaking") { try { vt.play(); } catch (e) {} } else { try { vt.pause(); } catch (e) {} } }
     if (s === "speaking") { var seq = [2, 1, 3, 2, 0, 1, 2, 3, 1, 0, 2, 1], k = 0; mouth = setInterval(function () { k = (k + 1 + (Math.random() < 0.25 ? 1 : 0)) % seq.length; qsa(".ofig").forEach(function (f) { f.setAttribute("data-m", seq[k]); }); }, 130); }
+    if (s !== "speaking" && held) { qsa(".ofig").forEach(function (f) { f.classList.remove(held); }); held = ""; }
+  }
+  /* A movement of the hands or the head. ms: how long it lasts. hold: until he stops speaking. */
+  function gesture(name, ms, hold) {
+    var figs = qsa(".ofig"); if (!figs.length) return;
+    clearTimeout(gtimer);
+    figs.forEach(function (f) { f.classList.remove("wave", "point", "nod", "explain"); void f.offsetWidth; f.classList.add(name); });
+    if (hold) { held = name; return; }
+    gtimer = setTimeout(function () { qsa(".ofig").forEach(function (f) { f.classList.remove(name); }); }, ms || 1800);
+  }
+  DW.omarGesture = gesture;
+  function gestureFor(a, speaking) {
+    if (!a) return;
+    if (a.urgent || (a.parts[0] && a.parts[0].k === "pre") || a.id === "personal" || a.id === "which.personal") gesture("point", 3200, speaking);
+    else if (a.intent === "greet" || a.intent === "thanks" || a.intent === "bye" || a.intent === "close") gesture("wave", 2300);
+    else if (a.ok) gesture(speaking ? "nod" : "explain", speaking ? 900 : 2600);
   }
   function status(t) { var el = qs("#o-status"); if (el) el.textContent = t || ""; }
   function voices(lang) { try { return synth.getVoices().filter(function (v) { return v.lang.replace("_", "-").toLowerCase().indexOf(lang) === 0; }); } catch (e) { return []; } }
@@ -339,90 +686,153 @@
     var by = function (f) { return list.filter(f)[0]; };
     return by(function (v) { return v.lang.replace("_", "-").toLowerCase() === want && male.test(v.name); }) || by(function (v) { return v.lang.replace("_", "-").toLowerCase() === want; }) || by(function (v) { return male.test(v.name); }) || list[0] || null;
   }
-  function unlock() { if (unlocked || !synth) return; unlocked = true; try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} }
+  /* Phones let a page speak only after a tap. The first tap opens both the device voice and the recordings. */
+  function unlock() {
+    if (unlocked) return; unlocked = true;
+    try { if (synth) { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } } catch (e) {}
+    try { if (clips && clips[A.lang()]) { player = player || new Audio(); player.src = SILENT; var pr = player.play(); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) {}
+  }
   function stopSpeak() {
     clearInterval(watch); watch = null;
     try { if (synth) synth.cancel(); } catch (e) {}
-    if (audio) { try { audio.pause(); } catch (e) {} audio = null; }
+    if (player) { player.onended = player.onerror = player.onplay = null; try { player.pause(); } catch (e) {} }
     setState(listening ? "listening" : "idle");
   }
   function speak(a) {
-    stopSpeak(); if (muted || !a) return;
+    stopSpeak(); if (!a || !a.parts.length) return;
+    if (muted) { gestureFor(a, false); return; }
     /* A recording is played only while its text still matches the reviewed text (see tools/omar-voice.mjs). */
-    var lang = A.lang(), set = (clips && clips[lang]) || {}, body = DW.omarText({ lead: a.lead, blocks: a.blocks });
-    var use = function (id, text) { var c = set[id]; return !c ? "" : typeof c === "string" ? c : c.src && (!c.h || c.h === fingerprint(text)) ? c.src : ""; };
-    var list = (a.pre ? [use("pre.personal", a.pre)] : []).concat([use(a.id, body)]);
-    if (list.every(function (x) { return x; })) {
-      var k = 0, next = function () {
-        if (k >= list.length) { audio = null; setState("idle"); return; }
-        try { audio = new Audio(list[k++]); audio.onplay = function () { setState("speaking"); }; audio.onended = next; audio.onerror = function () { audio = null; setState("idle"); }; var pr = audio.play(); if (pr && pr.catch) pr.catch(function () { audio = null; setState("idle"); }); } catch (e) { audio = null; setState("idle"); }
+    var lang = A.lang(), set = (clips && clips[lang]) || {}, lines = speech(a), k = 0, done = function () { setState("idle"); };
+    var list = lines.map(function (x) { var c = set[x.id]; return c && c.src && c.h === fingerprint(x.text) ? c.src : ""; });
+    if (list.length && list.every(function (x) { return x; })) {
+      player = player || new Audio(); player.preload = "auto";
+      var next = function () {
+        if (k >= list.length) { done(); return; }
+        try { player.src = list[k++]; var pr = player.play(); if (pr && pr.catch) pr.catch(done); } catch (e) { done(); }
       };
+      player.onplay = function () { if (state !== "speaking") { setState("speaking"); gestureFor(a, true); } }; player.onended = next; player.onerror = done;
       next(); return;
     }
-    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") return;
+    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") { gestureFor(a, false); return; }
     var voice = pickVoice();
-    if (!voice && lang === "ar" && voices("ar").length === 0 && synth.getVoices().length > 0) { status(L("لا يوجد صوت عربي على هذا الجهاز، فالإجابة مكتوبة فقط.", "This device has no Arabic voice, so the answer is in writing only.")); return; }
-    var parts = DW.omarText(a).replace(/([.!?\u061F:])\s+/g, "$1\n").split("\n").filter(function (x) { return x.trim(); }), n = parts.length, done = 0;
-    parts.forEach(function (p, i) {
-      var u = new SpeechSynthesisUtterance(p.trim()); u.lang = voice ? voice.lang : ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-GB")); if (voice) u.voice = voice; u.rate = 0.97; u.pitch = 0.9;
-      if (i === 0) u.onstart = function () { setState("speaking"); };
-      u.onend = u.onerror = function () { done++; if (done >= n) { clearInterval(watch); watch = null; setState("idle"); } };
+    if (!voice && lang === "ar" && voices("ar").length === 0 && synth.getVoices().length > 0) { status(L("لا يوجد صوت عربي على هذا الجهاز، فالإجابة مكتوبة فقط.", "This device has no Arabic voice, so the answer is in writing only.")); gestureFor(a, false); return; }
+    var n = lines.length, fin = 0;
+    lines.forEach(function (p, i) {
+      var u = new SpeechSynthesisUtterance(p.text); u.lang = voice ? voice.lang : ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-GB")); if (voice) u.voice = voice; u.rate = 0.97; u.pitch = 0.9;
+      if (i === 0) u.onstart = function () { setState("speaking"); gestureFor(a, true); };
+      u.onend = u.onerror = function () { fin++; if (fin >= n) { clearInterval(watch); watch = null; done(); } };
       try { synth.speak(u); } catch (e) {}
     });
-    var seen = false; watch = setInterval(function () { if (synth.speaking) seen = true; else if (seen) { clearInterval(watch); watch = null; setState("idle"); } }, 600);
+    var seen = false; watch = setInterval(function () { if (synth.speaking) seen = true; else if (seen) { clearInterval(watch); watch = null; done(); } }, 600);
+    setTimeout(function () { if (state !== "speaking") gestureFor(a, false); }, 900);
   }
   function fingerprint(text) { var h = 0x811c9dc5, i; text = String(text || "").replace(/\s+/g, " ").trim(); for (i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul ? Math.imul(h, 0x01000193) >>> 0 : ((h * 0x01000193) >>> 0); } return ("0000000" + h.toString(16)).slice(-8); }
+  DW.omarPrint = fingerprint;
   function loadClips() {
     if (clips !== null || !CO.clips || !/^https?:$/.test(location.protocol)) return;
     clips = {}; fetch(CO.clips, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { clips = j || {}; }).catch(function () { clips = {}; });
   }
-  DW.leave = function (p) { if (p !== "omar") { if (rec && listening) { try { rec.abort(); } catch (e) {} } listening = false; stopSpeak(); } };
+  DW.leave = function (p) { if (p !== "omar") { if (rec && listening) { try { rec.abort(); } catch (e) {} } listening = false; stopSpeak(); clearInterval(ticker); ticker = null; } };
+
+  /* =============================== THE CONVERSATION ===============================
+     A conversation is short on purpose: after some minutes he offers the summary, and a little later he closes with it. */
+  function limit() { var s = CO.session || {}, e = Math.max(0, +s.end || 0), n = Math.max(0, +s.nudge || 0); return { end: e * 60000, nudge: e && n < e ? n * 60000 : 0 }; }
+  function elapsed() { return sess.t0 ? Date.now() - sess.t0 + sess.skew : 0; }
+  function busy() { return state !== "idle" || listening; }
+  function note(a) {
+    /* the lines of this answer that belong in the summary */
+    if (!a || !a.ok) return;
+    a.parts.forEach(function (p) { if (resolve(p.id) && sess.ids.indexOf(p.id) < 0) sess.ids.push(p.id); });
+    (a.notes || []).forEach(function (k) { if (sess.ids.indexOf("gl." + k) < 0) sess.ids.push("gl." + k); });
+  }
+  function sessLine() {
+    var el = qs("#o-sess"), lim = limit(), t, left; if (!el) return;
+    if (!lim.end) { el.hidden = true; return; }
+    t = elapsed(); left = Math.max(0, Math.ceil((lim.end - t) / 60000));
+    el.className = "osess" + (sess.ended ? " done" : sess.t0 ? " on" : "");
+    var span = lim.nudge ? L("من " + lim.nudge / 60000 + " إلى " + lim.end / 60000 + " دقائق", lim.nudge / 60000 + " to " + lim.end / 60000 + " minutes") : L("حتى " + lim.end / 60000 + " دقائق", "up to " + lim.end / 60000 + " minutes");
+    el.innerHTML = '<span>' + (sess.ended ? L("انتهت المحادثة. خلاصتك في آخرها.", "The conversation has ended. Your summary is at the end of it.") : !sess.t0 ? L("محادثة قصيرة، " + span + "، وفي آخرها خلاصة تأخذها معك.", "A short conversation, " + span + ", with a summary to take with you at the end.") : left <= 1 ? L("بقيت دقيقة تقريباً.", "About a minute left.") : L("بقي نحو " + left + " دقائق.", "About " + left + " minutes left.")) +
+      '</span><i aria-hidden="true"><b style="width:' + (sess.ended ? 100 : Math.min(100, Math.round(t / lim.end * 100))) + '%"></b></i>';
+  }
+  function tick() {
+    var lim = limit(), t = elapsed();
+    sessLine();
+    if (!lim.end || sess.ended || !sess.t0 || busy() || A.route() !== "omar") return;
+    if (t >= lim.end) closeTalk("time");
+    else if (lim.nudge && t >= lim.nudge && !sess.nudged) { sess.nudged = true; var a = ans({ id: "nudge", intent: "nudge", ok: true, parts: [sp("nudge")], chips: [{ t: T(O.label.end), end: 1 }] }); talk.push({ a: a }); paint(true); speak(a); }
+  }
+  function closeTalk(why) {
+    if (sess.ended) return;
+    sess.ended = true; if (rec && listening) { try { rec.abort(); } catch (e) {} } stopSpeak();
+    var d = sess.ids.length ? recData(sess.ids, A.clock()) : null, code = d && d.n ? pack(sess.ids, A.clock()) : "";
+    sess.rec = code ? { d: d, code: code } : null; keep(code);
+    var a = ans({ id: code ? "close" : "close.empty", intent: "close", ok: true, parts: [sp(code ? "close" : "closeEmpty")], rec: sess.rec });
+    talk.push({ a: a }); paint(true); speak(a); drawQR(code);
+    A.send("omar-session", { n: asked, m: Math.round(elapsed() / 60000), k: why, r: d ? d.n : 0 });
+  }
+  function newTalk() {
+    stopSpeak(); fresh(); keep(""); store.set("dw-omar-log", []);
+    talk.push({ a: DW.omarHello(false) }); talkLang = A.lang();
+    if (A.route() === "omar") A.render(true);
+  }
+  /* For reviewers and tests: move the conversation clock forward. */
+  DW.omarSkip = function (ms) { if (!sess.t0) sess.t0 = Date.now(); sess.skew += ms; tick(); };
 
   /* =============================== THE PAGE =============================== */
-  function chipsHTML(list) { return (list || []).map(function (c) { return '<button class="chip" data-act="o-chip" data-v="' + esc(c.v || "") + '" data-i="' + esc(c.i || "") + '">' + esc(c.t) + "</button>"; }).join(""); }
+  function chipsHTML(list) { return (list || []).map(function (c) { return '<button class="chip' + (c.end ? " end" : "") + '" data-act="' + (c.end ? "o-end" : "o-chip") + '" data-v="' + esc(c.v || "") + '" data-i="' + esc(c.more ? "more" : c.i || "") + '">' + esc(c.t) + "</button>"; }).join(""); }
   function logHTML() { return talk.map(function (m, i) { return m.q ? '<div class="obub me">' + esc(m.q) + "</div>" : answerHTML(m.a, i); }).join(""); }
   function paint(scroll) {
-    var log = qs("#o-log"), ch = qs("#o-chips"); if (!log) return;
+    var log = qs("#o-log"), ch = qs("#o-chips"), form = qs("#o-form"), over = qs("#o-over"), endb = qs("#o-end"); if (!log) return;
     log.innerHTML = logHTML();
     var last = talk.length ? talk[talk.length - 1].a : null;
-    if (ch) ch.innerHTML = chipsHTML(last && last.chips && last.chips.length ? last.chips : startChips());
+    if (ch) ch.innerHTML = sess.ended ? "" : chipsHTML(last && last.chips && last.chips.length ? last.chips : startChips());
+    if (form) form.hidden = sess.ended; if (over) over.hidden = !sess.ended; if (endb) endb.hidden = sess.ended || asked < 1;
     qsa("#o-log img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
-    if (scroll && log.lastElementChild) { try { log.lastElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} }
-    var tk = qs("#o-take"); if (tk) tk.hidden = asked < 1;
+    if (sess.rec) drawQR(sess.rec.code);
+    sessLine();
+    if (scroll && log.lastElementChild) { try { (qs("#o-log .obub:last-of-type") || log.lastElementChild).scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} }
   }
   function remember(q, a) {
-    if (!a || !a.ok || a.intent === "greet" || a.intent === "thanks" || a.intent === "bye" || a.intent === "identity") return;
+    if (!a || !a.ok || a.intent === "greet" || a.intent === "thanks" || a.intent === "bye" || a.intent === "identity" || a.intent === "close") return;
     var log = store.get("dw-omar-log", []); log.push({ t: Date.now(), q: String(q).slice(0, 140), v: a.v || "", i: a.intent, a: DW.omarText(a).slice(0, 420) }); store.set("dw-omar-log", log.slice(-8));
   }
   function respond(q, a) {
-    talk.push({ q: q }); talk.push({ a: a }); asked++; if (talk.length > 24) talk = talk.slice(-24);
-    remember(q, a); paint(true); speak(a);
+    if (sess.ended) return;
+    if (a.intent === "end") { talk.push({ q: q }); closeTalk("asked"); return; }
+    if (!sess.t0) sess.t0 = Date.now();
+    talk.push({ q: q }); talk.push({ a: a }); asked++; if (talk.length > 30) talk = talk.slice(-30);
+    note(a); remember(q, a); paint(true); speak(a);
     A.send("omar", { v: a.v || "", k: a.intent || "", ok: a.ok ? 1 : 0 });
     if (asked >= 3 && DW.kit) DW.kit.award("omar");
   }
+  function unknown() { return present(ans({ id: "unknown", intent: "unknown", parts: [sp("unknown")], chips: startChips() }), ctx); }
   function submit(q) {
-    q = String(q || "").trim(); if (!q) return;
+    q = String(q || "").trim(); if (!q || sess.ended) return;
     var inp = qs("#o-q"); if (inp) inp.value = "";
-    status(""); setState("thinking");
-    setTimeout(function () { respond(q, DW.omarAsk(q, ctx) || ans({ id: "unknown", intent: "unknown", blocks: [{ p: say("unknown") }], chips: startChips() })); }, 320);
+    status(""); stopSpeak(); setState("thinking");
+    setTimeout(function () { respond(q, DW.omarAsk(q, ctx) || unknown()); }, 320);
   }
   DW.pages.omar = function () {
     var two = season2(), cs = A.currentSeason(), me = ctx.me || {};
-    if (talkLang !== A.lang()) { talk = []; talkLang = A.lang(); ctx.v = null; ctx.pending = null; ctx.last = null; ctx.heard = {}; }
+    if (talkLang !== A.lang()) { fresh(); keep(""); talkLang = A.lang(); }
     if (!talk.length) talk.push({ a: DW.omarHello(false) });
     return '<section class="opage"><div class="wrap"><div class="ostage" id="o-stage" data-state="idle">' + DW.omarFigure("p") +
       '<div class="stack ometa"><div><h1>' + T(CO.name) + '</h1><span class="orole">' + T(CO.role) + "</span></div><p class=\"small\">" +
-      L("شخصية افتراضية تجيب من محتوى الحملة الذي يراجعه أعضاء هيئة التدريس. إجاباته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "A virtual character who answers from the campaign's content, which faculty review. His answers are for awareness and do not replace advice from your doctor or pharmacist.") + "</p>" +
-      (cs ? '<div class="row oseason"><span class="small">' + L("موسم ", "Season: ") + "<b>" + T(cs.s.name) + "</b></span>" + two.map(function (v) { return '<a class="sticker" style="--bg:' + v.bg + '" href="' + link(v.id) + '">' + T(v.name) + "</a>"; }).join("") + "</div>" : "") +
-      '<div class="row"><button class="chip" data-act="o-mute" id="o-mute" aria-pressed="' + (!muted) + '">' + (muted ? L("الصوت مغلق", "Sound off") : L("الصوت يعمل", "Sound on")) + '</button><a class="chip" id="o-take" href="' + link("feedback") + '"' + (asked < 1 ? " hidden" : "") + ">" + L("خلاصتي لآخذها معي", "My take-home summary") + "</a></div></div></div>" +
-      '<div class="ome" role="group" aria-label="' + L("من يسأل؟", "Who is asking?") + '"><span class="small">' + L("ليجيبك بما يخصّك (اختياري):", "So that he answers for you (optional):") + "</span>" + (O.me || []).map(function (m) { return '<button class="chip" data-act="o-me" data-id="' + m.id + '" aria-pressed="' + (!!me[m.id]) + '">' + T(m.label) + "</button>"; }).join("") + "</div>" +
+      L("شخصية افتراضية تجيب من نشرات الحملة التي يراجعها أعضاء هيئة التدريس، وتذكر مصدر كل معلومة. إجاباته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "A virtual character who answers from the campaign leaflets, which faculty review, and names the source of every fact. His answers are for awareness and do not replace advice from your doctor or pharmacist.") + "</p>" +
+      (cs ? '<div class="row oseason"><span class="small">' + L("موسم ", "Season: ") + "<b>" + T(cs.s.name) + "</b></span>" + two.map(function (v) { return '<a class="sticker" style="--bg:' + v.bg + '" href="' + link(v.id) + '">' + A.nameHTML(T(v.name)) + "</a>"; }).join("") + "</div>" : "") +
+      '<div class="osess" id="o-sess"></div>' +
+      '<div class="row"><button class="chip" data-act="o-mute" id="o-mute" aria-pressed="' + (!muted) + '">' + (muted ? L("الصوت مغلق", "Sound off") : L("الصوت يعمل", "Sound on")) + '</button><button class="chip end" data-act="o-end" id="o-end"' + (sess.ended || asked < 1 ? " hidden" : "") + ">" + L("أنهِ المحادثة وخذ خلاصتك", "End and take your summary") + "</button></div></div></div>" +
+      '<div class="ome" role="group" aria-label="' + L("من يسأل؟", "Who is asking?") + '"><span class="small">' + L("ليجيبك بما يخصّك (اختياري، ويُنسى عند انتهاء المحادثة):", "So that he answers for you (optional, and forgotten when the conversation ends):") + "</span>" + (O.me || []).map(function (m) { return '<button class="chip" data-act="o-me" data-id="' + m.id + '" aria-pressed="' + (!!me[m.id]) + '">' + T(m.label) + "</button>"; }).join("") + "</div>" +
       '<div class="olog" id="o-log" aria-live="polite">' + logHTML() + '</div><div class="ochips" id="o-chips"></div>' +
-      '<form class="oask" id="o-form" novalidate><button type="button" class="omic" data-act="o-mic" id="o-mic" aria-label="' + L("تكلّم", "Speak") + '">' + icon("omar") + '</button><label class="sr" for="o-q">' + L("سؤالك", "Your question") + '</label><input id="o-q" autocomplete="off" enterkeyhint="send" maxlength="240" placeholder="' + L("اضغط الميكروفون وتكلّم، أو اكتب سؤالك", "Tap the microphone and speak, or type your question") + '"><button type="submit" class="btn">' + L("اسأل", "Ask") + '</button></form><p class="small" id="o-status" role="status"></p>' +
+      '<form class="oask" id="o-form" novalidate' + (sess.ended ? " hidden" : "") + '><button type="button" class="omic" data-act="o-mic" id="o-mic" aria-label="' + L("تكلّم", "Speak") + '">' + icon("omar") + '</button><label class="sr" for="o-q">' + L("سؤالك", "Your question") + '</label><input id="o-q" autocomplete="off" enterkeyhint="send" maxlength="240" placeholder="' + L("اضغط الميكروفون وتكلّم، أو اكتب سؤالك", "Tap the microphone and speak, or type your question") + '"><button type="submit" class="btn">' + L("اسأل", "Ask") + "</button></form>" +
+      '<div class="oover" id="o-over"' + (sess.ended ? "" : " hidden") + '><button class="btn big" type="button" data-act="o-new">' + icon("omar") + T(O.label.fresh) + '</button><a class="btn line" href="' + link("feedback") + '">' + L("قل لنا رأيك", "Tell us what you think") + '</a><span class="small">' + L("المحادثة الجديدة تبدأ من أول، ويُمسح ما قيل في هذه من هذا الجهاز.", "A new conversation starts afresh, and what was said in this one is cleared from this device.") + '</span></div><p class="small" id="o-status" role="status"></p>' +
       '<details class="ohow"><summary>' + L("كيف يعمل د. عمر؟", "How Dr Omar works") + '</summary><ul class="clean"><li>' + L("يجيب عن مطعومَي الموسم المفتوح وعن مطاعيم المواسم التي سبقته. مطاعيم المواسم القادمة تُفتح في موعدها.", "He answers on the two vaccines of the open season and on those of earlier seasons. Vaccines of coming seasons open on their dates.") + "</li><li>" +
-      L("كل إجابة مأخوذة من نشرات الحملة ومعها مصدرها. ما لا يجد له جواباً موثّقاً يقول فيه: لا أعرف.", "Every answer is taken from the campaign's leaflets and carries its source. Where he has no sourced answer, he says so.") + "</li><li>" +
-      L("عند الضغط على الميكروفون يحوّل متصفحك صوتك إلى نص عبر خدمة التعرّف على الكلام التابعة له. الموقع لا يسجّل صوتك ولا يرسل سؤالك إلى أي جهة، وآخر أسئلتك تبقى على جهازك فقط لتظهر في خلاصتك.", "When you tap the microphone, your browser turns your voice into text through its own speech service. The site does not record your voice or send your question anywhere, and your latest questions stay on your own device only, to appear in your summary.") + "</li><li>" +
+      L("كل إجابة سطور منقولة من نشرات الحملة كما هي، ومعها اسم مصدرها. اسأله «شو مصدرك؟» ليعرض المراجع كاملة. ما لا يجد له جواباً موثّقاً يقول فيه: لا أعرف.", "Every answer is made of lines taken from the campaign leaflets as they stand, with the name of the source. Ask him 'what is your source?' to see the full references. Where he has no sourced answer, he says so.") + "</li><li>" +
+      L("يجيب بسطور قصيرة ويشرح الكلمات الصعبة. قل «كمّل» ليزيدك، أو اسأله «شو يعني...؟».", "He answers in short lines and explains difficult words. Say 'tell me more' for the rest, or ask him 'what does ... mean?'.") + "</li><li>" +
+      L("المحادثة قصيرة، وفي آخرها خلاصة بما سألت عنه. ترسلها أنت إلى واتساب أو تفتحها على هاتفك برمز. الموقع لا يطلب رقم هاتفك ولا يحفظ الخلاصة.", "The conversation is short, and it ends with a summary of what you asked about. You send it to WhatsApp yourself, or open it on your phone with a code. The site does not ask for your phone number and does not keep the summary.") + "</li><li>" +
+      L("عند الضغط على الميكروفون يحوّل متصفحك صوتك إلى نص عبر خدمة التعرّف على الكلام التابعة له. الموقع لا يسجّل صوتك ولا يرسل سؤالك إلى أي جهة.", "When you tap the microphone, your browser turns your voice into text through its own speech service. The site does not record your voice or send your question anywhere.") + "</li><li>" +
       L("لا يعطي نصيحة لحالة بعينها. في الطوارئ اتصل على 911.", "He gives no advice on individual cases. In an emergency call 911.") + "</li></ul></details>" +
-      (A.previewOn || A.review ? '<details class="ohow orev"><summary>' + L("للمراجعين: كل ما يقوله د. عمر", "For reviewers: everything Dr Omar says") + "</summary><p class=\"small\">" + L("هذه كل الإجابات الثابتة بهذه اللغة، مأخوذة من النشرات كما هي. راجعها علمياً ولغوياً، ثم نزّل الملف لتسجيلها بصوت بشري أو بخدمة صوت (انظر tools/omar-voice.mjs).", "These are all the fixed answers in this language, taken from the leaflets as they stand. Review them for content and language, then download the file to record them with a human voice or a voice service (see tools/omar-voice.mjs).") + '</p><div class="row"><button class="btn line" type="button" data-act="o-lines">' + L("اعرض النصوص", "Show the lines") + '</button>' + (A.framed ? "" : '<button class="btn line" type="button" data-act="o-dl">' + L("نزّل ملف النصوص", "Download the lines file") + "</button>") + '</div><div id="o-lines"></div></details>' : "") + "</div></section>";
+      (A.previewOn || A.review ? '<details class="ohow orev"><summary>' + L("للمراجعين: كل ما يقوله د. عمر", "For reviewers: everything Dr Omar says") + "</summary><p class=\"small\">" + L("هذه كل السطور التي يقولها بهذه اللغة، كل سطر باسمه. سطور النشرات منقولة كما هي. راجعها علمياً ولغوياً، ثم نزّل الملف لتسجيلها بصوت بشري أو بخدمة صوت (انظر tools/omar-voice.mjs).", "These are all the lines he says in this language, each with its name. Leaflet lines are taken as they stand. Review them for content and language, then download the file to record them with a human voice or a voice service (see tools/omar-voice.mjs).") + '</p><div class="row"><button class="btn line" type="button" data-act="o-lines">' + L("اعرض السطور", "Show the lines") + '</button>' + (A.framed ? "" : '<button class="btn line" type="button" data-act="o-dl">' + L("نزّل ملف السطور", "Download the lines file") + "</button>") + '<button class="btn line" type="button" data-act="o-skip">' + L("قدّم الوقت دقيقتين", "Move the clock two minutes on") + '</button></div><div id="o-lines"></div></details>' : "") + "</div></section>";
   };
   DW.after.omar = function () {
     loadClips(); paint(false);
@@ -430,53 +840,81 @@
     qsa(".ofig img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
     if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () {};
     if (!SR) status(L("متصفحك لا يدعم التعرّف على الصوت. اكتب سؤالك، أو افتح الموقع في كروم أو سفاري.", "Your browser has no speech recognition. Type your question, or open the site in Chrome or Safari."));
+    clearInterval(ticker); ticker = setInterval(tick, 1000);
+    if (asked < 1 && !sess.ended) setTimeout(function () { if (A.route() === "omar" && state === "idle") gesture("wave", 2300); }, 500);
     /* arriving from a leaflet: #omar?v=flu opens the conversation on that vaccine */
     var hv = /[?&]v=([a-z]+)/.exec(location.hash || ""), v0 = A.vac(DW.omarAbout || (hv && hv[1]) || "");
     DW.omarAbout = "";
-    if (v0) {
+    if (v0 && !sess.ended) {
       try { window.history.replaceState(null, "", location.pathname + location.search + "#omar"); } catch (e) {}
-      var q0 = A.lang() === "ar" ? "احكيلي عن " + T(v0.vac) : "Tell me about the " + A.lc(T(v0.vac));
-      if (A.isOpen(v0.id)) { status(""); setState("thinking"); ctx.v = v0.id; ctx.pending = null; ctx.last = "what"; setTimeout(function () { respond(q0, build(v0, "what", flagsOf(ctx) || {})); }, 260); }
+      var q0 = A.lang() === "ar" ? "احكيلي عن " + nm(v0) : "Tell me about the " + nm(v0);
+      if (A.isOpen(v0.id)) { status(""); setState("thinking"); setTimeout(function () { respond(q0, DW.omarBuild(v0.id, "what", ctx)); }, 260); }
       else submit(q0);
     }
   };
   DW.acts["o-chip"] = function (el) {
-    unlock(); var v = el.getAttribute("data-v"), i = el.getAttribute("data-i"), t = el.textContent;
-    if (v && A.isOpen(v)) { status(""); setState("thinking"); ctx.v = v; ctx.pending = null; var a = build(A.vac(v), i || "what", flagsOf(ctx) || {}); ctx.last = a.intent; setTimeout(function () { respond(t, a); }, 260); }
+    unlock(); if (sess.ended) return;
+    var v = el.getAttribute("data-v"), i = el.getAttribute("data-i"), t = el.textContent;
+    if (i === "more" || (v && A.isOpen(v))) { status(""); stopSpeak(); setState("thinking"); var a = DW.omarBuild(v, i || "what", ctx); setTimeout(function () { respond(t, a); }, 260); }
     else submit(t);
   };
+  DW.acts["o-end"] = function () { unlock(); if (asked >= 1) closeTalk("asked"); };
+  DW.acts["o-new"] = function () { unlock(); newTalk(); };
+  DW.acts["o-skip"] = function () { DW.omarSkip(120000); };
   DW.acts["o-about"] = function (el) { DW.omarAbout = el.getAttribute("data-v") || ""; };
   DW.acts["o-lines"] = function () {
-    var el = qs("#o-lines"), all = DW.omarLines(), n = 0; if (!el) return;
+    var el = qs("#o-lines"), all = DW.omarLines(), n = 0, bad = DW.omarUnsourced(); if (!el) return;
     all.forEach(function (x) { n += x.text.length; });
-    el.innerHTML = '<p class="small"><b>' + L(all.length + " نصاً، " + n.toLocaleString("en-GB") + " حرفاً", all.length + " lines, " + n.toLocaleString("en-GB") + " characters") + "</b></p>" + all.map(function (x) { return '<div class="oline"><code dir="ltr">' + esc(x.id) + "</code><p>" + esc(x.text) + "</p></div>"; }).join("");
+    el.innerHTML = '<p class="small"><b>' + L(all.length + " سطراً، " + n.toLocaleString("en-GB") + " حرفاً", all.length + " lines, " + n.toLocaleString("en-GB") + " characters") + "</b> " + (bad.length ? L("إجابات بلا مصدر: ", "Answers with no source: ") + esc(bad.join(", ")) : L("كل إجابة فيها معلومة تذكر مصدرها.", "Every answer that states a fact names its source.")) + "</p>" + all.map(function (x) { return '<div class="oline"><code dir="ltr">' + esc(x.id) + "</code><p>" + esc(x.text) + "</p></div>"; }).join("");
   };
   DW.acts["o-dl"] = function () {
-    try { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ lang: A.lang(), lines: DW.omarLines() }, null, 1)], { type: "application/json" })); a.download = "omar-lines-" + A.lang() + ".json"; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+    try { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ lang: A.lang(), lines: DW.omarLines() }, null, 1)], { type: "application/json" })); a.download = "lines-" + A.lang() + ".json"; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
   };
   DW.acts["o-replay"] = function (el) { unlock(); var m = talk[+el.getAttribute("data-i")]; if (m && m.a) { var was = muted; muted = false; speak(m.a); muted = was; } };
   DW.acts["o-mute"] = function (el) { muted = !muted; store.set("dw-omar-mute", muted); if (muted) stopSpeak(); el.setAttribute("aria-pressed", !muted); el.textContent = muted ? L("الصوت مغلق", "Sound off") : L("الصوت يعمل", "Sound on"); };
-  DW.acts["o-me"] = function (el) { var id = el.getAttribute("data-id"); ctx.me = ctx.me || {}; ctx.me[id] = !ctx.me[id]; store.set("dw-omar-me", ctx.me); el.setAttribute("aria-pressed", !!ctx.me[id]); };
-  DW.acts["o-mic"] = function () {
-    unlock();
-    if (listening) { try { rec.stop(); } catch (e) {} return; }
-    if (!SR) { status(L("متصفحك لا يدعم التعرّف على الصوت. اكتب سؤالك، أو افتح الموقع في كروم أو سفاري.", "Your browser has no speech recognition. Type your question, or open the site in Chrome or Safari.")); var i = qs("#o-q"); if (i) i.focus(); return; }
-    if (A.framed) { status(L("الميكروفون لا يعمل داخل صفحة معاينة مضمّنة. افتح الموقع على عنوانه المباشر لتسأل بصوتك، أو اكتب سؤالك هنا.", "The microphone does not work inside an embedded preview. Open the site at its own address to ask by voice, or type your question here.")); var fi = qs("#o-q"); if (fi) fi.focus(); return; }
-    stopSpeak();
-    var lang = A.lang(), heard = "", err = "";
-    try { rec = new SR(); } catch (e) { status(L("تعذّر تشغيل الميكروفون. اكتب سؤالك.", "The microphone could not start. Type your question.")); return; }
-    rec.lang = (CO.listen || {})[lang] || (lang === "ar" ? "ar-JO" : "en-GB"); rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;
+  DW.acts["o-me"] = function (el) { var id = el.getAttribute("data-id"); ctx.me = ctx.me || {}; ctx.me[id] = !ctx.me[id]; el.setAttribute("aria-pressed", !!ctx.me[id]); };
+
+  /* Listening. The browser may offer several readings of what was said: he takes the one he can answer best.
+     Jordanian Arabic first, then the Arabic the device does have. */
+  function tongues() { var lang = A.lang(), first = (CO.listen || {})[lang], list = lang === "ar" ? ["ar-JO", "ar-SA", "ar-EG", "ar"] : ["en-GB", "en-US", "en"]; if (first) { list = list.filter(function (x) { return x !== first; }); list.unshift(first); } return list; }
+  function bestOf(alts) {
+    var top = alts[0] || "", score = -1;
+    alts.forEach(function (t) {
+      var a = null, s; try { a = DW.omarAsk(t, JSON.parse(JSON.stringify(ctx))); } catch (e) {}
+      s = !a ? 0 : a.ok && a.intent !== "greet" ? 3 : a.intent === "which" || a.intent === "need" || a.intent === "rumours" ? 2 : a.intent === "clarify" ? 1 : a.ok ? 2 : 0;
+      if (s > score) { score = s; top = t; }
+    });
+    return top;
+  }
+  DW.omarBest = bestOf;
+  function listen(retry) {
+    var lang = A.lang(), heard = "", alts = [], err = "", list = tongues(), fail = L("تعذّر تشغيل الميكروفون. اكتب سؤالك.", "The microphone could not start. Type your question.");
+    try { rec = new SR(); } catch (e) { status(fail); return; }
+    rec.lang = list[Math.min(langAt, list.length - 1)]; rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = false;
     rec.onstart = function () { listening = true; setState("listening"); var b = qs("#o-mic"); if (b) b.classList.add("on"); status(L("أسمعك. تكلّم الآن.", "Listening. Speak now.")); };
-    rec.onresult = function (e) { var t = "", i; for (i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; heard = t; var inp = qs("#o-q"); if (inp) inp.value = t; };
+    rec.onresult = function (e) {
+      var t = "", i, j, r;
+      for (i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      heard = t; var inp = qs("#o-q"); if (inp) inp.value = t;
+      if (e.results.length === 1 && e.results[0].isFinal) { r = e.results[0]; alts = []; for (j = 0; j < r.length; j++) if (r[j].transcript && alts.indexOf(r[j].transcript) < 0) alts.push(r[j].transcript); }
+    };
     rec.onerror = function (e) { err = e.error || "error"; };
     rec.onend = function () {
       listening = false; setState("idle"); var b = qs("#o-mic"); if (b) b.classList.remove("on");
+      if (err === "language-not-supported" && langAt < list.length - 1 && !retry) { langAt++; listen(true); return; }
       if (err === "not-allowed" || err === "service-not-allowed") status(L("لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح، أو اكتب سؤالك.", "The microphone was not allowed. Allow it in the browser settings, or type your question."));
       else if (err === "network") status(L("خدمة التعرّف على الصوت غير متاحة الآن. اكتب سؤالك.", "The speech service is not available now. Type your question."));
       else if (!heard.trim()) status(L("لم أسمع شيئاً. اضغط الميكروفون وجرّب مرة ثانية، أو اكتب سؤالك.", "I did not hear anything. Tap the microphone and try again, or type your question."));
-      else submit(heard);
+      else submit(alts.length > 1 ? bestOf(alts) : heard);
     };
-    try { rec.start(); } catch (e) { status(L("تعذّر تشغيل الميكروفون. اكتب سؤالك.", "The microphone could not start. Type your question.")); }
+    try { rec.start(); } catch (e) { status(fail); }
+  }
+  DW.acts["o-mic"] = function () {
+    unlock(); if (sess.ended) return;
+    if (listening) { try { rec.stop(); } catch (e) {} return; }
+    if (!SR) { status(L("متصفحك لا يدعم التعرّف على الصوت. اكتب سؤالك، أو افتح الموقع في كروم أو سفاري.", "Your browser has no speech recognition. Type your question, or open the site in Chrome or Safari.")); var i = qs("#o-q"); if (i) i.focus(); return; }
+    if (A.framed) { status(L("الميكروفون لا يعمل داخل صفحة معاينة مضمّنة. افتح الموقع على عنوانه المباشر لتسأل بصوتك، أو اكتب سؤالك هنا.", "The microphone does not work inside an embedded preview. Open the site at its own address to ask by voice, or type your question here.")); var fi = qs("#o-q"); if (fi) fi.focus(); return; }
+    stopSpeak(); listen(false);
   };
-  DW.omarState = function () { return { talk: talk, ctx: ctx, asked: asked }; };
+  DW.omarState = function () { return { talk: talk, ctx: ctx, asked: asked, sess: sess, state: state }; };
 })();

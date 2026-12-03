@@ -14,7 +14,7 @@
   var QORDER = []; (C.quarters || []).forEach(function (q) { (q.vaccines || []).forEach(function (id) { QORDER.push(id); }); });
   DW.vaccines = DW.vaccines.map(function (v, i) { return [QORDER.indexOf(v.id) < 0 ? 100 + i : QORDER.indexOf(v.id), v]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
   var VIDS = DW.vaccines.map(function (v) { return v.id; });
-  var PAGES = ["home"].concat(VIDS).concat(["omar", "year", "feedback", "checker", "myths", "games", "videos", "students", "impact", "today", "play", "teams", "workshop", "certificate", "about"]);
+  var PAGES = ["home"].concat(VIDS).concat(["omar", "record", "year", "feedback", "checker", "myths", "games", "videos", "students", "impact", "today", "play", "teams", "workshop", "certificate", "about"]);
   var fixed = document.body.getAttribute("data-page") || "home";
   var embed = /[?&]embed=1/.test(location.search);
   var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
@@ -126,13 +126,25 @@
   function refs(ids, order) {
     return (ids || []).map(function (id) { var s = DW.sources[id]; if (!s) return ""; var n = order ? order.indexOf(id) + 1 : 0; return '<a class="ref" href="' + s.u + '" target="_blank" rel="noopener" title="' + esc(s.t) + '">[' + (n || L("المصدر", "source")) + "]</a>"; }).join(" ");
   }
+  /* Arabic names carry the English name in brackets. short() drops it where space is tight or the text is read aloud. */
+  function short(t) { t = String(t == null ? "" : t); return lang === "ar" ? t.replace(/\s*\((?=[^)]*[A-Za-z])[^)]*\)/g, "").trim() : t; }
+  /* The same name on a page: the English part in a lighter span of its own. */
+  function nameHTML(t) { t = esc(t == null ? "" : t); return lang === "ar" ? t.replace(/\s*(\((?=[^)]*[A-Za-z])[^)]*\))/g, ' <span class="nen" dir="ltr">$1</span>') : t; }
+  /* What the disease is, in two short everyday sentences. */
+  function plainHTML(v) { return v && v.plain ? '<p class="plain"><b>' + L("بكلمات بسيطة:", "In plain words:") + "</b> " + esc(T(v.plain)) + "</p>" : ""; }
+  /* Sources by name: who says so, and when. */
+  function srcOf(id) { return DW.sources[id] || (DW.csources || {})[id] || null; }
+  function srcName(id) { var s = srcOf(id); return s ? (s.n ? T(s.n) : String(s.t).split(". ")[0]) : ""; }
+  function srcList(ids) { var seen = {}; return (ids || []).filter(function (id) { var n = srcName(id); if (!n || seen[n]) return false; seen[n] = 1; return true; }); }
+  function refNames(ids) { return srcList(ids).map(function (id) { var s = srcOf(id); return s.u ? '<a class="refn" href="' + s.u + '" target="_blank" rel="noopener" title="' + esc(s.t) + '">' + esc(srcName(id)) + "</a>" : '<span class="refn">' + esc(srcName(id)) + "</span>"; }).join(L("، ", ", ")); }
+  function refText(ids) { return srcList(ids).map(srcName).join(L("، ", ", ")); }
   function stamps() { return store.get("dw-stamps", {}); }
   function cardHTML() {
     var st = stamps(), n = VIDS.filter(function (id) { return st[id]; }).length, all = VIDS.length;
     return '<div class="acard" id="card"><header><b>' + L("بطاقة الوعي 2027", "Awareness card 2027") + '</b><span class="small">' + L(n + " من " + all + " أختام", n + " of " + all + " stamps") + '</span></header><div class="slots">' +
       DW.vaccines.map(function (v) {
         var open = isOpen(v.id), q = seasonOf(v.id);
-        return '<a class="slot' + (open ? "" : " locked") + '" style="--bg:' + v.bg + ";--deep:" + v.deep + '" href="' + link(v.id) + '">' + pict(v.id) + "<b>" + T(v.name) + "</b><small>" + (open ? T(v.tag) : lockNote(v.id)) + "</small>" + (st[v.id] ? '<span class="stamp">' + L("تمّ", "Done") + "</span>" : "") + (q ? '<i class="qn">' + q.n + "</i>" : "") + "</a>";
+        return '<a class="slot' + (open ? "" : " locked") + '" style="--bg:' + v.bg + ";--deep:" + v.deep + '" href="' + link(v.id) + '">' + pict(v.id) + "<b>" + nameHTML(T(v.name)) + "</b><small>" + (open ? T(v.tag) : lockNote(v.id)) + "</small>" + (st[v.id] ? '<span class="stamp">' + L("تمّ", "Done") + "</span>" : "") + (q ? '<i class="qn">' + q.n + "</i>" : "") + "</a>";
       }).join("") + '</div><p class="small" style="margin-top:10px">' +
       (n === all ? L("أكملتَ البطاقة. شاركها وادعُ غيرك إلى جمع الأختام.", "Card complete. Share it and invite someone else to collect the stamps.") : L("ختمان في كل موسم. افتح مطعوم الموسم وأجب عن سؤاله لتحصل على الختم.", "Two stamps each season. Open a vaccine of the season and answer its question to earn the stamp.")) + "</p></div>";
   }
@@ -142,7 +154,7 @@
     if (!isOpen(id)) return '<div class="film"><div class="ph lockph" style="background:' + v.bg + '">' + icon("lock") + "<span>" + lockNote(id) + "</span></div></div>";
     if (!f.ready && !f.youtube) return '<div class="film"><div class="ph" style="background:' + v.bg + '">' + pict(id) + "<span>" + L("الفيلم قيد الإعداد", "Film in preparation") + "</span></div></div>";
     if (f.youtube) return '<div class="film" data-yt="' + esc(f.youtube) + '"><button class="ph" data-act="yt" style="border:0;cursor:pointer;background:' + v.bg + '">' + pict(id) + "<span>" + L("شغّل الفيلم", "Play the film") + "</span></button></div>";
-    return '<div class="film"><video controls playsinline preload="none" poster="' + f.poster + '" aria-label="' + esc(T(v.vac)) + '"><source src="' + f.file + '" type="video/mp4"></video></div>';
+    return '<div class="film"><video controls playsinline preload="none" poster="' + f.poster + '" aria-label="' + esc(short(T(v.vac))) + '"><source src="' + f.file + '" type="video/mp4"></video></div>';
   }
   function mythHTML(m) {
     var tr = m.t && DW.tricks[m.t];
@@ -151,7 +163,7 @@
   }
   function shareRow(p) {
     var base = C.siteUrl ? C.siteUrl.replace(/\/$/, "") + "/" + (p === "home" ? "" : p + ".html") : location.href.split("#")[0] + "#" + p;
-    var text = L("جرعة وعي: معلومة موثوقة عن ", "A Dose of Awareness: reliable information on ") + (vac(p) ? T(vac(p).vac) : T(C.campaign)) + " " + base;
+    var text = L("جرعة وعي: معلومة موثوقة عن ", "A Dose of Awareness: reliable information on ") + (vac(p) ? short(T(vac(p).vac)) : T(C.campaign)) + " " + base;
     return '<div class="row noprint"><button class="btn line" data-act="copy" data-text="' + esc(base) + '">' + L("انسخ الرابط", "Copy link") + '</button><a class="btn line" href="https://wa.me/?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">' + L("أرسل عبر واتساب", "Send on WhatsApp") + "</a></div>";
   }
 
@@ -173,7 +185,7 @@
   function sections() {
     return [[homeId(), L("الرئيسية", "Home")], ["omar", L("اسأل د. عمر", "Ask Dr Omar")], ["year", L("مواسم الحملة", "The seasons")], ["videos", L("الأفلام", "Films")], ["myths", L("إشاعات وحقائق", "Rumours and facts")], ["play", L("العب وتعلّم", "Play and learn")],
       ["checker", L("أي مطعوم أسأل عنه؟", "Which vaccine?")], ["feedback", L("رأيك وخلاصتك", "Your feedback and summary")], ["teams", L("فرق الطلبة وخطة الأفلام", "Student teams and reels plan")],
-      ["workshop", L("ورشة الصيدلاني على وسائل التواصل", "Social media pharmacist workshop")], ["students", L("ملتقى الطلبة", "Student hub")], ["impact", L("أثر الحملة", "Campaign impact")], ["about", L("عن الحملة والمصادر", "About and sources")]].concat(isApp ? [["home", L("صفحة الحملة", "Campaign page")]] : [["today", L("جرعة اليوم", "Today's dose")]]);
+      ["workshop", L("ورشة المهني الصحي على وسائل التواصل", "Health professional on social media workshop")], ["students", L("ملتقى الطلبة", "Student hub")], ["impact", L("أثر الحملة", "Campaign impact")], ["about", L("عن الحملة والمصادر", "About and sources")]].concat(isApp ? [["home", L("صفحة الحملة", "Campaign page")]] : [["today", L("جرعة اليوم", "Today's dose")]]);
   }
   function logosHTML(cls) { return (C.logos || []).map(function (l) { return '<img class="' + cls + '" data-opt src="' + l.src + '" alt="' + esc(T(l.alt)) + '">'; }).join(""); }
   function current(id, p) { return id === p || (id === "play" && p === "games") || (id === "year" && VIDS.indexOf(p) >= 0) ? ' aria-current="page"' : ""; }
@@ -218,8 +230,8 @@
   }
 
   function lockedPage(id) {
-    var v = vac(id), q = seasonOf(id), d = daysTo(q.from), mates = q.vaccines.filter(function (x) { return x !== id; }).map(function (x) { return T(vac(x).vac); });
-    return '<div style="--bg:' + v.bg + ";--deep:" + v.deep + '"><section class="vhead"><div class="wrap"><div class="stack">' + vchips(id) + "<h1>" + T(v.vac) + '</h1><div><span class="sticker" style="background:#fff">' + T(v.tag) + "</span></div></div>" + pict(id) + "</div></section>" +
+    var v = vac(id), q = seasonOf(id), d = daysTo(q.from), mates = q.vaccines.filter(function (x) { return x !== id; }).map(function (x) { return short(T(vac(x).vac)); });
+    return '<div style="--bg:' + v.bg + ";--deep:" + v.deep + '"><section class="vhead"><div class="wrap"><div class="stack">' + vchips(id) + "<h1>" + nameHTML(T(v.vac)) + '</h1><div><span class="sticker" style="background:#fff">' + T(v.tag) + "</span></div></div>" + pict(id) + "</div></section>" +
       '<div class="wrap"><div class="soon"><span class="stamp no">' + L("قريباً", "Soon") + "</span><h2>" + L("تفتح هذه النشرة يوم ", "This leaflet opens on ") + fmtDate(q.from) + "</h2><p>" +
       L("هي جزء من حملة «" + T(q.s.name) + "»" + (mates.length ? " مع " + mates.join(" و") : "") + ". بقي " + d + " يوماً.", "It is part of the " + T(q.s.name) + " campaign" + (mates.length ? ", together with the " + mates.map(lc).join(" and the ") : "") + ". " + d + " days to go.") + "</p><p>" +
       L("إن كان سؤالك عن هذا المطعوم لا ينتظر، فاسأل طبيبك أو الصيدلاني اليوم.", "If your question about this vaccine cannot wait, ask your doctor or pharmacist today.") + "</p>" +
@@ -227,7 +239,7 @@
       '<div class="row"><a class="btn" href="' + link("year") + '">' + L("مواسم الحملة الأربعة", "The four seasons of the campaign") + '</a><a class="btn line" href="' + link("omar") + '">' + L("اسأل د. عمر عن مطعومَي هذا الموسم", "Ask Dr Omar about this season's two vaccines") + "</a></div></div></div></div>";
   }
   function vchips(id) {
-    return '<div class="chips">' + DW.vaccines.map(function (x) { return '<a class="chip' + (isOpen(x.id) ? "" : " shut") + '" style="text-decoration:none' + (x.id === id ? ";background:var(--ink);color:var(--paper);border-color:var(--ink)" : "") + '" href="' + link(x.id) + '">' + T(x.name) + "</a>"; }).join("") + "</div>";
+    return '<div class="chips">' + DW.vaccines.map(function (x) { return '<a class="chip' + (isOpen(x.id) ? "" : " shut") + '" style="text-decoration:none' + (x.id === id ? ";background:var(--ink);color:var(--paper);border-color:var(--ink)" : "") + '" href="' + link(x.id) + '">' + short(T(x.name)) + "</a>"; }).join("") + "</div>";
   }
   function vaccinePage(id) {
     if (!isOpen(id)) return lockedPage(id);
@@ -235,7 +247,7 @@
     var myths = DW.myths.filter(function (m) { return m.v === id; });
     var toc = [["who", L("من يحتاجه؟", "Who needs it?")], ["dose", L("متى وكم جرعة؟", "When and how many doses?")], ["jordan", L("أين أجده في الأردن؟", "Where in Jordan?")], ["safety", L("هل هو مأمون؟", "Is it safe?")], ["scene", L("مشهد من الحياة", "A scene from daily life")], ["try", L("جرّب بنفسك", "Try it yourself")], ["rumours", L("إشاعات وحقائق", "Rumours and facts")], ["stampq", L("سؤال الختم", "Stamp question")], ["sources", L("المصادر", "Sources")]];
     return '<div style="--bg:' + v.bg + ";--deep:" + v.deep + '"><section class="vhead"><div class="wrap"><div class="stack">' + vchips(id) +
-      "<h1>" + T(v.vac) + '</h1><div><span class="sticker" style="background:#fff">' + T(v.tag) + "</span></div><p>" + T(v.intro) + "</p></div>" + pict(id) + "</div></section>" +
+      "<h1>" + nameHTML(T(v.vac)) + '</h1><div><span class="sticker" style="background:#fff">' + T(v.tag) + "</span></div>" + plainHTML(v) + "<p>" + T(v.intro) + "</p></div>" + pict(id) + "</div></section>" +
       '<div class="wrap">' + (v.pending ? '<p class="note y" style="margin-top:18px">' + L("نشرة جديدة أُضيفت للحملة السنوية. هي بانتظار مراجعة أعضاء هيئة التدريس قبل افتتاح موسمها.", "A new leaflet added for the year-long campaign. It is awaiting faculty review before its season opens.") + "</p>" : "") +
       '<div class="row" style="padding-top:18px"><a class="btn go" data-act="o-about" data-v="' + id + '" href="' + link("omar", "?v=" + id) + '">' + icon("omar") + L("اسأل د. عمر عن هذا المطعوم", "Ask Dr Omar about this vaccine") + '</a></div><div class="stats" style="padding-top:18px">' + v.stats.map(function (s) { return '<div class="stat"><b>' + T(s.n) + "</b><span>" + T(s.l) + refs([s.s], o) + "</span></div>"; }).join("") + "</div>" +
       '<div class="leaf"><nav class="toc" aria-label="' + L("أقسام النشرة", "Leaflet sections") + '">' + toc.map(function (t) { return '<a href="#' + t[0] + '" data-act="jump">' + t[1] + "</a>"; }).join("") + "</nav><div>" +
@@ -417,7 +429,7 @@
     if (c("hcw")) add("varicella", "العاملون الصحيون غير المحصَّنين: جرعتان.", "Health workers who are not immune: two doses.");
     order.sort(function (a, b) { return VIDS.indexOf(a) - VIDS.indexOf(b); });
     out("ck-out", "<h2>" + L("تحدّث مع طبيبك أو الصيدلاني عن:", "Talk to your doctor or pharmacist about:") + "</h2>" + order.map(function (id) {
-      var v = vac(id); return '<div class="tile" style="--deep:' + v.deep + '"><div class="row"><span class="sticker" style="--bg:' + v.bg + '">' + T(v.vac) + "</span>" + (isOpen(id) ? '<a href="' + link(id) + '">' + L("اقرأ النشرة", "Read the leaflet") + "</a>" : '<span class="small muted">' + L("النشرة: ", "Leaflet: ") + lc(lockNote(id)) + "</span>") + '</div><ul class="clean">' + map[id].map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div>";
+      var v = vac(id); return '<div class="tile" style="--deep:' + v.deep + '"><div class="row"><span class="sticker" style="--bg:' + v.bg + '">' + short(T(v.vac)) + "</span>" + (isOpen(id) ? '<a href="' + link(id) + '">' + L("اقرأ النشرة", "Read the leaflet") + "</a>" : '<span class="small muted">' + L("النشرة: ", "Leaflet: ") + lc(lockNote(id)) + "</span>") + '</div><ul class="clean">' + map[id].map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div>";
     }).join("") + '<p class="note">' + L("هذه القائمة للتوعية وليست تشخيصاً ولا وصفة. القرار يُتخذ مع مقدم الرعاية الصحية بحسب حالتك.", "This list is for awareness. It is not a diagnosis or a prescription. The decision is made with a health professional based on your situation.") + "</p>");
     send("checker", { n: order.length });
   };
@@ -430,7 +442,7 @@
     return list.length ? list.map(mythHTML).join("") : "<p>" + L("لا توجد نتيجة بهذه الكلمات. جرّب كلمة أخرى.", "Nothing matches those words. Try another word.") + "</p>";
   }
   DW.pages.myths = function () {
-    var chips = [["x", L("الكل", "All")]].concat(DW.vaccines.filter(function (v) { return isOpen(v.id); }).map(function (v) { return [v.id, T(v.name)]; })).concat([["all", L("عن المطاعيم عموماً", "Vaccines in general")]]), nx = nextSeason();
+    var chips = [["x", L("الكل", "All")]].concat(DW.vaccines.filter(function (v) { return isOpen(v.id); }).map(function (v) { return [v.id, short(T(v.name))]; })).concat([["all", L("عن المطاعيم عموماً", "Vaccines in general")]]), nx = nextSeason();
     if (chips.every(function (c) { return c[0] !== mythFilter; })) mythFilter = "x";
     return '<section class="band" style="border:0"><div class="wrap"><h1>' + L("إشاعات وحقائق", "Rumours and facts") + '</h1><p class="lead">' + L("أكثر ما يُتداول عن مطاعيم المواسم المفتوحة. افتح الإشاعة لترى الحقيقة ومصدرها.", "The most common claims about the vaccines of the open seasons. Open a rumour to see the fact and its source.") + (nx ? " " + L("تُضاف إشاعات الموسم القادم يوم " + fmtDate(nx.from) + ".", "The next season's rumours are added on " + fmtDate(nx.from) + ".") : "") +
       '</p><div class="note y"><b>' + L("ثلاثة أسئلة قبل أن تصدّق أو تعيد الإرسال", "Three questions before you believe or forward") + '</b><ol class="steps" style="margin-top:10px"><li>' + L("من قال هذا، وما اختصاصه؟", "Who said this, and what is their field?") + "</li><li>" + L("أين الدليل، وهل نشرته جهة موثوقة؟", "Where is the evidence, and did a trusted body publish it?") + "</li><li>" + L("لماذا يستعجلني أو يخيفني؟", "Why is it rushing or frightening me?") + "</li></ol></div>" +
@@ -500,7 +512,7 @@
     tb.setAttribute("aria-label", L("التنقل السريع", "Quick navigation")); tb.innerHTML = tabsHTML(p);
     qsa("img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
     var v = vac(p);
-    document.title = (v ? T(v.vac) : DW.titles[p] ? DW.titles[p]() : T(C.slogan)) + (p === "home" ? "" : " - " + T(C.campaign));
+    document.title = (v ? short(T(v.vac)) : DW.titles[p] ? DW.titles[p]() : T(C.slogan)) + (p === "home" ? "" : " - " + T(C.campaign));
     if (DW.after[p]) DW.after[p]();
     if (!keep) window.scrollTo(0, 0);
     if (embed && framed) { try { window.parent.postMessage({ dwHeight: document.documentElement.scrollHeight }, "*"); } catch (e) {} }
@@ -510,7 +522,7 @@
   document.addEventListener("input", function (e) { var el = e.target.closest ? e.target.closest("[data-input]") : null; if (el && DW.acts[el.getAttribute("data-input")]) DW.acts[el.getAttribute("data-input")](el, e); });
   window.addEventListener("hashchange", function () { render(false); });
 
-  DW.app = { L: L, T: T, esc: esc, qs: qs, qsa: qsa, vac: vac, link: link, refs: refs, pict: pict, store: store, send: send, api: api, apiGet: apiGet, apiPost: apiPost, hasApi: hasApi, apiRoot: apiRoot, out: out, shuffle: shuffle, filmHTML: filmHTML, mythHTML: mythHTML, cardHTML: cardHTML, stamps: stamps, fmtDate: fmtDate, parseDate: parseDate, today: today, framed: framed, embed: embed, isApp: isApp, route: route, homeId: homeId, render: render, lang: function () { return lang; }, VIDS: VIDS, icon: icon, addMonths: addMonths, addDays: addDays, shareRow: shareRow,
+  DW.app = { L: L, T: T, esc: esc, qs: qs, qsa: qsa, vac: vac, link: link, refs: refs, refNames: refNames, refText: refText, srcName: srcName, srcList: srcList, srcOf: srcOf, short: short, nameHTML: nameHTML, plainHTML: plainHTML, pict: pict, store: store, send: send, api: api, apiGet: apiGet, apiPost: apiPost, hasApi: hasApi, apiRoot: apiRoot, out: out, shuffle: shuffle, filmHTML: filmHTML, mythHTML: mythHTML, cardHTML: cardHTML, stamps: stamps, fmtDate: fmtDate, parseDate: parseDate, today: today, framed: framed, embed: embed, isApp: isApp, route: route, homeId: homeId, render: render, lang: function () { return lang; }, VIDS: VIDS, icon: icon, addMonths: addMonths, addDays: addDays, shareRow: shareRow,
     QS: QS, seasonOf: seasonOf, seasonOpen: seasonOpen, isOpen: isOpen, openVids: openVids, currentSeason: currentSeason, nextSeason: nextSeason, clock: clock, daysTo: daysTo, fmtDay: fmtDay, fmtMonths: fmtMonths, lockNote: lockNote, lc: lc, launch: launch, pre: pre, previewOn: previewOn, review: review };
   DW.start = function () {
     var rb = qs('meta[name="robots"]'); if (rb && !previewOn) rb.setAttribute("content", "index, follow");

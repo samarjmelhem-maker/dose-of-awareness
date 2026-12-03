@@ -12,7 +12,7 @@ DW.csources = {
   "zhu-23": { t: "Zhu Z, Liu S, Zhang R. Examining the persuasive effects of health communication in short videos: systematic review. J Med Internet Res 2023;25:e48508.", u: "https://doi.org/10.2196/48508" },
   "jmirinf-26": { t: "The impact of social media videos on quantitative health outcomes: systematic review. JMIR Infodemiology 2026;6:e77578.", u: "https://doi.org/10.2196/77578" },
   "cdc-cci": { t: "CDC. Clear Communication Index: user guide.", u: "https://www.cdc.gov/ccindex/" },
-  "iftaa-21": { t: "The Jordan Times. COVID vaccine does not break Ramadan fasting: Iftaa Department. 2021.", u: "https://jordantimes.com/news/local/covid-vaccine-does-not-break-ramadan-fasting-%E2%80%94-iftaa-department" }
+  "iftaa-21": { n: { ar: "دائرة الإفتاء العام، كما نقلت جوردان تايمز 2021", en: "General Iftaa Department, reported by The Jordan Times 2021" }, t: "The Jordan Times. COVID vaccine does not break Ramadan fasting: Iftaa Department. 2021.", u: "https://jordantimes.com/news/local/covid-vaccine-does-not-break-ramadan-fasting-%E2%80%94-iftaa-department" }
 };
 
 /* ============================ THE CAMPAIGN YEAR ============================
@@ -95,7 +95,7 @@ DW.angles = {
   why:     { name: { ar: "في 60 ثانية", en: "In 60 seconds" }, what: { ar: "ما المرض، ولماذا هذا المطعوم الآن.", en: "What the disease is, and why this vaccine now." } },
   who:     { name: { ar: "لمن؟", en: "Who is it for?" }, what: { ar: "فئة واحدة يخاطبها الفيلم باسمها: الحامل، كبير السن، وليّ الأمر، المسافر.", en: "One group addressed by name: the pregnant woman, the older adult, the parent, the traveller." } },
   number:  { name: { ar: "رقم واحد", en: "One number" }, what: { ar: "رقم يستوقف، مع سنته ومصدره ومعناه للمشاهد.", en: "A number that stops the scroll, with its year, its source and what it means for the viewer." } },
-  counter: { name: { ar: "عند الكاونتر", en: "At the counter" }, what: { ar: "مشهد تمثيلي قصير بين صيدلاني ومراجع، بلهجة الناس.", en: "A short acted scene between a pharmacist and a customer, in everyday speech." } },
+  counter: { name: { ar: "عند الكاونتر", en: "At the counter" }, what: { ar: "مشهد تمثيلي قصير بين مهني صحي ومراجع: في الصيدلية أو العيادة أو مركز الأمومة والطفولة، بلهجة الناس.", en: "A short acted scene between a health professional and a visitor: at the pharmacy, the clinic or the mother and child centre, in everyday speech." } },
   how:     { name: { ar: "خطوة بخطوة", en: "Step by step" }, what: { ar: "أين آخذه، وماذا أحضر معي، وكم يكلّف.", en: "Where to get it, what to bring, and what it costs." } },
   myth:    { name: { ar: "إشاعة وحقيقة", en: "Rumour and fact" }, what: { ar: "تصحيح إشاعة واحدة بالترتيب: الحقيقة، التنبيه، سبب الخطأ، الحقيقة.", en: "One rumour corrected in order: fact, warning, why it is wrong, fact." } },
   after:   { name: { ar: "بعد الجرعة", en: "After the dose" }, what: { ar: "ما المتوقع بعد المطعوم، ومتى أراجع الطبيب.", en: "What to expect after the vaccine, and when to see a doctor." } },
@@ -196,9 +196,9 @@ DW.gaps = [
   { ar: "أسئلة الزوار: ما يُسأل عنه د. عمر كثيراً يصبح فيلماً.", en: "Visitors' questions: what Dr Omar is asked most becomes a reel." }
 ];
 
-/* Six-hour workshop: Social Media Pharmacist */
+/* Six-hour workshop: the Health Professional on Social Media */
 DW.workshop = [
-  { min: 45, title: { ar: "أين يقف الصيدلاني على وسائل التواصل؟", en: "Where pharmacists stand on social media" }, how: { ar: "جرد سريع: كل فريق يتصفح سبع دقائق ويسجل خمسة منشورات عن المطاعيم، ثم نقارن النتيجة بدراسة 682 منشوراً عربياً.", en: "Feed audit: each team scrolls for seven minutes and logs five posts on vaccines, then the room compares its tally with the study of 682 Arabic posts." }, out: { ar: "ورقة جرد الفريق", en: "Team audit sheet" } },
+  { min: 45, title: { ar: "أين يقف المهني الصحي على وسائل التواصل؟", en: "Where health professionals stand on social media" }, how: { ar: "جرد سريع: كل فريق يتصفح سبع دقائق ويسجل خمسة منشورات عن المطاعيم، ثم نقارن النتيجة بدراسة 682 منشوراً عربياً كتب الصيادلة نصفها تقريباً.", en: "Feed audit: each team scrolls for seven minutes and logs five posts on vaccines, then the room compares its tally with the study of 682 Arabic posts, about half of them written by pharmacists." }, out: { ar: "ورقة جرد الفريق", en: "Team audit sheet" } },
   { min: 60, title: { ar: "جمهور واحد، رسالة واحدة، خطوة واحدة", en: "One audience, one message, one step" }, how: { ar: "خريطة الرسالة لكل فيلم من أفلام الفريق الثلاثة هذا الموسم: من نخاطب، ما الذي يمنعه، ما الحقيقة، ما الخطوة.", en: "A message map for each of the team's three reels this season: who we address, what holds them back, the fact, the step." }, out: { ar: "ثلاث خرائط رسالة", en: "Three message maps" } },
   { min: 60, title: { ar: "صحّح دون أن تنشر الإشاعة", en: "Correct without spreading the rumour" }, how: { ar: "الحيل الست في لعبة «اكشف الحيلة»، ثم إعادة كتابة منشور متداول بترتيب: الحقيقة، التنبيه، سبب الخطأ، الحقيقة.", en: "The six tricks in the Spot the trick game, then a circulating post rewritten in the order fact, warning, why it is wrong, fact." }, out: { ar: "نص تصحيح واحد", en: "One correction script" } },
   { min: 75, title: { ar: "من النص إلى الشاشة", en: "From script to screen" }, how: { ar: "تشريح الفيلم القصير: جملة افتتاح في ثلاث ثوانٍ، فكرة واحدة، نص على الشاشة، مصدر، خطوة. يكتب الفريق نص فيلم الشهر الأول بأداة بناء النص ويرسم ستة مشاهد.", en: "Anatomy of a reel: an opening line in three seconds, one idea, on-screen text, a source, a step. The team writes the script of its first month's reel in the script builder and sketches six frames." }, out: { ar: "نص ولوحة مشاهد للفيلم الأول", en: "Script and storyboard for the first reel" } },

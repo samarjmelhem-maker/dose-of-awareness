@@ -1,0 +1,1720 @@
+{
+ "lang": "en",
+ "lines": [
+  {
+   "id": "say.morning",
+   "g": "say",
+   "text": "Good morning."
+  },
+  {
+   "id": "say.evening",
+   "g": "say",
+   "text": "Good evening."
+  },
+  {
+   "id": "say.who",
+   "g": "say",
+   "text": "Who should have it first?"
+  },
+  {
+   "id": "say.dose",
+   "g": "say",
+   "text": "On doses and timing:"
+  },
+  {
+   "id": "say.where",
+   "g": "say",
+   "text": "Where to find it and what it costs:"
+  },
+  {
+   "id": "say.safety",
+   "g": "say",
+   "text": "A fair question. On safety:"
+  },
+  {
+   "id": "say.preg",
+   "g": "say",
+   "text": "On pregnancy:"
+  },
+  {
+   "id": "say.after",
+   "g": "say",
+   "text": "After the dose, this is what to expect:"
+  },
+  {
+   "id": "say.what",
+   "g": "say",
+   "text": "In short:"
+  },
+  {
+   "id": "say.myth",
+   "g": "say",
+   "text": "That is a rumour heard often. The fact:"
+  },
+  {
+   "id": "say.step",
+   "g": "say",
+   "text": "Your step today:"
+  },
+  {
+   "id": "say.mine",
+   "g": "say",
+   "text": "From what you told me:"
+  },
+  {
+   "id": "say.moreLead",
+   "g": "say",
+   "text": "There is more:"
+  },
+  {
+   "id": "say.noMore",
+   "g": "say",
+   "text": "That is all I have on this point. Ask me something else."
+  },
+  {
+   "id": "say.sourcesAll",
+   "g": "say",
+   "text": "My sources, in order: Jordan's Ministry of Health and the Jordan Food and Drug Administration first, then the World Health Organization, then the US CDC, UNICEF and peer-reviewed studies. The source of every fact is written beneath it."
+  },
+  {
+   "id": "say.sourcesLast",
+   "g": "say",
+   "text": "These are the sources of my last answer:"
+  },
+  {
+   "id": "say.sourcesOf",
+   "g": "say",
+   "text": "These are the sources of the leaflet:"
+  },
+  {
+   "id": "say.helloTime",
+   "g": "say",
+   "text": "Our talk is short, and at the end you take your summary with you."
+  },
+  {
+   "id": "say.nudge",
+   "g": "say",
+   "text": "Our time is nearly up. If you have one last question, go ahead, and then I will prepare your summary."
+  },
+  {
+   "id": "say.close",
+   "g": "say",
+   "text": "Let us stop here. This is a summary of what we covered, in plain words and with its sources. Send it to yourself on WhatsApp, or scan the code to open it on your phone."
+  },
+  {
+   "id": "say.closeEmpty",
+   "g": "say",
+   "text": "We have finished, and there is no sourced fact to summarise. Start a new conversation and ask me about one of the season's vaccines."
+  },
+  {
+   "id": "say.needMore",
+   "g": "say",
+   "text": "Other vaccines may apply as well. The full list is in the Which vaccines? tool."
+  },
+  {
+   "id": "say.need",
+   "g": "say",
+   "text": "From what you told me, this is what applies among the vaccines of the open seasons:"
+  },
+  {
+   "id": "say.needEnd",
+   "g": "say",
+   "text": "The final decision rests with the doctor or pharmacist who knows the case."
+  },
+  {
+   "id": "say.needAsk",
+   "g": "say",
+   "text": "Tell me a little more about the person you are asking for, or choose one of these:"
+  },
+  {
+   "id": "say.needNone",
+   "g": "say",
+   "text": "I found no group among the open seasons' vaccines that matches what you told me. Try the Which vaccines? tool, or ask your doctor or pharmacist."
+  },
+  {
+   "id": "say.yes",
+   "g": "say",
+   "text": "Yes, they can."
+  },
+  {
+   "id": "say.rumourAll",
+   "g": "say",
+   "text": "These are the rumours heard most about vaccines:"
+  },
+  {
+   "id": "say.which",
+   "g": "say",
+   "text": "Which vaccine are you asking about?"
+  },
+  {
+   "id": "say.whichLiver",
+   "g": "say",
+   "text": "Two kinds of hepatitis have a vaccine. Which one do you mean?"
+  },
+  {
+   "id": "say.unknown",
+   "g": "say",
+   "text": "I have no sourced answer to that. Try asking me who needs the vaccine, when it is given, where to find it and what it costs, or whether it is safe. If your question is about your own health, ask your doctor or pharmacist."
+  },
+  {
+   "id": "say.priority",
+   "g": "say",
+   "text": "Among the priority groups:"
+  },
+  {
+   "id": "say.lockedMening",
+   "g": "say",
+   "text": "For anyone travelling for Umrah or Hajj before then: the meningococcal ACWY vaccine is given at least ten days before arrival in Saudi Arabia."
+  },
+  {
+   "id": "say.personal",
+   "g": "say",
+   "text": "I cannot advise on an individual case, so take this question to your doctor or pharmacist, who know your medicines and history. In general:"
+  },
+  {
+   "id": "say.personalOnly",
+   "g": "say",
+   "text": "I cannot advise on an individual case. Take this question to your doctor or pharmacist, who know your medicines and history."
+  },
+  {
+   "id": "say.emergency",
+   "g": "say",
+   "text": "This cannot wait. With difficulty breathing, swelling of the face or lips, fainting or a seizure: call the emergency number 911 or go to the nearest hospital now."
+  },
+  {
+   "id": "say.identity",
+   "g": "say",
+   "text": "I am a virtual character, not a real doctor or pharmacist. I answer from the campaign's content, which faculty review, and every fact carries its source. For individual cases, your doctor and pharmacist are the reference."
+  },
+  {
+   "id": "say.thanks",
+   "g": "say",
+   "text": "You are welcome. Look after yourself and your family."
+  },
+  {
+   "id": "say.bye",
+   "g": "say",
+   "text": "Goodbye. And remember: before the vaccine, a dose of awareness."
+  },
+  {
+   "id": "say.noPreg",
+   "g": "say",
+   "text": "This vaccine's leaflet has no specific statement on pregnancy. Ask your doctor or pharmacist."
+  },
+  {
+   "id": "say.redflags",
+   "g": "say",
+   "text": "If a severe or unexpected effect appears, such as difficulty breathing, swelling of the face or a high fever that does not settle, see a doctor or go to emergency care at once."
+  },
+  {
+   "id": "say.fasting",
+   "g": "say",
+   "text": "In 2021 Jordan's General Iftaa Department ruled that the injected COVID-19 vaccine does not break the Ramadan fast, and the campaign's vaccines are also given by injection. If you prefer, you can have the vaccine after iftar, since pharmacies open in the evening. For the religious question in your own case, the Iftaa Department is the reference."
+  },
+  {
+   "id": "say.together",
+   "g": "say",
+   "text": "Giving more than one vaccine at a single visit has been studied and is safe."
+  },
+  {
+   "id": "say.campaign",
+   "g": "say",
+   "text": "The campaign runs through 2027 in four seasons, with two vaccines in each:"
+  },
+  {
+   "id": "occ.0",
+   "g": "say",
+   "text": "Ramadan Kareem."
+  },
+  {
+   "id": "occ.1",
+   "g": "say",
+   "text": "Eid Mubarak."
+  },
+  {
+   "id": "occ.2",
+   "g": "say",
+   "text": "Eid Mubarak."
+  },
+  {
+   "id": "hello.q1",
+   "g": "q1",
+   "text": "Hello, I am Dr Omar, your vaccine champion from A Dose of Awareness. Ask me about this season's two vaccines: the flu vaccine and the pneumococcal vaccine. Speak to me or type your question."
+  },
+  {
+   "id": "hello.short.q1",
+   "g": "q1",
+   "text": "Hello, I am Dr Omar. Ask me about the flu vaccine and the pneumococcal vaccine."
+  },
+  {
+   "id": "campaign.q1.open",
+   "g": "say",
+   "text": "A safe winter: Seasonal influenza and Pneumococcal disease, open."
+  },
+  {
+   "id": "hello.q2",
+   "g": "q2",
+   "text": "Hello, I am Dr Omar, your vaccine champion from A Dose of Awareness. Ask me about this season's two vaccines: the meningococcal ACWY vaccine and the hepatitis A vaccine. Speak to me or type your question."
+  },
+  {
+   "id": "hello.short.q2",
+   "g": "q2",
+   "text": "Hello, I am Dr Omar. Ask me about the meningococcal ACWY vaccine and the hepatitis A vaccine."
+  },
+  {
+   "id": "campaign.q2.open",
+   "g": "say",
+   "text": "Safe travel, safe summer: Meningococcal disease and Hepatitis A, open."
+  },
+  {
+   "id": "campaign.q2.soon",
+   "g": "say",
+   "text": "Safe travel, safe summer: Meningococcal disease and Hepatitis A, opens on 1 April 2027."
+  },
+  {
+   "id": "hello.q3",
+   "g": "q3",
+   "text": "Hello, I am Dr Omar, your vaccine champion from A Dose of Awareness. Ask me about this season's two vaccines: the measles vaccine (MMR) and the chickenpox vaccine. Speak to me or type your question."
+  },
+  {
+   "id": "hello.short.q3",
+   "g": "q3",
+   "text": "Hello, I am Dr Omar. Ask me about the measles vaccine (MMR) and the chickenpox vaccine."
+  },
+  {
+   "id": "campaign.q3.open",
+   "g": "say",
+   "text": "From the first birthday to school: Measles and Chickenpox (varicella), open."
+  },
+  {
+   "id": "campaign.q3.soon",
+   "g": "say",
+   "text": "From the first birthday to school: Measles and Chickenpox (varicella), opens on 1 July 2027."
+  },
+  {
+   "id": "hello.q4",
+   "g": "q4",
+   "text": "Hello, I am Dr Omar, your vaccine champion from A Dose of Awareness. Ask me about this season's two vaccines: the HPV vaccine and the hepatitis B vaccine. Speak to me or type your question."
+  },
+  {
+   "id": "hello.short.q4",
+   "g": "q4",
+   "text": "Hello, I am Dr Omar. Ask me about the HPV vaccine and the hepatitis B vaccine."
+  },
+  {
+   "id": "campaign.q4.open",
+   "g": "say",
+   "text": "Two vaccines that prevent cancer: Human papillomavirus (HPV) and Hepatitis B, open."
+  },
+  {
+   "id": "campaign.q4.soon",
+   "g": "say",
+   "text": "Two vaccines that prevent cancer: Human papillomavirus (HPV) and Hepatitis B, opens on 1 October 2027."
+  },
+  {
+   "id": "flu.name",
+   "g": "flu",
+   "text": "Flu vaccine."
+  },
+  {
+   "id": "flu.plain",
+   "g": "flu",
+   "text": "Seasonal influenza: A viral infection that is not a bad cold. It can lead to pneumonia or a stay in hospital."
+  },
+  {
+   "id": "flu.tag",
+   "g": "flu",
+   "text": "One dose every winter."
+  },
+  {
+   "id": "flu.step",
+   "g": "flu",
+   "text": "Your step today: Ask your pharmacist about the flu vaccine this week."
+  },
+  {
+   "id": "flu.intro",
+   "g": "flu",
+   "text": "Flu is not a bad cold. It is a viral infection that can end in pneumonia or a hospital bed, especially for older adults, people with chronic conditions, pregnant women and young children. The viruses change from season to season, which is why the vaccine is updated every year."
+  },
+  {
+   "id": "flu.who.0",
+   "g": "flu",
+   "text": "People with chronic conditions: diabetes, asthma, heart, lung and kidney disease."
+  },
+  {
+   "id": "flu.who.1",
+   "g": "flu",
+   "text": "People with cancer, weakened immunity or thalassaemia."
+  },
+  {
+   "id": "flu.who.2",
+   "g": "flu",
+   "text": "Pregnant women at any stage of pregnancy."
+  },
+  {
+   "id": "flu.who.3",
+   "g": "flu",
+   "text": "Older adults."
+  },
+  {
+   "id": "flu.who.4",
+   "g": "flu",
+   "text": "Children aged 6 months to 5 years."
+  },
+  {
+   "id": "flu.who.5",
+   "g": "flu",
+   "text": "Health workers."
+  },
+  {
+   "id": "flu.who.6",
+   "g": "flu",
+   "text": "The US CDC recommends a yearly dose for everyone aged 6 months and over."
+  },
+  {
+   "id": "flu.dose.0",
+   "g": "flu",
+   "text": "One dose every year for adults."
+  },
+  {
+   "id": "flu.dose.1",
+   "g": "flu",
+   "text": "The best time is October and November, before the season peaks. If you missed it, vaccination during winter still helps."
+  },
+  {
+   "id": "flu.dose.2",
+   "g": "flu",
+   "text": "Protection builds about two weeks after the dose."
+  },
+  {
+   "id": "flu.dose.3",
+   "g": "flu",
+   "text": "Young children vaccinated for the first time may need two doses four weeks apart. Ask the paediatrician."
+  },
+  {
+   "id": "flu.jordan.0",
+   "g": "flu",
+   "text": "Available in private pharmacies. The price set by the Jordan Food and Drug Administration for 2026/27 is 8.04 JOD for the trivalent and 9.48 JOD for the quadrivalent vaccine."
+  },
+  {
+   "id": "flu.jordan.1",
+   "g": "flu",
+   "text": "The Ministry of Health supplies a limited quantity to health centres for priority groups. Ask your health centre."
+  },
+  {
+   "id": "flu.jordan.2",
+   "g": "flu",
+   "text": "Since August 2020 the Ministry of Health has allowed trained pharmacists to give it in community pharmacies."
+  },
+  {
+   "id": "flu.jordan.3",
+   "g": "flu",
+   "text": "It is outside the national immunisation programme, and most health insurance does not cover it."
+  },
+  {
+   "id": "flu.safety.0",
+   "g": "flu",
+   "text": "The injected vaccine contains inactivated viruses, so it cannot cause flu."
+  },
+  {
+   "id": "flu.safety.1",
+   "g": "flu",
+   "text": "Common effects: a sore arm, a mild fever or tiredness for a day or two."
+  },
+  {
+   "id": "flu.safety.2",
+   "g": "flu",
+   "text": "It is safe at every stage of pregnancy and protects the newborn in the first months of life."
+  },
+  {
+   "id": "flu.safety.3",
+   "g": "flu",
+   "text": "Tell the pharmacist or doctor if you ever had a severe allergic reaction after a vaccine dose."
+  },
+  {
+   "id": "clarify.flu",
+   "g": "flu",
+   "text": "I did not quite catch that. If you mean the flu vaccine, choose one of these or ask me in other words."
+  },
+  {
+   "id": "rumours.flu",
+   "g": "flu",
+   "text": "I did not find that among the rumours we have reviewed. These are the ones heard most about the flu vaccine:"
+  },
+  {
+   "id": "pneumo.name",
+   "g": "pneumo",
+   "text": "Pneumococcal vaccine."
+  },
+  {
+   "id": "pneumo.plain",
+   "g": "pneumo",
+   "text": "Pneumococcal disease: A bacterium that causes pneumonia, meningitis and ear infection. It is hardest on children under two and older adults."
+  },
+  {
+   "id": "pneumo.tag",
+   "g": "pneumo",
+   "text": "New in the national programme."
+  },
+  {
+   "id": "pneumo.step",
+   "g": "pneumo",
+   "text": "Your step today: Child born in 2025 or later? Check the pneumococcal doses."
+  },
+  {
+   "id": "pneumo.intro",
+   "g": "pneumo",
+   "text": "Pneumococcus is a bacterium that causes pneumonia, meningitis, bloodstream infection and middle ear infection. It hits children under two, older adults and people with chronic conditions hardest."
+  },
+  {
+   "id": "pneumo.who.0",
+   "g": "pneumo",
+   "text": "Every child born on or after 1 January 2025: through the national programme."
+  },
+  {
+   "id": "pneumo.who.1",
+   "g": "pneumo",
+   "text": "Older children not covered by the programme: ask the paediatrician about catch-up vaccination."
+  },
+  {
+   "id": "pneumo.who.2",
+   "g": "pneumo",
+   "text": "Older adults: the CDC recommends it from age 50, and many countries start at 65."
+  },
+  {
+   "id": "pneumo.who.3",
+   "g": "pneumo",
+   "text": "Adults with diabetes, chronic heart, lung or kidney disease or weakened immunity, and smokers."
+  },
+  {
+   "id": "pneumo.dose.0",
+   "g": "pneumo",
+   "text": "Infants: one dose at 2 months, one at 4 months, and a booster at 12 months."
+  },
+  {
+   "id": "pneumo.dose.1",
+   "g": "pneumo",
+   "text": "Adults: a single dose of conjugate vaccine in most cases. Your doctor will choose the right product."
+  },
+  {
+   "id": "pneumo.dose.2",
+   "g": "pneumo",
+   "text": "It can be given at the same visit as the flu vaccine."
+  },
+  {
+   "id": "pneumo.jordan.0",
+   "g": "pneumo",
+   "text": "Free at Ministry of Health centres for children born from 1 January 2025."
+  },
+  {
+   "id": "pneumo.jordan.1",
+   "g": "pneumo",
+   "text": "Given in the same session as the other programme vaccines."
+  },
+  {
+   "id": "pneumo.jordan.2",
+   "g": "pneumo",
+   "text": "For adults: not covered by the national programme. Ask your doctor or pharmacist about availability and price."
+  },
+  {
+   "id": "pneumo.jordan.3",
+   "g": "pneumo",
+   "text": "In April 2026 the varicella vaccine was added as well, the fourteenth vaccine in the programme."
+  },
+  {
+   "id": "pneumo.safety.0",
+   "g": "pneumo",
+   "text": "Conjugate vaccines have been given to infants worldwide since 2000, and more than 160 countries include them in their programmes."
+  },
+  {
+   "id": "pneumo.safety.1",
+   "g": "pneumo",
+   "text": "Common effects: redness or soreness at the injection site, a mild fever, sleepiness or reduced appetite for a day or two."
+  },
+  {
+   "id": "pneumo.safety.2",
+   "g": "pneumo",
+   "text": "Giving more than one vaccine at a single visit has been studied and is safe."
+  },
+  {
+   "id": "pneumo.safety.3",
+   "g": "pneumo",
+   "text": "Vaccinating children also reduces infection among older adults at home."
+  },
+  {
+   "id": "clarify.pneumo",
+   "g": "pneumo",
+   "text": "I did not quite catch that. If you mean the pneumococcal vaccine, choose one of these or ask me in other words."
+  },
+  {
+   "id": "rumours.pneumo",
+   "g": "pneumo",
+   "text": "I did not find that among the rumours we have reviewed. These are the ones heard most about the pneumococcal vaccine:"
+  },
+  {
+   "id": "mening.name",
+   "g": "mening",
+   "text": "Meningococcal ACWY vaccine."
+  },
+  {
+   "id": "mening.plain",
+   "g": "mening",
+   "text": "Meningococcal disease: A bacterial infection that develops within hours: high fever, severe headache and a stiff neck. It spreads through droplets, and the risk rises in crowds such as Hajj and Umrah."
+  },
+  {
+   "id": "mening.tag",
+   "g": "mening",
+   "text": "Ten days before Umrah or Hajj."
+  },
+  {
+   "id": "mening.step",
+   "g": "mening",
+   "text": "Your step today: Booked Umrah? Work out your vaccination deadline."
+  },
+  {
+   "id": "mening.intro",
+   "g": "mening",
+   "text": "Bacterial meningitis develops within hours: high fever, severe headache and a stiff neck. It spreads through droplets and close contact, so the risk rises in mass gatherings such as Hajj and Umrah. A traveller can also return carrying the bacteria without symptoms and pass them to the family."
+  },
+  {
+   "id": "mening.who.0",
+   "g": "mening",
+   "text": "Everyone aged one year or over travelling for Hajj or Umrah: an entry requirement."
+  },
+  {
+   "id": "mening.who.1",
+   "g": "mening",
+   "text": "Seasonal workers in the Hajj areas."
+  },
+  {
+   "id": "mening.who.2",
+   "g": "mening",
+   "text": "People without a spleen or with certain immune deficiencies: on a doctor's advice."
+  },
+  {
+   "id": "mening.who.3",
+   "g": "mening",
+   "text": "Travellers to countries of the African meningitis belt."
+  },
+  {
+   "id": "mening.dose.0",
+   "g": "mening",
+   "text": "One dose of the quadrivalent conjugate vaccine."
+  },
+  {
+   "id": "mening.dose.1",
+   "g": "mening",
+   "text": "At least ten days before arrival."
+  },
+  {
+   "id": "mening.dose.2",
+   "g": "mening",
+   "text": "The certificate is valid for 5 years for the conjugate vaccine."
+  },
+  {
+   "id": "mening.dose.3",
+   "g": "mening",
+   "text": "Travelling every year? Check the date of your last dose before each trip."
+  },
+  {
+   "id": "mening.jordan.0",
+   "g": "mening",
+   "text": "Ministry of Health centres give it to Hajj and Umrah pilgrims. In May 2026 the Ministry said it provides the vaccine free and that centres ask for proof of travel such as a visa or a flight booking."
+  },
+  {
+   "id": "mening.jordan.1",
+   "g": "mening",
+   "text": "A paper vaccination certificate is issued. Keep it with your passport."
+  },
+  {
+   "id": "mening.jordan.2",
+   "g": "mening",
+   "text": "The Ministry gives between 10,000 and 12,000 doses a year."
+  },
+  {
+   "id": "mening.jordan.3",
+   "g": "mening",
+   "text": "Health authorities also advise pilgrims to have the seasonal flu vaccine."
+  },
+  {
+   "id": "mening.safety.0",
+   "g": "mening",
+   "text": "Common effects: a sore arm, headache or mild tiredness for a day or two."
+  },
+  {
+   "id": "mening.safety.1",
+   "g": "mening",
+   "text": "Tell the provider if you are pregnant or have ever had a severe allergic reaction to a vaccine."
+  },
+  {
+   "id": "mening.safety.2",
+   "g": "mening",
+   "text": "The vaccine protects against four groups of the bacteria (A, C, W and Y) and does not replace hygiene and not sharing personal items."
+  },
+  {
+   "id": "clarify.mening",
+   "g": "mening",
+   "text": "I did not quite catch that. If you mean the meningococcal ACWY vaccine, choose one of these or ask me in other words."
+  },
+  {
+   "id": "rumours.mening",
+   "g": "mening",
+   "text": "I did not find that among the rumours we have reviewed. These are the ones heard most about the meningococcal ACWY vaccine:"
+  },
+  {
+   "id": "locked.mening",
+   "g": "mening",
+   "text": "The meningococcal ACWY vaccine is part of the season 'Safe travel, safe summer', which opens on 1 April 2027. Until then, if your question cannot wait, ask your doctor or pharmacist."
+  },
+  {
+   "id": "hepa.name",
+   "g": "hepa",
+   "text": "Hepatitis A vaccine."
+  },
+  {
+   "id": "hepa.plain",
+   "g": "hepa",
+   "text": "Hepatitis A: A virus that infects the liver and spreads through contaminated food and water and unwashed hands. It does not become chronic."
+  },
+  {
+   "id": "hepa.tag",
+   "g": "hepa",
+   "text": "Protection from a food and water infection."
+  },
+  {
+   "id": "hepa.step",
+   "g": "hepa",
+   "text": "Your step today: Has your child turned one? Check the two hepatitis A doses."
+  },
+  {
+   "id": "hepa.intro",
+   "g": "hepa",
+   "text": "Hepatitis A is a virus that infects the liver and spreads through contaminated food and water and unwashed hands. Most young children show no clear symptoms yet still pass it on, and the illness is more severe the older the patient. It does not become chronic, but in rare cases it causes acute liver failure."
+  },
+  {
+   "id": "hepa.who.0",
+   "g": "hepa",
+   "text": "All children, through the national programme: two doses at one year and at eighteen months."
+  },
+  {
+   "id": "hepa.who.1",
+   "g": "hepa",
+   "text": "Older children and adolescents who never had the vaccine: ask the paediatrician about catch-up vaccination."
+  },
+  {
+   "id": "hepa.who.2",
+   "g": "hepa",
+   "text": "Unprotected travellers to areas where the disease is common."
+  },
+  {
+   "id": "hepa.who.3",
+   "g": "hepa",
+   "text": "Adults who were never vaccinated and want protection: on a doctor's advice."
+  },
+  {
+   "id": "hepa.dose.0",
+   "g": "hepa",
+   "text": "Jordan's national programme: two doses, the first at one year and the second at eighteen months."
+  },
+  {
+   "id": "hepa.dose.1",
+   "g": "hepa",
+   "text": "Outside the programme: two doses at least six months apart."
+  },
+  {
+   "id": "hepa.dose.2",
+   "g": "hepa",
+   "text": "Vaccination starts at one year of age."
+  },
+  {
+   "id": "hepa.dose.3",
+   "g": "hepa",
+   "text": "Travelling soon? Plan the dose as early as you can, and a late dose still helps. Ask your doctor."
+  },
+  {
+   "id": "hepa.jordan.0",
+   "g": "hepa",
+   "text": "Free at Ministry of Health centres for every child in Jordan, whatever their nationality, since July 2020."
+  },
+  {
+   "id": "hepa.jordan.1",
+   "g": "hepa",
+   "text": "Given at one year and at eighteen months, alongside the other programme vaccines."
+  },
+  {
+   "id": "hepa.jordan.2",
+   "g": "hepa",
+   "text": "For older children and adults: outside the national programme. Ask your doctor or pharmacist about availability and price."
+  },
+  {
+   "id": "hepa.jordan.3",
+   "g": "hepa",
+   "text": "In 2017, before the vaccine was introduced, 32 cases were recorded among school students in the Akeider area of Mafraq within five weeks."
+  },
+  {
+   "id": "hepa.safety.0",
+   "g": "hepa",
+   "text": "An inactivated vaccine with no live virus, and a very favourable safety profile according to WHO."
+  },
+  {
+   "id": "hepa.safety.1",
+   "g": "hepa",
+   "text": "Common effects: soreness or redness where the injection was given, and sometimes a headache, tiredness or a mild fever."
+  },
+  {
+   "id": "hepa.safety.2",
+   "g": "hepa",
+   "text": "Protection after two doses is long-lasting."
+  },
+  {
+   "id": "hepa.safety.3",
+   "g": "hepa",
+   "text": "The vaccine works alongside handwashing and safe food and water. It does not replace them."
+  },
+  {
+   "id": "clarify.hepa",
+   "g": "hepa",
+   "text": "I did not quite catch that. If you mean the hepatitis A vaccine, choose one of these or ask me in other words."
+  },
+  {
+   "id": "rumours.hepa",
+   "g": "hepa",
+   "text": "I did not find that among the rumours we have reviewed. These are the ones heard most about the hepatitis A vaccine:"
+  },
+  {
+   "id": "locked.hepa",
+   "g": "hepa",
+   "text": "The hepatitis A vaccine is part of the season 'Safe travel, safe summer', which opens on 1 April 2027. Until then, if your question cannot wait, ask your doctor or pharmacist."
+  },
+  {
+   "id": "measles.name",
+   "g": "measles",
+   "text": "Measles vaccine (MMR)."
+  },
+  {
+   "id": "measles.plain",
+   "g": "measles",
+   "text": "Measles: A very contagious illness whose virus stays in the air of a room. It can cause pneumonia or inflammation of the brain."
+  },
+  {
+   "id": "measles.tag",
+   "g": "measles",
+   "text": "Two doses, lasting protection."
+  },
+  {
+   "id": "measles.step",
+   "g": "measles",
+   "text": "Your step today: Open your child's vaccination card tonight and check the doses."
+  },
+  {
+   "id": "measles.intro",
+   "g": "measles",
+   "text": "Measles is among the most contagious diseases known: one patient can infect 9 of every 10 unprotected people nearby, and the virus stays in the air of a room for up to two hours. It can cause pneumonia or inflammation of the brain, and most deaths are in children under five."
+  },
+  {
+   "id": "measles.who.0",
+   "g": "measles",
+   "text": "All children, following the national programme."
+  },
+  {
+   "id": "measles.who.1",
+   "g": "measles",
+   "text": "Children who missed a dose: the series is completed at any time, without repeating earlier doses."
+  },
+  {
+   "id": "measles.who.2",
+   "g": "measles",
+   "text": "Adults who never had measles and have no record of two doses, especially university students, health workers and travellers."
+  },
+  {
+   "id": "measles.who.3",
+   "g": "measles",
+   "text": "Women before pregnancy: the vaccine also protects against rubella, which causes birth defects."
+  },
+  {
+   "id": "measles.dose.0",
+   "g": "measles",
+   "text": "Jordan's national programme: measles vaccine at 9 months, then MMR at 12 and 18 months. Check your child's card or the health centre to confirm."
+  },
+  {
+   "id": "measles.dose.1",
+   "g": "measles",
+   "text": "Unprotected adults: one or two doses depending on the case. University students, health workers and travellers: two doses at least four weeks apart."
+  },
+  {
+   "id": "measles.dose.2",
+   "g": "measles",
+   "text": "Outbreaks stop when 95% of children receive both doses."
+  },
+  {
+   "id": "measles.jordan.0",
+   "g": "measles",
+   "text": "Free at Ministry of Health centres and maternal and child health centres for every child in Jordan, whatever their nationality."
+  },
+  {
+   "id": "measles.jordan.1",
+   "g": "measles",
+   "text": "In 2023 UNICEF estimated that about 112,000 children under five had missed routine doses, and the Ministry ran a national measles-rubella campaign."
+  },
+  {
+   "id": "measles.jordan.2",
+   "g": "measles",
+   "text": "WHO and UNICEF confirmed that the vaccine used in the campaign is safe and effective."
+  },
+  {
+   "id": "measles.safety.0",
+   "g": "measles",
+   "text": "It has been in use for more than 50 years."
+  },
+  {
+   "id": "measles.safety.1",
+   "g": "measles",
+   "text": "Common effects: a fever or mild rash 7 to 12 days after the dose, which pass on their own."
+  },
+  {
+   "id": "measles.safety.2",
+   "g": "measles",
+   "text": "A Danish study that followed 657,461 children found no link between MMR and autism."
+  },
+  {
+   "id": "measles.safety.3",
+   "g": "measles",
+   "text": "It is not given during pregnancy or to people with severely weakened immunity. Ask your doctor."
+  },
+  {
+   "id": "clarify.measles",
+   "g": "measles",
+   "text": "I did not quite catch that. If you mean the measles vaccine (MMR), choose one of these or ask me in other words."
+  },
+  {
+   "id": "rumours.measles",
+   "g": "measles",
+   "text": "I did not find that among the rumours we have reviewed. These are the ones heard most about the measles vaccine (MMR):"
+  },
+  {
+   "id": "locked.measles",
+   "g": "measles",
+   "text": "The measles vaccine (MMR) is part of the season 'From the first birthday to school', which opens on 1 July 2027. Until then, if your question cannot wait, ask your doctor or pharmacist."
+  },
+  {
+   "id": "varicella.name",
+   "g": "varicella",
+   "text": "Chickenpox vaccine."
+  },
+  {
+   "id": "varicella.plain",
+   "g": "varicella",
+   "text": "Chickenpox (varicella): A fast-spreading viral infection with an itchy rash of blisters. It is more dangerous for infants, adults and pregnant women."
+  },
+  {
+   "id": "varicella.tag",
+   "g": "varicella",
+   "text": "The fourteenth vaccine in the national programme."
+  },
+  {
+   "id": "varicella.step",
+   "g": "varicella",
+   "text": "Your step today: Has your child turned one? Ask about the chickenpox vaccine at the health centre."
+  },
+  {
+   "id": "varicella.intro",
+   "g": "varicella",
+   "text": "Chickenpox is a fast-spreading viral infection: up to 90% of people in close contact with a case catch it if they are not immune. It brings an itchy rash of up to 500 blisters and keeps a child out of school for five or six days. It is more dangerous for infants, adults, pregnant women and people with weakened immunity, and the virus stays dormant in the body and can return years later as shingles."
+  },
+  {
+   "id": "varicella.who.0",
+   "g": "varicella",
+   "text": "Every child born on or after 1 January 2025 who has turned one: through the national programme."
+  },
+  {
+   "id": "varicella.who.1",
+   "g": "varicella",
+   "text": "Older children, adolescents and adults who never had chickenpox or the vaccine: two doses, on a doctor's advice."
+  },
+  {
+   "id": "varicella.who.2",
+   "g": "varicella",
+   "text": "Health workers who care for patients at high risk, if they are not immune."
+  },
+  {
+   "id": "varicella.who.3",
+   "g": "varicella",
+   "text": "Women before pregnancy if they are not immune, since the vaccine is not given during pregnancy."
+  },
+  {
+   "id": "varicella.dose.0",
+   "g": "varicella",
+   "text": "Jordan's national programme: a single dose at 12 months."
+  },
+  {
+   "id": "varicella.dose.1",
+   "g": "varicella",
+   "text": "One dose reduces severe disease and deaths. For wider protection WHO recommends two doses at least four weeks apart. Ask the paediatrician about a second dose."
+  },
+  {
+   "id": "varicella.dose.2",
+   "g": "varicella",
+   "text": "It can be given at the same visit as the MMR vaccine."
+  },
+  {
+   "id": "varicella.dose.3",
+   "g": "varicella",
+   "text": "Unprotected adolescents and adults: two doses."
+  },
+  {
+   "id": "varicella.jordan.0",
+   "g": "varicella",
+   "text": "Free at all health centres through their maternal and child health departments since 9 May 2026, for children born from 1 January 2025 who have turned one."
+  },
+  {
+   "id": "varicella.jordan.1",
+   "g": "varicella",
+   "text": "It is the fourteenth vaccine in the national programme, added on the advice of the national immunisation advisory committee after local studies showed the economic burden of the disease."
+  },
+  {
+   "id": "varicella.jordan.2",
+   "g": "varicella",
+   "text": "For older children and adults: outside the national programme. Ask your doctor or pharmacist about availability and price."
+  },
+  {
+   "id": "varicella.safety.0",
+   "g": "varicella",
+   "text": "It has been in use around the world since 1995."
+  },
+  {
+   "id": "varicella.safety.1",
+   "g": "varicella",
+   "text": "Common effects are mild: soreness or redness where the injection was given, and sometimes a mild rash."
+  },
+  {
+   "id": "varicella.safety.2",
+   "g": "varicella",
+   "text": "A live attenuated vaccine: it is not given during pregnancy or to people with severely weakened immunity, and pregnancy is delayed for at least four weeks after a dose."
+  },
+  {
+   "id": "varicella.safety.3",
+   "g": "varicella",
+   "text": "There is no clear evidence that vaccination programmes raise the number of shingles cases."
+  },
+  {
+   "id": "clarify.varicella",
+   "g": "varicella",
+   "text": "I did not quite catch that. If you mean the chickenpox vaccine, choose one of these or ask me in other words."
+  },
+  {
+   "id": "rumours.varicella",
+   "g": "varicella",
+   "text": "I did not find that among the rumours we have reviewed. These are the ones heard most about the chickenpox vaccine:"
+  },
+  {
+   "id": "locked.varicella",
+   "g": "varicella",
+   "text": "The chickenpox vaccine is part of the season 'From the first birthday to school', which opens on 1 July 2027. Until then, if your question cannot wait, ask your doctor or pharmacist."
+  },
+  {
+   "id": "hpv.name",
+   "g": "hpv",
+   "text": "HPV vaccine."
+  },
+  {
+   "id": "hpv.plain",
+   "g": "hpv",
+   "text": "Human papillomavirus (HPV): A common virus that most people do not feel. Some types cause cervical cancer years later."
+  },
+  {
+   "id": "hpv.tag",
+   "g": "hpv",
+   "text": "A vaccine that prevents cancer."
+  },
+  {
+   "id": "hpv.step",
+   "g": "hpv",
+   "text": "Your step today: Ask your doctor about the HPV vaccine for your daughter."
+  },
+  {
+   "id": "hpv.intro",
+   "g": "hpv",
+   "text": "HPV is very common and spreads through sexual contact, and most people who catch it feel nothing. The body usually clears it, but when certain types persist for years they cause cervical cancer and several other cancers. The vaccine prevents the infection before it happens."
+  },
+  {
+   "id": "hpv.who.0",
+   "g": "hpv",
+   "text": "Girls aged 9 to 14: the WHO priority group, because protection comes before any exposure to the virus."
+  },
+  {
+   "id": "hpv.who.1",
+   "g": "hpv",
+   "text": "Girls and young women up to 26 who have not been vaccinated."
+  },
+  {
+   "id": "hpv.who.2",
+   "g": "hpv",
+   "text": "Boys too, since the virus also causes cancers in men."
+  },
+  {
+   "id": "hpv.who.3",
+   "g": "hpv",
+   "text": "Ages 27 to 45: a decision to make with your doctor."
+  },
+  {
+   "id": "hpv.dose.0",
+   "g": "hpv",
+   "text": "WHO (2022): one or two doses for ages 9 to 20, and two doses six months apart for women over 21."
+  },
+  {
+   "id": "hpv.dose.1",
+   "g": "hpv",
+   "text": "CDC schedule: two doses when started before age 15, three doses when started later."
+  },
+  {
+   "id": "hpv.dose.2",
+   "g": "hpv",
+   "text": "People with weakened immunity need at least two doses, ideally three."
+  },
+  {
+   "id": "hpv.dose.3",
+   "g": "hpv",
+   "text": "Your doctor will set the right schedule."
+  },
+  {
+   "id": "hpv.jordan.0",
+   "g": "hpv",
+   "text": "Not yet part of the national immunisation programme."
+  },
+  {
+   "id": "hpv.jordan.1",
+   "g": "hpv",
+   "text": "Available in the private sector. Ask your doctor or pharmacist about availability and price."
+  },
+  {
+   "id": "hpv.jordan.2",
+   "g": "hpv",
+   "text": "Jordan has no national cervical screening programme, which makes prevention by vaccination more important."
+  },
+  {
+   "id": "hpv.jordan.3",
+   "g": "hpv",
+   "text": "The vaccine does not replace the regular cervical screening your doctor advises."
+  },
+  {
+   "id": "hpv.safety.0",
+   "g": "hpv",
+   "text": "It contains no live virus and no viral DNA, so it cannot cause infection or cancer."
+  },
+  {
+   "id": "hpv.safety.1",
+   "g": "hpv",
+   "text": "WHO's vaccine safety committee has reviewed the data repeatedly after hundreds of millions of doses and considers it extremely safe."
+  },
+  {
+   "id": "hpv.safety.2",
+   "g": "hpv",
+   "text": "Common effects: a sore arm, headache or brief dizziness. Sitting for 15 minutes after the dose is advised."
+  },
+  {
+   "id": "hpv.safety.3",
+   "g": "hpv",
+   "text": "There is no evidence that it affects fertility."
+  },
+  {
+   "id": "clarify.hpv",
+   "g": "hpv",
+   "text": "I did not quite catch that. If you mean the HPV vaccine, choose one of these or ask me in other words."
+  },
+  {
+   "id": "rumours.hpv",
+   "g": "hpv",
+   "text": "I did not find that among the rumours we have reviewed. These are the ones heard most about the HPV vaccine:"
+  },
+  {
+   "id": "locked.hpv",
+   "g": "hpv",
+   "text": "The HPV vaccine is part of the season 'Two vaccines that prevent cancer', which opens on 1 October 2027. Until then, if your question cannot wait, ask your doctor or pharmacist."
+  },
+  {
+   "id": "hepb.name",
+   "g": "hepb",
+   "text": "Hepatitis B vaccine."
+  },
+  {
+   "id": "hepb.plain",
+   "g": "hepb",
+   "text": "Hepatitis B: A virus that attacks the liver and spreads through blood and body fluids. It can stay silent for years, then cause cirrhosis or liver cancer."
+  },
+  {
+   "id": "hepb.tag",
+   "g": "hepb",
+   "text": "Three doses that protect the liver."
+  },
+  {
+   "id": "hepb.step",
+   "g": "hepb",
+   "text": "Your step today: Born before 1995? Ask about a test and the vaccine."
+  },
+  {
+   "id": "hepb.intro",
+   "g": "hepb",
+   "text": "A virus that attacks the liver and spreads through blood and body fluids: from mother to newborn, through contaminated sharp instruments, and through sexual contact. It can stay in the body for years without symptoms and then surface as cirrhosis or liver cancer. It does not spread through handshakes or shared food."
+  },
+  {
+   "id": "hepb.who.0",
+   "g": "hepb",
+   "text": "All infants, through the national programme."
+  },
+  {
+   "id": "hepb.who.1",
+   "g": "hepb",
+   "text": "Adults born before 1995 who were never vaccinated."
+  },
+  {
+   "id": "hepb.who.2",
+   "g": "hepb",
+   "text": "Students of health professions and health workers."
+  },
+  {
+   "id": "hepb.who.3",
+   "g": "hepb",
+   "text": "People on dialysis or with diabetes, people living with someone who has the virus, and people needing repeated transfusions."
+  },
+  {
+   "id": "hepb.who.4",
+   "g": "hepb",
+   "text": "The CDC recommends vaccination for all adults aged 19 to 59."
+  },
+  {
+   "id": "hepb.dose.0",
+   "g": "hepb",
+   "text": "Three doses for adults: today, after one month, and after six months."
+  },
+  {
+   "id": "hepb.dose.1",
+   "g": "hepb",
+   "text": "Infants in Jordan receive it within the combined vaccine at 2, 3 and 4 months."
+  },
+  {
+   "id": "hepb.dose.2",
+   "g": "hepb",
+   "text": "People who completed three doses do not normally need a booster."
+  },
+  {
+   "id": "hepb.dose.3",
+   "g": "hepb",
+   "text": "Late for a dose? Continue from where you stopped. There is no need to start again."
+  },
+  {
+   "id": "hepb.jordan.0",
+   "g": "hepb",
+   "text": "Free for infants at Ministry of Health centres."
+  },
+  {
+   "id": "hepb.jordan.1",
+   "g": "hepb",
+   "text": "For adults: ask your health centre, doctor or pharmacist about availability and price."
+  },
+  {
+   "id": "hepb.jordan.2",
+   "g": "hepb",
+   "text": "A simple blood test detects infection, and an antibody test shows whether you are protected."
+  },
+  {
+   "id": "hepb.jordan.3",
+   "g": "hepb",
+   "text": "The vaccine does not help someone already infected, so your doctor may advise a test first."
+  },
+  {
+   "id": "hepb.safety.0",
+   "g": "hepb",
+   "text": "It gives close to 100% protection, according to WHO."
+  },
+  {
+   "id": "hepb.safety.1",
+   "g": "hepb",
+   "text": "Protection lasts at least 20 years and is probably lifelong."
+  },
+  {
+   "id": "hepb.safety.2",
+   "g": "hepb",
+   "text": "It has been in use since the 1980s."
+  },
+  {
+   "id": "hepb.safety.3",
+   "g": "hepb",
+   "text": "Common effects: mild soreness where the injection was given."
+  },
+  {
+   "id": "clarify.hepb",
+   "g": "hepb",
+   "text": "I did not quite catch that. If you mean the hepatitis B vaccine, choose one of these or ask me in other words."
+  },
+  {
+   "id": "rumours.hepb",
+   "g": "hepb",
+   "text": "I did not find that among the rumours we have reviewed. These are the ones heard most about the hepatitis B vaccine:"
+  },
+  {
+   "id": "locked.hepb",
+   "g": "hepb",
+   "text": "The hepatitis B vaccine is part of the season 'Two vaccines that prevent cancer', which opens on 1 October 2027. Until then, if your question cannot wait, ask your doctor or pharmacist."
+  },
+  {
+   "id": "lockedAlso.hepa",
+   "g": "hepa",
+   "text": "The hepatitis A vaccine is part of the season 'Safe travel, safe summer', which opens on 1 April 2027."
+  },
+  {
+   "id": "myth.flu.0",
+   "g": "flu",
+   "text": "The injection contains inactivated viruses that cannot cause infection. A sore arm or a mild fever for a day or two is a sign that your immune system is responding, and winter colds can coincide with the dose."
+  },
+  {
+   "id": "myth.flu.1",
+   "g": "flu",
+   "text": "Healthy people catch flu and pass it to a baby, a grandmother or someone with diabetes at home. The vaccine protects you and the people around you, with priority for people with chronic conditions, pregnant women and older adults."
+  },
+  {
+   "id": "myth.flu.2",
+   "g": "flu",
+   "text": "Flu viruses change, the vaccine formula is updated each season on WHO advice, and protection fades within months. A new dose every year."
+  },
+  {
+   "id": "myth.flu.3",
+   "g": "flu",
+   "text": "WHO lists pregnant women among the priority groups at any stage of pregnancy. The vaccine protects the mother from flu complications, and her antibodies pass to the baby and protect it in the first months."
+  },
+  {
+   "id": "myth.hpv.0",
+   "g": "hpv",
+   "text": "The opposite is true. The vaccine prevents infection and does not treat it, so it helps most before any exposure to the virus. That is why WHO recommends it for girls aged 9 to 14."
+  },
+  {
+   "id": "myth.hpv.1",
+   "g": "hpv",
+   "text": "Safety reviews after hundreds of millions of doses show no such effect. What does threaten fertility is cervical cancer and the treatment of its early lesions, which is what the vaccine prevents."
+  },
+  {
+   "id": "myth.hpv.2",
+   "g": "hpv",
+   "text": "It is less common in Jordan than in many countries, yet about 115 women are diagnosed every year and about 71 die. There is no national screening programme. Prevention takes one or two doses."
+  },
+  {
+   "id": "myth.hpv.3",
+   "g": "hpv",
+   "text": "Studies that followed vaccinated girls found no change in their behaviour. The vaccine is cancer prevention, just as the hepatitis B vaccine prevents liver cancer."
+  },
+  {
+   "id": "myth.measles.0",
+   "g": "measles",
+   "text": "A Danish study that followed 657,461 children found no increase in autism among the vaccinated. The 1998 paper that launched the claim was retracted after its data were shown to be manipulated, and its author was struck off the medical register."
+  },
+  {
+   "id": "myth.measles.1",
+   "g": "measles",
+   "text": "One child in 20 with measles develops pneumonia, and one in 1,000 develops brain inflammation. The vaccine gives immunity without that price."
+  },
+  {
+   "id": "myth.measles.2",
+   "g": "measles",
+   "text": "Quality depends on approval and oversight, not on the country of manufacture. WHO and UNICEF confirmed the vaccine is safe, and UNICEF has procured more than 436 million doses of measles-rubella vaccine for 57 countries since 2021."
+  },
+  {
+   "id": "myth.measles.3",
+   "g": "measles",
+   "text": "One dose protects about 93% of children, and the second raises protection to about 97%. Outbreaks stop only when 95% of children receive both doses."
+  },
+  {
+   "id": "myth.hepb.0",
+   "g": "hepb",
+   "text": "Chronic hepatitis B can stay silent for many years, and most people living with it worldwide do not know. A simple blood test settles it."
+  },
+  {
+   "id": "myth.hepb.1",
+   "g": "hepb",
+   "text": "The virus travels in blood: unsterile razors, cupping, tattoo or dental instruments, and from mother to newborn. Anyone who is not immune is at risk."
+  },
+  {
+   "id": "myth.hepb.2",
+   "g": "hepb",
+   "text": "People who completed three doses stay protected for at least 20 years and probably for life. WHO does not recommend boosters for healthy people."
+  },
+  {
+   "id": "myth.hepb.3",
+   "g": "hepb",
+   "text": "The vaccine works at any age. The CDC recommends it for all adults aged 19 to 59, and for older adults with a risk factor. Three doses over six months."
+  },
+  {
+   "id": "myth.pneumo.0",
+   "g": "pneumo",
+   "text": "A baby's immune system meets thousands of germs in air and food every day. All the vaccine components together are a tiny fraction of that, and the schedule is designed for more than one vaccine per visit."
+  },
+  {
+   "id": "myth.pneumo.1",
+   "g": "pneumo",
+   "text": "One works against a virus, the other against a bacterium. Older adults and people with chronic conditions need both, and they can be given at one visit."
+  },
+  {
+   "id": "myth.pneumo.2",
+   "g": "pneumo",
+   "text": "Pneumonia is still the leading infectious cause of death in children under five worldwide, and bacterial resistance to antibiotics is growing. Prevention is safer than treatment."
+  },
+  {
+   "id": "myth.pneumo.3",
+   "g": "pneumo",
+   "text": "The risk rises again after fifty, and with diabetes, heart and lung disease and smoking. One dose is enough for most adults. Ask your doctor."
+  },
+  {
+   "id": "myth.mening.0",
+   "g": "mening",
+   "text": "Protection fades over the years. Saudi requirements accept the conjugate vaccine if it was given within the last 5 years. Check the date on your certificate before every trip."
+  },
+  {
+   "id": "myth.mening.1",
+   "g": "mening",
+   "text": "The body needs about 10 days to build protection, which is the period Saudi Arabia requires before arrival. Anyone who leaves it late travels unprotected and may face problems at entry."
+  },
+  {
+   "id": "myth.mening.2",
+   "g": "mening",
+   "text": "The requirement covers Umrah pilgrims too. In 2025 cases linked to Umrah were reported, and only 54% of international Umrah pilgrims had complied."
+  },
+  {
+   "id": "myth.mening.3",
+   "g": "mening",
+   "text": "Meningococcal disease also strikes healthy people and develops within hours. Someone who returns carrying the bacteria can pass them to children and parents."
+  },
+  {
+   "id": "myth.hepa.0",
+   "g": "hepa",
+   "text": "Most young children show no clear symptoms yet pass the infection to adults, the illness is more severe the older the patient, and in rare cases it causes acute liver failure. Two doses protect the child and cut the path of infection at home and at school."
+  },
+  {
+   "id": "myth.hepa.1",
+   "g": "hepa",
+   "text": "Handwashing and safe food and water are the basis of prevention, but infection can still arrive in food someone else prepared or from a person with no symptoms. The vaccine and good hygiene work together."
+  },
+  {
+   "id": "myth.hepa.2",
+   "g": "hepa",
+   "text": "They are two different viruses: A spreads through contaminated food and water, B through blood and body fluids. Each has its own vaccine, and the national programme gives both."
+  },
+  {
+   "id": "myth.hepa.3",
+   "g": "hepa",
+   "text": "In Jordan every child has received it through the national programme since July 2020, in two doses at one year and at eighteen months, because infection happens inside the country too. Unprotected travellers are a further group advised to be vaccinated."
+  },
+  {
+   "id": "myth.varicella.0",
+   "g": "varicella",
+   "text": "Most cases pass safely, but the disease can be serious in infants, adults, pregnant women and people with weakened immunity, and a child is contagious one to two days before the rash appears. The vaccine gives protection without going through the illness."
+  },
+  {
+   "id": "myth.varicella.1",
+   "g": "varicella",
+   "text": "Exposing a child on purpose risks an illness whose severity cannot be predicted, and endangers people nearby who cannot be vaccinated, such as a pregnant woman or a baby. The vaccine has been in use since 1995 and its common effects are mild."
+  },
+  {
+   "id": "myth.varicella.2",
+   "g": "varicella",
+   "text": "One dose prevents about 81% of cases and 98% of moderate and severe disease, in a systematic review cited by WHO. Those who catch chickenpox after vaccination usually have a milder illness."
+  },
+  {
+   "id": "myth.varicella.3",
+   "g": "varicella",
+   "text": "Shingles is caused by the virus that stays dormant in the body after chickenpox. According to WHO there is no clear evidence that vaccination programmes raise the number of shingles cases."
+  },
+  {
+   "id": "myth.all.0",
+   "g": "say",
+   "text": "Immunity after illness has a price: measles can inflame the brain, and hepatitis B can end in cancer. A vaccine trains immunity without the disease."
+  },
+  {
+   "id": "myth.all.1",
+   "g": "say",
+   "text": "Vaccines are monitored independently after release: national reporting systems and a global safety committee at WHO that publishes its reviews openly."
+  },
+  {
+   "id": "myth.all.2",
+   "g": "say",
+   "text": "A seat belt does not prevent every injury and we still wear it. Two doses of measles vaccine protect 97 in 100, and the rest are shielded when enough people around them are vaccinated."
+  },
+  {
+   "id": "myth.all.3",
+   "g": "say",
+   "text": "They disappeared because we vaccinate. When coverage fell, measles returned: 163 cases in Jordan in 2023 and 11 million infections worldwide in 2024."
+  },
+  {
+   "id": "truth.10",
+   "g": "pneumo",
+   "text": "The pneumococcal and flu vaccines can be given at the same visit."
+  },
+  {
+   "id": "gl.inactivated",
+   "g": "say",
+   "text": "Inactivated: the germ in the vaccine has been killed, or only a part of it is used, so it cannot cause the disease."
+  },
+  {
+   "id": "gl.live",
+   "g": "say",
+   "text": "Live attenuated: the vaccine holds a living virus that has been weakened, so the body builds immunity without a severe illness."
+  },
+  {
+   "id": "gl.conjugate",
+   "g": "say",
+   "text": "Conjugate: a vaccine in which a part of the bacterium's surface is joined to a protein, which makes it work better."
+  },
+  {
+   "id": "gl.booster",
+   "g": "say",
+   "text": "Booster: an extra dose given later to strengthen the immunity the body has already built."
+  },
+  {
+   "id": "gl.antibody",
+   "g": "say",
+   "text": "Antibodies: proteins in the blood that the body makes when something foreign enters it, such as a virus or a bacterium."
+  },
+  {
+   "id": "gl.outbreak",
+   "g": "say",
+   "text": "Outbreak: more cases of a disease in an area than would normally be expected."
+  },
+  {
+   "id": "gl.immuno",
+   "g": "say",
+   "text": "Weakened immunity: a state in which the immune system cannot protect the body from disease as it should."
+  },
+  {
+   "id": "gl.anaph",
+   "g": "say",
+   "text": "Severe allergic reaction: an immediate and strong allergic reaction to a substance such as a food or a medicine. It can threaten life and needs emergency care at once."
+  },
+  {
+   "id": "gl.chronic",
+   "g": "say",
+   "text": "Chronic condition: a health state that lasts a long time, such as asthma or cancer."
+  },
+  {
+   "id": "gl.meninges",
+   "g": "say",
+   "text": "Meningitis: inflammation of the membrane that covers the brain and spinal cord. It is serious and can be fatal."
+  },
+  {
+   "id": "gl.shingles",
+   "g": "say",
+   "text": "Shingles: a painful skin rash that appears when the chickenpox virus becomes active again in the body."
+  },
+  {
+   "id": "gl.rubella",
+   "g": "say",
+   "text": "Rubella: a viral infection that does most harm to the unborn baby when the mother catches it early in pregnancy."
+  },
+  {
+   "id": "gl.valent",
+   "g": "flu",
+   "text": "Trivalent and quadrivalent: the trivalent flu vaccine protects against three strains of the virus, the quadrivalent against four."
+  },
+  {
+   "id": "gl.acwy",
+   "g": "mening",
+   "text": "ACWY: a vaccine that protects against four groups of the meningococcal bacterium: A, C, W and Y."
+  },
+  {
+   "id": "gl.mmr",
+   "g": "measles",
+   "text": "MMR: one vaccine that protects against three diseases: measles, mumps and rubella."
+  },
+  {
+   "id": "gl.pcv",
+   "g": "pneumo",
+   "text": "PCV13: the pneumococcal conjugate vaccine that protects against 13 types of the bacterium."
+  },
+  {
+   "id": "gl.national",
+   "g": "say",
+   "text": "National immunisation programme: the schedule of vaccines that the Ministry of Health gives children free of charge at health centres."
+  },
+  {
+   "id": "src.58154ede",
+   "g": "src",
+   "text": "Source: WHO 2025."
+  },
+  {
+   "id": "src.5b155397",
+   "g": "src",
+   "text": "Source: WHO 2022."
+  },
+  {
+   "id": "src.b0cccb93",
+   "g": "src",
+   "text": "Source: Jordan FDA and Pharmacists Association 2026."
+  },
+  {
+   "id": "src.317000aa",
+   "g": "src",
+   "text": "Source: Abu-Helalah et al. 2025."
+  },
+  {
+   "id": "src.0bd48b6a",
+   "g": "src",
+   "text": "Source: Alnahar et al. 2022."
+  },
+  {
+   "id": "src.976ca2bd",
+   "g": "src",
+   "text": "Source: Peer-reviewed study 2023."
+  },
+  {
+   "id": "src.cba5418f",
+   "g": "src",
+   "text": "Source: CDC 2026."
+  },
+  {
+   "id": "src.ad30d5af",
+   "g": "src",
+   "text": "Source: WHO."
+  },
+  {
+   "id": "src.f2c8051b",
+   "g": "src",
+   "text": "Source: ICO/IARC 2023."
+  },
+  {
+   "id": "src.916c994b",
+   "g": "src",
+   "text": "Source: Peer-reviewed study 2025."
+  },
+  {
+   "id": "src.370f95a5",
+   "g": "src",
+   "text": "Source: Lei et al. 2020."
+  },
+  {
+   "id": "src.a03357fe",
+   "g": "src",
+   "text": "Source: Palmer et al. 2024."
+  },
+  {
+   "id": "src.4d2cd8df",
+   "g": "src",
+   "text": "Source: WHO and UNICEF 2023."
+  },
+  {
+   "id": "src.8c0527c6",
+   "g": "src",
+   "text": "Source: UNICEF Jordan 2023."
+  },
+  {
+   "id": "src.26568ad3",
+   "g": "src",
+   "text": "Source: CDC."
+  },
+  {
+   "id": "src.c6238a5b",
+   "g": "src",
+   "text": "Source: Hviid et al. 2019."
+  },
+  {
+   "id": "src.f20b3ba6",
+   "g": "src",
+   "text": "Source: Barakat et al. 2023."
+  },
+  {
+   "id": "src.f773597a",
+   "g": "src",
+   "text": "Source: Jordan Ministry of Health schedule 2019."
+  },
+  {
+   "id": "src.2b0a9fe1",
+   "g": "src",
+   "text": "Source: UNICEF Jordan."
+  },
+  {
+   "id": "src.488827bb",
+   "g": "src",
+   "text": "Source: Abu-Dayyeh et al. 2025."
+  },
+  {
+   "id": "src.e62e4105",
+   "g": "src",
+   "text": "Source: UNICEF."
+  },
+  {
+   "id": "src.14093e6c",
+   "g": "src",
+   "text": "Source: Jordan Ministry of Health 2025."
+  },
+  {
+   "id": "src.17094325",
+   "g": "src",
+   "text": "Source: Jordan Ministry of Health 2026."
+  },
+  {
+   "id": "src.50b113bf",
+   "g": "src",
+   "text": "Source: Johns Hopkins 2024."
+  },
+  {
+   "id": "src.39d71ec9",
+   "g": "src",
+   "text": "Source: Saudi Ministry of Health 2026."
+  },
+  {
+   "id": "src.32259eb2",
+   "g": "src",
+   "text": "Source: NaTHNaC."
+  },
+  {
+   "id": "src.57154d4b",
+   "g": "src",
+   "text": "Source: WHO 2026."
+  },
+  {
+   "id": "src.110939b3",
+   "g": "src",
+   "text": "Source: Jordan Ministry of Health 2020."
+  },
+  {
+   "id": "src.d3e9dea4",
+   "g": "src",
+   "text": "Source: Petra News Agency 2021."
+  },
+  {
+   "id": "src.926c9ade",
+   "g": "src",
+   "text": "Source: Peer-reviewed study 2026."
+  },
+  {
+   "id": "src.f67f79a2",
+   "g": "src",
+   "text": "Source: Hayajneh et al. 2018."
+  },
+  {
+   "id": "src.cca54322",
+   "g": "src",
+   "text": "Source: CDC 2025."
+  },
+  {
+   "id": "src.6ef94bce",
+   "g": "src",
+   "text": "Source: The Jordan Times 2017."
+  },
+  {
+   "id": "src.efd26be8",
+   "g": "src",
+   "text": "Source: Jordan News 2026."
+  },
+  {
+   "id": "src.cda544b5",
+   "g": "src",
+   "text": "Source: CDC 2024."
+  },
+  {
+   "id": "src.d956ea44",
+   "g": "src",
+   "text": "Source: CDC vaccine glossary 2024."
+  },
+  {
+   "id": "src.0f473082",
+   "g": "src",
+   "text": "Source: General Iftaa Department, reported by The Jordan Times 2021."
+  }
+ ]
+}

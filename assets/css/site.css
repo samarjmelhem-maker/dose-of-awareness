@@ -790,3 +790,80 @@ html[lang="en"] .season .stamp { font-size: 0.7rem; padding: 5px 9px; }
   .oline { grid-template-columns: minmax(0, 1fr); }
 }
 .slot.locked .qn { color: var(--ink-soft); }
+
+/* ===================== Names in two languages, and the plain line ===================== */
+[hidden] { display: none !important; }
+.nen { font-weight: 500; font-size: 0.74em; letter-spacing: 0; unicode-bidi: isolate; display: inline-block; }
+.slot b .nen, .tile b .nen { display: block; font-size: 0.8em; line-height: 1.4; }
+.sticker .nen { font-size: 0.86em; }
+.plain { border-inline-start: 4px solid var(--deep); background: rgba(255, 255, 255, 0.72); border-radius: 0 8px 8px 0; padding: 6px 12px; line-height: 1.75; font-size: 0.98rem; }
+.plain b { font-weight: 700; }
+.vcard .plain { background: var(--bg); font-size: 0.93rem; }
+.refn { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.refn:hover { text-decoration-thickness: 2px; }
+
+/* ===================== Dr Omar: answers with their source, the short conversation ===================== */
+.otag { align-self: flex-start; background: var(--bg); border-radius: 6px; padding: 1px 10px; font-weight: 700; font-size: 0.86rem; line-height: 1.7; }
+.obub .oplain { background: var(--panel); border-radius: 8px; padding: 6px 12px; }
+.obub .oh { margin-top: 2px; }
+.obub .oh b { border-bottom: 3px solid var(--bg); }
+.onote { border: 1px dashed #C9A53A; background: #FFFAE8; border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; line-height: 1.75; }
+.onote > b { font-size: 0.8rem; font-weight: 700; color: #6B5200; }
+.osrc { font-size: 0.86rem; line-height: 1.7; }
+.osrc .refn, .rsrc .refn { text-decoration: none; }
+.osrc .refn:hover, .rsrc .refn:hover, .osrc .refn:focus-visible, .rsrc .refn:focus-visible { text-decoration: underline; }
+.ocite li { display: flex; flex-direction: column; gap: 0; padding-block: 4px; }
+.ocite li span { display: block; text-align: start; }
+.ocite li a { align-self: flex-start; color: var(--blue); font-weight: 600; }
+.osess { display: grid; gap: 4px; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.6; max-width: 34em; }
+.osess i { display: block; height: 5px; background: #fff; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.osess i b { display: block; height: 100%; width: 0; background: var(--blue); transition: width 1s linear; }
+.osess.done i b { background: var(--green); }
+.chip.end { border-color: var(--green); color: #086650; }
+.chip.end:hover { background: #EEF8F4; border-color: var(--green); color: #086650; }
+.oover { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; background: var(--mist); border-radius: 16px; padding: 14px 16px; }
+.oover .small { flex: 1 1 16em; }
+
+/* The summary: a card to take away */
+.recpage > .wrap { gap: 16px; }
+.take.rec { max-width: 760px; gap: 14px; }
+.rsec { background: var(--bg); border-inline-start: 6px solid var(--deep); border-radius: 0 12px 12px 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; break-inside: avoid; }
+.rhead { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; }
+.rhead .pict { width: 44px; height: 44px; }
+.rhead > div { display: flex; flex-direction: column; gap: 6px; }
+.rhead b { font-size: 1.08rem; line-height: 1.5; }
+.rhead .plain { background: rgba(255, 255, 255, 0.78); font-size: 0.93rem; }
+.rsec ul { background: #fff; border-radius: 8px; padding: 8px 12px; font-size: 0.95rem; }
+.rsec ul li + li { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 4px; }
+.rstep { background: #fff; border-radius: 8px; padding: 6px 12px; font-weight: 500; box-shadow: inset 0 0 0 1.5px var(--deep); }
+.rsrc { font-size: 0.84rem; line-height: 1.7; }
+.rsrc > a:last-child { font-weight: 600; margin-inline-start: 6px; }
+.rrum { background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 0.95rem; }
+.rwords p { font-size: 0.92rem; }
+.recgo { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+.recqr { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; align-items: center; border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; }
+.recqr .qr svg { display: block; width: 128px; height: 128px; }
+.olog > .take.rec, .olog > .recgo { margin-inline-end: auto; width: 100%; }
+@media (max-width: 520px) { .recqr { grid-template-columns: 104px minmax(0, 1fr); } .recqr .qr svg { width: 104px; height: 104px; } .rhead { grid-template-columns: 36px minmax(0, 1fr); } .rhead .pict { width: 36px; height: 36px; } }
+@media print {
+  body[data-route="record"] .opage { padding: 0; }
+  body[data-route="record"] .take.rec { border: 0; padding: 0; }
+  body[data-route="record"] .take.rec::before { display: none; }
+  .rsec, .rsec ul, .rstep, .rrum { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ===================== Dr Omar's hands and head ===================== */
+.o-hand { transform-box: view-box; transform: translateY(215px); transition: transform 0.45s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.o-hand-e { transform-origin: 84px 470px; }
+.o-hand-w, .o-hand-p { transform-origin: 326px 470px; }
+.ofig.speaking .o-hand-e, .ofig.explain .o-hand-e { transform: translateY(0); animation: oexplain 2.6s ease-in-out 0.45s infinite; }
+@keyframes oexplain { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(5deg); } }
+.ofig.wave .o-hand-w { animation: owave 2.3s ease-in-out both; }
+@keyframes owave { 0% { transform: translateY(215px); } 16% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(0) rotate(-13deg); } 44% { transform: translateY(0) rotate(9deg); } 58% { transform: translateY(0) rotate(-13deg); } 72% { transform: translateY(0) rotate(9deg); } 84% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(215px); } }
+.ofig.point .o-hand-p { transform: translateY(0); animation: opoint 1.15s ease-in-out 0.45s infinite; }
+@keyframes opoint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.ofig.point .o-hand-e, .ofig.wave .o-hand-e { transform: translateY(215px); animation: none; }
+.ofig.nod .o-head { animation: onod 0.85s ease-in-out 1; }
+@keyframes onod { 0%, 100% { transform: translateY(0) rotate(0deg); } 35% { transform: translateY(6px) rotate(1.4deg); } 70% { transform: translateY(-1px) rotate(0deg); } }
+.ofig.listening .o-head { animation: none; transform: rotate(-3deg); transition: transform 0.3s; }
+@media (prefers-reduced-motion: reduce) { .ofig.wave .o-hand-w, .ofig.point .o-hand-p, .ofig.speaking .o-hand-e, .ofig.explain .o-hand-e { transform: translateY(0); } }
