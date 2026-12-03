@@ -9,10 +9,14 @@
 
   /* =============================== THE DRAWING =============================== */
   var SVG = '<svg class="omar-svg" viewBox="0 0 400 440" role="img" aria-label="__LABEL__"><defs><linearGradient id="obg__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9E2FB"/><stop offset="1" stop-color="#52A5E5"/></linearGradient><linearGradient id="osk__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8BB96"/><stop offset=".5" stop-color="#DFAC86"/><stop offset="1" stop-color="#CE956E"/></linearGradient><linearGradient id="oct__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7EEF7"/></linearGradient><linearGradient id="ohr__U__" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B302C"/><stop offset="1" stop-color="#1C1716"/></linearGradient><clipPath id="odc__U__"><circle cx="200" cy="220" r="200"/></clipPath><clipPath id="oel__U__"><path d="M152 168C159 160.5 179 160 186 168C179 174 159 174.5 152 168Z"/></clipPath><clipPath id="oer__U__"><path d="M214 168C221 160 241 160.5 248 168C241 174.5 221 174 214 168Z"/></clipPath><clipPath id="om1__U__"><path d="M182 222C192 227 208 227 218 222C213 235 187 235 182 222Z"/></clipPath><clipPath id="om2__U__"><path d="M184 220.500C193 224 207 224 216 220.500C217 241 183 241 184 220.500Z"/></clipPath></defs><circle cx="200" cy="220" r="200" fill="url(#obg__U__)"/><g clip-path="url(#odc__U__)"><g class="o-body"><path d="M18 440C22 356 74 322 146 304L254 304C326 322 378 356 382 440Z" fill="url(#oct__U__)"/><path d="M158 304L200 384L242 304Z" fill="#B7D6F4"/><path d="M191 340L200 330L209 340L205 356L195 356Z" fill="#16264F"/><path d="M195 356L205 356L211 440L189 440Z" fill="#1C3266"/><path d="M146 304L124 360L164 378L186 440L52 440C56 392 80 338 146 304Z" fill="#FFFFFF"/><path d="M254 304L276 360L236 378L214 440L348 440C344 392 320 338 254 304Z" fill="#EEF3F9"/><path d="M146 304L124 360L164 378L186 440M254 304L276 360L236 378L214 440" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M156 300L176 284L200 332L174 346Z" fill="#DCEBFB"/><path d="M244 300L224 284L200 332L226 346Z" fill="#CBE2F8"/><rect x="238" y="374" width="50" height="28" rx="5" fill="#0B67B2"/><path d="M250 380c4.4 5.2 6.2 8 6.2 11.200a6.2 6.2 0 0 1-12.4 0c0-3.2 1.8-6 6.2-11.200z" fill="#fff"/><rect x="262" y="383" width="20" height="3.6" rx="1.8" fill="#fff"/><rect x="262" y="391" width="13" height="3.6" rx="1.8" fill="#9CCBF0"/><path d="M168 244L168 298C180 322 220 322 232 298L232 244Z" fill="#CE956E"/><path d="M168 262C186 288 214 288 232 262L232 244L168 244Z" fill="#B27650"/></g></g><g class="o-head"><path d="M135 178C124 132 132 86 160 66C196 44 250 52 266 96C274 120 270 152 265 178C266 152 262 130 252 116L148 116C138 130 134 152 135 178Z" fill="#1C1716"/><path d="M138 166C126 162 122 176 126 188C129 198 136 202 141 198Z" fill="#D9A27C"/><path d="M262 166C274 162 278 176 274 188C271 198 264 202 259 198Z" fill="#C0855E"/><path d="M132 174C129 180 130 188 135 192" fill="none" stroke="#B27650" stroke-width="2" stroke-linecap="round"/><path d="M268 174C271 180 270 188 265 192" fill="none" stroke="#A66C48" stroke-width="2" stroke-linecap="round"/><path d="M137 166C135 120 160 92 200 92C240 92 265 120 263 166C263 202 255 230 238 247C226 259 212 265 200 265C188 265 174 259 162 247C145 230 137 202 137 166Z" fill="url(#osk__U__)"/><ellipse cx="186" cy="130" rx="32" ry="10" fill="#F4D2B3" opacity=".4"/><path fill-rule="evenodd" fill="#2A2321" opacity=".88" d="M138 186C141 214 150 237 165 251C177 262 190 266 200 266C210 266 223 262 235 251C250 237 259 214 262 186C260 204 254 220 244 228C238 216 224 207 200 209C176 207 162 216 156 228C146 220 140 204 138 186ZM178 222C185 213 215 213 222 222C219 243 181 243 178 222Z"/><path d="M167 216C178 205 192 205.5 200 209.500C208 205.5 222 205 233 216C222 213.5 210 214 200 217C190 214 178 213.5 167 216Z" fill="#231C1B"/><path d="M137 164C132 136 132 108 146 86C158 62 190 46 224 52C252 58 268 82 268 116C268 134 266 150 263 164C262 150 259 138 254 128C251 118 247 108 240 100C226 104 206 103 190 108C172 113 158 123 150 137C144 147 140 156 137 164Z" fill="url(#ohr__U__)"/><path d="M232 96C208 80 176 84 152 106" fill="none" stroke="#5A4A43" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M240 86C214 64 178 66 154 88" fill="none" stroke="#5A4A43" stroke-width="3.5" stroke-linecap="round" opacity=".4"/><path d="M252 104C248 84 234 70 216 64" fill="none" stroke="#5A4A43" stroke-width="3" stroke-linecap="round" opacity=".35"/><g class="o-brows"><path d="M149 153C159 144 176 143 188 149L187 155.500C176 151 162 151 151 158.500Z" fill="#221C1B"/><path d="M251 153C241 144 224 143 212 149L213 155.500C224 151 238 151 249 158.500Z" fill="#221C1B"/></g><g clip-path="url(#oel__U__)"><rect x="148" y="152" width="42" height="28" fill="#FCFCFC"/><g class="o-iris"><circle cx="169.5" cy="167" r="8.6" fill="#6B4426"/><circle cx="169.5" cy="167" r="3.8" fill="#1B1210"/><circle cx="172.2" cy="164.4" r="1.8" fill="#fff"/></g></g><g clip-path="url(#oer__U__)"><rect x="210" y="152" width="42" height="28" fill="#FCFCFC"/><g class="o-iris"><circle cx="230.5" cy="167" r="8.6" fill="#6B4426"/><circle cx="230.5" cy="167" r="3.8" fill="#1B1210"/><circle cx="233.2" cy="164.4" r="1.8" fill="#fff"/></g></g><g class="o-lids"><path d="M150 168C158 157 180 156.5 188 168C180 176 158 176.5 150 168Z" fill="#DDAA84"/><path d="M212 168C220 156.5 242 157 250 168C242 176.5 220 176 212 168Z" fill="#D29B74"/><path d="M152 169.500C160 173 178 173 186 169.500M214 169.500C222 173 240 173 248 169.5" fill="none" stroke="#221C1B" stroke-width="2.6" stroke-linecap="round"/></g><path d="M150.5 168.500C158 159 179 158.5 187.5 168M212.5 168C221 158.5 242 159 249.5 168.5" fill="none" stroke="#221C1B" stroke-width="3.2" stroke-linecap="round"/><path d="M157 176.500C165 179.5 176 179.5 183 176.500M217 176.500C224 179.5 235 179.5 243 176.5" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M204 172C206 185 211 192 209 198C206 203 196 203 191 199" fill="none" stroke="#B27650" stroke-width="3" stroke-linecap="round"/><g class="o-m o-m1"><path d="M182 222C192 227 208 227 218 222C213 235 187 235 182 222Z" fill="#5A211C"/><g clip-path="url(#om1__U__)"><path d="M180 219L220 219L220 227.500C208 231 192 231 180 227.500Z" fill="#fff"/></g><path d="M180 221.500C192 227 208 227 220 221.5" fill="none" stroke="#7A3B2E" stroke-width="2.4" stroke-linecap="round"/><path d="M190 234C196 236.5 204 236.5 210 234" fill="none" stroke="#C17A66" stroke-width="2.2" stroke-linecap="round"/></g><g class="o-m o-m0"><path d="M183 224C192 229.5 208 229.5 217 224" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/><path d="M191 233C197 235 203 235 209 233" fill="none" stroke="#C17A66" stroke-width="2" stroke-linecap="round"/></g><g class="o-m o-m2"><path d="M184 220.500C193 224 207 224 216 220.500C217 241 183 241 184 220.500Z" fill="#4A1815"/><g clip-path="url(#om2__U__)"><path d="M182 218L218 218L218 225.500C207 228.5 193 228.5 182 225.500Z" fill="#fff"/><ellipse cx="200" cy="239" rx="11" ry="6" fill="#C2665A"/></g><path d="M184 220.500C193 224 207 224 216 220.5" fill="none" stroke="#7A3B2E" stroke-width="2.2" stroke-linecap="round"/></g><g class="o-m o-m3"><ellipse cx="200" cy="227" rx="9.5" ry="8.5" fill="#4A1815"/><path d="M193 222.500C197 224.5 203 224.5 207 222.500L206 220.500C202 219.5 198 219.5 194 220.500Z" fill="#fff"/><ellipse cx="200" cy="227" rx="9.5" ry="8.5" fill="none" stroke="#7A3B2E" stroke-width="2.2"/></g></g><g clip-path="url(#odc__U__)" class="o-hands"><g class="o-hand o-hand-e"><g transform="translate(84 348) rotate(-30)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-w"><g transform="translate(326 336) rotate(9)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-p"><g transform="translate(326 340) rotate(5)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-25 -2Q-29 -28 -24.5 -50L24 -50Q28.5 -28 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-112" width="12" height="70" rx="6" fill="#E4B48F"/><rect x="-11.5" y="-62" width="36.5" height="24" rx="10" fill="#D9A27C"/><path d="M0.5 -60L0.5 -42M12.5 -60L12.5 -42" stroke="#B27650" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><rect x="-20" y="-41" width="34" height="13" rx="6.5" transform="rotate(-10 -3 -34)" fill="#E1B08A" stroke="#C99670" stroke-width="1"/></g></g></g></svg>';
-  DW.omarSVG = function (uid) { return SVG.split("__U__").join(uid).replace("__LABEL__", esc(T(CO.name) + L("، ", ", ") + T(CO.role))); };
+  /* Dr Sarah, drawn in the same hand: long hair, white coat, a pharmacy badge. */
+  var SVG2 = '<svg class="omar-svg" viewBox="0 0 400 440" role="img" aria-label="__LABEL__"><defs><linearGradient id="obg__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDF1E6"/><stop offset="1" stop-color="#4FBEA2"/></linearGradient><linearGradient id="osk__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDC3A0"/><stop offset=".5" stop-color="#E5B590"/><stop offset="1" stop-color="#D49E78"/></linearGradient><linearGradient id="oct__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7EEF7"/></linearGradient><linearGradient id="ohr__U__" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A3B2A"/><stop offset=".55" stop-color="#3A2419"/><stop offset="1" stop-color="#27170F"/></linearGradient><clipPath id="odc__U__"><circle cx="200" cy="220" r="200"/></clipPath><clipPath id="oel__U__"><path d="M153 168C160 159.500 179 159 186 168C179 174.500 160 175 153 168Z"/></clipPath><clipPath id="oer__U__"><path d="M214 168C221 159 240 159.500 247 168C240 175 221 174.500 214 168Z"/></clipPath><clipPath id="om1__U__"><path d="M184 223C192 227 208 227 216 223C212 234 188 234 184 223Z"/></clipPath><clipPath id="om2__U__"><path d="M185 221.500C193 224.500 207 224.500 215 221.500C216 240 184 240 185 221.500Z"/></clipPath></defs><circle cx="200" cy="220" r="200" fill="url(#obg__U__)"/><g clip-path="url(#odc__U__)"><g class="o-body"><path d="M26 440C30 360 78 326 148 306L252 306C322 326 370 360 374 440Z" fill="url(#oct__U__)"/><path d="M160 304L200 380L240 304Z" fill="#17907A"/><path d="M160 304L200 380L240 304" fill="none" stroke="#0F6F5D" stroke-width="2"/><path d="M148 306L128 360L166 378L186 440L58 440C62 394 84 340 148 306Z" fill="#FFFFFF"/><path d="M252 306L272 360L234 378L214 440L342 440C338 394 316 340 252 306Z" fill="#EEF3F9"/><path d="M148 306L128 360L166 378L186 440M252 306L272 360L234 378L214 440" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><rect x="236" y="376" width="50" height="28" rx="5" fill="#0A7F63"/><g transform="rotate(-38 250 390)"><rect x="241" y="385.500" width="18" height="9" rx="4.500" fill="#fff"/><path d="M250 385.500h4.500a4.500 4.500 0 0 1 0 9H250z" fill="#FFC533"/></g><rect x="262" y="385" width="18" height="3.600" rx="1.800" fill="#fff"/><rect x="262" y="393" width="12" height="3.600" rx="1.800" fill="#A6E0D0"/><path d="M148 228L252 228L264 322L136 322Z" fill="#2B1A12"/><path d="M172 246L172 300C183 320 217 320 228 300L228 246Z" fill="#D49E78"/><path d="M172 262C188 284 212 284 228 262L228 246L172 246Z" fill="#B9825C"/><path d="M178 302C188 317 212 317 222 302" fill="none" stroke="#E9B93C" stroke-width="1.700" stroke-linecap="round"/><circle cx="200" cy="314.500" r="3" fill="#E9B93C"/></g></g><g class="o-head"><path d="M133 172C122 122 134 78 166 60C200 42 250 50 268 92C278 118 277 148 269 174C276 216 284 262 296 296C302 314 292 332 272 337C254 341 240 332 238 316C236 294 244 262 250 238L150 238C156 262 164 294 162 316C160 332 146 341 128 337C108 332 98 314 104 296C116 262 126 216 133 172Z" fill="url(#ohr__U__)"/><path d="M118 300C124 280 130 252 134 222M282 300C276 280 270 252 266 222" fill="none" stroke="#7A5540" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M141 166C139 122 162 94 200 94C238 94 261 122 259 166C259 200 251 226 236 243C225 255 212 262 200 262C188 262 175 255 164 243C149 226 141 200 141 166Z" fill="url(#osk__U__)"/><ellipse cx="188" cy="132" rx="30" ry="9" fill="#F7D9BC" opacity=".4"/><ellipse cx="161" cy="203" rx="14" ry="8.500" fill="#E88F82" opacity=".3"/><ellipse cx="239" cy="203" rx="14" ry="8.500" fill="#E88F82" opacity=".3"/><path d="M139 172C132 140 134 108 150 86C168 62 200 50 230 58C256 65 270 90 267 124C266 142 263 158 259 172C258 154 254 138 247 126C238 110 222 102 206 98C188 110 168 122 156 138C147 150 142 161 139 172Z" fill="url(#ohr__U__)"/><path d="M206 98C196 80 204 64 222 58" fill="none" stroke="#1E110B" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M196 100C176 108 160 122 150 142" fill="none" stroke="#8A6248" stroke-width="3.500" stroke-linecap="round" opacity=".5"/><path d="M214 98C232 100 246 112 254 132" fill="none" stroke="#8A6248" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M176 74C196 62 222 62 242 76" fill="none" stroke="#8A6248" stroke-width="3" stroke-linecap="round" opacity=".35"/><g class="o-brows"><path d="M152 152.500C161 145 176 144 187 149L186.500 152.500C176 149 163 149.500 153.500 155.500Z" fill="#3A2419"/><path d="M248 152.500C239 145 224 144 213 149L213.500 152.500C224 149 237 149.500 246.500 155.500Z" fill="#3A2419"/></g><g clip-path="url(#oel__U__)"><rect x="149" y="152" width="42" height="28" fill="#FDFDFD"/><g class="o-iris"><circle cx="170" cy="167" r="8.800" fill="#5D3B22"/><circle cx="170" cy="167" r="3.900" fill="#1B1210"/><circle cx="172.800" cy="164.300" r="2" fill="#fff"/></g></g><g clip-path="url(#oer__U__)"><rect x="210" y="152" width="42" height="28" fill="#FDFDFD"/><g class="o-iris"><circle cx="230" cy="167" r="8.800" fill="#5D3B22"/><circle cx="230" cy="167" r="3.900" fill="#1B1210"/><circle cx="232.800" cy="164.300" r="2" fill="#fff"/></g></g><g class="o-lids"><path d="M151 168C159 156.500 180 156 188 168C180 176.500 159 177 151 168Z" fill="#E2B18B"/><path d="M212 168C220 156 241 156.500 249 168C241 177 220 176.500 212 168Z" fill="#D9A47E"/><path d="M153 169.500C161 173 178 173 186 169.500M214 169.500C222 173 239 173 247 169.500" fill="none" stroke="#2A1810" stroke-width="2.800" stroke-linecap="round"/></g><path d="M148 164.500C151 166 152.500 167.500 153 168.500C160 158.500 179 158 186.500 168M252 164.500C249 166 247.500 167.500 247 168.500C240 158.500 221 158 213.500 168" fill="none" stroke="#2A1810" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M159 177C166 179.500 176 179.500 182 177M218 177C224 179.500 234 179.500 241 177" fill="none" stroke="#B9825C" stroke-width="1.500" stroke-linecap="round" opacity=".55"/><path d="M203 174C204.500 186 208 192 206.500 197C204 201 197 201 193 198" fill="none" stroke="#B9825C" stroke-width="2.500" stroke-linecap="round"/><g class="o-m o-m1"><path d="M184 223C192 227 208 227 216 223C212 234 188 234 184 223Z" fill="#5A211C"/><g clip-path="url(#om1__U__)"><path d="M182 220L218 220L218 227.500C208 230.500 192 230.500 182 227.500Z" fill="#fff"/></g><path d="M183 222.500C189 219.500 196 220.500 200 222C204 220.500 211 219.500 217 222.500C208 227 192 227 183 222.500Z" fill="#B4504E"/><path d="M186 229C192 237.500 208 237.500 214 229C208 233.500 192 233.500 186 229Z" fill="#CC6C66"/></g><g class="o-m o-m0"><path d="M183 223.500C189 219.500 196 220.500 200 222.500C204 220.500 211 219.500 217 223.500C210 226 190 226 183 223.500Z" fill="#B4504E"/><path d="M185 225C192 234.500 208 234.500 215 225C208 227.500 192 227.500 185 225Z" fill="#CC6C66"/><path d="M183 223.500C192 227 208 227 217 223.500" fill="none" stroke="#8E3B39" stroke-width="1.400" stroke-linecap="round"/></g><g class="o-m o-m2"><path d="M185 221.500C193 224.500 207 224.500 215 221.500C216 240 184 240 185 221.500Z" fill="#4A1815"/><g clip-path="url(#om2__U__)"><path d="M183 219L217 219L217 226C207 229 193 229 183 226Z" fill="#fff"/><ellipse cx="200" cy="238" rx="10" ry="5.500" fill="#C2665A"/></g><path d="M184 221C190 218.500 196 219.500 200 221C204 219.500 210 218.500 216 221C208 225 192 225 184 221Z" fill="#B4504E"/><path d="M186 234C192 243.500 208 243.500 214 234C208 239.500 192 239.500 186 234Z" fill="#CC6C66"/></g><g class="o-m o-m3"><ellipse cx="200" cy="227.500" rx="9" ry="8" fill="#4A1815"/><path d="M193.500 223C197 225 203 225 206.500 223L205.500 221C202 220 198 220 194.500 221Z" fill="#fff"/><ellipse cx="200" cy="227.500" rx="9.800" ry="8.800" fill="none" stroke="#B4504E" stroke-width="3.400"/></g></g><g clip-path="url(#odc__U__)" class="o-hands"><g class="o-hand o-hand-e"><g transform="translate(84 348) rotate(-30)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#17907A"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-w"><g transform="translate(326 336) rotate(9)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#17907A"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-p"><g transform="translate(326 340) rotate(5)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#17907A"/><path d="M-25 -2Q-29 -28 -24.5 -50L24 -50Q28.5 -28 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-112" width="12" height="70" rx="6" fill="#E4B48F"/><rect x="-11.5" y="-62" width="36.5" height="24" rx="10" fill="#D9A27C"/><path d="M0.5 -60L0.5 -42M12.5 -60L12.5 -42" stroke="#B27650" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><rect x="-20" y="-41" width="34" height="13" rx="6.5" transform="rotate(-10 -3 -34)" fill="#E1B08A" stroke="#C99670" stroke-width="1"/></g></g></g></svg>';
+  var CS = C.sarah || { name: { ar: "د. سارة", en: "Dr Sarah" }, role: { ar: "", en: "" } };
+  function persona(who) { return who === "sarah" ? CS : CO; }
+  DW.omarSVG = function (uid, who) { var P = persona(who); return (who === "sarah" ? SVG2 : SVG).split("__U__").join(uid).replace("__LABEL__", esc(T(P.name) + L("، ", ", ") + T(P.role))); };
   /* A real photograph or two looping videos replace the drawing when their files exist (see config.js). */
-  DW.omarFigure = function (uid) {
-    var h = '<div class="ofig" id="ofig-' + uid + '">' + DW.omarSVG(uid);
+  DW.omarFigure = function (uid, who) {
+    var CO = persona(who), h = '<div class="ofig' + (who === "sarah" ? " sarah" : "") + '" id="ofig-' + uid + '" data-who="' + (who === "sarah" ? "sarah" : "omar") + '">' + DW.omarSVG(uid, who);
     if (CO.videoIdle) h += '<video class="ovid idle" src="' + esc(CO.videoIdle) + '" muted loop playsinline autoplay></video>' + (CO.videoTalk ? '<video class="ovid talk" src="' + esc(CO.videoTalk) + '" muted loop playsinline preload="auto"></video>' : "");
     else if (CO.photo) h += '<img class="ophoto" data-opt src="' + esc(CO.photo) + '" alt="">';
     return h + "</div>";
@@ -148,8 +152,11 @@
   var FIELD = { who: "who", dose: "dose", where: "jordan", safety: "safety" };
   function say(k, map) { var t = T(O.say[k]); Object.keys(map || {}).forEach(function (x) { t = t.split("{" + x + "}").join(map[x]); }); return t; }
   /* The vaccine and the disease as he says them: without the English in brackets. */
-  function nm(v) { var t = A.short(T(v.vac)); return L(t, A.lc(t)); }
+  function nm(v) { var t = T(v.vac); return L(t, A.lc(t)); }
+  function nmS(v) { var t = A.short(T(v.vac)); return L(t, A.lc(t)); }
   function dn(v) { return A.short(T(v.name)); }
+  /* The English name that stands in brackets beside the Arabic one. */
+  function enOf(t) { var m = /\(([^)]*[A-Za-z][^)]*)\)/.exec(t || ""); return m ? m[1] : ""; }
   function stop(t) { t = String(t == null ? "" : t).replace(/\s+/g, " ").trim(); return !t || /[.!?:؟،]$/.test(t) ? t : t + "."; }
   /* What is read aloud: Arabic drops the English in brackets, and every line ends in a stop. */
   function spoken(t) { return stop(A.short(t)); }
@@ -160,17 +167,18 @@
   function lead(key) { return sp(key, null, null, "lead"); }
   function lineOf(v, f, i, x) { return part("li", v.id + "." + f + "." + i, T(v[f])[i], x); }
   function stepOf(v) { return part("p", v.id + ".step", say("step") + " " + stop(T(v.cta))); }
-  function plainOf(v) { return part("plain", v.id + ".plain", T(v.plain), { v: v.id, s: dn(v) + ": " + T(v.plain) }); }
+  /* What the disease is, in plain words. Read aloud in Arabic, it also gives the English name once. */
+  function plainOf(v) { var en = A.lang() === "ar" ? enOf(T(v.name)) : ""; return part("plain", v.id + ".plain", T(v.plain), { v: v.id, s: dn(v) + (en ? "، وبالإنجليزية " + en : "") + ": " + T(v.plain) }); }
   function pick(v, re) { var out = []; ["safety", "who", "dose", "jordan"].forEach(function (f) { T(v[f]).forEach(function (t, i) { if (re.test(t)) out.push({ f: f, i: i }); }); }); return out; }
   function season2() { var cs = A.currentSeason(); return cs ? cs.vaccines.map(A.vac) : []; }
   function chipsFor(v, not, next) {
     var q = { who: O.starters[0], dose: O.starters[1], where: O.starters[2], safety: O.starters[3], after: O.starters[4] }, out = next ? [{ t: T(O.label.more), more: 1 }] : [];
-    Object.keys(q).filter(function (k) { return k !== not; }).slice(0, next ? 3 : 4).forEach(function (k) { out.push({ t: T(q[k]).split("{v}").join(nm(v)), v: v.id, i: k }); });
+    Object.keys(q).filter(function (k) { return k !== not; }).slice(0, next ? 3 : 4).forEach(function (k) { out.push({ t: T(q[k]).split("{v}").join(nmS(v)), v: v.id, i: k }); });
     return out;
   }
   function startChips() {
     var two = season2(), out = [];
-    two.forEach(function (v) { out.push({ t: T(O.starters[0]).split("{v}").join(nm(v)), v: v.id, i: "who" }); });
+    two.forEach(function (v) { out.push({ t: T(O.starters[0]).split("{v}").join(nmS(v)), v: v.id, i: "who" }); });
     if (two[0]) { out.push({ t: T(O.starters[3]), v: two[0].id, i: "safety" }); out.push({ t: T(O.starters[2]), v: two[0].id, i: "where" }); }
     return out;
   }
@@ -240,7 +248,7 @@
   /* Two vaccines at one visit: the reviewed statement that says so, the one naming this vaccine first. */
   function together(v, season) {
     var re = /الزيارة نفسها|الجلسة نفسها|زيارة واحدة|same visit|same session|single visit|one visit/i, cs = season || A.currentSeason(), pair = cs ? cs.vaccines : [], hit = null, a;
-    var about = function (t) { return v ? t.v === v.id || T(t.q).indexOf(A.short(T(v.vac))) >= 0 || T(t.q).indexOf(nm(v)) >= 0 : pair.indexOf(t.v) >= 0; };
+    var about = function (t) { return v ? t.v === v.id || T(t.q).indexOf(A.short(T(v.vac))) >= 0 || T(t.q).indexOf(nmS(v)) >= 0 : pair.indexOf(t.v) >= 0; };
     DW.truths.forEach(function (t, i) { if (!hit && re.test(T(t.q)) && about(t) && (season || A.isOpen(t.v))) hit = { t: t, i: i }; });
     a = ans({ id: v ? v.id + ".together" : "together." + (cs ? cs.id : "all"), v: v ? v.id : null, intent: "together", ok: true, page: v ? v.id : null, parts: [lead("yes")] });
     if (hit) { a.parts.push(part("li", "truth." + hit.i, T(hit.t.q))); a.refs.push(hit.t.s); }
@@ -285,20 +293,15 @@
   }
   function glossAnswer(g, ctx) {
     ctx.gl = ctx.gl || {}; ctx.gl[g.k] = 1;
-    return ans({ id: "gl." + g.k, intent: "term", ok: true, parts: [part("p", "gl." + g.k, T(g.d))], refs: (g.s || []).slice(), chips: ctx.v && A.isOpen(ctx.v) ? chipsFor(A.vac(ctx.v), ctx.last || "") : startChips() });
+    return ans({ id: "gl." + g.k, intent: "term", ok: true, by: g.by === "sarah" ? "sarah" : "omar", parts: [part("p", "gl." + g.k, T(g.d))], refs: (g.s || []).slice(), chips: ctx.v && A.isOpen(ctx.v) ? chipsFor(A.vac(ctx.v), ctx.last || "") : startChips() });
   }
   /* "Where is this from?": the sources of the last answer, each by name with its full reference. */
   function sourceAnswer(refs, key) {
     var ids = A.srcList(refs || []), a;
     if (!ids.length) return ans({ id: "sources", intent: "source", ok: true, page: "about", nosrc: true, parts: [sp("sourcesAll")], chips: startChips() });
     a = ans({ id: "sources.last", intent: "source", ok: true, nosrc: true, parts: [lead(key || "sourcesLast")], refs: ids, chips: startChips() });
-    ids.slice(0, 6).forEach(function (id) { var n = A.srcName(id); a.parts.push(part("li", srcKey(n), say("src", { n: n }), { cite: id })); });
+    ids.slice(0, 6).forEach(function (id) { a.parts.push(part("li", "cite." + id, A.srcName(id), { cite: id, mute: true })); });
     return a;
-  }
-  function srcKey(name) { return "src." + fingerprint(name); }
-  function srcPart(a) {
-    var ids = a.nosrc ? [] : A.srcList((a.refs || []).concat(a.crefs || [])), n = ids.length ? A.srcName(ids[0]) : "";
-    return n ? { k: "src", id: srcKey(n), t: say("src", { n: n }) } : null;
   }
   /* Up to two words of the answer explained in plain terms, each once in a conversation. */
   function notesFor(a, ctx) {
@@ -312,13 +315,28 @@
     return out;
   }
   /* What every answer goes through before it is shown: the plain line the first time a vaccine comes up, the plain words, and what "more" and "your source?" will mean next. */
+  /* Dr Sarah takes what concerns the medicine itself. Dr Omar keeps the disease, who needs the vaccine, rumours and the campaign. */
+  var HERS = { dose: 1, where: 1, safety: 1, after: 1, together: 1, preg: 1, fasting: 1, personal: 1 };
+  function byOf(a, ctx) {
+    if (a.by) return a.by;
+    if (a.intent === "source" || a.intent === "more" || a.intent === "which" || a.intent === "clarify") return ctx.by || "omar";
+    return HERS[a.intent] ? "sarah" : "omar";
+  }
   function present(a, ctx) {
-    ctx.seen = ctx.seen || {}; ctx.gl = ctx.gl || {};
-    var v = a.v && a.ok && VINT.indexOf(a.intent) >= 0 ? A.vac(a.v) : null;
+    ctx.seen = ctx.seen || {}; ctx.gl = ctx.gl || {}; ctx.met = ctx.met || {};
+    var v = a.v && a.ok && VINT.indexOf(a.intent) >= 0 ? A.vac(a.v) : null, was = ctx.by || "omar";
     if (v) {
       if (!ctx.seen[v.id] && a.intent !== "what" && !a.cont) a.parts.splice(a.parts[0] && a.parts[0].k === "pre" ? 1 : 0, 0, plainOf(v));
+      else if (a.intent !== "what") a.head = v.id;   /* the plain line is still shown, without being read again */
       ctx.seen[v.id] = 1;
     }
+    a.by = byOf(a, ctx);
+    /* the first time the other one takes over, the hand-over is said aloud; after that only the face changes */
+    if (a.by !== was && !ctx.met[a.by] && a.parts.length) {
+      a.parts = (a.by === "sarah" ? [part("p", "say.toSarah", say("toSarah"), { by: "omar" }), part("p", "say.sarahHello", say("sarahHello"))] : [part("p", "say.toOmar", say("toOmar"), { by: "sarah" })]).concat(a.parts);
+      ctx.met[a.by] = 1;
+    }
+    ctx.by = a.by;
     if (a.intent !== "source" && a.intent !== "term") ctx.more = a.next || null;
     if (a.ok && a.intent !== "source" && (a.refs.length || a.crefs.length)) ctx.refs = a.refs.concat(a.crefs);
     a.notes = notesFor(a, ctx);
@@ -430,9 +448,8 @@
 
   /* What is read aloud for an answer, line by line, with the name of each line's recording. The last line names the source. */
   function speech(a) {
-    var out = [], s = srcPart(a);
-    a.parts.forEach(function (p) { out.push({ id: p.id, text: spoken(p.s || p.t) }); });
-    if (s) out.push({ id: s.id, text: spoken(s.t) });
+    var out = [];
+    a.parts.forEach(function (p) { if (!p.mute) out.push({ id: p.id, text: spoken(p.s || p.t), by: p.by || a.by || "omar" }); });
     return out;
   }
   DW.omarSpeech = speech;
@@ -442,7 +459,7 @@
 
   /* Every line he can say, with the name its recording carries and the group it belongs to. Used by reviewers and by tools/omar-voice.mjs. */
   DW.omarLines = function () {
-    var out = [], seen = {}, add = function (id, text, g) { text = spoken(text); if (text && !seen[id]) { seen[id] = 1; out.push({ id: id, g: g, text: text }); } };
+    var out = [], seen = {}, add = function (id, text, g) { text = spoken(text); if (text && !seen[id]) { seen[id] = 1; out.push({ id: id, g: g, by: lineBy(id), text: text }); } };
     var re = /الزيارة نفسها|الجلسة نفسها|زيارة واحدة|same visit|same session|single visit|one visit/i, byV = {}, la = A.seasonOf("hepa");
     Object.keys(O.say).forEach(function (k) { if (T(O.say[k]).indexOf("{") < 0) add("say." + k, say(k), "say"); });
     (O.occasions || []).forEach(function (o, i) { add("occ." + i, T(o.say), "say"); });
@@ -463,9 +480,20 @@
     DW.myths.forEach(function (m) { byV[m.v] = byV[m.v] || 0; add("myth." + m.v + "." + byV[m.v]++, T(m.fact), m.v === "all" ? "say" : m.v); });
     DW.truths.forEach(function (t, i) { if (re.test(T(t.q))) add("truth." + i, T(t.q), t.v || "say"); });
     (O.glossary || []).forEach(function (g) { add("gl." + g.k, T(g.d), g.v ? g.v[0] : "say"); });
-    Object.keys(DW.sources).concat(Object.keys(DW.csources || {})).forEach(function (id) { var s = A.srcOf(id), n = s && s.n ? A.srcName(id) : ""; if (n) add(srcKey(n), say("src", { n: n }), "src"); });
     return out;
   };
+  /* Whose voice a line needs: "omar", "sarah" or "both". */
+  var HERSAY = ["dose", "where", "safety", "preg", "after", "redflags", "noPreg", "priority", "together", "yes", "fasting", "sarahHello", "toOmar", "sarahTap"], BOTHSAY = ["mine", "moreLead", "noMore", "which", "whichLiver", "sourcesAll", "sourcesLast", "sourcesOf", "personal", "personalOnly"];
+  function lineBy(id) {
+    var pre = /حمل|حامل|حوامل|pregnan/i, m = /^([a-z]+)\.(who|dose|jordan|safety|plain|intro|tag|step|name)(?:\.(\d+))?$/.exec(id), v = m && A.vac(m[1]), g;
+    if (v) return /^(dose|jordan|safety)$/.test(m[2]) ? "sarah" : m[2] === "plain" || (m[2] === "who" && pre.test(T(v.who)[+m[3]] || "")) ? "both" : "omar";
+    m = /^myth\.([a-z]+)\.(\d+)$/.exec(id); if (m) { g = mythsOf(m[1])[+m[2]]; return g && pre.test(T(g.claim)) ? "both" : "omar"; }
+    if (/^truth\./.test(id)) return "sarah";
+    m = /^gl\.(.+)$/.exec(id); if (m) { g = (O.glossary || []).filter(function (x) { return x.k === m[1]; })[0]; return g && g.by === "sarah" ? "sarah" : "omar"; }
+    if (/^clarify\./.test(id)) return "both";
+    m = /^say\.(.+)$/.exec(id); if (m) return HERSAY.indexOf(m[1]) >= 0 ? "sarah" : BOTHSAY.indexOf(m[1]) >= 0 ? "both" : "omar";
+    return "omar";
+  }
   /* A check for reviewers: an answer that states facts must name where they come from. */
   DW.omarUnsourced = function () {
     var bad = [];
@@ -568,7 +596,7 @@
   }
   function recHTML(d, code, where) {
     var txt = recText(d, code, true), can = code && !A.framed, h;
-    h = '<div class="take rec" id="rec"><header><b>' + L("خلاصة محادثتك مع د. عمر", "Your conversation with Dr Omar") + "</b><span>" + A.fmtDate(d.date) + "</span></header>" +
+    h = '<div class="take rec" id="rec">' + A.wmHTML() + "<header><b>" + L("خلاصة محادثتك مع د. عمر ود. سارة", "Your conversation with Dr Omar and Dr Sarah") + "</b><span>" + A.fmtDate(d.date) + "</span></header>" +
       d.secs.map(function (s) {
         var v = s.v;
         return '<section class="rsec" style="--bg:' + v.bg + ";--deep:" + v.deep + '"><div class="rhead">' + A.pict(v.id) + "<div><b>" + A.nameHTML(T(v.vac)) + "</b>" + A.plainHTML(v) + "</div></div>" +
@@ -582,15 +610,20 @@
       '<footer><span>' + L("كل سطر في هذه الخلاصة منقول من نشرات الحملة التي يراجعها أعضاء هيئة التدريس. هي للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني. في الطوارئ اتصل على 911.", "Every line of this summary is taken from the campaign leaflets, which faculty review. It is for awareness and does not replace advice from your doctor or pharmacist. In an emergency call 911.") + "</span><span>" + T(C.campaign) + " " + T(C.hashtag) + "</span></footer></div>";
     h += '<div class="recgo noprint"><div class="row"><a class="btn go" data-act="rec-sent" data-k="wa" href="https://wa.me/?text=' + encodeURIComponent(txt) + '" target="_blank" rel="noopener">' + L("أرسلها إلى واتساب", "Send it to WhatsApp") + "</a>" +
       (navigator.share && !A.framed ? '<button class="btn line" type="button" data-act="rec-share">' + L("شاركها", "Share it") + "</button>" : "") +
+      (A.framed ? "" : '<button class="btn line" type="button" data-act="rec-file">' + L("أرسلها ملفاً (صورة)", "Send it as a file (picture)") + "</button>") +
       '<button class="btn line" type="button" data-act="rec-copy">' + L("انسخ النص", "Copy the text") + "</button>" +
+      (C.whatsapp ? '<a class="btn line" data-act="rec-sent" data-k="centre" href="https://wa.me/' + encodeURIComponent(String(C.whatsapp).replace(/\D/g, "")) + "?text=" + encodeURIComponent(L("مرحباً، عندي سؤال بعد محادثتي مع د. عمر في حملة «جرعة وعي».", "Hello, I have a question after my conversation with Dr Omar in A Dose of Awareness.")) + '" target="_blank" rel="noopener">' + L("اسأل المركز على واتساب", "Ask the centre on WhatsApp") + "</a>" : "") +
       (where === "page" ? (A.framed ? "" : '<button class="btn line" type="button" data-act="rec-print">' + L("اطبع أو احفظ PDF", "Print or save as PDF") + "</button>") : '<a class="btn line" href="' + link("record") + '">' + L("افتحها صفحة كاملة", "Open as a full page") + "</a>") + "</div>" +
-      (can ? '<div class="recqr"><div class="qr" id="rec-qr"></div><p class="small"><b>' + L("على جهاز غير هاتفك؟", "On a device that is not your phone?") + "</b> " + L("صوّر الرمز بكاميرا هاتفك لتفتح خلاصتك عليه، ثم أرسلها لنفسك على واتساب. الرمز يحمل أسماء السطور فقط، ولا يحمل شيئاً عنك.", "Scan the code with your phone camera to open your summary there, then send it to yourself on WhatsApp. The code carries the names of the lines only, and nothing about you.") + "</p></div>" : "") +
+      (can ? '<div class="recqr"><div class="qr" id="rec-qr"></div><div class="stack"><div class="row" role="group" aria-label="' + L("ماذا يفتح الرمز؟", "What the code opens") + '"><button class="chip" type="button" data-act="rec-qr" data-k="wa" aria-pressed="' + (qrTo === "wa") + '">' + L("الرمز يفتح واتساب", "The code opens WhatsApp") + '</button><button class="chip" type="button" data-act="rec-qr" data-k="web" aria-pressed="' + (qrTo !== "wa") + '">' + L("الرمز يفتح المتصفح", "The code opens the browser") + '</button></div><p class="small"><b>' + L("على جهاز غير هاتفك؟", "On a device that is not your phone?") + "</b> " + L("صوّر الرمز بكاميرا هاتفك. يفتح واتساب على هاتفك وفيه رسالة جاهزة تحمل رابط خلاصتك، فترسلها لنفسك وتفتحها متى شئت لتحفظها ملفاً. الرمز يحمل أسماء السطور فقط، ولا يحمل شيئاً عنك.", "Scan the code with your phone camera. It opens WhatsApp on your phone with a ready message that carries the link to your summary. Send it to yourself, and open it whenever you like to save it as a file. The code carries the names of the lines only, and nothing about you.") + "</p></div></div>" : "") +
       '<p class="small muted">' + L("في واتساب اختر محادثتك مع نفسك لتحفظها عندك، أو أرسلها لمن تحب من أهلك. الخلاصة تُجمع على جهازك، ولا تُحفظ عندنا، ولا نطلب رقم هاتفك.", "In WhatsApp, choose the chat with yourself to keep it, or send it to a relative. The summary is put together on your device. We do not keep it, and we do not ask for your phone number.") + '</p><div class="out" id="rec-out" role="status"></div></div>';
     return h;
   }
+  var qrTo = "wa";
+  /* What the code carries: a WhatsApp message with the link, or the link alone. */
+  function qrTarget(code) { return qrTo === "wa" ? "https://wa.me/?text=" + encodeURIComponent(L("خلاصتي من د. عمر، حملة «جرعة وعي»:", "My summary from Dr Omar, A Dose of Awareness:") + "\n" + recUrl(code)) : recUrl(code); }
   function drawQR(code) {
     var el = qs("#rec-qr"); if (!el || !code || typeof window.qrcode !== "function") return;
-    try { var q = window.qrcode(0, "L"); q.addData(recUrl(code)); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); el.firstChild.setAttribute("role", "img"); el.firstChild.setAttribute("aria-label", L("رمز يفتح الخلاصة على الهاتف", "A code that opens the summary on a phone")); } catch (e) { el.parentNode.hidden = true; }
+    try { var q = window.qrcode(0, "L"); q.addData(qrTarget(code)); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); el.firstChild.setAttribute("role", "img"); el.firstChild.setAttribute("aria-label", L("رمز يفتح الخلاصة على الهاتف", "A code that opens the summary on a phone")); } catch (e) { el.parentNode.hidden = true; }
   }
   function keep(code) { lastRec = code || ""; try { if (code) window.sessionStorage.setItem("dw-omar-rec", code); else window.sessionStorage.removeItem("dw-omar-rec"); } catch (e) {} }
   function kept() { if (lastRec) return lastRec; try { return window.sessionStorage.getItem("dw-omar-rec") || ""; } catch (e) { return ""; } }
@@ -618,6 +651,71 @@
     var r = recNow(); if (!r || !navigator.share) return;
     try { navigator.share({ title: DW.titles.record(), text: recText(r.d, r.code, true) }).then(function () { A.send("omar-share", { k: "share" }); }, function () {}); } catch (e) {}
   };
+  DW.acts["rec-qr"] = function (el) { qrTo = el.getAttribute("data-k") === "web" ? "web" : "wa"; qsa('[data-act="rec-qr"]').forEach(function (b) { b.setAttribute("aria-pressed", (b.getAttribute("data-k") === "web" ? "web" : "wa") === qrTo); }); var r = recNow(); if (r) drawQR(r.code); };
+  /* The summary as a picture, drawn on the device, so that it can be sent as a file. */
+  function recImage(d, code) {
+    return new Promise(function (resolve, reject) {
+      var W = 1080, P = 64, rtl = A.lang() === "ar", fam = window.getComputedStyle(document.body).fontFamily || "sans-serif", c = document.createElement("canvas"), g = c.getContext("2d"), blocks = [], H, y;
+      var font = function (b) { return b.w + " " + b.px + "px " + fam; };
+      var add = function (t, px, w, color, o) {
+        o = o || {}; var b = { px: px, w: w, color: color, inset: o.inset || 0, bg: o.bg || "", bar: o.bar || "", gap: o.gap == null ? 14 : o.gap, lh: Math.round(px * 1.72), ls: [] }, width = W - 2 * P - b.inset * 2, line = "";
+        g.font = font(b);
+        String(t).split(/\s+/).forEach(function (word) { var next = line ? line + " " + word : word; if (line && g.measureText(next).width > width) { b.ls.push(line); line = word; } else line = next; });
+        if (line) b.ls.push(line); blocks.push(b);
+      };
+      var paint = function (wm) {
+        H = P; blocks.forEach(function (b) { H += b.ls.length * b.lh + (b.bg ? 24 : 0) + b.gap; }); H += P;
+        c.width = W; c.height = H; g = c.getContext("2d"); g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, H);
+        if (wm) { try { var s = Math.min(620, W * 0.6), r = wm.naturalHeight && wm.naturalWidth ? wm.naturalHeight / wm.naturalWidth : 1; g.globalAlpha = 0.06; g.drawImage(wm, (W - s) / 2, Math.max(P, (H - s * r) / 2), s, s * r); g.globalAlpha = 1; } catch (e) { g.globalAlpha = 1; } }
+        g.direction = rtl ? "rtl" : "ltr"; g.textAlign = rtl ? "right" : "left"; g.textBaseline = "top"; y = P;
+        blocks.forEach(function (b) {
+          var h = b.ls.length * b.lh, x = rtl ? W - P - b.inset : P + b.inset;
+          if (b.bg) { g.fillStyle = b.bg; g.fillRect(P, y, W - 2 * P, h + 24); y += 12; }
+          if (b.bar) { g.fillStyle = b.bar; g.fillRect(rtl ? W - P + 14 : P - 24, y + 6, 10, h - 12); }
+          g.fillStyle = b.color; g.font = font(b);
+          b.ls.forEach(function (t, i) { g.fillText(t, x, y + i * b.lh + Math.round(b.px * 0.3)); });
+          y += h + (b.bg ? 12 : 0) + b.gap;
+        });
+        try { c.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error("no picture")); }, "image/png"); } catch (e) { reject(e); }
+      };
+      try {
+        add(L("خلاصة محادثتي مع د. عمر ود. سارة", "My conversation with Dr Omar and Dr Sarah"), 44, 800, "#16264F", { gap: 2 });
+        add(T(C.campaign) + L("، ", ", ") + A.fmtDate(d.date), 26, 500, "#4A587A", { gap: 34 });
+        d.secs.forEach(function (s) {
+          add(T(s.v.vac), 36, 800, "#16264F", { bar: s.v.deep, gap: 8 });
+          add(L("بكلمات بسيطة: ", "In plain words: ") + T(s.v.plain), 27, 500, "#16264F", { bg: s.v.bg, inset: 20, gap: 14 });
+          s.lines.forEach(function (x) { add("• " + stop(x), 27, 400, "#16264F", { gap: 8 }); });
+          s.rumours.forEach(function (r) { add(L("إشاعة: ", "Rumour: ") + r.claim, 25, 700, "#A3202B", { gap: 2 }); add(L("الحقيقة: ", "The fact: ") + r.t, 27, 400, "#16264F", { gap: 8 }); });
+          add(L("الخطوة: ", "The step: ") + stop(T(s.v.cta)), 27, 700, "#086650", { gap: 8 });
+          add(L("المصادر: ", "Sources: ") + A.refText(s.refs), 21, 400, "#4A587A", { gap: 34 });
+        });
+        d.rumours.forEach(function (r) { add(L("إشاعة: ", "Rumour: ") + r.claim, 25, 700, "#A3202B", { gap: 2 }); add(L("الحقيقة: ", "The fact: ") + r.t, 27, 400, "#16264F", { gap: 4 }); add(L("المصدر: ", "Source: ") + A.refText(r.refs), 21, 400, "#4A587A", { gap: 24 }); });
+        d.notes.forEach(function (x) { add(x, 27, 400, "#16264F", { gap: 16 }); });
+        if (d.words.length) { add(T(O.label.plainer), 25, 800, "#6B5200", { gap: 4 }); d.words.forEach(function (x) { add(x, 24, 400, "#16264F", { gap: 6 }); }); }
+        add(L("كل سطر منقول من نشرات الحملة التي يراجعها أعضاء هيئة التدريس. للتوعية فقط، ولا تغني عن استشارة الطبيب أو الصيدلاني. الطوارئ: 911.", "Every line is taken from the campaign leaflets, which faculty review. For awareness only. It does not replace advice from your doctor or pharmacist. Emergencies: 911."), 21, 400, "#4A587A", { gap: 6 });
+        if (code) add(recBase().replace(/^https?:\/\//, ""), 21, 600, "#0B67B2", { gap: 0 });
+      } catch (e) { reject(e); return; }
+      var img = new Image(), tried = 0, go = function (ok) { paint(ok ? img : null); };
+      img.onload = function () { go(true); };
+      img.onerror = function () { if (!tried++ && C.watermarkFallback) img.src = C.watermarkFallback; else go(false); };
+      var start = function () { if (C.watermark || C.watermarkFallback) img.src = C.watermark || C.watermarkFallback; else go(false); };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(start, start); else start();
+    });
+  }
+  DW.omarRecord.image = recImage;
+  DW.acts["rec-file"] = function () {
+    var r = recNow(), name = L("خلاصة-جرعة-وعي.png", "dose-of-awareness-summary.png"); if (!r) return;
+    recSay(L("أجهّز الصورة.", "Preparing the picture."));
+    recImage(r.d, r.code).then(function (blob) {
+      var file = null; try { file = new File([blob], name, { type: "image/png" }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: DW.titles.record() }).then(function () { recSay(""); A.send("omar-share", { k: "file" }); }, function () { recSay(""); });
+        return;
+      }
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      recSay(L("نزلت الصورة على جهازك. أرسلها من واتساب كأي صورة.", "The picture is saved on your device. Send it from WhatsApp like any picture.")); A.send("omar-share", { k: "file" });
+    }, function () { recSay(L("تعذّر تجهيز الصورة. استعمل «انسخ النص» أو «اطبع».", "The picture could not be prepared. Use Copy the text or Print.")); });
+  };
   DW.acts["rec-print"] = function () { A.send("omar-share", { k: "print" }); try { window.print(); } catch (e) {} };
 
   function refsFoot(a) {
@@ -625,10 +723,11 @@
     return ids.length ? '<span class="osrc"><b>' + (ids.length > 1 ? L("المصادر: ", "Sources: ") : L("المصدر: ", "Source: ")) + "</b>" + A.refNames(ids) + "</span>" : "";
   }
   function citeHTML(id) { var s = A.srcOf(id); return "<b>" + esc(A.srcName(id)) + '</b><span class="small" dir="auto">' + esc(s.t) + "</span>" + (s.u ? '<a class="small" href="' + s.u + '" target="_blank" rel="noopener">' + L("افتح المصدر", "Open the source") + "</a>" : ""); }
-  function answerHTML(a, i) {
-    var h = "", list = [], run = [], v = a.v && A.vac(a.v), foot = refsFoot(a);
+  function whoHTML(by) { var P = persona(by); return '<span class="owho ' + (by === "sarah" ? "sarah" : "omar") + '"><i aria-hidden="true">' + L(by === "sarah" ? "س" : "ع", by === "sarah" ? "S" : "O") + "</i>" + T(P.name) + "</span>"; }
+  function partsHTML(a, parts) {
+    var h = "", list = [], run = [];
     var flush = function () { if (list.length) { h += '<ul class="clean' + (a.intent === "source" ? " ocite" : "") + '">' + list.join("") + "</ul>"; list = []; } if (run.length) { h += "<p>" + run.join(" ") + "</p>"; run = []; } };
-    a.parts.forEach(function (p) {
+    parts.forEach(function (p) {
       if (p.hide) return;
       if (p.k === "li") { if (run.length) flush(); list.push("<li" + (p.mine ? ' class="mine"><b>' + esc(say("mine")) + "</b> " : ">") + (p.cite ? citeHTML(p.cite) : esc(p.t)) + "</li>"); return; }
       if (list.length) flush();
@@ -637,12 +736,23 @@
       h += p.k === "lead" ? "<p><b>" + esc(p.t) + "</b></p>" : p.k === "plain" ? '<p class="oplain"><b>' + A.nameHTML(T(A.vac(p.v).name)) + ":</b> " + esc(p.t) + "</p>" : p.k === "h" ? '<p class="oh"><b>' + A.nameHTML(p.t) + "</b></p>" : "<p>" + esc(p.t) + "</p>";
     });
     flush();
-    if (a.notes && a.notes.length) h += '<div class="onote"><b>' + T(O.label.plainer) + "</b>" + a.notes.map(function (k) { var g = O.glossary.filter(function (x) { return x.k === k; })[0]; return g ? "<p>" + esc(T(g.d)) + "</p>" : ""; }).join("") + "</div>";
-    return '<div class="obub him' + (a.urgent ? " urgent" : "") + '"' + (v ? ' style="--deep:' + v.deep + ";--bg:" + v.bg + '"' : "") + ">" + (v && a.intent !== "clarify" ? '<span class="otag">' + A.nameHTML(T(v.vac)) + "</span>" : "") + h +
-      '<div class="ofoot">' + foot +
-      (a.page && a.intent !== "greet" ? '<a class="small" href="' + link(a.page) + '">' + (a.page === "year" ? L("مواسم الحملة", "The seasons") : a.page === "myths" ? L("كل الإشاعات والحقائق", "All rumours and facts") : a.page === "checker" ? L("أي مطعوم أسأل عنه؟ قائمة للصيدلاني", "Which vaccines? A list for the pharmacist") : a.page === "about" ? L("عن الحملة ومصادرها", "About the campaign and its sources") : L("اقرأ النشرة كاملة", "Read the full leaflet")) + "</a>" : "") +
-      (a.parts.length ? '<button class="oplay" data-act="o-replay" data-i="' + i + '" aria-label="' + L("استمع إلى الإجابة", "Listen to the answer") + '">' + icon("omar") + "<span>" + L("استمع", "Listen") + "</span></button>" : "") + "</div></div>" +
-      (a.rec ? recHTML(a.rec.d, a.rec.code, "chat") : "");
+    return h;
+  }
+  /* One bubble for each speaker in turn. The last carries the vaccine's name in both languages, the plain line, the written sources and the buttons. */
+  function answerHTML(a, i) {
+    var groups = [], cur = null, v = a.v && A.vac(a.v), foot = refsFoot(a), hv = a.head && A.vac(a.head);
+    a.parts.forEach(function (p) { var by = p.by || a.by || "omar"; if (!cur || cur.by !== by) { cur = { by: by, parts: [] }; groups.push(cur); } cur.parts.push(p); });
+    if (!groups.length) groups.push({ by: a.by || "omar", parts: [] });
+    return groups.map(function (g, k) {
+      var last = k === groups.length - 1, h = partsHTML(a, g.parts);
+      if (!last) return '<div class="obub him ' + g.by + ' pass">' + whoHTML(g.by) + h + "</div>";
+      if (a.notes && a.notes.length) h += '<div class="onote"><b>' + T(O.label.plainer) + "</b>" + a.notes.map(function (x) { var w = O.glossary.filter(function (y) { return y.k === x; })[0]; return w ? "<p>" + esc(T(w.d)) + "</p>" : ""; }).join("") + "</div>";
+      return '<div class="obub him ' + g.by + (a.urgent ? " urgent" : "") + '"' + (v ? ' style="--deep:' + v.deep + ";--bg:" + v.bg + '"' : "") + '><div class="ohd">' + whoHTML(g.by) + (v && a.intent !== "clarify" ? '<span class="otag">' + A.nameHTML(T(v.vac)) + "</span>" : "") + "</div>" +
+        (hv ? '<p class="oplain again"><b>' + A.nameHTML(T(hv.name)) + ":</b> " + esc(T(hv.plain)) + "</p>" : "") + h +
+        '<div class="ofoot">' + foot +
+        (a.page && a.intent !== "greet" ? '<a class="small" href="' + link(a.page) + '">' + (a.page === "year" ? L("مواسم الحملة", "The seasons") : a.page === "myths" ? L("كل الإشاعات والحقائق", "All rumours and facts") : a.page === "checker" ? L("أي مطعوم أسأل عنه؟ قائمة للصيدلاني", "Which vaccines? A list for the pharmacist") : a.page === "about" ? L("عن الحملة ومصادرها", "About the campaign and its sources") : L("اقرأ النشرة كاملة", "Read the full leaflet")) + "</a>" : "") +
+        (a.parts.length ? '<button class="oplay" data-act="o-replay" data-i="' + i + '" aria-label="' + L("استمع إلى الإجابة", "Listen to the answer") + '">' + icon("omar") + "<span>" + L("استمع", "Listen") + "</span></button>" : "") + "</div></div>";
+    }).join("") + (a.rec ? recHTML(a.rec.d, a.rec.code, "chat") : "");
   }
 
   /* =============================== VOICE AND GESTURES =============================== */
@@ -654,44 +764,59 @@
   fresh();
   try { window.localStorage.removeItem("dw-omar-me"); } catch (e) {}
 
+  /* Who is on stage. The figure, the name and the role follow the voice. */
+  var onStage = "omar";
+  function stageBy(by) {
+    by = by === "sarah" ? "sarah" : "omar"; if (by === onStage && qs("#o-duo") && qs("#o-duo").getAttribute("data-by") === by) return;
+    var was = onStage; onStage = by;
+    qsa('.ofig[data-who="' + was + '"]').forEach(function (f) { f.classList.remove("listening", "thinking", "speaking", "wave", "point", "nod", "explain"); f.removeAttribute("data-m"); });
+    var duo = qs("#o-duo"), P = persona(by), n = qs("#o-name"), r = qs("#o-role"); if (!duo) return;
+    duo.setAttribute("data-by", by); if (n) n.textContent = T(P.name); if (r) r.textContent = T(P.role);
+  }
+  function figs() { var on = qsa('#o-duo .ofig[data-who="' + onStage + '"]'); return on.length ? on : qsa(".ofig"); }
   function setState(s) {
     state = s;
-    qsa(".ofig").forEach(function (f) { f.classList.remove("listening", "thinking", "speaking"); if (s !== "idle") f.classList.add(s); f.removeAttribute("data-m"); });
+    qsa(".ofig").forEach(function (f) { f.classList.remove("listening", "thinking", "speaking"); f.removeAttribute("data-m"); });
+    figs().forEach(function (f) { if (s !== "idle") f.classList.add(s); });
     var stage = qs("#o-stage"); if (stage) stage.setAttribute("data-state", s);
     clearInterval(mouth); mouth = null;
     var vt = qs(".ovid.talk"), vi = qs(".ovid.idle");
     if (vt && vi) { if (s === "speaking") { try { vt.play(); } catch (e) {} } else { try { vt.pause(); } catch (e) {} } }
-    if (s === "speaking") { var seq = [2, 1, 3, 2, 0, 1, 2, 3, 1, 0, 2, 1], k = 0; mouth = setInterval(function () { k = (k + 1 + (Math.random() < 0.25 ? 1 : 0)) % seq.length; qsa(".ofig").forEach(function (f) { f.setAttribute("data-m", seq[k]); }); }, 130); }
+    if (s === "speaking") { var seq = [2, 1, 3, 2, 0, 1, 2, 3, 1, 0, 2, 1], k = 0; mouth = setInterval(function () { k = (k + 1 + (Math.random() < 0.25 ? 1 : 0)) % seq.length; figs().forEach(function (f) { f.setAttribute("data-m", seq[k]); }); }, 130); }
     if (s !== "speaking" && held) { qsa(".ofig").forEach(function (f) { f.classList.remove(held); }); held = ""; }
   }
-  /* A movement of the hands or the head. ms: how long it lasts. hold: until he stops speaking. */
+  /* A movement of the hands or the head. ms: how long it lasts. hold: until the speaking stops. */
   function gesture(name, ms, hold) {
-    var figs = qsa(".ofig"); if (!figs.length) return;
+    var list = figs(); if (!list.length) return;
     clearTimeout(gtimer);
-    figs.forEach(function (f) { f.classList.remove("wave", "point", "nod", "explain"); void f.offsetWidth; f.classList.add(name); });
+    list.forEach(function (f) { f.classList.remove("wave", "point", "nod", "explain"); void f.offsetWidth; f.classList.add(name); });
     if (hold) { held = name; return; }
     gtimer = setTimeout(function () { qsa(".ofig").forEach(function (f) { f.classList.remove(name); }); }, ms || 1800);
   }
   DW.omarGesture = gesture;
   function gestureFor(a, speaking) {
     if (!a) return;
-    if (a.urgent || (a.parts[0] && a.parts[0].k === "pre") || a.id === "personal" || a.id === "which.personal") gesture("point", 3200, speaking);
+    if (a.urgent || a.parts.some(function (p) { return p.k === "pre"; }) || a.id === "personal" || a.id === "which.personal") gesture("point", 3200, speaking);
     else if (a.intent === "greet" || a.intent === "thanks" || a.intent === "bye" || a.intent === "close") gesture("wave", 2300);
     else if (a.ok) gesture(speaking ? "nod" : "explain", speaking ? 900 : 2600);
   }
   function status(t) { var el = qs("#o-status"); if (el) el.textContent = t || ""; }
   function voices(lang) { try { return synth.getVoices().filter(function (v) { return v.lang.replace("_", "-").toLowerCase().indexOf(lang) === 0; }); } catch (e) { return []; } }
-  function pickVoice() {
-    var lang = A.lang(), want = ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-GB")).toLowerCase(), list = voices(lang), male = /maged|majed|tarik|hamed|taim|omar|naayf|shakir|fahed|daniel|george|ryan|arthur|oliver|male/i;
-    var by = function (f) { return list.filter(f)[0]; };
-    return by(function (v) { return v.lang.replace("_", "-").toLowerCase() === want && male.test(v.name); }) || by(function (v) { return v.lang.replace("_", "-").toLowerCase() === want; }) || by(function (v) { return male.test(v.name); }) || list[0] || null;
+  /* The device voice for each character: a man's voice for Dr Omar and a woman's for Dr Sarah where the phone has both. */
+  function pickVoice(by) {
+    var lang = A.lang(), want = ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-GB")).toLowerCase(), list = voices(lang);
+    var male = /maged|majed|tarik|hamed|taim|omar|naayf|shakir|fahed|daniel|george|ryan|arthur|oliver|thomas|(?:^|[^e])male/i, female = /laila|layla|salma|hala|sana|zariyah|mariam|amira|hoda|samantha|kate|serena|libby|sonia|maisie|hollie|susan|zira|hazel|martha|female/i, mine = by === "sarah" ? female : male;
+    var by1 = function (f) { return list.filter(f)[0]; }, exact = function (v) { return v.lang.replace("_", "-").toLowerCase() === want; };
+    var hit = by1(function (v) { return exact(v) && mine.test(v.name); }) || by1(function (v) { return mine.test(v.name); });
+    return { voice: hit || by1(exact) || list[0] || null, own: !!hit };
   }
   /* Phones let a page speak only after a tap. The first tap opens both the device voice and the recordings. */
   function unlock() {
     if (unlocked) return; unlocked = true;
     try { if (synth) { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } } catch (e) {}
-    try { if (clips && clips[A.lang()]) { player = player || new Audio(); player.src = SILENT; var pr = player.play(); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) {}
+    try { if (clipSet("omar") || clipSet("sarah")) { player = player || new Audio(); player.src = SILENT; var pr = player.play(); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) {}
   }
+  function clipSet(by) { var c = clips && clips[by]; return c && c[A.lang()] && Object.keys(c[A.lang()]).length ? c[A.lang()] : null; }
   function stopSpeak() {
     clearInterval(watch); watch = null;
     try { if (synth) synth.cancel(); } catch (e) {}
@@ -700,37 +825,40 @@
   }
   function speak(a) {
     stopSpeak(); if (!a || !a.parts.length) return;
-    if (muted) { gestureFor(a, false); return; }
+    var lines = speech(a), lang = A.lang(), k = 0, done = function () { setState("idle"); };
+    if (!lines.length) return;
+    if (muted) { stageBy(lines[lines.length - 1].by); gestureFor(a, false); return; }
     /* A recording is played only while its text still matches the reviewed text (see tools/omar-voice.mjs). */
-    var lang = A.lang(), set = (clips && clips[lang]) || {}, lines = speech(a), k = 0, done = function () { setState("idle"); };
-    var list = lines.map(function (x) { var c = set[x.id]; return c && c.src && c.h === fingerprint(x.text) ? c.src : ""; });
-    if (list.length && list.every(function (x) { return x; })) {
+    var list = lines.map(function (x) { var set = clipSet(x.by) || {}, c = set[x.id]; return c && c.src && c.h === fingerprint(x.text) ? c.src : ""; });
+    if (list.every(function (x) { return x; })) {
       player = player || new Audio(); player.preload = "auto";
       var next = function () {
         if (k >= list.length) { done(); return; }
-        try { player.src = list[k++]; var pr = player.play(); if (pr && pr.catch) pr.catch(done); } catch (e) { done(); }
+        var by = lines[k].by, turn = by !== onStage;
+        try { if (turn) { setState("idle"); stageBy(by); } player.src = list[k++]; var pr = player.play(); if (pr && pr.catch) pr.catch(done); } catch (e) { done(); }
       };
       player.onplay = function () { if (state !== "speaking") { setState("speaking"); gestureFor(a, true); } }; player.onended = next; player.onerror = done;
       next(); return;
     }
-    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") { gestureFor(a, false); return; }
-    var voice = pickVoice();
-    if (!voice && lang === "ar" && voices("ar").length === 0 && synth.getVoices().length > 0) { status(L("لا يوجد صوت عربي على هذا الجهاز، فالإجابة مكتوبة فقط.", "This device has no Arabic voice, so the answer is in writing only.")); gestureFor(a, false); return; }
+    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") { stageBy(lines[lines.length - 1].by); gestureFor(a, false); return; }
+    if (lang === "ar" && voices("ar").length === 0 && synth.getVoices().length > 0) { status(L("لا يوجد صوت عربي على هذا الجهاز، فالإجابة مكتوبة فقط.", "This device has no Arabic voice, so the answer is in writing only.")); stageBy(lines[lines.length - 1].by); gestureFor(a, false); return; }
     var n = lines.length, fin = 0;
     lines.forEach(function (p, i) {
-      var u = new SpeechSynthesisUtterance(p.text); u.lang = voice ? voice.lang : ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-GB")); if (voice) u.voice = voice; u.rate = 0.97; u.pitch = 0.9;
-      if (i === 0) u.onstart = function () { setState("speaking"); gestureFor(a, true); };
+      var pv = pickVoice(p.by), u = new SpeechSynthesisUtterance(p.text);
+      u.lang = pv.voice ? pv.voice.lang : ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-GB")); if (pv.voice) u.voice = pv.voice;
+      u.rate = 0.97; u.pitch = pv.own ? 1 : p.by === "sarah" ? 1.25 : 0.85;
+      u.onstart = function () { if (p.by !== onStage) { setState("idle"); stageBy(p.by); } if (state !== "speaking") { setState("speaking"); gestureFor(a, true); } };
       u.onend = u.onerror = function () { fin++; if (fin >= n) { clearInterval(watch); watch = null; done(); } };
       try { synth.speak(u); } catch (e) {}
     });
     var seen = false; watch = setInterval(function () { if (synth.speaking) seen = true; else if (seen) { clearInterval(watch); watch = null; done(); } }, 600);
-    setTimeout(function () { if (state !== "speaking") gestureFor(a, false); }, 900);
+    setTimeout(function () { if (state !== "speaking") { stageBy(lines[lines.length - 1].by); gestureFor(a, false); } }, 900);
   }
   function fingerprint(text) { var h = 0x811c9dc5, i; text = String(text || "").replace(/\s+/g, " ").trim(); for (i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul ? Math.imul(h, 0x01000193) >>> 0 : ((h * 0x01000193) >>> 0); } return ("0000000" + h.toString(16)).slice(-8); }
   DW.omarPrint = fingerprint;
   function loadClips() {
     if (clips !== null || !CO.clips || !/^https?:$/.test(location.protocol)) return;
-    clips = {}; fetch(CO.clips, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { clips = j || {}; }).catch(function () { clips = {}; });
+    clips = {}; fetch(CO.clips, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { j = j || {}; clips = j.omar || j.sarah ? j : { omar: j }; }).catch(function () { clips = {}; });
   }
   DW.leave = function (p) { if (p !== "omar") { if (rec && listening) { try { rec.abort(); } catch (e) {} } listening = false; stopSpeak(); clearInterval(ticker); ticker = null; } };
 
@@ -771,7 +899,7 @@
     A.send("omar-session", { n: asked, m: Math.round(elapsed() / 60000), k: why, r: d ? d.n : 0 });
   }
   function newTalk() {
-    stopSpeak(); fresh(); keep(""); store.set("dw-omar-log", []);
+    stopSpeak(); fresh(); onStage = "omar"; keep(""); store.set("dw-omar-log", []);
     talk.push({ a: DW.omarHello(false) }); talkLang = A.lang();
     if (A.route() === "omar") A.render(true);
   }
@@ -789,6 +917,7 @@
     if (form) form.hidden = sess.ended; if (over) over.hidden = !sess.ended; if (endb) endb.hidden = sess.ended || asked < 1;
     qsa("#o-log img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
     if (sess.rec) drawQR(sess.rec.code);
+    A.wmFix();
     sessLine();
     if (scroll && log.lastElementChild) { try { (qs("#o-log .obub:last-of-type") || log.lastElementChild).scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} }
   }
@@ -814,11 +943,12 @@
   }
   DW.pages.omar = function () {
     var two = season2(), cs = A.currentSeason(), me = ctx.me || {};
-    if (talkLang !== A.lang()) { fresh(); keep(""); talkLang = A.lang(); }
+    if (talkLang !== A.lang()) { fresh(); onStage = "omar"; keep(""); talkLang = A.lang(); }
     if (!talk.length) talk.push({ a: DW.omarHello(false) });
-    return '<section class="opage"><div class="wrap"><div class="ostage" id="o-stage" data-state="idle">' + DW.omarFigure("p") +
-      '<div class="stack ometa"><div><h1>' + T(CO.name) + '</h1><span class="orole">' + T(CO.role) + "</span></div><p class=\"small\">" +
-      L("شخصية افتراضية تجيب من نشرات الحملة التي يراجعها أعضاء هيئة التدريس، وتذكر مصدر كل معلومة. إجاباته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "A virtual character who answers from the campaign leaflets, which faculty review, and names the source of every fact. His answers are for awareness and do not replace advice from your doctor or pharmacist.") + "</p>" +
+    var P = persona(onStage), fig = function (uid, who) { return '<button class="ofbtn" type="button" data-act="o-who" data-who="' + who + '" aria-label="' + esc(T(persona(who).name) + L("، ", ", ") + T(persona(who).role)) + '">' + DW.omarFigure(uid, who) + "</button>"; };
+    return '<section class="opage"><div class="wrap"><div class="ostage" id="o-stage" data-state="idle"><div class="oduo" id="o-duo" data-by="' + onStage + '">' + fig("p", "omar") + fig("q", "sarah") + "</div>" +
+      '<div class="stack ometa"><div><h1 id="o-name">' + T(P.name) + '</h1><span class="orole" id="o-role">' + T(P.role) + "</span></div><p class=\"small\">" +
+      L("شخصيتان افتراضيتان: د. عمر للمرض ومن يحتاج المطعوم، ود. سارة للدواء نفسه. تجيبان من نشرات الحملة التي يراجعها أعضاء هيئة التدريس، ومصدر كل معلومة مكتوب تحتها. الإجابات للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "Two virtual characters: Dr Omar for the disease and who needs the vaccine, Dr Sarah for the medicine itself. They answer from the campaign leaflets, which faculty review, and the source of every fact is written beneath it. The answers are for awareness and do not replace advice from your doctor or pharmacist.") + "</p>" +
       (cs ? '<div class="row oseason"><span class="small">' + L("موسم ", "Season: ") + "<b>" + T(cs.s.name) + "</b></span>" + two.map(function (v) { return '<a class="sticker" style="--bg:' + v.bg + '" href="' + link(v.id) + '">' + A.nameHTML(T(v.name)) + "</a>"; }).join("") + "</div>" : "") +
       '<div class="osess" id="o-sess"></div>' +
       '<div class="row"><button class="chip" data-act="o-mute" id="o-mute" aria-pressed="' + (!muted) + '">' + (muted ? L("الصوت مغلق", "Sound off") : L("الصوت يعمل", "Sound on")) + '</button><button class="chip end" data-act="o-end" id="o-end"' + (sess.ended || asked < 1 ? " hidden" : "") + ">" + L("أنهِ المحادثة وخذ خلاصتك", "End and take your summary") + "</button></div></div></div>" +
@@ -826,8 +956,8 @@
       '<div class="olog" id="o-log" aria-live="polite">' + logHTML() + '</div><div class="ochips" id="o-chips"></div>' +
       '<form class="oask" id="o-form" novalidate' + (sess.ended ? " hidden" : "") + '><button type="button" class="omic" data-act="o-mic" id="o-mic" aria-label="' + L("تكلّم", "Speak") + '">' + icon("omar") + '</button><label class="sr" for="o-q">' + L("سؤالك", "Your question") + '</label><input id="o-q" autocomplete="off" enterkeyhint="send" maxlength="240" placeholder="' + L("اضغط الميكروفون وتكلّم، أو اكتب سؤالك", "Tap the microphone and speak, or type your question") + '"><button type="submit" class="btn">' + L("اسأل", "Ask") + "</button></form>" +
       '<div class="oover" id="o-over"' + (sess.ended ? "" : " hidden") + '><button class="btn big" type="button" data-act="o-new">' + icon("omar") + T(O.label.fresh) + '</button><a class="btn line" href="' + link("feedback") + '">' + L("قل لنا رأيك", "Tell us what you think") + '</a><span class="small">' + L("المحادثة الجديدة تبدأ من أول، ويُمسح ما قيل في هذه من هذا الجهاز.", "A new conversation starts afresh, and what was said in this one is cleared from this device.") + '</span></div><p class="small" id="o-status" role="status"></p>' +
-      '<details class="ohow"><summary>' + L("كيف يعمل د. عمر؟", "How Dr Omar works") + '</summary><ul class="clean"><li>' + L("يجيب عن مطعومَي الموسم المفتوح وعن مطاعيم المواسم التي سبقته. مطاعيم المواسم القادمة تُفتح في موعدها.", "He answers on the two vaccines of the open season and on those of earlier seasons. Vaccines of coming seasons open on their dates.") + "</li><li>" +
-      L("كل إجابة سطور منقولة من نشرات الحملة كما هي، ومعها اسم مصدرها. اسأله «شو مصدرك؟» ليعرض المراجع كاملة. ما لا يجد له جواباً موثّقاً يقول فيه: لا أعرف.", "Every answer is made of lines taken from the campaign leaflets as they stand, with the name of the source. Ask him 'what is your source?' to see the full references. Where he has no sourced answer, he says so.") + "</li><li>" +
+      '<details class="ohow"><summary>' + L("كيف يعمل د. عمر ود. سارة؟", "How Dr Omar and Dr Sarah work") + '</summary><ul class="clean"><li>' + L("د. عمر يجيب عن المرض، ومن يحتاج المطعوم، والإشاعات. د. سارة تجيب عن الدواء نفسه: الجرعات والمواعيد، أين تجده وبكم، وما بعد الجرعة. السؤال يذهب إلى صاحبه تلقائياً، ويمكنك الضغط على وجه أحدهما لتخاطبه.", "Dr Omar answers on the disease, who needs the vaccine and rumours. Dr Sarah answers on the medicine itself: doses and timing, where to find it and the price, and what follows a dose. A question goes to the right one by itself, and you can tap either face to address them.") + "</li><li>" + L("يجيب عن مطعومَي الموسم المفتوح وعن مطاعيم المواسم التي سبقته. مطاعيم المواسم القادمة تُفتح في موعدها.", "He answers on the two vaccines of the open season and on those of earlier seasons. Vaccines of coming seasons open on their dates.") + "</li><li>" +
+      L("كل إجابة سطور منقولة من نشرات الحملة كما هي، واسم مصدرها مكتوب تحتها ولا يُقرأ بصوت. اسأل «شو مصدرك؟» لتظهر المراجع كاملة. ما لا يجد له جواباً موثّقاً يقول فيه: لا أعرف.", "Every answer is made of lines taken from the campaign leaflets as they stand, with the source written beneath it and not read aloud. Ask 'what is your source?' to see the full references. Where he has no sourced answer, he says so.") + "</li><li>" +
       L("يجيب بسطور قصيرة ويشرح الكلمات الصعبة. قل «كمّل» ليزيدك، أو اسأله «شو يعني...؟».", "He answers in short lines and explains difficult words. Say 'tell me more' for the rest, or ask him 'what does ... mean?'.") + "</li><li>" +
       L("المحادثة قصيرة، وفي آخرها خلاصة بما سألت عنه. ترسلها أنت إلى واتساب أو تفتحها على هاتفك برمز. الموقع لا يطلب رقم هاتفك ولا يحفظ الخلاصة.", "The conversation is short, and it ends with a summary of what you asked about. You send it to WhatsApp yourself, or open it on your phone with a code. The site does not ask for your phone number and does not keep the summary.") + "</li><li>" +
       L("عند الضغط على الميكروفون يحوّل متصفحك صوتك إلى نص عبر خدمة التعرّف على الكلام التابعة له. الموقع لا يسجّل صوتك ولا يرسل سؤالك إلى أي جهة.", "When you tap the microphone, your browser turns your voice into text through its own speech service. The site does not record your voice or send your question anywhere.") + "</li><li>" +
@@ -859,6 +989,15 @@
     else submit(t);
   };
   DW.acts["o-end"] = function () { unlock(); if (asked >= 1) closeTalk("asked"); };
+  /* A tap on the other face: that character takes the conversation. */
+  function sarahChips() { var two = season2(), out = []; two.forEach(function (v) { out.push({ t: T(O.starters[1]) + " (" + dn(v) + ")", v: v.id, i: "dose" }); }); if (two[0]) { out.push({ t: T(O.starters[2]), v: two[0].id, i: "where" }); out.push({ t: T(O.starters[4]), v: two[0].id, i: "after" }); } return out; }
+  DW.acts["o-who"] = function (el) {
+    unlock(); var who = el.getAttribute("data-who") === "sarah" ? "sarah" : "omar", first, a;
+    if (sess.ended || who === onStage || busy()) return;
+    ctx.met = ctx.met || {}; first = !ctx.met[who]; ctx.met[who] = 1;
+    a = who === "sarah" ? ans({ id: "sarah.tap", intent: "greet", ok: true, by: "sarah", parts: (first ? [sp("sarahHello")] : []).concat([sp("sarahTap")]), chips: sarahChips() }) : DW.omarHello(true);
+    a = present(a, ctx); talk.push({ a: a }); stageBy(who); paint(true); speak(a);
+  };
   DW.acts["o-new"] = function () { unlock(); newTalk(); };
   DW.acts["o-skip"] = function () { DW.omarSkip(120000); };
   DW.acts["o-about"] = function (el) { DW.omarAbout = el.getAttribute("data-v") || ""; };

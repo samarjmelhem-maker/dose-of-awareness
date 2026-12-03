@@ -187,6 +187,9 @@
       ["checker", L("أي مطعوم أسأل عنه؟", "Which vaccine?")], ["feedback", L("رأيك وخلاصتك", "Your feedback and summary")], ["teams", L("فرق الطلبة وخطة الأفلام", "Student teams and reels plan")],
       ["workshop", L("ورشة المهني الصحي على وسائل التواصل", "Health professional on social media workshop")], ["students", L("ملتقى الطلبة", "Student hub")], ["impact", L("أثر الحملة", "Campaign impact")], ["about", L("عن الحملة والمصادر", "About and sources")]].concat(isApp ? [["home", L("صفحة الحملة", "Campaign page")]] : [["today", L("جرعة اليوم", "Today's dose")]]);
   }
+  /* The centre's mark, faint, behind a card. The official logo when its file is in place, the campaign's seal until then. */
+  function wmHTML() { var a = C.watermark || C.watermarkFallback || ""; return a ? '<img class="wm" data-wm src="' + a + '" alt="">' : ""; }
+  function wmFix() { qsa("img[data-wm]").forEach(function (im) { if (im.getAttribute("data-wm") === "1") return; im.setAttribute("data-wm", "1"); im.addEventListener("error", function () { if (C.watermarkFallback && im.getAttribute("src") !== C.watermarkFallback) im.setAttribute("src", C.watermarkFallback); else im.remove(); }); }); }
   function logosHTML(cls) { return (C.logos || []).map(function (l) { return '<img class="' + cls + '" data-opt src="' + l.src + '" alt="' + esc(T(l.alt)) + '">'; }).join(""); }
   function current(id, p) { return id === p || (id === "play" && p === "games") || (id === "year" && VIDS.indexOf(p) >= 0) ? ' aria-current="page"' : ""; }
   function ribbonHTML() {
@@ -511,6 +514,7 @@
     if (!tb) { tb = document.createElement("nav"); tb.id = "tabs"; tb.className = "tabbar"; document.body.appendChild(tb); }
     tb.setAttribute("aria-label", L("التنقل السريع", "Quick navigation")); tb.innerHTML = tabsHTML(p);
     qsa("img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
+    wmFix();
     var v = vac(p);
     document.title = (v ? short(T(v.vac)) : DW.titles[p] ? DW.titles[p]() : T(C.slogan)) + (p === "home" ? "" : " - " + T(C.campaign));
     if (DW.after[p]) DW.after[p]();
@@ -522,7 +526,7 @@
   document.addEventListener("input", function (e) { var el = e.target.closest ? e.target.closest("[data-input]") : null; if (el && DW.acts[el.getAttribute("data-input")]) DW.acts[el.getAttribute("data-input")](el, e); });
   window.addEventListener("hashchange", function () { render(false); });
 
-  DW.app = { L: L, T: T, esc: esc, qs: qs, qsa: qsa, vac: vac, link: link, refs: refs, refNames: refNames, refText: refText, srcName: srcName, srcList: srcList, srcOf: srcOf, short: short, nameHTML: nameHTML, plainHTML: plainHTML, pict: pict, store: store, send: send, api: api, apiGet: apiGet, apiPost: apiPost, hasApi: hasApi, apiRoot: apiRoot, out: out, shuffle: shuffle, filmHTML: filmHTML, mythHTML: mythHTML, cardHTML: cardHTML, stamps: stamps, fmtDate: fmtDate, parseDate: parseDate, today: today, framed: framed, embed: embed, isApp: isApp, route: route, homeId: homeId, render: render, lang: function () { return lang; }, VIDS: VIDS, icon: icon, addMonths: addMonths, addDays: addDays, shareRow: shareRow,
+  DW.app = { L: L, T: T, esc: esc, qs: qs, qsa: qsa, vac: vac, link: link, refs: refs, wmHTML: wmHTML, wmFix: wmFix, refNames: refNames, refText: refText, srcName: srcName, srcList: srcList, srcOf: srcOf, short: short, nameHTML: nameHTML, plainHTML: plainHTML, pict: pict, store: store, send: send, api: api, apiGet: apiGet, apiPost: apiPost, hasApi: hasApi, apiRoot: apiRoot, out: out, shuffle: shuffle, filmHTML: filmHTML, mythHTML: mythHTML, cardHTML: cardHTML, stamps: stamps, fmtDate: fmtDate, parseDate: parseDate, today: today, framed: framed, embed: embed, isApp: isApp, route: route, homeId: homeId, render: render, lang: function () { return lang; }, VIDS: VIDS, icon: icon, addMonths: addMonths, addDays: addDays, shareRow: shareRow,
     QS: QS, seasonOf: seasonOf, seasonOpen: seasonOpen, isOpen: isOpen, openVids: openVids, currentSeason: currentSeason, nextSeason: nextSeason, clock: clock, daysTo: daysTo, fmtDay: fmtDay, fmtMonths: fmtMonths, lockNote: lockNote, lc: lc, launch: launch, pre: pre, previewOn: previewOn, review: review };
   DW.start = function () {
     var rb = qs('meta[name="robots"]'); if (rb && !previewOn) rb.setAttribute("content", "index, follow");

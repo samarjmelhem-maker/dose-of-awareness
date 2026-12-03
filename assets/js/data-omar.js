@@ -7,8 +7,12 @@ window.DW = window.DW || {};
 DW.omar = {
   /* What he says around the facts. {v} vaccine, {a} and {b} the season's two vaccines, {s} season name, {d} a date. */
   say: {
-    hello: { ar: "أهلاً وسهلاً، أنا الدكتور عمر، رفيقك في المطاعيم من حملة «جرعة وعي». اسألني عن مطعومَي هالموسم: {a} و{b}. احكي معي بصوتك أو اكتب سؤالك.", en: "Hello, I am Dr Omar, your vaccine champion from A Dose of Awareness. Ask me about this season's two vaccines: the {a} and the {b}. Speak to me or type your question." },
-    helloShort: { ar: "أهلاً، أنا د. عمر. اسألني عن {a} و{b}.", en: "Hello, I am Dr Omar. Ask me about the {a} and the {b}." },
+    hello: { ar: "أهلاً وسهلاً، أنا الدكتور عمر، مسؤول الحملة التوعوية الافتراضي في «جرعة وعي». اسألني عن مطعومَي هالموسم: {a} و{b}. وأسئلة الدواء نفسه بتجاوبك عليها زميلتي الدكتورة سارة.", en: "Hello, I am Dr Omar, the virtual awareness officer of A Dose of Awareness. Ask me about this season's two vaccines: the {a} and the {b}. Questions about the medicine itself go to my colleague, Dr Sarah." },
+    helloShort: { ar: "أهلاً، أنا د. عمر، ومعي د. سارة. اسألنا عن {a} و{b}.", en: "Hello, I am Dr Omar, with Dr Sarah. Ask us about the {a} and the {b}." },
+    toSarah: { ar: "هذا سؤال عن الدواء نفسه، وبتجاوبك عليه زميلتي الدكتورة سارة.", en: "That is a question about the medicine itself. My colleague Dr Sarah will answer it." },
+    sarahHello: { ar: "أهلاً، أنا الدكتورة سارة، دكتورة صيدلة افتراضية. الجرعات والأسعار وما بعد المطعوم عندي.", en: "Hello, I am Dr Sarah, a virtual Doctor of Pharmacy. Doses, prices and what follows a vaccine are mine." },
+    toOmar: { ar: "هذا سؤال عن المرض نفسه، وبيجاوبك عليه الدكتور عمر.", en: "That is a question about the disease itself. Dr Omar will answer it." },
+    sarahTap: { ar: "تفضّل، اسألني عن الجرعات والمواعيد، وين بتلاقي المطعوم وبكم، وشو تتوقع بعده.", en: "Go ahead. Ask me about doses and timing, where to find the vaccine and what it costs, and what to expect afterwards." },
     morning: { ar: "صباح الخير.", en: "Good morning." },
     evening: { ar: "مساء الخير.", en: "Good evening." },
     who: { ar: "مين أولى فيه؟", en: "Who should have it first?" },
@@ -25,8 +29,8 @@ DW.omar = {
     noMore: { ar: "هذا كل اللي عندي بهالنقطة. اسألني عن شي ثاني.", en: "That is all I have on this point. Ask me something else." },
     src: { ar: "المصدر: {n}.", en: "Source: {n}." },
     sourcesAll: { ar: "مصادري بالترتيب: وزارة الصحة الأردنية والمؤسسة العامة للغذاء والدواء أولاً، بعدها منظمة الصحة العالمية، وبعدها مراكز مكافحة الأمراض الأمريكية واليونيسف والدراسات المحكّمة. ومصدر كل معلومة مكتوب تحتها.", en: "My sources, in order: Jordan's Ministry of Health and the Jordan Food and Drug Administration first, then the World Health Organization, then the US CDC, UNICEF and peer-reviewed studies. The source of every fact is written beneath it." },
-    sourcesLast: { ar: "هاي مصادر آخر جواب:", en: "These are the sources of my last answer:" },
-    sourcesOf: { ar: "هاي مصادر النشرة:", en: "These are the sources of the leaflet:" },
+    sourcesLast: { ar: "المصادر مكتوبة تحت كل جواب. وهاي مصادر آخر جواب كاملة قدامك:", en: "The sources are written under every answer. Here are the full sources of the last one, on your screen:" },
+    sourcesOf: { ar: "هاي مصادر النشرة كاملة قدامك:", en: "Here are the full sources of the leaflet, on your screen:" },
     helloTime: { ar: "محادثتنا قصيرة، وبآخرها بتاخذ خلاصتك معك.", en: "Our talk is short, and at the end you take your summary with you." },
     nudge: { ar: "قرّبنا نخلّص وقتنا. إذا عندك سؤال أخير تفضّل، وبعدها بجهّزلك خلاصتك.", en: "Our time is nearly up. If you have one last question, go ahead, and then I will prepare your summary." },
     close: { ar: "خلّينا نوقف هون. هاي خلاصة اللي حكيناه، بكلام بسيط ومع مصادرها. ابعثها لحالك على واتساب، أو صوّر الرمز وافتحها على تلفونك.", en: "Let us stop here. This is a summary of what we covered, in plain words and with its sources. Send it to yourself on WhatsApp, or scan the code to open it on your phone." },
@@ -179,24 +183,25 @@ DW.omar = {
   ],
 
   /* Words from the leaflets, said simply. A word is explained under an answer the first time it comes up, and whenever someone asks what it means.
-     w: the forms he listens for. re: how the word looks in the leaflets. v: only with these vaccines. not: never under these. s: where the explanation comes from.
+     w: the forms listened for. re: how the word looks in the leaflets. v: only with these vaccines. not: never under these. s: where the explanation comes from.
+     by: "sarah" for words about the vaccine as a medicine. The rest are Dr Omar's.
      New words go at the end of the list, because a shared summary remembers a word by its place. */
   glossary: [
-    { k: "inactivated", w: ["معطل", "معطله", "المعطل", "المعطله", "inactivated", "killed vaccine"], re: "معطل|inactivated", s: ["cdc-glossary"],
+    { k: "inactivated", by: "sarah", w: ["معطل", "معطله", "المعطل", "المعطله", "inactivated", "killed vaccine"], re: "معطل|inactivated", s: ["cdc-glossary"],
       d: { ar: "معطَّل: الجرثومة في المطعوم مقتولة أو مأخوذ منها جزء فقط، فلا تستطيع أن تسبب المرض.", en: "Inactivated: the germ in the vaccine has been killed, or only a part of it is used, so it cannot cause the disease." } },
-    { k: "live", w: ["حي مضعف", "مضعف", "المضعف", "مطعوم حي", "لقاح حي", "live vaccine", "live attenuated", "attenuated"], re: "حي مضعف|live attenuated", s: ["cdc-glossary"],
+    { k: "live", by: "sarah", w: ["حي مضعف", "مضعف", "المضعف", "مطعوم حي", "لقاح حي", "live vaccine", "live attenuated", "attenuated"], re: "حي مضعف|live attenuated", s: ["cdc-glossary"],
       d: { ar: "حيّ مضعَّف: في المطعوم فيروس حيّ أُضعف، فيبني الجسم مناعته دون أن يصاب بمرض شديد.", en: "Live attenuated: the vaccine holds a living virus that has been weakened, so the body builds immunity without a severe illness." } },
-    { k: "conjugate", w: ["مقترن", "المقترن", "مقترنه", "conjugate"], re: "مقترن|conjugate", s: ["cdc-glossary"],
+    { k: "conjugate", by: "sarah", w: ["مقترن", "المقترن", "مقترنه", "conjugate"], re: "مقترن|conjugate", s: ["cdc-glossary"],
       d: { ar: "مقترن: مطعوم يُربط فيه جزء من سطح البكتيريا ببروتين، فتصير حمايته أقوى.", en: "Conjugate: a vaccine in which a part of the bacterium's surface is joined to a protein, which makes it work better." } },
-    { k: "booster", w: ["منشطه", "منشط", "جرعه منشطه", "تنشيطيه", "داعمه", "تذكيريه", "booster", "boosters"], re: "منشط|booster", s: ["cdc-glossary"],
+    { k: "booster", by: "sarah", w: ["منشطه", "منشط", "جرعه منشطه", "تنشيطيه", "داعمه", "تذكيريه", "booster", "boosters"], re: "منشط|booster", s: ["cdc-glossary"],
       d: { ar: "جرعة منشّطة: جرعة إضافية تُعطى بعد مدة لتقوية المناعة التي بناها الجسم.", en: "Booster: an extra dose given later to strengthen the immunity the body has already built." } },
-    { k: "antibody", w: ["اجسام مضاده", "الاجسام المضاده", "antibody", "antibodies"], re: "[أا]جسام المضادة|antibod", s: ["cdc-glossary"],
+    { k: "antibody", by: "sarah", w: ["اجسام مضاده", "الاجسام المضاده", "antibody", "antibodies"], re: "[أا]جسام المضادة|antibod", s: ["cdc-glossary"],
       d: { ar: "الأجسام المضادة: بروتينات في الدم يصنعها الجسم حين يدخله جسم غريب، مثل فيروس أو بكتيريا.", en: "Antibodies: proteins in the blood that the body makes when something foreign enters it, such as a virus or a bacterium." } },
     { k: "outbreak", w: ["فاشيه", "فاشيات", "الفاشيات", "outbreak", "outbreaks"], re: "فاشي|outbreak", s: ["cdc-glossary"],
       d: { ar: "الفاشية: ظهور إصابات بمرض في منطقة أكثر من العدد المتوقع.", en: "Outbreak: more cases of a disease in an area than would normally be expected." } },
     { k: "immuno", w: ["ضعف المناعه", "نقص المناعه", "ضعيف المناعه", "مناعه ضعيفه", "weakened immunity", "weak immunity", "immunocompromised", "immunosuppression"], re: "ضعف المناعة|نقص المناعة|نقص مناعي|weakened immunity|immune deficienc", s: ["cdc-glossary"],
       d: { ar: "ضعف المناعة: حالة لا يقدر فيها جهاز المناعة على حماية الجسم من الأمراض كما يجب.", en: "Weakened immunity: a state in which the immune system cannot protect the body from disease as it should." } },
-    { k: "anaph", w: ["حساسيه شديده", "الحساسيه الشديده", "تحسس شديد", "صدمه تحسسيه", "anaphylaxis", "severe allergic reaction", "severe allergy"], re: "حساسية شديدة|severe allergic", s: ["cdc-glossary"],
+    { k: "anaph", by: "sarah", w: ["حساسيه شديده", "الحساسيه الشديده", "تحسس شديد", "صدمه تحسسيه", "anaphylaxis", "severe allergic reaction", "severe allergy"], re: "حساسية شديدة|severe allergic", s: ["cdc-glossary"],
       d: { ar: "حساسية شديدة: ردّ فعل تحسسي فوري وقوي لمادة مثل طعام أو دواء، وقد يهدد الحياة. يحتاج إسعافاً فورياً.", en: "Severe allergic reaction: an immediate and strong allergic reaction to a substance such as a food or a medicine. It can threaten life and needs emergency care at once." } },
     { k: "chronic", w: ["مرض مزمن", "امراض مزمنه", "الامراض المزمنه", "مزمن", "مزمنه", "chronic condition", "chronic disease", "chronic"], re: "مزمن|chronic", s: ["cdc-glossary"],
       d: { ar: "مرض مزمن: حالة صحية تستمر مدة طويلة، مثل الربو أو السرطان.", en: "Chronic condition: a health state that lasts a long time, such as asthma or cancer." } },
@@ -206,13 +211,13 @@ DW.omar = {
       d: { ar: "الحزام الناري: طفح جلدي مؤلم يظهر حين ينشط فيروس جدري الماء من جديد في الجسم.", en: "Shingles: a painful skin rash that appears when the chickenpox virus becomes active again in the body." } },
     { k: "rubella", w: ["الحصبه الالمانيه", "حصبه المانيه", "german measles"], re: "الحصبة ال[أا]لمانية|rubella", s: ["cdc-glossary"],
       d: { ar: "الحصبة الألمانية: عدوى فيروسية خطرها الأكبر على الجنين إذا أصابت الأم في أول الحمل.", en: "Rubella: a viral infection that does most harm to the unborn baby when the mother catches it early in pregnancy." } },
-    { k: "valent", v: ["flu"], w: ["الثلاثي", "الرباعي", "ثلاثي", "رباعي", "trivalent", "quadrivalent"], re: "الثلاثي|الرباعي|trivalent|quadrivalent", s: ["who-flu-pp"],
+    { k: "valent", by: "sarah", v: ["flu"], w: ["الثلاثي", "الرباعي", "ثلاثي", "رباعي", "trivalent", "quadrivalent"], re: "الثلاثي|الرباعي|trivalent|quadrivalent", s: ["who-flu-pp"],
       d: { ar: "الثلاثي والرباعي: مطعوم الإنفلونزا الثلاثي يحمي من ثلاث سلالات من الفيروس، والرباعي من أربع.", en: "Trivalent and quadrivalent: the trivalent flu vaccine protects against three strains of the virus, the quadrivalent against four." } },
-    { k: "acwy", v: ["mening"], w: ["الرباعي", "رباعي", "acwy"], re: "الرباعي|ACWY", s: ["who-mening-fs", "ksa-1447"],
+    { k: "acwy", by: "sarah", v: ["mening"], w: ["الرباعي", "رباعي", "acwy"], re: "الرباعي|ACWY", s: ["who-mening-fs", "ksa-1447"],
       d: { ar: "الرباعي (ACWY): مطعوم يحمي من أربع مجموعات من بكتيريا السحايا: A وC وW وY.", en: "ACWY: a vaccine that protects against four groups of the meningococcal bacterium: A, C, W and Y." } },
-    { k: "mmr", v: ["measles"], w: ["المطعوم الثلاثي"], re: "MMR", s: ["cdc-measles", "jo-sched"],
+    { k: "mmr", by: "sarah", v: ["measles"], w: ["المطعوم الثلاثي"], re: "MMR", s: ["cdc-measles", "jo-sched"],
       d: { ar: "MMR: مطعوم واحد يحمي من ثلاثة أمراض: الحصبة والنكاف والحصبة الألمانية.", en: "MMR: one vaccine that protects against three diseases: measles, mumps and rubella." } },
-    { k: "pcv", v: ["pneumo"], w: ["بي سي في"], re: "PCV13", s: ["moh-pcv-25", "jhu-pcv"],
+    { k: "pcv", by: "sarah", v: ["pneumo"], w: ["بي سي في"], re: "PCV13", s: ["moh-pcv-25", "jhu-pcv"],
       d: { ar: "PCV13: مطعوم المكورات الرئوية المقترن الذي يحمي من 13 نوعاً من هذه البكتيريا.", en: "PCV13: the pneumococcal conjugate vaccine that protects against 13 types of the bacterium." } },
     { k: "national", w: ["البرنامج الوطني", "برنامج وطني", "البرنامج الوطني للتطعيم", "national programme", "national program", "national immunisation programme"], re: "البرنامج الوطني|national (immunisation )?programme", s: ["unicef-jo-nip", "jo-sched"],
       d: { ar: "البرنامج الوطني للتطعيم: جدول المطاعيم التي تعطيها وزارة الصحة للأطفال مجاناً في المراكز الصحية.", en: "National immunisation programme: the schedule of vaccines that the Ministry of Health gives children free of charge at health centres." } }

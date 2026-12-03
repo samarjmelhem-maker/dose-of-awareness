@@ -13,7 +13,7 @@ const ctx = { window: {} }; ctx.window.DW = {}; ctx.DW = ctx.window.DW; vm.creat
 for (const f of ["config.js", "data-vaccines.js", "data-myths.js", "data-campaign.js"]) vm.runInContext(read("assets/js/" + f), ctx);
 const DW = ctx.DW, C = DW.config;
 
-const SCRIPTS = ["config", "data-vaccines", "data-myths", "data-campaign", "data-omar", "qrcode", "site", "site-more", "app-plus", "pwa", "app-omar", "app-year", "app-team"];
+const SCRIPTS = ["config", "data-vaccines", "data-myths", "data-campaign", "data-omar", "qrcode", "site", "site-more", "app-plus", "pwa", "app-omar", "app-year", "app-team", "app-cert"];
 const name = C.campaign.ar, count = DW.vaccines.length;
 const words = ["", "مطعوم واحد", "مطعومان", "ثلاثة مطاعيم", "أربعة مطاعيم", "خمسة مطاعيم", "ستة مطاعيم", "سبعة مطاعيم", "ثمانية مطاعيم", "تسعة مطاعيم", "عشرة مطاعيم"];
 const lead = `${words[count] || count + " مطعوماً"} على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك د. عمر.`;
@@ -35,7 +35,7 @@ const PAGES = [
   ["workshop", "workshop", "ورشة المهني الصحي على وسائل التواصل", "ست ساعات تدريبية عملية وأدواتها."],
   ["students", "students", "ملتقى الطلبة", "أدوار الطلبة ومعايير المحتوى وأدوات النشر."],
   ["impact", "impact", "أثر الحملة", "مؤشرات قياس أثر الحملة وطريقة جمعها."],
-  ["certificate", "certificate", "التحقق من شهادة", "تحقق من شهادة صادرة عن حملة جرعة وعي."],
+  ["certificate", "certificate", "الشهادات", "افتح شهادتك الصادرة عن حملة جرعة وعي وتحقق منها."],
   ["about", "about", "عن الحملة والمصادر", "القائمون على الحملة، طريقة مراجعة المعلومات، الخصوصية والمصادر."]
 ];
 

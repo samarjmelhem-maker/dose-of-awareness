@@ -60,7 +60,7 @@ DW.config = {
   // Dr Omar, a virtual character: the visitor's vaccine champion.
   omar: {
     name: { ar: "د. عمر", en: "Dr Omar" },
-    role: { ar: "رفيقك في المطاعيم", en: "Your vaccine champion" },
+    role: { ar: "مسؤول الحملة التوعوية الافتراضي", en: "Virtual awareness campaign officer" },
     // A conversation is short on purpose. After `nudge` minutes Dr Omar offers the summary, after `end` minutes he closes with it. Set both to 0 for no limit.
     session: { nudge: 5, end: 7 },
     // Optional real picture or looping videos. Save the files under these names and they replace the drawing.
@@ -73,6 +73,26 @@ DW.config = {
     listen: { ar: "ar-JO", en: "en-GB" },
     speak: { ar: "ar-JO", en: "en-GB" }
   },
+
+  // Dr Sarah, the second character: a virtual Doctor of Pharmacy. Questions about the medicine itself go to her
+  // (doses and timing, where to find it and the price, side effects, what follows a dose, vaccines given together, fasting).
+  // Dr Omar keeps the disease, who needs the vaccine, rumours and the campaign.
+  sarah: {
+    name: { ar: "د. سارة", en: "Dr Sarah, PharmD" },
+    role: { ar: "دكتورة صيدلة افتراضية، للأدوية والمطاعيم", en: "Virtual Doctor of Pharmacy, for medicines and vaccines" },
+    photo: "assets/sarah/dr-sarah.jpg"
+  },
+
+  // Live conversation with a generative voice service (ElevenLabs agents). The agents answer from the campaign's
+  // knowledge files in the folder kb/. Each minute of conversation is charged to the ElevenLabs account, so:
+  //   on: false     nobody sees it
+  //   on: "review"  only reviewers see it (with the review code, or while the preview ribbon is on)
+  //   on: true      every visitor sees it
+  live: { on: "review", omar: "", sarah: "" },
+
+  // The centre's WhatsApp number in international form without the plus sign, for example "9627XXXXXXXX".
+  // When set, the summary offers "Ask the centre on WhatsApp". Empty: the button is not shown.
+  whatsapp: "",
 
   // Feedback form. Paste the web app address of the Google Sheet script (tools/feedback-sheet.gs) to collect answers.
   // Empty: answers go to the campaign server when it is connected, otherwise they stay on the visitor's own device.
@@ -101,8 +121,14 @@ DW.config = {
     { src: "assets/img/logo-university.png", alt: { ar: "الجامعة الأردنية", en: "The University of Jordan" } },
     { src: "assets/img/logo-centre.png", alt: { ar: "مركز الأمراض المعدية والمطاعيم", en: "Infectious Disease and Vaccine Center" } }
   ],
-  // Watermark of the centre shown faintly behind pages and on certificates.
-  watermark: "assets/img/seal.svg",
+  // Certificates. The public half of the signing key, made on the Certificates page ("Create a new key").
+  // Paste the line that page shows here. Until then certificates open, but show as not verified.
+  certKey: { x: "", y: "" },
+
+  // Watermark shown faintly behind certificates and summaries: the centre's official logo once its file is in place,
+  // and the campaign's own seal until then.
+  watermark: "assets/img/logo-centre.png",
+  watermarkFallback: "assets/img/seal.svg",
 
   // Campaign videos stored with the site. ready: false shows a "film in preparation" card.
   // Set youtube to a video ID to use YouTube instead of the local file.

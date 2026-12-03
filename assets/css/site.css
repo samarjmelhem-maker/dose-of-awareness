@@ -841,10 +841,14 @@ html[lang="en"] .season .stamp { font-size: 0.7rem; padding: 5px 9px; }
 .rrum { background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 0.95rem; }
 .rwords p { font-size: 0.92rem; }
 .recgo { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
-.recqr { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; align-items: center; border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; }
-.recqr .qr svg { display: block; width: 128px; height: 128px; }
+.recqr { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 14px; align-items: center; border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; }
+.recqr .qr svg { display: block; width: 156px; height: 156px; }
+.recqr .chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.take.rec { position: relative; }
+.take.rec .wm { position: absolute; inset: 0; margin: auto; width: 58%; max-height: 62%; object-fit: contain; opacity: 0.05; pointer-events: none; }
+.take.rec > *:not(.wm) { position: relative; z-index: 1; }
 .olog > .take.rec, .olog > .recgo { margin-inline-end: auto; width: 100%; }
-@media (max-width: 520px) { .recqr { grid-template-columns: 104px minmax(0, 1fr); } .recqr .qr svg { width: 104px; height: 104px; } .rhead { grid-template-columns: 36px minmax(0, 1fr); } .rhead .pict { width: 36px; height: 36px; } }
+@media (max-width: 520px) { .recqr { grid-template-columns: minmax(0, 1fr); justify-items: center; } .recqr .qr svg { width: 168px; height: 168px; } .rhead { grid-template-columns: 36px minmax(0, 1fr); } .rhead .pict { width: 36px; height: 36px; } }
 @media print {
   body[data-route="record"] .opage { padding: 0; }
   body[data-route="record"] .take.rec { border: 0; padding: 0; }
@@ -867,3 +871,35 @@ html[lang="en"] .season .stamp { font-size: 0.7rem; padding: 5px 9px; }
 @keyframes onod { 0%, 100% { transform: translateY(0) rotate(0deg); } 35% { transform: translateY(6px) rotate(1.4deg); } 70% { transform: translateY(-1px) rotate(0deg); } }
 .ofig.listening .o-head { animation: none; transform: rotate(-3deg); transition: transform 0.3s; }
 @media (prefers-reduced-motion: reduce) { .ofig.wave .o-hand-w, .ofig.point .o-hand-p, .ofig.speaking .o-hand-e, .ofig.explain .o-hand-e { transform: translateY(0); } }
+
+/* ===================== Two characters: Dr Omar and Dr Sarah ===================== */
+.oduo { position: relative; width: 100%; aspect-ratio: 400 / 440; }
+.ofbtn { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; transition: width 0.45s ease, inset-inline-end 0.45s ease, bottom 0.45s ease, top 0.45s ease, inset-inline-start 0.45s ease; }
+.ofbtn .ofig { pointer-events: none; }
+.oduo[data-by="omar"] .ofbtn[data-who="omar"], .oduo[data-by="sarah"] .ofbtn[data-who="sarah"] { width: 100%; inset-inline-start: 0; top: 0; z-index: 1; cursor: default; }
+.oduo[data-by="omar"] .ofbtn[data-who="sarah"], .oduo[data-by="sarah"] .ofbtn[data-who="omar"] { width: 44%; inset-inline-start: 64%; top: 60%; z-index: 2; filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff); }
+.ofbtn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.ostage { grid-template-columns: clamp(132px, 30vw, 216px) minmax(0, 1fr); padding-inline-end: clamp(18px, 4vw, 30px); }
+.ostage .oduo { margin-bottom: 8%; }
+.ohd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.owho { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.86rem; color: var(--ink); }
+.owho i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-size: 0.8rem; font-weight: 800; line-height: 1; background: var(--blue); }
+.owho.sarah i { background: #0A7F63; }
+.obub.him.sarah { border-inline-start-color: #0A7F63; }
+.obub.him.sarah[style] { border-inline-start-color: var(--deep); }
+.obub.pass { background: var(--panel); border-style: dashed; font-size: 0.95rem; }
+.obub .oplain.again { font-size: 0.9rem; padding: 4px 12px; }
+.opair { position: relative; display: block; width: min(210px, 56vw); }
+.opair .ofig { width: 100%; }
+.opair .ofig.sarah { position: absolute; width: 46%; inset-inline-start: 68%; top: 58%; filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff); }
+.ocard .oname small { text-align: center; }
+
+/* ===================== Certificates: the code on the certificate, and the supervisor's maker ===================== */
+.cert .cqr { position: absolute; inset-inline-end: clamp(22px, 4.5vw, 44px); bottom: clamp(22px, 4.5vw, 44px); width: clamp(54px, 10vw, 96px); z-index: 1; }
+.cert .cqr svg { display: block; width: 100%; height: auto; }
+.cmk { margin-top: 22px; }
+.cmk .tool { display: flex; flex-direction: column; gap: 10px; }
+.cmk textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; line-height: 1.8; }
+.ckline { background: #0F1D3E; color: #FFD166; padding: 10px 12px; border-radius: 8px; font-size: 0.78rem; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+.crow li { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px dashed var(--line); }
+.crow li .row { gap: 6px; }
