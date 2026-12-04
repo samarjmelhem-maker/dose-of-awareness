@@ -519,6 +519,7 @@ body.embed .top, body.embed .foot, body.embed .ribbon { display: none; }
 
 /* ===================== Year-long campaign, Dr Omar, feedback ===================== */
 .ribbon.rv { background: var(--ink); color: #fff; }
+.ribbon.rv.full { background: var(--blue-deep); }
 .ribbon.rv button { background: none; border: 0; color: var(--yellow); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0 6px; }
 .btn .ic { width: 22px; height: 22px; flex: none; }
 .btn.big { padding: 12px 22px; font-size: 1.08rem; min-height: 52px; }
@@ -872,27 +873,67 @@ html[lang="en"] .season .stamp { font-size: 0.7rem; padding: 5px 9px; }
 .ofig.listening .o-head { animation: none; transform: rotate(-3deg); transition: transform 0.3s; }
 @media (prefers-reduced-motion: reduce) { .ofig.wave .o-hand-w, .ofig.point .o-hand-p, .ofig.speaking .o-hand-e, .ofig.explain .o-hand-e { transform: translateY(0); } }
 
-/* ===================== Two characters: Dr Omar and Dr Sarah ===================== */
-.oduo { position: relative; width: 100%; aspect-ratio: 400 / 440; }
-.ofbtn { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; transition: width 0.45s ease, inset-inline-end 0.45s ease, bottom 0.45s ease, top 0.45s ease, inset-inline-start 0.45s ease; }
-.ofbtn .ofig { pointer-events: none; }
-.oduo[data-by="omar"] .ofbtn[data-who="omar"], .oduo[data-by="sarah"] .ofbtn[data-who="sarah"] { width: 100%; inset-inline-start: 0; top: 0; z-index: 1; cursor: default; }
-.oduo[data-by="omar"] .ofbtn[data-who="sarah"], .oduo[data-by="sarah"] .ofbtn[data-who="omar"] { width: 44%; inset-inline-start: 64%; top: 60%; z-index: 2; filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff); }
-.ofbtn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-.ostage { grid-template-columns: clamp(132px, 30vw, 216px) minmax(0, 1fr); padding-inline-end: clamp(18px, 4vw, 30px); }
-.ostage .oduo { margin-bottom: 8%; }
+/* The page that opens the full view (dr-samar-melhem/) */
+body.fullgate { min-height: 100vh; display: grid; place-items: center; background: var(--blue); color: #fff; text-align: center; padding: 24px; }
+body.fullgate main { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 34em; }
+body.fullgate h1 { font-size: clamp(2rem, 7vw, 3rem); }
+body.fullgate h1 span { font-size: 0.55em; font-weight: 600; }
+body.fullgate p { font-size: 1.05rem; max-width: none; }
+
+/* ===================== Dr Omar: one character and a live conversation ===================== */
+.ostage { grid-template-columns: clamp(132px, 30vw, 216px) minmax(0, 1fr); padding-inline-end: clamp(18px, 4vw, 30px); transition: background-color 0.3s, box-shadow 0.3s; }
+.oface { position: relative; }
 .ohd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .owho { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.86rem; color: var(--ink); }
 .owho i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff; font-size: 0.8rem; font-weight: 800; line-height: 1; background: var(--blue); }
-.owho.sarah i { background: #0A7F63; }
-.obub.him.sarah { border-inline-start-color: #0A7F63; }
-.obub.him.sarah[style] { border-inline-start-color: var(--deep); }
-.obub.pass { background: var(--panel); border-style: dashed; font-size: 0.95rem; }
 .obub .oplain.again { font-size: 0.9rem; padding: 4px 12px; }
-.opair { position: relative; display: block; width: min(210px, 56vw); }
-.opair .ofig { width: 100%; }
-.opair .ofig.sarah { position: absolute; width: 46%; inset-inline-start: 68%; top: 58%; filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff); }
 .ocard .oname small { text-align: center; }
+/* the call: one green button to start, red to hang up, and a small "live" mark on his picture */
+.ocall { gap: 8px 10px; }
+.otalk { background: var(--green); border-color: var(--green); border-radius: 999px; padding-inline: 24px; box-shadow: 0 10px 22px -14px rgba(10, 127, 99, 0.9); }
+.otalk:hover { background: #086650; border-color: #086650; }
+.otalk.hang { background: var(--red); border-color: var(--red); box-shadow: none; }
+.otalk.hang:hover { background: #A3222D; border-color: #A3222D; }
+.olang { gap: 6px 8px; }
+.oair { position: absolute; inset-inline-start: 2%; top: 5%; display: none; align-items: center; gap: 6px; background: var(--red); color: #fff; font-weight: 700; font-size: 0.74rem; line-height: 1; padding: 5px 10px; border-radius: 999px; }
+.oair::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: oair 1.2s ease-in-out infinite; }
+@keyframes oair { 50% { opacity: 0.25; } }
+.ostage[data-call="on"] { background: #E7F5EE; box-shadow: inset 0 0 0 2px var(--green); }
+.ostage[data-call="on"] .oair { display: inline-flex; }
+.ostage[data-call="starting"] .ofig { opacity: 0.7; }
+/* subtitles: his latest words, beside a small moving face, pinned under the site's header while he is on the line */
+.ocap { position: sticky; top: calc(var(--head, 64px) + 8px); z-index: 25; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--ink); color: #fff; border-radius: 16px; padding: 10px 16px 10px 12px; box-shadow: 0 16px 32px -18px rgba(22, 38, 79, 0.85); }
+.ocapface .ofig { width: 58px; }
+.ocapface .ofig.listening::after { animation: none; box-shadow: 0 0 0 3px rgba(255, 197, 51, 0.9); }
+.ocapface .ofig.speaking::after { box-shadow: 0 0 0 3px rgba(60, 200, 160, 0.95); }
+.ocap b { display: block; font-size: 0.76rem; font-weight: 700; color: var(--yellow); line-height: 1.5; }
+.ocap p { max-width: none; font-size: clamp(1rem, 2.7vw, 1.2rem); line-height: 1.7; font-weight: 500; }
+/* the notice before anything is sent */
+.oconsent { border: 2px solid var(--blue); background: #fff; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 20px 40px -26px rgba(22, 38, 79, 0.7); scroll-margin: 120px 0; }
+.oconsent h2 { font-size: 1.15rem; }
+.oconsent li { padding-block: 3px; }
+/* live replies */
+.obub.ai { border-inline-start-color: var(--green); }
+.obub.ai[style] { border-inline-start-color: var(--deep); }
+.otag.olv { background: #E7F5EE; color: #086650; }
+.oai { display: flex; flex-direction: column; gap: 6px; }
+.oainote { color: var(--ink-soft); }
+.odots { display: inline-flex; gap: 5px; align-items: center; min-height: 1.7em; }
+.odots i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-soft); animation: odots 1.1s ease-in-out infinite; }
+.odots i:nth-child(2) { animation-delay: 0.15s; }
+.odots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes odots { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.oask.nomic { grid-template-columns: minmax(0, 1fr) auto; padding-inline-start: 16px; }
+@media (max-width: 600px) {
+  .ostage { grid-template-columns: minmax(0, 1fr); justify-items: center; padding-inline: 14px; }
+  .ostage .oface { width: min(168px, 46vw); }
+  .ostage .ometa { align-items: center; text-align: center; }
+  .ostage .ometa .row { justify-content: center; }
+  .ostage .osess { justify-items: stretch; width: 100%; }
+  .otalk { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .oair::before, .odots i { animation: none; } }
+@media print { .ocap, .oconsent, .ocall, .olang { display: none !important; } }
 
 /* ===================== Certificates: the code on the certificate, and the supervisor's maker ===================== */
 .cert .cqr { position: absolute; inset-inline-end: clamp(22px, 4.5vw, 44px); bottom: clamp(22px, 4.5vw, 44px); width: clamp(54px, 10vw, 96px); z-index: 1; }
@@ -904,13 +945,3 @@ html[lang="en"] .season .stamp { font-size: 0.7rem; padding: 5px 9px; }
 .crow li { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px dashed var(--line); }
 .crow li .row { gap: 6px; }
 
-/* Live conversation box on the Dr Omar page */
-.olive { margin: 22px 0 6px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-inline-start: 6px solid var(--blue); border-radius: 14px; }
-.olive h2 { font-size: 1.15rem; margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.olive p { margin: 0 0 10px; max-width: 68ch; }
-.olive .row { margin-top: 4px; }
-.olive .btn { min-width: 0; }
-.olive .btn.olive-s { background: var(--green); }
-.olive .btn.olive-s:hover, .olive .btn.olive-s:focus-visible { background: #086650; }
-.olive-n { margin-top: 12px !important; color: var(--ink-soft); }
-@media print { .olive { display: none; } }

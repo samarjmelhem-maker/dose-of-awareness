@@ -1,6 +1,7 @@
 // A Dose of Awareness: page builder.
 // Run from the site folder after changing a page title, adding a page, or at go-live:   node tools/build-pages.mjs
-// It rewrites the small HTML shell of every page, the offline list (sw.js) and the app manifest. It does not touch the content.
+// It rewrites the small HTML shell of every page, the page that opens the full view (dr-samar-melhem/), the offline list (sw.js)
+// and the app manifest. It does not touch the content.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -13,7 +14,7 @@ const ctx = { window: {} }; ctx.window.DW = {}; ctx.DW = ctx.window.DW; vm.creat
 for (const f of ["config.js", "data-vaccines.js", "data-myths.js", "data-campaign.js"]) vm.runInContext(read("assets/js/" + f), ctx);
 const DW = ctx.DW, C = DW.config;
 
-const SCRIPTS = ["config", "data-vaccines", "data-myths", "data-campaign", "data-omar", "qrcode", "site", "site-more", "app-plus", "pwa", "app-omar", "app-year", "app-team", "app-cert"];
+const SCRIPTS = ["config", "data-vaccines", "data-myths", "data-campaign", "data-omar", "qrcode", "site", "site-more", "app-plus", "pwa", "app-live", "app-omar", "app-year", "app-team", "app-cert"];
 const name = C.campaign.ar, count = DW.vaccines.length;
 const words = ["", "مطعوم واحد", "مطعومان", "ثلاثة مطاعيم", "أربعة مطاعيم", "خمسة مطاعيم", "ستة مطاعيم", "سبعة مطاعيم", "ثمانية مطاعيم", "تسعة مطاعيم", "عشرة مطاعيم"];
 const lead = `${words[count] || count + " مطعوماً"} على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك د. عمر.`;
@@ -21,7 +22,7 @@ const first = t => (t.match(/^[^.]*\./) || [t])[0];
 const PAGES = [
   ["index", "home", "", lead],
   ...DW.vaccines.map(v => [v.id, v.id, v.vac.ar, first(v.intro.ar)]),
-  ["omar", "omar", "اسأل د. عمر", "اسأل رفيقك في المطاعيم بصوتك أو بالكتابة، واسمع الجواب من محتوى الحملة المراجَع."],
+  ["omar", "omar", "اسأل د. عمر", "تحدّث مع د. عمر، مقدّم رعايتك الصحية الافتراضي، بصوتك أو بالكتابة. يجيبك من محتوى الحملة الذي راجعه المختصون."],
   ["record", "record", "خلاصة محادثتك مع د. عمر", "خلاصة قصيرة بما يخصّك من المطاعيم، مع مصادرها، لتحتفظ بها أو ترسلها إلى أهلك."],
   ["year", "year", "مواسم الحملة", "أربع حملات على مدار السنة، في كل واحدة مطعومان. تفتح كل حملة في موعدها وتبقى مفتوحة."],
   ["feedback", "feedback", "رأيك وخلاصتك", "قل لنا رأيك في دقيقة، وخذ معك خلاصة ما يهمّك إلى البيت."],
@@ -79,6 +80,51 @@ ${SCRIPTS.map(s => `<script src="assets/js/${s}.js"></script>`).join("\n")}
 `;
 for (const [file, page, title, desc] of PAGES) fs.writeFileSync(path.join(root, file + ".html"), shell(page, title, desc));
 
+// The full view: one address that opens every season, for presenting the whole site. Search engines are always asked not to list it.
+const who = person.name ? person.name.en.replace(/^Dr\s+/, "Dr ") : "the campaign lead";
+const fullDir = path.join(root, "dr-samar-melhem");
+fs.mkdirSync(fullDir, { recursive: true });
+fs.writeFileSync(path.join(fullDir, "index.html"), `<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(C.campaign.en)}: the full website, presented by ${esc(who)}</title>
+<meta name="description" content="The whole campaign website with every season open, presented by ${esc(who)}.">
+<meta name="author" content="${esc("Dr. " + who.replace(/^Dr\s+/, ""))}">
+<meta name="copyright" content="${esc(C.copyright.en)}">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B67B2">
+<link rel="icon" href="../assets/img/icons/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="fullgate">
+<main>
+<img src="../assets/img/seal-light.svg" alt="" width="96" height="96">
+<h1>${esc(C.campaign.ar)}<br><span lang="en">${esc(C.campaign.en)}</span></h1>
+<p>The full website, with every season open.<br>Presented by ${esc(who)}.</p>
+<p><a class="btn light big" id="go" href="../index.html">Open the full website</a></p>
+<noscript><p>This site needs JavaScript enabled in the browser.</p></noscript>
+</main>
+<script src="../assets/js/config.js"></script>
+<script src="open.js"></script>
+</body>
+</html>
+`);
+fs.writeFileSync(path.join(fullDir, "open.js"), `/* A Dose of Awareness: opens the full view (every season) for this browser tab, then goes to the site. */
+(function () {
+  "use strict";
+  var kept = false, lang = /[?&]lang=(ar|en)/.exec(location.search), page = /^#[a-z]+$/.test(location.hash) ? location.hash : "", code = (window.DW && window.DW.config && window.DW.config.reviewCode) || "", q = [];
+  try { window.sessionStorage.setItem("dw-review", "1"); window.sessionStorage.setItem("dw-full", "1"); window.sessionStorage.removeItem("dw-date"); kept = window.sessionStorage.getItem("dw-full") === "1"; } catch (e) {}
+  if (lang) q.push("lang=" + lang[1]);
+  /* a browser that keeps nothing for the tab is given the reviewers' way in */
+  if (!kept && code) q.push("review=" + encodeURIComponent(code));
+  var to = "../index.html" + (q.length ? "?" + q.join("&") : "") + page, a = document.getElementById("go");
+  if (a) a.setAttribute("href", to);
+  window.location.replace(to);
+})();
+`);
+
 // manifest
 const mf = JSON.parse(read("manifest.webmanifest"));
 mf.description = lead;
@@ -99,7 +145,7 @@ const core = [
 ];
 const hash = crypto.createHash("sha256");
 for (const f of core) hash.update(f).update(fs.readFileSync(path.join(root, f)));
-const sw = `/* A Dose of Awareness: offline support. Generated by tools/build-pages.mjs. */
+const sw = `/* A Dose of Awareness: offline support. Generated by tools/build-pages.mjs. Pictures and fonts are served from the saved copy and refreshed behind it. */
 const VERSION = "dose-${hash.digest("hex").slice(0, 10)}";
 const CORE = ${JSON.stringify(core)};
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
@@ -109,8 +155,9 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.includes("/api/") || url.pathname.includes("/admin") || /\\.(mp4|webm|mp3|m4a|ogg|wav)$/.test(url.pathname) || req.headers.has("range")) return;
   const keep = r => { if (r && r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return r; };
-  if (req.mode === "navigate" || /config\\.js$/.test(url.pathname) || /clips\\.json$/.test(url.pathname)) {
-    e.respondWith(fetch(req).then(keep).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match("index.html"))));
+  /* Pages, scripts, styles and data come from the network first, so a visit never mixes a new page with old code. Offline, the saved copy is used. */
+  if (req.mode === "navigate" || /\\.(?:html|js|css|json|webmanifest)$/.test(url.pathname)) {
+    e.respondWith(fetch(req).then(keep).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === "navigate" ? caches.match("index.html") : Response.error()))));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => { const net = fetch(req).then(keep).catch(() => hit); return hit || net; }));

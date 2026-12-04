@@ -1,0 +1,13 @@
+Files in this folder are third-party software, served from this site so that it loads nothing from other addresses.
+
+client.js
+  @elevenlabs/client 1.39.0, MIT License, Copyright (c) 2025 ElevenLabs
+  includes livekit-client, Apache License 2.0, Copyright LiveKit, Inc.
+rawAudioProcessor.js, audioConcatProcessor.js
+  @elevenlabs/client 1.39.0 (worklets), MIT License, Copyright (c) 2025 ElevenLabs
+libsamplerate.worklet.js
+  @alexanderolsen/libsamplerate-js 2.1.2, MIT License, Copyright Alexander Olsen
+  includes libsamplerate, BSD 2-Clause License, Copyright Erik de Castro Lopo
+
+Full licence texts: https://www.npmjs.com/package/@elevenlabs/client , https://www.npmjs.com/package/livekit-client ,
+https://www.npmjs.com/package/@alexanderolsen/libsamplerate-js

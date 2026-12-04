@@ -1,5 +1,6 @@
-/* A Dose of Awareness: Ask Dr Omar. The visitor speaks or types a question, sees it written out, and Dr Omar answers in text and voice.
-   Answers are read from the reviewed data files and only for the seasons that are open. Nothing the visitor says is stored or sent by this page. */
+/* A Dose of Awareness: Dr Omar, the campaign's one virtual character. The visitor talks with him or types, and every word is written out.
+   This file holds the reviewed answers kept on the device, the summary to take away, and the page itself. Reviewed answers are read from
+   the data files and only for the seasons that are open. The live conversation is in app-live.js: nothing reaches it before the visitor agrees. */
 (function () {
   "use strict";
   var DW = window.DW, C = DW.config, A = DW.app, O = DW.omar, CO = C.omar || {};
@@ -9,14 +10,10 @@
 
   /* =============================== THE DRAWING =============================== */
   var SVG = '<svg class="omar-svg" viewBox="0 0 400 440" role="img" aria-label="__LABEL__"><defs><linearGradient id="obg__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9E2FB"/><stop offset="1" stop-color="#52A5E5"/></linearGradient><linearGradient id="osk__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8BB96"/><stop offset=".5" stop-color="#DFAC86"/><stop offset="1" stop-color="#CE956E"/></linearGradient><linearGradient id="oct__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7EEF7"/></linearGradient><linearGradient id="ohr__U__" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B302C"/><stop offset="1" stop-color="#1C1716"/></linearGradient><clipPath id="odc__U__"><circle cx="200" cy="220" r="200"/></clipPath><clipPath id="oel__U__"><path d="M152 168C159 160.5 179 160 186 168C179 174 159 174.5 152 168Z"/></clipPath><clipPath id="oer__U__"><path d="M214 168C221 160 241 160.5 248 168C241 174.5 221 174 214 168Z"/></clipPath><clipPath id="om1__U__"><path d="M182 222C192 227 208 227 218 222C213 235 187 235 182 222Z"/></clipPath><clipPath id="om2__U__"><path d="M184 220.500C193 224 207 224 216 220.500C217 241 183 241 184 220.500Z"/></clipPath></defs><circle cx="200" cy="220" r="200" fill="url(#obg__U__)"/><g clip-path="url(#odc__U__)"><g class="o-body"><path d="M18 440C22 356 74 322 146 304L254 304C326 322 378 356 382 440Z" fill="url(#oct__U__)"/><path d="M158 304L200 384L242 304Z" fill="#B7D6F4"/><path d="M191 340L200 330L209 340L205 356L195 356Z" fill="#16264F"/><path d="M195 356L205 356L211 440L189 440Z" fill="#1C3266"/><path d="M146 304L124 360L164 378L186 440L52 440C56 392 80 338 146 304Z" fill="#FFFFFF"/><path d="M254 304L276 360L236 378L214 440L348 440C344 392 320 338 254 304Z" fill="#EEF3F9"/><path d="M146 304L124 360L164 378L186 440M254 304L276 360L236 378L214 440" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M156 300L176 284L200 332L174 346Z" fill="#DCEBFB"/><path d="M244 300L224 284L200 332L226 346Z" fill="#CBE2F8"/><rect x="238" y="374" width="50" height="28" rx="5" fill="#0B67B2"/><path d="M250 380c4.4 5.2 6.2 8 6.2 11.200a6.2 6.2 0 0 1-12.4 0c0-3.2 1.8-6 6.2-11.200z" fill="#fff"/><rect x="262" y="383" width="20" height="3.6" rx="1.8" fill="#fff"/><rect x="262" y="391" width="13" height="3.6" rx="1.8" fill="#9CCBF0"/><path d="M168 244L168 298C180 322 220 322 232 298L232 244Z" fill="#CE956E"/><path d="M168 262C186 288 214 288 232 262L232 244L168 244Z" fill="#B27650"/></g></g><g class="o-head"><path d="M135 178C124 132 132 86 160 66C196 44 250 52 266 96C274 120 270 152 265 178C266 152 262 130 252 116L148 116C138 130 134 152 135 178Z" fill="#1C1716"/><path d="M138 166C126 162 122 176 126 188C129 198 136 202 141 198Z" fill="#D9A27C"/><path d="M262 166C274 162 278 176 274 188C271 198 264 202 259 198Z" fill="#C0855E"/><path d="M132 174C129 180 130 188 135 192" fill="none" stroke="#B27650" stroke-width="2" stroke-linecap="round"/><path d="M268 174C271 180 270 188 265 192" fill="none" stroke="#A66C48" stroke-width="2" stroke-linecap="round"/><path d="M137 166C135 120 160 92 200 92C240 92 265 120 263 166C263 202 255 230 238 247C226 259 212 265 200 265C188 265 174 259 162 247C145 230 137 202 137 166Z" fill="url(#osk__U__)"/><ellipse cx="186" cy="130" rx="32" ry="10" fill="#F4D2B3" opacity=".4"/><path fill-rule="evenodd" fill="#2A2321" opacity=".88" d="M138 186C141 214 150 237 165 251C177 262 190 266 200 266C210 266 223 262 235 251C250 237 259 214 262 186C260 204 254 220 244 228C238 216 224 207 200 209C176 207 162 216 156 228C146 220 140 204 138 186ZM178 222C185 213 215 213 222 222C219 243 181 243 178 222Z"/><path d="M167 216C178 205 192 205.5 200 209.500C208 205.5 222 205 233 216C222 213.5 210 214 200 217C190 214 178 213.5 167 216Z" fill="#231C1B"/><path d="M137 164C132 136 132 108 146 86C158 62 190 46 224 52C252 58 268 82 268 116C268 134 266 150 263 164C262 150 259 138 254 128C251 118 247 108 240 100C226 104 206 103 190 108C172 113 158 123 150 137C144 147 140 156 137 164Z" fill="url(#ohr__U__)"/><path d="M232 96C208 80 176 84 152 106" fill="none" stroke="#5A4A43" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M240 86C214 64 178 66 154 88" fill="none" stroke="#5A4A43" stroke-width="3.5" stroke-linecap="round" opacity=".4"/><path d="M252 104C248 84 234 70 216 64" fill="none" stroke="#5A4A43" stroke-width="3" stroke-linecap="round" opacity=".35"/><g class="o-brows"><path d="M149 153C159 144 176 143 188 149L187 155.500C176 151 162 151 151 158.500Z" fill="#221C1B"/><path d="M251 153C241 144 224 143 212 149L213 155.500C224 151 238 151 249 158.500Z" fill="#221C1B"/></g><g clip-path="url(#oel__U__)"><rect x="148" y="152" width="42" height="28" fill="#FCFCFC"/><g class="o-iris"><circle cx="169.5" cy="167" r="8.6" fill="#6B4426"/><circle cx="169.5" cy="167" r="3.8" fill="#1B1210"/><circle cx="172.2" cy="164.4" r="1.8" fill="#fff"/></g></g><g clip-path="url(#oer__U__)"><rect x="210" y="152" width="42" height="28" fill="#FCFCFC"/><g class="o-iris"><circle cx="230.5" cy="167" r="8.6" fill="#6B4426"/><circle cx="230.5" cy="167" r="3.8" fill="#1B1210"/><circle cx="233.2" cy="164.4" r="1.8" fill="#fff"/></g></g><g class="o-lids"><path d="M150 168C158 157 180 156.5 188 168C180 176 158 176.5 150 168Z" fill="#DDAA84"/><path d="M212 168C220 156.5 242 157 250 168C242 176.5 220 176 212 168Z" fill="#D29B74"/><path d="M152 169.500C160 173 178 173 186 169.500M214 169.500C222 173 240 173 248 169.5" fill="none" stroke="#221C1B" stroke-width="2.6" stroke-linecap="round"/></g><path d="M150.5 168.500C158 159 179 158.5 187.5 168M212.5 168C221 158.5 242 159 249.5 168.5" fill="none" stroke="#221C1B" stroke-width="3.2" stroke-linecap="round"/><path d="M157 176.500C165 179.5 176 179.5 183 176.500M217 176.500C224 179.5 235 179.5 243 176.5" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M204 172C206 185 211 192 209 198C206 203 196 203 191 199" fill="none" stroke="#B27650" stroke-width="3" stroke-linecap="round"/><g class="o-m o-m1"><path d="M182 222C192 227 208 227 218 222C213 235 187 235 182 222Z" fill="#5A211C"/><g clip-path="url(#om1__U__)"><path d="M180 219L220 219L220 227.500C208 231 192 231 180 227.500Z" fill="#fff"/></g><path d="M180 221.500C192 227 208 227 220 221.5" fill="none" stroke="#7A3B2E" stroke-width="2.4" stroke-linecap="round"/><path d="M190 234C196 236.5 204 236.5 210 234" fill="none" stroke="#C17A66" stroke-width="2.2" stroke-linecap="round"/></g><g class="o-m o-m0"><path d="M183 224C192 229.5 208 229.5 217 224" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/><path d="M191 233C197 235 203 235 209 233" fill="none" stroke="#C17A66" stroke-width="2" stroke-linecap="round"/></g><g class="o-m o-m2"><path d="M184 220.500C193 224 207 224 216 220.500C217 241 183 241 184 220.500Z" fill="#4A1815"/><g clip-path="url(#om2__U__)"><path d="M182 218L218 218L218 225.500C207 228.5 193 228.5 182 225.500Z" fill="#fff"/><ellipse cx="200" cy="239" rx="11" ry="6" fill="#C2665A"/></g><path d="M184 220.500C193 224 207 224 216 220.5" fill="none" stroke="#7A3B2E" stroke-width="2.2" stroke-linecap="round"/></g><g class="o-m o-m3"><ellipse cx="200" cy="227" rx="9.5" ry="8.5" fill="#4A1815"/><path d="M193 222.500C197 224.5 203 224.5 207 222.500L206 220.500C202 219.5 198 219.5 194 220.500Z" fill="#fff"/><ellipse cx="200" cy="227" rx="9.5" ry="8.5" fill="none" stroke="#7A3B2E" stroke-width="2.2"/></g></g><g clip-path="url(#odc__U__)" class="o-hands"><g class="o-hand o-hand-e"><g transform="translate(84 348) rotate(-30)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-w"><g transform="translate(326 336) rotate(9)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-p"><g transform="translate(326 340) rotate(5)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-25 -2Q-29 -28 -24.5 -50L24 -50Q28.5 -28 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-112" width="12" height="70" rx="6" fill="#E4B48F"/><rect x="-11.5" y="-62" width="36.5" height="24" rx="10" fill="#D9A27C"/><path d="M0.5 -60L0.5 -42M12.5 -60L12.5 -42" stroke="#B27650" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><rect x="-20" y="-41" width="34" height="13" rx="6.5" transform="rotate(-10 -3 -34)" fill="#E1B08A" stroke="#C99670" stroke-width="1"/></g></g></g></svg>';
-  /* Dr Sarah, drawn in the same hand: long hair, white coat, a pharmacy badge. */
-  var SVG2 = '<svg class="omar-svg" viewBox="0 0 400 440" role="img" aria-label="__LABEL__"><defs><linearGradient id="obg__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDF1E6"/><stop offset="1" stop-color="#4FBEA2"/></linearGradient><linearGradient id="osk__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDC3A0"/><stop offset=".5" stop-color="#E5B590"/><stop offset="1" stop-color="#D49E78"/></linearGradient><linearGradient id="oct__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7EEF7"/></linearGradient><linearGradient id="ohr__U__" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A3B2A"/><stop offset=".55" stop-color="#3A2419"/><stop offset="1" stop-color="#27170F"/></linearGradient><clipPath id="odc__U__"><circle cx="200" cy="220" r="200"/></clipPath><clipPath id="oel__U__"><path d="M153 168C160 159.500 179 159 186 168C179 174.500 160 175 153 168Z"/></clipPath><clipPath id="oer__U__"><path d="M214 168C221 159 240 159.500 247 168C240 175 221 174.500 214 168Z"/></clipPath><clipPath id="om1__U__"><path d="M184 223C192 227 208 227 216 223C212 234 188 234 184 223Z"/></clipPath><clipPath id="om2__U__"><path d="M185 221.500C193 224.500 207 224.500 215 221.500C216 240 184 240 185 221.500Z"/></clipPath></defs><circle cx="200" cy="220" r="200" fill="url(#obg__U__)"/><g clip-path="url(#odc__U__)"><g class="o-body"><path d="M26 440C30 360 78 326 148 306L252 306C322 326 370 360 374 440Z" fill="url(#oct__U__)"/><path d="M160 304L200 380L240 304Z" fill="#17907A"/><path d="M160 304L200 380L240 304" fill="none" stroke="#0F6F5D" stroke-width="2"/><path d="M148 306L128 360L166 378L186 440L58 440C62 394 84 340 148 306Z" fill="#FFFFFF"/><path d="M252 306L272 360L234 378L214 440L342 440C338 394 316 340 252 306Z" fill="#EEF3F9"/><path d="M148 306L128 360L166 378L186 440M252 306L272 360L234 378L214 440" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><rect x="236" y="376" width="50" height="28" rx="5" fill="#0A7F63"/><g transform="rotate(-38 250 390)"><rect x="241" y="385.500" width="18" height="9" rx="4.500" fill="#fff"/><path d="M250 385.500h4.500a4.500 4.500 0 0 1 0 9H250z" fill="#FFC533"/></g><rect x="262" y="385" width="18" height="3.600" rx="1.800" fill="#fff"/><rect x="262" y="393" width="12" height="3.600" rx="1.800" fill="#A6E0D0"/><path d="M148 228L252 228L264 322L136 322Z" fill="#2B1A12"/><path d="M172 246L172 300C183 320 217 320 228 300L228 246Z" fill="#D49E78"/><path d="M172 262C188 284 212 284 228 262L228 246L172 246Z" fill="#B9825C"/><path d="M178 302C188 317 212 317 222 302" fill="none" stroke="#E9B93C" stroke-width="1.700" stroke-linecap="round"/><circle cx="200" cy="314.500" r="3" fill="#E9B93C"/></g></g><g class="o-head"><path d="M133 172C122 122 134 78 166 60C200 42 250 50 268 92C278 118 277 148 269 174C276 216 284 262 296 296C302 314 292 332 272 337C254 341 240 332 238 316C236 294 244 262 250 238L150 238C156 262 164 294 162 316C160 332 146 341 128 337C108 332 98 314 104 296C116 262 126 216 133 172Z" fill="url(#ohr__U__)"/><path d="M118 300C124 280 130 252 134 222M282 300C276 280 270 252 266 222" fill="none" stroke="#7A5540" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M141 166C139 122 162 94 200 94C238 94 261 122 259 166C259 200 251 226 236 243C225 255 212 262 200 262C188 262 175 255 164 243C149 226 141 200 141 166Z" fill="url(#osk__U__)"/><ellipse cx="188" cy="132" rx="30" ry="9" fill="#F7D9BC" opacity=".4"/><ellipse cx="161" cy="203" rx="14" ry="8.500" fill="#E88F82" opacity=".3"/><ellipse cx="239" cy="203" rx="14" ry="8.500" fill="#E88F82" opacity=".3"/><path d="M139 172C132 140 134 108 150 86C168 62 200 50 230 58C256 65 270 90 267 124C266 142 263 158 259 172C258 154 254 138 247 126C238 110 222 102 206 98C188 110 168 122 156 138C147 150 142 161 139 172Z" fill="url(#ohr__U__)"/><path d="M206 98C196 80 204 64 222 58" fill="none" stroke="#1E110B" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M196 100C176 108 160 122 150 142" fill="none" stroke="#8A6248" stroke-width="3.500" stroke-linecap="round" opacity=".5"/><path d="M214 98C232 100 246 112 254 132" fill="none" stroke="#8A6248" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M176 74C196 62 222 62 242 76" fill="none" stroke="#8A6248" stroke-width="3" stroke-linecap="round" opacity=".35"/><g class="o-brows"><path d="M152 152.500C161 145 176 144 187 149L186.500 152.500C176 149 163 149.500 153.500 155.500Z" fill="#3A2419"/><path d="M248 152.500C239 145 224 144 213 149L213.500 152.500C224 149 237 149.500 246.500 155.500Z" fill="#3A2419"/></g><g clip-path="url(#oel__U__)"><rect x="149" y="152" width="42" height="28" fill="#FDFDFD"/><g class="o-iris"><circle cx="170" cy="167" r="8.800" fill="#5D3B22"/><circle cx="170" cy="167" r="3.900" fill="#1B1210"/><circle cx="172.800" cy="164.300" r="2" fill="#fff"/></g></g><g clip-path="url(#oer__U__)"><rect x="210" y="152" width="42" height="28" fill="#FDFDFD"/><g class="o-iris"><circle cx="230" cy="167" r="8.800" fill="#5D3B22"/><circle cx="230" cy="167" r="3.900" fill="#1B1210"/><circle cx="232.800" cy="164.300" r="2" fill="#fff"/></g></g><g class="o-lids"><path d="M151 168C159 156.500 180 156 188 168C180 176.500 159 177 151 168Z" fill="#E2B18B"/><path d="M212 168C220 156 241 156.500 249 168C241 177 220 176.500 212 168Z" fill="#D9A47E"/><path d="M153 169.500C161 173 178 173 186 169.500M214 169.500C222 173 239 173 247 169.500" fill="none" stroke="#2A1810" stroke-width="2.800" stroke-linecap="round"/></g><path d="M148 164.500C151 166 152.500 167.500 153 168.500C160 158.500 179 158 186.500 168M252 164.500C249 166 247.500 167.500 247 168.500C240 158.500 221 158 213.500 168" fill="none" stroke="#2A1810" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M159 177C166 179.500 176 179.500 182 177M218 177C224 179.500 234 179.500 241 177" fill="none" stroke="#B9825C" stroke-width="1.500" stroke-linecap="round" opacity=".55"/><path d="M203 174C204.500 186 208 192 206.500 197C204 201 197 201 193 198" fill="none" stroke="#B9825C" stroke-width="2.500" stroke-linecap="round"/><g class="o-m o-m1"><path d="M184 223C192 227 208 227 216 223C212 234 188 234 184 223Z" fill="#5A211C"/><g clip-path="url(#om1__U__)"><path d="M182 220L218 220L218 227.500C208 230.500 192 230.500 182 227.500Z" fill="#fff"/></g><path d="M183 222.500C189 219.500 196 220.500 200 222C204 220.500 211 219.500 217 222.500C208 227 192 227 183 222.500Z" fill="#B4504E"/><path d="M186 229C192 237.500 208 237.500 214 229C208 233.500 192 233.500 186 229Z" fill="#CC6C66"/></g><g class="o-m o-m0"><path d="M183 223.500C189 219.500 196 220.500 200 222.500C204 220.500 211 219.500 217 223.500C210 226 190 226 183 223.500Z" fill="#B4504E"/><path d="M185 225C192 234.500 208 234.500 215 225C208 227.500 192 227.500 185 225Z" fill="#CC6C66"/><path d="M183 223.500C192 227 208 227 217 223.500" fill="none" stroke="#8E3B39" stroke-width="1.400" stroke-linecap="round"/></g><g class="o-m o-m2"><path d="M185 221.500C193 224.500 207 224.500 215 221.500C216 240 184 240 185 221.500Z" fill="#4A1815"/><g clip-path="url(#om2__U__)"><path d="M183 219L217 219L217 226C207 229 193 229 183 226Z" fill="#fff"/><ellipse cx="200" cy="238" rx="10" ry="5.500" fill="#C2665A"/></g><path d="M184 221C190 218.500 196 219.500 200 221C204 219.500 210 218.500 216 221C208 225 192 225 184 221Z" fill="#B4504E"/><path d="M186 234C192 243.500 208 243.500 214 234C208 239.500 192 239.500 186 234Z" fill="#CC6C66"/></g><g class="o-m o-m3"><ellipse cx="200" cy="227.500" rx="9" ry="8" fill="#4A1815"/><path d="M193.500 223C197 225 203 225 206.500 223L205.500 221C202 220 198 220 194.500 221Z" fill="#fff"/><ellipse cx="200" cy="227.500" rx="9.800" ry="8.800" fill="none" stroke="#B4504E" stroke-width="3.400"/></g></g><g clip-path="url(#odc__U__)" class="o-hands"><g class="o-hand o-hand-e"><g transform="translate(84 348) rotate(-30)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#17907A"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-w"><g transform="translate(326 336) rotate(9)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#17907A"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-p"><g transform="translate(326 340) rotate(5)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#17907A"/><path d="M-25 -2Q-29 -28 -24.5 -50L24 -50Q28.5 -28 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-112" width="12" height="70" rx="6" fill="#E4B48F"/><rect x="-11.5" y="-62" width="36.5" height="24" rx="10" fill="#D9A27C"/><path d="M0.5 -60L0.5 -42M12.5 -60L12.5 -42" stroke="#B27650" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><rect x="-20" y="-41" width="34" height="13" rx="6.5" transform="rotate(-10 -3 -34)" fill="#E1B08A" stroke="#C99670" stroke-width="1"/></g></g></g></svg>';
-  var CS = C.sarah || { name: { ar: "د. سارة", en: "Dr Sarah" }, role: { ar: "", en: "" } };
-  function persona(who) { return who === "sarah" ? CS : CO; }
-  DW.omarSVG = function (uid, who) { var P = persona(who); return (who === "sarah" ? SVG2 : SVG).split("__U__").join(uid).replace("__LABEL__", esc(T(P.name) + L("، ", ", ") + T(P.role))); };
+  DW.omarSVG = function (uid) { return SVG.split("__U__").join(uid).replace("__LABEL__", esc(T(CO.name) + L("، ", ", ") + T(CO.role))); };
   /* A real photograph or two looping videos replace the drawing when their files exist (see config.js). */
-  DW.omarFigure = function (uid, who) {
-    var CO = persona(who), h = '<div class="ofig' + (who === "sarah" ? " sarah" : "") + '" id="ofig-' + uid + '" data-who="' + (who === "sarah" ? "sarah" : "omar") + '">' + DW.omarSVG(uid, who);
+  DW.omarFigure = function (uid) {
+    var h = '<div class="ofig" id="ofig-' + uid + '">' + DW.omarSVG(uid);
     if (CO.videoIdle) h += '<video class="ovid idle" src="' + esc(CO.videoIdle) + '" muted loop playsinline autoplay></video>' + (CO.videoTalk ? '<video class="ovid talk" src="' + esc(CO.videoTalk) + '" muted loop playsinline preload="auto"></video>' : "");
     else if (CO.photo) h += '<img class="ophoto" data-opt src="' + esc(CO.photo) + '" alt="">';
     return h + "</div>";
@@ -293,7 +290,7 @@
   }
   function glossAnswer(g, ctx) {
     ctx.gl = ctx.gl || {}; ctx.gl[g.k] = 1;
-    return ans({ id: "gl." + g.k, intent: "term", ok: true, by: g.by === "sarah" ? "sarah" : "omar", parts: [part("p", "gl." + g.k, T(g.d))], refs: (g.s || []).slice(), chips: ctx.v && A.isOpen(ctx.v) ? chipsFor(A.vac(ctx.v), ctx.last || "") : startChips() });
+    return ans({ id: "gl." + g.k, intent: "term", ok: true, parts: [part("p", "gl." + g.k, T(g.d))], refs: (g.s || []).slice(), chips: ctx.v && A.isOpen(ctx.v) ? chipsFor(A.vac(ctx.v), ctx.last || "") : startChips() });
   }
   /* "Where is this from?": the sources of the last answer, each by name with its full reference. */
   function sourceAnswer(refs, key) {
@@ -315,28 +312,14 @@
     return out;
   }
   /* What every answer goes through before it is shown: the plain line the first time a vaccine comes up, the plain words, and what "more" and "your source?" will mean next. */
-  /* Dr Sarah takes what concerns the medicine itself. Dr Omar keeps the disease, who needs the vaccine, rumours and the campaign. */
-  var HERS = { dose: 1, where: 1, safety: 1, after: 1, together: 1, preg: 1, fasting: 1, personal: 1 };
-  function byOf(a, ctx) {
-    if (a.by) return a.by;
-    if (a.intent === "source" || a.intent === "more" || a.intent === "which" || a.intent === "clarify") return ctx.by || "omar";
-    return HERS[a.intent] ? "sarah" : "omar";
-  }
   function present(a, ctx) {
-    ctx.seen = ctx.seen || {}; ctx.gl = ctx.gl || {}; ctx.met = ctx.met || {};
-    var v = a.v && a.ok && VINT.indexOf(a.intent) >= 0 ? A.vac(a.v) : null, was = ctx.by || "omar";
+    ctx.seen = ctx.seen || {}; ctx.gl = ctx.gl || {};
+    var v = a.v && a.ok && VINT.indexOf(a.intent) >= 0 ? A.vac(a.v) : null;
     if (v) {
       if (!ctx.seen[v.id] && a.intent !== "what" && !a.cont) a.parts.splice(a.parts[0] && a.parts[0].k === "pre" ? 1 : 0, 0, plainOf(v));
       else if (a.intent !== "what") a.head = v.id;   /* the plain line is still shown, without being read again */
       ctx.seen[v.id] = 1;
     }
-    a.by = byOf(a, ctx);
-    /* the first time the other one takes over, the hand-over is said aloud; after that only the face changes */
-    if (a.by !== was && !ctx.met[a.by] && a.parts.length) {
-      a.parts = (a.by === "sarah" ? [part("p", "say.toSarah", say("toSarah"), { by: "omar" }), part("p", "say.sarahHello", say("sarahHello"))] : [part("p", "say.toOmar", say("toOmar"), { by: "sarah" })]).concat(a.parts);
-      ctx.met[a.by] = 1;
-    }
-    ctx.by = a.by;
     if (a.intent !== "source" && a.intent !== "term") ctx.more = a.next || null;
     if (a.ok && a.intent !== "source" && (a.refs.length || a.crefs.length)) ctx.refs = a.refs.concat(a.crefs);
     a.notes = notesFor(a, ctx);
@@ -449,7 +432,7 @@
   /* What is read aloud for an answer, line by line, with the name of each line's recording. The last line names the source. */
   function speech(a) {
     var out = [];
-    a.parts.forEach(function (p) { if (!p.mute) out.push({ id: p.id, text: spoken(p.s || p.t), by: p.by || a.by || "omar" }); });
+    a.parts.forEach(function (p) { if (!p.mute) out.push({ id: p.id, text: spoken(p.s || p.t) }); });
     return out;
   }
   DW.omarSpeech = speech;
@@ -457,9 +440,9 @@
   function shown(p) { return p.k === "plain" ? T(A.vac(p.v).name) + ": " + stop(p.t) : p.k === "h" ? p.t + ":" : stop(p.t); }
   DW.omarText = function (a) { return a.parts.filter(function (p) { return !p.hide; }).map(shown).join(" ").replace(/\s+/g, " ").trim(); };
 
-  /* Every line he can say, with the name its recording carries and the group it belongs to. Used by reviewers and by tools/omar-voice.mjs. */
+  /* Every reviewed line he can say, with the name its recording carries and the group it belongs to. Used by reviewers and by tools/omar-voice.mjs. */
   DW.omarLines = function () {
-    var out = [], seen = {}, add = function (id, text, g) { text = spoken(text); if (text && !seen[id]) { seen[id] = 1; out.push({ id: id, g: g, by: lineBy(id), text: text }); } };
+    var out = [], seen = {}, add = function (id, text, g) { text = spoken(text); if (text && !seen[id]) { seen[id] = 1; out.push({ id: id, g: g, text: text }); } };
     var re = /الزيارة نفسها|الجلسة نفسها|زيارة واحدة|same visit|same session|single visit|one visit/i, byV = {}, la = A.seasonOf("hepa");
     Object.keys(O.say).forEach(function (k) { if (T(O.say[k]).indexOf("{") < 0) add("say." + k, say(k), "say"); });
     (O.occasions || []).forEach(function (o, i) { add("occ." + i, T(o.say), "say"); });
@@ -482,18 +465,6 @@
     (O.glossary || []).forEach(function (g) { add("gl." + g.k, T(g.d), g.v ? g.v[0] : "say"); });
     return out;
   };
-  /* Whose voice a line needs: "omar", "sarah" or "both". */
-  var HERSAY = ["dose", "where", "safety", "preg", "after", "redflags", "noPreg", "priority", "together", "yes", "fasting", "sarahHello", "toOmar", "sarahTap"], BOTHSAY = ["mine", "moreLead", "noMore", "which", "whichLiver", "sourcesAll", "sourcesLast", "sourcesOf", "personal", "personalOnly"];
-  function lineBy(id) {
-    var pre = /حمل|حامل|حوامل|pregnan/i, m = /^([a-z]+)\.(who|dose|jordan|safety|plain|intro|tag|step|name)(?:\.(\d+))?$/.exec(id), v = m && A.vac(m[1]), g;
-    if (v) return /^(dose|jordan|safety)$/.test(m[2]) ? "sarah" : m[2] === "plain" || (m[2] === "who" && pre.test(T(v.who)[+m[3]] || "")) ? "both" : "omar";
-    m = /^myth\.([a-z]+)\.(\d+)$/.exec(id); if (m) { g = mythsOf(m[1])[+m[2]]; return g && pre.test(T(g.claim)) ? "both" : "omar"; }
-    if (/^truth\./.test(id)) return "sarah";
-    m = /^gl\.(.+)$/.exec(id); if (m) { g = (O.glossary || []).filter(function (x) { return x.k === m[1]; })[0]; return g && g.by === "sarah" ? "sarah" : "omar"; }
-    if (/^clarify\./.test(id)) return "both";
-    m = /^say\.(.+)$/.exec(id); if (m) return HERSAY.indexOf(m[1]) >= 0 ? "sarah" : BOTHSAY.indexOf(m[1]) >= 0 ? "both" : "omar";
-    return "omar";
-  }
   /* A check for reviewers: an answer that states facts must name where they come from. */
   DW.omarUnsourced = function () {
     var bad = [];
@@ -596,7 +567,7 @@
   }
   function recHTML(d, code, where) {
     var txt = recText(d, code, true), can = code && !A.framed, h;
-    h = '<div class="take rec" id="rec">' + A.wmHTML() + "<header><b>" + L("خلاصة محادثتك مع د. عمر ود. سارة", "Your conversation with Dr Omar and Dr Sarah") + "</b><span>" + A.fmtDate(d.date) + "</span></header>" +
+    h = '<div class="take rec" id="rec">' + A.wmHTML() + "<header><b>" + L("خلاصة محادثتك مع د. عمر", "Your conversation with Dr Omar") + "</b><span>" + A.fmtDate(d.date) + "</span></header>" +
       d.secs.map(function (s) {
         var v = s.v;
         return '<section class="rsec" style="--bg:' + v.bg + ";--deep:" + v.deep + '"><div class="rhead">' + A.pict(v.id) + "<div><b>" + A.nameHTML(T(v.vac)) + "</b>" + A.plainHTML(v) + "</div></div>" +
@@ -679,7 +650,7 @@
         try { c.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error("no picture")); }, "image/png"); } catch (e) { reject(e); }
       };
       try {
-        add(L("خلاصة محادثتي مع د. عمر ود. سارة", "My conversation with Dr Omar and Dr Sarah"), 44, 800, "#16264F", { gap: 2 });
+        add(L("خلاصة محادثتي مع د. عمر", "My conversation with Dr Omar"), 44, 800, "#16264F", { gap: 2 });
         add(T(C.campaign) + L("، ", ", ") + A.fmtDate(d.date), 26, 500, "#4A587A", { gap: 34 });
         d.secs.forEach(function (s) {
           add(T(s.v.vac), 36, 800, "#16264F", { bar: s.v.deep, gap: 8 });
@@ -723,7 +694,7 @@
     return ids.length ? '<span class="osrc"><b>' + (ids.length > 1 ? L("المصادر: ", "Sources: ") : L("المصدر: ", "Source: ")) + "</b>" + A.refNames(ids) + "</span>" : "";
   }
   function citeHTML(id) { var s = A.srcOf(id); return "<b>" + esc(A.srcName(id)) + '</b><span class="small" dir="auto">' + esc(s.t) + "</span>" + (s.u ? '<a class="small" href="' + s.u + '" target="_blank" rel="noopener">' + L("افتح المصدر", "Open the source") + "</a>" : ""); }
-  function whoHTML(by) { var P = persona(by); return '<span class="owho ' + (by === "sarah" ? "sarah" : "omar") + '"><i aria-hidden="true">' + L(by === "sarah" ? "س" : "ع", by === "sarah" ? "S" : "O") + "</i>" + T(P.name) + "</span>"; }
+  function whoHTML() { return '<span class="owho"><i aria-hidden="true">' + L("ع", "O") + "</i>" + T(CO.name) + "</span>"; }
   function partsHTML(a, parts) {
     var h = "", list = [], run = [];
     var flush = function () { if (list.length) { h += '<ul class="clean' + (a.intent === "source" ? " ocite" : "") + '">' + list.join("") + "</ul>"; list = []; } if (run.length) { h += "<p>" + run.join(" ") + "</p>"; run = []; } };
@@ -738,21 +709,18 @@
     flush();
     return h;
   }
-  /* One bubble for each speaker in turn. The last carries the vaccine's name in both languages, the plain line, the written sources and the buttons. */
+  /* One bubble for a reviewed answer: the vaccine's name in both languages, the plain line, the lines themselves, their written sources and the buttons. */
   function answerHTML(a, i) {
-    var groups = [], cur = null, v = a.v && A.vac(a.v), foot = refsFoot(a), hv = a.head && A.vac(a.head);
-    a.parts.forEach(function (p) { var by = p.by || a.by || "omar"; if (!cur || cur.by !== by) { cur = { by: by, parts: [] }; groups.push(cur); } cur.parts.push(p); });
-    if (!groups.length) groups.push({ by: a.by || "omar", parts: [] });
-    return groups.map(function (g, k) {
-      var last = k === groups.length - 1, h = partsHTML(a, g.parts);
-      if (!last) return '<div class="obub him ' + g.by + ' pass">' + whoHTML(g.by) + h + "</div>";
+    var v = a.v && A.vac(a.v), foot = refsFoot(a), hv = a.head && A.vac(a.head);
+    return (function () {
+      var h = partsHTML(a, a.parts);
       if (a.notes && a.notes.length) h += '<div class="onote"><b>' + T(O.label.plainer) + "</b>" + a.notes.map(function (x) { var w = O.glossary.filter(function (y) { return y.k === x; })[0]; return w ? "<p>" + esc(T(w.d)) + "</p>" : ""; }).join("") + "</div>";
-      return '<div class="obub him ' + g.by + (a.urgent ? " urgent" : "") + '"' + (v ? ' style="--deep:' + v.deep + ";--bg:" + v.bg + '"' : "") + '><div class="ohd">' + whoHTML(g.by) + (v && a.intent !== "clarify" ? '<span class="otag">' + A.nameHTML(T(v.vac)) + "</span>" : "") + "</div>" +
+      return '<div class="obub him' + (a.urgent ? " urgent" : "") + '"' + (v ? ' style="--deep:' + v.deep + ";--bg:" + v.bg + '"' : "") + '><div class="ohd">' + whoHTML() + (v && a.intent !== "clarify" ? '<span class="otag">' + A.nameHTML(T(v.vac)) + "</span>" : "") + "</div>" +
         (hv ? '<p class="oplain again"><b>' + A.nameHTML(T(hv.name)) + ":</b> " + esc(T(hv.plain)) + "</p>" : "") + h +
         '<div class="ofoot">' + foot +
         (a.page && a.intent !== "greet" ? '<a class="small" href="' + link(a.page) + '">' + (a.page === "year" ? L("مواسم الحملة", "The seasons") : a.page === "myths" ? L("كل الإشاعات والحقائق", "All rumours and facts") : a.page === "checker" ? L("أي مطعوم أسأل عنه؟ قائمة للصيدلاني", "Which vaccines? A list for the pharmacist") : a.page === "about" ? L("عن الحملة ومصادرها", "About the campaign and its sources") : L("اقرأ النشرة كاملة", "Read the full leaflet")) + "</a>" : "") +
-        (a.parts.length ? '<button class="oplay" data-act="o-replay" data-i="' + i + '" aria-label="' + L("استمع إلى الإجابة", "Listen to the answer") + '">' + icon("omar") + "<span>" + L("استمع", "Listen") + "</span></button>" : "") + "</div></div>";
-    }).join("") + (a.rec ? recHTML(a.rec.d, a.rec.code, "chat") : "");
+        (a.parts.length && canHear(a) ? '<button class="oplay" data-act="o-replay" data-i="' + i + '" aria-label="' + L("استمع إلى الإجابة", "Listen to the answer") + '">' + icon("omar") + "<span>" + L("استمع", "Listen") + "</span></button>" : "") + "</div></div>";
+    })() + (a.rec ? recHTML(a.rec.d, a.rec.code, "chat") : "");
   }
 
   /* =============================== VOICE AND GESTURES =============================== */
@@ -764,16 +732,12 @@
   fresh();
   try { window.localStorage.removeItem("dw-omar-me"); } catch (e) {}
 
-  /* Who is on stage. The figure, the name and the role follow the voice. */
-  var onStage = "omar";
-  function stageBy(by) {
-    by = by === "sarah" ? "sarah" : "omar"; if (by === onStage && qs("#o-duo") && qs("#o-duo").getAttribute("data-by") === by) return;
-    var was = onStage; onStage = by;
-    qsa('.ofig[data-who="' + was + '"]').forEach(function (f) { f.classList.remove("listening", "thinking", "speaking", "wave", "point", "nod", "explain"); f.removeAttribute("data-m"); });
-    var duo = qs("#o-duo"), P = persona(by), n = qs("#o-name"), r = qs("#o-role"); if (!duo) return;
-    duo.setAttribute("data-by", by); if (n) n.textContent = T(P.name); if (r) r.textContent = T(P.role);
-  }
-  function figs() { var on = qsa('#o-duo .ofig[data-who="' + onStage + '"]'); return on.length ? on : qsa(".ofig"); }
+  /* The live conversation as this page sees it. heard: the loudness of his voice is being measured, so the mouth follows it. */
+  var NO = function () { return false; }, GONE = function () { return Promise.reject(new Error("unavailable")); };
+  var Live = DW.live || { allowed: NO, canVoice: NO, canChat: NO, consent: function () { return "0"; }, setConsent: NO, preload: NO, startVoice: GONE, stopVoice: NO, inCall: NO, starting: NO, say: NO, muteMic: NO, sound: NO, ask: GONE, busy: NO, stopChat: NO, tell: NO, remember: NO, reset: NO, clean: function (t) { return t; } };
+  var call = { on: false, starting: false, mic: true, heard: false, warned: false, got: false, shadow: null, lastQ: "", typed: "", typedAt: 0, t0: 0 }, peak = 0.08;
+
+  function figs() { var on = qsa("#o-stage .ofig, #o-cap .ofig"); return on.length ? on : qsa(".ofig"); }
   function setState(s) {
     state = s;
     qsa(".ofig").forEach(function (f) { f.classList.remove("listening", "thinking", "speaking"); f.removeAttribute("data-m"); });
@@ -782,8 +746,18 @@
     clearInterval(mouth); mouth = null;
     var vt = qs(".ovid.talk"), vi = qs(".ovid.idle");
     if (vt && vi) { if (s === "speaking") { try { vt.play(); } catch (e) {} } else { try { vt.pause(); } catch (e) {} } }
-    if (s === "speaking") { var seq = [2, 1, 3, 2, 0, 1, 2, 3, 1, 0, 2, 1], k = 0; mouth = setInterval(function () { k = (k + 1 + (Math.random() < 0.25 ? 1 : 0)) % seq.length; figs().forEach(function (f) { f.setAttribute("data-m", seq[k]); }); }, 130); }
+    /* with no measure of the voice's loudness, the mouth moves by itself */
+    if (s === "speaking" && !(call.on && call.heard)) { var seq = [2, 1, 3, 2, 0, 1, 2, 3, 1, 0, 2, 1], k = 0; mouth = setInterval(function () { k = (k + 1 + (Math.random() < 0.25 ? 1 : 0)) % seq.length; figs().forEach(function (f) { f.setAttribute("data-m", seq[k]); }); }, 130); }
     if (s !== "speaking" && held) { qsa(".ofig").forEach(function (f) { f.classList.remove(held); }); held = ""; }
+  }
+  /* In a live conversation the mouth opens with the loudness of his voice: closed, half open, open, round. */
+  function mouthLevel(v) {
+    if (!call.on || state !== "speaking") return;
+    if (v > 0.012 && !call.heard) { call.heard = true; clearInterval(mouth); mouth = null; }
+    if (!call.heard) return;
+    peak = Math.max(v, peak * 0.985, 0.04);
+    var r = v / peak, m = r < 0.14 ? 0 : r < 0.42 ? 1 : r < 0.78 ? 2 : 3;
+    figs().forEach(function (f) { f.setAttribute("data-m", m); });
   }
   /* A movement of the hands or the head. ms: how long it lasts. hold: until the speaking stops. */
   function gesture(name, ms, hold) {
@@ -802,71 +776,77 @@
   }
   function status(t) { var el = qs("#o-status"); if (el) el.textContent = t || ""; }
   function voices(lang) { try { return synth.getVoices().filter(function (v) { return v.lang.replace("_", "-").toLowerCase().indexOf(lang) === 0; }); } catch (e) { return []; } }
-  /* The device voice for each character: a man's voice for Dr Omar and a woman's for Dr Sarah where the phone has both. */
-  function pickVoice(by) {
-    var lang = A.lang(), want = ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-GB")).toLowerCase(), list = voices(lang);
-    var male = /maged|majed|tarik|hamed|taim|omar|naayf|shakir|fahed|daniel|george|ryan|arthur|oliver|thomas|(?:^|[^e])male/i, female = /laila|layla|salma|hala|sana|zariyah|mariam|amira|hoda|samantha|kate|serena|libby|sonia|maisie|hollie|susan|zira|hazel|martha|female/i, mine = by === "sarah" ? female : male;
+  /* The phone's own voice, for sites that switch it on (omar.deviceVoice in config.js): a man's voice where the phone has one. */
+  function pickVoice() {
+    var lang = A.lang(), want = ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-US")).toLowerCase(), list = voices(lang);
+    var male = /maged|majed|tarik|hamed|taim|omar|naayf|shakir|fahed|aaron|alex|fred|guy|davis|tony|jason|eric|daniel|george|ryan|arthur|oliver|thomas|(?:^|[^e])male/i;
     var by1 = function (f) { return list.filter(f)[0]; }, exact = function (v) { return v.lang.replace("_", "-").toLowerCase() === want; };
-    var hit = by1(function (v) { return exact(v) && mine.test(v.name); }) || by1(function (v) { return mine.test(v.name); });
+    var hit = by1(function (v) { return exact(v) && male.test(v.name); }) || by1(function (v) { return male.test(v.name); });
     return { voice: hit || by1(exact) || list[0] || null, own: !!hit };
   }
-  /* Phones let a page speak only after a tap. The first tap opens both the device voice and the recordings. */
+  /* Phones let a page play sound only after a tap. The first tap opens the recordings, and the phone's voice where it is switched on. */
   function unlock() {
     if (unlocked) return; unlocked = true;
-    try { if (synth) { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } } catch (e) {}
-    try { if (clipSet("omar") || clipSet("sarah")) { player = player || new Audio(); player.src = SILENT; var pr = player.play(); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) {}
+    try { if (CO.deviceVoice && synth) { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } } catch (e) {}
+    try { if (clipSet()) { player = player || new Audio(); player.src = SILENT; var pr = player.play(); if (pr && pr.catch) pr.catch(function () {}); } } catch (e) {}
   }
-  function clipSet(by) { var c = clips && clips[by]; return c && c[A.lang()] && Object.keys(c[A.lang()]).length ? c[A.lang()] : null; }
+  function clipSet() { var c = clips && clips.omar; return c && c[A.lang()] && Object.keys(c[A.lang()]).length ? c[A.lang()] : null; }
+  /* The recordings of an answer, when every line of it has one that still matches the reviewed text (see tools/omar-voice.mjs). */
+  function recorded(a) {
+    var set = clipSet(), lines = a && a.parts && a.parts.length ? speech(a) : [], list;
+    if (!set || !lines.length) return null;
+    list = lines.map(function (x) { var c = set[x.id]; return c && c.src && c.h === fingerprint(x.text) ? c.src : ""; });
+    return list.every(function (x) { return x; }) ? list : null;
+  }
+  /* Whether an answer can be heard: from its recordings, or from the phone's own voice where the settings allow it. */
+  function canHear(a) { return !!recorded(a) || (!!CO.deviceVoice && !!synth && typeof window.SpeechSynthesisUtterance === "function"); }
   function stopSpeak() {
     clearInterval(watch); watch = null;
     try { if (synth) synth.cancel(); } catch (e) {}
     if (player) { player.onended = player.onerror = player.onplay = null; try { player.pause(); } catch (e) {} }
-    setState(listening ? "listening" : "idle");
+    if (!call.on && !call.starting) setState(listening ? "listening" : "idle");
   }
-  function speak(a) {
-    stopSpeak(); if (!a || !a.parts.length) return;
-    var lines = speech(a), lang = A.lang(), k = 0, done = function () { setState("idle"); };
+  /* Reads a reviewed answer aloud. Recordings play by themselves. The phone's own voice is heard only when the visitor
+     presses "Listen" and the settings allow it. In a live conversation Dr Omar's own voice does the talking. */
+  function speak(a, wanted) {
+    stopSpeak(); if (!a || !a.parts.length || call.on || call.starting) return;
+    var lines = speech(a), lang = A.lang(), k = 0, done = function () { setState("idle"); }, list = recorded(a);
     if (!lines.length) return;
-    if (muted) { stageBy(lines[lines.length - 1].by); gestureFor(a, false); return; }
-    /* A recording is played only while its text still matches the reviewed text (see tools/omar-voice.mjs). */
-    var list = lines.map(function (x) { var set = clipSet(x.by) || {}, c = set[x.id]; return c && c.src && c.h === fingerprint(x.text) ? c.src : ""; });
-    if (list.every(function (x) { return x; })) {
+    if (muted && !wanted) { gestureFor(a, false); return; }
+    if (list) {
       player = player || new Audio(); player.preload = "auto";
-      var next = function () {
-        if (k >= list.length) { done(); return; }
-        var by = lines[k].by, turn = by !== onStage;
-        try { if (turn) { setState("idle"); stageBy(by); } player.src = list[k++]; var pr = player.play(); if (pr && pr.catch) pr.catch(done); } catch (e) { done(); }
-      };
+      var next = function () { if (k >= list.length) { done(); return; } try { player.src = list[k++]; var pr = player.play(); if (pr && pr.catch) pr.catch(done); } catch (e) { done(); } };
       player.onplay = function () { if (state !== "speaking") { setState("speaking"); gestureFor(a, true); } }; player.onended = next; player.onerror = done;
       next(); return;
     }
-    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") { stageBy(lines[lines.length - 1].by); gestureFor(a, false); return; }
-    if (lang === "ar" && voices("ar").length === 0 && synth.getVoices().length > 0) { status(L("لا يوجد صوت عربي على هذا الجهاز، فالإجابة مكتوبة فقط.", "This device has no Arabic voice, so the answer is in writing only.")); stageBy(lines[lines.length - 1].by); gestureFor(a, false); return; }
-    var n = lines.length, fin = 0;
-    lines.forEach(function (p, i) {
-      var pv = pickVoice(p.by), u = new SpeechSynthesisUtterance(p.text);
-      u.lang = pv.voice ? pv.voice.lang : ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-GB")); if (pv.voice) u.voice = pv.voice;
-      u.rate = 0.97; u.pitch = pv.own ? 1 : p.by === "sarah" ? 1.25 : 0.85;
-      u.onstart = function () { if (p.by !== onStage) { setState("idle"); stageBy(p.by); } if (state !== "speaking") { setState("speaking"); gestureFor(a, true); } };
+    if (!wanted || !CO.deviceVoice || !synth || typeof window.SpeechSynthesisUtterance !== "function") { gestureFor(a, false); return; }
+    if (lang === "ar" && voices("ar").length === 0 && synth.getVoices().length > 0) { status(L("لا يوجد صوت عربي على هذا الجهاز، فالإجابة مكتوبة فقط.", "This device has no Arabic voice, so the answer is in writing only.")); gestureFor(a, false); return; }
+    var n = lines.length, fin = 0, pv = pickVoice();
+    lines.forEach(function (p) {
+      var u = new SpeechSynthesisUtterance(p.text);
+      u.lang = pv.voice ? pv.voice.lang : ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-US")); if (pv.voice) u.voice = pv.voice;
+      u.rate = 1; u.pitch = pv.own ? 1 : 0.9;
+      u.onstart = function () { if (state !== "speaking") { setState("speaking"); gestureFor(a, true); } };
       u.onend = u.onerror = function () { fin++; if (fin >= n) { clearInterval(watch); watch = null; done(); } };
       try { synth.speak(u); } catch (e) {}
     });
     var seen = false; watch = setInterval(function () { if (synth.speaking) seen = true; else if (seen) { clearInterval(watch); watch = null; done(); } }, 600);
-    setTimeout(function () { if (state !== "speaking") { stageBy(lines[lines.length - 1].by); gestureFor(a, false); } }, 900);
+    setTimeout(function () { if (state !== "speaking") gestureFor(a, false); }, 900);
   }
   function fingerprint(text) { var h = 0x811c9dc5, i; text = String(text || "").replace(/\s+/g, " ").trim(); for (i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul ? Math.imul(h, 0x01000193) >>> 0 : ((h * 0x01000193) >>> 0); } return ("0000000" + h.toString(16)).slice(-8); }
   DW.omarPrint = fingerprint;
   function loadClips() {
     if (clips !== null || !CO.clips || !/^https?:$/.test(location.protocol)) return;
-    clips = {}; fetch(CO.clips, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { j = j || {}; clips = j.omar || j.sarah ? j : { omar: j }; }).catch(function () { clips = {}; });
+    clips = {}; fetch(CO.clips, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { j = j || {}; clips = j.omar ? j : { omar: j }; if (clipSet() && A.route() === "omar") paint(false); }).catch(function () { clips = {}; });
   }
-  DW.leave = function (p) { if (p !== "omar") { if (rec && listening) { try { rec.abort(); } catch (e) {} } listening = false; stopSpeak(); clearInterval(ticker); ticker = null; } };
+  /* Leaving the page hangs up: the microphone closes and nothing more is sent. What was said stays on the page for the visitor's return. */
+  DW.leave = function (p) { if (p !== "omar") { if (rec && listening) { try { rec.abort(); } catch (e) {} } listening = false; liveOff(); Live.stopChat(); stopSpeak(); clearInterval(ticker); ticker = null; } };
 
   /* =============================== THE CONVERSATION ===============================
      A conversation is short on purpose: after some minutes he offers the summary, and a little later he closes with it. */
   function limit() { var s = CO.session || {}, e = Math.max(0, +s.end || 0), n = Math.max(0, +s.nudge || 0); return { end: e * 60000, nudge: e && n < e ? n * 60000 : 0 }; }
   function elapsed() { return sess.t0 ? Date.now() - sess.t0 + sess.skew : 0; }
-  function busy() { return state !== "idle" || listening; }
+  function busy() { return state !== "idle" || listening || call.on || call.starting || Live.busy(); }
   function note(a) {
     /* the lines of this answer that belong in the summary */
     if (!a || !a.ok) return;
@@ -885,13 +865,20 @@
   function tick() {
     var lim = limit(), t = elapsed();
     sessLine();
-    if (!lim.end || sess.ended || !sess.t0 || busy() || A.route() !== "omar") return;
+    if (!lim.end || sess.ended || !sess.t0 || A.route() !== "omar") return;
+    if (call.on) {
+      /* a live conversation is told when a minute is left, and is closed a little after its time */
+      if (!call.warned && t >= lim.end - 70000) { call.warned = true; Live.tell("About one minute of this conversation is left. Close it now in the usual order: the recap made for the person, one step for today, the note about the written summary on the page, and a warm goodbye."); }
+      if (t >= lim.end + 20000) closeTalk("time");
+      return;
+    }
+    if (busy()) return;
     if (t >= lim.end) closeTalk("time");
     else if (lim.nudge && t >= lim.nudge && !sess.nudged) { sess.nudged = true; var a = ans({ id: "nudge", intent: "nudge", ok: true, parts: [sp("nudge")], chips: [{ t: T(O.label.end), end: 1 }] }); talk.push({ a: a }); paint(true); speak(a); }
   }
   function closeTalk(why) {
     if (sess.ended) return;
-    sess.ended = true; if (rec && listening) { try { rec.abort(); } catch (e) {} } stopSpeak();
+    sess.ended = true; if (rec && listening) { try { rec.abort(); } catch (e) {} } liveOff(); Live.stopChat(); stopSpeak();
     var d = sess.ids.length ? recData(sess.ids, A.clock()) : null, code = d && d.n ? pack(sess.ids, A.clock()) : "";
     sess.rec = code ? { d: d, code: code } : null; keep(code);
     var a = ans({ id: code ? "close" : "close.empty", intent: "close", ok: true, parts: [sp(code ? "close" : "closeEmpty")], rec: sess.rec });
@@ -899,7 +886,7 @@
     A.send("omar-session", { n: asked, m: Math.round(elapsed() / 60000), k: why, r: d ? d.n : 0 });
   }
   function newTalk() {
-    stopSpeak(); fresh(); onStage = "omar"; keep(""); store.set("dw-omar-log", []);
+    liveOff(); Live.reset(); stopSpeak(); fresh(); keep(""); store.set("dw-omar-log", []);
     talk.push({ a: DW.omarHello(false) }); talkLang = A.lang();
     if (A.route() === "omar") A.render(true);
   }
@@ -907,83 +894,286 @@
   DW.omarSkip = function (ms) { if (!sess.t0) sess.t0 = Date.now(); sess.skew += ms; tick(); };
 
   /* =============================== THE PAGE =============================== */
+  var HANG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 14.800c5-4.800 12-4.800 17 0l-2.400 2.400-3.100-1.600v-2.300a10 10 0 0 0-6 0v2.300l-3.100 1.600z"/></svg>';
+  var wish = null;   /* what the visitor was about to do when the notice came up */
   function chipsHTML(list) { return (list || []).map(function (c) { return '<button class="chip' + (c.end ? " end" : "") + '" data-act="' + (c.end ? "o-end" : "o-chip") + '" data-v="' + esc(c.v || "") + '" data-i="' + esc(c.more ? "more" : c.i || "") + '">' + esc(c.t) + "</button>"; }).join(""); }
-  function logHTML() { return talk.map(function (m, i) { return m.q ? '<div class="obub me">' + esc(m.q) + "</div>" : answerHTML(m.a, i); }).join(""); }
+  function nextChips() {
+    var last = talk.length ? talk[talk.length - 1] : null;
+    if (last && last.a && last.a.chips && last.a.chips.length) return last.a.chips;
+    if (last && last.ai && ctx.v && A.isOpen(ctx.v)) return chipsFor(A.vac(ctx.v), ctx.last || "");
+    return startChips();
+  }
+  function at(x) { for (var i = talk.length - 1; i >= 0; i--) if (talk[i].ai === x) return i; return -1; }
+  function trim() { if (talk.length > 40) talk = talk.slice(-40); }
+  /* A live reply, as text: one paragraph for each line he wrote. */
+  function aiText(t) { return esc(t).split("\n").map(function (l) { return l ? '<p dir="auto">' + l + "</p>" : ""; }).join(""); }
+  function aiHTML(x, i) {
+    var v = x.v && A.vac(x.v), ids = x.refs || [];
+    return '<div class="obub him ai' + (x.busy ? " busy" : "") + '" id="o-ai-' + i + '"' + (v ? ' style="--deep:' + v.deep + ";--bg:" + v.bg + '"' : "") + '><div class="ohd">' + whoHTML() +
+      '<span class="otag olv">' + (x.voice ? L("بصوته الحيّ", "Live voice") : L("رد حيّ", "Live reply")) + "</span>" + (v ? '<span class="otag">' + A.nameHTML(T(v.vac)) + "</span>" : "") + "</div>" +
+      '<div class="oai">' + (x.text ? aiText(x.text) : '<p class="odots" role="img" aria-label="' + L("د. عمر يكتب", "Dr Omar is writing") + '"><i></i><i></i><i></i></p>') + "</div>" +
+      (x.busy ? "" : '<div class="ofoot">' + (ids.length ? '<span class="osrc"><b>' + (ids.length > 1 ? L("المصادر: ", "Sources: ") : L("المصدر: ", "Source: ")) + "</b>" + A.refNames(ids) + "</span>" : "") +
+        (v ? '<a class="small" href="' + link(v.id) + '">' + L("اقرأ النشرة كاملة", "Read the full leaflet") + "</a>" : "") +
+        '<span class="small oainote">' + L("رد بالذكاء الاصطناعي من ملف المعلومات الذي راجعه المختصون.", "An AI reply, drawn from the knowledge file that specialists reviewed.") + "</span></div>") + "</div>";
+  }
+  function logHTML() { return talk.map(function (m, i) { return m.q ? '<div class="obub me" dir="auto">' + esc(m.q) + "</div>" : m.ai ? aiHTML(m.ai, i) : answerHTML(m.a, i); }).join(""); }
+  /* The subtitle: his latest words in large type, beside a small face, for as long as he is on the line. */
+  function caption(t) {
+    var box = qs("#o-cap"), p = qs("#o-cap-t"); if (!box || !p) return;
+    if (!call.on) { box.hidden = true; p.textContent = ""; return; }
+    box.hidden = false; p.textContent = t || L("أسمعك، تفضّل.", "I'm listening. Go ahead.");
+  }
+  /* The buttons around the conversation follow its state. */
+  function controls() {
+    var st = qs("#o-stage"), t = qs("#o-talk"), mm = qs("#o-micmute"), mu = qs("#o-mute"), en = qs("#o-end"), dm = qs("#o-mic"), form = qs("#o-form"), inp = qs("#o-q"), busyCall = call.on || call.starting, voiceOK = Live.canVoice();
+    if (st) st.setAttribute("data-call", call.on ? "on" : call.starting ? "starting" : "off");
+    if (t) {
+      t.hidden = sess.ended || !voiceOK; t.classList.toggle("hang", busyCall);
+      t.innerHTML = busyCall ? HANG + "<span>" + (call.starting ? L("ألغِ الاتصال", "Cancel") : L("أنهِ المكالمة", "Hang up")) + "</span>" : icon("omar") + "<span>" + L("تحدّث مع د. عمر", "Talk with Dr Omar") + "</span>";
+    }
+    if (mm) { mm.hidden = !call.on; mm.setAttribute("aria-pressed", String(!call.mic)); mm.textContent = call.mic ? L("أغلق ميكروفوني", "Mute my microphone") : L("افتح ميكروفوني", "Unmute my microphone"); }
+    if (mu) { mu.hidden = !(call.on || clipSet()); mu.setAttribute("aria-pressed", String(!muted)); mu.textContent = muted ? L("الصوت مغلق", "Sound off") : L("الصوت يعمل", "Sound on"); }
+    if (en) en.hidden = sess.ended || asked < 1;
+    if (dm) dm.hidden = voiceOK || !SR;
+    if (form) form.classList.toggle("nomic", voiceOK || !SR);
+    if (inp) inp.placeholder = call.on ? L("أو اكتب هنا، وبيجاوبك بصوته", "Or type here, and he answers aloud") : L("اكتب سؤالك هنا", "Type your question here");
+  }
   function paint(scroll) {
-    var log = qs("#o-log"), ch = qs("#o-chips"), form = qs("#o-form"), over = qs("#o-over"), endb = qs("#o-end"); if (!log) return;
+    var log = qs("#o-log"), ch = qs("#o-chips"), form = qs("#o-form"), over = qs("#o-over"); if (!log) return;
     log.innerHTML = logHTML();
-    var last = talk.length ? talk[talk.length - 1].a : null;
-    if (ch) ch.innerHTML = sess.ended ? "" : chipsHTML(last && last.chips && last.chips.length ? last.chips : startChips());
-    if (form) form.hidden = sess.ended; if (over) over.hidden = !sess.ended; if (endb) endb.hidden = sess.ended || asked < 1;
+    if (ch) ch.innerHTML = sess.ended ? "" : chipsHTML(nextChips());
+    if (form) form.hidden = sess.ended; if (over) over.hidden = !sess.ended;
     qsa("#o-log img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
     if (sess.rec) drawQR(sess.rec.code);
     A.wmFix();
-    sessLine();
+    sessLine(); controls();
     if (scroll && log.lastElementChild) { try { (qs("#o-log .obub:last-of-type") || log.lastElementChild).scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} }
   }
+  /* The last questions stay on this device for the feedback page, each with its reviewed answer. A live reply is not kept. */
   function remember(q, a) {
     if (!a || !a.ok || a.intent === "greet" || a.intent === "thanks" || a.intent === "bye" || a.intent === "identity" || a.intent === "close") return;
     var log = store.get("dw-omar-log", []); log.push({ t: Date.now(), q: String(q).slice(0, 140), v: a.v || "", i: a.intent, a: DW.omarText(a).slice(0, 420) }); store.set("dw-omar-log", log.slice(-8));
   }
-  function respond(q, a) {
+  /* A reviewed answer from the device. quiet: it is shown without being read aloud. */
+  function respond(q, a, quiet) {
     if (sess.ended) return;
     if (a.intent === "end") { talk.push({ q: q }); closeTalk("asked"); return; }
     if (!sess.t0) sess.t0 = Date.now();
-    talk.push({ q: q }); talk.push({ a: a }); asked++; if (talk.length > 30) talk = talk.slice(-30);
-    note(a); remember(q, a); paint(true); speak(a);
+    talk.push({ q: q }); talk.push({ a: a }); asked++; trim();
+    note(a); remember(q, a);
+    if (!call.on && !call.starting) setState("idle");
+    paint(true);
+    if (quiet || call.on) gestureFor(a, false); else speak(a);
+    if (a.ok && a.intent !== "greet") {
+      /* the live conversation is told what the page has just shown, so that Dr Omar can carry on from it */
+      Live.remember("user", q); Live.remember("agent", DW.omarText(a));
+      if (call.on) Live.tell('The person asked: "' + q + '". The page showed this reviewed answer in writing: ' + DW.omarText(a).slice(0, 500));
+    }
     A.send("omar", { v: a.v || "", k: a.intent || "", ok: a.ok ? 1 : 0 });
     if (asked >= 3 && DW.kit) DW.kit.award("omar");
   }
   function unknown() { return present(ans({ id: "unknown", intent: "unknown", parts: [sp("unknown")], chips: startChips() }), ctx); }
-  function submit(q) {
+  /* The open vaccines that a text names outright. */
+  function namedIn(text) {
+    var t = norm(text), toks = tokset(t, true), ix = index(), out = [];
+    A.VIDS.forEach(function (v) { if (A.isOpen(v) && (ix.topics[v] || []).some(function (k) { return hit(t, toks, k); })) out.push(v); });
+    return out;
+  }
+  /* What a live reply leaves behind: the sources of the reviewed lines that match the question, and the lines the summary will carry. */
+  function settle(x, q, a) {
+    var named = namedIn(String(q || "") + " " + x.text), ids = a && a.ok && !a.nosrc ? A.srcList(a.refs.concat(a.crefs)) : [];
+    if (!x.v) x.v = a && a.v && A.isOpen(a.v) ? a.v : named[0] || "";
+    if (!ids.length && x.v) ids = A.srcList(A.vac(x.v).src || []).slice(0, 3);
+    x.refs = ids;
+    if (a) note(a);
+    named.forEach(function (id) { [id + ".plain", id + ".step"].forEach(function (k) { if (resolve(k) && sess.ids.indexOf(k) < 0) sess.ids.push(k); }); });
+  }
+  /* What the page knows and Dr Omar should know as a live conversation begins. */
+  function sceneNote() {
+    var cs = A.currentSeason(), two = season2(), me = Object.keys(ctx.me || {}).filter(function (k) { return ctx.me[k]; }), t = "";
+    if (cs && two.length) t = 'The open season of the campaign is "' + cs.s.name.en + '", with ' + two.map(function (v) { return "the " + A.lc(v.vac.en); }).join(" and ") + ". When the person has no particular vaccine in mind, start from these.";
+    if (me.length) t += " On the page the person marked: " + me.map(function (k) { var m = (O.me || []).filter(function (y) { return y.id === k; })[0]; return m ? m.label.en : k; }).join(", ") + ".";
+    return t;
+  }
+  /* A typed question, answered in writing by the live service. a: the reviewed answer kept in hand, in case the service does not reply. */
+  function askLive(q, a) {
+    if (sess.ended) return;
+    if (!sess.t0) sess.t0 = Date.now();
+    var x = { text: "", busy: true, v: "", refs: [] };
+    talk.push({ q: q }); talk.push({ ai: x }); asked++; trim();
+    paint(true); setState("thinking");
+    Live.ask(q, A.lang(), {
+      note: sceneNote(),
+      onPart: function (t) { x.text = t; var el = qs("#o-ai-" + at(x) + " .oai"); if (el) el.innerHTML = aiText(t); if (state !== "speaking") setState("speaking"); }
+    }).then(function (t) {
+      x.text = t; x.busy = false; settle(x, q, a); remember(q, a);
+      setState("idle"); paint(true); gesture("nod", 900);
+      A.send("omar", { v: x.v || "", k: "live", ok: 1 });
+      if (asked >= 3 && DW.kit) DW.kit.award("omar");
+    }, function () {
+      /* no live reply: the reviewed answer takes its place */
+      var k = at(x); if (k >= 0) talk.splice(k, 1, { a: a }); else talk.push({ a: a });
+      note(a); remember(q, a); setState("idle"); paint(true); speak(a);
+      status(L("تعذّر الرد الحيّ الآن، فهذه إجابة من نشرات الحملة المراجَعة.", "The live reply is not available right now, so this answer comes from the campaign's reviewed leaflets."));
+      A.send("omar", { v: a.v || "", k: a.intent || "", ok: a.ok ? 1 : 0 });
+    });
+  }
+  /* A typed question while he is on the line: he answers it aloud. */
+  function sayInCall(q, a) {
+    call.typed = q; call.typedAt = Date.now();
+    if (!Live.say(q)) { respond(q, a); return; }
+    talk.push({ q: q }); asked++; trim(); call.shadow = a; call.lastQ = q;
+    paint(true);
+  }
+  /* device: answer from the reviewed lines on the device, whatever else is available. */
+  function submit(q, device) {
     q = String(q || "").trim(); if (!q || sess.ended) return;
-    var inp = qs("#o-q"); if (inp) inp.value = "";
-    status(""); stopSpeak(); setState("thinking");
-    setTimeout(function () { respond(q, DW.omarAsk(q, ctx) || unknown()); }, 320);
+    var inp = qs("#o-q"), a;
+    if (Live.busy()) { if (inp) inp.value = q; status(L("لحظة، د. عمر يجيب…", "One moment, Dr Omar is answering…")); return; }
+    if (inp) inp.value = "";
+    status(""); stopSpeak();
+    a = DW.omarAsk(q, ctx) || unknown();
+    /* danger signs and "that is all" never wait for a service */
+    if (a.intent === "emergency" || a.intent === "end") { if (call.on && a.intent === "emergency") { call.typed = q; call.typedAt = Date.now(); Live.say(q); } respond(q, a, true); return; }
+    if (call.on) { sayInCall(q, a); return; }
+    if (!device && Live.canChat() && Live.consent() === "") { askConsent({ k: "chat", q: q, a: a }); return; }
+    if (!device && Live.canChat() && Live.consent() === "1") { askLive(q, a); return; }
+    setState("thinking"); setTimeout(function () { respond(q, a); }, 90);
   }
-  // Live conversation: two voice agents that answer in their own words from the reviewed knowledge files (kb/).
-  // It opens on the service's own page, so this site sends nothing and loads nothing from outside.
-  function liveOn() { var v = C.live || {}; if (!v.omar && !v.sarah) return false; return v.on === true || (v.on === "review" && (A.previewOn || A.review)); }
-  function liveLink(who) { var v = C.live || {}; return v[who] ? (v.talk || "") + encodeURIComponent(v[who]) : ""; }
-  function liveHTML() {
-    if (!liveOn()) return "";
-    var v = C.live, one = function (who) { var u = liveLink(who), P = persona(who); return u ? '<a class="btn ' + (who === "sarah" ? "olive-s" : "") + '" href="' + esc(u) + '" target="_blank" rel="noopener" data-live="' + who + '">' + icon("omar") + L("تحدّث مباشرة مع ", "Talk live with ") + T(P.name).replace(/,.*$/, "") + "</a>" : ""; };
-    return '<section class="olive" id="o-live" aria-labelledby="o-live-h"><h2 id="o-live-h">' + L("المحادثة الحيّة", "Live conversation") + (v.on === true ? "" : ' <span class="otag">' + L("للمراجعين", "For reviewers") + "</span>") + "</h2><p class=\"small\">" +
-      L("تحدّث بصوتك مع د. عمر أو د. سارة، وهما يجيبان بكلامهما من ملف المعلومات الذي راجعه أعضاء هيئة التدريس، بالعربية أو بالإنجليزية. تُفتح المحادثة في صفحة خارج هذا الموقع تديرها منصة ElevenLabs.", "Speak with Dr Omar or Dr Sarah. They answer in their own words from the knowledge file that faculty reviewed, in Arabic or in English. The conversation opens on a page outside this site, run by the ElevenLabs platform.") + "</p><p class=\"small\">" +
-      L("لا تذكر اسمك ولا رقم هاتفك. الصوت لا يُسجَّل، ونص المحادثة يُحفظ 30 يوماً لمراجعة جودة الإجابات ثم يُحذف. للتوعية فقط، وفي الطوارئ اتصل على 911.", "Do not give your name or phone number. The voice is not recorded, and the text of the conversation is kept for 30 days to check the quality of answers, then deleted. For awareness only. In an emergency call 911.") + '</p><div class="row">' + one("omar") + one("sarah") + "</div>" +
-      (v.on === true ? "" : '<p class="small olive-n">' + L("يرى هذه الخانة المراجعون فقط. تُفتح للجميع من ملف الإعدادات (live.on) بعد أن تختبرها الكلية.", "Only reviewers see this box. It is opened to everyone in the settings file (live.on) once faculty have tested it.") + "</p>") + "</section>";
+
+  /* ---------- the notice before anything is sent to the voice service ---------- */
+  function consentHTML() {
+    return '<div class="oconsent" id="o-consent" role="group" aria-labelledby="o-consent-h" hidden><h2 id="o-consent-h">' + L("قبل المحادثة الحيّة", "Before the live conversation") + '</h2><ul class="clean"><li>' +
+      L("صوت د. عمر الحيّ وردوده المكتوبة يعملان عبر خدمة ذكاء اصطناعي صوتية اسمها ElevenLabs. ما تقوله أو تكتبه يُرسَل إليها ليجيبك.", "Dr Omar's live voice and his written replies run on an AI voice service called ElevenLabs. What you say or type is sent to it so that he can answer you.") + "</li><li>" +
+      L("صوتك لا يُسجَّل. يُحفظ نص المحادثة 30 يوماً لمراجعة جودة الإجابات ثم يُحذف.", "Your voice is not recorded. The written text of the conversation is kept for 30 days to check the quality of answers, then deleted.") + "</li><li>" +
+      L("لا تذكر اسمك ولا رقم هاتفك ولا أي معلومة خاصة.", "Please do not give your name, your phone number or any private detail.") + "</li><li>" +
+      L("د. عمر ذكاء اصطناعي: يعطي معلومات عامة من محتوى راجعه مختصون، ولا يشخّص. في الطوارئ اتصل على 911.", "Dr Omar is an AI. He gives general information from content that specialists reviewed, and he does not diagnose. In an emergency call 911.") + '</li></ul><div class="row"><button class="btn" type="button" data-act="o-agree">' +
+      L("موافق، ابدأ", "I agree, start") + '</button><button class="btn line" type="button" data-act="o-decline">' + L("لا شكراً، أجبني من هذا الجهاز", "No thanks, answer from this device") + "</button></div></div>";
   }
-  DW.omarLive = { on: liveOn, link: liveLink };
+  function askConsent(w) {
+    wish = w; var el = qs("#o-consent"), b; if (!el) { if (w && w.k === "chat") respond(w.q, w.a); return; }
+    el.hidden = false;
+    try { el.scrollIntoView({ behavior: "smooth", block: "center" }); b = qs("#o-consent .btn"); if (b) b.focus({ preventScroll: true }); } catch (e) {}
+  }
+  DW.acts["o-agree"] = function () {
+    var el = qs("#o-consent"), w = wish; wish = null; Live.setConsent(true); if (el) el.hidden = true; unlock();
+    if (w && w.k === "chat") askLive(w.q, w.a); else if (w && w.k === "voice") talkStart();
+  };
+  DW.acts["o-decline"] = function () {
+    var el = qs("#o-consent"), w = wish; wish = null; Live.setConsent(false); if (el) el.hidden = true;
+    if (w && w.k === "chat") { setState("thinking"); setTimeout(function () { respond(w.q, w.a); }, 90); }
+    else status(L("تمام. اكتب سؤالك أو اختر من الأسئلة، والإجابات من نشرات الحملة المراجَعة.", "No problem. Type your question or pick one below. The answers come from the campaign's reviewed leaflets."));
+  };
+
+  /* ---------- the live voice conversation ---------- */
+  /* What the visitor said, as the service heard it. The reviewed lines that match it are kept for the summary. */
+  function heard(text) {
+    if (!call.on || sess.ended) return;
+    /* a typed message comes back as heard: it is on the page already */
+    if (call.typed && Date.now() - call.typedAt < 20000 && norm(text) === norm(call.typed)) { call.typed = ""; return; }
+    var a = null; try { a = DW.omarAsk(text, ctx); } catch (e) {}
+    if (a && a.intent === "end") a = null;
+    talk.push({ q: text }); asked++; call.shadow = a; call.lastQ = text;
+    if (a && a.intent === "emergency") { talk.push({ a: a }); call.shadow = null; }
+    trim(); paint(true);
+  }
+  /* What Dr Omar said. first: his greeting. */
+  function said(text, first) {
+    if (!call.on || sess.ended || !text) return;
+    var a = first ? null : call.shadow, q = first ? "" : call.lastQ, x = { text: text, voice: true, v: "", refs: [] };
+    call.got = true; call.shadow = null; call.lastQ = "";
+    talk.push({ ai: x }); settle(x, q, a); if (a) remember(q, a);
+    trim(); paint(true); caption(text);
+    if (asked >= 3 && DW.kit) DW.kit.award("omar");
+  }
+  /* The page's side of hanging up. ended: the line is already closed. */
+  function liveOff(ended) {
+    var was = call.on || call.starting;
+    call.on = false; call.starting = false; call.heard = false; call.shadow = null; call.lastQ = ""; call.typed = "";
+    if (!ended) Live.stopVoice();
+    if (was) { setState("idle"); caption(""); controls(); }
+  }
+  function talkStart() {
+    if (call.on || call.starting || sess.ended) return;
+    if (!Live.canVoice()) { status(L("المحادثة الصوتية غير متاحة في هذا المتصفح. اكتب سؤالك.", "The voice conversation is not available in this browser. Type your question.")); return; }
+    if (Live.consent() !== "1") { askConsent({ k: "voice" }); return; }
+    stopSpeak(); if (rec && listening) { try { rec.abort(); } catch (e) {} }
+    call.starting = true; call.heard = false; call.warned = false; call.got = false; call.shadow = null; call.lastQ = ""; call.mic = true; call.t0 = Date.now();
+    controls(); setState("thinking"); status(L("جارٍ الاتصال بالدكتور عمر…", "Connecting to Dr Omar…"));
+    Live.startVoice(A.lang(), {
+      onConnect: function () {
+        call.starting = false; call.on = true; if (!sess.t0) sess.t0 = Date.now();
+        setState("listening"); controls(); caption("");
+        status(L("د. عمر معك. تكلّم براحتك، أو اكتب.", "Dr Omar is with you. Speak freely, or type."));
+        var n = sceneNote(); if (n) Live.tell(n);
+        if (muted) Live.sound(false);
+        A.send("omar-live", { k: "start" });
+      },
+      onMode: function (m) {
+        if (!call.on) return;
+        setState(m === "speaking" ? "speaking" : "listening");
+        status(m === "speaking" ? L("د. عمر يتكلم…", "Dr Omar is speaking…") : call.mic ? L("أسمعك…", "Listening…") : L("ميكروفونك مغلق. اكتب، أو افتح الميكروفون.", "Your microphone is off. Type, or unmute it."));
+      },
+      onLevel: mouthLevel,
+      onUser: heard,
+      onAgent: said,
+      onCorrect: function (t) { var k, m = null; for (k = talk.length - 1; k >= 0 && !m; k--) if (talk[k].ai && talk[k].ai.voice) m = talk[k].ai; if (m && t) { m.text = t; paint(false); caption(t); } },
+      onEnd: function (reason) {
+        var got = call.got, secs = Math.round((Date.now() - call.t0) / 1000);
+        liveOff(true); A.send("omar-live", { k: "end", w: reason || "", s: secs });
+        if (sess.ended) return;
+        /* he closed the conversation himself, or its time ran out: the summary follows. A line that dropped stays open. */
+        if (reason === "agent" && got) { closeTalk("agent"); return; }
+        status(got ? L("انقطع الاتصال. اضغط «تحدّث مع د. عمر» لتكمل، أو اكتب سؤالك.", "The line dropped. Press Talk with Dr Omar to carry on, or type your question.") : L("تعذّر بدء المحادثة الصوتية الآن. اكتب سؤالك وسيجيبك د. عمر كتابةً.", "The voice conversation could not start right now. Type your question and Dr Omar will answer in writing."));
+        paint(false);
+      }
+    }).then(function (ok) { if (ok === false) { call.starting = false; controls(); } }, function (e) {
+      var k = e && e.kind;
+      call.starting = false; call.on = false; setState("idle"); controls(); caption("");
+      status(k === "denied" ? L("لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح ثم اضغط «تحدّث مع د. عمر» من جديد، أو اكتب سؤالك.", "The microphone was not allowed. Allow it in the browser settings and press Talk with Dr Omar again, or type your question.") :
+        k === "nomic" ? L("لم أجد ميكروفوناً في هذا الجهاز. اكتب سؤالك.", "No microphone was found on this device. Type your question.") :
+        L("تعذّر بدء المحادثة الصوتية الآن. اكتب سؤالك وسيجيبك د. عمر كتابةً.", "The voice conversation could not start right now. Type your question and Dr Omar will answer in writing."));
+      A.send("omar-live", { k: "fail", w: k || "" });
+    });
+  }
+
   DW.pages.omar = function () {
-    var two = season2(), cs = A.currentSeason(), me = ctx.me || {};
-    if (talkLang !== A.lang()) { fresh(); onStage = "omar"; keep(""); talkLang = A.lang(); }
+    var two = season2(), cs = A.currentSeason(), me = ctx.me || {}, live = Live.allowed(), voiceOK = Live.canVoice();
+    if (talkLang !== A.lang()) { liveOff(); Live.reset(); fresh(); keep(""); talkLang = A.lang(); }
     if (!talk.length) talk.push({ a: DW.omarHello(false) });
-    var P = persona(onStage), fig = function (uid, who) { return '<button class="ofbtn" type="button" data-act="o-who" data-who="' + who + '" aria-label="' + esc(T(persona(who).name) + L("، ", ", ") + T(persona(who).role)) + '">' + DW.omarFigure(uid, who) + "</button>"; };
-    return '<section class="opage"><div class="wrap"><div class="ostage" id="o-stage" data-state="idle"><div class="oduo" id="o-duo" data-by="' + onStage + '">' + fig("p", "omar") + fig("q", "sarah") + "</div>" +
-      '<div class="stack ometa"><div><h1 id="o-name">' + T(P.name) + '</h1><span class="orole" id="o-role">' + T(P.role) + "</span></div><p class=\"small\">" +
-      L("شخصيتان افتراضيتان: د. عمر للمرض ومن يحتاج المطعوم، ود. سارة للدواء نفسه. تجيبان من نشرات الحملة التي يراجعها أعضاء هيئة التدريس، ومصدر كل معلومة مكتوب تحتها. الإجابات للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "Two virtual characters: Dr Omar for the disease and who needs the vaccine, Dr Sarah for the medicine itself. They answer from the campaign leaflets, which faculty review, and the source of every fact is written beneath it. The answers are for awareness and do not replace advice from your doctor or pharmacist.") + "</p>" +
+    return '<section class="opage"><div class="wrap"><div class="ostage" id="o-stage" data-state="idle" data-call="off"><div class="oface">' + DW.omarFigure("p") + '<span class="oair">' + L("مباشر", "Live") + "</span></div>" +
+      '<div class="stack ometa"><div><h1 id="o-name">' + T(CO.name) + '</h1><span class="orole" id="o-role">' + T(CO.role) + "</span></div><p class=\"small\">" +
+      (live ? L("تحدّث معه بصوتك أو اكتب له، بالعربية أو بالإنجليزية. يجيبك بكلامه من محتوى الحملة الذي راجعه أعضاء هيئة التدريس، وكلامه يظهر مكتوباً وهو يتكلم. معلوماته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "Talk with him or type to him, in Arabic or in English. He answers in his own words from the campaign content that faculty reviewed, and his words appear in writing as he speaks. His information is for awareness and does not replace advice from your doctor or pharmacist.") :
+        L("اكتب له سؤالك أو اختر من الأسئلة. يجيبك من نشرات الحملة التي يراجعها أعضاء هيئة التدريس، ومصدر كل معلومة مكتوب تحتها. معلوماته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "Type your question or pick one below. He answers from the campaign leaflets, which faculty review, and the source of every fact is written beneath it. His information is for awareness and does not replace advice from your doctor or pharmacist.")) + "</p>" +
+      '<div class="row ocall"><button class="btn big otalk" type="button" data-act="o-talk" id="o-talk"' + (voiceOK && !sess.ended ? "" : " hidden") + ">" + icon("omar") + "<span>" + L("تحدّث مع د. عمر", "Talk with Dr Omar") + '</span></button><button class="chip" type="button" data-act="o-micmute" id="o-micmute" aria-pressed="false" hidden></button><button class="chip" type="button" data-act="o-mute" id="o-mute" aria-pressed="' + (!muted) + '" hidden></button><button class="chip end" type="button" data-act="o-end" id="o-end"' + (sess.ended || asked < 1 ? " hidden" : "") + ">" + L("أنهِ المحادثة وخذ خلاصتك", "End and take your summary") + "</button></div>" +
+      '<div class="row olang" role="group" aria-label="' + L("لغة المحادثة", "Language of the conversation") + '"><span class="small">' + L("يتكلم د. عمر:", "Dr Omar speaks:") + '</span><button class="chip" type="button" data-act="o-lang" data-l="ar" lang="ar" aria-pressed="' + (A.lang() === "ar") + '">العربية</button><button class="chip" type="button" data-act="o-lang" data-l="en" lang="en" dir="ltr" aria-pressed="' + (A.lang() === "en") + '">English (US)</button></div>' +
       (cs ? '<div class="row oseason"><span class="small">' + L("موسم ", "Season: ") + "<b>" + T(cs.s.name) + "</b></span>" + two.map(function (v) { return '<a class="sticker" style="--bg:' + v.bg + '" href="' + link(v.id) + '">' + A.nameHTML(T(v.name)) + "</a>"; }).join("") + "</div>" : "") +
-      '<div class="osess" id="o-sess"></div>' +
-      '<div class="row"><button class="chip" data-act="o-mute" id="o-mute" aria-pressed="' + (!muted) + '">' + (muted ? L("الصوت مغلق", "Sound off") : L("الصوت يعمل", "Sound on")) + '</button><button class="chip end" data-act="o-end" id="o-end"' + (sess.ended || asked < 1 ? " hidden" : "") + ">" + L("أنهِ المحادثة وخذ خلاصتك", "End and take your summary") + "</button></div></div></div>" +
+      '<div class="osess" id="o-sess"></div></div></div>' +
+      '<div class="ocap" id="o-cap" hidden><span class="ocapface">' + DW.omarFigure("c") + '</span><div><b>' + T(CO.name) + '</b><p id="o-cap-t" dir="auto"></p></div></div>' +
+      consentHTML() +
       '<div class="ome" role="group" aria-label="' + L("من يسأل؟", "Who is asking?") + '"><span class="small">' + L("ليجيبك بما يخصّك (اختياري، ويُنسى عند انتهاء المحادثة):", "So that he answers for you (optional, and forgotten when the conversation ends):") + "</span>" + (O.me || []).map(function (m) { return '<button class="chip" data-act="o-me" data-id="' + m.id + '" aria-pressed="' + (!!me[m.id]) + '">' + T(m.label) + "</button>"; }).join("") + "</div>" +
       '<div class="olog" id="o-log" aria-live="polite">' + logHTML() + '</div><div class="ochips" id="o-chips"></div>' +
-      '<form class="oask" id="o-form" novalidate' + (sess.ended ? " hidden" : "") + '><button type="button" class="omic" data-act="o-mic" id="o-mic" aria-label="' + L("تكلّم", "Speak") + '">' + icon("omar") + '</button><label class="sr" for="o-q">' + L("سؤالك", "Your question") + '</label><input id="o-q" autocomplete="off" enterkeyhint="send" maxlength="240" placeholder="' + L("اضغط الميكروفون وتكلّم، أو اكتب سؤالك", "Tap the microphone and speak, or type your question") + '"><button type="submit" class="btn">' + L("اسأل", "Ask") + "</button></form>" +
+      '<form class="oask' + (voiceOK || !SR ? " nomic" : "") + '" id="o-form" novalidate' + (sess.ended ? " hidden" : "") + '><button type="button" class="omic" data-act="o-mic" id="o-mic" aria-label="' + L("أملِ سؤالك", "Dictate your question") + '"' + (voiceOK || !SR ? " hidden" : "") + ">" + icon("omar") + '</button><label class="sr" for="o-q">' + L("سؤالك", "Your question") + '</label><input id="o-q" autocomplete="off" enterkeyhint="send" maxlength="240" placeholder="' + L("اكتب سؤالك هنا", "Type your question here") + '"><button type="submit" class="btn">' + L("اسأل", "Ask") + "</button></form>" +
       '<div class="oover" id="o-over"' + (sess.ended ? "" : " hidden") + '><button class="btn big" type="button" data-act="o-new">' + icon("omar") + T(O.label.fresh) + '</button><a class="btn line" href="' + link("feedback") + '">' + L("قل لنا رأيك", "Tell us what you think") + '</a><span class="small">' + L("المحادثة الجديدة تبدأ من أول، ويُمسح ما قيل في هذه من هذا الجهاز.", "A new conversation starts afresh, and what was said in this one is cleared from this device.") + '</span></div><p class="small" id="o-status" role="status"></p>' +
-      liveHTML() +
-      '<details class="ohow"><summary>' + L("كيف يعمل د. عمر ود. سارة؟", "How Dr Omar and Dr Sarah work") + '</summary><ul class="clean"><li>' + L("د. عمر يجيب عن المرض، ومن يحتاج المطعوم، والإشاعات. د. سارة تجيب عن الدواء نفسه: الجرعات والمواعيد، أين تجده وبكم، وما بعد الجرعة. السؤال يذهب إلى صاحبه تلقائياً، ويمكنك الضغط على وجه أحدهما لتخاطبه.", "Dr Omar answers on the disease, who needs the vaccine and rumours. Dr Sarah answers on the medicine itself: doses and timing, where to find it and the price, and what follows a dose. A question goes to the right one by itself, and you can tap either face to address them.") + "</li><li>" + L("يجيب عن مطعومَي الموسم المفتوح وعن مطاعيم المواسم التي سبقته. مطاعيم المواسم القادمة تُفتح في موعدها.", "He answers on the two vaccines of the open season and on those of earlier seasons. Vaccines of coming seasons open on their dates.") + "</li><li>" +
-      L("كل إجابة سطور منقولة من نشرات الحملة كما هي، واسم مصدرها مكتوب تحتها ولا يُقرأ بصوت. اسأل «شو مصدرك؟» لتظهر المراجع كاملة. ما لا يجد له جواباً موثّقاً يقول فيه: لا أعرف.", "Every answer is made of lines taken from the campaign leaflets as they stand, with the source written beneath it and not read aloud. Ask 'what is your source?' to see the full references. Where he has no sourced answer, he says so.") + "</li><li>" +
-      L("يجيب بسطور قصيرة ويشرح الكلمات الصعبة. قل «كمّل» ليزيدك، أو اسأله «شو يعني...؟».", "He answers in short lines and explains difficult words. Say 'tell me more' for the rest, or ask him 'what does ... mean?'.") + "</li><li>" +
-      L("المحادثة قصيرة، وفي آخرها خلاصة بما سألت عنه. ترسلها أنت إلى واتساب أو تفتحها على هاتفك برمز. الموقع لا يطلب رقم هاتفك ولا يحفظ الخلاصة.", "The conversation is short, and it ends with a summary of what you asked about. You send it to WhatsApp yourself, or open it on your phone with a code. The site does not ask for your phone number and does not keep the summary.") + "</li><li>" +
-      L("عند الضغط على الميكروفون يحوّل متصفحك صوتك إلى نص عبر خدمة التعرّف على الكلام التابعة له. الموقع لا يسجّل صوتك ولا يرسل سؤالك إلى أي جهة.", "When you tap the microphone, your browser turns your voice into text through its own speech service. The site does not record your voice or send your question anywhere.") + "</li><li>" +
+      '<details class="ohow"><summary>' + L("كيف يعمل د. عمر؟", "How Dr Omar works") + '</summary><ul class="clean"><li>' +
+      L("د. عمر شخصية افتراضية يشغّلها الذكاء الاصطناعي، وليس طبيباً ولا صيدلانياً حقيقياً. يجيب عن كل الأسئلة بنفسه: المرض، ومن يحتاج المطعوم، والجرعات والمواعيد، وأين تجده وبكم، وما بعد الجرعة، والإشاعات.", "Dr Omar is a virtual character run by AI, not a real doctor or pharmacist. He answers every question himself: the disease, who needs the vaccine, doses and timing, where to find it and the price, what follows a dose, and rumours.") + "</li>" +
+      (live ? "<li>" + L("في المحادثة الحيّة يسمعك ويجيبك بصوت طبيعي، وكلامه يظهر مكتوباً وهو يتكلم. والأسئلة المكتوبة يجيب عنها كتابةً. مصدره في الحالتين ملف المعلومات الذي راجعه أعضاء هيئة التدريس، ولا شيء غيره.", "In a live conversation he hears you and answers aloud in a natural voice, and his words appear in writing as he speaks. Typed questions get a written reply. Either way, his only source is the knowledge file that faculty reviewed.") + "</li><li>" +
+        L("المحادثة الحيّة تعمل عبر خدمة صوتية (ElevenLabs) ولا تبدأ إلا بعد موافقتك. صوتك لا يُسجَّل، ونص المحادثة يُحفظ 30 يوماً لمراجعة جودة الإجابات ثم يُحذف. لا تذكر اسمك ولا رقم هاتفك.", "The live conversation runs on a voice service (ElevenLabs) and starts only after you agree. Your voice is not recorded, and the written text is kept for 30 days to check the quality of answers, then deleted. Do not give your name or phone number.") + "</li>" : "") + "<li>" +
+      L("أزرار الأسئلة، وكل الإجابات من دون الخدمة الحيّة، سطور منقولة من نشرات الحملة كما هي، ومصدرها مكتوب تحتها. اسأل «شو مصدرك؟» لتظهر المراجع كاملة. وما لا يجد له جواباً موثّقاً يقول فيه: لا أعرف.", "The question buttons, and every answer given without the live service, are lines taken from the campaign leaflets as they stand, with the source written beneath. Ask 'what is your source?' to see the full references. Where he has no sourced answer, he says so.") + "</li><li>" +
+      L("يجيب عن مطعومَي الموسم المفتوح وعن مطاعيم المواسم التي سبقته من نشراتها. مطاعيم المواسم القادمة تُفتح نشراتها في موعدها.", "From the leaflets he answers on the two vaccines of the open season and on those of earlier seasons. The leaflets of coming seasons open on their dates.") + "</li><li>" +
+      L("المحادثة قصيرة، وفي آخرها خلاصة بما سألت عنه، من سطور النشرات المراجَعة. ترسلها أنت إلى واتساب أو تفتحها على هاتفك برمز. الموقع لا يطلب رقم هاتفك ولا يحفظ الخلاصة.", "The conversation is short, and it ends with a summary of what you asked about, made of reviewed leaflet lines. You send it to WhatsApp yourself, or open it on your phone with a code. The site does not ask for your phone number and does not keep the summary.") + "</li>" +
+      (!voiceOK && SR ? "<li>" + L("عند الضغط على الميكروفون يحوّل متصفحك صوتك إلى نص عبر خدمة التعرّف على الكلام التابعة له.", "When you tap the microphone, your browser turns your voice into text through its own speech service.") + "</li>" : "") + "<li>" +
       L("لا يعطي نصيحة لحالة بعينها. في الطوارئ اتصل على 911.", "He gives no advice on individual cases. In an emergency call 911.") + "</li></ul></details>" +
-      (A.previewOn || A.review ? '<details class="ohow orev"><summary>' + L("للمراجعين: كل ما يقوله د. عمر", "For reviewers: everything Dr Omar says") + "</summary><p class=\"small\">" + L("هذه كل السطور التي يقولها بهذه اللغة، كل سطر باسمه. سطور النشرات منقولة كما هي. راجعها علمياً ولغوياً، ثم نزّل الملف لتسجيلها بصوت بشري أو بخدمة صوت (انظر tools/omar-voice.mjs).", "These are all the lines he says in this language, each with its name. Leaflet lines are taken as they stand. Review them for content and language, then download the file to record them with a human voice or a voice service (see tools/omar-voice.mjs).") + '</p><div class="row"><button class="btn line" type="button" data-act="o-lines">' + L("اعرض السطور", "Show the lines") + '</button>' + (A.framed ? "" : '<button class="btn line" type="button" data-act="o-dl">' + L("نزّل ملف السطور", "Download the lines file") + "</button>") + '<button class="btn line" type="button" data-act="o-skip">' + L("قدّم الوقت دقيقتين", "Move the clock two minutes on") + '</button></div><div id="o-lines"></div></details>' : "") + "</div></section>";
+      ((A.previewOn || A.review) && !A.full ? '<details class="ohow orev"><summary>' + L("للمراجعين: السطور المراجَعة التي يقولها د. عمر", "For reviewers: the reviewed lines Dr Omar says") + "</summary><p class=\"small\">" + L("هذه كل السطور المراجَعة التي يقولها بهذه اللغة، كل سطر باسمه. سطور النشرات منقولة كما هي. راجعها علمياً ولغوياً، ثم نزّل الملف لتسجيلها (انظر tools/omar-voice.mjs).", "These are all the reviewed lines he says in this language, each with its name. Leaflet lines are taken as they stand. Review them for content and language, then download the file to record them (see tools/omar-voice.mjs).") + "</p><p class=\"small\">" +
+        (live ? L("المحادثة الحيّة تُحسب على حساب الحملة لدى ElevenLabs: كل دقيقة صوت وكل رد مكتوب. تُفتح وتُغلق من ملف الإعدادات (live.on)، وتعليمات د. عمر في kb/dr-omar-instructions.md.", "The live conversation is charged to the campaign's ElevenLabs account: every voice minute and every written reply. It is switched on and off in the settings file (live.on), and Dr Omar's instructions are in kb/dr-omar-instructions.md.") : L("المحادثة الحيّة مغلقة في ملف الإعدادات (live.on).", "The live conversation is switched off in the settings file (live.on).")) +
+        '</p><div class="row"><button class="btn line" type="button" data-act="o-lines">' + L("اعرض السطور", "Show the lines") + '</button>' + (A.framed ? "" : '<button class="btn line" type="button" data-act="o-dl">' + L("نزّل ملف السطور", "Download the lines file") + "</button>") + '<button class="btn line" type="button" data-act="o-skip">' + L("قدّم الوقت دقيقتين", "Move the clock two minutes on") + '</button></div><div id="o-lines"></div></details>' : "") + "</div></section>";
   };
   DW.after.omar = function () {
-    loadClips(); paint(false);
-    var f = qs("#o-form"); if (f) f.addEventListener("submit", function (e) { e.preventDefault(); unlock(); submit(qs("#o-q").value); });
+    loadClips(); paint(false); Live.preload();
+    var f = qs("#o-form"), top = qs("#top"); if (f) f.addEventListener("submit", function (e) { e.preventDefault(); unlock(); submit(qs("#o-q").value); });
+    try { document.documentElement.style.setProperty("--head", (top ? top.offsetHeight : 0) + "px"); } catch (e) {}
     qsa(".ofig img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
     if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () {};
-    if (!SR) status(L("متصفحك لا يدعم التعرّف على الصوت. اكتب سؤالك، أو افتح الموقع في كروم أو سفاري.", "Your browser has no speech recognition. Type your question, or open the site in Chrome or Safari."));
     clearInterval(ticker); ticker = setInterval(tick, 1000);
     if (asked < 1 && !sess.ended) setTimeout(function () { if (A.route() === "omar" && state === "idle") gesture("wave", 2300); }, 500);
     /* arriving from a leaflet: #omar?v=flu opens the conversation on that vaccine */
@@ -992,26 +1182,26 @@
     if (v0 && !sess.ended) {
       try { window.history.replaceState(null, "", location.pathname + location.search + "#omar"); } catch (e) {}
       var q0 = A.lang() === "ar" ? "احكيلي عن " + nm(v0) : "Tell me about the " + nm(v0);
-      if (A.isOpen(v0.id)) { status(""); setState("thinking"); setTimeout(function () { respond(q0, DW.omarBuild(v0.id, "what", ctx)); }, 260); }
-      else submit(q0);
+      if (A.isOpen(v0.id)) { status(""); setState("thinking"); setTimeout(function () { respond(q0, DW.omarBuild(v0.id, "what", ctx)); }, 90); }
+      else submit(q0, true);
     }
   };
+  DW.acts["o-talk"] = function () {
+    unlock();
+    if (call.on || call.starting) { liveOff(); status(L("انتهت المكالمة. يمكنك أن تكتب سؤالك، أو تأخذ خلاصتك.", "The call has ended. You can type a question, or take your summary.")); paint(false); A.send("omar-live", { k: "hang" }); }
+    else talkStart();
+  };
+  DW.acts["o-micmute"] = function () { if (!call.on) return; call.mic = !call.mic; Live.muteMic(!call.mic); controls(); status(call.mic ? L("أسمعك…", "Listening…") : L("ميكروفونك مغلق. اكتب، أو افتح الميكروفون.", "Your microphone is off. Type, or unmute it.")); };
+  DW.acts["o-lang"] = function (el) { if (el.getAttribute("data-l") === A.lang()) return; liveOff(); DW.acts.lang(); };
+  /* A question button. In a live conversation it is put to him. Otherwise its reviewed answer is shown at once. */
   DW.acts["o-chip"] = function (el) {
     unlock(); if (sess.ended) return;
-    var v = el.getAttribute("data-v"), i = el.getAttribute("data-i"), t = el.textContent;
-    if (i === "more" || (v && A.isOpen(v))) { status(""); stopSpeak(); setState("thinking"); var a = DW.omarBuild(v, i || "what", ctx); setTimeout(function () { respond(t, a); }, 260); }
-    else submit(t);
+    var v = el.getAttribute("data-v"), i = el.getAttribute("data-i"), t = el.textContent, a;
+    if (call.on) { submit(t); return; }
+    if (i === "more" || (v && A.isOpen(v))) { status(""); stopSpeak(); setState("thinking"); a = DW.omarBuild(v, i || "what", ctx); setTimeout(function () { respond(t, a); }, 90); }
+    else submit(t, true);
   };
   DW.acts["o-end"] = function () { unlock(); if (asked >= 1) closeTalk("asked"); };
-  /* A tap on the other face: that character takes the conversation. */
-  function sarahChips() { var two = season2(), out = []; two.forEach(function (v) { out.push({ t: T(O.starters[1]) + " (" + dn(v) + ")", v: v.id, i: "dose" }); }); if (two[0]) { out.push({ t: T(O.starters[2]), v: two[0].id, i: "where" }); out.push({ t: T(O.starters[4]), v: two[0].id, i: "after" }); } return out; }
-  DW.acts["o-who"] = function (el) {
-    unlock(); var who = el.getAttribute("data-who") === "sarah" ? "sarah" : "omar", first, a;
-    if (sess.ended || who === onStage || busy()) return;
-    ctx.met = ctx.met || {}; first = !ctx.met[who]; ctx.met[who] = 1;
-    a = who === "sarah" ? ans({ id: "sarah.tap", intent: "greet", ok: true, by: "sarah", parts: (first ? [sp("sarahHello")] : []).concat([sp("sarahTap")]), chips: sarahChips() }) : DW.omarHello(true);
-    a = present(a, ctx); talk.push({ a: a }); stageBy(who); paint(true); speak(a);
-  };
   DW.acts["o-new"] = function () { unlock(); newTalk(); };
   DW.acts["o-skip"] = function () { DW.omarSkip(120000); };
   DW.acts["o-about"] = function (el) { DW.omarAbout = el.getAttribute("data-v") || ""; };
@@ -1023,13 +1213,17 @@
   DW.acts["o-dl"] = function () {
     try { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ lang: A.lang(), lines: DW.omarLines() }, null, 1)], { type: "application/json" })); a.download = "lines-" + A.lang() + ".json"; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
   };
-  DW.acts["o-replay"] = function (el) { unlock(); var m = talk[+el.getAttribute("data-i")]; if (m && m.a) { var was = muted; muted = false; speak(m.a); muted = was; } };
-  DW.acts["o-mute"] = function (el) { muted = !muted; store.set("dw-omar-mute", muted); if (muted) stopSpeak(); el.setAttribute("aria-pressed", !muted); el.textContent = muted ? L("الصوت مغلق", "Sound off") : L("الصوت يعمل", "Sound on"); };
-  DW.acts["o-me"] = function (el) { var id = el.getAttribute("data-id"); ctx.me = ctx.me || {}; ctx.me[id] = !ctx.me[id]; el.setAttribute("aria-pressed", !!ctx.me[id]); };
+  DW.acts["o-replay"] = function (el) { unlock(); var m = talk[+el.getAttribute("data-i")]; if (m && m.a) speak(m.a, true); };
+  DW.acts["o-mute"] = function () { muted = !muted; store.set("dw-omar-mute", muted); if (muted) stopSpeak(); Live.sound(!muted); controls(); };
+  DW.acts["o-me"] = function (el) {
+    var id = el.getAttribute("data-id"), m; ctx.me = ctx.me || {}; ctx.me[id] = !ctx.me[id]; el.setAttribute("aria-pressed", !!ctx.me[id]);
+    m = (O.me || []).filter(function (y) { return y.id === id; })[0];
+    if (m && call.on) Live.tell("On the page the person " + (ctx.me[id] ? "marked" : "unmarked") + ": " + m.label.en + ".");
+  };
 
-  /* Listening. The browser may offer several readings of what was said: he takes the one he can answer best.
-     Jordanian Arabic first, then the Arabic the device does have. */
-  function tongues() { var lang = A.lang(), first = (CO.listen || {})[lang], list = lang === "ar" ? ["ar-JO", "ar-SA", "ar-EG", "ar"] : ["en-GB", "en-US", "en"]; if (first) { list = list.filter(function (x) { return x !== first; }); list.unshift(first); } return list; }
+  /* Dictation, for browsers and sites without the live voice: the browser turns speech into text, and the text is asked as if typed.
+     The browser may offer several readings of what was said: he takes the one he can answer best. Jordanian Arabic first, then the Arabic the device does have. */
+  function tongues() { var lang = A.lang(), first = (CO.listen || {})[lang], list = lang === "ar" ? ["ar-JO", "ar-SA", "ar-EG", "ar"] : ["en-US", "en-GB", "en"]; if (first) { list = list.filter(function (x) { return x !== first; }); list.unshift(first); } return list; }
   function bestOf(alts) {
     var top = alts[0] || "", score = -1;
     alts.forEach(function (t) {
@@ -1069,5 +1263,5 @@
     if (A.framed) { status(L("الميكروفون لا يعمل داخل صفحة معاينة مضمّنة. افتح الموقع على عنوانه المباشر لتسأل بصوتك، أو اكتب سؤالك هنا.", "The microphone does not work inside an embedded preview. Open the site at its own address to ask by voice, or type your question here.")); var fi = qs("#o-q"); if (fi) fi.focus(); return; }
     stopSpeak(); listen(false);
   };
-  DW.omarState = function () { return { talk: talk, ctx: ctx, asked: asked, sess: sess, state: state }; };
+  DW.omarState = function () { return { talk: talk, ctx: ctx, asked: asked, sess: sess, state: state, call: call }; };
 })();
