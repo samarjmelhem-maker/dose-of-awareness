@@ -19,16 +19,16 @@ Disease: Seasonal influenza. Season: A safe winter, opens on 27 December 2026.
 ### In plain words
 A viral infection that is not a bad cold. It can lead to pneumonia or a stay in hospital.
 
-### What the disease is (Dr Omar answers this)
+### What the disease is
 Flu is not a bad cold. It is a viral infection that can end in pneumonia or a hospital bed, especially for older adults, people with chronic conditions, pregnant women and young children. The viruses change from season to season, which is why the vaccine is updated every year.
 Sources: WHO 2025, WHO 2022, Jordan FDA and Pharmacists Association 2026
 
-### Numbers (Dr Omar answers this)
+### Numbers
 - 290,000 to 650,000 respiratory deaths worldwide every year from influenza. Source: WHO 2025
 - 10.4% of adults with chronic disease in Jordan were vaccinated in the 2022/23 season. Source: Abu-Helalah et al. 2025
 - 8.04 JOD official pharmacy price of the trivalent vaccine this season. Source: Jordan FDA and Pharmacists Association 2026
 
-### Who needs the vaccine (Dr Omar answers this)
+### Who needs the vaccine
 - People with chronic conditions: diabetes, asthma, heart, lung and kidney disease
 - People with cancer, weakened immunity or thalassaemia
 - Pregnant women at any stage of pregnancy
@@ -38,21 +38,21 @@ Sources: WHO 2025, WHO 2022, Jordan FDA and Pharmacists Association 2026
 - The US CDC recommends a yearly dose for everyone aged 6 months and over
 Sources: WHO 2022, Jordan FDA and Pharmacists Association 2026, CDC 2026
 
-### Doses and timing (Dr Sarah answers this)
+### Doses and timing
 - One dose every year for adults.
 - The best time is October and November, before the season peaks. If you missed it, vaccination during winter still helps.
 - Protection builds about two weeks after the dose.
 - Young children vaccinated for the first time may need two doses four weeks apart. Ask the paediatrician.
 Sources: WHO 2022
 
-### Where to find it in Jordan and what it costs (Dr Sarah answers this)
+### Where to find it in Jordan and what it costs
 - Available in private pharmacies. The price set by the Jordan Food and Drug Administration for 2026/27 is 8.04 JOD for the trivalent and 9.48 JOD for the quadrivalent vaccine.
 - The Ministry of Health supplies a limited quantity to health centres for priority groups. Ask your health centre.
 - Since August 2020 the Ministry of Health has allowed trained pharmacists to give it in community pharmacies.
 - It is outside the national immunisation programme, and most health insurance does not cover it.
 Sources: Jordan FDA and Pharmacists Association 2026, Alnahar et al. 2022, Peer-reviewed study 2023
 
-### Safety and what follows a dose (Dr Sarah answers this)
+### Safety and what follows a dose
 - The injected vaccine contains inactivated viruses, so it cannot cause flu.
 - Common effects: a sore arm, a mild fever or tiredness for a day or two.
 - It is safe at every stage of pregnancy and protects the newborn in the first months of life.
@@ -62,7 +62,7 @@ Sources: WHO 2022
 ### The step to recommend
 Ask your pharmacist about the flu vaccine this week.
 
-### Rumours and facts: Flu vaccine (Dr Omar answers this)
+### Rumours and facts: Flu vaccine
 - Rumour: The flu vaccine gives you flu.
   Fact: The injection contains inactivated viruses that cannot cause infection. A sore arm or a mild fever for a day or two is a sign that your immune system is responding, and winter colds can coincide with the dose.
   Source: WHO 2022
@@ -91,37 +91,37 @@ Disease: Human papillomavirus (HPV). Season: Two vaccines that prevent cancer, o
 ### In plain words
 A common virus that most people do not feel. Some types cause cervical cancer years later.
 
-### What the disease is (Dr Omar answers this)
+### What the disease is
 HPV is very common and spreads through sexual contact, and most people who catch it feel nothing. The body usually clears it, but when certain types persist for years they cause cervical cancer and several other cancers. The vaccine prevents the infection before it happens.
 Sources: WHO 2022, WHO, ICO/IARC 2023
 
-### Numbers (Dr Omar answers this)
+### Numbers
 - 660,000 new cervical cancers worldwide in 2022, and 350,000 deaths. Source: WHO
 - 115 women or so are diagnosed with cervical cancer in Jordan each year, with 71 deaths. Source: ICO/IARC 2023
 - 88% lower risk of invasive cervical cancer in women vaccinated before 17, in a Swedish national study. Source: Lei et al. 2020
 
-### Who needs the vaccine (Dr Omar answers this)
+### Who needs the vaccine
 - Girls aged 9 to 14: the WHO priority group, because protection comes before any exposure to the virus
 - Girls and young women up to 26 who have not been vaccinated
 - Boys too, since the virus also causes cancers in men
 - Ages 27 to 45: a decision to make with your doctor
 Sources: WHO 2022, CDC 2026
 
-### Doses and timing (Dr Sarah answers this)
+### Doses and timing
 - WHO (2022): one or two doses for ages 9 to 20, and two doses six months apart for women over 21.
 - CDC schedule: two doses when started before age 15, three doses when started later.
 - People with weakened immunity need at least two doses, ideally three.
 - Your doctor will set the right schedule.
 Sources: WHO 2022, CDC 2026
 
-### Where to find it in Jordan and what it costs (Dr Sarah answers this)
+### Where to find it in Jordan and what it costs
 - Not yet part of the national immunisation programme.
 - Available in the private sector. Ask your doctor or pharmacist about availability and price.
 - Jordan has no national cervical screening programme, which makes prevention by vaccination more important.
 - The vaccine does not replace the regular cervical screening your doctor advises.
 Sources: Peer-reviewed study 2025, ICO/IARC 2023
 
-### Safety and what follows a dose (Dr Sarah answers this)
+### Safety and what follows a dose
 - It contains no live virus and no viral DNA, so it cannot cause infection or cancer.
 - WHO's vaccine safety committee has reviewed the data repeatedly after hundreds of millions of doses and considers it extremely safe.
 - Common effects: a sore arm, headache or brief dizziness. Sitting for 15 minutes after the dose is advised.
@@ -131,7 +131,7 @@ Sources: WHO 2022, WHO
 ### The step to recommend
 Ask your doctor about the HPV vaccine for your daughter.
 
-### Rumours and facts: HPV vaccine (Dr Omar answers this)
+### Rumours and facts: HPV vaccine
 - Rumour: The HPV vaccine is only for married women.
   Fact: The opposite is true. The vaccine prevents infection and does not treat it, so it helps most before any exposure to the virus. That is why WHO recommends it for girls aged 9 to 14.
   Source: WHO 2022
@@ -156,35 +156,35 @@ Disease: Measles. Season: From the first birthday to school, opens on 1 July 202
 ### In plain words
 A very contagious illness whose virus stays in the air of a room. It can cause pneumonia or inflammation of the brain.
 
-### What the disease is (Dr Omar answers this)
+### What the disease is
 Measles is among the most contagious diseases known: one patient can infect 9 of every 10 unprotected people nearby, and the virus stays in the air of a room for up to two hours. It can cause pneumonia or inflammation of the brain, and most deaths are in children under five.
 Sources: WHO 2025, WHO and UNICEF 2023, UNICEF Jordan 2023
 
-### Numbers (Dr Omar answers this)
+### Numbers
 - 95,000 measles deaths worldwide in 2024, mostly children under five. Source: WHO 2025
 - 163 cases recorded in 7 Jordanian governorates in 2023 after vaccine coverage fell. Source: WHO and UNICEF 2023
 - 97% effectiveness of two doses in preventing measles. Source: CDC
 
-### Who needs the vaccine (Dr Omar answers this)
+### Who needs the vaccine
 - All children, following the national programme
 - Children who missed a dose: the series is completed at any time, without repeating earlier doses
 - Adults who never had measles and have no record of two doses, especially university students, health workers and travellers
 - Women before pregnancy: the vaccine also protects against rubella, which causes birth defects
 Sources: Jordan Ministry of Health schedule 2019, CDC 2026
 
-### Doses and timing (Dr Sarah answers this)
+### Doses and timing
 - Jordan's national programme: measles vaccine at 9 months, then MMR at 12 and 18 months. Check your child's card or the health centre to confirm.
 - Unprotected adults: one or two doses depending on the case. University students, health workers and travellers: two doses at least four weeks apart.
 - Outbreaks stop when 95% of children receive both doses.
 Sources: Jordan Ministry of Health schedule 2019, CDC 2026, WHO and UNICEF 2023
 
-### Where to find it in Jordan and what it costs (Dr Sarah answers this)
+### Where to find it in Jordan and what it costs
 - Free at Ministry of Health centres and maternal and child health centres for every child in Jordan, whatever their nationality.
 - In 2023 UNICEF estimated that about 112,000 children under five had missed routine doses, and the Ministry ran a national measles-rubella campaign.
 - WHO and UNICEF confirmed that the vaccine used in the campaign is safe and effective.
 Sources: UNICEF Jordan, UNICEF Jordan 2023, WHO and UNICEF 2023
 
-### Safety and what follows a dose (Dr Sarah answers this)
+### Safety and what follows a dose
 - It has been in use for more than 50 years.
 - Common effects: a fever or mild rash 7 to 12 days after the dose, which pass on their own.
 - A Danish study that followed 657,461 children found no link between MMR and autism.
@@ -194,7 +194,7 @@ Sources: Hviid et al. 2019, CDC 2026
 ### The step to recommend
 Open your child's vaccination card tonight and check the doses.
 
-### Rumours and facts: Measles vaccine (MMR) (Dr Omar answers this)
+### Rumours and facts: Measles vaccine (MMR)
 - Rumour: The MMR vaccine causes autism.
   Fact: A Danish study that followed 657,461 children found no increase in autism among the vaccinated. The 1998 paper that launched the claim was retracted after its data were shown to be manipulated, and its author was struck off the medical register.
   Source: Hviid et al. 2019
@@ -219,16 +219,16 @@ Disease: Hepatitis B. Season: Two vaccines that prevent cancer, opens on 1 Octob
 ### In plain words
 A virus that attacks the liver and spreads through blood and body fluids. It can stay silent for years, then cause cirrhosis or liver cancer.
 
-### What the disease is (Dr Omar answers this)
+### What the disease is
 A virus that attacks the liver and spreads through blood and body fluids: from mother to newborn, through contaminated sharp instruments, and through sexual contact. It can stay in the body for years without symptoms and then surface as cirrhosis or liver cancer. It does not spread through handshakes or shared food.
 Sources: WHO 2025, Abu-Dayyeh et al. 2025, CDC 2026
 
-### Numbers (Dr Omar answers this)
+### Numbers
 - 254 million people live with chronic hepatitis B worldwide, with 1.1 million deaths a year. Source: WHO 2025
 - 1995 the year the vaccine entered the national programme. People born earlier were mostly not vaccinated as infants. Source: Abu-Dayyeh et al. 2025
 - 20 times lower: infection in generations born after the vaccine arrived, in an analysis of more than 40,000 tests in Jordan. Source: Abu-Dayyeh et al. 2025
 
-### Who needs the vaccine (Dr Omar answers this)
+### Who needs the vaccine
 - All infants, through the national programme
 - Adults born before 1995 who were never vaccinated
 - Students of health professions and health workers
@@ -236,21 +236,21 @@ Sources: WHO 2025, Abu-Dayyeh et al. 2025, CDC 2026
 - The CDC recommends vaccination for all adults aged 19 to 59
 Sources: WHO 2025, CDC 2026
 
-### Doses and timing (Dr Sarah answers this)
+### Doses and timing
 - Three doses for adults: today, after one month, and after six months.
 - Infants in Jordan receive it within the combined vaccine at 2, 3 and 4 months.
 - People who completed three doses do not normally need a booster.
 - Late for a dose? Continue from where you stopped. There is no need to start again.
 Sources: CDC 2026, Jordan Ministry of Health schedule 2019, WHO 2025
 
-### Where to find it in Jordan and what it costs (Dr Sarah answers this)
+### Where to find it in Jordan and what it costs
 - Free for infants at Ministry of Health centres.
 - For adults: ask your health centre, doctor or pharmacist about availability and price.
 - A simple blood test detects infection, and an antibody test shows whether you are protected.
 - The vaccine does not help someone already infected, so your doctor may advise a test first.
 Sources: UNICEF Jordan, WHO 2025
 
-### Safety and what follows a dose (Dr Sarah answers this)
+### Safety and what follows a dose
 - It gives close to 100% protection, according to WHO.
 - Protection lasts at least 20 years and is probably lifelong.
 - It has been in use since the 1980s.
@@ -260,7 +260,7 @@ Sources: WHO 2025
 ### The step to recommend
 Born before 1995? Ask about a test and the vaccine.
 
-### Rumours and facts: Hepatitis B vaccine (Dr Omar answers this)
+### Rumours and facts: Hepatitis B vaccine
 - Rumour: I have no symptoms, so my liver is fine.
   Fact: Chronic hepatitis B can stay silent for many years, and most people living with it worldwide do not know. A simple blood test settles it.
   Source: WHO 2025
@@ -285,36 +285,36 @@ Disease: Pneumococcal disease. Season: A safe winter, opens on 27 December 2026.
 ### In plain words
 A bacterium that causes pneumonia, meningitis and ear infection. It is hardest on children under two and older adults.
 
-### What the disease is (Dr Omar answers this)
+### What the disease is
 Pneumococcus is a bacterium that causes pneumonia, meningitis, bloodstream infection and middle ear infection. It hits children under two, older adults and people with chronic conditions hardest.
 Sources: UNICEF, Jordan Ministry of Health 2025, Jordan Ministry of Health 2026
 
-### Numbers (Dr Omar answers this)
+### Numbers
 - Over 700,000 children under five die of pneumonia every year, and pneumococcus is a leading cause. Source: UNICEF
 - 20 September 2025 the date PCV13 entered Jordan's national programme, free of charge. Source: Jordan Ministry of Health 2025
 - 2, 4, 12 ages in months for the three doses, for children born from 1 January 2025. Source: Jordan Ministry of Health 2025
 
-### Who needs the vaccine (Dr Omar answers this)
+### Who needs the vaccine
 - Every child born on or after 1 January 2025: through the national programme
 - Older children not covered by the programme: ask the paediatrician about catch-up vaccination
 - Older adults: the CDC recommends it from age 50, and many countries start at 65
 - Adults with diabetes, chronic heart, lung or kidney disease or weakened immunity, and smokers
 Sources: Jordan Ministry of Health 2025, CDC 2026
 
-### Doses and timing (Dr Sarah answers this)
+### Doses and timing
 - Infants: one dose at 2 months, one at 4 months, and a booster at 12 months.
 - Adults: a single dose of conjugate vaccine in most cases. Your doctor will choose the right product.
 - It can be given at the same visit as the flu vaccine.
 Sources: Jordan Ministry of Health 2025, CDC 2026
 
-### Where to find it in Jordan and what it costs (Dr Sarah answers this)
+### Where to find it in Jordan and what it costs
 - Free at Ministry of Health centres for children born from 1 January 2025.
 - Given in the same session as the other programme vaccines.
 - For adults: not covered by the national programme. Ask your doctor or pharmacist about availability and price.
 - In April 2026 the varicella vaccine was added as well, the fourteenth vaccine in the programme.
 Sources: Jordan Ministry of Health 2025, Jordan Ministry of Health 2026
 
-### Safety and what follows a dose (Dr Sarah answers this)
+### Safety and what follows a dose
 - Conjugate vaccines have been given to infants worldwide since 2000, and more than 160 countries include them in their programmes.
 - Common effects: redness or soreness at the injection site, a mild fever, sleepiness or reduced appetite for a day or two.
 - Giving more than one vaccine at a single visit has been studied and is safe.
@@ -324,7 +324,7 @@ Sources: Johns Hopkins 2024, Jordan Ministry of Health 2025
 ### The step to recommend
 Child born in 2025 or later? Check the pneumococcal doses.
 
-### Rumours and facts: Pneumococcal vaccine (Dr Omar answers this)
+### Rumours and facts: Pneumococcal vaccine
 - Rumour: Too many vaccines overload a baby's immunity.
   Fact: A baby's immune system meets thousands of germs in air and food every day. All the vaccine components together are a tiny fraction of that, and the schedule is designed for more than one vaccine per visit.
   Source: Jordan Ministry of Health 2025
@@ -352,37 +352,37 @@ Disease: Meningococcal disease. Season: Safe travel, safe summer, opens on 1 Apr
 ### In plain words
 A bacterial infection that develops within hours: high fever, severe headache and a stiff neck. It spreads through droplets, and the risk rises in crowds such as Hajj and Umrah.
 
-### What the disease is (Dr Omar answers this)
+### What the disease is
 Bacterial meningitis develops within hours: high fever, severe headache and a stiff neck. It spreads through droplets and close contact, so the risk rises in mass gatherings such as Hajj and Umrah. A traveller can also return carrying the bacteria without symptoms and pass them to the family.
 Sources: WHO 2025, Saudi Ministry of Health 2026, NaTHNaC
 
-### Numbers (Dr Omar answers this)
+### Numbers
 - 1 in 6 people with bacterial meningitis die, and 1 in 5 have severe complications. Source: WHO 2025
 - 10 days the minimum time between vaccination and arrival in Saudi Arabia under its health requirements. Source: Saudi Ministry of Health 2026
 - 54% of international Umrah pilgrims met the vaccine requirement in early 2025. Source: WHO 2025
 
-### Who needs the vaccine (Dr Omar answers this)
+### Who needs the vaccine
 - Everyone aged one year or over travelling for Hajj or Umrah: an entry requirement
 - Seasonal workers in the Hajj areas
 - People without a spleen or with certain immune deficiencies: on a doctor's advice
 - Travellers to countries of the African meningitis belt
 Sources: Saudi Ministry of Health 2026, NaTHNaC, CDC 2026
 
-### Doses and timing (Dr Sarah answers this)
+### Doses and timing
 - One dose of the quadrivalent conjugate vaccine.
 - At least ten days before arrival.
 - The certificate is valid for 5 years for the conjugate vaccine.
 - Travelling every year? Check the date of your last dose before each trip.
 Sources: Saudi Ministry of Health 2026
 
-### Where to find it in Jordan and what it costs (Dr Sarah answers this)
+### Where to find it in Jordan and what it costs
 - Ministry of Health centres give it to Hajj and Umrah pilgrims. In May 2026 the Ministry said it provides the vaccine free and that centres ask for proof of travel such as a visa or a flight booking.
 - A paper vaccination certificate is issued. Keep it with your passport.
 - The Ministry gives between 10,000 and 12,000 doses a year.
 - Health authorities also advise pilgrims to have the seasonal flu vaccine.
 Sources: Jordan Ministry of Health 2026, Saudi Ministry of Health 2026
 
-### Safety and what follows a dose (Dr Sarah answers this)
+### Safety and what follows a dose
 - Common effects: a sore arm, headache or mild tiredness for a day or two.
 - Tell the provider if you are pregnant or have ever had a severe allergic reaction to a vaccine.
 - The vaccine protects against four groups of the bacteria (A, C, W and Y) and does not replace hygiene and not sharing personal items.
@@ -391,7 +391,7 @@ Sources: WHO 2025, Jordan Ministry of Health 2026
 ### The step to recommend
 Booked Umrah? Work out your vaccination deadline.
 
-### Rumours and facts: Meningococcal ACWY vaccine (Dr Omar answers this)
+### Rumours and facts: Meningococcal ACWY vaccine
 - Rumour: I had the Hajj vaccine once and it covers me for life.
   Fact: Protection fades over the years. Saudi requirements accept the conjugate vaccine if it was given within the last 5 years. Check the date on your certificate before every trip.
   Source: Saudi Ministry of Health 2026
@@ -409,7 +409,7 @@ Booked Umrah? Work out your vaccination deadline.
 - Saudi Arabia requires the meningitis vaccine at least ten days before arrival. Source: Saudi Ministry of Health 2026
 - Jordanian Ministry of Health centres give the meningitis vaccine to Hajj and Umrah pilgrims. Source: Jordan Ministry of Health 2026
 
-## General rumours about vaccines (Dr Omar answers this)
+## General rumours about vaccines
 
 - Rumour: Natural immunity is better than vaccine immunity.
   Fact: Immunity after illness has a price: measles can inflame the brain, and hepatitis B can end in cancer. A vaccine trains immunity without the disease.
@@ -444,7 +444,7 @@ Booked Umrah? Work out your vaccination deadline.
 - PCV13: the pneumococcal conjugate vaccine that protects against 13 types of the bacterium. Source: Jordan Ministry of Health 2025, Johns Hopkins 2024
 - National immunisation programme: the schedule of vaccines that the Ministry of Health gives children free of charge at health centres. Source: UNICEF Jordan, Jordan Ministry of Health schedule 2019
 
-## Fasting (Dr Sarah answers this)
+## Fasting
 
 In 2021 Jordan's General Iftaa Department ruled that the injected COVID-19 vaccine does not break the Ramadan fast, and the campaign's vaccines are also given by injection. If you prefer, you can have the vaccine after iftar, since pharmacies open in the evening. For the religious question in your own case, the Iftaa Department is the reference. Source: General Iftaa Department, reported by The Jordan Times 2021
 
