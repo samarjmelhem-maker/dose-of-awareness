@@ -1138,7 +1138,7 @@
   }
 
   DW.pages.omar = function () {
-    var two = season2(), cs = A.currentSeason(), me = ctx.me || {}, live = Live.allowed(), voiceOK = Live.canVoice();
+    var two = season2(), cs = A.currentSeason(), me = ctx.me || {}, voiceOK = Live.canVoice(), live = voiceOK || Live.canChat(), boxed = Live.allowed() && A.framed;
     if (talkLang !== A.lang()) { liveOff(); Live.reset(); fresh(); keep(""); talkLang = A.lang(); }
     if (!talk.length) talk.push({ a: DW.omarHello(false) });
     return '<section class="opage"><div class="wrap"><div class="ostage" id="o-stage" data-state="idle" data-call="off"><div class="oface">' + DW.omarFigure("p") + '<span class="oair">' + L("مباشر", "Live") + "</span></div>" +
@@ -1146,6 +1146,7 @@
       (live ? L("تحدّث معه بصوتك أو اكتب له، بالعربية أو بالإنجليزية. يجيبك بكلامه من محتوى الحملة الذي راجعه أعضاء هيئة التدريس، وكلامه يظهر مكتوباً وهو يتكلم. معلوماته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "Talk with him or type to him, in Arabic or in English. He answers in his own words from the campaign content that faculty reviewed, and his words appear in writing as he speaks. His information is for awareness and does not replace advice from your doctor or pharmacist.") :
         L("اكتب له سؤالك أو اختر من الأسئلة. يجيبك من نشرات الحملة التي يراجعها أعضاء هيئة التدريس، ومصدر كل معلومة مكتوب تحتها. معلوماته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "Type your question or pick one below. He answers from the campaign leaflets, which faculty review, and the source of every fact is written beneath it. His information is for awareness and does not replace advice from your doctor or pharmacist.")) + "</p>" +
       '<div class="row ocall"><button class="btn big otalk" type="button" data-act="o-talk" id="o-talk"' + (voiceOK && !sess.ended ? "" : " hidden") + ">" + icon("omar") + "<span>" + L("تحدّث مع د. عمر", "Talk with Dr Omar") + '</span></button><button class="chip" type="button" data-act="o-micmute" id="o-micmute" aria-pressed="false" hidden></button><button class="chip" type="button" data-act="o-mute" id="o-mute" aria-pressed="' + (!muted) + '" hidden></button><button class="chip end" type="button" data-act="o-end" id="o-end"' + (sess.ended || asked < 1 ? " hidden" : "") + ">" + L("أنهِ المحادثة وخذ خلاصتك", "End and take your summary") + "</button></div>" +
+      (boxed ? '<p class="small onew"><a class="btn line" href="omar.html?lang=' + A.lang() + '" target="_blank" rel="noopener">' + icon("omar") + L("افتح د. عمر في صفحة مستقلة لتتحدث معه بصوتك", "Open Dr Omar on his own page to talk with him") + "</a></p>" : "") +
       '<div class="row olang" role="group" aria-label="' + L("لغة المحادثة", "Language of the conversation") + '"><span class="small">' + L("يتكلم د. عمر:", "Dr Omar speaks:") + '</span><button class="chip" type="button" data-act="o-lang" data-l="ar" lang="ar" aria-pressed="' + (A.lang() === "ar") + '">العربية</button><button class="chip" type="button" data-act="o-lang" data-l="en" lang="en" dir="ltr" aria-pressed="' + (A.lang() === "en") + '">English (US)</button></div>' +
       (cs ? '<div class="row oseason"><span class="small">' + L("موسم ", "Season: ") + "<b>" + T(cs.s.name) + "</b></span>" + two.map(function (v) { return '<a class="sticker" style="--bg:' + v.bg + '" href="' + link(v.id) + '">' + A.nameHTML(T(v.name)) + "</a>"; }).join("") + "</div>" : "") +
       '<div class="osess" id="o-sess"></div></div></div>' +
@@ -1168,10 +1169,13 @@
         (live ? L("المحادثة الحيّة تُحسب على حساب الحملة لدى ElevenLabs: كل دقيقة صوت وكل رد مكتوب. تُفتح وتُغلق من ملف الإعدادات (live.on)، وتعليمات د. عمر في kb/dr-omar-instructions.md.", "The live conversation is charged to the campaign's ElevenLabs account: every voice minute and every written reply. It is switched on and off in the settings file (live.on), and Dr Omar's instructions are in kb/dr-omar-instructions.md.") : L("المحادثة الحيّة مغلقة في ملف الإعدادات (live.on).", "The live conversation is switched off in the settings file (live.on).")) +
         '</p><div class="row"><button class="btn line" type="button" data-act="o-lines">' + L("اعرض السطور", "Show the lines") + '</button>' + (A.framed ? "" : '<button class="btn line" type="button" data-act="o-dl">' + L("نزّل ملف السطور", "Download the lines file") + "</button>") + '<button class="btn line" type="button" data-act="o-skip">' + L("قدّم الوقت دقيقتين", "Move the clock two minutes on") + '</button></div><div id="o-lines"></div></details>' : "") + "</div></section>";
   };
+  /* The subtitles sit just under the site's header, whatever its height. */
+  function headRoom() { var top = qs("#top"); try { document.documentElement.style.setProperty("--head", (top ? top.offsetHeight : 0) + "px"); } catch (e) {} }
+  window.addEventListener("resize", function () { if (A.route() === "omar") headRoom(); });
   DW.after.omar = function () {
     loadClips(); paint(false); Live.preload();
-    var f = qs("#o-form"), top = qs("#top"); if (f) f.addEventListener("submit", function (e) { e.preventDefault(); unlock(); submit(qs("#o-q").value); });
-    try { document.documentElement.style.setProperty("--head", (top ? top.offsetHeight : 0) + "px"); } catch (e) {}
+    var f = qs("#o-form"); if (f) f.addEventListener("submit", function (e) { e.preventDefault(); unlock(); submit(qs("#o-q").value); });
+    headRoom(); if (call.on) { caption(""); setState(state); }
     qsa(".ofig img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
     if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () {};
     clearInterval(ticker); ticker = setInterval(tick, 1000);

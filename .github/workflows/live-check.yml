@@ -11,8 +11,6 @@ on:
       address:
         description: A published address to check, for example https://samarjmelhem-maker.github.io/dose-of-awareness/ (empty checks this copy of the files)
         default: ""
-  push:
-    branches: [dr-omar-live]
 
 permissions:
   contents: read
