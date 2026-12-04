@@ -154,6 +154,8 @@ Any page takes `?embed=1` to hide the header and footer and report its height to
 <iframe src="https://ADDRESS/index.html?embed=1" title="A Dose of Awareness" style="width:100%;border:0" height="900" allow="microphone; clipboard-write; web-share"></iframe>
 ```
 
+Inside a frame Dr Omar answers from the reviewed lines, and a button opens him on his own page for the live conversation. That button goes to `siteUrl`, or to `live.page` in `config.js` while `siteUrl` is still empty.
+
 ## Files
 
 - `index.html` and the other `.html` files: one small shell per page. Written by `tools/build-pages.mjs`.
