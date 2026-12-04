@@ -1,0 +1,54 @@
+# Checks the live conversation with Dr Omar from end to end, in a real browser on GitHub's side:
+# a written question and a short spoken conversation in English and in Arabic, then once more with the
+# security header that the university server will send. The report appears in the run's summary.
+# Each run holds a few short conversations with the voice service (under three minutes of voice in all).
+# To run: Actions, "Check the live conversation", Run workflow.
+name: Check the live conversation
+
+on:
+  workflow_dispatch:
+    inputs:
+      address:
+        description: A published address to check, for example https://samarjmelhem-maker.github.io/dose-of-awareness/ (empty checks this copy of the files)
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ADDRESS: ${{ inputs.address }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get the browser
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Written and spoken conversation, English and Arabic
+        id: plain
+        continue-on-error: true
+        run: |
+          if [ -n "$ADDRESS" ]; then node tools/live-check.mjs --url "$ADDRESS"; else node tools/live-check.mjs; fi
+      - name: The same in English, with the server's security header
+        id: header
+        if: env.ADDRESS == ''
+        continue-on-error: true
+        run: node tools/live-check.mjs --csp --lang en
+      - name: Keep the pictures and the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-check
+          path: /tmp/live-check
+          if-no-files-found: ignore
+      - name: Result
+        if: steps.plain.outcome == 'failure' || steps.header.outcome == 'failure'
+        run: |
+          echo "A step of the live check failed. The summary above says which one." >> "$GITHUB_STEP_SUMMARY"
+          exit 1

@@ -28,29 +28,54 @@ After launch these need the review code first: `?review=jo2027` opens every seas
 
 The Seasons page has buttons for the same views, for reviewers.
 
-## Dr Omar and Dr Sarah
+### The full website, for presenting
 
-Two drawn characters, labelled as virtual wherever they appear.
+One address opens every season at once, with a label that says so: https://samarjmelhem-maker.github.io/dose-of-awareness/dr-samar-melhem/
 
-- Dr Omar is the virtual awareness campaign officer. He answers on the disease, who needs the vaccine, rumours and the campaign.
-- Dr Sarah is the virtual Doctor of Pharmacy. She answers on the medicine itself: doses and timing, where to find a vaccine and its price, safety, what follows a dose, pregnancy and fasting.
-- A question goes to the right one by itself, with a spoken hand-over. The visitor can also tap a face.
-- They answer on the visitor's own device. Nothing typed or spoken is sent to the campaign.
-- Every medical line is taken from the leaflets (`data-vaccines.js`), the rumours list (`data-myths.js`) and the glossary (`data-omar.js`). A correction made there reaches them too.
-- The source of each fact is written under the answer and is not read aloud. "What is your source?" lists the full references.
-- Each vaccine is named in Arabic with its English name in brackets and one plain sentence on what it is.
+It is the page `dr-samar-melhem/`, written by the page builder. Anyone who opens it sees the whole site for that browser tab, in a blue band that reads "The full website: every season is open. Presented by Dr Samar J. Melhem". The button in the band returns to the seasonal campaign. Add `?lang=en` to open in English. The public address keeps to the seasons. Search engines are asked not to list the full view.
+
+## Dr Omar
+
+One drawn character, labelled as virtual and as AI wherever he appears: "Your virtual healthcare provider (AI)". He answers every question himself. There is no second character.
+
+He has three ways of answering, behind one page:
+
+1. A live voice conversation. The visitor presses "Talk with Dr Omar", agrees to a short notice, and speaks. Dr Omar hears, answers aloud in a natural voice, and his words are written out as he speaks (subtitles). Arabic, or American English.
+2. A live written reply. A typed question is answered in writing, in his own words.
+3. Reviewed lines kept on the device. The question buttons, the summary, danger signs, and every answer when the live service is off or cannot be reached. These are lines taken from the leaflets as they stand, and they cost nothing.
+
+The first two run on a voice service (ElevenLabs). Dr Omar answers there from the knowledge files in `kb/` and from nothing else. His instructions are kept in `kb/dr-omar-instructions.md`.
+
+- Nothing is sent to the service before the visitor agrees. Without agreement the page answers from the device.
+- Voice is not recorded. The written text of a live conversation is kept by the service for 30 days, then deleted.
+- Danger signs are answered at once from the device, whatever else is happening: call 911.
+- The source of each fact is written under the answer and is not read aloud.
 - A conversation lasts five to seven minutes (`omar.session` in `config.js`) and ends with a summary of what was asked.
-- Voice in: the browser's speech recognition in Jordanian Arabic or English. Voice out: recordings when they exist, otherwise the phone's own voice.
+- The live Dr Omar answers from every reviewed leaflet in the knowledge files, whichever season is open, and is told which season is open so that he starts from it. The reviewed lines on the device keep to the open seasons.
+
+### Switching the live conversation on and off
+
+`live` in `config.js`:
+
+- `on: true` every visitor may start a live conversation.
+- `on: "review"` only reviewers see it (with the review code, or while the preview ribbon is on).
+- `on: false` nobody sees it. Dr Omar answers from the device only, at no cost.
+
+What it costs: each minute of live voice and each written reply is charged to the campaign's ElevenLabs account. Daily limits are set on the service for each of the two assistants (voice and written), so a busy day cannot spend more than the limit. The voice library is kept inside this site (`assets/vendor/elevenlabs/`), so nothing is loaded from another address.
+
+`node tools/omar-kb.mjs` rewrites `kb/knowledge-ar.md` and `kb/knowledge-en.md` from the leaflets, the rumours and the glossary. Run it after a change to the content, then commit: the service reads the two files from this repository. Leaflets marked `pending` are left out.
+
+`.github/workflows/live-check.yml` is a button on GitHub ("Check the live conversation"). It opens the Dr Omar page in a browser on GitHub's side, holds a short written and a short spoken exchange in both languages, and reports what Dr Omar answered.
 
 ### The summary
 
-The summary travels as a short code in a link, so the site stores nothing about the visitor and asks for no phone number. The visitor can send it to WhatsApp, copy it, save it as a picture, print it, or show a QR code that opens WhatsApp on their own phone with the link ready. Set `whatsapp` in `config.js` to the centre's number to add "Ask the centre on WhatsApp".
+The summary travels as a short code in a link, so the site stores nothing about the visitor and asks for no phone number. The visitor can send it to WhatsApp, copy it, save it as a picture, print it, or show a QR code that opens WhatsApp on their own phone with the summary written. It is always made of reviewed leaflet lines, also after a live conversation.
 
-### Recording the voices
+### Recording the reviewed lines in his voice
 
-Every spoken line has a name. `node tools/omar-lines.mjs` writes the lists (`assets/omar/lines-ar.json`, `lines-en.json`). Recordings are made per line and per character, and a line whose text has changed falls back to the phone's voice until it is recorded again.
+Every reviewed line has a name. `node tools/omar-lines.mjs` writes the lists (`assets/omar/lines-ar.json`, `lines-en.json`). Once a line is recorded, the reviewed answers are played in Dr Omar's own voice at no cost per visitor. An answer with a line that has no current recording stays in writing. The phone's built-in voice is not used (`omar.deviceVoice` in `config.js` is false).
 
-On GitHub: add the secret `ELEVENLABS_API_KEY` (Settings, Secrets and variables, Actions), then run the workflow "Record the voices" from the Actions tab. It saves the sound files on a new branch and prints a link for merging them.
+On GitHub: add the secret `ELEVENLABS_API_KEY` (Settings, Secrets and variables, Actions), then run the workflow "Record the voices" from the Actions tab. It saves the sound files on a new branch and prints a link for merging them. The default voices are those of the live conversation.
 
 On a computer with Node.js 18 or later:
 
@@ -60,19 +85,11 @@ node tools/omar-voice.mjs --adopt
 node tools/omar-voice.mjs --dry
 ```
 
-The first records with ElevenLabs. The second calls no service: it lists recordings made by a person and saved under `assets/omar/<language>/` and `assets/sarah/<language>/`. The third only counts what would be recorded.
-
-### The live conversation
-
-`live` in `config.js` adds a box on the Dr Omar page with two links, one to each character as a voice agent on ElevenLabs. The agents answer in their own words, in Arabic or English, from the knowledge files in `kb/` only, and hand over to each other.
-
-- `on: "review"` shows the box to reviewers only. `on: true` shows it to every visitor. `on: false` hides it.
-- Each minute of live conversation is charged to the ElevenLabs account. Each agent has a daily limit set on ElevenLabs.
-- `node tools/omar-kb.mjs` rewrites `kb/knowledge-ar.md` and `kb/knowledge-en.md` from the leaflets, the rumours and the glossary. Run it after a change to the content, then commit. Leaflets marked `pending` are left out.
+The first records with ElevenLabs. The second calls no service: it lists recordings made by a person and saved under `assets/omar/<language>/`. The third only counts what would be recorded.
 
 ### A photograph or a video
 
-Save a portrait as `assets/omar/dr-omar.jpg` or `assets/sarah/dr-sarah.jpg` and it replaces the drawing. Use only a person who has agreed in writing, or a licensed image.
+Save a portrait as `assets/omar/dr-omar.jpg` and it replaces the drawing. Use only a person who has agreed in writing, or a licensed image.
 
 ## Certificates
 
@@ -111,7 +128,7 @@ This rewrites the small page shells, the app manifest and the offline list (`sw.
 
 Without a computer: on GitHub open the Actions tab, choose "Rebuild the pages" and press Run workflow. It runs the three tools (`omar-lines.mjs`, `omar-kb.mjs`, `build-pages.mjs`), saves the result on `main` and asks GitHub Pages to publish it. Use it after editing a file in the browser, after setting `siteUrl`, and once on or after launch day.
 
-A change saved without a rebuild still reaches new visitors at once, and returning visitors on their second visit.
+Pages, scripts, styles and data are fetched from the network first, so a change reaches every visitor on their next page view. The saved copy is used only when the visitor is offline.
 
 ## Putting the site on another server
 
@@ -134,18 +151,20 @@ Any page takes `?embed=1` to hide the header and footer and report its height to
 ## Files
 
 - `index.html` and the other `.html` files: one small shell per page. Written by `tools/build-pages.mjs`.
-- `assets/js/config.js`: the settings. Launch date, seasons, review code, the two characters, live conversation, WhatsApp number, certificate key, logos, feedback address, social links.
+- `assets/js/config.js`: the settings. Launch date, seasons, review code, Dr Omar, the live conversation, WhatsApp number, certificate key, logos, feedback address, social links.
 - `assets/js/data-vaccines.js`: the eight leaflets and every medical source.
 - `assets/js/data-myths.js`: rumours with their corrections, true statements for the games, counter scenes.
 - `assets/js/data-campaign.js`: seasons, the reels plan, workshop, badges.
-- `assets/js/data-omar.js`: the characters' phrases, the words they listen for and the glossary.
-- `assets/js/site.js`, `site-more.js`, `app-plus.js`, `app-omar.js`, `app-year.js`, `app-team.js`, `app-cert.js`, `pwa.js`: the pages.
-- `assets/omar/`, `assets/sarah/`: recordings and optional pictures.
-- `kb/`: the knowledge files for the live conversation.
+- `assets/js/data-omar.js`: Dr Omar's phrases, the words he listens for and the glossary.
+- `assets/js/site.js`, `site-more.js`, `app-plus.js`, `app-live.js`, `app-omar.js`, `app-year.js`, `app-team.js`, `app-cert.js`, `pwa.js`: the pages. `app-live.js` is the line to the voice service.
+- `assets/omar/`: recordings and an optional picture.
+- `assets/vendor/elevenlabs/`: the voice service's browser library, with its licences.
+- `dr-samar-melhem/`: the page that opens the full view.
+- `kb/`: the knowledge files for the live conversation, and Dr Omar's instructions.
 - `tools/`: the page builder, the lines list, the voice recorder, the knowledge file writer, and the two Google Sheet scripts.
 - `deploy/`: settings for IIS, nginx and Apache.
 - `lab/`: the Reels Lab workshop module.
-- `.github/workflows/`: two buttons on GitHub, Record the voices and Rebuild the pages.
+- `.github/workflows/`: three buttons on GitHub: Record the voices, Rebuild the pages, and Check the live conversation.
 
 ## Content rule
 

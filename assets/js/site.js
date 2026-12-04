@@ -18,6 +18,8 @@
   var fixed = document.body.getAttribute("data-page") || "home";
   var embed = /[?&]embed=1/.test(location.search);
   var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  /* The full view: every season open, for presenting the whole site. It is entered through the page dr-samar-melhem/ and lasts for the browser tab. */
+  var full = false; try { full = window.sessionStorage.getItem("dw-full") === "1"; } catch (e) {}
   var lang = /[?&]lang=en/.test(location.search) ? "en" : (/[?&]lang=ar/.test(location.search) ? "ar" : store.get("dw-lang", "ar"));
 
   function L(ar, en) { return lang === "ar" ? ar : en; }
@@ -195,7 +197,8 @@
   function ribbonHTML() {
     var h = "";
     if (previewOn) h += '<div class="ribbon">' + L("نسخة تجريبية قبل الإطلاق، بانتظار المراجعة والاعتماد", "Pre-launch preview, pending review and approval") + "</div>";
-    if ((review && !C.openAll) || testDate) h += '<div class="ribbon rv">' + (review && !C.openAll ? (testDate ? L("وضع المراجعة.", "Review mode.") : L("وضع المراجعة: كل المواسم مفتوحة.", "Review mode: every season is open.")) : "") + (testDate ? " " + L("الموقع معروض كما في ", "The site is shown as on ") + fmtDate(testDate) + "." : "") + ' <button data-act="review-off">' + L("عُد إلى العرض العادي", "Back to the normal view") + "</button></div>";
+    var whole = full && review && !testDate;
+    if ((review && !C.openAll) || testDate) h += '<div class="ribbon rv' + (whole ? " full" : "") + '">' + (whole ? L("الموقع كاملاً: كل المواسم مفتوحة. تقدّمه د. سمر ملحم.", "The full website: every season is open. Presented by Dr Samar J. Melhem.") : (review && !C.openAll ? (testDate ? L("وضع المراجعة.", "Review mode.") : L("وضع المراجعة: كل المواسم مفتوحة.", "Review mode: every season is open.")) : "") + (testDate ? " " + L("الموقع معروض كما في ", "The site is shown as on ") + fmtDate(testDate) + "." : "")) + ' <button data-act="review-off">' + (whole ? L("عُد إلى عرض الحملة الموسمي", "Back to the seasonal campaign") : L("عُد إلى العرض العادي", "Back to the normal view")) + "</button></div>";
     return h;
   }
   function headerHTML(p) {
@@ -460,7 +463,7 @@
   DW.acts["rv-set"] = function (el) {
     var d = el.getAttribute("data-date") || "", all = el.getAttribute("data-all") === "1", go = el.getAttribute("data-go") || "", normal = !d && !all, keep;
     if (!normal && !mayReview) return;
-    if (normal) { coded = false; mayReview = previewOn; }
+    if (normal) { coded = false; mayReview = previewOn; full = false; DW.app.full = false; try { window.sessionStorage.removeItem("dw-full"); } catch (e) {} }
     review = !!C.openAll || all || (coded && !normal);
     testDate = d && !all ? parseDate(d) : null;
     DW.app.review = review;
@@ -527,7 +530,7 @@
   window.addEventListener("hashchange", function () { render(false); });
 
   DW.app = { L: L, T: T, esc: esc, qs: qs, qsa: qsa, vac: vac, link: link, refs: refs, wmHTML: wmHTML, wmFix: wmFix, refNames: refNames, refText: refText, srcName: srcName, srcList: srcList, srcOf: srcOf, short: short, nameHTML: nameHTML, plainHTML: plainHTML, pict: pict, store: store, send: send, api: api, apiGet: apiGet, apiPost: apiPost, hasApi: hasApi, apiRoot: apiRoot, out: out, shuffle: shuffle, filmHTML: filmHTML, mythHTML: mythHTML, cardHTML: cardHTML, stamps: stamps, fmtDate: fmtDate, parseDate: parseDate, today: today, framed: framed, embed: embed, isApp: isApp, route: route, homeId: homeId, render: render, lang: function () { return lang; }, VIDS: VIDS, icon: icon, addMonths: addMonths, addDays: addDays, shareRow: shareRow,
-    QS: QS, seasonOf: seasonOf, seasonOpen: seasonOpen, isOpen: isOpen, openVids: openVids, currentSeason: currentSeason, nextSeason: nextSeason, clock: clock, daysTo: daysTo, fmtDay: fmtDay, fmtMonths: fmtMonths, lockNote: lockNote, lc: lc, launch: launch, pre: pre, previewOn: previewOn, review: review };
+    QS: QS, seasonOf: seasonOf, seasonOpen: seasonOpen, isOpen: isOpen, openVids: openVids, currentSeason: currentSeason, nextSeason: nextSeason, clock: clock, daysTo: daysTo, fmtDay: fmtDay, fmtMonths: fmtMonths, lockNote: lockNote, lc: lc, launch: launch, pre: pre, previewOn: previewOn, full: full, review: review };
   DW.start = function () {
     var rb = qs('meta[name="robots"]'); if (rb && !previewOn) rb.setAttribute("content", "index, follow");
     apiRoot();

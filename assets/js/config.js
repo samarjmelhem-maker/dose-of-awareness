@@ -57,43 +57,41 @@ DW.config = {
   // Reviewers see every campaign before it opens by adding ?review=THIS-CODE to the address. Change the code as you like.
   reviewCode: "jo2027",
 
-  // Dr Omar, a virtual character: the visitor's vaccine champion.
+  // Dr Omar, a virtual character run by AI. He is the only character on the site and answers every question himself.
   omar: {
     name: { ar: "د. عمر", en: "Dr Omar" },
-    role: { ar: "مسؤول الحملة التوعوية الافتراضي", en: "Virtual awareness campaign officer" },
+    role: { ar: "مقدّم رعايتك الصحية الافتراضي (ذكاء اصطناعي)", en: "Your virtual healthcare provider (AI)" },
     // A conversation is short on purpose. After `nudge` minutes Dr Omar offers the summary, after `end` minutes he closes with it. Set both to 0 for no limit.
     session: { nudge: 5, end: 7 },
     // Optional real picture or looping videos. Save the files under these names and they replace the drawing.
     photo: "assets/omar/dr-omar.jpg",
     videoIdle: "",   // for example "assets/omar/idle.mp4"
     videoTalk: "",   // for example "assets/omar/talk.mp4"
-    // Recorded answers. List of files made with tools/omar-voice.mjs, or recorded by a person. Empty: the phone's own Arabic voice reads the answers.
+    // Recorded answers for the reviewed lines. List of files made with tools/omar-voice.mjs, or recorded by a person.
+    // An answer is played aloud only when every line of it has a recording.
     clips: "assets/omar/clips.json",
-    // Language tags for listening and speaking. ar-JO is Jordanian Arabic.
-    listen: { ar: "ar-JO", en: "en-GB" },
-    speak: { ar: "ar-JO", en: "en-GB" }
+    // The phone's own built-in voice. It sounds artificial, so it stays off. true: the "Listen" button under an answer
+    // uses it wherever a recording is missing.
+    deviceVoice: false,
+    // Language tags for listening and speaking. ar-JO is Jordanian Arabic, en-US is American English.
+    listen: { ar: "ar-JO", en: "en-US" },
+    speak: { ar: "ar-JO", en: "en-US" }
   },
 
-  // Dr Sarah, the second character: a virtual Doctor of Pharmacy. Questions about the medicine itself go to her
-  // (doses and timing, where to find it and the price, side effects, what follows a dose, vaccines given together, fasting).
-  // Dr Omar keeps the disease, who needs the vaccine, rumours and the campaign.
-  sarah: {
-    name: { ar: "د. سارة", en: "Dr Sarah, PharmD" },
-    role: { ar: "دكتورة صيدلة افتراضية، للأدوية والمطاعيم", en: "Virtual Doctor of Pharmacy, for medicines and vaccines" },
-    photo: "assets/sarah/dr-sarah.jpg"
-  },
-
-  // Live conversation with a generative voice service (ElevenLabs agents). The agents answer from the campaign's
-  // knowledge files in the folder kb/. Each minute of conversation is charged to the ElevenLabs account, so:
-  //   on: false     nobody sees it
+  // The live conversation. Dr Omar speaks and listens through a voice service (ElevenLabs), inside the Dr Omar page.
+  // He answers in his own words, and only from the reviewed knowledge files in the folder kb/.
+  //   on: true      every visitor may start a live conversation, after agreeing to a short notice
   //   on: "review"  only reviewers see it (with the review code, or while the preview ribbon is on)
-  //   on: true      every visitor sees it
-  //   talk          the address of the service's conversation page, to which the character's id is added
+  //   on: false     nobody sees it. Dr Omar then answers from the reviewed lines kept on the device, which costs nothing.
+  //   voice         the id of the voice assistant: a spoken conversation, charged per minute to the ElevenLabs account
+  //   chat          the id of the written assistant: typed questions, charged per message (a small fraction of a voice minute)
+  //   sdk           the service's browser library, kept inside this site so that nothing is loaded from another address
+  // The instructions both assistants follow are kept in kb/dr-omar-instructions.md.
   live: {
-    on: "review",
-    omar: "agent_7401m8ytqrqzeg8ayk34aa47yb56",
-    sarah: "agent_2401m8ytq1n7fxfrdg4nm0q1g1ye",
-    talk: "https://elevenlabs.io/app/talk-to?agent_id="
+    on: true,
+    voice: "agent_7401m8ytqrqzeg8ayk34aa47yb56",
+    chat: "agent_2401m8ytq1n7fxfrdg4nm0q1g1ye",
+    sdk: "assets/vendor/elevenlabs/"
   },
 
   // The centre's WhatsApp number in international form without the plus sign, for example "9627XXXXXXXX".

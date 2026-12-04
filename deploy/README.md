@@ -14,4 +14,8 @@ HTTPS is required. Installing the site on a phone, the microphone, sharing and t
 
 To keep the server up to date, pull the `main` branch of the repository on a schedule, or copy a new ZIP when the supervisor sends one. The folders `.git`, `.github`, `tools` and `deploy` are not needed by visitors.
 
+The live conversation with Dr Omar connects to the voice service, so `connect-src` lists `https://*.elevenlabs.io wss://*.elevenlabs.io`, and `script-src` carries `'wasm-unsafe-eval'` for the sound converter that some browsers need. The service's library itself is served from this site (`assets/vendor/elevenlabs/`). If the live conversation is switched off for good (`live.on: false` in `assets/js/config.js`), these three entries can be removed.
+
+The spoken conversation also needs the visitor's browser to reach the voice service over the network's usual routes for calls (UDP, or TCP port 443 as a fallback). This concerns the visitor's network, not the web server.
+
 If the feedback sheet is not used, `https://script.google.com https://script.googleusercontent.com` can be removed from `connect-src`.
