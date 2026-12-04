@@ -14,7 +14,8 @@
    Use (Node.js 18 or later, no packages to install)
      ElevenLabs, with the same two voices as the live conversation (Bilal for Arabic, Chris for American English):
        ELEVENLABS_API_KEY=... node tools/omar-voice.mjs --service elevenlabs --lang ar --season 1
-     Azure AI Speech (Taim, a Jordanian voice, and Guy, an American one):
+     Azure AI Speech (Taim, a Jordanian voice, and Guy, an American one). Its free tier covers every line of the site,
+     and the tool keeps to that tier's limit of 20 requests a minute:
        AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=westeurope node tools/omar-voice.mjs --lang ar --season 1
      Recordings made by a person, saved as assets/omar/ar/<line name>.mp3 and assets/omar/en/<line name>.mp3:
        node tools/omar-voice.mjs --adopt
@@ -30,6 +31,7 @@
      --voice-ar NAME, --voice-en NAME   Azure voice name or ElevenLabs voice id for each language
      --model NAME                     ElevenLabs model (default eleven_v4; when an account cannot use it, eleven_multilingual_v2 takes over)
      --rate -5%                       Azure speaking rate (default -2%)
+     --pace 3200                      milliseconds between two recordings (default 3200 for Azure, 250 for ElevenLabs)
      --force                          record again even when a current recording exists
      --adopt                          call no service: list the sound files already in place
      --dry                            call no service: show what would be recorded and the character count
@@ -70,8 +72,8 @@ async function azure(text, lang, voice) {
   const key = process.env.AZURE_SPEECH_KEY, region = process.env.AZURE_SPEECH_REGION;
   if (!key || !region) throw new Error("AZURE_SPEECH_KEY and AZURE_SPEECH_REGION are both needed.");
   const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${LOCALE[lang] || lang}"><voice name="${voice}"><prosody rate="${opt.rate || "-2%"}">${xml(text)}</prosody></voice></speak>`;
-  const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: "POST", headers: { "Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "dose-of-awareness" }, body: ssml });
-  if (!res.ok) throw Object.assign(new Error(`Azure answered ${res.status} ${res.statusText}`), { status: res.status });
+  const res = await fetch(process.env.AZURE_SPEECH_ENDPOINT || `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: "POST", headers: { "Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "dose-of-awareness" }, body: ssml });
+  if (!res.ok) throw Object.assign(new Error(`Azure answered ${res.status} ${res.statusText}`), { status: res.status, after: +res.headers.get("retry-after") || 0 });
   return Buffer.from(await res.arrayBuffer());
 }
 async function elevenlabs(text, lang, voice) {
@@ -97,6 +99,8 @@ else for (const lang of (opt.lang || "ar,en").split(",").map((x) => x.trim()).fi
 
 let manifest = existsSync(manifestFile) ? JSON.parse(await readFile(manifestFile, "utf8") || "{}") : {};
 if (!manifest.omar) manifest = { omar: manifest };   // the recordings are listed under his name, by language
+/* Azure's free tier takes 20 requests a minute, so its lines go out one every 3.2 seconds. --pace sets another gap in milliseconds. */
+const PACE = opt.pace ? +opt.pace : service === "azure" ? 3200 : 250, TRIES = 6, SCALE = +process.env.OMAR_WAIT_SCALE || 1;
 const only = opt.only ? opt.only.split(",").map((x) => x.trim()).filter(Boolean) : null;
 let made = 0, kept = 0, missing = 0, chars = 0;
 
@@ -123,16 +127,16 @@ for (const set of sets) {
     chars += line.text.length;
     if (opt.dry) { made++; continue; }
     let audio = null;
-    for (let attempt = 1; attempt <= 3 && !audio; attempt++) {
+    for (let attempt = 1; attempt <= TRIES && !audio; attempt++) {
       try { audio = await (service === "azure" ? azure : elevenlabs)(line.text, lang, voice); }
-      catch (e) { if (e.status === 429 && attempt < 3) { await wait(4000 * attempt); continue; } console.error(`  ${line.id}: ${e.message}`); break; }
+      catch (e) { if (e.status === 429 && attempt < TRIES) { await wait(Math.min(65000, Math.max((e.after || 0) * 1000, 5000 * attempt)) * SCALE); continue; } console.error(`  ${line.id}: ${e.message}`); break; }
     }
     if (!audio) { missing++; if (missing >= 5 && !made) { console.error("Five lines failed and none was recorded. Stopping: check the key, the voice id and the plan's remaining characters."); process.exit(1); } continue; }
     await writeFile(abs, audio);
     book[line.id] = { src: rel, h };
     made++; if (made % 20 === 0) console.log(`  ${made} recorded`);
     await writeFile(manifestFile, JSON.stringify(manifest, null, 1) + "\n");
-    await wait(250);
+    await wait(PACE);
   }
   /* recordings of lines that no longer exist are dropped from the list */
   if (!partial) { const ids = new Set(lines.map((l) => l.id)); for (const id of Object.keys(book)) if (!ids.has(id)) delete book[id]; }

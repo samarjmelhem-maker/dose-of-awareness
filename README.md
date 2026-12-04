@@ -75,17 +75,23 @@ The summary travels as a short code in a link, so the site stores nothing about 
 
 Every reviewed line has a name. `node tools/omar-lines.mjs` writes the lists (`assets/omar/lines-ar.json`, `lines-en.json`). Once a line is recorded, the reviewed answers are played in Dr Omar's own voice at no cost per visitor. An answer with a line that has no current recording stays in writing. The phone's built-in voice is not used (`omar.deviceVoice` in `config.js` is false).
 
-On GitHub: add the secret `ELEVENLABS_API_KEY` (Settings, Secrets and variables, Actions), then run the workflow "Record the voices" from the Actions tab. It saves the sound files on a new branch and prints a link for merging them. The default voices are those of the live conversation.
+On GitHub: run the workflow "Record the voices" from the Actions tab and choose the service. It saves the sound files on a new branch and prints a link for merging them.
+
+- `elevenlabs` uses the two voices of the live conversation, so a recorded answer and a live one sound like the same person. It spends the credits of the ElevenLabs plan: about 22,500 characters for season 1 in both languages, about 57,500 for every line of the site. Secret needed: `ELEVENLABS_API_KEY`.
+- `azure` uses Microsoft's Jordanian voice Taim and its American voice Guy. The free tier of Azure AI Speech gives 500,000 characters a month, which covers every line many times over, so this route costs nothing. The voices differ from those of the live conversation. Secrets needed: `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION`. The free tier takes 20 requests a minute, and the tool keeps to that pace: season 1 takes about twenty minutes, every line about forty-five.
+
+Secrets are added under Settings, Secrets and variables, Actions.
 
 On a computer with Node.js 18 or later:
 
 ```
 ELEVENLABS_API_KEY=... node tools/omar-voice.mjs --service elevenlabs --lang ar --season 1
+AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=westeurope node tools/omar-voice.mjs --service azure --lang ar,en --season 1
 node tools/omar-voice.mjs --adopt
 node tools/omar-voice.mjs --dry
 ```
 
-The first records with ElevenLabs. The second calls no service: it lists recordings made by a person and saved under `assets/omar/<language>/`. The third only counts what would be recorded.
+The first records with ElevenLabs and the second with Azure. The third calls no service: it lists recordings made by a person and saved under `assets/omar/<language>/`. The fourth only counts what would be recorded.
 
 ### A photograph or a video
 
