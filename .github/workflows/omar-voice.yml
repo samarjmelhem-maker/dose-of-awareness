@@ -1,13 +1,24 @@
-# Records Dr Omar's reviewed lines in his voice with ElevenLabs and saves the sound files on a new branch.
+# Records Dr Omar's reviewed lines in his voice and saves the sound files on a new branch.
 # The recordings cost nothing to play: they serve every visitor who does not start a live conversation.
-# Before the first run: Settings, Secrets and variables, Actions, New repository secret.
-# Name: ELEVENLABS_API_KEY. Value: the key from the ElevenLabs website (Developers, API keys).
+#
+# Two services can make them. Choose one when you run the workflow.
+#   elevenlabs  the same two voices as the live conversation. It uses the credits of the ElevenLabs plan.
+#               Secret needed: ELEVENLABS_API_KEY (ElevenLabs website, Developers, API keys).
+#   azure       Microsoft's Jordanian voice Taim and its American voice Guy. The free tier of Azure AI Speech
+#               covers every line of the site. Secrets needed: AZURE_SPEECH_KEY and AZURE_SPEECH_REGION
+#               (Azure portal, the Speech resource, Keys and Endpoint).
+# Secrets are added under Settings, Secrets and variables, Actions, New repository secret.
 # To run: Actions, "Record the voices", Run workflow. Then follow the link in the run's summary.
 name: Record the voices
 
 on:
   workflow_dispatch:
     inputs:
+      service:
+        description: Service that makes the recordings
+        type: choice
+        options: [elevenlabs, azure]
+        default: elevenlabs
       language:
         description: Language to record
         type: choice
@@ -17,13 +28,13 @@ on:
         description: Season to record, 1 to 4, or all
         default: "1"
       voice_ar:
-        description: ElevenLabs voice id for Arabic (the default is Bilal, the voice of the live conversation)
+        description: Arabic voice. ElevenLabs voice id (the default is Bilal, the voice of the live conversation). With azure, leave as it is for Taim, or give an Azure voice name
         default: jN2L0WufWIAXnexEWTfh
       voice_en:
-        description: ElevenLabs voice id for American English (the default is Chris, the voice of the live conversation)
+        description: American English voice. ElevenLabs voice id (the default is Chris). With azure, leave as it is for Guy, or give an Azure voice name
         default: iP95p4xoKVk53GoZ742B
       model:
-        description: ElevenLabs model
+        description: ElevenLabs model (not used with azure)
         default: eleven_v4
 
 permissions:
@@ -32,8 +43,9 @@ permissions:
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
+      SERVICE: ${{ inputs.service }}
       LANGS: ${{ inputs.language }}
       SEASON: ${{ inputs.season }}
       VOICE_AR: ${{ inputs.voice_ar }}
@@ -51,12 +63,25 @@ jobs:
       - name: Record the lines
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         run: |
-          if [ -z "$ELEVENLABS_API_KEY" ]; then
-            echo "The secret ELEVENLABS_API_KEY is missing. Add it under Settings, Secrets and variables, Actions, then run again." >> "$GITHUB_STEP_SUMMARY"
-            exit 1
+          if [ "$SERVICE" = "azure" ]; then
+            if [ -z "$AZURE_SPEECH_KEY" ] || [ -z "$AZURE_SPEECH_REGION" ]; then
+              echo "The secrets AZURE_SPEECH_KEY and AZURE_SPEECH_REGION are both needed. Add them under Settings, Secrets and variables, Actions, then run again." >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            set -- --service azure --lang "$LANGS"
+            # an Azure voice name ends in Neural; anything else is an ElevenLabs id, and the tool's own Azure voices apply
+            case "$VOICE_AR" in *Neural*) set -- "$@" --voice-ar "$VOICE_AR" ;; esac
+            case "$VOICE_EN" in *Neural*) set -- "$@" --voice-en "$VOICE_EN" ;; esac
+          else
+            if [ -z "$ELEVENLABS_API_KEY" ]; then
+              echo "The secret ELEVENLABS_API_KEY is missing. Add it under Settings, Secrets and variables, Actions, then run again." >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            set -- --service elevenlabs --lang "$LANGS" --voice-ar "$VOICE_AR" --voice-en "$VOICE_EN" --model "$MODEL"
           fi
-          set -- --service elevenlabs --lang "$LANGS" --voice-ar "$VOICE_AR" --voice-en "$VOICE_EN" --model "$MODEL"
           if [ "$SEASON" != "all" ]; then set -- "$@" --season "$SEASON"; fi
           node tools/omar-voice.mjs "$@" | tee voice.log
           node tools/omar-lines.mjs
@@ -71,7 +96,7 @@ jobs:
             echo "Nothing new was recorded: every line already has a current recording." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git commit -m "Dr Omar's voice: recordings for season $SEASON ($LANGS)"
+          git commit -m "Dr Omar's voice: recordings for season $SEASON ($LANGS, $SERVICE)"
           git push origin "$BRANCH"
           {
             echo "### The recordings are ready"
