@@ -86,12 +86,15 @@ DW.config = {
   //   voice         the id of the voice assistant: a spoken conversation, charged per minute to the ElevenLabs account
   //   chat          the id of the written assistant: typed questions, charged per message (a small fraction of a voice minute)
   //   sdk           the service's browser library, kept inside this site so that nothing is loaded from another address
+  //   page          used only where the site is shown inside a frame or a preview, which cannot use the microphone:
+  //                 the button there opens Dr Omar at siteUrl, or at this address while siteUrl is still empty
   // The instructions both assistants follow are kept in kb/dr-omar-instructions.md.
   live: {
     on: true,
     voice: "agent_7401m8ytqrqzeg8ayk34aa47yb56",
     chat: "agent_2401m8ytq1n7fxfrdg4nm0q1g1ye",
-    sdk: "assets/vendor/elevenlabs/"
+    sdk: "assets/vendor/elevenlabs/",
+    page: "https://samarjmelhem-maker.github.io/dose-of-awareness"
   },
 
   // The centre's WhatsApp number in international form without the plus sign, for example "9627XXXXXXXX".

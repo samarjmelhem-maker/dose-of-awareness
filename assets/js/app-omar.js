@@ -1139,6 +1139,12 @@
     });
   }
 
+  /* Inside a frame the microphone is closed, so the button there opens Dr Omar at the site's public address. */
+  function ownPage() {
+    var home = String(C.siteUrl || (C.live && C.live.page) || "").replace(/\/+$/, "");
+    return (home ? home + "/" : "") + "omar.html?lang=" + A.lang();
+  }
+
   DW.pages.omar = function () {
     var two = season2(), cs = A.currentSeason(), me = ctx.me || {}, voiceOK = Live.canVoice(), live = voiceOK || Live.canChat(), boxed = Live.allowed() && A.framed;
     if (talkLang !== A.lang()) { liveOff(); Live.reset(); fresh(); keep(""); talkLang = A.lang(); }
@@ -1148,7 +1154,7 @@
       (live ? L("تحدّث معه بصوتك أو اكتب له، بالعربية أو بالإنجليزية. يجيبك بكلامه من محتوى الحملة الذي راجعه أعضاء هيئة التدريس، وكلامه يظهر مكتوباً وهو يتكلم. معلوماته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "Talk with him or type to him, in Arabic or in English. He answers in his own words from the campaign content that faculty reviewed, and his words appear in writing as he speaks. His information is for awareness and does not replace advice from your doctor or pharmacist.") :
         L("اكتب له سؤالك أو اختر من الأسئلة. يجيبك من نشرات الحملة التي يراجعها أعضاء هيئة التدريس، ومصدر كل معلومة مكتوب تحتها. معلوماته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "Type your question or pick one below. He answers from the campaign leaflets, which faculty review, and the source of every fact is written beneath it. His information is for awareness and does not replace advice from your doctor or pharmacist.")) + "</p>" +
       '<div class="row ocall"><button class="btn big otalk" type="button" data-act="o-talk" id="o-talk"' + (voiceOK && !sess.ended ? "" : " hidden") + ">" + icon("omar") + "<span>" + L("تحدّث مع د. عمر", "Talk with Dr Omar") + '</span></button><button class="chip" type="button" data-act="o-micmute" id="o-micmute" aria-pressed="false" hidden></button><button class="chip" type="button" data-act="o-mute" id="o-mute" aria-pressed="' + (!muted) + '" hidden></button><button class="chip end" type="button" data-act="o-end" id="o-end"' + (sess.ended || asked < 1 ? " hidden" : "") + ">" + L("أنهِ المحادثة وخذ خلاصتك", "End and take your summary") + "</button></div>" +
-      (boxed ? '<p class="small onew"><a class="btn line" href="omar.html?lang=' + A.lang() + '" target="_blank" rel="noopener">' + icon("omar") + L("افتح د. عمر في صفحة مستقلة لتتحدث معه بصوتك", "Open Dr Omar on his own page to talk with him") + "</a></p>" : "") +
+      (boxed ? '<p class="small onew"><a class="btn line" href="' + esc(ownPage()) + '" target="_blank" rel="noopener">' + icon("omar") + L("افتح د. عمر في صفحة مستقلة لتتحدث معه بصوتك", "Open Dr Omar on his own page to talk with him") + "</a></p>" : "") +
       '<div class="row olang" role="group" aria-label="' + L("لغة المحادثة", "Language of the conversation") + '"><span class="small">' + L("يتكلم د. عمر:", "Dr Omar speaks:") + '</span><button class="chip" type="button" data-act="o-lang" data-l="ar" lang="ar" aria-pressed="' + (A.lang() === "ar") + '">العربية</button><button class="chip" type="button" data-act="o-lang" data-l="en" lang="en" dir="ltr" aria-pressed="' + (A.lang() === "en") + '">English (US)</button></div>' +
       (cs ? '<div class="row oseason"><span class="small">' + L("موسم ", "Season: ") + "<b>" + T(cs.s.name) + "</b></span>" + two.map(function (v) { return '<a class="sticker" style="--bg:' + v.bg + '" href="' + link(v.id) + '">' + A.nameHTML(T(v.name)) + "</a>"; }).join("") + "</div>" : "") +
       '<div class="osess" id="o-sess"></div></div></div>' +
