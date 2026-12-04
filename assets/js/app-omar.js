@@ -927,6 +927,8 @@
   function controls() {
     var st = qs("#o-stage"), t = qs("#o-talk"), mm = qs("#o-micmute"), mu = qs("#o-mute"), en = qs("#o-end"), dm = qs("#o-mic"), form = qs("#o-form"), inp = qs("#o-q"), busyCall = call.on || call.starting, voiceOK = Live.canVoice();
     if (st) st.setAttribute("data-call", call.on ? "on" : call.starting ? "starting" : "off");
+    /* in a call his voice is already heard, so a screen reader does not read the same words over it */
+    var lg = qs("#o-log"); if (lg) lg.setAttribute("aria-live", call.on ? "off" : "polite");
     if (t) {
       t.hidden = sess.ended || !voiceOK; t.classList.toggle("hang", busyCall);
       t.innerHTML = busyCall ? HANG + "<span>" + (call.starting ? L("ألغِ الاتصال", "Cancel") : L("أنهِ المكالمة", "Hang up")) + "</span>" : icon("omar") + "<span>" + L("تحدّث مع د. عمر", "Talk with Dr Omar") + "</span>";
