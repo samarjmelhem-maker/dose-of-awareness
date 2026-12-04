@@ -157,7 +157,7 @@ html[lang="en"] .hero h1 { line-height: 1.08; letter-spacing: -0.025em; }
 .slot.locked { background: var(--panel); border-top-style: dashed; }
 .slot.locked .pict { opacity: 0.4; }
 .slot.locked b, .slot.locked small { color: var(--ink-soft); }
-.slot .qn { position: absolute; inset-inline-end: 8px; top: 6px; font-style: normal; font-size: 0.72rem; font-weight: 800; color: var(--deep); font-variant-numeric: tabular-nums; }
+.slot .qn { position: absolute; inset-inline-end: 8px; top: 6px; font-style: normal; font-size: 0.72rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
 .slot .stamp { position: absolute; inset-inline-end: 6px; bottom: 6px; background: rgba(255,255,255,0.86); font-size: 1.2rem; padding: 3px 10px 7px; }
 html[lang="en"] .slot .stamp { font-size: 0.7rem; padding: 5px 8px; }
 
