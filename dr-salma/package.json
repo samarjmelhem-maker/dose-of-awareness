@@ -1,0 +1,25 @@
+{
+  "name": "dr-salma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dr Salma: the 3D bilingual vaccine educator of A Dose of Awareness",
+  "type": "module",
+  "scripts": {
+    "kb": "node tools/import-kb.mjs",
+    "vendor": "node tools/vendor-three.mjs",
+    "build": "node tools/build-app.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node tools/test-kb.mjs && node tools/test-safety.mjs && node tools/test-retrieval.mjs && node tools/test-core.mjs",
+    "test:ui": "node tools/test-ui.mjs",
+    "sync": "npx cap sync",
+    "icons": "node tools/make-icons.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
+    "esbuild": "^0.25.12",
+    "three": "0.187.0"
+  }
+}
