@@ -198,10 +198,31 @@ export function mount(root, ctx) {
   }
 
   // From now on the conversation drives her: her state, her mouth and her gestures while she speaks.
+  // Her reactions never hold back the words. What the conversation asks of her body (a pose, a gesture, a face) is
+  // done right after the next picture of the page, in the order it was asked; her mouth is not delayed.
+  const lateCalls = [];
+  let lateDue = false;
+  function afterPaint(fn) {
+    lateCalls.push(fn);
+    if (lateDue) return;
+    lateDue = true;
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      lateDue = false;
+      for (const call of lateCalls.splice(0)) { try { call(); } catch (e) { /* one reaction less */ } }
+    };
+    window.requestAnimationFrame(() => window.setTimeout(go, 0));
+    window.setTimeout(go, 200); // a page that is not being drawn (a hidden tab) still gets them
+  }
   function link() {
     if (linked || !avatar) return;
     linked = true;
-    try { convo.setAvatar(avatar); } catch (e) { /* she still shows */ }
+    const body = avatar;
+    const later = (name) => (...args) => { afterPaint(() => { if (!gone && typeof body[name] === "function") body[name](...args); }); };
+    const calm = { setState: later("setState"), gesture: later("gesture"), setExpression: later("setExpression"), autoGesture: later("autoGesture"), get speak() { return body.speak; } };
+    try { convo.setAvatar(calm); } catch (e) { /* she still shows */ }
   }
 
   // The conversation rests, or a question has come: she takes her everyday form and her window makes room.
@@ -865,7 +886,7 @@ export function mount(root, ctx) {
     const now = Date.now();
     if (!avatar || typeof avatar.acknowledge !== "function" || now - nodAt < 1500) return;
     nodAt = now;
-    try { avatar.acknowledge(); } catch (e) { /* no nod */ }
+    afterPaint(() => { if (!gone && avatar) avatar.acknowledge(); });
   }
 
   function syncTurns() {

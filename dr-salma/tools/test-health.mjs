@@ -11,7 +11,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = path.join(root, "kb", "authored", "health");
 
-const GROUPS = new Set(["pregnancy", "medicines", "gyn", "diseases"]);
+const GROUPS = new Set(["children", "pregnancy", "medicines", "gyn", "diseases"]);
 const KEYS = new Set([
   "what", "spread", "signs", "risk", "care", "prevent", "vaccine", "medicines",
   "ask", "doctor", "urgent", "myths", "numbers", "after", "feeding", "planning",

@@ -7,7 +7,9 @@
 //      that request. It reads "preview" and "launch" in public/assets/js/config.js and changes one marked
 //      line of public/index.html, nothing else.
 //   3. Writes public/sw.js, the small file that lets the app open without a connection.
-//   4. Prints every published file with its size.
+//   4. Checks that every program file the first screen needs is announced in public/index.html (so the browser
+//      fetches them side by side) and is among the files saved first.
+//   5. Prints every published file with its size.
 // A step whose file does not exist yet is skipped with a note.
 //
 // Options, for trying things out:
@@ -444,7 +446,46 @@ async function writeOfflineFile() {
 }
 
 // ---------------------------------------------------------------------------------------------------------
-// 4. The report
+// 4. The program files of the first screen
+//
+// The first screen is what assets/js/app.js brings in by itself (not what it fetches later, on demand) plus her
+// figure, which the conversation screen brings in as soon as it is drawn. A file that one of these needs but that
+// index.html does not announce is fetched late, one round trip after the others, and holds her figure back.
+
+async function firstScreenPrograms() {
+  const seen = new Set();
+  const todo = ["assets/js/app.js", "assets/js/avatar/index.js"];
+  while (todo.length) {
+    const rel = todo.pop();
+    if (seen.has(rel)) continue;
+    const source = await readFile(path.join(pub, rel), "utf8").catch(() => null);
+    if (source === null) continue;
+    seen.add(rel);
+    const code = withoutComments(source);
+    for (const match of code.matchAll(/(?:^|[;\n])\s*(?:import|export)\s+(?:[^"'()]*?\sfrom\s*)?["']([^"']+)["']/g)) {
+      if (!match[1].startsWith(".")) continue;
+      todo.push(toPosix(path.posix.normalize(path.posix.join(path.posix.dirname(rel), match[1]))));
+    }
+  }
+  return [...seen].sort();
+}
+
+async function checkFirstScreen() {
+  const html = await readFile(path.join(pub, "index.html"), "utf8").catch(() => null);
+  if (html === null) return;
+  const announced = new Set([...html.matchAll(/<link\s+rel="modulepreload"\s+href="([^"]+)"/g)].map((match) => match[1]));
+  const needed = await firstScreenPrograms();
+  const missing = needed.filter((rel) => !announced.has(rel));
+  const unsaved = needed.filter((rel) => !inList(FIRST_SCREEN, rel));
+  const extra = [...announced].filter((rel) => !needed.includes(rel));
+  if (missing.length) problems.push(`public/index.html does not announce these program files of the first screen (add a "modulepreload" line for each): ${missing.join(", ")}`);
+  if (unsaved.length) problems.push(`These program files of the first screen are not in the list saved first (FIRST_SCREEN in tools/build-app.mjs): ${unsaved.join(", ")}`);
+  if (extra.length) notes.push(`public/index.html announces program files that the first screen does not need: ${extra.join(", ")}`);
+  if (!missing.length && !unsaved.length) notes.push(`The first screen needs ${needed.length} program files; public/index.html announces every one of them.`);
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// 5. The report
 
 async function report(savedSet) {
   const files = await walk(pub);
@@ -463,6 +504,7 @@ async function report(savedSet) {
 await checkManifest();
 await previewLine();
 const savedSet = await writeOfflineFile();
+await checkFirstScreen();
 await report(savedSet);
 console.log("");
 for (const note of notes) console.log("- " + note);

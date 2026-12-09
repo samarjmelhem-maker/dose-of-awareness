@@ -14,7 +14,7 @@ import { detectLang, normalize } from "./text.js";
 import { store as realStore, tabStore as realTabStore } from "./store.js";
 import * as persona from "./persona.js";
 import { resolveFollowUp } from "./grounding.js";
-import { createDeviceEngine, splitForSpeech } from "./engine-device.js";
+import { createDeviceEngine, createThread, splitForSpeech } from "./engine-device.js";
 import { createServerEngine } from "./engine-server.js";
 import { createLiveEngine } from "./engine-live.js";
 import { createArtifactEngine } from "./engine-artifact.js";
@@ -43,12 +43,38 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
   let online = env.online !== undefined ? !!env.online : !root || root.navigator.onLine !== false;
   const E = { ...env, inFrame };
 
+  // The search index is built a slice at a time in the background where the retrieval module offers it, so that
+  // the page stays free while it is made. A question that comes before the end finishes the build first.
   let index = null;
+  let indexSteps = null;
+  let indexTimer = 0;
   try {
-    index = retrieval.createIndex(kb, health || undefined);
+    if (typeof retrieval.createIndexSteps === "function" && env.lazyIndex !== false) {
+      indexSteps = retrieval.createIndexSteps(kb, health || undefined);
+      index = indexSteps.index;
+    } else index = retrieval.createIndex(kb, health || undefined);
   } catch {
-    index = null;
+    indexSteps = null;
+    try {
+      index = retrieval.createIndex(kb, health || undefined);
+    } catch {
+      index = null;
+    }
   }
+  function buildIndex() {
+    indexTimer = 0;
+    if (!indexSteps) return;
+    let finished = true;
+    try {
+      finished = indexSteps.step(6);
+    } catch {
+      finished = true;
+    }
+    if (finished) indexSteps = null;
+    else indexTimer = setTimeout(buildIndex, 0);
+  }
+  if (indexSteps && !indexSteps.done()) indexTimer = setTimeout(buildIndex, 0);
+  else indexSteps = null;
 
   const handlers = new Map();
   function emit(event, payload) {
@@ -110,6 +136,10 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     sessionMs: 0
   });
 
+  // The thread of the conversation: who it is about, the child's age, what the talk is on, what was said.
+  // Memory only. "Clear conversation" starts a new one.
+  let thread = createThread();
+  thread.about = S.about;
   let avatar = null;
   let gen = 0; // grows with every new question: an answer that arrives for an older one is dropped
   let talk = 0; // the same for speech
@@ -449,11 +479,21 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
       awaiting: reviewOf("vaccines") !== "reviewed" && uniq(ans.cardIds).length > 0 && !approved(uniq(ans.cardIds)),
       done: true,
       followUps: ans.followUps || [],
-      nextStep: ans.nextStep || null
+      nextStep: ans.nextStep || null,
+      ...(ans.title ? { title: String(ans.title) } : {}),
+      ...(ans.arDraft ? { arDraft: true } : {}),
+      ...(ans.small ? { small: ans.small } : {})
     };
     const turn = turnId ? updateTurn(turnId, patch) : addTurn(patch);
     if (!turn) return null;
     open.delete(turn.id);
+    if (device.smart) {
+      // the thread takes note of what was shown, whoever wrote it
+      const ids = uniq(ans.cardIds);
+      const tids = uniq(ans.topicIds);
+      const noted = ans.units ? ans : { units: ids.map((id) => "card:" + id), last: ids[0] ? { type: "card", id: ids[0] } : tids[0] ? { type: "topic", id: tids[0], sectionKey: null } : null, nextStep: ans.nextStep };
+      device.remember(thread, { ...noted, lead });
+    }
     if (turn.nextStep) noteStep(turn.nextStep);
     emit("suggest", turn.followUps);
     if (ans.askCountry) emit("notice", { code: "country", text: turn.nextStep || "" });
@@ -531,10 +571,10 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
       stash = { sources: [], cardIds: [] };
       const p =
         route === "server"
-          ? Promise.resolve(server.ask({ text: q, lang, country: S.country, about: S.about, history: recent(), clarified: true }, { signal: ctrl?.signal })).then(fromServer)
+          ? Promise.resolve(server.ask({ text: q, lang, country: S.country || thread.country || "", about: thread.about || S.about, history: recent(), clarified: true }, { signal: ctrl?.signal })).then(fromServer)
           : route === "live"
             ? live.ask(q, lang, { onPart, note: contextNote(), signal: ctrl?.signal })
-            : artifact.ask({ text: q, query, lang, country: S.country, about: S.about, history: recent(), signal: ctrl?.signal, onPart });
+            : artifact.ask({ text: q, query, lang, country: S.country || thread.country || "", about: thread.about || S.about, history: recent(), signal: ctrl?.signal, onPart });
       p.then(
         (r) => {
           clearTimeout(t1);
@@ -591,8 +631,10 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     stopSpeech();
     if (!opts.clarified) pendingClarify = null;
     const shown = opts.label || q;
+    const smart = !!device.smart;
     addTurn({ role: "user", text: shown, lang, via });
-    noteQuestion(shown);
+    // a greeting or a thank-you is not a question to keep for the visit
+    if (!(smart && !button && safe(() => persona.smallTalk(q, lang)))) noteQuestion(shown);
     lastUserAt = Date.now();
     lastUserText = q;
 
@@ -616,10 +658,40 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
       }
     }
 
-    // A short follow-up ("and in pregnancy?") is read together with the question it continues.
-    const earlier = S.turns.slice(0, -1).filter((t) => t.role === "user").map((t) => ({ role: "user", text: t.text }));
-    const follow = button ? { elliptical: false, query: q } : safe(() => resolveFollowUp(q, earlier, lang)) || { elliptical: false, query: q };
+    // What the person's own words say about who the talk is about, the child's age and the place of care is kept
+    // in the thread. A choice made on the page (setAbout, setCountry) always comes first.
+    if (smart && !button) {
+      safe(() => device.listen(thread, q, lang));
+      const said = S.country ? "" : safe(() => safety.countryFromText(q));
+      if (said === "JO" || said === "OTHER") thread.country = said;
+    }
+    const country = S.country || thread.country || "";
+    const about = smart ? thread.about || S.about : S.about;
+
+    // A short follow-up ("and in pregnancy?", "why?", "more detail") is read with the thread of the conversation:
+    // the answer the talk is on, or, with a reduced retrieval module, the question it continues.
+    let composed = null;
+    let follow = { elliptical: false, query: q };
+    if (smart) {
+      const canAsk = !button && aiRoutes().length > 0;
+      composed = safe(() => device.compose({ text: q, lang, country, about, thread, cardId: card?.id, topicId: topic?.id, sectionKey: opts.sectionKey, canAsk, noClose: !!opts.noClose }));
+      if (composed) follow = { elliptical: ["follow", "small", "exact"].includes(composed.through), query: composed.through === "follow" ? `${device.subject(thread, lang)} ${q}`.trim() : q };
+    }
+    if (!composed && !button) {
+      const earlier = S.turns.slice(0, -1).filter((t) => t.role === "user").map((t) => ({ role: "user", text: t.text }));
+      follow = safe(() => resolveFollowUp(q, earlier, lang)) || follow;
+    }
     const query = follow.query || q;
+    const askBack = (c) => {
+      pendingClarify = { text: q, options: c.options, via, lang };
+      const followUps = c.options.map((o) => ({ label: o.label, value: o.value }));
+      const turn = addTurn({ text: c.question, lang, via, kind: "clarify", engine: "device", followUps });
+      emit("clarify", { question: c.question, options: c.options });
+      emit("suggest", followUps);
+      av.gesture("tilt");
+      speakTurn(turn, {});
+      return turn;
+    };
 
     // 2. A phrase with two meanings gets one short question back.
     if (!button && !opts.clarified && !follow.elliptical) {
@@ -629,29 +701,26 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
       } catch {
         c = null;
       }
-      if (c && c.question && Array.isArray(c.options) && c.options.length) {
-        pendingClarify = { text: q, options: c.options, via, lang };
-        const followUps = c.options.map((o) => ({ label: o.label, value: o.value }));
-        const turn = addTurn({ text: c.question, lang, via, kind: "clarify", engine: "device", followUps });
-        emit("clarify", { question: c.question, options: c.options });
-        emit("suggest", followUps);
-        av.gesture("tilt");
-        speakTurn(turn, {});
-        return turn;
-      }
+      if (c && c.question && Array.isArray(c.options) && c.options.length) return askBack(c);
+    }
+    // The age decides the childhood visit, and two reviewed answers may fit almost equally well: one short question
+    // settles either. (With an AI route open, two close answers go to the AI instead.)
+    if (composed && composed.clarify && !opts.clarified && (composed.through === "ask-age" || !aiRoutes().length)) {
+      if (composed.through === "ask-age") thread.awaiting = "age";
+      return askBack(composed.clarify);
     }
 
     // 3. The reviewed answer from the device is always prepared; it is also what takes the AI's place if the AI fails.
-    let prepared = device.answer({ text: query, lang, country: S.country, cardId: card?.id, topicId: topic?.id, sectionKey: opts.sectionKey });
+    let prepared = composed || device.answer({ text: query, lang, country, cardId: card?.id, topicId: topic?.id, sectionKey: opts.sectionKey });
     // A short question that reads like a follow-up but has its own reviewed answer ("Do I need these vaccines?")
     // is answered as it was asked, when joining it to the earlier question finds nothing sure.
-    if (follow.elliptical && !prepared.confident) {
-      const alone = safe(() => device.answer({ text: q, lang, country: S.country, sectionKey: opts.sectionKey }));
+    if (!composed && follow.elliptical && !prepared.confident) {
+      const alone = safe(() => device.answer({ text: q, lang, country, sectionKey: opts.sectionKey }));
       if (alone && alone.confident) prepared = alone;
     }
-    const lead = persona.leadIn(q, lang, S.about);
+    const lead = composed ? composed.lead || "" : persona.leadIn(q, lang, S.about);
     const mode = aiMode();
-    const wantAI = !button && (mode === "always" || !prepared.confident);
+    const wantAI = !button && (mode === "always" || !prepared.confident) && !(composed && composed.through === "small");
     const fromDevice = () => {
       const t = deliver(null, prepared, { engine: "device", lang, via, lead, clipId: prepared.clipId });
       if (live.inCall() && t) live.tell(`The page has just shown this reviewed answer in writing, for the question "${q}": ${prepared.text.slice(0, 600)} Do not repeat it in full; offer to explain any part of it.`);
@@ -725,7 +794,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
   }
 
   // An answer taken from the childhood visits table or from the "what each vaccine protects against" table.
-  function scheduled(label, item, lang, via) {
+  function scheduled(label, item, lang, via, opt = {}) {
     ++gen;
     supersede();
     stopSpeech();
@@ -733,7 +802,11 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     noteQuestion(label);
     lastUserAt = Date.now();
     lastUserText = label;
-    const note = persona.jordanNote(lang, S.country);
+    const where = S.country || thread.country || "";
+    // an age given in reply to "how old is the child?" gets the whole visit answer: the row, what to bring, the caution
+    const whole = opt.composed && device.smart ? safe(() => device.scheduled({ visitId: opt.visitId, vaccineId: opt.vaccineId, lang, country: where, thread })) : null;
+    if (whole) return deliver(null, whole, { engine: "device", lang, via });
+    const note = persona.jordanNote(lang, where);
     const ids = uniq(item.cardIds).filter((id) => !!device.card(id));
     const followUps = ids.map((id) => ({ label: device.card(id).chip?.[lang] || "", cardId: id })).filter((f) => f.label).slice(0, 3);
     const ans = {
@@ -744,7 +817,9 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
       sources: item.sources || [],
       followUps,
       nextStep: note || persona.nextStep(lang, "children"),
-      askCountry: !!note && !S.country
+      askCountry: !!note && !where,
+      units: [(opt.vaccineId && !opt.visitId ? "vaccine:" : "visit:") + item.id],
+      last: { type: opt.vaccineId && !opt.visitId ? "vaccine" : "visit", id: item.id }
     };
     const turn = deliver(null, ans, { engine: "device", lang, via });
     // the Arabic of these two tables is a first translation that still awaits review: the page labels it
@@ -759,11 +834,13 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     pendingClarify = null;
     touch();
     const lang = p.lang === "en" || p.lang === "ar" ? p.lang : S.lang; // the language the question was asked in
+    // "something else": neither of the two close answers was meant, so the closest verified information follows
+    if (opt.other) return ask(p.text, { via: "chip", clarified: true, noClose: true });
     if (opt.cardId && device.card(opt.cardId)) return ask(opt.label, { via: "chip", cardId: opt.cardId });
     if (device.card(opt.value)) return ask(opt.label, { via: "chip", cardId: opt.value });
     if (device.topic(opt.value)) return ask(opt.label, { via: "chip", topicId: opt.value });
     const item = opt.visitId ? (kb?.schedule?.visits || []).find((v) => v.id === opt.visitId) : opt.vaccineId ? (kb?.schedule?.vaccines || []).find((v) => v.id === opt.vaccineId) : null;
-    if (item && item.text?.[lang]) return Promise.resolve(scheduled(opt.label, item, lang, "chip"));
+    if (item && item.text?.[lang]) return Promise.resolve(scheduled(opt.label, item, lang, "chip", opt));
     // otherwise the option carries the question put more exactly
     return ask(opt.value || `${p.text} ${opt.label}`, { via: "chip", clarified: true, label: opt.label });
   }
@@ -1125,6 +1202,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     const c = country === "JO" || country === "OTHER" ? country : "";
     if (c === S.country) return;
     store.set("country", c);
+    thread.country = "";
     set({ country: c });
     live.tell(contextNote());
   }
@@ -1133,6 +1211,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     const a = ABOUTS.includes(about) ? about : "";
     if (a === S.about) return;
     store.set("about", a);
+    thread.about = a;
     set({ about: a });
     emit("suggest", device.starters(S.lang, a));
     live.tell(contextNote());
@@ -1161,14 +1240,16 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     stash = { sources: [], cardIds: [] };
     lastLive = { id: null, at: 0 };
     lastUserText = "";
-    // Every personal trace kept on this device goes: the questions, "My visit" notes and ticks, the game score, who the
-    // questions were about, the place of care. Only the language and the 3D/2D choice stay.
-    const keep = ["lang", "avatarMode"].map((key) => [key, store.get(key, null)]);
+    thread = createThread();
+    // Every trace of the conversation kept on this device goes: the questions, "My visit" notes and ticks, the game
+    // score, who the questions were about. The marks of the device itself stay: the language, the place of care, the
+    // chosen form of Dr Salma, that she has been met already, and that this device is a slow one.
+    const keep = ["lang", "avatarMode", "met", "avatarSlow", "country"].map((key) => [key, store.get(key, null)]);
     if (typeof store.clearAll === "function") safe(() => store.clearAll());
-    for (const key of ["visit", "visitChecks", "about", "country", "myths", "mythsSeen", "learnTab", "journeyTrack", "sound", "dictationNoted"]) store.remove(key);
+    for (const key of ["visit", "visitChecks", "about", "myths", "mythsSeen", "learnTab", "journeyTrack", "sound", "dictationNoted"]) store.remove(key);
     for (const [key, value] of keep) if (value !== null && value !== undefined) store.set(key, value);
     tabStore.remove("consent.live");
-    set({ turns: [], visit: { questions: [], steps: [] }, about: "", country: config.country || "", sound: true, consent: { live: null }, busy: inflight > 0, voice: "off", sessionMs: 0 });
+    set({ turns: [], visit: { questions: [], steps: [] }, about: "", sound: true, consent: { live: null }, busy: inflight > 0, voice: "off", sessionMs: 0 });
     refresh();
     av.face("neutral");
     av.state("idle");
@@ -1202,6 +1283,8 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     if (dictating) stopListening();
     live.reset();
     dead = true;
+    if (indexTimer) clearTimeout(indexTimer);
+    indexSteps = null;
     avatar = null;
     handlers.clear();
     if (root && env.online === undefined) {
@@ -1253,6 +1336,8 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     unlock: touch,
     server, // for the page's own use: anonymous counts, feedback, the sign-off list (null when there is no server)
     suggestions: () => device.starters(S.lang, S.about),
+    // what the conversation has established so far: { about, age, pregnancy, country, last, said, turns }
+    thread: () => ({ ...device.snapshot(thread), country: S.country || thread.country || "" }),
     // the specialists' sign-off read from the server: { "<card or topic id>": { status, reviewer, at } } ({} with no server)
     signedOff: () => signedOff,
     get state() {

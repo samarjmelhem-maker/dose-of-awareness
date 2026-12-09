@@ -836,6 +836,35 @@ async function fetchViews() {
 
 // The knowledge, the search and the conversation part. Fetched side by side; the search index is then built while
 // the page is idle, and the conversation takes over from its stand-in.
+// A breath between two short turns of background work: taps, keys and the next picture of the page go first.
+const breathPort = typeof MessageChannel === "function" ? new MessageChannel() : null;
+const breathQueue = [];
+if (breathPort) breathPort.port1.onmessage = () => { const fn = breathQueue.shift(); if (fn) { try { fn(); } catch (e) { /* that turn is lost, the next still runs */ } } };
+function breath(fn) {
+  if (!breathPort) { window.setTimeout(fn, 0); return; }
+  breathQueue.push(fn);
+  breathPort.port2.postMessage(0);
+}
+
+// The first safety check and the first search of a visit cost more than the later ones (the browser prepares their
+// patterns on first use). They are run once on a harmless line while the page is idle, so that the person's first
+// question does not pay for it. Nothing is shown and nothing is kept.
+function warmUp(safe, find, index) {
+  const lines = lang === "ar" ? ["ما فائدة المطاعيم للأطفال؟", "What do vaccines do for children?"] : ["What do vaccines do for children?", "ما فائدة المطاعيم للأطفال؟"];
+  const jobs = [];
+  for (const line of lines) {
+    const tongue = /[\u0600-\u06FF]/.test(line) ? "ar" : "en";
+    if (safe && typeof safe.assess === "function") jobs.push(() => safe.assess(line, { lang: tongue }), () => safe.assess(line + " ", { lang: tongue }));
+    if (find && index && typeof find.search === "function") jobs.push(() => find.search(index, line, { lang: tongue }));
+  }
+  const next = () => {
+    const job = jobs.shift();
+    if (!job) return;
+    idle(1500).then(() => { try { job(); } catch (e) { /* the first question prepares it instead */ } window.setTimeout(next, 60); });
+  };
+  next();
+}
+
 async function loadRest() {
   fetchAhead(["./core/conversation.js", "./core/safety.js", "./core/retrieval.js", "./core/grounding.js", "./core/engine-device.js",
     "./core/engine-server.js", "./core/engine-live.js", "./core/engine-artifact.js", "./server-flag.js"]);
@@ -851,15 +880,15 @@ async function loadRest() {
   if (safe && safe.SAFETY_SOURCES && typeof safe.SAFETY_SOURCES === "object") safetySources = safe.SAFETY_SOURCES;
 
   let made = null;
+  let index = null;
   if (data && data.kb && core && typeof core.createConversation === "function") {
-    await idle(300);
     const about = { inFrame: env.inFrame };
     // The search index is the heavy part of the start. It is built here in short turns with a breath between them, so
     // the page keeps answering taps and the keyboard meanwhile; the conversation then receives the finished index
     // instead of building its own in one long go.
     if (find && typeof find.createIndexAsync === "function") {
       try {
-        const index = await find.createIndexAsync(kb, health || undefined, { slice: 24, pause: (fn) => window.setTimeout(fn, 0) });
+        index = await find.createIndexAsync(kb, health || undefined, { slice: 28, pause: breath });
         if (index) {
           about.retrieval = {
             ...find,
@@ -868,7 +897,7 @@ async function loadRest() {
             createIndexAsync: () => Promise.resolve(index)
           };
         }
-      } catch (e) { /* the conversation builds its own index */ }
+      } catch (e) { index = null; /* the conversation builds its own index */ }
     }
     try {
       made = core.createConversation({ kb, health, config, env: about });
@@ -879,6 +908,7 @@ async function loadRest() {
   loaded = true;
   document.documentElement.dataset.data = made ? "1" : "0";
   restDone();
+  if (made) warmUp(safe, find, index);
 
   // The campaign server, when there is one: counts and the "did this help?" control.
   const server = convo.server;

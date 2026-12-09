@@ -18,8 +18,13 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TOPICS_DIR = join(ROOT, "kb", "authored", "health");
 const OUT = join(ROOT, "public", "assets", "data", "health.js");
 
-// The four shelves of the library, in the order the app shows them.
+// The shelves of the library, in the order the app shows them.
 export const GROUPS = [
+  {
+    id: "children",
+    title: { en: "Caring for your child", ar: "رعاية الطفل" },
+    blurb: { en: "Everyday care from the first days: feeding, sleep, growth, common illnesses and keeping children safe.", ar: "العناية اليومية منذ الأيام الأولى: التغذية والنوم والنمو والأمراض الشائعة وسلامة الأطفال." },
+  },
   {
     id: "pregnancy",
     title: { en: "Pregnancy care", ar: "رعاية الحمل" },

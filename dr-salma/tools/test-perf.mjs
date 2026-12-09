@@ -7,6 +7,9 @@
 //     - a tapped question button, a typed question, and a change of screen.
 //   It prints a table and fails when a budget is broken. It also checks that the 3D library and the knowledge files
 //   are never asked for before the first screen is there.
+//   One figure is printed without a budget: the longest long task while her 3D form arrives on a first visit. This
+//   browser draws 3D with the processor alone, held back four times, which no phone does; the figure is shown so
+//   that a change for the worse is noticed, and the character has its own check (npm run test:avatar).
 // What it costs: nothing. It runs on this computer only and contacts no other address.
 // Use: npm run test:perf            (add -- --profile=mid or -- --profile=weak, -- --lang=ar, -- --json)
 // The file server sends files as they are on disk, without compression: a host that compresses is faster than this.
@@ -90,7 +93,10 @@ function watchPage() {
       if (from && done()) {
         window.removeEventListener("click", start, true);
         window.removeEventListener("keydown", start, true);
-        resolve(Math.round(performance.now() - from));
+        // the result is in the page: the clock stops once this picture has been laid out and painted
+        const port = new MessageChannel();
+        port.port1.onmessage = () => resolve(Math.round(performance.now() - from));
+        port.port2.postMessage(0);
       } else requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -147,7 +153,8 @@ async function measure(profileName, lang) {
     const { page, context, net, problems } = await openPage(profile, lang, { firstVisit: true });
     await page.waitForFunction(() => window.__perf && window.__perf.first > 0, null, { timeout: 90000 });
     await page.waitForSelector("html[data-ready='1']", { timeout: 120000 });
-    await quiet(net, page);
+    await quiet(net, page, 2500);
+    await page.waitForTimeout(1500);
     const perf = await page.evaluate(() => window.__perf);
     row.shell = Math.round(perf.shell);
     row.greeting = Math.round(perf.greeting);
@@ -158,7 +165,9 @@ async function measure(profileName, lang) {
     row.bytesFirst = [...net.requests.values()].filter((request) => request.done != null && request.done <= perf.first).reduce((sum, request) => sum + request.bytes, 0);
     row.bytesTotal = net.total;
     row.files = net.files;
-    row.longLoad = perf.tasks.reduce((max, task) => Math.max(max, task.ms), 0);
+    row.longLoad = perf.tasks.filter((task) => task.at <= perf.ready).reduce((max, task) => Math.max(max, task.ms), 0);
+    row.long3d = perf.tasks.filter((task) => task.at > perf.ready).reduce((max, task) => Math.max(max, task.ms), 0);
+    row.form = await page.evaluate(() => { const talk = document.querySelector(".talk"); return talk ? talk.dataset.form || "" : ""; });
     row.longFirst = perf.tasks.filter((task) => task.at <= perf.first).reduce((max, task) => Math.max(max, task.ms), 0);
     const early = [...net.requests.values()].filter((request) => request.at < perf.first && /vendor\/three\/|avatar\/three\/|data\/(kb|health)\.js/.test(request.url));
     if (early.length) row.fails.push("asked for before the first screen: " + early.map((request) => request.url).join(", "));
@@ -254,6 +263,7 @@ const columns = [
   ["bytes first", (row) => kb(row.bytesFirst)],
   ["bytes total", (row) => kb(row.bytesTotal)],
   ["long task (first / load / talk)", (row) => `${ms(row.longFirst)} / ${ms(row.longLoad)} / ${ms(row.longTalk)}`],
+  ["3D arrives", (row) => ms(row.long3d)],
   ["button", (row) => ms(row.chip)],
   ["typed", (row) => ms(row.typed)],
   ["screen", (row) => ms(row.route)]
@@ -268,6 +278,8 @@ for (const [at, line] of cells.entries()) {
   if (at === 0) console.log(widths.map((width) => "-".repeat(width)).join("  "));
 }
 console.log("");
+console.log('"long task": the longest stretch in which the page could not react, before the first screen, while the rest arrives, and during the conversation and the changes of screen.');
+console.log('"3D arrives": the longest such stretch while her 3D form comes in on a first visit. No budget: this browser draws 3D with the processor alone.');
 console.log(`Budgets: first screen ${BUDGETS.mid.first} ms (mid phone) and ${BUDGETS.weak.first} ms (weak phone); question button ${BUDGETS.chip} ms; typed question ${BUDGETS.typed} ms; change of screen ${BUDGETS.route} ms; no long task over ${BUDGETS.longTask} ms.`);
 for (const row of rows) for (const line of row.fails) { failed = true; console.log(`FAIL  ${PROFILES[row.profile] ? PROFILES[row.profile].label : row.profile}, ${row.lang}: ${line}`); }
 if (!rows.length) failed = true;

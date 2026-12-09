@@ -1015,9 +1015,11 @@ await check("a question asked before the knowledge has arrived is kept: it shows
   need(waiting.status.length > 5, "she should say that she is preparing the answer: " + JSON.stringify(waiting));
   release();
   await page.waitForFunction(() => { const card = document.querySelector(".answer"); return !!card && !card.hidden && card.dataset.done === "true" && card.dataset.kind !== "greeting" && card.dataset.engine === "device"; }, null, { timeout: 20000 });
-  const after = await page.evaluate(() => ({ asked: document.querySelectorAll(".asked:not([hidden])").length, text: document.querySelector(".answer__text").textContent.length, busy: document.querySelector(".talk").dataset.busy, chips: document.querySelectorAll(".chips .chip--wait").length, sources: document.querySelectorAll(".answer .src").length }));
+  await page.waitForSelector("html[data-ready='1']", { timeout: 20000 });
+  const after = await page.evaluate(() => ({ asked: document.querySelectorAll(".asked:not([hidden])").length, text: document.querySelector(".answer__text").textContent.length, busy: document.querySelector(".talk").dataset.busy, chips: document.querySelectorAll(".chips .chip--wait").length, sources: document.querySelectorAll(".answer .src").length, data: document.documentElement.dataset.data || "" }));
   await context.close();
   need(dataAsked > 0, "the knowledge file was never asked for");
+  need(after.data === "1", "the page does not say that the knowledge is in (data-data on the html element): " + JSON.stringify(after));
   need(after.text > 40 && after.busy === "false" && after.chips === 0 && after.sources > 0, "the kept question was not answered properly: " + JSON.stringify(after));
   need(!trouble.length, "page errors: " + trouble.join(" | "));
 });
