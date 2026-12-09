@@ -1,0 +1,490 @@
+// The upper body of Dr Salma: torso in a white coat over a teal top, lapels, collar, buttons,
+// stethoscope and name badge. Sizes are metres in "chest space" (x to her left, y up, z toward
+// the viewer). The coat front, the teal top and the skin of the neckline are painted on one
+// canvas that is wrapped on the front of the torso; lapels and collar are raised geometry.
+
+import * as THREE from "../../../vendor/three/three.module.min.js";
+import { keyed } from "../math.js";
+import { smooth, gauss, rgba, mixHex, clamp } from "./util.js";
+import { loftSpine, mergeGeometries } from "./loft.js";
+import { softMat, canvasTexture } from "./shading.js";
+
+// ---------------------------------------------------------------- torso shape
+const CZ = -0.012;
+const EXP = 0.86;
+const halfW = keyed([
+  [0.86, 0.158], [0.94, 0.15], [1.03, 0.128], [1.12, 0.131], [1.22, 0.142], [1.3, 0.15], [1.36, 0.154],
+  [1.395, 0.15], [1.418, 0.134], [1.438, 0.108], [1.454, 0.082], [1.468, 0.062],
+]);
+const depthF = keyed([
+  [0.86, 0.1], [0.94, 0.096], [1.03, 0.086], [1.12, 0.094], [1.2, 0.108], [1.25, 0.114], [1.31, 0.104],
+  [1.37, 0.084], [1.41, 0.066], [1.44, 0.054], [1.468, 0.046],
+]);
+const depthB = keyed([
+  [0.86, 0.1], [1.03, 0.084], [1.2, 0.09], [1.32, 0.094], [1.4, 0.086], [1.44, 0.07], [1.468, 0.056],
+]);
+
+export const SHOULDER = { x: 0.146, y: 1.396, z: -0.014 };
+export const TORSO_TOP = 1.468;
+export const TORSO_BOTTOM = 0.86;
+
+// Height of the coat front over the point (x, y): the surface that lapels and buttons sit on.
+export function torsoFront(x, y) {
+  const a = halfW(y);
+  const s = Math.pow(clamp(Math.abs(x) / a, 0, 0.985), 1 / EXP);
+  const c = Math.sqrt(1 - s * s);
+  return CZ + depthF(y) * Math.pow(c, EXP) + bust(x, y);
+}
+function bust(x, y) {
+  return 0.013 * (gauss(x - 0.066, y - 1.25, 0.05, 0.05) + gauss(x + 0.066, y - 1.25, 0.05, 0.05));
+}
+
+// The texture covers this window of the chest, seen from the front.
+const WIN = { x0: -0.24, x1: 0.24, y0: 0.86, y1: 1.5 };
+const texU = (x) => (x - WIN.x0) / (WIN.x1 - WIN.x0);
+const texV = (y) => (y - WIN.y0) / (WIN.y1 - WIN.y0);
+
+function buildTorsoGeometry() {
+  const NU = 84;
+  const NV = 72;
+  const pos = [];
+  const uv = [];
+  const idx = [];
+  for (let j = 0; j <= NV + 1; j++) {
+    // more rows near the shoulders, where the outline turns quickly
+    const t = Math.min(j / NV, 1);
+    const tt = 1 - Math.pow(1 - t, 1.7);
+    const y = TORSO_BOTTOM + (TORSO_TOP - TORSO_BOTTOM) * tt;
+    const closing = j === NV + 1;
+    const a = closing ? 0.002 : halfW(y);
+    const bf = closing ? 0.002 : depthF(y);
+    const bb = closing ? 0.002 : depthB(y);
+    for (let i = 0; i <= NU; i++) {
+      const th = (i / NU) * Math.PI * 2 - Math.PI; // 0 = front
+      const sn = Math.sin(th);
+      const cs = Math.cos(th);
+      const x = a * Math.sign(sn) * Math.pow(Math.abs(sn), EXP);
+      let z = CZ + (cs > 0 ? bf : bb) * Math.sign(cs) * Math.pow(Math.abs(cs), EXP);
+      if (cs > 0 && !closing) z += bust(x, y) * smooth(0, 0.4, cs);
+      pos.push(x, closing ? y + 0.004 : y, z);
+      const back = cs < -0.12;
+      uv.push(back ? (x > 0 ? 0.992 : 0.008) : texU(x), texV(y));
+    }
+  }
+  const row = NU + 1;
+  for (let j = 0; j <= NV; j++) {
+    for (let i = 0; i < NU; i++) {
+      const a = j * row + i;
+      idx.push(a, a + 1, a + row, a + 1, a + row + 1, a + row);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  weld(g, NU, NV + 1);
+  return g;
+}
+
+function weld(g, NU, rows) {
+  const nrm = g.attributes.normal;
+  const row = NU + 1;
+  for (let j = 0; j <= rows; j++) {
+    const a = j * row;
+    const b = a + NU;
+    const x = nrm.getX(a) + nrm.getX(b);
+    const y = nrm.getY(a) + nrm.getY(b);
+    const z = nrm.getZ(a) + nrm.getZ(b);
+    const l = Math.hypot(x, y, z) || 1;
+    nrm.setXYZ(a, x / l, y / l, z / l);
+    nrm.setXYZ(b, x / l, y / l, z / l);
+  }
+}
+
+// ---------------------------------------------------------------- lapels
+// The opening of the coat: a V from the sides of the neck down to the first button.
+const V_TOP = [0.058, 1.47];
+const V_POINT = [0.0, 1.192];
+const LAPEL_TOP = 1.446;
+
+// Fold line (inner edge) and outer edge of the lapel on her left (x > 0), by height.
+function lapelInner(y) {
+  const t = (V_TOP[1] - y) / (V_TOP[1] - V_POINT[1]);
+  return V_TOP[0] + (V_POINT[0] - V_TOP[0]) * t - 0.005 * Math.sin(Math.PI * clamp(t));
+}
+const LAPEL_OUTER = [
+  [1.446, 0.094], [1.41, 0.107], [1.382, 0.11], [1.368, 0.081], [1.347, 0.114], [1.318, 0.097], [1.28, 0.068],
+  [1.24, 0.038], [1.21, 0.014], [1.192, 0.002],
+];
+function lapelOuter(y) {
+  const K = LAPEL_OUTER;
+  for (let i = 0; i < K.length - 1; i++) {
+    if (y <= K[i][0] && y >= K[i + 1][0]) {
+      const u = (K[i][0] - y) / (K[i][0] - K[i + 1][0]);
+      return K[i][1] + (K[i + 1][1] - K[i][1]) * u;
+    }
+  }
+  return y > K[0][0] ? K[0][1] : K[K.length - 1][1];
+}
+
+function buildLapelGeometry(side) {
+  const ys = new Set();
+  const N = 54;
+  for (let i = 0; i <= N; i++) ys.add(+(LAPEL_TOP + (V_POINT[1] - LAPEL_TOP) * (i / N)).toFixed(5));
+  for (const k of LAPEL_OUTER) ys.add(k[0]);
+  const rowsY = [...ys].sort((a, b) => b - a);
+  const S = [-0.06, 0, 0.12, 0.3, 0.5, 0.7, 0.88, 1, 1.05];
+  const pos = [];
+  const ao = [];
+  const idx = [];
+  for (const y of rowsY) {
+    const xi = lapelInner(y);
+    const xo = Math.max(lapelOuter(y), xi + 0.003);
+    const taper = smooth(V_POINT[1], V_POINT[1] + 0.05, y);
+    for (const s of S) {
+      const sc = clamp(s);
+      const x = xi + (xo - xi) * s;
+      const edge = s < 0 || s > 1;
+      const lift = edge ? 0.0005 : (0.0052 + 0.0034 * Math.sin(Math.PI * sc)) * (0.55 + 0.45 * taper);
+      const xx = Math.min(x, halfW(y) * 0.96);
+      pos.push(side * xx, y, torsoFront(xx, y) + lift + (side > 0 ? 0.0012 : 0));
+      ao.push(edge ? 0.5 : s === 1 || s === 0 ? 0.16 : 0);
+    }
+  }
+  const row = S.length;
+  for (let j = 0; j < rowsY.length - 1; j++) {
+    for (let i = 0; i < row - 1; i++) {
+      const a = j * row + i;
+      if (side > 0) idx.push(a, a + row, a + 1, a + 1, a + row, a + row + 1);
+      else idx.push(a, a + 1, a + row, a + 1, a + row + 1, a + row);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("aAo", new THREE.Float32BufferAttribute(ao, 1));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+// The collar: a soft band that comes round the back of the neck and meets the lapels.
+function buildCollarGeometry() {
+  const pts = [];
+  const N = 14;
+  for (let i = 0; i <= N; i++) {
+    const al = (-132 + (264 * i) / N) * (Math.PI / 180);
+    const f = Math.abs(al) / (132 * (Math.PI / 180));
+    const rx = 0.067 + 0.012 * f * f;
+    const rz = 0.07;
+    const x = rx * Math.sin(al);
+    const z = CZ - 0.004 - rz * Math.cos(al);
+    const y = 1.474 - 0.026 * f * f;
+    pts.push({ p: [x, y, z], w: 0.018 + 0.006 * f, h: 0.0055, out: [Math.sin(al), 0.75, -Math.cos(al)] });
+  }
+  return loftSpine(pts, { rings: 48, seg: 10, capStart: 0.03, capEnd: 0.03, power: 0.7 });
+}
+
+// ---------------------------------------------------------------- stethoscope
+function buildStethoscope(look) {
+  const group = new THREE.Group();
+  const lift = 0.0125;
+  const on = (x, y) => [x, y, torsoFront(x, y) + lift];
+  const path = [
+    on(-0.047, 1.178), on(-0.05, 1.23), on(-0.058, 1.3), on(-0.068, 1.37), [-0.074, 1.43, 0.034], [-0.074, 1.466, -0.004],
+    [-0.052, 1.482, -0.06], [0, 1.486, -0.082], [0.052, 1.482, -0.06], [0.074, 1.466, -0.004], [0.074, 1.43, 0.034],
+    on(0.068, 1.37), on(0.06, 1.3), on(0.054, 1.235),
+  ];
+  const tube = loftSpine(
+    path.map((p) => ({ p, w: 0.0052, h: 0.0052, out: [p[0] * 4, 0.2, 1] })),
+    { rings: 96, seg: 10, capStart: 0.01, capEnd: 0.01 }
+  );
+  const tubeMat = softMat({ color: look.steth, shade: "#6f7890", spec: 0.35, gloss: 30, rimAmt: 0.5, rim: "#9fb4d8", band: 0.42 });
+  group.add(new THREE.Mesh(tube, tubeMat));
+  const metal = softMat({ color: look.stethMetal, shade: "#8d99ad", spec: 0.9, gloss: 22, rimAmt: 0.6, band: 0.45 });
+  // chest piece
+  const cp = on(-0.046, 1.158);
+  const piece = new THREE.Group();
+  piece.position.set(cp[0], cp[1], cp[2] + 0.004);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.0215, 0.0235, 0.011, 28), metal);
+  disc.rotation.x = Math.PI / 2;
+  piece.add(disc);
+  const face = new THREE.Mesh(new THREE.CylinderGeometry(0.0175, 0.0175, 0.0125, 28), softMat({ color: "#eef2f7", shade: "#aab4c4", spec: 0.5, gloss: 12 }));
+  face.rotation.x = Math.PI / 2;
+  piece.add(face);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.0046, 0.0046, 0.02, 12), metal);
+  stem.position.set(-0.001, 0.025, -0.001);
+  piece.add(stem);
+  piece.rotation.y = -0.22;
+  group.add(piece);
+  // the two ear tubes at the other end
+  const y0 = on(0.054, 1.235);
+  for (const s of [-1, 1]) {
+    const a = [y0[0], y0[1], y0[2]];
+    const b = on(0.054 + s * 0.008, 1.2);
+    const c = on(0.054 + s * 0.017, 1.158);
+    const ear = loftSpine(
+      [a, b, c].map((p) => ({ p, w: 0.0036, h: 0.0036, out: [0, 0, 1] })),
+      { rings: 14, seg: 8, capStart: 0.02, capEnd: 0.02 }
+    );
+    group.add(new THREE.Mesh(ear, metal));
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.0062, 12, 10), tubeMat);
+    tip.position.set(c[0], c[1] - 0.004, c[2]);
+    group.add(tip);
+  }
+  return group;
+}
+
+// ---------------------------------------------------------------- painted coat front
+function paintTorso(look) {
+  const c = document.createElement("canvas");
+  c.width = 768;
+  c.height = 1024;
+  const x = c.getContext("2d");
+  x.fillStyle = look.coat;
+  x.fillRect(0, 0, c.width, c.height);
+  const k = c.width / (WIN.x1 - WIN.x0);
+  x.setTransform(k, 0, 0, -k, -WIN.x0 * k, WIN.y1 * k);
+  const blob = (bx, by, rx, ry, col, a) => {
+    x.save();
+    x.translate(bx, by);
+    x.scale(rx, ry);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, rgba(col, a));
+    g.addColorStop(0.6, rgba(col, a * 0.45));
+    g.addColorStop(1, rgba(col, 0));
+    x.fillStyle = g;
+    x.beginPath();
+    x.arc(0, 0, 1, 0, Math.PI * 2);
+    x.fill();
+    x.restore();
+  };
+  // soft folds of the coat
+  blob(-0.085, 1.1, 0.03, 0.16, look.coatShade, 0.5);
+  blob(0.09, 1.08, 0.03, 0.17, look.coatShade, 0.5);
+  blob(0, 1.0, 0.16, 0.05, look.coatShade, 0.35);
+  // the opening: teal top
+  const open = () => {
+    x.beginPath();
+    x.moveTo(-V_TOP[0] - 0.03, 1.5);
+    x.lineTo(-V_TOP[0], V_TOP[1]);
+    x.lineTo(V_POINT[0], V_POINT[1]);
+    x.lineTo(V_TOP[0], V_TOP[1]);
+    x.lineTo(V_TOP[0] + 0.03, 1.5);
+    x.closePath();
+  };
+  x.save();
+  open();
+  x.clip();
+  const tg = x.createLinearGradient(0, 1.4, 0, 1.19);
+  tg.addColorStop(0, mixHex(look.top, "#ffffff", 0.06));
+  tg.addColorStop(1, look.topShade);
+  x.fillStyle = tg;
+  x.fillRect(-0.2, 1.1, 0.4, 0.4);
+  // shade from the lapels on the top, and a centre fold
+  for (const s of [-1, 1]) {
+    x.save();
+    x.strokeStyle = rgba("#06383d", 0.42);
+    x.lineWidth = 0.026;
+    x.shadowColor = rgba("#06383d", 0.6);
+    x.shadowBlur = 0.012 * k;
+    x.beginPath();
+    x.moveTo(s * V_TOP[0], V_TOP[1]);
+    x.lineTo(V_POINT[0], V_POINT[1]);
+    x.stroke();
+    x.restore();
+  }
+  blob(0.004, 1.3, 0.012, 0.07, look.topShade, 0.3);
+  // skin above the neckline (a soft scoop)
+  const scoop = (dy) => {
+    x.beginPath();
+    x.moveTo(-0.11, 1.5);
+    x.lineTo(-0.11, 1.452 + dy);
+    x.bezierCurveTo(-0.07, 1.44 + dy, -0.046, 1.388 + dy, 0, 1.386 + dy);
+    x.bezierCurveTo(0.046, 1.388 + dy, 0.07, 1.44 + dy, 0.11, 1.452 + dy);
+    x.lineTo(0.11, 1.5);
+    x.closePath();
+  };
+  scoop(0);
+  x.fillStyle = look.skin;
+  x.fill();
+  x.save();
+  scoop(0);
+  x.clip();
+  // the shade under the chin and the collar bones
+  const sh = mixHex(look.skinShade, "#8a4a38", 0.3);
+  blob(0, 1.475, 0.075, 0.05, sh, 0.55);
+  blob(0, 1.4, 0.014, 0.014, sh, 0.22);
+  for (const s of [-1, 1]) {
+    x.save();
+    x.lineCap = "round";
+    x.strokeStyle = rgba(sh, 0.2);
+    x.lineWidth = 0.007;
+    x.shadowColor = rgba(sh, 0.4);
+    x.shadowBlur = 0.008 * k;
+    x.beginPath();
+    x.moveTo(s * 0.014, 1.41);
+    x.quadraticCurveTo(s * 0.04, 1.416, s * 0.07, 1.432);
+    x.stroke();
+    x.restore();
+    blob(s * 0.04, 1.426, 0.03, 0.008, look.skinLight, 0.35);
+  }
+  x.restore();
+  // the trim of the neckline
+  x.save();
+  x.strokeStyle = mixHex(look.topShade, "#000000", 0.15);
+  x.lineWidth = 0.0045;
+  x.beginPath();
+  x.moveTo(-0.11, 1.452);
+  x.bezierCurveTo(-0.07, 1.44, -0.046, 1.388, 0, 1.386);
+  x.bezierCurveTo(0.046, 1.388, 0.07, 1.44, 0.11, 1.452);
+  x.stroke();
+  x.strokeStyle = rgba(mixHex(look.top, "#ffffff", 0.35), 0.5);
+  x.lineWidth = 0.0016;
+  x.beginPath();
+  x.moveTo(-0.1, 1.444);
+  x.bezierCurveTo(-0.068, 1.433, -0.046, 1.381, 0, 1.379);
+  x.bezierCurveTo(0.046, 1.381, 0.068, 1.433, 0.1, 1.444);
+  x.stroke();
+  x.restore();
+  x.restore();
+  // a soft shadow under each lapel, so the lapels read on the white coat
+  for (const s of [-1, 1]) {
+    x.save();
+    x.strokeStyle = rgba(look.coatLine, 0.75);
+    x.lineWidth = 0.008;
+    x.lineJoin = "round";
+    x.shadowColor = rgba(mixHex(look.coatLine, "#7f8ea8", 0.5), 0.9);
+    x.shadowBlur = 0.009 * k;
+    x.shadowOffsetY = 0.004 * k;
+    x.beginPath();
+    LAPEL_OUTER.forEach((q, i) => (i ? x.lineTo(s * (q[1] - 0.004), q[0]) : x.moveTo(s * (q[1] - 0.004), q[0])));
+    x.stroke();
+    x.restore();
+  }
+  // the front edge below the first button, with its shade
+  x.save();
+  x.strokeStyle = rgba(mixHex(look.coatLine, "#7f8ea8", 0.4), 0.95);
+  x.lineWidth = 0.003;
+  x.shadowColor = rgba("#8c9ab4", 0.8);
+  x.shadowBlur = 0.008 * k;
+  x.shadowOffsetX = -0.003 * k;
+  x.beginPath();
+  x.moveTo(0.003, V_POINT[1] + 0.004);
+  x.quadraticCurveTo(0.007, 1.05, 0.004, 0.86);
+  x.stroke();
+  x.restore();
+  // breast pocket (on her right, where the hair is tucked back)
+  x.save();
+  x.strokeStyle = rgba(mixHex(look.coatLine, "#7f8ea8", 0.35), 0.95);
+  x.lineWidth = 0.0026;
+  x.lineJoin = "round";
+  x.shadowColor = rgba("#8c9ab4", 0.55);
+  x.shadowBlur = 0.005 * k;
+  x.shadowOffsetY = 0.002 * k;
+  x.beginPath();
+  x.moveTo(-0.126, 1.264);
+  x.lineTo(-0.064, 1.258);
+  x.lineTo(-0.066, 1.19);
+  x.quadraticCurveTo(-0.096, 1.18, -0.124, 1.194);
+  x.closePath();
+  x.stroke();
+  x.restore();
+  return c;
+}
+
+// ---------------------------------------------------------------- badge
+function paintBadge(look, lang) {
+  const c = document.createElement("canvas");
+  c.width = 320;
+  c.height = 208;
+  const x = c.getContext("2d");
+  const draw = (family) => {
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.fillStyle = "#ffffff";
+    x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = look.badge;
+    x.fillRect(0, 0, c.width, 132);
+    x.fillStyle = look.badgeText;
+    x.textAlign = "center";
+    x.textBaseline = "middle";
+    x.direction = "rtl";
+    x.font = `700 74px ${family}`;
+    x.fillText("د. سلمى", c.width / 2, 68);
+    x.direction = "ltr";
+    x.fillStyle = look.badge;
+    x.font = `700 50px ${family}`;
+    x.fillText("AI", c.width / 2, 172);
+    x.strokeStyle = rgba(look.badge, 0.35);
+    x.lineWidth = 6;
+    x.strokeRect(3, 3, c.width - 6, c.height - 6);
+  };
+  draw("system-ui, sans-serif");
+  return { canvas: c, draw, lang };
+}
+
+// The app's own Arabic font is used for the badge when it can be loaded.
+function loadBadgeFont(badge, texture, alive) {
+  if (typeof FontFace === "undefined" || !document.fonts) return;
+  try {
+    const url = new URL("../../../fonts/alexandria-arabic.woff2", import.meta.url);
+    const face = new FontFace("SalmaBadge", `url("${url.href}")`, { weight: "100 900" });
+    face
+      .load()
+      .then((f) => {
+        if (!alive()) return;
+        document.fonts.add(f);
+        badge.draw("SalmaBadge, system-ui, sans-serif");
+        texture.needsUpdate = true;
+      })
+      .catch(() => {});
+  } catch (e) {
+    /* the plain font stays */
+  }
+}
+
+// ---------------------------------------------------------------- assembly
+export function buildBody(look, { lang = "ar", alive = () => true } = {}) {
+  const group = new THREE.Group();
+  const torsoTex = canvasTexture(paintTorso(look));
+  const coatOpts = { color: look.coat, shade: "#c9d3e6", rim: "#ffffff", rimAmt: 0.25, band: 0.4, soft: 0.3, fill: 0.55 };
+  const torso = new THREE.Mesh(buildTorsoGeometry(), softMat({ ...coatOpts, map: torsoTex }));
+  group.add(torso);
+  const coatMat = softMat(coatOpts);
+  group.add(new THREE.Mesh(buildLapelGeometry(1), coatMat));
+  group.add(new THREE.Mesh(buildLapelGeometry(-1), coatMat));
+  group.add(new THREE.Mesh(buildCollarGeometry(), coatMat));
+  // buttons
+  const btnMat = softMat({ color: mixHex(look.coat, look.coatLine, 0.55), shade: "#aab6cc", spec: 0.3, gloss: 20 });
+  const btnGeo = new THREE.SphereGeometry(0.0085, 16, 10);
+  for (const y of [1.168, 1.068, 0.968]) {
+    const b = new THREE.Mesh(btnGeo, btnMat);
+    b.position.set(-0.007, y, torsoFront(-0.007, y) + 0.0012);
+    b.scale.set(1, 1, 0.34);
+    group.add(b);
+  }
+  group.add(buildStethoscope(look));
+  // badge on the breast pocket
+  const badge = paintBadge(look, lang);
+  const badgeTex = canvasTexture(badge.canvas);
+  const bx = -0.095;
+  const by = 1.236;
+  const bz = torsoFront(bx, by);
+  const slope = (torsoFront(bx + 0.01, by) - torsoFront(bx - 0.01, by)) / 0.02;
+  const card = new THREE.Group();
+  card.position.set(bx, by, bz + 0.0045);
+  card.rotation.y = -Math.atan(slope);
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.0325, 0.003), softMat({ color: "#ffffff", shade: "#b9c4d8" }));
+  card.add(plate);
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(0.0485, 0.031), softMat({ map: badgeTex, flat: true }));
+  front.position.z = 0.0017;
+  card.add(front);
+  const clip = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.004), softMat({ color: look.stethMetal, shade: "#8d99ad", spec: 0.8, gloss: 20 }));
+  clip.position.set(0, 0.02, 0.001);
+  card.add(clip);
+  group.add(card);
+  loadBadgeFont(badge, badgeTex, alive);
+  return { group, torso };
+}
+
+export { mergeGeometries };

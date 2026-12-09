@@ -1,0 +1,234 @@
+// Arms and hands. Each arm is a shoulder, an elbow and a wrist placed by a small two-bone
+// solver: a gesture only says where the hand should be, which way the fingers point and which
+// way the palm faces. Hands have a palm, four three-jointed fingers and a thumb.
+
+import * as THREE from "../../../vendor/three/three.module.min.js";
+import { smooth, gauss, clamp } from "./util.js";
+import { softMat } from "./shading.js";
+import { SHOULDER } from "./body.js";
+
+export const ARM = { upper: 0.262, fore: 0.236 };
+const DOWN = new THREE.Vector3(0, -1, 0);
+
+// A rounded limb along -Y: radius r0 at the joint (y = 0), r1 at the far end (y = -len).
+function limb(r0, r1, len, seg = 20, bulge = 0) {
+  const pts = [];
+  const C = 8;
+  for (let i = 0; i <= C; i++) {
+    const a = (-90 + (90 * i) / C) * (Math.PI / 180);
+    pts.push(new THREE.Vector2(Math.max(r1 * Math.cos(a), 0.0001), -len + r1 * Math.sin(a)));
+  }
+  const M = 10;
+  for (let i = 1; i < M; i++) {
+    const t = i / M;
+    const r = r1 + (r0 - r1) * t + bulge * Math.sin(Math.PI * t);
+    pts.push(new THREE.Vector2(r, -len * (1 - t)));
+  }
+  for (let i = 0; i <= C; i++) {
+    const a = ((90 * i) / C) * (Math.PI / 180);
+    pts.push(new THREE.Vector2(Math.max(r0 * Math.cos(a), 0.0001), r0 * Math.sin(a)));
+  }
+  return new THREE.LatheGeometry(pts, seg);
+}
+
+function palmGeometry() {
+  const g = new THREE.SphereGeometry(1, 26, 18);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i);
+    const y = p.getY(i);
+    const z = p.getZ(i);
+    const narrow = 0.74 + 0.26 * smooth(-1, 0.1, y);
+    const px = Math.sign(x) * Math.pow(Math.abs(x), 0.72) * 0.0385 * narrow;
+    const py = 0.047 + Math.sign(y) * Math.pow(Math.abs(y), 0.7) * 0.05;
+    let pz = z * 0.0128;
+    // the cushion at the base of the thumb, and a flatter back of the hand
+    if (z > 0) pz += 0.0035 * gauss(px + 0.02, py - 0.03, 0.016, 0.022);
+    p.setXYZ(i, px, py, pz);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+const FINGERS = [
+  { base: [-0.0262, 0.089, 0], len: 0.066, rz: 0.075, r: 1 },
+  { base: [-0.0088, 0.0935, 0], len: 0.073, rz: 0.015, r: 1.02 },
+  { base: [0.0085, 0.0905, 0], len: 0.067, rz: -0.05, r: 0.97 },
+  { base: [0.0248, 0.0815, 0], len: 0.053, rz: -0.13, r: 0.86 },
+];
+const PH = [0.46, 0.3, 0.24];
+const PR = [0.0084, 0.0075, 0.0067, 0.0058];
+
+// Named hand shapes: how far each finger is curled (index, middle, ring, little), the thumb,
+// and how far the fingers fan apart.
+export const HAND_SHAPES = {
+  relaxed: { curl: [0.22, 0.28, 0.34, 0.4], thumb: 0.25, spread: 0.5 },
+  open: { curl: [0.03, 0.02, 0.04, 0.08], thumb: 0.0, spread: 1 },
+  soft: { curl: [0.1, 0.13, 0.17, 0.22], thumb: 0.1, spread: 0.8 },
+  flat: { curl: [0.0, 0.0, 0.0, 0.02], thumb: 0.05, spread: 0.3 },
+  fist: { curl: [1, 1, 1, 1], thumb: 0.85, spread: 0.2 },
+  point: { curl: [0.0, 0.95, 1, 1], thumb: 0.9, spread: 0.3 },
+  two: { curl: [0.0, 0.0, 1, 1], thumb: 0.9, spread: 1 },
+  three: { curl: [0.0, 0.0, 0.02, 1], thumb: 0.95, spread: 0.9 },
+};
+
+function buildHand(side, skinMat) {
+  const root = new THREE.Group();
+  const inner = new THREE.Group();
+  inner.scale.x = side;
+  root.add(inner);
+  const wrist = new THREE.Mesh(limb(0.0225, 0.0235, 0.07, 16), skinMat);
+  wrist.position.y = 0.014;
+  wrist.scale.z = 0.8;
+  inner.add(wrist);
+  inner.add(new THREE.Mesh(palmGeometry(), skinMat));
+  const fingers = FINGERS.map((f) => {
+    const joints = [];
+    let parent = inner;
+    let offset = f.base;
+    for (let k = 0; k < 3; k++) {
+      const j = new THREE.Group();
+      j.position.set(offset[0], offset[1], offset[2]);
+      const L = f.len * PH[k];
+      const m = new THREE.Mesh(limb(PR[k] * f.r, PR[k + 1] * f.r, L, 10), skinMat);
+      m.rotation.x = Math.PI; // the limb runs along -Y; fingers grow along +Y
+      j.add(m);
+      parent.add(j);
+      joints.push(j);
+      parent = j;
+      offset = [0, L, 0];
+    }
+    return { joints, rz: f.rz };
+  });
+  // thumb
+  const thumb = [];
+  {
+    let parent = inner;
+    let offset = [-0.027, 0.03, 0.006];
+    const lens = [0.038, 0.03, 0.025];
+    const rad = [0.0112, 0.0096, 0.0084, 0.0072];
+    for (let k = 0; k < 3; k++) {
+      const j = new THREE.Group();
+      j.rotation.order = "ZXY";
+      j.position.set(offset[0], offset[1], offset[2]);
+      const m = new THREE.Mesh(limb(rad[k], rad[k + 1], lens[k], 10), skinMat);
+      m.rotation.x = Math.PI;
+      j.add(m);
+      parent.add(j);
+      thumb.push(j);
+      parent = j;
+      offset = [0, lens[k], 0];
+    }
+  }
+  const cur = { curl: [0.25, 0.3, 0.35, 0.4], thumb: 0.25, spread: 0.5 };
+  function apply() {
+    for (let i = 0; i < 4; i++) {
+      const c = cur.curl[i];
+      const f = fingers[i];
+      f.joints[0].rotation.set(c * 1.38, 0, f.rz * (0.35 + 1.25 * cur.spread) * (1 - 0.8 * c));
+      f.joints[1].rotation.x = c * 1.7;
+      f.joints[2].rotation.x = c * 1.05;
+    }
+    const t = cur.thumb;
+    thumb[0].rotation.set(0.18 + 0.62 * t, -0.5 * t, 0.92 - 0.5 * t + 0.16 * (cur.spread - 0.5));
+    thumb[1].rotation.set(0.55 * t, 0, -0.3 * t - 0.1);
+    thumb[2].rotation.set(0.75 * t + 0.08, 0, -0.08);
+  }
+  apply();
+  return {
+    root,
+    // move toward a named shape; rate is how fast (per second)
+    ease(shape, k) {
+      for (let i = 0; i < 4; i++) cur.curl[i] += (shape.curl[i] - cur.curl[i]) * k;
+      cur.thumb += (shape.thumb - cur.thumb) * k;
+      cur.spread += (shape.spread - cur.spread) * k;
+      apply();
+    },
+  };
+}
+
+// side: +1 = her left arm (x > 0), -1 = her right arm.
+export function buildArm(side, look, mats) {
+  const group = new THREE.Group();
+  const S = new THREE.Vector3(side * SHOULDER.x, SHOULDER.y, SHOULDER.z);
+  const upper = new THREE.Group();
+  upper.position.copy(S);
+  upper.add(new THREE.Mesh(limb(0.0505, 0.041, ARM.upper, 22, 0.002), mats.coat));
+  const fore = new THREE.Group();
+  const sleeveLen = ARM.fore - 0.03;
+  fore.add(new THREE.Mesh(limb(0.041, 0.0335, sleeveLen, 22, 0.0015), mats.coat));
+  // the cuff: a slightly wider band at the end of the sleeve
+  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.0352, 0.0345, 0.034, 22, 1, false), mats.coat);
+  cuff.position.y = -sleeveLen + 0.006;
+  fore.add(cuff);
+  const hand = buildHand(side, mats.skin);
+  group.add(upper, fore, hand.root);
+
+  const E = new THREE.Vector3();
+  const W = new THREE.Vector3();
+  const dir = new THREE.Vector3();
+  const pole = new THREE.Vector3();
+  const vx = new THREE.Vector3();
+  const vy = new THREE.Vector3();
+  const vz = new THREE.Vector3();
+  const tmp = new THREE.Vector3();
+  const basis = new THREE.Matrix4();
+  const reach = ARM.upper + ARM.fore - 0.004;
+
+  // pos, fingers, palm and poleHint are THREE.Vector3 in chest space.
+  function solve(pos, fingersDir, palmDir, poleHint) {
+    dir.copy(pos).sub(S);
+    let d = dir.length();
+    if (d < 1e-4) {
+      dir.set(0, -1, 0);
+      d = 1e-4;
+    } else dir.multiplyScalar(1 / d);
+    d = clamp(d, 0.08, reach);
+    W.copy(S).addScaledVector(dir, d);
+    const a = (ARM.upper * ARM.upper - ARM.fore * ARM.fore + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(ARM.upper * ARM.upper - a * a, 0));
+    pole.copy(poleHint).addScaledVector(dir, -poleHint.dot(dir));
+    if (pole.lengthSq() < 1e-6) pole.set(side, 0, -0.2);
+    pole.normalize();
+    E.copy(S).addScaledVector(dir, a).addScaledVector(pole, h);
+    upper.quaternion.setFromUnitVectors(DOWN, tmp.copy(E).sub(S).normalize());
+    fore.position.copy(E);
+    fore.quaternion.setFromUnitVectors(DOWN, tmp.copy(W).sub(E).normalize());
+    // the hand: y along the fingers, z out of the palm
+    vy.copy(fingersDir).normalize();
+    vz.copy(palmDir).addScaledVector(vy, -palmDir.dot(vy));
+    if (vz.lengthSq() < 1e-6) vz.set(0, 0, 1);
+    vz.normalize();
+    vx.crossVectors(vy, vz);
+    basis.makeBasis(vx, vy, vz);
+    hand.root.quaternion.setFromRotationMatrix(basis);
+    hand.root.position.copy(W);
+  }
+  return { group, solve, hand, shoulder: S, wrist: W };
+}
+
+export function armMaterials(look) {
+  return {
+    coat: softMat({ color: look.coat, shade: "#c9d3e6", rim: "#ffffff", rimAmt: 0.25, band: 0.4, soft: 0.3, fill: 0.55 }),
+    skin: skinMaterial(look),
+  };
+}
+
+// One skin shading for the head, neck, ears and hands, so that they match.
+export function skinMaterial(look, extra = {}) {
+  return softMat({
+    color: look.skin,
+    shade: "#e0a892",
+    rim: "#ffe9d6",
+    glow: "#ff7448",
+    rimAmt: 0.3,
+    rimPow: 3.0,
+    band: 0.42,
+    soft: 0.3,
+    sss: 0.06,
+    fill: 0.5,
+    spec: 0.04,
+    gloss: 18,
+    ...extra,
+  });
+}
