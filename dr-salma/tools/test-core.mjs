@@ -1976,8 +1976,11 @@ if (kb) {
     const missing = await timed(t, "is it true that teething causes a high fever in babies?");
     ok(!missing.rumour && missing.text && !FILES_WORDS.test(missing.text), "no correction without its set: " + missing.kind);
     eq(await t.convo.ask("", { rumourId: "rm-children-01" }), null, "an id from a missing set with no words asks nothing");
-    // without any health library at all
-    const bare = await real({ health: null });
+    // without any health library at all (its index built beforehand, as for the other timed questions here: the
+    // build itself is timed by the speed check on the device)
+    const bareIndex = retrievalModule.createIndex(kb, undefined);
+    const bareReady = { ...retrievalModule, createIndex: () => bareIndex, createIndexSteps: () => ({ index: bareIndex, done: () => true, step: () => true, finish: () => bareIndex }) };
+    const bare = await real({ health: null, env: { retrieval: bareReady, server: null } });
     const turn = await timed(bare, "I heard that the HPV vaccine causes infertility");
     ok(turn.rumour && turn.rumour.id === "mf10" && turn.cardIds[0] === "A02", "the older statements need only the vaccine answers");
     // and the shipped data, whatever it holds, has the shape the app reads

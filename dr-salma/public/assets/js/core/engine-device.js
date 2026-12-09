@@ -1203,11 +1203,17 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
 
     // a typed rumour ("is it true that…", «هل صحيح أن…», «سمعت أن…», or the claim itself) is answered as a correction
     const limit = persona.limitOf(text, l);
-    const heard = !limit && t.awaiting !== "age" ? rumourMatch(text, l) : null;
-    if (heard) {
+    let heard = t.awaiting !== "age" ? rumourMatch(text, l) : null;
+    // a plain question in two parts ("is the flu vaccine safe in pregnancy, and can I take it while breastfeeding?")
+    // asks two things and gets both answers, below; one correction would answer only half of it
+    if (heard && !(retrieval.hearsay && retrieval.hearsay(text, l)) && String(text).split(SPLIT[l]).filter((b) => b.trim()).length === 2 && twoParts(text, l, country, createThread())) heard = null;
+    if (heard && !limit) {
       const ownCard = heard.rumour.fromCard ? cards.get(heard.rumour.cardId) : null;
       return done({ ...correctionAnswer(heard.rumour, l, country, t), lead: leadFor(text, l, t, ownCard, who) }, "rumour");
     }
+    // a decision for one person put as the claim ("should I stop my tablets now I'm pregnant?"): the decision stays with
+    // the clinician, and the correction follows as the general information, when the question is near the claim itself
+    if (heard && heard.close && limit !== "dose") return done({ ...correctionAnswer(heard.rumour, l, country, t), lead: persona.limitReply(limit, l, country, true).lead }, "rumour");
 
     const byAge = readAge(text, l) || t.awaiting === "age" ? scheduleAnswer(text, l, country, t, whole, who) : null;
     if (byAge && !byAge.clarify) return done(byAge, "visit");
