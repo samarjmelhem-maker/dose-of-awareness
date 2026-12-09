@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The campaign's colours: blue for the bars, Dr Salma's teal as the accent, warm white behind the opening icon. -->
+    <color name="colorPrimary">#0B67B2</color>
+    <color name="colorPrimaryDark">#084E8A</color>
+    <color name="colorAccent">#0E7C86</color>
+    <color name="splash_background">#FBF6EE</color>
+</resources>

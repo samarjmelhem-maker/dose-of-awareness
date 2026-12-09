@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dr Salma</string>
+    <string name="title_activity_main">Dr Salma</string>
+    <string name="package_name">jo.edu.ju.doseofawareness.drsalma</string>
+    <string name="custom_url_scheme">jo.edu.ju.doseofawareness.drsalma</string>
+</resources>

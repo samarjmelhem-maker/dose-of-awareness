@@ -1,0 +1,421 @@
+// Prepares the web app in public/ for publishing. Run with: npm run build
+//
+// What it does, in order:
+//   1. Checks the app's card for phones (public/manifest.webmanifest) and that every icon it names exists
+//      at the size it states.
+//   2. While the pre-launch preview is on, asks search engines not to list the app; after launch, removes
+//      that request. It reads "preview" and "launch" in public/assets/js/config.js and changes one marked
+//      line of public/index.html, nothing else.
+//   3. Writes public/sw.js, the small file that lets the app open without a connection.
+//   4. Prints every published file with its size.
+// A step whose file does not exist yet is skipped with a note.
+//
+// Options, for trying things out:
+//   --today=2026-12-27   pretend it is that day (to see what happens on launch day)
+//   --root=some/folder   work on a copy of the project in that folder
+
+import { createHash } from "node:crypto";
+import { readFile, writeFile, readdir, stat } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const options = Object.fromEntries(
+  process.argv.slice(2).map((word) => {
+    const match = /^--([a-z]+)(?:=(.*))?$/.exec(word);
+    return match ? [match[1], match[2] ?? "true"] : [word, "true"];
+  })
+);
+const root = options.root ? path.resolve(options.root) : path.resolve(here, "..");
+const pub = path.join(root, "public");
+const notes = [];
+const problems = [];
+
+// ---------------------------------------------------------------------------------------------------------
+// Small helpers
+
+const toPosix = (file) => file.split(path.sep).join("/");
+const exists = (file) => stat(file).then((info) => info.isFile(), () => false);
+
+async function walk(folder, base = folder) {
+  const found = [];
+  const entries = await readdir(folder, { withFileTypes: true }).catch(() => []);
+  for (const entry of entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+    if (entry.name.startsWith(".")) continue;
+    const full = path.join(folder, entry.name);
+    if (entry.isDirectory()) found.push(...(await walk(full, base)));
+    else if (entry.isFile()) found.push({ rel: toPosix(path.relative(base, full)), full, size: (await stat(full)).size });
+  }
+  return found;
+}
+
+function kilobytes(bytes) {
+  return bytes >= 1024 * 1024 ? (bytes / 1024 / 1024).toFixed(2) + " MB" : (bytes / 1024).toFixed(1) + " KB";
+}
+
+function pngSize(buffer) {
+  if (buffer.length < 24 || buffer.toString("latin1", 1, 4) !== "PNG") return null;
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
+// The settings file is read as text. Comments are taken out first, so an example inside a comment is never
+// mistaken for the setting itself. Quoted text (an address with // in it, for instance) is left untouched.
+function withoutComments(source) {
+  let out = "";
+  let quote = "";
+  for (let i = 0; i < source.length; i += 1) {
+    const char = source[i];
+    const next = source[i + 1];
+    if (quote) {
+      out += char;
+      if (char === "\\") {
+        out += next ?? "";
+        i += 1;
+      } else if (char === quote) quote = "";
+    } else if (char === '"' || char === "'" || char === "`") {
+      quote = char;
+      out += char;
+    } else if (char === "/" && next === "/") {
+      while (i < source.length && source[i] !== "\n") i += 1;
+      out += "\n";
+    } else if (char === "/" && next === "*") {
+      const end = source.indexOf("*/", i + 2);
+      i = end < 0 ? source.length : end + 1;
+      out += " ";
+    } else out += char;
+  }
+  return out;
+}
+
+function setting(source, key) {
+  const match = new RegExp(`(?:^|[\\s{,])["']?${key}["']?\\s*:\\s*(true|false|"[^"\\n]*"|'[^'\\n]*')`).exec(source);
+  if (!match) return undefined;
+  if (match[1] === "true") return true;
+  if (match[1] === "false") return false;
+  return match[1].slice(1, -1);
+}
+
+// Today's date in Jordan, as 2026-12-08, so that the answer does not depend on where the tool runs.
+function todayInJordan() {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(options.today || "")) return options.today;
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Amman", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// 1. The app's card for phones
+
+async function checkManifest() {
+  const file = path.join(pub, "manifest.webmanifest");
+  if (!(await exists(file))) {
+    problems.push("public/manifest.webmanifest is missing.");
+    return;
+  }
+  let card;
+  try {
+    card = JSON.parse(await readFile(file, "utf8"));
+  } catch (error) {
+    problems.push("public/manifest.webmanifest is not valid JSON: " + error.message);
+    return;
+  }
+  const bad = (text) => problems.push("manifest.webmanifest: " + text);
+  const local = (value) => typeof value === "string" && value !== "" && !/^([a-z][a-z0-9+.-]*:|\/)/i.test(value) && !value.includes("..");
+  for (const key of ["name", "short_name", "start_url", "scope", "display", "background_color", "theme_color", "lang", "dir"]) {
+    if (typeof card[key] !== "string" || card[key].trim() === "") bad(`"${key}" is missing.`);
+  }
+  for (const key of ["start_url", "scope"]) {
+    if (typeof card[key] === "string" && !local(card[key])) bad(`"${key}" must be a path inside the app that starts with ./`);
+  }
+  if (card.display && !["standalone", "fullscreen", "minimal-ui"].includes(card.display)) bad(`"display" is "${card.display}"; an installed app needs standalone.`);
+  for (const key of ["background_color", "theme_color"]) {
+    if (typeof card[key] === "string" && !/^#[0-9a-f]{6}$/i.test(card[key])) bad(`"${key}" must be a colour such as #0B67B2.`);
+  }
+  if (card.dir && !["rtl", "ltr", "auto"].includes(card.dir)) bad(`"dir" must be rtl, ltr or auto.`);
+
+  const icons = Array.isArray(card.icons) ? card.icons : [];
+  if (!icons.length) bad("no icons are listed.");
+  const seen = { any192: false, any512: false, maskable: false };
+  for (const icon of icons) {
+    if (!local(icon.src)) {
+      bad(`icon "${icon.src}" must be a file inside the app.`);
+      continue;
+    }
+    const iconFile = path.join(pub, icon.src);
+    if (!(await exists(iconFile))) {
+      bad(`icon ${icon.src} does not exist. Run: npm run icons`);
+      continue;
+    }
+    const purposes = String(icon.purpose || "any").split(/\s+/);
+    if (/\.png$/i.test(icon.src)) {
+      const size = pngSize(await readFile(iconFile));
+      if (!size) bad(`icon ${icon.src} is not a PNG picture.`);
+      else if (icon.sizes !== `${size.width}x${size.height}`) bad(`icon ${icon.src} is ${size.width}x${size.height} but the card says ${icon.sizes}.`);
+      if (icon.type !== "image/png") bad(`icon ${icon.src} needs "type": "image/png".`);
+      if (size && purposes.includes("any") && size.width === 192) seen.any192 = true;
+      if (size && purposes.includes("any") && size.width === 512) seen.any512 = true;
+    }
+    if (purposes.includes("maskable")) seen.maskable = true;
+  }
+  if (icons.length && !seen.any192) bad("an ordinary icon of 192x192 is needed.");
+  if (icons.length && !seen.any512) bad("an ordinary icon of 512x512 is needed.");
+  if (icons.length && !seen.maskable) bad("a maskable icon is needed, so phones can cut the icon to their own shape.");
+
+  for (const shortcut of Array.isArray(card.shortcuts) ? card.shortcuts : []) {
+    if (!shortcut.name || !local(shortcut.url)) bad(`shortcut "${shortcut.name || "?"}" needs a name and an address inside the app.`);
+    for (const icon of shortcut.icons || []) {
+      if (!local(icon.src) || !(await exists(path.join(pub, icon.src)))) bad(`shortcut icon ${icon.src} does not exist.`);
+    }
+  }
+  if (!problems.length) notes.push(`The app's card is in order: ${icons.length} icons, ${(card.shortcuts || []).length} shortcuts.`);
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// 2. Search engines during the preview
+
+const MARK = "preview-robots:";
+const MANAGED = /(?:<meta\s+name=["']robots["'][^>]*>[ \t]*)?<!--\s*preview-robots:[^>]*-->/i;
+const PLAIN = /<meta\s+name=["']robots["'][^>]*>/i;
+
+async function previewLine() {
+  const page = path.join(pub, "index.html");
+  const settings = path.join(pub, "assets", "js", "config.js");
+  if (!(await exists(page))) {
+    notes.push("public/index.html does not exist yet: the search-engine line was skipped.");
+    return;
+  }
+  if (!(await exists(settings))) {
+    notes.push("public/assets/js/config.js does not exist yet: the search-engine line was skipped.");
+    return;
+  }
+  const source = withoutComments(await readFile(settings, "utf8"));
+  const preview = setting(source, "preview");
+  const launch = setting(source, "launch");
+  const today = todayInJordan();
+  let hidden;
+  let why;
+  if (preview === true) {
+    hidden = true;
+    why = "preview is true";
+  } else if (preview === false) {
+    hidden = false;
+    why = "preview is false";
+  } else if (preview === "auto" && typeof launch === "string" && /^\d{4}-\d{2}-\d{2}$/.test(launch)) {
+    hidden = today < launch;
+    why = hidden ? `preview is "auto" and the launch date ${launch} has not come yet (today is ${today})` : `preview is "auto" and the launch date ${launch} has come`;
+  } else {
+    hidden = true;
+    why = "the preview and launch settings could not be read, so the careful choice was made";
+    notes.push('config.js: "preview" should be true, false or "auto", and "launch" a date such as "2026-12-27".');
+  }
+
+  const line = hidden
+    ? `<meta name="robots" content="noindex, nofollow"><!-- ${MARK} on. This line is kept by tools/build-app.mjs; change "preview" in assets/js/config.js instead. -->`
+    : `<!-- ${MARK} off. This line is kept by tools/build-app.mjs; change "preview" in assets/js/config.js instead. -->`;
+  const before = await readFile(page, "utf8");
+  let after;
+  if (MANAGED.test(before)) after = before.replace(MANAGED, line);
+  else if (PLAIN.test(before)) after = before.replace(PLAIN, line);
+  else {
+    const anchor = /^([ \t]*)<meta\s+charset[^>]*>[ \t]*(\r?\n)/im.exec(before) || /^([ \t]*)<head[^>]*>[ \t]*(\r?\n)/im.exec(before);
+    if (!anchor) {
+      notes.push("public/index.html has no <head> line to put the search-engine line under: skipped.");
+      return;
+    }
+    const at = anchor.index + anchor[0].length;
+    after = before.slice(0, at) + anchor[1] + line + anchor[2] + before.slice(at);
+  }
+  if (after !== before) await writeFile(page, after);
+  notes.push(`Search engines are ${hidden ? "asked not to list the app" : "free to list the app"}: ${why}.${after !== before ? " The marked line of index.html was updated." : ""}`);
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// 3. The offline file
+
+// What is saved on the phone the first time the app opens. Folders stand for everything inside them.
+const SHELL = [
+  "index.html",
+  "manifest.webmanifest",
+  "assets/css/",
+  "assets/js/",
+  "assets/data/",
+  "assets/fonts/",
+  "assets/vendor/three/",
+  "assets/avatar/",
+  "assets/voice/clips.json",
+  "assets/img/icons/icon.svg",
+  "assets/img/icons/icon-192.png",
+];
+const SAVED_KINDS = /\.(html|js|mjs|css|json|webmanifest|woff2|svg|png|jpe?g|webp|glb|gltf|bin|ktx2|wasm)$/i;
+const TOO_BIG = 6 * 1024 * 1024;
+
+async function shellFiles(files) {
+  const chosen = [];
+  const left = [];
+  // A folder such as assets/js/avatar-b/ holds a trial version. It is left out unless the app itself uses it.
+  const trials = new Map();
+  for (const file of files) {
+    const match = /^assets\/js\/(avatar-[^/]+)\//.exec(file.rel);
+    if (match && !trials.has(match[1])) trials.set(match[1], false);
+  }
+  if (trials.size) {
+    for (const file of files) {
+      if (!/\.(html|js|mjs)$/i.test(file.rel) || /^avatar-lab/.test(file.rel)) continue;
+      const text = await readFile(file.full, "utf8");
+      for (const name of trials.keys()) {
+        if (!file.rel.startsWith(`assets/js/${name}/`) && text.includes(`${name}/`)) trials.set(name, true);
+      }
+    }
+  }
+  for (const file of files) {
+    const wanted = SHELL.some((entry) => (entry.endsWith("/") ? file.rel.startsWith(entry) : file.rel === entry));
+    if (!wanted || !SAVED_KINDS.test(file.rel)) continue;
+    const trial = /^assets\/js\/(avatar-[^/]+)\//.exec(file.rel);
+    if (trial && !trials.get(trial[1])) {
+      left.push(`${file.rel} (trial version, used only by a test page)`);
+      continue;
+    }
+    if (file.size > TOO_BIG) {
+      left.push(`${file.rel} (${kilobytes(file.size)}: too large to save in advance; it is saved when first used)`);
+      continue;
+    }
+    chosen.push(file);
+  }
+  return { chosen, left };
+}
+
+function offlineFile(version, list) {
+  return `/* Dr Salma: lets the app open without a connection. Written by tools/build-app.mjs (npm run build); do not edit by hand.
+   Pages, scripts, styles and data come from the network first, so a visit never mixes a new page with old code;
+   the saved copy is used when the network fails or is very slow. Fonts, pictures and the 3D library come from the
+   saved copy. Requests to other hosts, sound, video, partial downloads and the live conversation's own files are
+   never touched. */
+const VERSION = ${JSON.stringify(version)};
+const SHELL = ${JSON.stringify(list)};
+const SCOPE = new URL("./", self.location.href);
+const MEDIA = /\\.(?:mp3|m4a|aac|ogg|oga|opus|wav|flac|mp4|m4v|webm|mov)$/i;
+const FRESH = /\\.(?:html|js|mjs|css|json|webmanifest)$/i;
+const KEPT = /\\.(?:woff2?|ttf|otf|png|jpe?g|webp|gif|svg|ico|glb|gltf|bin|ktx2)$/i;
+const WAIT = 4000;
+
+const open = () => caches.open(VERSION);
+const keyOf = (url) => url.origin + url.pathname;
+const fill = (cache) => Promise.all(SHELL.map((file) => cache.add(new Request(file, { cache: "reload" })).catch(() => null)));
+/* If the saved copy was cleared (another page of the same site may do that), it is filled again. */
+const refill = () => open().then((cache) => cache.match("index.html").then((hit) => (hit ? null : fill(cache))));
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(open().then(fill).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((names) => Promise.all(names.filter((name) => name.startsWith("drsalma-") && name !== VERSION).map((name) => caches.delete(name))))
+      .then(refill)
+      .then(() => self.clients.claim())
+  );
+});
+
+function keep(url, response) {
+  if (!response || !response.ok || response.type !== "basic") return Promise.resolve();
+  const copy = response.clone();
+  return open().then((cache) => cache.put(keyOf(url), copy)).catch(() => null);
+}
+
+function saved(url, page) {
+  return open().then((cache) => cache.match(keyOf(url)).then((hit) => hit || (page ? cache.match("index.html") : undefined)));
+}
+
+/* Network first. A saved copy answers if the network fails, or has not answered after four seconds. */
+function fresh(event, url, page) {
+  const network = fetch(event.request).then((response) => {
+    event.waitUntil(keep(url, response));
+    return response;
+  });
+  const failed = {};
+  const patient = new Promise((resolve) => setTimeout(resolve, WAIT)).then(() => saved(url, page));
+  event.waitUntil(network.catch(() => null));
+  return Promise.race([network.catch(() => failed), patient]).then((first) => {
+    if (first === failed) return saved(url, page).then((hit) => hit || Response.error());
+    if (first) return first;
+    return network.catch(() => Response.error());
+  });
+}
+
+/* Saved copy first. Every change to the app gives the saved copy a new name, so nothing here goes stale. */
+function kept(event, url) {
+  return saved(url, false).then((hit) => hit || fetch(event.request).then((response) => {
+    event.waitUntil(keep(url, response));
+    return response;
+  }));
+}
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
+  if (request.headers.has("range")) return;
+  if (request.destination === "audio" || request.destination === "video" || MEDIA.test(url.pathname)) return;
+  if (url.pathname.includes("/assets/vendor/voice/")) return;
+  const page = request.mode === "navigate";
+  if (page) event.waitUntil(refill());
+  if (url.pathname.includes("/assets/vendor/three/") || KEPT.test(url.pathname)) {
+    event.respondWith(kept(event, url));
+  } else if (page || FRESH.test(url.pathname)) {
+    event.respondWith(fresh(event, url, page));
+  }
+});
+`;
+}
+
+async function writeOfflineFile() {
+  const files = (await walk(pub)).filter((file) => file.rel !== "sw.js");
+  const hash = createHash("sha256");
+  for (const file of files) {
+    hash.update(`${file.rel}\n${file.size}\n`);
+    hash.update(createHash("sha256").update(await readFile(file.full)).digest());
+  }
+  const version = "drsalma-" + hash.digest("hex").slice(0, 12);
+  const { chosen, left } = await shellFiles(files);
+  const text = offlineFile(version, chosen.map((file) => file.rel));
+  const target = path.join(pub, "sw.js");
+  const before = await readFile(target, "utf8").catch(() => "");
+  if (before !== text) await writeFile(target, text);
+  const bytes = chosen.reduce((sum, file) => sum + file.size, 0);
+  notes.push(`public/sw.js ${before === text ? "is already up to date" : "was written"}: saved copy ${version}, ${chosen.length} files (${kilobytes(bytes)}) saved in advance.`);
+  if (!chosen.some((file) => file.rel === "index.html")) notes.push("public/index.html does not exist yet: the offline file will be complete once the page is there. Run the build again then.");
+  for (const item of left) notes.push("Not saved in advance: " + item);
+  return new Set(chosen.map((file) => file.rel));
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// 4. The report
+
+async function report(savedSet) {
+  const files = await walk(pub);
+  const wide = Math.max(4, ...files.map((file) => file.rel.length));
+  console.log(`${"File".padEnd(wide)}  ${"Size".padStart(10)}  Offline`);
+  console.log(`${"-".repeat(wide)}  ${"-".repeat(10)}  -------`);
+  let total = 0;
+  for (const file of files) {
+    total += file.size;
+    console.log(`${file.rel.padEnd(wide)}  ${kilobytes(file.size).padStart(10)}  ${savedSet.has(file.rel) ? "saved" : ""}`);
+  }
+  console.log(`${"-".repeat(wide)}  ${"-".repeat(10)}  -------`);
+  console.log(`${`Total: ${files.length} files`.padEnd(wide)}  ${kilobytes(total).padStart(10)}`);
+}
+
+await checkManifest();
+await previewLine();
+const savedSet = await writeOfflineFile();
+await report(savedSet);
+console.log("");
+for (const note of notes) console.log("- " + note);
+if (problems.length) {
+  console.log("");
+  console.log(`${problems.length} thing${problems.length === 1 ? "" : "s"} to fix:`);
+  for (const problem of problems) console.log("  x " + problem);
+  process.exitCode = 1;
+} else {
+  console.log("- The build finished without problems.");
+}

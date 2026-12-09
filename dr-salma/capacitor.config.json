@@ -1,0 +1,12 @@
+{
+  "appId": "jo.edu.ju.doseofawareness.drsalma",
+  "appName": "Dr Salma",
+  "webDir": "public",
+  "android": {
+    "backgroundColor": "#FBF6EE",
+    "allowMixedContent": false
+  },
+  "ios": {
+    "backgroundColor": "#FBF6EE"
+  }
+}
