@@ -10,6 +10,7 @@ const ROUND = 8;
 
 // The round survives a visit to another screen (for example to hear Dr Salma explain), as long as the app stays open.
 let kept = null;
+let keptFor = 0; // the round in memory belongs to this count of "clear the conversation"
 
 function shuffle(list) {
   const out = list.slice();
@@ -32,6 +33,8 @@ export function mount(root, ctx) {
     const order = fresh.concat(again).slice(0, Math.min(ROUND, all.length)).map((item) => item.id);
     kept = { order: shuffle(order), at: 0, right: 0, given: null, done: false };
   }
+  const cleared = typeof ctx.clearedCount === "function" ? ctx.clearedCount() : 0;
+  if (cleared !== keptFor) { kept = null; keptFor = cleared; } // the person cleared everything: the round starts afresh
   if (!kept || !kept.order.every((id) => all.some((item) => item.id === id))) newRound();
 
   function record(item, right) {

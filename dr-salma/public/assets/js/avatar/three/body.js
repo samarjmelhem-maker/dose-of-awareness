@@ -217,6 +217,7 @@ function buildStethoscope(look) {
   piece.add(stem);
   piece.rotation.y = -0.22;
   group.add(piece);
+  group.userData.piece = piece;
   // the two ear tubes at the other end
   const y0 = on(0.054, 1.235);
   for (const s of [-1, 1]) {
@@ -460,16 +461,22 @@ function loadBadgeFont(badge, texture, alive) {
 }
 
 // ---------------------------------------------------------------- assembly
-export function buildBody(look, { lang = "ar", alive = () => true } = {}) {
+export async function buildBody(look, { lang = "ar", alive = () => true, rest = null } = {}) {
+  const turn = async () => {
+    if (rest) await rest();
+  };
   const group = new THREE.Group();
   const torsoTex = canvasTexture(paintTorso(look));
+  await turn();
   const coatOpts = { color: look.coat, shade: "#c6d0e4", rim: "#ffffff", rimAmt: 0.25, band: 0.46, soft: 0.36, fill: 0.5, edge: 0.35 };
-  const torso = new THREE.Mesh(buildTorsoGeometry(), softMat({ ...coatOpts, map: torsoTex }));
+  const torsoGeo = buildTorsoGeometry();
+  await turn();
+  const torso = new THREE.Mesh(torsoGeo, softMat({ ...coatOpts, map: torsoTex }));
   group.add(torso);
+  const lapels = [buildLapelGeometry(1), buildLapelGeometry(-1), buildCollarGeometry()];
+  await turn();
   const coatMat = softMat(coatOpts);
-  group.add(new THREE.Mesh(buildLapelGeometry(1), coatMat));
-  group.add(new THREE.Mesh(buildLapelGeometry(-1), coatMat));
-  group.add(new THREE.Mesh(buildCollarGeometry(), coatMat));
+  for (const g of lapels) group.add(new THREE.Mesh(g, coatMat));
   // buttons
   const btnMat = softMat({ color: mixHex(look.coat, look.coatLine, 0.55), shade: "#aab6cc", spec: 0.3, gloss: 20 });
   const btnGeo = new THREE.SphereGeometry(0.0085, 16, 10);
@@ -479,7 +486,10 @@ export function buildBody(look, { lang = "ar", alive = () => true } = {}) {
     b.scale.set(1, 1, 0.34);
     group.add(b);
   }
-  group.add(buildStethoscope(look));
+  await turn();
+  const steth = buildStethoscope(look);
+  group.add(steth);
+  await turn();
   // badge on the breast pocket
   const badge = paintBadge(look, lang);
   const badgeTex = canvasTexture(badge.canvas);
@@ -500,5 +510,5 @@ export function buildBody(look, { lang = "ar", alive = () => true } = {}) {
   card.add(clip);
   group.add(card);
   loadBadgeFont(badge, badgeTex, alive);
-  return { group, torso };
+  return { group, torso, steth, stethPiece: steth.userData.piece, card };
 }

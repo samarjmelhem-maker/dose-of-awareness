@@ -1131,6 +1131,31 @@ if (kb) {
     ok(arBridge.text.startsWith("بحسب أفضل ما لديّ من معلومات موثّقة،"));
   });
 
+  test("real knowledge: a button's own wording, typed in the middle of a conversation, still finds its answer", async () => {
+    // "Do I need these vaccines?" reads like a follow-up ("these"), yet it has an answer of its own
+    for (const lang of ["en", "ar"]) {
+      const t = await real({});
+      t.convo.setLang(lang);
+      const missed = [];
+      let asked = 0;
+      for (const c of kb.cards) {
+        const label = c.chip?.[lang];
+        if (!label || c.urgency === "emergency" || c.urgency === "urgent") continue;
+        const turn = await t.convo.ask(label, { via: "text" });
+        if (["clarify", "emergency", "urgent"].includes(turn.kind)) { t.convo.clear(); continue; }
+        asked++;
+        if (turn.kind === "bridge" || !turn.cardIds.includes(c.id)) missed.push(`${c.id} "${label}" -> ${turn.kind} ${turn.cardIds.join(",")}`);
+      }
+      ok(asked > 20, "too few button questions were tried");
+      ok(missed.length <= Math.ceil(asked * 0.05), `${lang}: ${missed.length} of ${asked} typed button questions lost their answer after an earlier question: ${missed.slice(0, 5).join(" | ")}`);
+    }
+    const t = await real({});
+    await t.convo.ask("Can the flu shot give me the flu?", { via: "text" });
+    const turn = await t.convo.ask("I am healthy. Do I need these vaccines?", { via: "text" });
+    eq(turn.kind, "answer");
+    eq(turn.cardIds[0], "R04");
+  });
+
   test("real knowledge: «مطعوم السنة» is clarified, then answered", async () => {
     const t = await real({});
     t.convo.setLang("ar");

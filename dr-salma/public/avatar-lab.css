@@ -11,6 +11,9 @@
 .lab-stages[data-size="phone"] .lab-stage { flex-basis: 390px; height: 360px; }
 .lab-stages[data-size="dock"] .lab-stage { flex-basis: 390px; height: 200px; }
 .lab-stages[data-size="face"] .lab-stage { flex-basis: 400px; height: 440px; }
+.lab-stages[data-size="s200"] .lab-stage { flex: 0 0 200px; height: 200px; }
+.lab-stages[data-size="s160"] .lab-stage { flex: 0 0 160px; height: 160px; }
+.lab-stages[data-size="s120"] .lab-stage { flex: 0 0 120px; height: 120px; }
 .lab-stages[data-pair] .lab-stage { flex: 1 1 0; height: min(440px, 55vw); }
 .lab-note { min-height: 1.5em; margin: 8px 0; text-align: center; font-size: 13px; color: #51607F; }
 .lab-panel { display: grid; gap: 10px; }

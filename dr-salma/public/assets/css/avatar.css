@@ -4,8 +4,14 @@
    The drawing itself is built by assets/js/avatar/flat/; this sheet shows the
    right mouth shape, lids and hands and holds every movement. The script only
    sets data attributes on .s-fig (data-state, data-expr, data-g, data-m,
-   data-lid, data-enter) and four numbers: --s-gx, --s-gy (gaze), --s-lx (where
-   she looks, for the head) and --s-e (loudness of her voice). */
+   data-lid, data-enter) and five numbers: --s-gx, --s-gy (gaze), --s-lx, --s-ly
+   (where she looks, for the head) and --s-e (loudness of her voice). */
+
+/* The control over her (both forms): a real button, so that a finger, a mouse and the
+   keyboard all reach her the same way. It has no look of its own except the focus ring. */
+.s-avatar-tap { position: absolute; top: 0; bottom: 0; left: 12%; right: 12%; z-index: 2; display: block; margin: 0; padding: 0; border: 0; border-radius: 22px; background: transparent; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-appearance: none; appearance: none; }
+.s-avatar-tap:focus { outline: none; }
+.s-avatar-tap:focus-visible { outline: 3px solid var(--focus, #FFC533); outline-offset: -5px; box-shadow: inset 0 0 0 6px rgba(22, 38, 79, 0.55); }
 
 .s-fig { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: block; background: transparent; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .s-svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -61,10 +67,11 @@
 @keyframes s-chest { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.008, 1.012); } }
 
 /* ---------------------------------------------------------------- head */
-.s-hp { transform-origin: 200px 300px; transform: rotate(calc(var(--s-lx, 0) * 1.4deg)); transition: transform 0.5s cubic-bezier(0.3, 1.1, 0.5, 1); }
-.s-fig[data-state="listening"] .s-hp { transform: rotate(-3.2deg); }
-.s-fig[data-state="thinking"] .s-hp { transform: rotate(-2.4deg) translateY(-1px); }
-.s-fig[data-state="concerned"] .s-hp { transform: translateY(1.5px); }
+/* the head follows where she looks (her eyes go first: they move faster than the head) */
+.s-hp { --s-turn: 0deg; --s-drop: 0px; transform-origin: 200px 300px; transform: rotate(calc(var(--s-turn) + var(--s-lx, 0) * 1.7deg)) translate(calc(var(--s-lx, 0) * 2.2px), calc(var(--s-drop) + var(--s-ly, 0) * 2px)); transition: transform 0.55s cubic-bezier(0.3, 1.1, 0.5, 1); }
+.s-fig[data-state="listening"] .s-hp { --s-turn: -3.4deg; --s-drop: 1px; }
+.s-fig[data-state="thinking"] .s-hp { --s-turn: -2.4deg; --s-drop: -1px; }
+.s-fig[data-state="concerned"] .s-hp { --s-drop: 1.5px; }
 .s-hs { transform-origin: 200px 300px; animation: s-sway 7s ease-in-out infinite; }
 @keyframes s-sway { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(1deg) translateY(1px); } }
 .s-fig[data-state="speaking"] .s-hs { animation-duration: 3.2s; }
@@ -81,6 +88,21 @@
 .s-fig[data-g="celebrate"] .s-hg { animation: s-nod 0.6s ease-in-out 2; }
 .s-fig[data-g="wave"] .s-hg { animation: s-greet 2.3s ease-in-out 1; }
 @keyframes s-greet { 0%, 100% { transform: rotate(0deg); } 30%, 70% { transform: rotate(3deg) translateX(1px); } }
+
+/* small habits: a look down at the stethoscope or the badge, a touch of the hair, a smile */
+.s-fig[data-g="steth"] .s-hg { animation: s-peek 2.5s ease-in-out 1; }
+.s-fig[data-g="badge"] .s-hg { animation: s-peek2 2.1s ease-in-out 1; }
+@keyframes s-peek { 0%, 100% { transform: translateY(0) rotate(0deg); } 25%, 72% { transform: translateY(4px) rotate(-1.2deg); } }
+@keyframes s-peek2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 25%, 70% { transform: translateY(4.5px) rotate(2.2deg) translateX(2px); } }
+.s-steth { transform-box: view-box; transform-origin: 232px 300px; }
+.s-fig[data-g="steth"] .s-steth { animation: s-steth 2.5s ease-in-out 1; }
+@keyframes s-steth { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 30% { transform: translate(-1.5px, -2.5px) rotate(-1.6deg); } 50% { transform: translate(1px, -1px) rotate(1.4deg); } 72% { transform: translate(-0.5px, -2px) rotate(-0.8deg); } }
+.s-fig[data-g="tuck"] .s-hg { animation: s-tilt 2.4s ease-in-out 1; }
+.s-fig[data-g="tuck"] .s-lock-r { animation: s-tuck 2.4s ease-in-out 1; }
+@keyframes s-tuck { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(-3deg) translateX(1.5px); } 65% { transform: rotate(-1.6deg); } }
+.s-fig[data-g="smile"] .s-hg { animation: s-greet 2.5s ease-in-out 1; }
+.s-fig[data-g="smile"] .s-squint, .s-fig[data-g="tuck"] .s-squint { opacity: 1; }
+.s-fig[data-g="smile"] .s-blush { opacity: 1; }
 
 /* ---------------------------------------------------------------- hair */
 .s-lock-l { transform-origin: 136px 170px; animation: s-hair 6.2s ease-in-out infinite; }
@@ -114,7 +136,11 @@
 @keyframes s-cheer { 0%, 100% { transform: translateY(-14px) rotate(0deg); } 50% { transform: translateY(-26px) rotate(4deg); } }
 
 /* ---------------------------------------------------------------- first appearance */
-.s-all { transform-origin: 200px 440px; }
+/* she leans in a little while she listens, and shifts her weight now and then */
+.s-all { transform-origin: 200px 440px; transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.4, 1); }
+.s-fig[data-state="listening"] .s-all { transform: scale(1.035) translateY(1px); }
+.s-fig[data-g="shift"] .s-all { animation: s-shift 2.8s ease-in-out 1; }
+@keyframes s-shift { 0%, 100% { transform: translateX(0) rotate(0deg); } 40%, 62% { transform: translateX(-4px) rotate(-0.7deg); } }
 .s-fig[data-enter] .s-all { animation: s-enter 0.75s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
 .s-fig[data-enter] .s-disc { animation: s-fade 0.5s ease-out both; }
 @keyframes s-enter { 0% { opacity: 0; transform: translateY(34px) scale(0.94) rotate(-3deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); } }
@@ -125,14 +151,16 @@
 
 /* With reduced motion she only blinks, moves her mouth and breathes slowly. */
 .s-fig.s-reduced .s-hs, .s-fig.s-reduced .s-hg, .s-fig.s-reduced .s-lock, .s-fig.s-reduced .s-body, .s-fig.s-reduced .s-hand, .s-fig.s-reduced .s-fc { animation: none !important; }
-.s-fig.s-reduced .s-hp, .s-fig.s-reduced .s-hb { transform: none !important; transition: none; }
+.s-fig.s-reduced .s-hp, .s-fig.s-reduced .s-hb, .s-fig.s-reduced .s-all { transform: none !important; transition: none; }
+.s-fig.s-reduced .s-steth { animation: none !important; }
 .s-fig.s-reduced .s-hand { transition: none; }
 .s-fig.s-reduced .s-iris, .s-fig.s-reduced .s-brows, .s-fig.s-reduced .s-brow, .s-fig.s-reduced .s-squint, .s-fig.s-reduced .s-blush { transition: none; }
 .s-fig.s-reduced .s-breath { animation-duration: 8s; }
 .s-fig.s-reduced[data-enter] .s-all { animation: s-fade 0.45s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   .s-fig .s-hs, .s-fig .s-hg, .s-fig .s-lock, .s-fig .s-body, .s-fig .s-hand, .s-fig .s-fc { animation: none !important; }
-  .s-fig .s-hp, .s-fig .s-hb { transform: none !important; transition: none; }
+  .s-fig .s-hp, .s-fig .s-hb, .s-fig .s-all { transform: none !important; transition: none; }
+  .s-fig .s-steth { animation: none !important; }
   .s-fig .s-breath { animation-duration: 8s; }
   .s-fig[data-enter] .s-all { animation: s-fade 0.45s ease-out both; }
 }

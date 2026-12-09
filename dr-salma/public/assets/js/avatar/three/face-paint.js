@@ -175,6 +175,8 @@ function blob(ctx, x, y, rx, ry, color, alpha, rot = 0) {
 // stay in ordinary memory: the hand-over then costs the same on every device.
 const CPU = { willReadFrequently: true };
 
+const PART_X = -0.2; // where her hair parts, in face units
+
 // hairline: optional list of [x, y] points (face units, from her right to her left) below
 // which there is skin and above which there is hair; it is painted on the forehead so that
 // the edge of the hair is soft.
@@ -220,13 +222,40 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     trace();
     c.fill();
     c.restore();
-    // a soft root line: fine hairs fading into the skin
+    // a soft root line: the hair thins out into the skin
     c.save();
-    c.shadowColor = rgba(pal.hair, 0.9);
-    c.shadowBlur = 0.022 * k;
+    c.shadowColor = rgba(pal.hair, 0.8);
+    c.shadowBlur = 0.04 * k;
     c.fillStyle = pal.hair;
     trace();
     c.fill();
+    c.restore();
+    // fine hairs at the roots, combed the way the hair falls (always the same ones)
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    c.save();
+    c.lineCap = "round";
+    for (let i = 1; i < hairline.length; i++) {
+      const a = hairline[i - 1];
+      const b = hairline[i];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const n = Math.max(2, Math.round(len / 0.012));
+      for (let j = 0; j < n; j++) {
+        const t = (j + rnd()) / n;
+        const x = lerp(a[0], b[0], t);
+        const y = lerp(a[1], b[1], t);
+        // away from the parting on both sides, steeper toward the temples
+        const away = x < PART_X ? -1 : 1;
+        const reach = 0.022 + rnd() * 0.05;
+        const lean = away * (0.012 + rnd() * 0.03);
+        c.strokeStyle = rgba(rnd() < 0.3 ? pal.hairLight : pal.hair, 0.16 + rnd() * 0.3);
+        c.lineWidth = 0.0035 + rnd() * 0.004;
+        c.beginPath();
+        c.moveTo(x - lean * 0.6, y + 0.02);
+        c.quadraticCurveTo(x, y - reach * 0.4, x + lean, y - reach);
+        c.stroke();
+      }
+    }
     c.restore();
   }
 
@@ -251,26 +280,37 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       blob(c, s * 0.45, noseY + 0.07, 0.14, 0.09, "#f28a86", 0.15);
       blob(c, s * 0.5, noseY + 0.2, 0.17, 0.05, light, 0.3, s * 0.2);
       // the soft shade under the cheekbone toward the jaw
-      blob(c, s * 0.6, mouthY + 0.02, 0.14, 0.2, sh, 0.12, s * -0.3);
+      blob(c, s * 0.6, mouthY + 0.02, 0.15, 0.22, sh, s > 0 ? 0.22 : 0.15, s * -0.3);
+      // the face turns away at its sides: more on the side away from the light
+      blob(c, s * 0.9, noseY + 0.02, 0.22, 0.8, sh, s > 0 ? 0.34 : 0.2);
+      // the line of the jaw, from under the ear to the chin
+      blob(c, s * 0.66, mouthY - 0.2, 0.3, 0.13, sh, s > 0 ? 0.3 : 0.2, s * 0.62);
+      // the fold from the wing of the nose toward the corner of the mouth, barely there
+      blob(c, s * 0.2, mouthY + 0.13, 0.03, 0.1, sh, 0.1, s * -0.35);
     }
+    // under the chin, and the dip between the lower lip and the chin
+    blob(c, 0.02, mouthY - 0.47, 0.6, 0.16, sh, 0.42);
+    blob(c, 0, mouthY - 0.17, 0.15, 0.04, sh, 0.2);
+    // the shade the nose casts on the side away from the light
+    blob(c, 0.105, noseY + 0.0, 0.07, 0.1, sh, 0.2, 0.2);
     // nose: soft shades down the sides of the bridge, a light on the ridge and the tip
     c.save();
     c.lineCap = "round";
     c.shadowBlur = 0.03 * k;
     for (const s of [-1, 1]) {
-      c.shadowColor = rgba(sh, s > 0 ? 0.55 : 0.3);
-      c.strokeStyle = rgba(sh, s > 0 ? 0.13 : 0.06);
-      c.lineWidth = 0.03;
+      c.shadowColor = rgba(sh, s > 0 ? 0.7 : 0.34);
+      c.strokeStyle = rgba(sh, s > 0 ? 0.22 : 0.08);
+      c.lineWidth = 0.034;
       c.beginPath();
       c.moveTo(s * 0.1, eyeY + 0.14);
       c.bezierCurveTo(s * 0.05, eyeY - 0.02, s * 0.052, noseY + 0.22, s * 0.07, noseY + 0.09);
       c.stroke();
     }
     c.restore();
-    blob(c, -0.004, noseY + 0.2, 0.02, 0.18, light, 0.3);
-    blob(c, -0.01, noseY + 0.02, 0.036, 0.032, "#fff6ec", 0.34);
+    blob(c, -0.006, noseY + 0.2, 0.022, 0.2, light, 0.46);
+    blob(c, -0.012, noseY + 0.02, 0.04, 0.034, "#fff6ec", 0.44);
     // under the tip, the wings and the nostrils
-    blob(c, 0, noseY - 0.09, 0.07, 0.02, sh, 0.26);
+    blob(c, 0, noseY - 0.09, 0.08, 0.024, sh, 0.36);
     for (const s of [-1, 1]) {
       blob(c, s * 0.044, noseY - 0.068, 0.022, 0.01, "#6e3328", 0.6, s * 0.4);
       c.save();
@@ -306,8 +346,10 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     const wide = st.wide || 0;
     const gx = clamp(st.gazeX || 0, -1, 1);
     const gy = clamp(st.gazeY || 0, -1, 1);
+    const smile = clamp(st.smile || 0);
     const up = 0.136 * (1 + 0.2 * wide) + gy * 0.012 - squint * 0.012;
-    const lo = 0.075 * (1 - 0.45 * squint) * (1 + 0.1 * wide);
+    // a real smile lifts the cheek and with it the lower lid
+    const lo = 0.075 * (1 - 0.45 * squint - 0.22 * smile) * (1 + 0.1 * wide);
     const X = (lx, ly) => [ex + side * lx, eyeY + ly];
     const I = X(-0.5 * w, -0.012);
     const O = X(0.5 * w, 0.04);
@@ -337,6 +379,16 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       ctx.fillStyle = g;
       ctx.fillRect(ex - 0.3, eyeY - 0.2, 0.6, 0.4);
       blob(ctx, I[0] + side * 0.012, I[1] + 0.004, 0.03, 0.022, "#dc8f8a", 0.55);
+      // the wet rim of the lower lid
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(232,176,168,0.9)";
+      ctx.lineWidth = 0.02;
+      ctx.beginPath();
+      ctx.moveTo(O[0], O[1]);
+      ctx.bezierCurveTo(L1[0], L1[1], L2[0], L2[1], I[0], I[1]);
+      ctx.stroke();
+      ctx.restore();
       // iris
       const r = 0.125;
       const cx = ex + gx * 0.062;
@@ -393,6 +445,9 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       ctx.beginPath();
       ctx.arc(cx + 0.045, cy - 0.04, 0.0135, 0, Math.PI * 2);
       ctx.fill();
+      // a soft window of light low in the iris, and a glint on the wet rim below it
+      blob(ctx, cx + 0.03, cy - 0.07, 0.05, 0.03, "#ffe9d0", 0.3, 0.3);
+      blob(ctx, cx - 0.01, eyeY - lo * 0.9 * lowK, 0.05, 0.008, "#ffffff", 0.55);
       ctx.restore();
     }
 
@@ -457,23 +512,51 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       ctx.closePath();
       ctx.fill();
     }
-    // lower lash line, soft, from the outer corner inward
+    // lower lid: its edge all the way to the inner corner, darker lashes at the outer end
     if (open > 0.3) {
       ctx.save();
       ctx.lineCap = "round";
       const a = bez(O, L1, L2, I, 0.0);
-      const b = bez(O, L1, L2, I, 0.3);
       const d = bez(O, L1, L2, I, 0.62);
+      const lid = ctx.createLinearGradient(O[0], 0, I[0], 0);
+      lid.addColorStop(0, rgba("#7a4636", 0.75 * open));
+      lid.addColorStop(0.6, rgba("#9a5f4c", 0.5 * open));
+      lid.addColorStop(1, rgba("#b07a66", 0.2 * open));
+      ctx.strokeStyle = lid;
+      ctx.lineWidth = 0.0065;
+      ctx.beginPath();
+      ctx.moveTo(O[0], O[1]);
+      ctx.bezierCurveTo(L1[0], L1[1], L2[0], L2[1], I[0], I[1]);
+      ctx.stroke();
       const lg2 = ctx.createLinearGradient(a[0], 0, d[0], 0);
       lg2.addColorStop(0, rgba("#3a2018", 0.85 * open));
       lg2.addColorStop(1, rgba("#6b3f30", 0.0));
       ctx.strokeStyle = lg2;
-      ctx.lineWidth = 0.009;
+      ctx.lineWidth = 0.0095;
       ctx.beginPath();
-      ctx.moveTo(a[0], a[1]);
-      ctx.quadraticCurveTo(b[0], b[1] - 0.008, d[0], d[1] - 0.002);
+      ctx.moveTo(O[0], O[1]);
+      ctx.bezierCurveTo(L1[0], L1[1], L2[0], L2[1], I[0], I[1]);
       ctx.stroke();
       ctx.restore();
+      // the soft fullness under the lid; a smile lifts it into a small crease
+      const mid = bez(O, L1, L2, I, 0.5);
+      blob(ctx, mid[0], mid[1] - 0.04, 0.17, 0.026, "#fff2e4", 0.16 + 0.14 * smile);
+      if (smile > 0.03) {
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.strokeStyle = rgba("#a2604f", 0.42 * smile);
+        ctx.lineWidth = 0.008;
+        ctx.beginPath();
+        ctx.moveTo(mid[0] - side * 0.15, mid[1] - 0.05);
+        ctx.quadraticCurveTo(mid[0], mid[1] - 0.085, mid[0] + side * 0.16, mid[1] - 0.04);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    // a smile rounds the cheeks: more colour and a light on them
+    if (smile > 0.03) {
+      blob(ctx, side * 0.47, FACE.noseY + 0.07, 0.24, 0.15, pal.blush, 0.2 * smile, side * 0.25);
+      blob(ctx, side * 0.44, FACE.noseY + 0.16, 0.13, 0.06, "#fff4e6", 0.3 * smile, side * 0.2);
     }
   }
 
@@ -542,7 +625,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     const full = m[IDX.full] || 1;
     const gap = ui - li;
     // soft shadow under the lower lip and at the corners
-    blob(ctx, 0, oy + lo - 0.03, hw * 0.62, 0.03, "#9a5240", 0.3);
+    blob(ctx, 0, oy + lo - 0.032, hw * 0.66, 0.036, "#9a5240", 0.4);
     for (const s of [-1, 1]) blob(ctx, s * (hw + 0.012), oy + cyv + 0.004, 0.022, 0.018, "#8e4a3c", 0.34);
 
     if (gap > 0.004) {
@@ -676,7 +759,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     let s = "";
     const q = (v, n) => Math.round((v || 0) * n);
     s += q(st.blinkL, 40) + "," + q(st.blinkR, 40) + "," + q(st.gazeX, 60) + "," + q(st.gazeY, 60) + ",";
-    s += q(st.squint, 30) + "," + q(st.wide, 30) + "," + q(st.browL, 60) + "," + q(st.browR, 60) + "," + q(st.browInner, 60) + "|";
+    s += q(st.squint, 30) + "," + q(st.wide, 30) + "," + q(st.browL, 60) + "," + q(st.browR, 60) + "," + q(st.browInner, 60) + "," + q(st.smile, 24) + "|";
     for (let i = 0; i < m.length; i++) s += Math.round(m[i] * 600) + ",";
     return s;
   }

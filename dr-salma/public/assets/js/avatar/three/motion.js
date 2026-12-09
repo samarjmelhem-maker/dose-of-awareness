@@ -22,7 +22,11 @@ const EXPR_KEYS = ["smile", "grin", "serious", "squint", "wide", "brow", "inner"
 
 // Hand poses are written for her right arm (x < 0) and mirrored for the left.
 // p = wrist, f = where the fingers point, n = where the palm faces, e = elbow hint.
-const REST = { p: [-0.156, 0.92, 0.04], f: [0.03, -1, 0.16], n: [1, 0, 0.2], e: [-0.45, -0.2, -1], shape: "relaxed" };
+// At rest her hands lie one over the other in front of her waist, elbows softly bent.
+const REST = {
+  R: { p: [-0.052, 1.04, 0.126], f: [1, -0.4, 0.06], n: [0.05, 0.3, -1], e: [-0.8, -0.2, -0.6], shape: "rest" },
+  L: { p: [-0.056, 1.02, 0.106], f: [1, -0.34, -0.04], n: [0.05, 0.25, -1], e: [-0.8, -0.2, -0.6], shape: "under" },
+};
 
 const GESTURES = {
   wave: {
@@ -50,6 +54,14 @@ const GESTURES = {
     rise: 0.4,
     R: (t) => ({ p: [-0.212, 1.39, 0.16 + 0.018 * Math.sin(t * 7)], f: [0.06, 1, 0.14], n: [0.8, 0, 0.6], e: [-0.4, -1, 0.2], shape: "point" }),
     head: (t, k) => ({ pitch: 0.035 * k, roll: -0.03 * k }),
+  },
+  // pointing at what is shown under her (the answer card): the hand and a glance go down
+  pointDown: {
+    dur: 2.3,
+    rise: 0.45,
+    R: (t) => ({ p: [-0.15, 1.2 - 0.014 * Math.abs(Math.sin(t * 5.5)), 0.27], f: [0.22, -0.8, 0.55], n: [0.1, -0.55, -0.85], e: [-0.8, -0.3, -0.5], shape: "point" }),
+    head: (t, k) => ({ pitch: 0.1 * k, roll: -0.025 * k }),
+    gaze: (t, k) => ({ y: -0.55 * k * (t < 1.5 ? 1 : 0.3) }),
   },
   heart: {
     dur: 2.5,
@@ -86,6 +98,37 @@ const GESTURES = {
     head: (t, k) => ({ pitch: -0.03 * k, roll: 0.05 * k * Math.sin(t * 4.2) }),
     expr: { smile: 0.6, grin: 1, squint: 0.4, brow: 0.3 },
   },
+  // ---- small habits of a person who is simply standing there
+  // her hand goes to the stethoscope and settles it
+  steth: {
+    dur: 2.9,
+    rise: 0.6,
+    R: (t) => ({ p: [-0.088, 1.262 + 0.01 * Math.sin(t * 4.4), 0.168], f: [0.62, 0.72, -0.05], n: [-0.1, 0.2, -1], e: [-0.75, -0.8, -0.1], shape: "pinch" }),
+    head: (t, k) => ({ pitch: 0.085 * k, yaw: -0.05 * k, roll: -0.02 * k }),
+    gaze: (t, k) => ({ x: -0.2 * k, y: -0.6 * k }),
+    piece: (t, k) => 0.16 * k * Math.sin(t * 4.4),
+  },
+  // a glance down at her badge
+  badge: {
+    dur: 2.2,
+    rise: 0.5,
+    head: (t, k) => ({ pitch: 0.13 * k, yaw: -0.13 * k, roll: -0.03 * k }),
+    gaze: (t, k) => ({ x: -0.45 * k, y: -0.75 * k }),
+    expr: { smile: 0.15 },
+  },
+  // she tucks her hair behind her ear
+  tuck: {
+    dur: 2.7,
+    rise: 0.6,
+    R: (t) => ({ p: [-0.158, 1.566 + 0.012 * Math.sin(t * 3.3), 0.062 - 0.022 * smooth(0.7, 1.6, t)], f: [0.3, 1, -0.16], n: [0.95, 0, 0.3], e: [-0.7, -1, 0.25], shape: "soft" }),
+    head: (t, k) => ({ roll: 0.05 * k, yaw: 0.05 * k, pitch: 0.02 * k }),
+    gaze: (t, k) => ({ x: 0.15 * k, y: -0.15 * k }),
+    expr: { smile: 0.25, squint: 0.1 },
+  },
+  // a small smile for the viewer
+  smile: { dur: 2.8, rise: 0.6, head: (t, k) => ({ roll: 0.04 * k, pitch: 0.015 * k }), expr: { smile: 0.45, grin: 0.25, squint: 0.3, brow: 0.12 } },
+  // she shifts her weight to the other foot (the shift stays; see "weight" below)
+  shift: { dur: 2.6, rise: 0.9, head: (t, k) => ({ roll: 0.018 * Math.sin(Math.PI * clamp(t / 2.6)) }) },
   nod: { dur: 1.15, rise: 0.2, head: (t, k) => ({ pitch: 0.12 * k * Math.sin(t * TAU * 1.75) }) },
   shake: { dur: 1.3, rise: 0.2, head: (t, k) => ({ yaw: 0.17 * k * Math.sin(t * TAU * 1.9) }), expr: { smile: -0.25 } },
   tilt: { dur: 1.8, rise: 0.45, head: (t, k) => ({ roll: 0.15 * k, yaw: -0.04 * k }), expr: { brow: 0.3, inner: 0.2 } },
@@ -96,12 +139,13 @@ export const STATE_NAMES = ["idle", "listening", "thinking", "speaking", "concer
 
 function makeArmState(side) {
   const mx = (a) => new THREE.Vector3(a[0] * -side, a[1], a[2]);
+  const rest = side < 0 ? REST.R : REST.L;
   return {
     side,
-    p: mx(REST.p),
-    f: mx(REST.f),
-    n: mx(REST.n),
-    e: mx(REST.e),
+    p: mx(rest.p),
+    f: mx(rest.f).normalize(),
+    n: mx(rest.n).normalize(),
+    e: mx(rest.e),
     tp: new THREE.Vector3(),
     tf: new THREE.Vector3(),
     tn: new THREE.Vector3(),
@@ -143,6 +187,11 @@ export function createMotion(ch, { reducedMotion = false } = {}) {
   const enter = { on: false, t: 0, done: null };
   let nodNext = 3.5;
   let listenNod = -1;
+  let lean = 0; // she leans in while she listens
+  let weight = 0; // which foot carries her: -1..1
+  let weightT = 0.35;
+  let pointTo = "up";
+  const gazeAdd = { x: 0, y: 0 };
   // gestures
   let gest = null;
   let hold = false;
@@ -166,10 +215,20 @@ export function createMotion(ch, { reducedMotion = false } = {}) {
     }
   }
   function gesture(name, keep = false) {
+    if (name === "point" && pointTo === "down") name = "pointDown";
     const def = GESTURES[name];
     if (!def) return;
+    if (name === "shift") weightT = weightT > 0 ? -0.5 - 0.5 * rnd() : 0.5 + 0.5 * rnd();
     gest = { name, def, t: 0 };
     hold = keep;
+  }
+  // a blink right now (twice in a row when asked)
+  function blinkNow(twice) {
+    blink.t = 0;
+    blink.dbl = !!twice;
+  }
+  function setPointTo(where) {
+    pointTo = where === "down" ? "down" : "up";
   }
   function setExpression(name) {
     if (EXPRESSIONS[name]) exprName = name;
@@ -218,15 +277,17 @@ export function createMotion(ch, { reducedMotion = false } = {}) {
     const side = A.side;
     const key = side < 0 ? "R" : "L";
     const mxs = -side; // poses are written for the right arm
-    // rest, with a little life
-    A.tp.set(REST.p[0] * mxs, REST.p[1], REST.p[2]);
-    A.tf.set(REST.f[0] * mxs, REST.f[1], REST.f[2]);
-    A.tn.set(REST.n[0] * mxs, REST.n[1], REST.n[2]);
-    A.te.set(REST.e[0] * mxs, REST.e[1], REST.e[2]);
-    let shape = REST.shape;
+    // rest, with a little life (the two hands lie together, so they move as one)
+    const R0 = REST[key];
+    A.tp.set(R0.p[0] * mxs, R0.p[1], R0.p[2]);
+    A.tf.set(R0.f[0] * mxs, R0.f[1], R0.f[2]);
+    A.tn.set(R0.n[0] * mxs, R0.n[1], R0.n[2]);
+    A.te.set(R0.e[0] * mxs, R0.e[1], R0.e[2]);
+    let shape = R0.shape;
     if (!reducedMotion) {
-      A.tp.x += 0.004 * noise1(time * 0.31, 5 + side);
-      A.tp.z += 0.01 * noise1(time * 0.23, 9 + side) + 0.004 * Math.sin(time * 1.45);
+      A.tp.x += 0.003 * noise1(time * 0.31, 5);
+      A.tp.y += 0.003 * noise1(time * 0.27, 7) + 0.0016 * Math.sin((time * TAU) / 4.4);
+      A.tp.z += 0.004 * noise1(time * 0.23, 9) + 0.003 * Math.sin((time * TAU) / 4.4);
     }
     if (gest && gest.def[key] && !reducedMotion) {
       const d = gest.def;
@@ -271,6 +332,21 @@ export function createMotion(ch, { reducedMotion = false } = {}) {
         if (gest.def.head && !calm) gh = gest.def.head(gest.t, gk);
       }
     }
+    // where a gesture sends her eyes, and what it does to the stethoscope
+    let ggx = 0;
+    let ggy = 0;
+    let pieceTurn = 0;
+    if (gest && !calm) {
+      if (gest.def.gaze) {
+        const g = gest.def.gaze(gest.t, gk);
+        ggx = g.x || 0;
+        ggy = g.y || 0;
+      }
+      if (gest.def.piece) pieceTurn = gest.def.piece(gest.t, gk);
+    }
+    gazeAdd.x = damp(gazeAdd.x, ggx, 9, dt);
+    gazeAdd.y = damp(gazeAdd.y, ggy, 9, dt);
+    if (ch.stethPiece) ch.stethPiece.rotation.z = pieceTurn;
     // ---- expression
     const E = EXPRESSIONS[state === "concerned" ? "serious" : exprName];
     const ge = gest && gest.def.expr ? gest.def.expr : null;
@@ -299,8 +375,9 @@ export function createMotion(ch, { reducedMotion = false } = {}) {
     blendMouth(cur, mouthExpr, mouth);
     shared.uJaw.value = mouth[JAW];
     // ---- eyes
-    look.x = damp(look.x, lookT.x, 5, dt);
-    look.y = damp(look.y, lookT.y, 5, dt);
+    // the eyes go first, the head follows
+    look.x = damp(look.x, lookT.x, calm ? 9 : 4.2, dt);
+    look.y = damp(look.y, lookT.y, calm ? 9 : 4.2, dt);
     if (still) {
       gaze.tx = gaze.ty = 0;
       blink.t = -1;
@@ -313,14 +390,14 @@ export function createMotion(ch, { reducedMotion = false } = {}) {
       if (rnd() < 0.45) gaze.tx = gaze.ty = 0;
       gaze.next = time + (calm ? 2.5 : 0.7) + rnd() * 2.2;
     }
-    let gx = gaze.tx + look.x * 0.75;
-    let gy = gaze.ty + look.y * 0.6;
+    let gx = gaze.tx + lookT.x * 0.8 + gazeAdd.x;
+    let gy = gaze.ty + lookT.y * 0.62 + gazeAdd.y;
     if (state === "thinking") {
       gx += 0.62;
       gy += 0.6;
     }
-    gaze.x = damp(gaze.x, gx, 28, dt);
-    gaze.y = damp(gaze.y, gy, 28, dt);
+    gaze.x = damp(gaze.x, gx, 16, dt);
+    gaze.y = damp(gaze.y, gy, 16, dt);
     if (blink.t < 0 && time > blink.next) {
       blink.t = 0;
       blink.dbl = rnd() < 0.16;
@@ -351,17 +428,20 @@ export function createMotion(ch, { reducedMotion = false } = {}) {
     squint = damp(squint, expr.squint + 0.25 * mouthExpr.grin, 9, dt);
     wide = damp(wide, expr.wide + (state === "listening" ? 0.12 : 0), 9, dt);
     // ---- head
-    let yaw = look.x * 0.22;
-    let pitch = -look.y * 0.13;
-    let roll = 0;
+    let yaw = calm ? 0 : look.x * 0.24;
+    let pitch = calm ? 0 : -look.y * 0.14;
+    let roll = calm ? 0 : look.x * 0.025;
+    lean = damp(lean, !calm && state === "listening" ? 1 : 0, 3, dt);
+    weight = damp(weight, calm ? 0 : weightT, 1.5, dt);
     if (!calm) {
       const amp = state === "speaking" ? 1.5 : 1;
       yaw += 0.03 * amp * noise1(time * 0.34, 11);
       pitch += 0.018 * amp * noise1(time * 0.41, 12) + 0.006 * Math.sin((time * TAU) / 4.4);
       roll += 0.016 * amp * noise1(time * 0.29, 13);
+      roll -= 0.022 * weight;
       if (state === "listening") {
-        roll += 0.085;
-        pitch += 0.03;
+        roll += 0.095;
+        pitch += 0.04;
         yaw -= 0.03;
         if (listenNod < 0 && time > nodNext) listenNod = 0;
         if (listenNod >= 0) {
@@ -423,6 +503,7 @@ export function createMotion(ch, { reducedMotion = false } = {}) {
     const comp = clamp(-(head.yaw + turn * 0.9) * 1.6, -0.8, 0.8);
     faceState.gazeX = clamp(gaze.x + comp, -1, 1);
     faceState.gazeY = clamp(gaze.y + head.pitch * 1.2, -1, 1);
+    faceState.smile = clamp(Math.max(expr.smile - 0.55, 0) * 2.2 + mouthExpr.grin * 0.4);
     faceState.blinkL = faceState.blinkR = bl;
     faceState.squint = squint;
     faceState.wide = wide;
@@ -434,8 +515,9 @@ export function createMotion(ch, { reducedMotion = false } = {}) {
     const br = Math.sin((time * TAU) / (calm ? 6.5 : 4.4));
     ch.upper.position.y = (calm ? 0.0012 : 0.0022) * br;
     ch.torso.scale.z = 1 + (calm ? 0.006 : 0.011) * br;
-    ch.root.position.set(slide + (calm ? 0 : 0.005 * noise1(time * 0.12, 2)), rise, 0);
-    ch.root.rotation.set(0, turn + (calm ? 0 : 0.028 * noise1(time * 0.1, 3)), calm ? 0 : 0.011 * noise1(time * 0.14, 1));
+    // leaning in brings her a little closer and lower; a shift of weight moves the hips
+    ch.root.position.set(slide + (calm ? 0 : 0.005 * noise1(time * 0.12, 2)) + 0.012 * weight, rise - 0.006 * lean, 0.05 * lean);
+    ch.root.rotation.set(0.03 * lean, turn + (calm ? 0 : 0.028 * noise1(time * 0.1, 3)) + 0.02 * weight, (calm ? 0 : 0.011 * noise1(time * 0.14, 1)) - 0.016 * weight);
     // the long hair lags behind every movement of the head, and breathes a little
     const sw = shared.uSway.value;
     const sx = calm ? 0 : -head.roll * 0.035 - (yaw - head.yaw) * 0.05 + 0.0022 * Math.sin(time * 1.25) + 0.0016 * noise1(time * 0.7, 21);
@@ -460,8 +542,17 @@ export function createMotion(ch, { reducedMotion = false } = {}) {
     setEnergy,
     lookAt,
     entrance,
+    blink: blinkNow,
+    setPointTo,
     setTurn,
     setStill,
+    get gesturing() {
+      return gest ? gest.name : "";
+    },
+    // for the checks: where her eyes and head are right now
+    get pose() {
+      return { gazeX: faceState.gazeX, gazeY: faceState.gazeY, yaw: head.yaw, pitch: head.pitch, roll: head.roll, lean, weight, gesture: gest ? gest.name : "" };
+    },
     get state() {
       return state;
     },

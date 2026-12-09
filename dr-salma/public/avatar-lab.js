@@ -3,13 +3,20 @@
 // 2D forms, speech from text and speech from a test tone.
 //
 // Options in the address: ?mode=auto|3d|2d  &pair=1 (3D and 2D side by side)
-//   &size=phone|dock|face  &lang=ar|en  &calm=1 (reduced motion)  &quality=low|high  &enter=1
+//   &size=phone|dock|face|s200|s160|s120  &lang=ar|en  &calm=1 (reduced motion)  &quality=low|high  &enter=1
+//   &policy=3d-2d|3d-3d|2d-2d (first-then: she runs her own balance of 3D and 2D)  &back=ms  &moments=0
+//   &adaptive=1 (lower the 3D quality by the measured drawing speed)  &slow=ms (pretend each picture takes this long)
+//   &point=down  &bare=1 (no figure is made; the checks make their own with __lab.create)
 
 import { createAvatar } from "./assets/js/avatar/index.js";
 import { VISEMES } from "./assets/js/avatar/lipsync.js";
 
 const STATES = ["idle", "listening", "thinking", "speaking", "concerned"];
 const GESTURES = ["wave", "nod", "shake", "explain", "point", "heart", "count", "stop", "tilt", "celebrate"];
+const HABITS = ["steth", "badge", "shift", "tuck", "smile"];
+const REACTIONS = ["wave", "nod", "tilt", "blink", "heart"];
+const MOMENTS = ["celebrate", "farewell", "welcome"];
+const LABELS = { ar: "د. سلمى. زرّ للتفاعل معها", en: "Dr Salma. Press to interact with her" };
 const EXPRESSIONS = ["neutral", "smile", "warm", "serious", "surprised"];
 const LINES = {
   ar: "أهلًا وسهلًا بكِ. كيف يمكن المساعدة اليوم؟",
@@ -23,8 +30,20 @@ const pair = params.get("pair") === "1";
 if (pair) stages.setAttribute("data-pair", "");
 if (params.get("size")) stages.setAttribute("data-size", params.get("size"));
 
-const lab = { avatars: [], ready: false, error: null, tone: null, all, say, sweep, stopSound };
+const lab = { avatars: [], ready: false, error: null, tone: null, events: [], all, say, sweep, stopSound, create, createAvatar };
 window.__lab = lab;
+
+// What she reports by herself (changes of form, drawing speed, reactions), newest last.
+function record(kind, data) {
+  lab.events.push({ kind, at: Math.round(performance.now()), ...data });
+  const line = document.getElementById("events");
+  if (line) {
+    line.textContent = lab.events
+      .slice(-4)
+      .map((e) => (e.kind === "mode" ? `form ${e.mode} (${e.by})` : e.kind === "quality" ? `quality ${e.level} (${e.reason}, ${e.frameMs} ms)` : `reaction ${e.name}`))
+      .join("  ·  ");
+  }
+}
 
 function all(fn) {
   return lab.avatars.map((a) => fn(a));
@@ -181,26 +200,52 @@ function loudness() {
 }
 
 // ---------------------------------------------------------------- start
-async function makeStage(mode) {
+// Makes one stage with a figure on it. The options are those of createAvatar; the address of the
+// page fills in what is not given.
+async function create(options = {}) {
   const el = document.createElement("div");
   el.className = "lab-stage";
   stages.appendChild(el);
-  const avatar = await createAvatar(el, {
-    lang: params.get("lang") === "en" ? "en" : "ar",
+  const lang = params.get("lang") === "en" ? "en" : "ar";
+  const slow = +params.get("slow") || 0;
+  const given = {
+    lang,
     reducedMotion: params.get("calm") === "1" ? true : undefined,
     quality: params.get("quality") || "auto",
-    mode,
-  });
+    // on the bench the quality stays as asked, unless the adaptive behaviour itself is tried
+    adaptive: params.get("adaptive") === "1",
+    label: LABELS[lang],
+    pointTo: params.get("point") === "down" ? "down" : "up",
+  };
+  if (slow > 0) given.frameProbe = () => slow;
+  const pol = /^(3d|2d)-(3d|2d)$/.exec(params.get("policy") || "");
+  if (pol) {
+    given.policy = { first: pol[1], then: pol[2], moments: params.get("moments") !== "0" };
+    if (params.get("back")) given.policy.backTo2dMs = +params.get("back");
+  }
+  const avatar = await createAvatar(el, { ...given, ...options });
+  avatar.stage = el;
+  avatar.onMode((mode, why) => record("mode", { mode, by: why.by }));
+  avatar.onQuality((q) => record("quality", q));
+  avatar.onReact((name) => record("react", { name }));
   lab.avatars.push(avatar);
   return avatar;
 }
+const makeStage = (mode) => create({ mode });
 
 async function start() {
   try {
+    if (params.get("bare") === "1") {
+      // nothing is made here: the automatic checks make their own figures
+      lab.ready = true;
+      say("Ready (no figure).");
+      return;
+    }
     if (pair) {
       await makeStage("3d");
       await makeStage("2d");
-    } else await makeStage(params.get("mode") || "auto");
+    } else if (params.get("policy")) await create({});
+    else await makeStage(params.get("mode") || "auto");
     const main = lab.avatars[0];
 
     const modes = buttons("row-mode", ["3d", "2d"], (n) => {
@@ -210,10 +255,20 @@ async function start() {
     main.onMode((m) => press(modes, m));
     if (pair || !main.isWebGL) for (const b of modes) b.disabled = true;
 
-    buttons("row-entrance", ["entrance"], () => {
-      say("Her first appearance…");
-      Promise.all(all((a) => a.entrance())).then(() => say("Entrance finished."));
+    buttons("row-entrance", ["entrance", "settle", ...MOMENTS.map((m) => "moment: " + m), "give the choice back"], (n) => {
+      if (n === "entrance") {
+        say("Her first appearance…");
+        Promise.all(all((a) => a.entrance())).then((got) => say("Entrance finished in the " + got[0] + " form."));
+      } else if (n === "settle") Promise.all(all((a) => a.settle())).then((got) => say("Settled into the " + got[0] + " form."));
+      else if (n === "give the choice back") main.setMode("auto").then((got) => say("The policy decides again: " + got + "."));
+      else Promise.all(all((a) => a.moment(n.slice(8)))).then((got) => say("Moment played in the " + got[0].mode + " form (" + (got[0].gesture || "face only") + ")."));
     });
+    buttons("row-alive", ["acknowledge", ...REACTIONS.map((r) => "react: " + r), "react (her choice)"], (n) => {
+      if (n === "acknowledge") all((a) => a.acknowledge());
+      else if (n === "react (her choice)") say("Reaction: " + all((a) => a.react()).join(", "));
+      else all((a) => a.react(n.slice(7)));
+    });
+    buttons("row-habits", HABITS.map((h) => "habit: " + h), (n) => all((a) => a.habit(n.slice(7))));
     buttons("row-states", STATES, (n) => all((a) => a.setState(n)), { toggle: true, first: 0 });
     buttons("row-gestures", GESTURES, (n) => all((a) => a.gesture(n)));
     buttons("row-expressions", EXPRESSIONS, (n) => all((a) => a.setExpression(n)), { toggle: true, first: 0 });

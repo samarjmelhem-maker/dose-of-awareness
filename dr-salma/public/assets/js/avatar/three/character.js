@@ -34,9 +34,18 @@ function facePalette(look) {
   };
 }
 
-export function buildCharacter(look, { quality = "high", faceSize = 0, lang = "ar", alive = () => true } = {}) {
+// opts.rest is an optional pacer (see util.js makePacer): with it the figure is put together in
+// short turns, so that the page stays responsive while she is prepared in the background.
+export async function buildCharacter(look, { quality = "high", faceSize = 0, lang = "ar", alive = () => true, rest: pace = null } = {}) {
   const shared = makeShared();
   useShared(shared);
+  // after every pause the materials that follow belong to this figure again (another figure
+  // may have been started in the meantime)
+  const rest = async (force) => {
+    if (!pace) return;
+    await pace(force);
+    useShared(shared);
+  };
   const root = new THREE.Group(); // the whole figure: weight shifts and turning
   const upper = new THREE.Group(); // everything that rises with the breath
   root.add(upper);
@@ -44,14 +53,17 @@ export function buildCharacter(look, { quality = "high", faceSize = 0, lang = "a
   // ---- head
   const face = createFacePainter({ size: faceSize || (quality === "low" ? 512 : 1024), palette: facePalette(look), hairline: hairlineFront() });
   const faceTex = canvasTexture(face.canvas);
+  await rest();
   const headPivot = new THREE.Group();
   headPivot.position.set(HEAD.pivot[0], HEAD.pivot[1], HEAD.pivot[2]);
   const skull = new THREE.Group();
   skull.position.set(HEAD.centre[0] - HEAD.pivot[0], HEAD.centre[1] - HEAD.pivot[1], HEAD.centre[2] - HEAD.pivot[2]);
   skull.scale.setScalar(HEAD.scale);
   headPivot.add(skull);
+  const headGeo = await buildHeadGeometry(rest);
+  await rest();
   const headMat = skinMaterial(look, { color: "#ffffff", map: faceTex, jaw: true });
-  skull.add(new THREE.Mesh(buildHeadGeometry(), headMat));
+  skull.add(new THREE.Mesh(headGeo, headMat));
   const skin = skinMaterial(look);
   const earGeo = buildEarGeometry();
   const pearlMat = softMat({ color: look.pearl, shade: "#cdbfae", spec: 0.9, gloss: 26, rimAmt: 0.6, band: 0.4, soft: 0.25 });
@@ -70,12 +82,15 @@ export function buildCharacter(look, { quality = "high", faceSize = 0, lang = "a
     }
   }
   upper.add(headPivot);
+  await rest();
 
   // ---- hair and neck follow the head through soft skinning
   const hairTex = canvasTexture(
     paintHairTexture({ base: look.hair, dark: mixHex(look.hair, "#0c0504", 0.55), mid: look.hairMid, light: look.hairLight })
   );
   hairTex.wrapS = THREE.RepeatWrapping;
+  const hairGeo = await buildHairGeometry(rest);
+  await rest();
   const hairMat = softMat({
     color: "#ffffff",
     shade: "#8c7a78",
@@ -93,20 +108,24 @@ export function buildCharacter(look, { quality = "high", faceSize = 0, lang = "a
     soft: 0.26,
     fill: 0.3,
   });
-  const hair = new THREE.Mesh(buildHairGeometry(), hairMat);
+  const hair = new THREE.Mesh(hairGeo, hairMat);
   hair.frustumCulled = false;
   upper.add(hair);
   const neck = new THREE.Mesh(buildNeckGeometry(), skinMaterial(look, { softSkin: true }));
   neck.frustumCulled = false;
   upper.add(neck);
+  await rest();
 
   // ---- body and arms
-  const body = buildBody(look, { lang, alive });
+  const body = await buildBody(look, { lang, alive, rest });
   upper.add(body.group);
+  await rest();
   const mats = armMaterials(look);
   const armL = buildArm(1, look, mats);
+  await rest();
   const armR = buildArm(-1, look, mats);
   upper.add(armL.group, armR.group);
+  await rest();
 
   // The head turns on the neck; hair and neck are told the same turn.
   const q = new THREE.Quaternion();
@@ -126,5 +145,22 @@ export function buildCharacter(look, { quality = "high", faceSize = 0, lang = "a
   }
   setHead(0, 0, 0);
 
-  return { root, upper, headPivot, skull, face, faceTex, torso: body.torso, armL, armR, setHead, shared };
+  return {
+    root,
+    upper,
+    headPivot,
+    skull,
+    face,
+    faceTex,
+    torso: body.torso,
+    bodyGroup: body.group,
+    stethPiece: body.stethPiece,
+    armL,
+    armR,
+    setHead,
+    shared,
+    textures: [faceTex, hairTex],
+    // the parts in the order in which they are first sent to the graphics chip
+    parts: [headPivot, hair, neck, body.group, armL.group, armR.group],
+  };
 }

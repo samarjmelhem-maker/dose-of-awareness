@@ -1,0 +1,666 @@
+{
+  "id": "med-pain-fever",
+  "group": "medicines",
+  "title": {
+    "en": "Pain and fever medicines in pregnancy",
+    "ar": "أدوية الألم والحرارة في الحمل"
+  },
+  "summary": {
+    "en": "Health authorities in the United Kingdom and the United States describe paracetamol as the first choice for pain and fever in pregnancy, in the lowest amount for the shortest time. Ibuprofen and similar medicines are generally avoided, especially from 20 weeks, unless a doctor advises them. Fever in pregnancy needs medical attention; tell every doctor and pharmacist that you are pregnant or planning a pregnancy, and never start or stop a medicine on your own.",
+    "ar": "في المملكة المتحدة والولايات المتحدة، تعدّ الجهات الصحية الباراسيتامول الخيار الأول للألم والحرارة في الحمل، بأقل كمية ولأقصر مدة. أما الإيبوبروفين والأدوية التي تشبهه فتُتجنَّب عادةً، خصوصاً من الأسبوع 20، إلا إذا نصح بها الطبيب. والحرارة في الحمل تحتاج إلى مراجعة طبية؛ أخبري كل طبيب وصيدلاني بأنكِ حامل أو تخططين للحمل، ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "Which pain and fever medicine is the usual first choice?",
+        "ar": "ما الدواء الذي يُختار أولاً للألم والحرارة؟"
+      },
+      "points": [
+        {
+          "en": "Paracetamol, called acetaminophen in the United States, is a common medicine for pain and fever. In the United Kingdom, the NHS and the medicines regulator (MHRA) describe it as the first-choice painkiller in pregnancy.",
+          "ar": "الباراسيتامول (paracetamol)، ويُسمّى أسيتامينوفين (acetaminophen) في الولايات المتحدة، دواء شائع للألم والحرارة. في المملكة المتحدة، تصفه هيئة الخدمات الصحية البريطانية (NHS) والهيئة البريطانية لتنظيم الأدوية (MHRA) بأنه المسكّن الذي يُختار أولاً في الحمل.",
+          "src": [
+            "H-NHS-PARACETAMOL-PREGNANCY",
+            "H-MHRA-PARACETAMOL-PREGNANCY"
+          ]
+        },
+        {
+          "en": "The UK pregnancy medicines service (bumps) says paracetamol is the best studied painkiller in pregnancy and can be used at any stage. It reports no good evidence that it harms the baby.",
+          "ar": "وتقول الخدمة البريطانية لمعلومات الأدوية في الحمل (bumps) إن الباراسيتامول أكثر المسكّنات دراسةً في الحمل، وإنه يمكن استعماله في أي مرحلة منه. وتذكر أنه لا يوجد دليل جيد على أنه يؤذي الجنين.",
+          "src": [
+            "H-UKTIS-PARACETAMOL"
+          ]
+        },
+        {
+          "en": "In the United States, the American College of Obstetricians and Gynecologists (ACOG) says acetaminophen can be taken during pregnancy. It advises women to talk with their doctor before taking it for pain, fever or headaches.",
+          "ar": "في الولايات المتحدة، تقول الكلية الأمريكية لأطباء النساء والتوليد (ACOG) إن الأسيتامينوفين يمكن أخذه في الحمل. وتنصح النساء بالتحدث مع الطبيب قبل أخذه للألم أو الحرارة أو الصداع.",
+          "src": [
+            "H-ACOG-ACETAMINOPHEN"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the MHRA advises the lowest amount that works, for the shortest time. In the United States, ACOG gives the same principle. Your doctor or pharmacist confirms the amount that is right for you.",
+          "ar": "في المملكة المتحدة، تنصح هيئة تنظيم الأدوية (MHRA) بأقل كمية تنفع ولأقصر مدة. وفي الولايات المتحدة، تأخذ كلية ACOG بالمبدأ نفسه. أما الكمية التي تناسبكِ فيؤكدها طبيبك أو الصيدلاني.",
+          "src": [
+            "H-MHRA-PARACETAMOL-PREGNANCY",
+            "H-ACOG-ACETAMINOPHEN-ADVISORY",
+            "H-ACOG-ACETAMINOPHEN"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "myths",
+      "title": {
+        "en": "Does paracetamol in pregnancy cause autism?",
+        "ar": "هل يسبّب الباراسيتامول في الحمل التوحّد؟"
+      },
+      "points": [
+        {
+          "en": "In September 2025 the World Health Organization said there is no conclusive scientific evidence confirming a possible link between paracetamol use in pregnancy and autism. It advised all women to keep following the advice of their doctors or health workers.",
+          "ar": "في أيلول 2025 قالت منظمة الصحة العالمية إنه لا يوجد دليل علمي قاطع يؤكد وجود علاقة محتملة بين استعمال الباراسيتامول في الحمل والتوحّد (autism). ونصحت جميع النساء بأن يواصلن العمل بما ينصحهن به الأطباء أو العاملون الصحيون.",
+          "src": [
+            "H-WHO-AUTISM-STATEMENT"
+          ]
+        },
+        {
+          "en": "In the United States, the Food and Drug Administration (FDA) began a label change in September 2025 about a possible association with autism. It stated that a causal relationship has not been established and that there are contrary studies.",
+          "ar": "في الولايات المتحدة، بدأت إدارة الغذاء والدواء (FDA) في أيلول 2025 تعديل ملصق الدواء ليذكر ارتباطاً محتملاً بالتوحّد. وقالت في الوقت نفسه إن العلاقة السببية لم تثبت، وإن هناك دراسات تخالف ذلك.",
+          "src": [
+            "H-FDA-ACETAMINOPHEN-2025"
+          ]
+        },
+        {
+          "en": "In a letter to doctors issued with that announcement, the FDA asked them to consider keeping acetaminophen use low for routine mild fevers in pregnancy. It also called acetaminophen the safest non-prescription pain and fever medicine in pregnancy.",
+          "ar": "وفي رسالة إلى الأطباء صدرت مع ذلك الإعلان، طلبت الإدارة منهم أن ينظروا في تقليل استعمال الأسيتامينوفين عند الحرارة الخفيفة المعتادة في الحمل. ووصفته أيضاً بأنه الأكثر أماناً في الحمل بين أدوية الألم والحرارة التي تُباع بدون وصفة.",
+          "src": [
+            "H-FDA-ACETAMINOPHEN-2025"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the MHRA said in September 2025 that taking paracetamol during pregnancy remains safe and that there is no evidence it causes autism in children.",
+          "ar": "في المملكة المتحدة، قالت هيئة تنظيم الأدوية (MHRA) في أيلول 2025 إن أخذ الباراسيتامول في الحمل ما زال آمناً، وإنه لا يوجد دليل على أنه يسبّب التوحّد عند الأطفال.",
+          "src": [
+            "H-MHRA-PARACETAMOL-PREGNANCY"
+          ]
+        },
+        {
+          "en": "In the United States, ACOG said in September 2025 that the weight of evidence does not support a causal link between acetaminophen in pregnancy and disorders of a child's brain development, and that no change in medical practice is needed.",
+          "ar": "وفي الولايات المتحدة، قالت كلية ACOG في أيلول 2025 إن مجمل الأدلة لا يدعم وجود علاقة سببية بين الأسيتامينوفين في الحمل واضطرابات نموّ دماغ الطفل، وإنه لا حاجة إلى تغيير في الممارسة الطبية.",
+          "src": [
+            "H-ACOG-ACETAMINOPHEN-ADVISORY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "What about ibuprofen and similar medicines?",
+        "ar": "وماذا عن الإيبوبروفين والأدوية التي تشبهه؟"
+      },
+      "points": [
+        {
+          "en": "Non-steroidal anti-inflammatory medicines, known as NSAIDs, are a group of pain and fever medicines. The group includes ibuprofen, naproxen and diclofenac. Some are sold without a prescription.",
+          "ar": "مضادات الالتهاب غير الستيرويدية (NSAIDs) مجموعة من أدوية الألم والحرارة. منها الإيبوبروفين (ibuprofen) والنابروكسين (naproxen) والديكلوفيناك (diclofenac). وبعضها يُباع بدون وصفة.",
+          "src": [
+            "H-FDA-NSAIDS-PREGNANCY"
+          ]
+        },
+        {
+          "en": "In the United States, the FDA warned in 2020 that pregnant women should not use NSAIDs at 20 weeks of pregnancy or later, unless a health professional specifically advises it.",
+          "ar": "في الولايات المتحدة، حذّرت إدارة الغذاء والدواء (FDA) عام 2020 من أن تستعمل الحامل هذه الأدوية من الأسبوع 20 من الحمل فما بعد، إلا إذا نصحها بذلك تحديداً من يقدّم لها الرعاية الصحية.",
+          "src": [
+            "H-FDA-NSAIDS-PREGNANCY"
+          ]
+        },
+        {
+          "en": "The FDA explained that NSAIDs from about 20 weeks can cause rare but serious kidney problems in the unborn baby. This can lower the amniotic fluid, the protective fluid around the baby.",
+          "ar": "وأوضحت الإدارة أن هذه الأدوية قد تسبّب، من نحو الأسبوع 20، مشاكل نادرة لكنها خطيرة في كليتَي الجنين. وقد ينقص بسببها السائل الأمنيوسي (amniotic fluid)، وهو الماء الذي يحيط بالجنين ويحميه.",
+          "src": [
+            "H-FDA-NSAIDS-PREGNANCY"
+          ]
+        },
+        {
+          "en": "The FDA asks doctors to limit NSAIDs between 20 and 30 weeks and to avoid them after 30 weeks. After 30 weeks there is an added risk to an important blood vessel near the baby's heart.",
+          "ar": "وتطلب الإدارة من الأطباء أن يحدّوا من هذه الأدوية بين الأسبوعين 20 و30، وأن يتجنّبوها بعد الأسبوع 30. فبعد الأسبوع 30 يُضاف خطر آخر يمسّ وعاءً دموياً مهماً قرب قلب الجنين.",
+          "src": [
+            "H-FDA-NSAIDS-PREGNANCY"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS says ibuprofen is not usually recommended in pregnancy unless a doctor prescribes it, especially after 20 weeks. It can affect the baby's circulation and kidneys.",
+          "ar": "في المملكة المتحدة، تقول هيئة الخدمات الصحية (NHS) إن الإيبوبروفين لا يُنصح به عادةً في الحمل إلا إذا وصفه الطبيب، وخصوصاً بعد الأسبوع 20. فهو قد يؤثر في الدورة الدموية للجنين وفي كليتيه.",
+          "src": [
+            "H-NHS-IBUPROFEN-PREGNANCY"
+          ]
+        },
+        {
+          "en": "The UK pregnancy medicines service (bumps) says ibuprofen taken before week 20 is unlikely to harm the baby. It still advises against use in pregnancy unless a doctor prescribes it.",
+          "ar": "وتقول الخدمة البريطانية لمعلومات الأدوية في الحمل (bumps) إن الإيبوبروفين الذي يؤخذ قبل الأسبوع 20 لا يُرجَّح أن يؤذي الجنين. ومع ذلك لا تنصح باستعماله في الحمل إلا إذا وصفه الطبيب.",
+          "src": [
+            "H-UKTIS-IBUPROFEN"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "What about aspirin and opioid painkillers?",
+        "ar": "وماذا عن الأسبرين والمسكّنات الأفيونية؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS says aspirin in the amounts used for pain relief is not recommended in pregnancy. It may affect the baby's circulation, especially if taken for long periods after 30 weeks.",
+          "ar": "في المملكة المتحدة، تقول هيئة NHS إن الأسبرين بالكميات التي تُستعمل لتسكين الألم لا يُنصح به في الحمل. فقد يؤثر في الدورة الدموية للجنين، خصوصاً إذا أُخذ لفترات طويلة بعد الأسبوع 30.",
+          "src": [
+            "H-NHS-ASPIRIN-PAIN-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Low-dose aspirin is a different use. The NHS says it is taken in pregnancy only when a doctor or midwife advises it, for example to help prevent pre-eclampsia, a pregnancy condition with high blood pressure.",
+          "ar": "أما الأسبرين بجرعة منخفضة فله استعمال مختلف. تقول هيئة NHS إنه لا يؤخذ في الحمل إلا إذا نصح به الطبيب أو القابلة، مثلاً للمساعدة على الوقاية من تسمّم الحمل (pre-eclampsia)، وهو حالة في الحمل يرتفع معها ضغط الدم.",
+          "src": [
+            "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY"
+          ]
+        },
+        {
+          "en": "In the United States, ACOG recommends low-dose aspirin for women at high risk of pre-eclampsia, started by the doctor between 12 and 28 weeks. The FDA says its 20-week warning does not cover prescribed low-dose aspirin.",
+          "ar": "في الولايات المتحدة، توصي كلية ACOG بالأسبرين بجرعة منخفضة لمن يكون احتمال إصابتها بتسمّم الحمل مرتفعاً، ويبدأ به الطبيب بين الأسبوعين 12 و28. وتقول إدارة FDA إن تحذيرها الخاص بالأسبوع 20 لا يشمل الأسبرين بجرعة منخفضة الذي يصفه الطبيب.",
+          "src": [
+            "H-ACOG-LOW-DOSE-ASPIRIN",
+            "H-FDA-NSAIDS-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Opioids are a group of painkillers that includes codeine. The NHS discourages long-term codeine use in pregnancy. Taken near the end of pregnancy, it can cause withdrawal symptoms in the newborn, who may need extra observation in hospital.",
+          "ar": "المسكّنات الأفيونية (opioids) مجموعة من المسكّنات، منها الكودايين (codeine). لا تحبّذ هيئة NHS استعمال الكودايين لفترة طويلة في الحمل. وإذا أُخذ قرب نهاية الحمل فقد تظهر على المولود أعراض انسحاب الدواء، وقد يحتاج إلى مراقبة إضافية في المستشفى.",
+          "src": [
+            "H-NHS-CODEINE-PREGNANCY"
+          ]
+        },
+        {
+          "en": "In the United States, the CDC says stopping an opioid quickly can cause problems, so any change is discussed with the doctor first. A newborn can have withdrawal after long exposure before birth, though not every exposed baby does.",
+          "ar": "تقول مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) إن إيقاف الدواء الأفيوني بسرعة قد يسبّب مشاكل، ولذلك يُناقَش أي تغيير مع الطبيب أولاً. وقد تظهر أعراض الانسحاب على المولود بعد تعرّض طويل للدواء قبل الولادة، لكن ليس عند كل مولود تعرّض له.",
+          "src": [
+            "H-CDC-PREGNANCY-PAIN-HANDOUT",
+            "H-CDC-OPIOID-PREGNANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "Why does fever in pregnancy need attention?",
+        "ar": "لماذا تحتاج الحرارة في الحمل إلى اهتمام؟"
+      },
+      "points": [
+        {
+          "en": "Fever is a temporary rise in body temperature. It is a sign that many conditions can cause, and only an examination or test can tell the cause.",
+          "ar": "الحرارة (السخونة) ارتفاع مؤقت في درجة حرارة الجسم. وهي علامة قد تسبّبها حالات كثيرة، والفحص أو التحليل وحده يبيّن السبب.",
+          "src": [
+            "H-MOTHERTOBABY-FEVER"
+          ]
+        },
+        {
+          "en": "MotherToBaby, a pregnancy information service in the United States, says several studies reported a small chance of neural tube defects, problems in the early forming of the baby's brain and spine, after fever before the sixth week of pregnancy.",
+          "ar": "تقول «MotherToBaby»، وهي خدمة أمريكية لمعلومات الحمل، إن دراسات عدّة ذكرت احتمالاً صغيراً لعيوب الأنبوب العصبي (neural tube defects) بعد حرارة أصابت الأم قبل الأسبوع السادس من الحمل. وهذه العيوب مشاكل في تكوّن دماغ الجنين وعموده الفقري في أول الحمل.",
+          "src": [
+            "H-MOTHERTOBABY-FEVER"
+          ]
+        },
+        {
+          "en": "On other effects of fever, MotherToBaby reports that studies do not agree. Some suggest a higher chance of miscarriage or certain birth defects, and others do not.",
+          "ar": "أما آثار الحرارة الأخرى فتذكر «MotherToBaby» أن الدراسات لا تتفق عليها. بعضها يشير إلى احتمال أعلى للإجهاض التلقائي (الإسقاط) أو لبعض العيوب الخَلقية، وبعضها لا يجد ذلك.",
+          "src": [
+            "H-MOTHERTOBABY-FEVER"
+          ]
+        },
+        {
+          "en": "The UK regulator (MHRA) says untreated pain and fever can pose risks to the unborn baby. For this reason it advises women to speak to a health professional and not to stop treatment on their own.",
+          "ar": "وتقول هيئة تنظيم الأدوية البريطانية (MHRA) إن ترك الألم والحرارة بلا علاج قد يشكّل خطراً على الجنين. ولهذا تنصح النساء بالتحدث مع أحد مقدّمي الرعاية الصحية، وبألّا يوقفن العلاج من تلقاء أنفسهن.",
+          "src": [
+            "H-MHRA-PARACETAMOL-PREGNANCY"
+          ]
+        },
+        {
+          "en": "MotherToBaby says most health care providers consider acetaminophen (paracetamol) the fever medicine of choice in pregnancy. Your doctor or pharmacist confirms what suits your case.",
+          "ar": "وتقول «MotherToBaby» إن معظم مقدّمي الرعاية الصحية يعدّون الأسيتامينوفين (الباراسيتامول) خافض الحرارة المفضّل في الحمل. وما يناسب حالتكِ يؤكده طبيبك أو الصيدلاني.",
+          "src": [
+            "H-MOTHERTOBABY-FEVER"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should you see a doctor or pharmacist?",
+        "ar": "متى تراجعين الطبيب أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "Two rules protect you. Tell every doctor and pharmacist that you are pregnant or planning a pregnancy. Never start or stop a medicine on your own, including medicines sold without a prescription.",
+          "ar": "قاعدتان تحميانكِ. أخبري كل طبيب وصيدلاني بأنكِ حامل أو تخططين للحمل. ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك، حتى لو كان من الأدوية التي تُباع بدون وصفة.",
+          "src": [
+            "H-WHO-AUTISM-STATEMENT",
+            "H-ACOG-ACETAMINOPHEN",
+            "H-MHRA-PARACETAMOL-PREGNANCY"
+          ]
+        },
+        {
+          "en": "If pain or fever does not settle, UK advice is to speak to a health professional. In Jordan this can be your pharmacist, or the doctor or midwife at your Ministry of Health centre or maternal and child health clinic.",
+          "ar": "إذا لم يهدأ الألم أو لم تنزل الحرارة، فالنصيحة البريطانية هي التحدث مع أحد مقدّمي الرعاية الصحية. وفي الأردن يمكنكِ سؤال الصيدلاني، أو الطبيب أو القابلة في المركز الصحي التابع لوزارة الصحة أو في عيادة الأمومة والطفولة.",
+          "src": [
+            "H-MHRA-PARACETAMOL-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Many products for pain, colds and flu contain an NSAID. The FDA advises reading the label and asking a pharmacist or doctor when unsure.",
+          "ar": "كثير من أدوية الألم والرشح والإنفلونزا فيها دواء من مضادات الالتهاب غير الستيرويدية (NSAIDs). وتنصح إدارة FDA بقراءة ملصق الدواء، وبسؤال الصيدلاني أو الطبيب عند الشك.",
+          "src": [
+            "H-FDA-NSAIDS-PREGNANCY"
+          ]
+        },
+        {
+          "en": "In a study of 1,313 pregnant women at outpatient clinics in northern Jordan in 2019 and 2020, 33.10% had used a medicine without a prescription. Headaches and general pains were the most common reasons.",
+          "ar": "في دراسة شملت 1,313 حاملاً في عيادات خارجية شمال الأردن عامي 2019 و2020، تبيّن أن 33.10% منهن استعملن دواءً بدون وصفة. وكان الصداع والآلام العامة أكثر الأسباب.",
+          "src": [
+            "H-PRP-JORDAN-SELF-MEDICATION"
+          ]
+        },
+        {
+          "en": "In the same study, 79.5% of the women who used a medicine without a prescription got it from a pharmacy. The researchers describe pharmacists as the first point of contact for patients in northern Jordan.",
+          "ar": "وفي الدراسة نفسها، حصلت 79.5% ممن استعملن دواءً بدون وصفة على الدواء من الصيدلية. ويصف الباحثون الصيدلاني بأنه أول من يقصده المرضى في شمال الأردن.",
+          "src": [
+            "H-PRP-JORDAN-SELF-MEDICATION"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "Which signs need emergency care now?",
+        "ar": "أي العلامات تحتاج رعاية طارئة الآن؟"
+      },
+      "points": [
+        {
+          "en": "The CDC in the United States lists urgent warning signs in pregnancy and in the year after it. One is a temperature of 100.4°F (38°C) or higher. Seek emergency care now.",
+          "ar": "تذكر مراكز CDC في الولايات المتحدة علامات خطر عاجلة في الحمل وخلال السنة التي تليه. منها حرارة تبلغ 38 درجة مئوية (100.4 فهرنهايت) أو أكثر. اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
+        },
+        {
+          "en": "The CDC list also includes a headache that won't go away or gets worse over time, and severe belly pain that doesn't go away. Seek emergency care now.",
+          "ar": "وفي قائمة CDC أيضاً صداع لا يزول أو يشتدّ مع الوقت، وألم شديد في البطن لا يزول. اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
+        },
+        {
+          "en": "Other signs on the CDC list are chest pain or a fast-beating heart, trouble breathing, changes in your vision, and vaginal bleeding or fluid leaking during pregnancy. Seek emergency care now.",
+          "ar": "ومن علامات القائمة كذلك ألم في الصدر أو تسارع في دقّات القلب، وصعوبة في التنفّس، وتغيّر في النظر، ونزيف أو نزول سائل من المهبل في الحمل. اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
+        },
+        {
+          "en": "The CDC says its list does not cover every symptom. It advises a woman who cannot reach her doctor to go to the emergency department and say that she is pregnant or was pregnant within the last year.",
+          "ar": "تقول مراكز CDC إن قائمتها لا تشمل كل الأعراض. وتنصح من لا تستطيع الوصول إلى طبيبها بالتوجّه إلى قسم الطوارئ، وبأن تخبر من يستقبلها هناك بأنها حامل أو كانت حاملاً خلال السنة الماضية.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "painkiller in pregnancy",
+      "paracetamol pregnant",
+      "acetaminophen pregnancy",
+      "ibuprofen pregnancy",
+      "anti-inflammatory pregnant",
+      "pain medicine pregnant",
+      "NSAIDs 20 weeks",
+      "aspirin pregnancy",
+      "baby aspirin",
+      "low dose aspirin",
+      "codeine pregnancy",
+      "fever while pregnant",
+      "high temperature pregnancy",
+      "headache pregnant what can I take",
+      "paracetamol autism",
+      "paracetmol",
+      "ibuprofin",
+      "safe pain relief pregnancy"
+    ],
+    "ar": [
+      "مسكن للحامل",
+      "مسكن آمن للحامل",
+      "مسكنات الحمل",
+      "دوا وجع راس للحامل",
+      "شو باخد للصداع وانا حامل",
+      "صداع الحامل",
+      "وجع ظهر للحامل دوا",
+      "وجع اسنان للحامل مسكن",
+      "خافض حرارة للحامل",
+      "سخونة للحامل",
+      "حرارة وانا حامل",
+      "باراسيتامول للحامل",
+      "براسيتامول",
+      "الباراسيتامول والتوحد",
+      "ايبوبروفين للحامل",
+      "مضاد التهاب للحامل",
+      "ديكلوفيناك للحامل",
+      "اسبرين للحامل",
+      "اسبرين اطفال للحامل",
+      "كودايين للحامل"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": []
+  },
+  "sources": [
+    {
+      "id": "H-WHO-AUTISM-STATEMENT",
+      "title": "WHO statement on autism-related issues",
+      "publisher": "World Health Organization (WHO)",
+      "url": "https://www.who.int/news/item/24-09-2025-who-statement-on-autism-related-issues",
+      "year": "2025",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NHS-PARACETAMOL-PREGNANCY",
+      "title": "Pregnancy, breastfeeding and fertility while taking paracetamol for adults - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/medicines/paracetamol-for-adults/pregnancy-breastfeeding-and-fertility-while-taking-paracetamol-for-adults/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-MHRA-PARACETAMOL-PREGNANCY",
+      "title": "Paracetamol and pregnancy - reminder that taking paracetamol during pregnancy remains safe - GOV.UK",
+      "publisher": "Medicines and Healthcare products Regulatory Agency (MHRA), United Kingdom",
+      "url": "https://www.gov.uk/drug-safety-update/paracetamol-and-pregnancy-reminder-that-taking-paracetamol-during-pregnancy-remains-safe",
+      "year": "2025",
+      "jurisdiction": "UK",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-UKTIS-PARACETAMOL",
+      "title": "Paracetamol",
+      "publisher": "UK Teratology Information Service (bumps: best use of medicines in pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/paracetamol/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-UKTIS-IBUPROFEN",
+      "title": "Ibuprofen",
+      "publisher": "UK Teratology Information Service (bumps: best use of medicines in pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/ibuprofen/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-NHS-IBUPROFEN-PREGNANCY",
+      "title": "Pregnancy, breastfeeding and fertility while taking or using ibuprofen - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/medicines/ibuprofen-for-adults/pregnancy-breastfeeding-and-fertility-while-taking-ibuprofen/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-ASPIRIN-PAIN-PREGNANCY",
+      "title": "Pregnancy, breastfeeding and fertility while taking aspirin for pain relief - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/medicines/aspirin-for-pain-relief/pregnancy-breastfeeding-and-fertility-while-taking-aspirin-for-pain-relief/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY",
+      "title": "Pregnancy, breastfeeding and fertility while taking low-dose aspirin - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/medicines/low-dose-aspirin/pregnancy-breastfeeding-and-fertility-while-taking-low-dose-aspirin/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-CODEINE-PREGNANCY",
+      "title": "Pregnancy, breastfeeding and fertility while taking codeine - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/medicines/codeine/pregnancy-breastfeeding-and-fertility-while-taking-codeine/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-FDA-NSAIDS-PREGNANCY",
+      "title": "FDA recommends avoiding use of NSAIDs in pregnancy at 20 weeks or later because they can result in low amniotic fluid",
+      "publisher": "United States Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic",
+      "year": "2020",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-FDA-ACETAMINOPHEN-2025",
+      "title": "FDA Responds to Evidence of Possible Association Between Autism and Acetaminophen Use During Pregnancy",
+      "publisher": "United States Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-responds-evidence-possible-association-between-autism-and-acetaminophen-use-during-pregnancy",
+      "year": "2025",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-ACOG-ACETAMINOPHEN",
+      "title": "Acetaminophen and Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/womens-health/faqs/acetaminophen-and-pregnancy",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-ACETAMINOPHEN-ADVISORY",
+      "title": "Acetaminophen Use in Pregnancy and Neurodevelopmental Outcomes",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/clinical/clinical-guidance/practice-advisory/articles/2025/09/acetaminophen-use-in-pregnancy-and-neurodevelopmental-outcomes",
+      "year": "2025",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-LOW-DOSE-ASPIRIN",
+      "title": "Low-Dose Aspirin Use for the Prevention of Preeclampsia and Related Morbidity and Mortality",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/clinical/clinical-guidance/practice-advisory/articles/2021/12/low-dose-aspirin-use-for-the-prevention-of-preeclampsia-and-related-morbidity-and-mortality",
+      "year": "2021",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-CDC-OPIOID-PREGNANCY",
+      "title": "About Opioid Use During Pregnancy",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/opioid-use-during-pregnancy/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-PREGNANCY-PAIN-HANDOUT",
+      "title": "Pregnancy and Pain Management What are some of my options for pain management?",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/overdose-resources/pdf/Pregnancy-Patient-Handout.pdf",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-MATERNAL-WARNING-SIGNS",
+      "title": "Urgent Maternal Warning Signs and Symptoms",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-MOTHERTOBABY-FEVER",
+      "title": "Fever/Hyperthermia - MotherToBaby",
+      "publisher": "MotherToBaby (Organization of Teratology Information Specialists)",
+      "url": "https://mothertobaby.org/fact-sheets/hyperthermia-pregnancy/",
+      "year": "2025",
+      "jurisdiction": "US",
+      "kind": "service"
+    },
+    {
+      "id": "H-PRP-JORDAN-SELF-MEDICATION",
+      "title": "Self-medication among pregnant women attending outpatients' clinics in northern Jordan-a cross-sectional study",
+      "publisher": "Pharmacology Research & Perspectives (Alsous MM et al.), doi:10.1002/prp2.735",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7914772/",
+      "year": "2021",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-CDC-HEAR-HER-CAMPAIGN-2022",
+      "title": "A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign",
+      "publisher": "Journal of Women's Health (authors from the CDC Division of Reproductive Health)",
+      "url": "https://doi.org/10.1089/jwh.2022.0428",
+      "year": "2022",
+      "jurisdiction": "US",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how far the check went",
+        "verdict": "adjusted",
+        "note": "LIMIT. The checker's own web searches could not be run (the session's shared search budget was already used up) and page fetching is blocked (www.nhs.uk did not resolve; the researcher reported the same for fda.gov, acog.org, who.int and cdc.gov). Checked in this session through PubMed only: (1) the Jordanian study in full text (Alsous et al. 2021, PMC7914772, doi:10.1002/prp2.735); (2) every CDC warning sign quoted here against the table of 15 urgent maternal warning signs reproduced by CDC staff in Behm et al. 2022 (PMC10964150, doi:10.1089/jwh.2022.0428); (3) the FDA sentence of 22 September 2025 that a causal relationship has not been established and there are contrary studies, quoted word for word in Ben Saad et al. 2026 (PMC13139739, doi:10.17179/excli2026-9237); (4) the ACOG low-dose aspirin timing, 12 to 28 weeks for women at high risk of pre-eclampsia, in the abstract of ACOG Committee Opinion 743 (PMID 29939940, doi:10.1097/AOG.0000000000002708). NOT re-checked on a live page: every NHS, MHRA, UKTIS (bumps), FDA, ACOG, WHO, MotherToBaby and CDC opioid page. Those points rest on the researcher's search extracts and need a read of the live pages before release."
+      },
+      {
+        "point": "Summary: Health authorities describe paracetamol as the usual first choice ... Fever in pregnancy needs attention.",
+        "verdict": "adjusted",
+        "note": "Rewritten as three sentences (the shape asks for two or three) within 75 words. The countries are now named (United Kingdom and United States), 'usual first choice' became 'first choice' (the NHS and MHRA wording), and the MHRA and ACOG principle of the lowest amount for the shortest time was added. The fever sentence was joined to the two protective rules."
+      },
+      {
+        "point": "Both the UK regulator and ACOG give the same general principle: the lowest amount that works, for the shortest time needed",
+        "verdict": "adjusted",
+        "note": "Restated by country (MHRA in the United Kingdom, ACOG in the United States) so that the two are not blended. The researcher could not tell whether the ACOG sentence sits on the September 2025 practice advisory or on the patient FAQ, so both ACOG pages are now cited for it. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "The same FDA notice asked doctors to consider keeping acetaminophen use low for routine mild fevers",
+        "verdict": "adjusted",
+        "note": "Attribution corrected. According to the researcher's own extract, this wording comes from the FDA letter to doctors issued with the announcement of 22 September 2025, not from the press announcement itself. The point now says 'in a letter to doctors issued with that announcement'. No separate link for the letter was found in search results, so the announcement stays as the cited page; the owner should confirm the letter on the live FDA site. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "In the United States, the Food and Drug Administration (FDA) began a label change in September 2025 about a possible association",
+        "verdict": "adjusted",
+        "note": "'with autism' added so the sentence stands on its own, and 'studies disagree' replaced by the FDA's own words, 'there are contrary studies'. The FDA sentence was confirmed in this session as a direct quotation in a 2026 peer-reviewed review (doi:10.17179/excli2026-9237). Whether the label change was completed could not be established."
+      },
+      {
+        "point": "ACOG said in September 2025 that the weight of evidence does not support a causal link",
+        "verdict": "adjusted",
+        "note": "The object of the link is now stated (acetaminophen in pregnancy and neurodevelopmental disorders, written as 'disorders of a child's brain development'), following the researcher's extract of the ACOG practice advisory. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Non-steroidal anti-inflammatory medicines, known as NSAIDs ... includes ibuprofen, naproxen and diclofenac. Some are sold without a prescription.",
+        "verdict": "adjusted",
+        "note": "KEPT BUT UNCONFIRMED. The researcher wrote the list of names and 'sold without a prescription' from memory of the FDA 2020 communication; they did not appear in any search extract, and the checker could not search. The wording is unchanged and agrees with what the checker knows of that page, but it must be read on the live FDA page before release. If it is not there, shorten the point to a plain explanation of the term."
+      },
+      {
+        "point": "Many products for pain, colds and flu contain an NSAID. The FDA advises reading the label",
+        "verdict": "adjusted",
+        "note": "KEPT BUT UNCONFIRMED, for the same reason: written by the researcher from memory of the FDA 2020 communication, not seen in a search extract, not searchable by the checker. Read it on the live FDA page before release; delete the point if it is not there."
+      },
+      {
+        "point": "What about aspirin and strong painkillers? / Opioids are strong painkillers such as codeine",
+        "verdict": "adjusted",
+        "note": "'Strong painkillers' replaced by 'opioid painkillers' in the heading and by 'a group of painkillers that includes codeine' in the point. Codeine is usually classed as a weak opioid, and the NHS extract does not call it strong. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "for example to help prevent pre-eclampsia, a serious rise in blood pressure during pregnancy",
+        "verdict": "adjusted",
+        "note": "The explanation of pre-eclampsia now reads 'a pregnancy condition with high blood pressure', the wording already checked in the warning signs topic against the NHS pre-eclampsia page. The NHS timing (from 12 weeks) is left out of the NHS point, so the only timing given is ACOG's 12 to 28 weeks, stated as United States advice."
+      },
+      {
+        "point": "ACOG recommends low-dose aspirin for women at high risk of pre-eclampsia, started by the doctor between 12 and 28 weeks",
+        "verdict": "adjusted",
+        "note": "Wording unchanged. Confirmed in this session in the abstract of ACOG Committee Opinion 743 (doi:10.1097/AOG.0000000000002708): recommended for women at high risk of pre-eclampsia, initiated between 12 weeks and 28 weeks. The FDA clause on prescribed low-dose aspirin rests on the researcher's extract."
+      },
+      {
+        "point": "the CDC says stopping an opioid quickly can cause problems / a newborn can have withdrawal in the first 28 days of life",
+        "verdict": "adjusted",
+        "note": "Two points merged into one that cites both CDC pages together, because the researcher's search summary did not show which CDC page carries which sentence. The figure 'first 28 days of life' was removed because it could not be tied to a page (content rule 6). Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Fever is a temporary rise in body temperature. It can be caused by many conditions",
+        "verdict": "adjusted",
+        "note": "The CDC warning signs page was cited but nothing in the point came from it; it is now cited to the MotherToBaby fact sheet only. 'Only an examination or test can tell the cause' is the house safety wording (content rule 5), not a source statement."
+      },
+      {
+        "point": "Two rules protect you. Tell every doctor and pharmacist that you are pregnant or planning a pregnancy",
+        "verdict": "adjusted",
+        "note": "Wording unchanged. The two rules are the house rules for every medicine topic (content rule 4). The cited pages support the second rule in general terms (WHO: keep following the advice of doctors or health workers; ACOG: talk with the doctor before taking acetaminophen; MHRA: do not stop pain medicine, speak to a health professional). The CDC handout was replaced by the MHRA page here because its place is now the opioid point."
+      },
+      {
+        "point": "If pain or fever continues or keeps returning, UK advice is to see a health professional and not to change medicines on your own. Your pharmacist is a good first person to ask.",
+        "verdict": "adjusted",
+        "note": "Cut back to what the researcher's MHRA extract says (speak to a health professional if pain or fever does not settle). 'Not to change medicines on your own' was dropped as a repeat of the two rules. 'Your pharmacist is a good first person to ask' was an unsourced line; the pharmacist is now covered by the Jordanian study, and the sentence names where a woman can ask in Jordan (pharmacist, health centre of the Ministry of Health, maternal and child health clinic) as a setting, not as a source statement. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "33.10% had used a medicine without medical advice",
+        "verdict": "adjusted",
+        "note": "Corrected to 'without a prescription'. In the full text (doi:10.1002/prp2.735) self-medication is defined as taking medicines, herbal products or supplements without a prescription or as over-the-counter medicines, and 36.9% of the women who self-medicated had asked a doctor first, so 'without medical advice' was wrong. Confirmed in the full text: 1,313 women, outpatient clinics in northern Jordan, December 2019 to September 2020, self-medication 33.10% (abstract), headaches and general pains the most frequent reasons."
+      },
+      {
+        "point": "79.5% of the women who used a medicine without a prescription got it from a pharmacy; pharmacists as the first point of contact",
+        "verdict": "added",
+        "note": "Added from the full text of the same Jordanian study, read in this session through PubMed (doi:10.1002/prp2.735): 345 of the 434 women who self-medicated (79.5%) got the medicine from a pharmacy, and the authors write that pharmacists are considered the first point of contact for patients in the northern region of Jordan. It replaces the unsourced line about the pharmacist."
+      },
+      {
+        "point": "In Jordan, Ministry of Health maternal care covers women during pregnancy, birth and the weeks after birth",
+        "verdict": "removed",
+        "note": "Removed with its source (a tasks page of the Ramtha health directorate on moh.gov.jo). The researcher could not tell which of two Ministry links carried the sentence, the checker could not open or search either, and a directorate task list is a weak source for advice to the public. The health centre and the maternal and child health clinic are still named, as places to ask, in the point on pain or fever that does not settle."
+      },
+      {
+        "point": "CDC urgent warning signs: temperature of 100.4°F (38°C) or higher; headache; belly pain; chest pain or fast-beating heart; trouble breathing; changes in your vision; vaginal bleeding or fluid leaking during pregnancy",
+        "verdict": "adjusted",
+        "note": "Wording unchanged. All seven signs, including the three the researcher had only seen in paraphrase, were confirmed word for word in the CDC-authored Hear Her paper (doi:10.1089/jwh.2022.0428), which is now cited beside the CDC page, as in the warning signs topic."
+      },
+      {
+        "point": "If you cannot reach your doctor, go to the emergency department and say that you are pregnant or were pregnant in the last year",
+        "verdict": "adjusted",
+        "note": "Reworded as the CDC's advice in the third person ('It advises a woman who cannot reach her doctor ...') so that it reads as what the authority says, and 'in the last year' corrected to 'within the last year'. This sentence is not in the Hear Her paper. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Sources: publication years; brand names in keywords",
+        "verdict": "adjusted",
+        "note": "The NHS, UKTIS, ACOG FAQ and CDC pages keep an empty year because no review date was seen in either session. No brand names were added to the keywords in either language; the owner may decide whether everyday brand words belong there for matching only."
+      }
+    ]
+  }
+}

@@ -14,7 +14,12 @@ import { createMouthPicker, MOUTH_SHAPES } from "./mouths.js";
 const STATES = ["idle", "listening", "thinking", "speaking", "concerned"];
 const EXPRESSIONS = ["neutral", "smile", "warm", "serious", "surprised"];
 // How long each gesture is shown, in milliseconds.
-const GESTURES = { wave: 2400, nod: 900, shake: 1300, explain: 2800, point: 3000, heart: 2800, count: 3600, stop: 3200, tilt: 1700, celebrate: 2400 };
+const GESTURES = {
+  wave: 2400, nod: 900, shake: 1300, explain: 2800, point: 3000, heart: 2800, count: 3600, stop: 3200, tilt: 1700, celebrate: 2400,
+  // her small habits: settling the stethoscope, a glance at her badge, a shift of weight,
+  // a touch of her hair, a small smile
+  steth: 2600, badge: 2200, shift: 2800, tuck: 2500, smile: 2600,
+};
 
 const LABEL = {
   ar: "د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي",
@@ -88,7 +93,7 @@ export function createFlat(container, opts = {}) {
   function restShape() {
     if (state === "concerned" || expression === "serious") return "flat";
     if (entering || gestureName === "wave" || gestureName === "celebrate") return "grin";
-    if (expression === "smile") return "smile";
+    if (expression === "smile" || gestureName === "smile" || gestureName === "tuck") return "smile";
     if (expression === "surprised") return "uw";
     return "rest";
   }
@@ -137,9 +142,16 @@ export function createFlat(container, opts = {}) {
       x -= 4.2;
       y -= 3.4;
     }
+    // a habit sends her eyes to what her attention is on
+    if (gestureName === "steth") y += 3.2;
+    else if (gestureName === "badge") {
+      x += 3.6;
+      y += 3;
+    }
     setVar("--s-gx", clamp(x, -5.4, 5.4).toFixed(2));
     setVar("--s-gy", clamp(y, -4, 3.2).toFixed(2));
     setVar("--s-lx", reduced ? 0 : (-look2.x).toFixed(2));
+    setVar("--s-ly", reduced ? 0 : look2.y.toFixed(2));
   }
   function lookAt(x, y) {
     look2.x = clamp(+x || 0, -1, 1);
@@ -154,9 +166,15 @@ export function createFlat(container, opts = {}) {
     later(() => attr("data-lid", "1"), 125);
     later(() => {
       attr("data-lid", "0");
-      if (!again && Math.random() < 0.16) blinkTimer = later(() => blink(true), 150);
+      if (again === false || (!again && Math.random() < 0.16)) blinkTimer = later(() => blink(true), 150);
       else blinkTimer = later(blink, 2300 + Math.random() * 3300);
     }, 180);
+  }
+  // a blink right now (twice in a row when asked), for a reaction
+  function blinkNow(twice) {
+    if (dead || paused) return;
+    cancel(blinkTimer);
+    blink(!twice);
   }
   function wander() {
     eyeTimer = 0;
@@ -209,6 +227,7 @@ export function createFlat(container, opts = {}) {
     gestureName = "";
     el.removeAttribute("data-g");
     showMouth();
+    showGaze();
   }
   function gesture(name) {
     if (dead || !Object.prototype.hasOwnProperty.call(GESTURES, name)) return;
@@ -219,6 +238,7 @@ export function createFlat(container, opts = {}) {
     gestureName = name;
     el.setAttribute("data-g", name);
     showMouth();
+    showGaze();
     gestureTimer = later(clearGesture, GESTURES[name]);
   }
 
@@ -374,6 +394,7 @@ export function createFlat(container, opts = {}) {
     lookAt,
     setMouth,
     setEnergy,
+    blink: blinkNow,
     entrance,
     resize,
     pause,

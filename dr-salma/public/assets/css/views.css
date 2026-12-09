@@ -137,7 +137,7 @@ html[lang="ar"] .topic__stamp { font-size: 1.2rem; }
 .mbar__dots i { flex: 0 1 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; }
 .mbar__dots i[data-s="done"] { background: var(--ink); }
 .mbar__dots i[data-s="now"] { background: var(--yellow); }
-.mcard { position: relative; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5) var(--s4) var(--s4); border: 1.5px solid var(--ink); border-top-width: 8px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.mcard { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5) var(--s4) var(--s4); border: 1.5px solid var(--ink); border-top-width: 8px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
 .mcard[data-verdict="fact"] { border-color: var(--green); }
 .mcard[data-verdict="rumour"] { border-color: var(--red); }
 .mcard[data-state="answered"] { padding-bottom: 76px; }
@@ -199,7 +199,8 @@ html[lang="en"] .mcard__stamp { font-size: 1.5rem; padding: 4px 18px; }
 .jchart__dot { fill: #fff; stroke: var(--teal-deep); stroke-width: 2; }
 .jchart__dot[data-on="true"] { fill: var(--yellow); stroke: var(--ink); stroke-width: 2.5; }
 .jruler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
-.jruler__age { min-height: 52px; padding: 12px 2px 6px; border: 1.5px solid var(--line); border-radius: 10px; background: linear-gradient(var(--ink), var(--ink)) top center / 2px 9px no-repeat #fff; color: var(--ink); font-size: .8rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.jruler__age { min-height: 52px; padding: 12px 2px 6px; border: 1.5px solid var(--line); border-radius: 10px; position: relative; background: #fff; color: var(--ink); font-size: .8rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.jruler__age::before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 9px; margin-left: -1px; background: var(--ink); }
 .jruler__age:hover { border-color: var(--teal-deep); }
 .jruler__age[aria-pressed="true"] { background-color: var(--yellow); border-color: var(--ink); }
 .stops { position: relative; list-style: none; margin: 0; padding: 0; padding-inline-start: 30px; display: flex; flex-direction: column; gap: var(--s3); }

@@ -3,7 +3,7 @@
 // way the palm faces. Hands have a palm, four three-jointed fingers and a thumb.
 
 import * as THREE from "../../../vendor/three/three.module.min.js";
-import { smooth, gauss, clamp, hex } from "./util.js";
+import { smooth, gauss, clamp, hex, mixHex } from "./util.js";
 import { softMat } from "./shading.js";
 import { SHOULDER } from "./body.js";
 
@@ -71,6 +71,11 @@ export const HAND_SHAPES = {
   point: { curl: [0.0, 0.95, 1, 1], thumb: 0.9, spread: 0.3 },
   two: { curl: [0.0, 0.0, 1, 1], thumb: 0.9, spread: 1 },
   three: { curl: [0.0, 0.0, 0.02, 1], thumb: 0.95, spread: 0.9 },
+  // the hand that lies on top at rest, and the one under it
+  rest: { curl: [0.12, 0.16, 0.2, 0.26], thumb: 0.3, spread: 0.25 },
+  under: { curl: [0.3, 0.34, 0.38, 0.42], thumb: 0.5, spread: 0.2 },
+  // finger and thumb closed lightly on something thin
+  pinch: { curl: [0.5, 0.55, 0.62, 0.7], thumb: 0.6, spread: 0.3 },
 };
 
 function buildHand(side, skinMat) {
@@ -155,20 +160,46 @@ export function buildArm(side, look, mats) {
   const S = new THREE.Vector3(side * SHOULDER.x, SHOULDER.y, SHOULDER.z);
   const upper = new THREE.Group();
   upper.position.copy(S);
-  upper.add(new THREE.Mesh(limb(0.042, 0.037, ARM.upper, 22, 0.002), mats.coat));
+  // the sleeve of the upper arm: fuller at the shoulder, with the soft fullness of cloth
+  upper.add(new THREE.Mesh(limb(0.0435, 0.0375, ARM.upper, 24, 0.0032), mats.coat));
   const fore = new THREE.Group();
-  const sleeveLen = ARM.fore - 0.03;
-  fore.add(new THREE.Mesh(limb(0.037, 0.032, sleeveLen, 22, 0.0015), mats.coat));
-  // the cuff: a slightly wider band at the end of the sleeve
-  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.0338, 0.0332, 0.034, 22, 1, false), mats.coat);
-  cuff.position.y = -sleeveLen + 0.006;
+  const sleeveLen = ARM.fore - 0.034;
+  // the forearm narrows to the wrist; the cloth gathers a little at the elbow
+  fore.add(new THREE.Mesh(limb(0.0385, 0.0305, sleeveLen, 24, 0.0022), mats.coat));
+  const fold = new THREE.Mesh(new THREE.TorusGeometry(0.0366, 0.003, 8, 28), mats.coat);
+  fold.rotation.x = Math.PI / 2;
+  fold.position.y = -0.022;
+  fold.scale.set(1, 1, 2.2);
+  fore.add(fold);
+  // the cuff: a turned-back band, wider than the sleeve, with a seam above it and the dark of
+  // the opening below
+  const cuffH = 0.03;
+  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.0345, 0.0352, cuffH, 26, 1, true), mats.cuff);
+  cuff.position.y = -sleeveLen + cuffH * 0.5 - 0.008;
   fore.add(cuff);
-  // the wrist shows between the cuff and the hand
-  const wristLen = 0.05;
-  const wrist = new THREE.Mesh(limb(0.0215, 0.0205, wristLen, 16), mats.skin);
+  const seam = new THREE.Mesh(new THREE.TorusGeometry(0.0338, 0.0016, 6, 28), mats.seam);
+  seam.rotation.x = Math.PI / 2;
+  seam.position.y = cuff.position.y + cuffH * 0.5 + 0.0012;
+  fore.add(seam);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(0.0344, 0.0021, 8, 28), mats.cuff);
+  lip.rotation.x = Math.PI / 2;
+  lip.position.y = cuff.position.y - cuffH * 0.5;
+  fore.add(lip);
+  const inside = new THREE.Mesh(new THREE.CircleGeometry(0.0338, 26), mats.inside);
+  inside.rotation.x = Math.PI / 2;
+  inside.position.y = cuff.position.y - cuffH * 0.5 + 0.004;
+  fore.add(inside);
+  // the wrist shows between the cuff and the hand, slimmer than the hand, with a soft crease
+  const wristLen = 0.056;
+  const wrist = new THREE.Mesh(limb(0.0222, 0.0188, wristLen, 18, -0.0006), mats.skin);
   wrist.position.y = -(ARM.fore - wristLen);
-  wrist.scale.z = 0.86;
+  wrist.scale.z = 0.84;
   fore.add(wrist);
+  const crease = new THREE.Mesh(new THREE.TorusGeometry(0.0186, 0.0011, 6, 22), mats.crease);
+  crease.rotation.x = Math.PI / 2;
+  crease.position.y = -ARM.fore + 0.006;
+  crease.scale.set(1, 0.84, 1);
+  fore.add(crease);
   const hand = buildHand(side, mats.skin);
   group.add(upper, fore, hand.root);
 
@@ -216,8 +247,13 @@ export function buildArm(side, look, mats) {
 }
 
 export function armMaterials(look) {
+  const coat = { color: look.coat, shade: "#c6d0e4", rim: "#ffffff", rimAmt: 0.25, band: 0.46, soft: 0.36, fill: 0.5, edge: 0.35 };
   return {
-    coat: softMat({ color: look.coat, shade: "#c6d0e4", rim: "#ffffff", rimAmt: 0.25, band: 0.46, soft: 0.36, fill: 0.5, edge: 0.35 }),
+    coat: softMat(coat),
+    cuff: softMat({ ...coat, double: true }),
+    seam: softMat({ ...coat, color: mixHex(look.coatShade, look.coatLine, 0.75) }),
+    inside: softMat({ color: mixHex(look.coatLine, look.steth, 0.3), shade: "#8f9bb4", double: true, fill: 0.2 }),
+    crease: softMat({ color: mixHex(look.skin, look.skinShade, 0.8), shade: "#d9b3a2", fill: 0.4 }),
     skin: skinMaterial(look),
   };
 }

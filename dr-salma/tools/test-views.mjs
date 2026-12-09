@@ -85,6 +85,11 @@ const params = new URLSearchParams(location.search);
 const health = params.get("health") === "empty" ? { groups: fixture.groups, topics: [], sources: {} } : fixture;
 const config = JSON.parse(JSON.stringify(shipped));
 if (params.get("health-review")) config.review = { health: params.get("health-review") };
+// settings a check may turn on: a paid route, the live conversation, a finished review of the vaccine answers
+if (params.get("ai")) config.ai = Object.assign({}, config.ai, { mode: params.get("ai") });
+if (params.get("live") === "on") config.live = Object.assign({}, config.live, { on: true });
+if (params.get("vaccines-review")) config.review = Object.assign({}, config.review, { vaccines: params.get("vaccines-review") });
+const signed = {};
 let lang = "ar";
 const calls = [];
 const listeners = new Set();
@@ -153,8 +158,14 @@ if (params.get("full") === "1") {
   ctx.confirmClear = () => { calls.push(["confirmClear"]); };
   ctx.formatDate = (iso) => formatDate(iso, lang);
   ctx.findSource = (id) => findSource(id) || (id === "H-CDC-HEARHER" ? { id, title: "Urgent Maternal Warning Signs", url: "https://www.cdc.gov/hearher/maternal-warning-signs/index.html", who: "CDC Hear Her campaign", jurisdiction: "US", kind: "other-country-guidance" } : null);
-  ctx.hasServer = () => false;
+  ctx.hasServer = () => params.get("server") === "1";
+  ctx.env.inFrame = params.get("framed") === "1";
+  // the specialists' sign-off, as the app's frame offers it
+  ctx.isSignedOff = (id) => !!(signed[id] && signed[id].status === "approved");
+  ctx.awaitingReview = (kind, id) => !(config.review && config.review[kind === "health" ? "health" : "vaccines"] === "reviewed") && !ctx.isSignedOff(id);
+  ctx.clearedCount = () => window.__cleared || 0;
 }
+window.__signed = signed;
 
 const rootEl = document.getElementById("view-other");
 let current = null;
@@ -852,7 +863,7 @@ await part("about", async () => {
     check(label + ": says she is an AI and not a doctor", text.includes(stringsViews[lang]["about.what1"]) && text.includes(stringsViews[lang]["about.what3"]) && (await page.locator(".idcard__stamp").textContent()) === stringsViews[lang]["about.aiStamp"]);
     check(label + ": explains how an answer is made, in four steps", (await page.locator(".about__steps li").count()) === 4);
     const rows = await page.evaluate(() => Array.from(document.querySelectorAll(".rtable__row")).map((n) => n.dataset.state));
-    check(label + ": states the review status of each part, with nothing marked reviewed that is not", rows.length === 6 && rows[0] === (/draft|review/i.test(kb.meta.status) ? "waiting" : "reviewed") && rows[1] === "draft" && rows[3] === "waiting" && rows[4] === "waiting" && rows[5] === "live", rows.join(","));
+    check(label + ": states the review status of each part, with nothing marked reviewed that is not", rows.length === 6 && rows[0] === (/draft|review/i.test(kb.meta.status) ? "waiting" : "reviewed") && rows[1] === "draft" && rows[3] === "waiting" && rows[4] === "waiting" && rows[5] === (config.ai.mode === "off" ? "off" : "live"), rows.join(","));
     check(label + ": the people of the campaign are named", config.people.every((person) => text.includes(person.name[lang]) && text.includes(person.role[lang])));
     check(label + ": the rights line is the campaign's", (await page.locator(".about__rights").textContent()) === config.copyright[lang]);
     check(label + ": shows the version", text.includes(config.version));
@@ -860,7 +871,10 @@ await part("about", async () => {
     await page.evaluate(() => window.__setState({ country: "JO" }));
     const emergency = await page.locator(".about__emergency").innerText();
     check(label + ": in Jordan, 911 is shown as a link and as text", (await page.locator('a[href="tel:911"]').count()) === 1 && /911/.test(emergency));
-    check(label + ": privacy is told in six plain lines", (await page.locator(".about__list li").count()) === 6);
+    const lines = await page.evaluate(() => Array.from(document.querySelectorAll(".about__list li")).map((n) => n.dataset.line));
+    const paidOff = config.ai.mode === "off" && config.live.on === false;
+    check(label + ": the privacy lines match the shipped settings", lines.join(",") === (paidOff ? "p1,p2,p3,pLocal,pMic,p5" : lines.join(",")) && (!paidOff || (text.includes(stringsViews[lang]["about.pLocal"]) && !text.includes(stringsViews[lang]["about.p4"]) && !text.includes(stringsViews[lang]["about.p6"]))), lines.join(","));
+    check(label + ": says the specialists' review is still under way, in the agreed words", config.review.vaccines === "reviewed" || (text.includes(stringsViews[lang]["about.evidence.pending"]) && !text.includes(stringsViews[lang]["about.evidence.reviewed"])));
     await quality(page, label);
     await shot(page, "about-" + lang + "-390");
     await widths(page, label);
@@ -877,6 +891,44 @@ await part("about", async () => {
     await a.page.setViewportSize({ width: 320, height: 780 });
     await shot(a.page, "about-ar-320");
     await a.context.close();
+  }
+  {
+    // the owner switched the paid routes on, the campaign server is there, and the vaccine answers are signed
+    const b = await newPage(390, 844, "?full=1&ai=smart&live=on&server=1&vaccines-review=reviewed");
+    for (const lang of LANGS) {
+      await mount(b.page, "about", lang);
+      const seen = await b.page.evaluate(() => ({ lines: Array.from(document.querySelectorAll(".about__list li")).map((n) => n.dataset.line).join(","), ai: document.querySelectorAll(".rtable__row")[5].dataset.state, cards: document.querySelectorAll(".rtable__row")[0].dataset.state, review: document.querySelector("[data-review]").dataset.review, text: document.getElementById("view-other").innerText }));
+      check("about (" + lang + ") with the paid routes on: says what is sent, and where", seen.lines === "p1,p2,p3,pSome,pMic,p4,p6,pServer,p5" && seen.ai === "live", seen.lines + " " + seen.ai);
+      check("about (" + lang + ") once the vaccine answers are signed: says reviewed, in the agreed words", seen.review === "reviewed" && seen.cards === "reviewed" && seen.text.includes(stringsViews[lang]["about.evidence.reviewed"]));
+      await quality(b.page, "about, paid routes on (" + lang + ")");
+    }
+    await b.context.close();
+    const c = await newPage(390, 844, "?full=1&framed=1");
+    await mount(c.page, "about", "en");
+    check("about inside a preview window: says that the window's own assistant may word an answer", (await c.page.evaluate(() => Array.from(document.querySelectorAll(".about__list li")).map((n) => n.dataset.line).join(","))) === "p1,p2,p3,pLocal,pFrame,pMic,p5");
+    await c.context.close();
+  }
+  {
+    // the stamp on a vaccine answer shown outside the conversation, and its removal by a sign-off
+    const d = await newPage(390, 844, "?full=1&date=2026-12-09");
+    await mount(d.page, "learn", "en");
+    const id = await d.page.locator(".tip").getAttribute("data-card");
+    check("learn: the tip of the day carries the stamp while the vaccine answers await review", (await d.page.locator('.tip [data-review="pending"]').count()) === 1 && (await d.page.locator('.tip [data-review="pending"]').textContent()) === stringsViews.en["topic.pending"]);
+    await d.page.evaluate((card) => { window.__signed[card] = { status: "approved" }; }, id);
+    await mount(d.page, "learn", "en");
+    check("learn: a sign-off for that answer removes its stamp", (await d.page.locator('.tip [data-review="pending"]').count()) === 0);
+    await mount(d.page, "myths", "ar");
+    await d.page.locator(".mcard [data-say='fact']").click();
+    check("rumours: the answer shown after a guess carries the stamp", (await d.page.locator('.mresult [data-review="pending"]').count()) === 1);
+    await quality(d.page, "rumours with the stamp (ar)");
+    await d.page.evaluate(() => { window.__cleared = 1; });
+    await mount(d.page, "myths", "ar");
+    check("rumours: after \"clear the conversation\" the round starts afresh", (await d.page.locator(".mcard[data-state='open']").count()) === 1 && (await d.page.locator(".mresult").count()) === 0);
+    await d.context.close();
+    const e = await newPage(390, 844, "?full=1&vaccines-review=reviewed");
+    await mount(e.page, "learn", "en");
+    check("learn: no stamp once the vaccine answers are reviewed", (await e.page.locator('.tip [data-review="pending"]').count()) === 0);
+    await e.context.close();
   }
 });
 

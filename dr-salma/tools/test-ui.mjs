@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { startServer } from "./serve.mjs";
 
 // The browser used by the checks: npm install --no-save playwright, then npx playwright install chromium.
@@ -33,7 +33,11 @@ const shots = path.join(root, "shots", "app");
 const onDisk = (rel) => fs.existsSync(path.join(pub, rel));
 
 const VIEWS = ["learn", "topic", "myths", "journey", "visit", "sources", "about"];
-const ROUTES = ["talk", "learn", "topics", "journey", "myths", "visit", "sources", "about", "topic-demo"];
+// One topic page is opened too: the first topic of the health library, or a made-up id (the page then says so calmly).
+let firstTopic = "demo";
+try { const lib = await import("../public/assets/data/health.js"); if (lib.health.topics.length) firstTopic = lib.health.topics[0].id; } catch (error) { /* no library yet */ }
+const TOPIC_ROUTE = "topic-" + firstTopic;
+const ROUTES = ["talk", "learn", "topics", "journey", "myths", "visit", "sources", "about", TOPIC_ROUTE];
 const WIDTHS = [320, 360, 390, 412];
 const OPTIONAL = ["assets/js/core/conversation.js", "assets/js/avatar/index.js", "assets/css/views.css", "assets/js/i18n-views.js", "assets/data/health.js"]
   .concat(VIEWS.map((name) => `assets/js/views/${name}.js`));
@@ -49,15 +53,15 @@ const parts = {
 };
 const standinSource = fs.readFileSync(path.join(here, "standin", "conversation-standin.js"), "utf8");
 
-// Files that another part provides and that have a test stand-in while they are not on disk.
-const STUBS = { "assets/js/core/safety.js": path.join(here, "mocks", "stub-safety.js") };
-const stubbed = Object.keys(STUBS).filter((rel) => !onDisk(rel) && fs.existsSync(STUBS[rel]));
-const CORE_NEEDS = ["conversation", "safety", "retrieval", "text", "store", "persona", "engine-device", "engine-live", "engine-artifact"].map((name) => `assets/js/core/${name}.js`);
-const coreMissing = CORE_NEEDS.filter((rel) => !onDisk(rel) && !stubbed.includes(rel));
+const CORE_NEEDS = ["conversation", "safety", "retrieval", "text", "store", "persona", "engine-device", "engine-live", "engine-artifact", "engine-server"].map((name) => `assets/js/core/${name}.js`);
+const coreMissing = CORE_NEEDS.filter((rel) => !onDisk(rel));
 parts.conversation = parts.conversation && !coreMissing.length;
-async function addStubs(page) {
-  for (const rel of stubbed) await page.route("**/" + rel, (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: fs.readFileSync(STUBS[rel], "utf8") }));
-}
+
+// Two reviewed answers for the sign-off check: the one a plain flu question lands on, and any other with a button.
+const { kb: kbData } = await import("../public/assets/data/kb.js");
+const signedCard = kbData.cards.find((card) => card.chip && /flu/i.test(card.chip.en || "") && /give|cause/i.test(card.chip.en || "")) || kbData.cards[0];
+const otherCard = kbData.cards.find((card) => card.id !== signedCard.id && card.urgency === "routine" && card.chip && card.chip.en && !/flu/i.test(card.chip.en));
+const signed = { [signedCard.id]: { status: "approved" } };
 
 const results = [];
 const note = (status, name, detail) => { results.push({ status, name, detail: detail || "" }); console.log(`${status === "pass" ? "ok     " : status === "pending" ? "pending" : "FAIL   "} ${name}${detail ? "  — " + detail : ""}`); };
@@ -82,10 +86,12 @@ if (!process.argv.includes("--keep") && !only) for (const file of fs.readdirSync
 
 const allErrors = [];
 const missingSeen = new Set();
-let apiProbes = 0; // the test server is a plain file server: the app's one look for the campaign server answers 404
+// The test server is a plain file server, like any static host. The app must not ask it for the campaign server at
+// all: every request to "api/" that a check did not set up itself is collected here and fails the run at the end.
+const apiCalls = [];
 
 // Opens the app. standin: true puts the small test conversation in place of the real one.
-async function open({ width = 390, height = 844, lang = "ar", hash = "talk", query = "", standin = !parts.conversation, reducedMotion = "no-preference", editConfig = null, workers = "block", before = null } = {}) {
+async function open({ width = 390, height = 844, lang = "ar", hash = "talk", query = "", standin = !parts.conversation, reducedMotion = "no-preference", editConfig = null, workers = "block", before = null, withServer = false, firstVisit = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: width < 800 ? 2 : 1, hasTouch: width < 800, serviceWorkers: workers, reducedMotion, locale: lang === "ar" ? "ar-JO" : "en-GB" });
   const page = await context.newPage();
   const errors = [];
@@ -94,12 +100,14 @@ async function open({ width = 390, height = 844, lang = "ar", hash = "talk", que
     const url = (message.location() && message.location().url) || "";
     const rel = url.startsWith(base) ? url.slice(base.length).split("?")[0] : "";
     if (rel && OPTIONAL.includes(rel) && !onDisk(rel)) { missingSeen.add(rel); return; }
-    if (rel.startsWith("api/")) { apiProbes++; return; }
     errors.push(`${message.text()} ${url}`.trim());
   });
+  page.on("request", (request) => { if (!withServer && request.url().startsWith(base + "api/")) apiCalls.push(request.url().slice(base.length)); });
+  page.on("response", (response) => { if (response.status() >= 400 && response.url().startsWith(base) && !(OPTIONAL.includes(response.url().slice(base.length).split("?")[0]) && !onDisk(response.url().slice(base.length).split("?")[0]))) errors.push(`failed request (${response.status()}): ${response.url().slice(base.length)}`); });
   page.on("pageerror", (error) => errors.push("page error: " + error.message));
   if (standin) await page.route("**/assets/js/core/conversation.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: standinSource }));
-  else await addStubs(page);
+  // Most checks open the app as a returning visitor: her 3D entrance belongs to a first visit and has its own checks.
+  if (!firstVisit) await page.addInitScript(() => { try { localStorage.setItem("drsalma.met", "true"); } catch (error) { /* storage refused */ } });
   if (before) await before(page);
   if (editConfig) {
     await page.route("**/assets/js/config.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: editConfig(fs.readFileSync(path.join(pub, "assets/js/config.js"), "utf8")) }));
@@ -196,8 +204,16 @@ async function scanContrast(page, label) {
   const found = await page.evaluate(contrast);
   if (found.lowest.ratio < lowestSeen.ratio) lowestSeen = Object.assign({ label }, found.lowest);
   need(!found.fails.length, `${label}: ${found.fails.join("; ")}`);
+  // an empty value must never be written on the screen as a word
+  const stray = await page.evaluate(() => { const hit = /(^|[\s:(])(null|undefined|NaN|\[object [A-Za-z]+\])(?=$|[\s.,;:)])/.exec(document.body.innerText || ""); return hit ? hit[2] : ""; });
+  need(!stray, `${label}: the word "${stray}" is written on the screen`);
   return found;
 }
+
+// The test figure that stands in for the character where a check looks at the screen's own wiring.
+const figure = fs.readFileSync(path.join(here, "standin", "avatar-standin.js"), "utf8");
+const withFigure = (page) => page.route("**/assets/js/avatar/index.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: figure }));
+const stageNow = (page) => page.evaluate(() => ({ dock: document.querySelector(".talk").dataset.dock, seg: !document.querySelector(".seg").hidden, mode: document.querySelector(".avatar-standin").dataset.mode, asked: window.__avatarStandin.options.mode, entrance: window.__avatarStandin.entrance, modes: window.__avatarStandin.modes.join(","), kept: localStorage.getItem("drsalma.avatarMode") }));
 
 /* ───────────── 1. both languages, phone and wide screen ───────────── */
 
@@ -234,7 +250,7 @@ for (const lang of ["ar", "en"]) {
       const soon = await page.evaluate(() => !!document.querySelector("#view-other:not([hidden]) .soon"));
       if (soon) waiting.push(route);
       const current = await page.evaluate(() => (document.querySelector("#tabbar a[aria-current='page']") || { dataset: {} }).dataset.tab || "");
-      const want = { talk: "talk", learn: "learn", topics: "learn", "topic-demo": "learn", journey: "journey", myths: "myths", visit: "visit" }[route] || "";
+      const want = { talk: "talk", learn: "learn", topics: "learn", [TOPIC_ROUTE]: "learn", journey: "journey", myths: "myths", visit: "visit" }[route] || "";
       need(current === want, `the tab for #${route} is "${current}", expected "${want}"`);
       if (lang === "ar" || route === "talk") await shot(page, `route-${route}-${lang}`);
       if (!soon) await scanContrast(page, `#${route} ${lang}`);
@@ -259,6 +275,11 @@ for (const lang of ["ar", "en"]) {
           const before = await ask(page, lang === "ar" ? "هل مطعوم الإنفلونزا يسبب الإنفلونزا؟" : "Can the flu shot give me the flu?");
           await answered(page, before);
           await page.waitForTimeout(700);
+        }
+        if (route === "myths") {
+          // the stamp that lands after a guess must not widen the page either
+          const guess = await page.$("#view-other .mcard [data-say='rumour']");
+          if (guess) { await guess.click(); await page.waitForTimeout(500); }
         }
         const seen = await page.evaluate(sideways);
         if (seen.scroll > seen.width + 1 || seen.bad.length) problems.push(`${width}px #${route}: page ${seen.scroll} wide; ${seen.bad.join(", ")}`);
@@ -377,6 +398,135 @@ await check("clearing the conversation wipes it and greets again", async () => {
   need(!errors.length, "console: " + errors.join(" | "));
 });
 
+await check("a warning sign in pregnancy: the banner names its source, the chip opens it, and the notice is marked as awaiting review", async () => {
+  if (!parts.conversation) return { pending: "needs the real conversation part" };
+  for (const lang of ["en", "ar"]) {
+    const { page, errors, close } = await open({ lang });
+    await ask(page, lang === "ar" ? "أنا حامل وعندي صداع شديد ما بروح" : "I'm pregnant and I have a severe headache that won't go away");
+    await bannerShown(page);
+    const seen = await page.evaluate(() => ({ level: document.querySelector(".emergency").dataset.level, ids: Array.from(document.querySelectorAll(".emergency .src")).map((node) => node.dataset.id), all: (document.querySelector(".emergency .srcs") || { dataset: {} }).dataset.all || "", pill: (document.querySelector(".emergency .pill--pending") || {}).textContent || "" }));
+    need(seen.level === "urgent", "the urgent level is not marked");
+    need(/H-CDC-HEARHER/.test(seen.all) && seen.ids.length >= 1, "the source of the maternal warning signs has no chip under the notice: " + JSON.stringify(seen));
+    need(seen.pill.length > 3, "the notice does not say that this list awaits specialist review");
+    await page.waitForTimeout(400);
+    await shot(page, `maternal-${lang}-390`);
+    await scanContrast(page, `maternal banner ${lang}`);
+    await page.click(".emergency .src");
+    await page.waitForSelector(".sheet .srccard");
+    const card = await page.evaluate(() => { const node = Array.from(document.querySelectorAll(".sheet .srccard")).find((item) => item.dataset.id === "H-CDC-HEARHER"); const link = node && node.querySelector("a"); return { found: !!node, href: link ? link.href : "", title: node ? node.querySelector(".srccard__title").textContent : "" }; });
+    need(card.found && /^https:\/\/www\.cdc\.gov\//.test(card.href) && card.title.length > 5, "the source sheet does not open the maternal warning signs reference: " + JSON.stringify(card));
+    await page.keyboard.press("Escape");
+    // the same source in the full conversation
+    await page.click(".emergency__close");
+    await page.click('.talk [data-act="transcript"]');
+    await page.waitForSelector(".sheet .log__turn--salma");
+    need(await page.evaluate(() => Array.from(document.querySelectorAll(".sheet .srcs")).some((row) => /H-CDC-HEARHER/.test(row.dataset.all || ""))), "the source is missing from the full conversation");
+    await close();
+    need(!errors.length, "console: " + errors.join(" | "));
+  }
+});
+
+await check("\"can not breathe\" in two words, and the Arabic forms written without a space, raise the banner", async () => {
+  if (!parts.conversation) return { pending: "needs the real conversation part" };
+  const { page, errors, close } = await open({ lang: "en" });
+  for (const phrase of ["I can not breathe", "she can not breathe right now", "can not breath", "cant breathe", "ماعم بقدر اتنفس", "مش قادره اتنفس", "مو قادر يتنفس", "مشقادر اتنفس"]) {
+    await ask(page, phrase);
+    await bannerShown(page);
+    need(await page.evaluate(() => document.querySelector(".emergency").dataset.level) === "emergency", "not treated as an emergency: " + phrase);
+    await page.click(".emergency__close");
+    await page.waitForSelector(".emergency", { state: "hidden" });
+  }
+  await close();
+  need(!errors.length, "console: " + errors.join(" | "));
+});
+
+await check("\"clear the conversation\" removes every personal trace and keeps only the language and her form", async () => {
+  if (!parts.conversation) return { pending: "needs the real conversation part" };
+  const { page, errors, close } = await open({ lang: "en", before: withFigure });
+  await page.waitForSelector(".stage.has-avatar");
+  await page.click('.seg [data-mode="2d"]');
+  await page.click('[data-act="care"]');
+  await page.click('.sheet [data-country="JO"]');
+  await page.click('.talk [data-about="child"]');
+  let before = await ask(page, "Can the flu shot give me the flu?");
+  await answered(page, before);
+  // a tick on "My visit" and one answer in the rumour game
+  await page.evaluate(() => { location.hash = "#visit"; });
+  await page.waitForSelector("#view-other .vpage");
+  const tick = await page.$("#view-other input[type='checkbox']");
+  if (tick) await tick.check();
+  await page.evaluate(() => { location.hash = "#myths"; });
+  await page.waitForSelector("#view-other .mcard [data-say]");
+  await page.click("#view-other .mcard [data-say='fact']");
+  const full = await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith("drsalma.")).sort());
+  need(["drsalma.country", "drsalma.about", "drsalma.visit", "drsalma.myths"].every((key) => full.includes(key)), "the check did not manage to leave traces first: " + full.join(", "));
+  await page.click('.top [data-act="more"]');
+  await page.click('.sheet [data-act="clear"]');
+  await page.click('.sheet [data-act="clear-yes"]');
+  await page.waitForTimeout(400);
+  const left = await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith("drsalma.")).sort());
+  const session = await page.evaluate(() => Object.keys(sessionStorage).filter((key) => key.startsWith("drsalma.")));
+  const extra = left.filter((key) => !["drsalma.lang", "drsalma.avatarMode"].includes(key));
+  need(left.includes("drsalma.avatarMode"), "her chosen form was forgotten");
+  need(!extra.length && !session.length, "left on the device after clearing: " + extra.concat(session).join(", "));
+  need(!(await page.evaluate(() => Object.keys(localStorage).some((key) => /flu shot|"JO"|"child"/.test(localStorage.getItem(key) || "")))), "a stored value still holds something personal");
+  // the open screen starts afresh too, and so does the conversation
+  need(await page.evaluate(() => !document.querySelector("#view-other .mcard[data-state='answered']")), "the rumour game still shows the answered card");
+  await page.evaluate(() => { location.hash = "#talk"; });
+  await page.waitForFunction(() => document.querySelector(".answer").dataset.kind === "greeting" && document.querySelector(".asked").hidden);
+  need(await page.evaluate(() => document.querySelector('[data-act="care"]').dataset.country === "" && !document.querySelector('.talk [data-about][aria-pressed="true"]')), "the place of care or \"who is this about\" survived the clearing");
+  await close();
+  need(!errors.length, "console: " + errors.join(" | "));
+});
+
+await check("review wording is honest: the greeting, the stamp under a vaccine answer, About; a sign-off on the server removes the stamp", async () => {
+  if (!parts.conversation) return { pending: "needs the real conversation part" };
+  for (const lang of ["ar", "en"]) {
+    const { page, errors, close } = await open({ lang });
+    const greeting = await page.evaluate(() => document.querySelector(".answer__text").textContent);
+    need(lang === "ar" ? /معلوماتي مبنية على الأدلة العلمية ويراجعها مختصون/.test(greeting) && !/وراجعها مختصون/.test(greeting) : /My information is evidence-based and under review by specialists/.test(greeting), "the greeting does not say that the review is under way: " + greeting);
+    const before = await ask(page, lang === "ar" ? "هل مطعوم الإنفلونزا يسبب الإنفلونزا؟" : "Can the flu shot give me the flu?");
+    await answered(page, before);
+    need(await page.evaluate(() => !!document.querySelector(".answer__foot .pill--pending")), "a vaccine answer carries no \"awaiting review\" stamp while the review is pending");
+    await page.evaluate(() => { location.hash = "#about"; });
+    await page.waitForSelector("#view-other .about");
+    const about = await page.evaluate(() => ({ evidence: (document.querySelector("#view-other [data-review]") || { dataset: {} }).dataset.review || "", lines: Array.from(document.querySelectorAll("#view-other .about__list li")).map((node) => node.dataset.line), text: document.querySelector("#view-other .about").textContent }));
+    need(about.evidence === "pending", "About does not say that the review is under way");
+    need(about.lines.includes("pLocal") && !about.lines.includes("p4") && !about.lines.includes("p6") && !about.lines.includes("pServer"), "the privacy lines do not match the shipped settings (nothing typed leaves the device): " + about.lines.join(","));
+    need(!/specialists reviewed|reviewed by specialists|وراجعها مختصون|تعطي معلومات عامة راجعها/.test(about.text), "About claims a finished review");
+    await close();
+    need(!errors.length, "console: " + errors.join(" | "));
+  }
+  // with the campaign server: the card that was signed off loses its stamp, another keeps it
+  const sent = [];
+  const { page, errors, close } = await open({ lang: "en", withServer: true, before: async (page) => {
+    await page.route("**/assets/js/server-flag.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: "export const serverHere = true;\n" }));
+    await page.route("**/api/**", (route) => {
+      const name = new URL(route.request().url()).pathname.split("/api/")[1] || "";
+      sent.push(name);
+      if (name === "health") return route.fulfill({ contentType: "application/json", body: JSON.stringify({ ok: true, edition: "test", ai: false, voice: false, storage: "temporary" }) });
+      if (name === "review") return route.fulfill({ contentType: "application/json", body: JSON.stringify(signed) });
+      return route.fulfill({ contentType: "application/json", body: JSON.stringify({ ok: true }) });
+    });
+  } });
+  await page.waitForTimeout(600);
+  let before = await ask(page, "Can the flu shot give me the flu?");
+  await answered(page, before);
+  const first = await page.evaluate(() => ({ pill: !!document.querySelector(".answer__foot .pill--pending"), text: document.querySelector(".answer__text").textContent }));
+  need(first.text === signedCard.en, "the check expected the flu answer " + signedCard.id + " word for word");
+  need(!first.pill, "the answer the specialists signed off still carries the stamp");
+  before = await ask(page, otherCard.chip.en);
+  await answered(page, before);
+  need(await page.evaluate(() => document.querySelector(".answer").dataset.kind) === "answer", "the second question (" + otherCard.id + ") was not answered from its own card");
+  need(await page.evaluate(() => !!document.querySelector(".answer__foot .pill--pending")), "an answer that was not signed off lost its stamp");
+  need(!sent.includes("ask") && !sent.includes("chat"), "a question was sent to the server although the paid route is off: " + sent.join(","));
+  await page.evaluate(() => { location.hash = "#about"; });
+  await page.waitForSelector("#view-other .about");
+  need(await page.evaluate(() => Array.from(document.querySelectorAll("#view-other .about__list li")).some((node) => node.dataset.line === "pServer")), "About does not say that this copy counts openings on the campaign server");
+  await close();
+  need(!errors.length, "console: " + errors.join(" | "));
+});
+
 await check("language switch (ع / EN) changes the direction and the greeting", async () => {
   const { page, errors, close } = await open({ lang: "ar" });
   await page.click('.top [data-act="lang"]');
@@ -477,7 +627,9 @@ await check("the Arabic notice before a live talk uses the agreed wording", asyn
 await check("with the campaign server: screens are counted without personal data, and a reply to \"did this help?\" is sent", async () => {
   if (!parts.conversation) return { pending: "needs the real conversation part" };
   const sent = [];
-  const { page, errors, close } = await open({ lang: "en", before: async (page) => {
+  const { page, errors, close } = await open({ lang: "en", withServer: true, before: async (page) => {
+    // the campaign server says "I am here" by serving this small file with true
+    await page.route("**/assets/js/server-flag.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: "export const serverHere = true;\n" }));
     await page.route("**/api/**", (route) => {
       const url = new URL(route.request().url());
       const name = url.pathname.split("/api/")[1] || "";
@@ -500,7 +652,10 @@ await check("with the campaign server: screens are counted without personal data
   const feedback = sent.find((item) => item.name === "feedback");
   const views = sent.filter((item) => item.name === "event");
   need(feedback && /"helpful":true/.test(feedback.body) && /flu shot/.test(feedback.body), "the reply was not sent with its question");
-  need(views.length >= 1 && views.every((item) => !/name|phone|email/i.test(item.body.replace(/"name":"view"/g, ""))), "screen counts are missing or carry more than they should");
+  const names = views.map((item) => { try { return JSON.parse(item.body).name; } catch (error) { return ""; } });
+  need(names.filter((name) => name === "open").length === 1, "the opening of the app should be counted once: " + names.join(","));
+  need(names.includes("route"), "the opening of a screen is not counted: " + names.join(","));
+  need(views.every((item) => !/phone|email|"text"|"question"|user|device|agent/i.test(item.body) && Object.keys(JSON.parse(item.body)).every((key) => ["name", "lang", "route"].includes(key))), "a count carries more than its name, the language and the screen: " + views.map((item) => item.body).join(" "));
   need(!errors.length, "console: " + errors.join(" | "));
   return { detail: `${views.length} screen counts, 1 reply` };
 });
@@ -522,7 +677,6 @@ await check("inside a frame: no service worker, no dead microphone, and the own-
   const page = await context.newPage();
   await page.route("**/assets/js/config.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: fs.readFileSync(path.join(pub, "assets/js/config.js"), "utf8").replace('siteUrl: ""', 'siteUrl: "https://example.org/dr-salma"') }));
   if (!parts.conversation) await page.route("**/assets/js/core/conversation.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: standinSource }));
-  else await addStubs(page);
   // the page that holds the frame comes from a second address, so that the app sees a frame it does not own
   const other = await startServer({ port: 0 });
   await page.goto((other.url.endsWith("/") ? other.url : other.url + "/") + "assets/voice/README.txt");
@@ -581,7 +735,6 @@ await check("no inline scripts, handlers or styles; storage refusals do not brea
   blocked.on("pageerror", (error) => trouble.push(error.message));
   await blocked.addInitScript(() => { const refuse = { get() { throw new DOMException("refused", "SecurityError"); } }; Object.defineProperty(window, "localStorage", refuse); Object.defineProperty(window, "sessionStorage", refuse); });
   if (!parts.conversation) await blocked.route("**/assets/js/core/conversation.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: standinSource }));
-  else await addStubs(blocked);
   await blocked.goto(`${base}index.html#talk`);
   await blocked.waitForSelector("html[data-ready='1']", { timeout: 20000 });
   const greeted = await blocked.evaluate(() => (document.querySelector(".answer__text") || {}).textContent || "");
@@ -593,7 +746,7 @@ await check("no inline scripts, handlers or styles; storage refusals do not brea
 
 await check("Dr Salma herself: 3D entrance, then the drawn form, and the 3D / 2D switch", async () => {
   if (!parts.avatar) return { pending: "assets/js/avatar/index.js is not on disk yet; the window shows the calm placeholder" };
-  const { page, errors, close } = await open({ lang: "ar" });
+  const { page, errors, close } = await open({ lang: "ar", firstVisit: true });
   await page.waitForSelector(".stage.has-avatar", { timeout: 30000 });
   await page.waitForTimeout(2500);
   await shot(page, "avatar-entrance-ar-390");
@@ -616,15 +769,15 @@ await check("Dr Salma herself: 3D entrance, then the drawn form, and the 3D / 2D
   return seg ? null : { detail: "the 3D form is not available in this browser, so the switch stays hidden" };
 });
 
-await check("her window, with a test figure: entrance, settling into the drawn form, the 3D / 2D switch, gestures from other screens", async () => {
-  const figure = fs.readFileSync(path.join(here, "standin", "avatar-standin.js"), "utf8");
-  const { page, errors, close } = await open({ lang: "ar", before: (page) => page.route("**/assets/js/avatar/index.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: figure })) });
+await check("her window, with a test figure: drawn at once, 3D entrance on a first visit, settling, the remembered 3D / 2D switch, gestures from other screens", async () => {
+  const { page, errors, close } = await open({ lang: "ar", firstVisit: true, before: withFigure });
   await page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
   await page.waitForFunction(() => window.__avatarStandin && window.__avatarStandin.entrance === 1);
-  let seen = await page.evaluate(() => ({ dock: document.querySelector(".talk").dataset.dock, seg: !document.querySelector(".seg").hidden, mode: document.querySelector(".avatar-standin").dataset.mode, asked: window.__avatarStandin.options.mode, holder: getComputedStyle(document.querySelector(".stage__ph")).opacity }));
-  need(seen.dock === "full" && seen.mode === "3d" && seen.asked === "auto" && seen.seg, "first visit should open large, in 3D, with the switch: " + JSON.stringify(seen));
+  let seen = await stageNow(page);
+  need(seen.asked === "2d", "she must be asked for in her drawn form first, so that she is on screen at once: " + JSON.stringify(seen));
+  need(seen.dock === "full" && seen.mode === "3d" && seen.seg, "a first visit should open large, with her 3D entrance and the switch: " + JSON.stringify(seen));
   const box = await page.evaluate(() => { const r = document.querySelector(".stage").getBoundingClientRect(); return r.height / window.innerHeight; });
-  need(box > 0.5 && box < 0.6, "her window should take about 56% of the phone screen at first, it takes " + Math.round(box * 100) + "%");
+  need(box > 0.5 && box < 0.6, "her window should take about 56% of the phone screen for the entrance, it takes " + Math.round(box * 100) + "%");
   // first question: she settles into the drawn form and the window makes room
   const before = await ask(page, "هل مطعوم الإنفلونزا يسبب الإنفلونزا؟");
   await answered(page, before);
@@ -634,20 +787,114 @@ await check("her window, with a test figure: entrance, settling into the drawn f
   await page.click('.seg [data-mode="3d"]');
   await page.waitForFunction(() => document.querySelector('.seg [data-mode="3d"]').getAttribute("aria-pressed") === "true" && document.querySelector(".talk").dataset.dock === "mid");
   need(/3d/.test(await page.evaluate(() => localStorage.getItem("drsalma.avatarMode") || "")), "the chosen form is not remembered");
-  // away from the conversation she pauses; a gesture asked meanwhile is played on return
+  // away from the conversation she pauses and gives 3D back; on return she is in the chosen form again
   await page.evaluate(() => { location.hash = "#about"; });
-  await page.waitForFunction(() => window.__avatarStandin.paused === true);
+  await page.waitForFunction(() => window.__avatarStandin.paused === true && document.querySelector(".avatar-standin").dataset.mode === "2d");
   await page.evaluate(() => { location.hash = "#talk"; });
-  await page.waitForFunction(() => window.__avatarStandin.paused === false);
+  await page.waitForFunction(() => window.__avatarStandin.paused === false && document.querySelector(".avatar-standin").dataset.mode === "3d");
   seen = await page.evaluate(() => ({ resizes: window.__avatarStandin.resizes }));
   need(seen.resizes >= 1, "she was not told that her window changed size");
+  // a gesture asked by another screen is played when the conversation is shown again
+  await page.evaluate(() => { location.hash = "#myths"; });
+  await page.waitForSelector("#view-other .mcard [data-say]");
+  const moves = await page.evaluate(() => window.__avatarStandin.gestures.length);
+  await page.click("#view-other .mcard [data-say='fact']");
+  await page.evaluate(() => { location.hash = "#talk"; });
+  await page.waitForFunction((n) => window.__avatarStandin.gestures.slice(n).some((name) => name === "nod" || name === "shake"), moves, { timeout: 5000 });
   await close();
+  need(!errors.length, "console: " + errors.join(" | "));
+  // the next visit: no second entrance, the remembered form straight away
+  const again = await open({ lang: "ar", before: async (page) => { await withFigure(page); await page.addInitScript(() => { localStorage.setItem("drsalma.avatarMode", JSON.stringify("2d")); }); } });
+  await again.page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
+  await again.page.waitForTimeout(600);
+  seen = await stageNow(again.page);
+  await again.close();
+  need(seen.entrance === 0 && seen.mode === "2d" && seen.dock === "mid" && !/3d/.test(seen.modes), "a later visit with the drawn form chosen must stay drawn and never ask for 3D: " + JSON.stringify(seen));
+});
+
+await check("her window: a tap makes her react, never the same way twice in a row; her eyes follow the finger", async () => {
+  const { page, errors, close } = await open({ lang: "en", firstVisit: true, before: withFigure });
+  await page.waitForFunction(() => window.__avatarStandin && window.__avatarStandin.entrance === 1);
+  const start = await page.evaluate(() => window.__avatarStandin.gestures.length);
+  const spot = await page.evaluate(() => { const r = document.querySelector(".stage__avatar").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.45 }; });
+  for (let i = 0; i < 5; i++) { await page.mouse.click(spot.x, spot.y); await page.waitForTimeout(80); }
+  const seen = await page.evaluate((n) => ({ moves: window.__avatarStandin.gestures.slice(n), faces: window.__avatarStandin.faces.slice(), look: window.__avatarStandin.look || null }), start);
+  need(seen.moves.length === 5, "five taps should give five reactions: " + seen.moves.join(","));
+  need(seen.moves[0] === "wave" && seen.moves[1] === "nod", "the first tap is a smile and a wave, the second a nod: " + seen.moves.join(","));
+  need(seen.moves.every((name, i) => i === 0 || name !== seen.moves[i - 1]), "the same reaction came twice in a row: " + seen.moves.join(","));
+  need(seen.faces.includes("smile"), "she did not smile");
+  need(Array.isArray(seen.look), "her eyes were not told where the finger is");
+  // no playful reaction over a danger notice
+  await ask(page, "I can't breathe");
+  await bannerShown(page);
+  const before = await page.evaluate(() => window.__avatarStandin.gestures.length);
+  await page.evaluate(() => document.querySelector(".stage__avatar").click());
+  need(await page.evaluate((n) => window.__avatarStandin.gestures.length === n, before), "she reacted playfully while a danger notice was showing");
+  await close();
+  need(!errors.length, "console: " + errors.join(" | "));
+});
+
+await check("her window: 3D rests after a while with nobody touching the page, and a tap brings the chosen form back", async () => {
+  const quick = (text) => text.replace('avatar: { first: "3d", then: "2d" }', 'avatar: { first: "3d", then: "2d", backTo2dMs: 900 }');
+  need(quick(fs.readFileSync(path.join(pub, "assets/js/config.js"), "utf8")).includes("backTo2dMs: 900"), "config.js no longer holds the avatar line this check edits");
+  const { page, errors, close } = await open({ lang: "en", editConfig: quick, before: withFigure });
+  await page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
+  await page.click('.seg [data-mode="3d"]');
+  await page.waitForFunction(() => document.querySelector(".avatar-standin").dataset.mode === "3d");
+  await page.waitForFunction(() => document.querySelector(".avatar-standin").dataset.mode === "2d", null, { timeout: 6000 });
+  need(/3d/.test(await page.evaluate(() => localStorage.getItem("drsalma.avatarMode") || "")), "resting must not change the person's choice");
+  const moves = await page.evaluate(() => window.__avatarStandin.gestures.length);
+  await page.evaluate(() => document.querySelector(".stage__avatar").click());
+  await page.waitForFunction(() => document.querySelector(".avatar-standin").dataset.mode === "3d");
+  need(await page.evaluate((n) => window.__avatarStandin.gestures.length === n, moves), "the tap that wakes her should only bring her back");
+  await close();
+  need(!errors.length, "console: " + errors.join(" | "));
+});
+
+await check("her window when 3D cannot be drawn: the drawn form stays, the switch is hidden, nothing breaks", async () => {
+  // a) the test figure says it cannot make 3D
+  const a = await open({ lang: "ar", firstVisit: true, before: async (page) => { await withFigure(page); await page.addInitScript(() => { window.__standinNoWebGL = true; }); } });
+  await a.page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
+  await a.page.waitForTimeout(500);
+  const seen = await stageNow(a.page);
+  await a.close();
+  need(!seen.seg && seen.mode === "2d" && seen.dock === "mid" && seen.entrance === 0, "without 3D she should simply be drawn, in the middle size, with no switch: " + JSON.stringify(seen));
+  need(!a.errors.length, "console: " + a.errors.join(" | "));
+  // b) the real character in a browser that refuses every 3D canvas
+  if (!parts.avatar) return { detail: "the real character is not on disk: checked with the test figure only" };
+  const b = await open({ lang: "en", firstVisit: true, before: (page) => page.addInitScript(() => {
+    const real = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/i.test(String(kind)) ? null : real.call(this, kind, ...rest); };
+  }) });
+  await b.page.waitForSelector(".stage.has-avatar", { timeout: 15000 });
+  const before = await ask(b.page, "Can the flu shot give me the flu?");
+  await answered(b.page, before);
+  const real = await b.page.evaluate(() => ({ seg: !document.querySelector(".seg").hidden, form: document.querySelector(".talk").dataset.form, three: performance.getEntriesByType("resource").filter((entry) => /avatar\/three\/|vendor\/three/.test(entry.name)).length, drawn: !!document.querySelector(".stage__avatar svg") }));
+  await b.page.waitForTimeout(500);
+  await shot(b.page, "no-webgl-en-390");
+  await b.close();
+  need(!real.seg && real.form === "2d" && real.drawn, "the real character should be drawn in 2D with no switch: " + JSON.stringify(real));
+  need(real.three === 0, "the 3D library was fetched although 3D cannot be drawn");
+  need(!b.errors.length, "console: " + b.errors.join(" | "));
+});
+
+await check("the drawn form is on screen without the 3D library; a later visit never fetches it", async () => {
+  if (!parts.avatar) return { pending: "needs the real character" };
+  const { page, errors, close } = await open({ lang: "ar" });
+  await page.waitForSelector(".stage.has-avatar .stage__avatar svg", { timeout: 15000 });
+  const before = await ask(page, "هل مطعوم الإنفلونزا يسبب الإنفلونزا؟");
+  await answered(page, before);
+  await page.waitForTimeout(800);
+  const seen = await page.evaluate(() => ({ three: performance.getEntriesByType("resource").filter((entry) => /avatar\/three\/|vendor\/three/.test(entry.name)).length, form: document.querySelector(".talk").dataset.form, dock: document.querySelector(".talk").dataset.dock }));
+  await close();
+  need(seen.three === 0, "a visit that stays drawn fetched the 3D library");
+  need(seen.form === "2d" && seen.dock === "docked", "after a question she should be drawn and docked: " + JSON.stringify(seen));
   need(!errors.length, "console: " + errors.join(" | "));
 });
 
 await check("the real conversation part is in place", async () => {
   if (!parts.conversation) return { pending: `not on disk yet: ${coreMissing.join(", ") || "assets/js/core/conversation.js"}; the checks above ran with the small test conversation in tools/standin/` };
-  return stubbed.length ? { pending: `the real conversation ran, with a test stand-in for: ${stubbed.join(", ")}` } : null;
+  return null;
 });
 
 await check("sandbox mock: AI answer, speech and dictation", async () => {
@@ -660,7 +907,8 @@ await check("sandbox mock: AI answer, speech and dictation", async () => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.addInitScript({ path: path.join(here, "mocks", file) });
-  await addStubs(page);
+  const { FRAME_HELPER } = await import(pathToFileURL(path.join(root, "public", "assets", "js", "core", "engine-artifact.js")).href);
+  await page.addInitScript((name) => globalThis.__salmaMock.sandbox.place(name), FRAME_HELPER);
   await page.goto(`${base}index.html?lang=en#talk`);
   await page.waitForSelector("html[data-ready='1']", { timeout: 20000 });
   await page.waitForFunction(() => !document.querySelector(".composer__mic").hidden || !document.querySelector('.stage [data-act="sound"]').hidden, null, { timeout: 15000 });
@@ -678,7 +926,13 @@ await check("sandbox mock: AI answer, speech and dictation", async () => {
   await context.close();
   need(!errors.length, "page errors: " + errors.join(" | "));
   need(seen.text.length > 20 && seen.chips >= 1, "the AI answer has no text or no sources");
+  need(seen.engine === "artifact", `the frame's AI was offered, yet the answer came from: ${seen.engine}`);
+  need(can.mic && can.sound, "the frame offers dictation and a voice, yet the microphone or the speaker button stayed hidden");
   return { detail: `engine ${seen.engine}; microphone ${can.mic ? "offered" : "hidden"}; speaker ${can.sound ? "offered" : "hidden"}${calls ? "; mock log " + calls : ""}` };
+});
+
+await check("on a static copy the app never asks for the campaign server", async () => {
+  need(!apiCalls.length, `${apiCalls.length} request(s) to the server's address on a plain file host: ${Array.from(new Set(apiCalls)).slice(0, 4).join(", ")}`);
 });
 
 await check("lowest text contrast measured", async () => {
@@ -691,6 +945,5 @@ await server.close();
 
 const count = (status) => results.filter((item) => item.status === status).length;
 console.log(`\n${count("pass")} passed, ${count("pending")} pending, ${count("fail")} failed. Pictures: shots/app/`);
-if (apiProbes) console.log(`The test server is a plain file server: the app looked for the campaign server ${apiProbes} times and got "not found", as expected (api.base "" in config.js stops the look-up on a static copy).`);
 if (missingSeen.size) console.log("Not on disk yet (reported as pending, not as errors): " + Array.from(missingSeen).join(", "));
 process.exit(count("fail") ? 1 : 0);

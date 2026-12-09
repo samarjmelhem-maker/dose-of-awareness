@@ -70,7 +70,8 @@ export function skullPoint(ux, uy, uz, features = true) {
   return [x, y, z];
 }
 
-export function buildHeadGeometry() {
+// rest: an optional pacer (see util.js makePacer); the grid is then built a few rows at a time.
+export async function buildHeadGeometry(rest) {
   const NU = 150;
   const NV = 124;
   // more vertices where the face is: front centre, and from the brows to the chin
@@ -83,6 +84,7 @@ export function buildHeadGeometry() {
   const ao = new Float32Array(count);
   let n = 0;
   for (let j = 0; j <= NV; j++) {
+    if (rest && (j & 3) === 0) await rest();
     const phi = vMap(j / NV) * Math.PI; // 0 = crown, pi = under the chin
     for (let i = 0; i <= NU; i++) {
       const psi = (uMap(i / NU) * 2 - 1) * Math.PI; // 0 = front
@@ -104,23 +106,30 @@ export function buildHeadGeometry() {
       n++;
     }
   }
-  const idx = [];
+  const idx = new Uint32Array(NU * NV * 6);
   const row = NU + 1;
+  let q = 0;
   for (let j = 0; j < NV; j++) {
     for (let i = 0; i < NU; i++) {
       const a = j * row + i;
       const b = a + 1;
       const c = a + row;
       const d = c + 1;
-      idx.push(a, c, b, b, c, d);
+      idx[q++] = a;
+      idx[q++] = c;
+      idx[q++] = b;
+      idx[q++] = b;
+      idx[q++] = c;
+      idx[q++] = d;
     }
   }
+  if (rest) await rest();
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
   g.setAttribute("aJaw", new THREE.BufferAttribute(jaw, 3));
   g.setAttribute("aAo", new THREE.BufferAttribute(ao, 1));
-  g.setIndex(idx);
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
   g.computeVertexNormals();
   weldSeam(g, NU, NV);
   return g;

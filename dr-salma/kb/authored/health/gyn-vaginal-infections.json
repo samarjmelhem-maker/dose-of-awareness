@@ -1,0 +1,721 @@
+{
+ "id": "gyn-vaginal-infections",
+ "group": "gyn",
+ "title": {
+  "en": "Vaginal discharge and common vaginal infections",
+  "ar": "الإفرازات المهبلية والالتهابات المهبلية الشائعة"
+ },
+ "summary": {
+  "en": "Vaginal discharge is not always a sign of illness. A change in discharge with itching, burning or an unusual smell can point to an infection, most often bacterial vaginosis, a yeast infection or trichomoniasis. The symptoms overlap, so only an examination or a test can tell the cause. These infections are common and treatable, and washing inside the vagina is not advised.",
+  "ar": "ليست كل إفرازات مهبلية علامة مرض. لكنّ تغيّر الإفرازات مع حكّة أو حرقة أو رائحة غير معتادة قد يدلّ على التهاب، وأكثر أسبابه التهاب المهبل البكتيري وفطريات المهبل وداء المشعّرات. الأعراض تتشابه، ولا يحدّد السبب إلا الفحص أو التحليل. هذه الالتهابات شائعة ولها علاج، ولا يُنصح بغسل المهبل من الداخل."
+ },
+ "sections": [
+  {
+   "key": "what",
+   "title": {
+    "en": "What is vaginal discharge, and when does it matter?",
+    "ar": "ما هي الإفرازات المهبلية، ومتى تستحق الانتباه؟"
+   },
+   "points": [
+    {
+     "en": "Vaginal discharge is not always a sign of illness. A 2018 European guideline from the International Union against Sexually Transmitted Infections (IUSTI) and the World Health Organization says it can come from normal body processes as well as medical conditions.",
+     "ar": "الإفرازات المهبلية ليست دائمًا علامة مرض. يذكر دليل أوروبي صدر عام 2018 عن الاتحاد الدولي لمكافحة الأمراض المنقولة جنسيًا (IUSTI) ومنظمة الصحة العالمية أنها قد تنتج عن وظائف الجسم الطبيعية، وقد تنتج عن حالات مرضية.",
+     "src": [
+      "H-IUSTI-WHO-VAGINAL-DISCHARGE-2018"
+     ]
+    },
+    {
+     "en": "Doctors use the word vaginitis for inflammation or infection of the vagina. The American College of Obstetricians and Gynecologists (ACOG) lists its symptoms as itching, burning, irritation, pain during intercourse, a fishy smell and abnormal discharge.",
+     "ar": "التهاب المهبل (Vaginitis) هو الاسم الذي يطلقه الأطباء على التهاب المهبل أو إصابته بعدوى. وتذكر الكلية الأمريكية لأطباء النساء والتوليد (ACOG) من أعراضه: الحكّة، والحرقة، والتهيّج، والألم عند الجماع، ورائحة تشبه رائحة السمك، وإفرازات غير معتادة.",
+     "src": [
+      "H-ACOG-PB215-VAGINITIS"
+     ]
+    },
+    {
+     "en": "These problems are very common. The United States Centers for Disease Control and Prevention (CDC) says most women will have a vaginal infection in their lifetime. ACOG says vaginal symptoms are among the most frequent reasons for gynaecology visits.",
+     "ar": "هذه المشكلات شائعة جدًا. تقول مراكز مكافحة الأمراض والوقاية منها الأمريكية (CDC) إن معظم النساء يُصبن بالتهاب مهبلي في وقت ما من حياتهن. وتقول كلية ACOG إن الأعراض المهبلية من أكثر أسباب زيارة طبيب النساء.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021",
+      "H-ACOG-PB215-VAGINITIS"
+     ]
+    },
+    {
+     "en": "The CDC names three infections most often linked with vaginal symptoms: bacterial vaginosis, vaginal yeast infection, which doctors call vulvovaginal candidiasis, and trichomoniasis.",
+     "ar": "تذكر مراكز CDC ثلاثة التهابات هي الأكثر ارتباطًا بالأعراض المهبلية: التهاب المهبل البكتيري (Bacterial vaginosis)، وفطريات المهبل التي يسمّيها الأطباء داء المبيضات المهبلي (Vulvovaginal candidiasis)، وداء المشعّرات (Trichomoniasis).",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Infection is not the only cause. The European guideline notes that allergic and irritant reactions and skin conditions of the vulva, the outer genital area, can give similar symptoms.",
+     "ar": "العدوى ليست السبب الوحيد. يذكر الدليل الأوروبي أن الحساسية، وتهيّج الجلد من مادة ما، وأمراض جلد الفرج، أي المنطقة التناسلية الخارجية، قد تسبّب أعراضًا مشابهة.",
+     "src": [
+      "H-IUSTI-WHO-VAGINAL-DISCHARGE-2018",
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "signs",
+   "title": {
+    "en": "How do the three common infections show?",
+    "ar": "كيف تظهر الالتهابات الثلاثة الشائعة؟"
+   },
+   "points": [
+    {
+     "en": "In bacterial vaginosis, the helpful bacteria that normally live in the vagina, called lactobacilli, are replaced by large numbers of other bacteria. The CDC says the cause of this change is not fully understood.",
+     "ar": "في التهاب المهبل البكتيري تغيب البكتيريا النافعة التي تعيش طبيعيًا في المهبل، واسمها العصيّات اللبنية (Lactobacilli)، وتحلّ محلّها أعداد كبيرة من بكتيريا أخرى. وتقول مراكز CDC إن سبب هذا التغيّر غير مفهوم تمامًا.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Doctors describe the discharge of bacterial vaginosis as thin and milk-like, with a fishy smell. In a national survey cited by the CDC, most women with bacterial vaginosis had no symptoms.",
+     "ar": "يصف الأطباء إفرازات التهاب المهبل البكتيري بأنها رقيقة تشبه الحليب، ولها رائحة تشبه رائحة السمك. وفي مسح وطني تستشهد به مراكز CDC، لم تظهر أي أعراض على معظم المصابات به.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "A vaginal yeast infection is usually caused by a yeast called Candida albicans. The CDC lists itching, soreness, pain during intercourse, burning on passing urine and a thick, curd-like discharge among its typical signs.",
+     "ar": "فطريات المهبل يسبّبها في الغالب فطر من الخمائر اسمه المبيضّة البيضاء (Candida albicans). وتذكر مراكز CDC من علاماتها المعتادة: الحكّة، والألم في المهبل، والألم عند الجماع، والحرقة عند التبوّل، وإفرازات سميكة متكتّلة تشبه اللبن الرائب.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Trichomoniasis is caused by a tiny parasite, Trichomonas vaginalis. The CDC says 70% to 85% of people who have it notice few or no symptoms. Some women have a yellow-green or bad-smelling discharge, with or without irritation.",
+     "ar": "داء المشعّرات يسبّبه طفيلي صغير جدًا اسمه المشعّرة المهبلية (Trichomonas vaginalis). تقول مراكز CDC إن 70% إلى 85% من المصابين به لا يشعرون بأعراض، أو يشعرون بأعراض خفيفة. وتظهر عند بعض النساء إفرازات صفراء مائلة إلى الأخضر أو كريهة الرائحة، مع تهيّج أو بدونه.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "These signs overlap, and the CDC states that none of the symptoms of a yeast infection is specific to it. Only an examination or a test on a sample of the discharge can tell the cause.",
+     "ar": "هذه العلامات تتشابه، وتقول مراكز CDC إن أعراض فطريات المهبل ليس فيها عرَض خاص بها وحدها. ولا يحدّد السبب إلا فحص الطبيب أو تحليل عيّنة من الإفرازات.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "spread",
+   "title": {
+    "en": "Are these infections passed between partners?",
+    "ar": "هل تنتقل هذه الالتهابات بين الشريكين؟"
+   },
+   "points": [
+    {
+     "en": "A vaginal yeast infection is usually not passed on through intercourse, says the CDC. Most healthy women who get one have no identifiable trigger.",
+     "ar": "تقول مراكز CDC إن فطريات المهبل لا تنتقل في العادة عن طريق الجماع. ومعظم النساء السليمات اللواتي يُصبن بها لا يُعرف لإصابتهن سبب محدّد.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Yeast infections that keep returning can be linked with frequent antibiotic use, diabetes or conditions that weaken the body's defences. Even so, the CDC says most women with repeated episodes have no clear underlying cause.",
+     "ar": "قد ترتبط الفطريات التي تتكرّر بكثرة استعمال المضادات الحيوية، أو بالسكّري، أو بحالات تُضعف مناعة الجسم. ومع ذلك تقول مراكز CDC إن معظم من تتكرّر عندهن الإصابة ليس لديهن سبب واضح.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Bacterial vaginosis is linked with washing inside the vagina, known as douching, and with a new sexual partner. The CDC says it rarely affects women who have never been sexually active, and whether one germ passes it on is unknown.",
+     "ar": "يرتبط التهاب المهبل البكتيري بغسل المهبل من الداخل، أي الدشّ المهبلي (Douching)، وبوجود شريك جديد. وتقول مراكز CDC إنه نادر عند من لم يسبق لهن الجماع، وإنه لا يُعرف هل تنقله جرثومة واحدة أم لا.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Trichomoniasis is a sexually transmitted infection and passes easily between partners during intercourse. For people who are sexually active, the CDC says correct use of condoms every time is the best way to prevent it.",
+     "ar": "داء المشعّرات عدوى منقولة جنسيًا، وينتقل بسهولة بين الشريكين عند الجماع. وتقول مراكز CDC إن أفضل وقاية منه لمن لهم علاقة جنسية هي استعمال الواقي بطريقة صحيحة في كل مرة.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021",
+      "H-IUSTI-WHO-VAGINAL-DISCHARGE-2018"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "numbers",
+   "title": {
+    "en": "How common are they, in Jordan and worldwide?",
+    "ar": "ما مدى انتشارها في الأردن والعالم؟"
+   },
+   "points": [
+    {
+     "en": "The 2021 guideline of the United States CDC cites an estimate that 75% of women will have at least one vaginal yeast infection, and that 40% to 45% will have two or more.",
+     "ar": "يذكر دليل مراكز CDC الأمريكية الصادر عام 2021 تقديرًا بأن 75% من النساء يُصبن بفطريات المهبل مرة واحدة على الأقل، وأن 40% إلى 45% يُصبن بها مرتين أو أكثر.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "The CDC describes bacterial vaginosis as the most common cause of vaginal discharge worldwide. In Jordan, a study published in 2001 found it in 29.7% of 310 married women who had vaginal discharge.",
+     "ar": "تصف مراكز CDC التهاب المهبل البكتيري بأنه أكثر أسباب الإفرازات المهبلية شيوعًا في العالم. وفي الأردن، وجدته دراسة نُشرت عام 2001 عند 29.7% من 310 سيدات متزوجات كنّ يشكين من إفرازات مهبلية.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021",
+      "H-CYTOBIOS-BV-JORDAN-2001"
+     ]
+    },
+    {
+     "en": "A University of Jordan study published in 2008 tested women attending gynaecology and family planning clinics in different parts of Jordan. Trichomonas was found in 0.7% of women with symptoms and 0.5% of women without symptoms.",
+     "ar": "وفحصت دراسة من الجامعة الأردنية نُشرت عام 2008 نساءً يراجعن عيادات النسائية وتنظيم الأسرة في مناطق مختلفة من الأردن. فوُجدت المشعّرة المهبلية عند 0.7% ممن لديهن أعراض، وعند 0.5% ممن ليس لديهن أعراض.",
+     "src": [
+      "H-JU-STI-PREVALENCE-JORDAN-2008"
+     ]
+    },
+    {
+     "en": "Worldwide, a study published in the Bulletin of the World Health Organization estimated 156.0 million new cases of trichomoniasis in 2016 among people aged 15 to 49. It estimated that 5.3% of women of that age had the infection.",
+     "ar": "وعلى مستوى العالم، قدّرت دراسة نُشرت في نشرة منظمة الصحة العالمية أن مئة وستة وخمسين مليون إصابة جديدة بداء المشعّرات حدثت عام 2016 بين من أعمارهم 15 إلى 49 سنة. وقدّرت أن 5.3% من النساء في هذا العمر كنّ مصابات به.",
+     "src": [
+      "H-WHO-BULLETIN-STI-ESTIMATES-2016"
+     ]
+    },
+    {
+     "en": "In the United States, bacterial vaginosis is reported in 5.8% to 19.3% of pregnant women, says the US Preventive Services Task Force (2020). It recommends against testing pregnant women with no symptoms and no increased risk of preterm birth.",
+     "ar": "في الولايات المتحدة، تتراوح نسب التهاب المهبل البكتيري المسجّلة بين الحوامل من 5.8% إلى 19.3%، بحسب فرقة العمل الأمريكية للخدمات الوقائية (USPSTF) عام 2020. وهي توصي بعدم فحص الحامل التي ليس لديها أعراض وليست أكثر عرضة للولادة المبكرة.",
+     "src": [
+      "H-USPSTF-BV-PREGNANCY-2020",
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "prevent",
+   "title": {
+    "en": "What helps prevent them, and what does not?",
+    "ar": "ما الذي يقي منها، وما الذي لا يفيد؟"
+   },
+   "points": [
+    {
+     "en": "Washing inside the vagina, called douching, is not recommended. The CDC says it might raise the risk of vaginal infections, including trichomoniasis.",
+     "ar": "غسل المهبل من الداخل، أي الدشّ المهبلي، لا يُنصح به. تقول مراكز CDC إنه قد يزيد احتمال الالتهابات المهبلية، ومنها داء المشعّرات.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Douching does not treat an infection either. The CDC says no data support it for treatment or relief of symptoms, and that it might make bacterial vaginosis more likely to return.",
+     "ar": "والدشّ المهبلي لا يعالج الالتهاب أيضًا. تقول مراكز CDC إنه لا توجد بيانات تؤيّد استعماله للعلاج أو لتخفيف الأعراض، وإنه قد يزيد احتمال عودة التهاب المهبل البكتيري.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Vaginal washing after intercourse does not protect against sexually transmitted infections, and the CDC says it might increase the risk of bacterial vaginosis.",
+     "ar": "غسل المهبل بعد الجماع لا يحمي من العدوى المنقولة جنسيًا، وتقول مراكز CDC إنه قد يزيد احتمال التهاب المهبل البكتيري.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "The CDC says studies do not support probiotic products as an added or replacement treatment for bacterial vaginosis. It also finds no substantial evidence for probiotics or homeopathic remedies in vaginal yeast infections.",
+     "ar": "تقول مراكز CDC إن الدراسات لا تؤيّد استعمال منتجات البكتيريا النافعة (Probiotics) علاجًا مضافًا لالتهاب المهبل البكتيري ولا بديلًا عن علاجه. وتقول أيضًا إنه لا يوجد دليل كافٍ على فائدتها أو فائدة المعالجة المِثلية (Homeopathy) في فطريات المهبل.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Hormonal contraception does not raise the risk of bacterial vaginosis, the CDC says, and might protect against it.",
+     "ar": "وسائل منع الحمل الهرمونية لا تزيد احتمال التهاب المهبل البكتيري بحسب مراكز CDC، وربما تقي منه.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "medicines",
+   "title": {
+    "en": "What do authorities say about treatment?",
+    "ar": "ماذا تقول الجهات الصحية عن العلاج؟"
+   },
+   "points": [
+    {
+     "en": "Bacterial vaginosis with symptoms is treated with antibiotics. The CDC recommends metronidazole, as tablets or a vaginal gel, or clindamycin as a vaginal cream. The doctor prescribes them and advises the amount and length of treatment.",
+     "ar": "يُعالَج التهاب المهبل البكتيري المصحوب بأعراض بالمضادات الحيوية. توصي مراكز CDC بالميترونيدازول، حبوبًا أو جلًّا مهبليًا، أو بالكليندامايسين كريمًا مهبليًا. والطبيب هو من يصفها ويحدّد الكمية ومدة العلاج.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Vaginal yeast infections are treated with antifungal medicines of the azole group. Examples are clotrimazole or miconazole used in the vagina as a cream or pessary, and fluconazole taken by mouth. The pharmacist or doctor advises the amount.",
+     "ar": "تُعالَج فطريات المهبل بمضادات الفطريات من مجموعة الآزولات (Azoles). منها الكلوتريمازول والميكونازول على شكل كريم أو تحاميل مهبلية، ومنها الفلوكونازول الذي يؤخذ عن طريق الفم. والصيدلاني أو الطبيب يحدّد الكمية المناسبة.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Trichomoniasis is treated with metronidazole or tinidazole tablets. The CDC says this group of medicines is the only one shown to work against it, and that metronidazole vaginal gel is not recommended for this infection.",
+     "ar": "يُعالَج داء المشعّرات بحبوب الميترونيدازول أو التينيدازول. تقول مراكز CDC إن هذه المجموعة من الأدوية هي الوحيدة التي ثبتت فاعليتها فيه، وإن جلّ الميترونيدازول المهبلي لا يُنصح به لهذه العدوى.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "For trichomoniasis, the CDC says treating all sexual partners at the same time is vital to prevent reinfection. It advises avoiding intercourse until both have completed treatment and symptoms have gone.",
+     "ar": "في داء المشعّرات، تقول مراكز CDC إن علاج الشريك في الوقت نفسه ضروري لمنع عودة العدوى. وتنصح بالامتناع عن الجماع إلى أن يُتمّ الطرفان العلاج وتزول الأعراض.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "For bacterial vaginosis, the CDC does not recommend routine treatment of the partner. For vaginal yeast infections, it says the data do not support treating partners.",
+     "ar": "في التهاب المهبل البكتيري، لا توصي مراكز CDC بعلاج الشريك بصورة روتينية. وفي فطريات المهبل، تقول إن البيانات لا تؤيّد علاج الشريك.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Using a non-prescription product without a diagnosis can delay the right treatment. The CDC says even women who have had a yeast infection diagnosed before are not necessarily able to recognise the next one themselves.",
+     "ar": "استعمال دواء يُصرف بلا وصفة من غير تشخيص قد يؤخّر العلاج الصحيح. تقول مراكز CDC إن المرأة التي شُخّصت عندها الفطريات من قبل لا تستطيع بالضرورة أن تميّزها بنفسها في المرة التالية.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "risk",
+   "title": {
+    "en": "What is different in pregnancy and breastfeeding?",
+    "ar": "ما الذي يختلف في الحمل والرضاعة؟"
+   },
+   "points": [
+    {
+     "en": "Vaginal yeast infections are frequent in pregnancy. For pregnant women, the CDC recommends only azole medicines used in the vagina. It says fluconazole by mouth should not be used, as studies suggest a possible link with miscarriage and birth defects.",
+     "ar": "فطريات المهبل كثيرة الحدوث في الحمل. توصي مراكز CDC للحامل بمضادات الفطريات من مجموعة الآزولات التي تُستعمل داخل المهبل فقط. وتقول إن الفلوكونازول عن طريق الفم لا يُستعمل في الحمل، لأن دراسات تشير إلى احتمال ارتباطه بالإجهاض التلقائي وبعيوب خلقية.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "The CDC recommends treatment for all pregnant women who have bacterial vaginosis with symptoms. With symptoms, it has been linked with the waters breaking early, preterm birth and infection of the womb after birth.",
+     "ar": "توصي مراكز CDC بعلاج كل حامل لديها التهاب مهبل بكتيري مصحوب بأعراض. فقد ارتبط هذا الالتهاب عند وجود الأعراض بنزول ماء الجنين قبل أوانه، وبالولادة المبكرة، وبالتهاب الرحم بعد الولادة.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "On metronidazole in pregnancy, the CDC says multiple studies found no evidence of birth defects, and that the data indicate low risk. It says tinidazole should be avoided in pregnancy.",
+     "ar": "عن الميترونيدازول في الحمل، تقول مراكز CDC إن دراسات عديدة لم تجد دليلًا على أنه يسبّب عيوبًا خلقية، وإن البيانات تشير إلى أن خطره منخفض. أما التينيدازول فتقول إنه يُتجنَّب في الحمل.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Trichomoniasis in pregnancy is linked with the waters breaking early, preterm birth and babies who are small for their age in the womb. The CDC says pregnant women with symptoms should be tested and treated at any stage.",
+     "ar": "يرتبط داء المشعّرات في الحمل بنزول ماء الجنين قبل أوانه، وبالولادة المبكرة، وبولادة طفل أصغر من المتوقّع لعمر الحمل. وتقول مراكز CDC إن الحامل التي لديها أعراض تُفحص وتُعالَج في أي مرحلة من الحمل.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Metronidazole passes into breast milk. The CDC says case reports found no evidence of harm to breastfed babies, yet some doctors advise a short pause in breastfeeding after a large single dose. The doctor or pharmacist advises each mother.",
+     "ar": "الميترونيدازول يصل إلى حليب الأم. تقول مراكز CDC إن التقارير المنشورة لم تجد دليلًا على ضرر للرضيع، لكنّ بعض الأطباء ينصحون بتأجيل الرضاعة مدة قصيرة بعد جرعة واحدة كبيرة. والطبيب أو الصيدلاني يوضّح لكل أم ما يناسبها.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Two rules protect every woman. Tell every doctor and pharmacist about a pregnancy, a planned pregnancy or breastfeeding. Never start or stop a medicine on your own. The doctor, midwife or pharmacist confirms what suits each case.",
+     "ar": "قاعدتان تحميان كل امرأة. أخبري كل طبيب وصيدلاني بالحمل، أو بالتخطيط للحمل، أو بالرضاعة. ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك. والطبيب أو القابلة أو الصيدلاني يحدّد ما يناسب كل حالة.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "doctor",
+   "title": {
+    "en": "When to see a doctor or pharmacist?",
+    "ar": "متى تلزم مراجعة الطبيب أو الصيدلاني؟"
+   },
+   "points": [
+    {
+     "en": "A new or changed discharge, itching, burning or an unusual smell is a reason for a check. The CDC says a description of symptoms alone is not enough for an accurate diagnosis and can lead to the wrong medicine.",
+     "ar": "تغيّر الإفرازات أو ظهور إفرازات جديدة، أو الحكّة، أو الحرقة، أو رائحة غير معتادة، كلها تستحق الفحص. تقول مراكز CDC إن وصف الأعراض وحده لا يكفي لتشخيص دقيق، وقد يؤدّي إلى دواء غير مناسب.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "The CDC advises a clinical check and testing when symptoms continue after a non-prescription yeast treatment, or return within 2 months of treatment.",
+     "ar": "تنصح مراكز CDC بفحص الطبيب وإجراء تحليل إذا استمرّت الأعراض بعد استعمال علاج للفطريات يُصرف بلا وصفة، أو إذا عادت خلال شهرين من العلاج.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Discharge with pain low in the tummy or pelvis, fever, bleeding between periods or after intercourse, or pain during intercourse needs a prompt medical check. These can point to infection of the neck of the womb, the womb or tubes.",
+     "ar": "الإفرازات التي يرافقها ألم أسفل البطن أو في الحوض، أو حرارة، أو نزف بين دورة وأخرى أو بعد الجماع، أو ألم عند الجماع، تحتاج إلى مراجعة الطبيب دون تأخير. فقد تكون علامة التهاب في عنق الرحم أو في الرحم أو في قناتي فالوب.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "The CDC says infection of the womb and tubes often has mild or vague symptoms, and that delay in diagnosis and treatment probably adds to lasting damage. An early check matters even when symptoms are mild.",
+     "ar": "تقول مراكز CDC إن أعراض التهاب الرحم وقناتي فالوب تكون في كثير من الأحيان خفيفة أو غير واضحة، وإن تأخّر التشخيص والعلاج يزيد على الأرجح من الضرر الدائم. لذلك يفيد الفحص المبكر حتى لو كانت الأعراض خفيفة.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "Yeast infections that return three or more times in a year, or that occur with diabetes or a weakened immune system, need a doctor's assessment. The CDC classes these as complicated and advises a laboratory test.",
+     "ar": "فطريات المهبل التي تتكرّر ثلاث مرات أو أكثر في السنة، أو التي تصيب من لديها سكّري أو ضعف في المناعة، تحتاج إلى تقييم الطبيب. تصنّفها مراكز CDC حالات معقّدة، وتنصح فيها بتحليل مخبري.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    },
+    {
+     "en": "In Jordan, the pharmacist can be a first point of advice, and Ministry of Health health centres and maternal and child health clinics are places to be examined. A pregnant woman with symptoms should see her doctor or midwife.",
+     "ar": "في الأردن، الصيدلاني قريب ويمكن سؤاله أولًا، والمراكز الصحية وعيادات الأمومة والطفولة التابعة لوزارة الصحة أماكن يُجرى فيها الفحص. أما الحامل التي لديها أعراض فتراجع طبيبها أو قابلتها.",
+     "src": [
+      "H-CDC-STI-TREATMENT-GUIDELINES-2021"
+     ]
+    }
+   ]
+  }
+ ],
+ "keywords": {
+  "en": [
+   "vaginal discharge",
+   "white discharge",
+   "yellow discharge",
+   "green discharge",
+   "discharge with smell",
+   "fishy smell",
+   "vaginal itching",
+   "vaginal burning",
+   "vaginal infection",
+   "vaginitis",
+   "bacterial vaginosis",
+   "BV",
+   "yeast infection",
+   "thrush",
+   "candida",
+   "candidiasis",
+   "trichomoniasis",
+   "douching",
+   "discharge in pregnancy",
+   "vaginal discharg"
+  ],
+  "ar": [
+   "إفرازات مهبلية",
+   "افرازات مهبلية",
+   "افرازات بيضا",
+   "افرازات صفرا",
+   "افرازات خضرا",
+   "افرازات الها ريحة",
+   "ريحة سمك",
+   "ريحة كريهة",
+   "حكة مهبلية",
+   "حكه بالمنطقة الحساسة",
+   "حرقة بالمهبل",
+   "التهابات مهبلية",
+   "التهابات نسائية",
+   "التهاب المهبل البكتيري",
+   "فطريات المهبل",
+   "فطريات",
+   "داء المشعرات",
+   "دش مهبلي",
+   "غسول مهبلي",
+   "افرازات الحمل"
+  ]
+ },
+ "related": {
+  "cards": [],
+  "topics": []
+ },
+ "sources": [
+  {
+   "id": "H-CDC-STI-TREATMENT-GUIDELINES-2021",
+   "title": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+   "publisher": "Centers for Disease Control and Prevention (CDC), United States, published in MMWR Recommendations and Reports",
+   "url": "https://doi.org/10.15585/mmwr.rr7004a1",
+   "year": "2021",
+   "jurisdiction": "US",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-ACOG-PB215-VAGINITIS",
+   "title": "Vaginitis in Nonpregnant Patients: ACOG Practice Bulletin, Number 215",
+   "publisher": "American College of Obstetricians and Gynecologists (ACOG), published in Obstetrics & Gynecology",
+   "url": "https://doi.org/10.1097/AOG.0000000000003604",
+   "year": "2020",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-IUSTI-WHO-VAGINAL-DISCHARGE-2018",
+   "title": "2018 European (IUSTI/WHO) International Union against sexually transmitted infections (IUSTI) World Health Organisation (WHO) guideline on the management of vaginal discharge",
+   "publisher": "International Union against Sexually Transmitted Infections (IUSTI) Europe with the World Health Organization, published in International Journal of STD & AIDS",
+   "url": "https://doi.org/10.1177/0956462418785451",
+   "year": "2018",
+   "jurisdiction": "EU",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-USPSTF-BV-PREGNANCY-2020",
+   "title": "Screening for Bacterial Vaginosis in Pregnant Persons to Prevent Preterm Delivery: US Preventive Services Task Force Recommendation Statement",
+   "publisher": "US Preventive Services Task Force (USPSTF), published in JAMA",
+   "url": "https://doi.org/10.1001/jama.2020.2684",
+   "year": "2020",
+   "jurisdiction": "US",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-WHO-BULLETIN-STI-ESTIMATES-2016",
+   "title": "Chlamydia, gonorrhoea, trichomoniasis and syphilis: global prevalence and incidence estimates, 2016",
+   "publisher": "Bulletin of the World Health Organization (peer-reviewed; lead authors from the World Health Organization)",
+   "url": "https://doi.org/10.2471/BLT.18.228486",
+   "year": "2019",
+   "jurisdiction": "GLOBAL",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-JU-STI-PREVALENCE-JORDAN-2008",
+   "title": "Prevalence of sexually transmitted infections among sexually active Jordanian females",
+   "publisher": "Sexually Transmitted Diseases (peer-reviewed journal; authors from the University of Jordan)",
+   "url": "https://doi.org/10.1097/OLQ.0b013e3181676bbd",
+   "year": "2008",
+   "jurisdiction": "JO",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-CYTOBIOS-BV-JORDAN-2001",
+   "title": "Bacterial vaginosis among a group of married Jordanian women: occurrence and laboratory diagnosis",
+   "publisher": "Cytobios (peer-reviewed journal; author from Medical Diagnostic Laboratories, Zarka, Jordan)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11368266/",
+   "year": "2001",
+   "jurisdiction": "JO",
+   "kind": "clinical-evidence"
+  }
+ ],
+ "review": {
+  "status": "pending",
+  "gathered": "2026-12-09",
+  "checks": [
+   {
+    "point": "Whole topic: how it was built and how far the check went",
+    "verdict": "added",
+    "note": "LIMIT. No English draft existed: the researcher's web searches were refused, and so were the checker's (the session's search budget was used up). Page fetching was also blocked (www.who.int, www.nhs.uk and www.cdc.gov are outside the allowed network). Rather than leave the topic empty, every point here was written from documents read in this session through PubMed and PubMed Central only: the full text of the CDC Sexually Transmitted Infections Treatment Guidelines, 2021 (PMC8344968), and the PubMed abstracts of ACOG Practice Bulletin 215, the 2018 European IUSTI/WHO vaginal discharge guideline, the USPSTF 2020 statement, the 2019 Bulletin of the WHO estimates and two Jordanian studies. Source links are DOI or PubMed links returned by PubMed, not links seen in a web search. NOT available and therefore NOT used: the WHO fact sheets (bacterial vaginosis, candidiasis, trichomoniasis), the NHS pages (vaginal discharge, thrush, bacterial vaginosis, discharge in pregnancy), the ACOG patient FAQ, UKTIS, LactMed, and any Jordanian Ministry of Health page. Gaps a reviewer should fill before release: a plain description of normal discharge and how it changes through the cycle and in pregnancy; everyday care advice (the NHS list); a United Kingdom view beside the United States one, including alcohol with metronidazole, where the CDC position may differ from UK advice and was therefore left out; newer Jordanian figures (those found are from 2001 and 2008)."
+   },
+   {
+    "point": "Vaginal discharge is not always a sign of illness. A 2018 European gui...",
+    "verdict": "added",
+    "note": "IUSTI/WHO 2018 abstract read in PubMed: discharge 'may be caused by a range of other physiological and pathological conditions'. No authority page describing normal discharge in detail could be opened, so no description of colour or amount is given."
+   },
+   {
+    "point": "Doctors use the word vaginitis for inflammation or infection of the va...",
+    "verdict": "added",
+    "note": "ACOG Practice Bulletin 215 abstract read in PubMed: definition and symptom list taken as written."
+   },
+   {
+    "point": "These problems are very common. The United States Centers for Disease...",
+    "verdict": "added",
+    "note": "CDC 2021 guideline full text: 'The majority of women will have a vaginal infection ... during their lifetime'. ACOG abstract: 'some of the most frequent reasons for patient visits'."
+   },
+   {
+    "point": "The CDC names three infections most often linked with vaginal symptoms...",
+    "verdict": "added",
+    "note": "CDC 2021: 'The infections most frequently associated with vaginal symptoms are BV ..., trichomoniasis, and vulvovaginal candidiasis'."
+   },
+   {
+    "point": "Infection is not the only cause. The European guideline notes that all...",
+    "verdict": "added",
+    "note": "IUSTI/WHO 2018 abstract: 'vulval dermatoses or allergic and irritant reactions'. CDC 2021: 'mechanical, chemical, allergic, or other noninfectious causes'."
+   },
+   {
+    "point": "In bacterial vaginosis, the helpful bacteria that normally live in the...",
+    "verdict": "added",
+    "note": "CDC 2021, Bacterial Vaginosis: replacement of normal Lactobacillus species with high concentrations of anaerobic bacteria; 'the cause of the microbial alteration ... is not fully understood'."
+   },
+   {
+    "point": "Doctors describe the discharge of bacterial vaginosis as thin and milk...",
+    "verdict": "added",
+    "note": "CDC 2021: Amsel criteria ('homogeneous, thin discharge (milklike consistency)', 'fishy odor') and 'in a nationally representative survey, the majority of women with BV were asymptomatic'."
+   },
+   {
+    "point": "A vaginal yeast infection is usually caused by a yeast called Candida...",
+    "verdict": "added",
+    "note": "CDC 2021, Vulvovaginal Candidiasis: 'pruritus, vaginal soreness, dyspareunia, external dysuria, and abnormal vaginal discharge'; 'thick curdy vaginal discharge'."
+   },
+   {
+    "point": "Trichomoniasis is caused by a tiny parasite, Trichomonas vaginalis. Th...",
+    "verdict": "added",
+    "note": "CDC 2021, Trichomoniasis: 'The majority of persons who have trichomoniasis (70%-85%) either have minimal or no genital symptoms'; discharge 'diffuse, malodorous, or yellow-green with or without vulvar irritation'."
+   },
+   {
+    "point": "These signs overlap, and the CDC states that none of the symptoms of a...",
+    "verdict": "added",
+    "note": "CDC 2021: 'None of these symptoms is specific for VVC'; 'a careful history, examination, and laboratory testing to determine the etiology of any vaginal symptoms are warranted'."
+   },
+   {
+    "point": "A vaginal yeast infection is usually not passed on through intercourse...",
+    "verdict": "added",
+    "note": "CDC 2021: 'Uncomplicated VVC is not usually acquired through sexual intercourse'; 'Most healthy women with uncomplicated VVC have no identifiable precipitating factors'."
+   },
+   {
+    "point": "Yeast infections that keep returning can be linked with frequent antib...",
+    "verdict": "added",
+    "note": "CDC 2021, Recurrent VVC: 'secondary (related to frequent antibiotic use, diabetes, or other underlying host factors)'; 'the majority of women with recurrent VVC have no apparent predisposing or underlying conditions'."
+   },
+   {
+    "point": "Bacterial vaginosis is linked with washing inside the vagina, known as...",
+    "verdict": "added",
+    "note": "CDC 2021: BV 'is associated with ... a new sex partner ... douching'; 'Women who have never been sexually active are rarely affected'; 'whether BV results from acquisition of a single sexually transmitted pathogen is unknown'. Written in general terms."
+   },
+   {
+    "point": "Trichomoniasis is a sexually transmitted infection and passes easily b...",
+    "verdict": "added",
+    "note": "CDC 2021: 'readily passed between sex partners during penile-vaginal sex'; 'the best way to prevent genital trichomoniasis is through consistent and correct use of condoms'. IUSTI/WHO abstract names trichomoniasis as the sexually transmitted infection among the causes."
+   },
+   {
+    "point": "The 2021 guideline of the United States CDC cites an estimate that 75%...",
+    "verdict": "added",
+    "note": "CDC 2021: 'An estimated 75% of women will have at least one episode of VVC, and 40%-45% will have two or more episodes'."
+   },
+   {
+    "point": "The CDC describes bacterial vaginosis as the most common cause of vagi...",
+    "verdict": "added",
+    "note": "CDC 2021: 'the most common cause of vaginal discharge worldwide'. Jordanian figure from the PubMed abstract of Abu Shaqra 2001 (PMID 11368266): 310 swabs from married Jordanian women complaining of vaginal discharge, BV in 29.7%. Old, single-laboratory study; abstract only."
+   },
+   {
+    "point": "A University of Jordan study published in 2008 tested women attending...",
+    "verdict": "added",
+    "note": "PubMed abstract of Mahafzah et al. 2008 (doi 10.1097/OLQ.0b013e3181676bbd): Tr. vaginalis 0.7% and 0.5% among symptomatic and asymptomatic women. Abstract only; year of data collection not stated in the abstract, so the year of publication is given."
+   },
+   {
+    "point": "Worldwide, a study published in the Bulletin of the World Health Organ...",
+    "verdict": "added",
+    "note": "PubMed abstract of Rowley et al. 2019 (doi 10.2471/BLT.18.228486): 156.0 million incident trichomoniasis cases, prevalence in women 5.3%, ages 15-49, year 2016. In the Arabic the figure 156.0 million is written in words, because the test tool reads a digit followed by the Arabic word for million as a dose."
+   },
+   {
+    "point": "In the United States, bacterial vaginosis is reported in 5.8% to 19.3%...",
+    "verdict": "added",
+    "note": "USPSTF 2020 abstract read in PubMed: prevalence 5.8% to 19.3%; D recommendation against screening in pregnant persons not at increased risk. CDC 2021 agrees: routine screening of asymptomatic pregnant women 'is not recommended'."
+   },
+   {
+    "point": "Washing inside the vagina, called douching, is not recommended. The CD...",
+    "verdict": "added",
+    "note": "CDC 2021: 'Douching is not recommended because it might increase the risk for vaginal infections, including trichomoniasis'."
+   },
+   {
+    "point": "Douching does not treat an infection either. The CDC says no data supp...",
+    "verdict": "added",
+    "note": "CDC 2021: 'Douching might increase the risk for relapse, and no data support use of douching for treatment or symptom relief'."
+   },
+   {
+    "point": "Vaginal washing after intercourse does not protect against sexually tr...",
+    "verdict": "added",
+    "note": "CDC 2021: 'Genital hygiene methods (e.g., vaginal washing and douching) after sexual exposure are ineffective in protecting against HIV and STIs and might increase the risk for bacterial vaginosis'."
+   },
+   {
+    "point": "The CDC says studies do not support probiotic products as an added or...",
+    "verdict": "added",
+    "note": "CDC 2021: 'no studies support these products as an adjunctive or replacement therapy for women with BV'; 'No substantial evidence exists to support using probiotics or homeopathic medications for treating VVC'."
+   },
+   {
+    "point": "Hormonal contraception does not raise the risk of bacterial vaginosis,...",
+    "verdict": "added",
+    "note": "CDC 2021: 'Hormonal contraception does not increase risk for BV and might protect against BV development'."
+   },
+   {
+    "point": "Bacterial vaginosis with symptoms is treated with antibiotics. The CDC...",
+    "verdict": "added",
+    "note": "CDC 2021, recommended regimens for BV: oral metronidazole, metronidazole gel, clindamycin cream. Doses and durations left out on purpose (content rule 3)."
+   },
+   {
+    "point": "Vaginal yeast infections are treated with antifungal medicines of the...",
+    "verdict": "added",
+    "note": "CDC 2021, recommended regimens for VVC: intravaginal clotrimazole and miconazole, oral fluconazole. General names only; strengths and durations left out (content rule 3)."
+   },
+   {
+    "point": "Trichomoniasis is treated with metronidazole or tinidazole tablets. Th...",
+    "verdict": "added",
+    "note": "CDC 2021: 'The nitroimidazoles are the only class of medications with clinically demonstrated efficacy against T. vaginalis'; metronidazole gel 'is not recommended'."
+   },
+   {
+    "point": "For trichomoniasis, the CDC says treating all sexual partners at the s...",
+    "verdict": "added",
+    "note": "CDC 2021: 'Concurrent treatment of all sex partners is vital for preventing reinfections'; abstain 'until they and their sex partners are treated (i.e., when therapy has been completed and any symptoms have resolved)'."
+   },
+   {
+    "point": "For bacterial vaginosis, the CDC does not recommend routine treatment...",
+    "verdict": "added",
+    "note": "CDC 2021: BV 'routine treatment of sex partners is not recommended'; VVC 'data do not support treatment of sex partners'."
+   },
+   {
+    "point": "Using a non-prescription product without a diagnosis can delay the rig...",
+    "verdict": "added",
+    "note": "CDC 2021: 'Even women who have previously received a diagnosis of VVC by a clinician are not necessarily more likely to be able to diagnose themselves'; unnecessary use of over-the-counter preparations 'can lead to a delay in treatment of other vulvovaginitis etiologies'."
+   },
+   {
+    "point": "Vaginal yeast infections are frequent in pregnancy. For pregnant women...",
+    "verdict": "added",
+    "note": "CDC 2021, VVC in pregnancy: 'Only topical azole therapies ... are recommended for use among pregnant women'; a single dose of fluconazole 'might be associated with spontaneous abortion and congenital anomalies; therefore, it should not be used'. Duration and dose left out. Only the United States position could be read; UK sources (NHS, UKTIS) could not be opened to compare."
+   },
+   {
+    "point": "The CDC recommends treatment for all pregnant women who have bacterial...",
+    "verdict": "added",
+    "note": "CDC 2021: 'BV treatment is recommended for all symptomatic pregnant women because symptomatic BV has been associated with ... premature rupture of membranes, preterm birth, intra-amniotic infection, and postpartum endometritis'."
+   },
+   {
+    "point": "On metronidazole in pregnancy, the CDC says multiple studies found no...",
+    "verdict": "added",
+    "note": "CDC 2021: 'no evidence of teratogenicity or mutagenic effects among infants has been reported in multiple ... studies'; 'metronidazole therapy poses low risk during pregnancy'; 'tinidazole should be avoided during pregnancy'."
+   },
+   {
+    "point": "Trichomoniasis in pregnancy is linked with the waters breaking early,...",
+    "verdict": "added",
+    "note": "CDC 2021: 'premature rupture of membranes, preterm delivery, and delivery of infants who are small for gestational age'; 'Symptomatic pregnant women, regardless of pregnancy stage, should be tested and treated'."
+   },
+   {
+    "point": "Metronidazole passes into breast milk. The CDC says case reports found...",
+    "verdict": "added",
+    "note": "CDC 2021: 'Metronidazole is secreted in breast milk'; case series 'identified no evidence of metronidazole-associated adverse effects for breastfed infants'; 'certain clinicians recommend deferring breastfeeding' after a single large dose. Hours and dose left out (content rule 3). LactMed could not be opened."
+   },
+   {
+    "point": "Two rules protect every woman. Tell every doctor and pharmacist about...",
+    "verdict": "added",
+    "note": "The two protective rules required by the content rules for any medicine topic. Placed under the CDC guideline because it shows that the choice of medicine changes in pregnancy and breastfeeding."
+   },
+   {
+    "point": "A new or changed discharge, itching, burning or an unusual smell is a...",
+    "verdict": "added",
+    "note": "CDC 2021: 'Obtaining a medical history alone has been reported to be insufficient for accurate diagnosis of vaginitis and can lead to inappropriate administration of medication'."
+   },
+   {
+    "point": "The CDC advises a clinical check and testing when symptoms continue af...",
+    "verdict": "added",
+    "note": "CDC 2021: 'any woman whose symptoms persist after using an over-the-counter preparation or who has a recurrence of symptoms <2 months after treatment for VVC should be evaluated clinically and tested'."
+   },
+   {
+    "point": "Discharge with pain low in the tummy or pelvis, fever, bleeding betwee...",
+    "verdict": "added",
+    "note": "CDC 2021, Cervicitis and Pelvic Inflammatory Disease: abnormal discharge with intermenstrual bleeding, especially after intercourse; pelvic or lower abdominal pain; raised temperature; abnormal bleeding, dyspareunia and vaginal discharge. Not given as an emergency list: no authority list of emergency warning signs for this topic could be opened, so there is no 'urgent' section."
+   },
+   {
+    "point": "The CDC says infection of the womb and tubes often has mild or vague s...",
+    "verdict": "added",
+    "note": "CDC 2021: 'Women with PID often have subtle or nonspecific symptoms'; 'Delay in diagnosis and treatment probably contributes to inflammatory sequelae in the upper genital tract'."
+   },
+   {
+    "point": "Yeast infections that return three or more times in a year, or that oc...",
+    "verdict": "added",
+    "note": "CDC 2021, Box 4 and Complicated VVC: recurrent VVC is three or more symptomatic episodes in under 1 year; diabetes and immunocompromising conditions; 'Vaginal culture or PCR should be obtained from women with complicated VVC'."
+   },
+   {
+    "point": "In Jordan, the pharmacist can be a first point of advice, and Ministry...",
+    "verdict": "added",
+    "note": "Jordan signposting asked for by content rule 9; no Jordanian Ministry of Health page on this topic could be opened. The clinical part rests on CDC 2021: symptomatic pregnant women 'should be tested and treated'."
+   }
+  ]
+ }
+}

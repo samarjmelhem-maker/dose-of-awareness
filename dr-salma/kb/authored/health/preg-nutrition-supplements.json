@@ -1,0 +1,703 @@
+{
+  "id": "preg-nutrition-supplements",
+  "group": "pregnancy",
+  "title": {
+    "en": "Eating well and supplements in pregnancy",
+    "ar": "التغذية السليمة والمكمّلات في الحمل"
+  },
+  "summary": {
+    "en": "A varied diet gives most of what a pregnant woman and her baby need. Health authorities advise folic acid from before pregnancy, and iron and other supplements as a doctor or midwife confirms. Careful food hygiene, well-cooked meat and eggs, pasteurised dairy and limited caffeine help protect the pregnancy.",
+    "ar": "الطعام المتنوّع يؤمّن معظم ما تحتاجه الحامل وجنينها. وتنصح الجهات الصحية بحمض الفوليك من قبل الحمل، وبالحديد ومكمّلات أخرى بحسب ما يؤكده الطبيب أو القابلة. والعناية بنظافة الطعام، وطهي اللحم والبيض جيدًا، واختيار الحليب ومشتقاته المبسترة، والاعتدال في الكافيين، كلها تساعد على حماية الحمل."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "What does eating well in pregnancy mean?",
+        "ar": "ماذا تعني التغذية السليمة في الحمل؟"
+      },
+      "points": [
+        {
+          "en": "The World Health Organization (WHO) describes a healthy diet in pregnancy as one with enough energy, protein, vitamins and minerals, taken from a variety of foods.",
+          "ar": "تصف منظمة الصحة العالمية الغذاء الصحي في الحمل بأنه غذاء فيه ما يكفي من الطاقة والبروتين والفيتامينات والمعادن، ويأتي من أطعمة متنوّعة.",
+          "src": [
+            "H-WHO-NUTRITION-COUNSELLING"
+          ]
+        },
+        {
+          "en": "The foods WHO names are green and orange vegetables, meat, fish, beans, nuts, pasteurised dairy (milk products heated to kill germs) and fruit.",
+          "ar": "ومن الأطعمة التي تذكرها المنظمة: الخضار الخضراء والبرتقالية، واللحم، والسمك، والبقول، والمكسّرات، والفواكه، والحليب ومشتقاته المبسترة، أي التي سُخّنت لقتل الجراثيم.",
+          "src": [
+            "H-WHO-NUTRITION-COUNSELLING"
+          ]
+        },
+        {
+          "en": "WHO recommends that pregnant women receive counselling about healthy eating and keeping physically active, to stay healthy and to prevent gaining too much weight in pregnancy.",
+          "ar": "توصي المنظمة بأن تحصل الحامل على مشورة عن الأكل الصحي وعن المواظبة على الحركة والنشاط البدني، لتبقى بصحة جيدة ولا يزيد وزنها في الحمل أكثر من اللازم.",
+          "src": [
+            "H-WHO-NUTRITION-COUNSELLING"
+          ]
+        },
+        {
+          "en": "In the United States, the CDC says the healthy amount of weight to gain depends on body mass index (a measure of weight for height) before pregnancy. Your doctor or midwife can tell you the range for you.",
+          "ar": "في الولايات المتحدة، تقول مراكز مكافحة الأمراض والوقاية منها (CDC) إن الزيادة الصحية في الوزن تتبع مؤشر كتلة الجسم (BMI) قبل الحمل، وهو مقياس للوزن نسبةً إلى الطول. طبيبك أو القابلة يحدّدان المدى المناسب لك.",
+          "src": [
+            "H-CDC-PREGNANCY-WEIGHT"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS says a healthy, varied diet helps a pregnant woman get most of the vitamins and minerals she needs, and that a folic acid supplement is important as well.",
+          "ar": "في المملكة المتحدة، تقول هيئة الخدمات الصحية الوطنية (NHS) إن الطعام الصحي المتنوّع يساعد الحامل على أخذ معظم ما تحتاجه من فيتامينات ومعادن، وإن مكمّل حمض الفوليك مهم إلى جانبه.",
+          "src": [
+            "H-NHS-PREGNANCY-VITAMINS"
+          ]
+        },
+        {
+          "en": "Iodine is a mineral the baby needs for healthy brain development. In the United States, ACOG lists iodised table salt, dairy products, seafood, meat and eggs as food sources.",
+          "ar": "اليود معدن يحتاجه الجنين لينمو دماغه نموًّا سليمًا. في الولايات المتحدة، تذكر الكلية الأمريكية لأطباء النساء والتوليد (ACOG) من مصادره في الطعام: ملح الطعام المدعّم باليود، والحليب ومشتقاته، والمأكولات البحرية، واللحم، والبيض.",
+          "src": [
+            "H-ACOG-NUTRITION-PREGNANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "planning",
+      "title": {
+        "en": "Why is folic acid advised before and in early pregnancy?",
+        "ar": "لماذا يُنصح بحمض الفوليك قبل الحمل وفي بدايته؟"
+      },
+      "points": [
+        {
+          "en": "Folic acid is a B vitamin. WHO advises starting it as early as possible, ideally before pregnancy begins, to help prevent neural tube defects, which are serious problems in how the baby's brain and spine form.",
+          "ar": "حمض الفوليك (Folic acid) من فيتامينات ب. تنصح منظمة الصحة العالمية بالبدء به في أبكر وقت ممكن، والأفضل قبل أن يبدأ الحمل، للمساعدة على الوقاية من عيوب الأنبوب العصبي (Neural tube defects)، وهي مشكلات خطيرة في تكوّن دماغ الجنين وعموده الفقري.",
+          "src": [
+            "H-WHO-IRON-FOLIC-PREGNANCY"
+          ]
+        },
+        {
+          "en": "The CDC in the United States explains that these problems happen in the first few weeks of pregnancy, often before a woman knows she is pregnant.",
+          "ar": "توضح CDC الأمريكية أن هذه العيوب تحدث في الأسابيع الأولى من الحمل، وكثيرًا ما يكون ذلك قبل أن تعرف المرأة أنها حامل.",
+          "src": [
+            "H-CDC-FOLIC-ACID"
+          ]
+        },
+        {
+          "en": "For this reason the CDC advises folic acid every day for all women who could become pregnant, not only women who are planning a pregnancy.",
+          "ar": "لهذا تنصح CDC بحمض الفوليك كل يوم لكل امرأة يمكن أن تحمل، لا لمن تخطط للحمل فقط.",
+          "src": [
+            "H-CDC-FOLIC-ACID"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS advises folic acid from before pregnancy until 12 weeks of pregnancy. The amount is the one your doctor or pharmacist advises.",
+          "ar": "في المملكة المتحدة، تنصح NHS بحمض الفوليك من قبل الحمل حتى الأسبوع 12 منه. أما الكمية فهي التي ينصحك بها طبيبك أو الصيدلاني.",
+          "src": [
+            "H-NHS-PREGNANCY-VITAMINS"
+          ]
+        },
+        {
+          "en": "The NHS says some women need a higher amount that a doctor prescribes, for example after a previous pregnancy affected by a neural tube defect, with diabetes, or with certain medicines.",
+          "ar": "تقول NHS إن بعض النساء يحتجن إلى كمية أعلى يصفها الطبيب، مثل من سبق أن تأثّر حملٌ لها بعيب في الأنبوب العصبي، ومن لديها سكري، ومن تأخذ أدوية معيّنة.",
+          "src": [
+            "H-NHS-PREGNANCY-VITAMINS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "Iron, vitamin D, calcium, iodine: what do authorities advise?",
+        "ar": "الحديد وفيتامين د والكالسيوم واليود: بماذا تنصح الجهات الصحية؟"
+      },
+      "points": [
+        {
+          "en": "WHO recommends daily iron and folic acid for pregnant women, to prevent anaemia (low haemoglobin in the blood) in the mother, infection after birth, low birth weight and early birth. The amount is the one your doctor or pharmacist advises.",
+          "ar": "توصي منظمة الصحة العالمية بالحديد وحمض الفوليك يوميًا للحامل، للوقاية من فقر الدم (Anaemia) عند الأم، أي نقص الهيموغلوبين في الدم، ومن العدوى بعد الولادة، ونقص وزن المولود، والولادة المبكرة. والكمية هي التي ينصحك بها طبيبك أو الصيدلاني.",
+          "src": [
+            "H-WHO-IRON-FOLIC-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Advice on iron differs between countries. In the United Kingdom, the NHS says a doctor or midwife will recommend iron supplements if a woman's iron level is low.",
+          "ar": "النصائح حول الحديد ليست واحدة في كل البلدان. في المملكة المتحدة، تقول NHS إن الطبيب أو القابلة ينصحان بمكمّل الحديد إذا تبيّن أن مستوى الحديد عند المرأة منخفض.",
+          "src": [
+            "H-NHS-PREGNANCY-VITAMINS"
+          ]
+        },
+        {
+          "en": "Advice on vitamin D also differs. WHO does not recommend vitamin D supplements for all pregnant women, but says they may be given when deficiency is suspected. In the United Kingdom, the NHS advises a supplement in autumn and winter.",
+          "ar": "وكذلك تختلف النصائح حول فيتامين د. منظمة الصحة العالمية لا توصي به مكمّلًا لكل الحوامل، وتقول إنه قد يُعطى إذا اشتُبه بنقصه. وفي المملكة المتحدة، تنصح NHS بمكمّل منه في الخريف والشتاء.",
+          "src": [
+            "H-WHO-VITAMIN-D-PREGNANCY",
+            "H-NHS-PREGNANCY-VITAMINS"
+          ]
+        },
+        {
+          "en": "WHO recommends daily calcium supplements in pregnancy only where people get little calcium from food, to lower the risk of pre-eclampsia, a condition with high blood pressure in pregnancy.",
+          "ar": "لا توصي منظمة الصحة العالمية بمكمّل الكالسيوم يوميًا في الحمل إلا حيث يكون الكالسيوم في طعام الناس قليلًا، وغايتها تخفيف خطر تسمّم الحمل (Pre-eclampsia)، وهو حالة يرتفع معها ضغط الدم في الحمل.",
+          "src": [
+            "H-WHO-CALCIUM-PREGNANCY"
+          ]
+        },
+        {
+          "en": "For iodine, WHO and UNICEF rely mainly on iodised salt. They recommend iodine supplements for pregnant women in countries where fewer than 20% of households have iodised salt.",
+          "ar": "في اليود، تعتمد منظمة الصحة العالمية واليونيسف أولًا على الملح المدعّم باليود. وتوصيان بمكمّل اليود للحوامل في البلدان التي يصل فيها هذا الملح إلى أقل من 20% من البيوت.",
+          "src": [
+            "H-WHO-IODINE-PREGNANCY"
+          ]
+        },
+        {
+          "en": "The NHS says supplements that contain vitamin A (retinol), including cod liver oil, are not for use in pregnancy, because too much vitamin A could harm the baby.",
+          "ar": "تقول NHS إن المكمّلات التي فيها فيتامين أ (الريتينول Retinol)، ومنها زيت كبد الحوت (Cod liver oil)، لا تُؤخذ في الحمل، لأن الزيادة من فيتامين أ قد تؤذي الجنين.",
+          "src": [
+            "H-NHS-PREGNANCY-VITAMINS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "numbers",
+      "title": {
+        "en": "What is known about Jordan?",
+        "ar": "ماذا نعرف عن الأردن؟"
+      },
+      "points": [
+        {
+          "en": "Jordan's national nutrition survey of 2019 found anaemia in 19.1% of pregnant women in the settled population and in 37.3% of pregnant women in Syrian refugee camps.",
+          "ar": "وجد المسح الوطني للمغذّيات الدقيقة والتغذية في الأردن عام 2019 فقر الدم عند 19.1% من الحوامل بين السكان المستقرّين، وعند 37.3% من الحوامل في مخيمات اللاجئين السوريين.",
+          "src": [
+            "H-MOH-JO-JNMNS-2019"
+          ]
+        },
+        {
+          "en": "The same survey notes that pregnant women in Jordan receive iron and folic acid supplements free of charge during antenatal care visits.",
+          "ar": "ويذكر المسح نفسه أن الحوامل في الأردن يحصلن على مكمّلات الحديد وحمض الفوليك مجانًا في زيارات متابعة الحمل.",
+          "src": [
+            "H-MOH-JO-JNMNS-2019"
+          ]
+        },
+        {
+          "en": "Jordan's National Nutrition Strategy 2023-2030 says pregnant women who are diagnosed with anaemia and enrolled with maternal and child health services are eligible for iron and folic acid supplements.",
+          "ar": "تقول الاستراتيجية الوطنية للتغذية 2023-2030 إن الحوامل اللواتي شُخّص عندهن فقر الدم، وهنّ مسجّلات في خدمات الأمومة والطفولة، يحقّ لهن الحصول على مكمّلات الحديد وحمض الفوليك.",
+          "src": [
+            "H-MOH-JO-NUTRITION-STRATEGY"
+          ]
+        },
+        {
+          "en": "Since 2002, Jordan has added iron and folic acid to wheat flour, and later zinc, vitamin A, several B vitamins and vitamin D. Authors from the Ministry of Health and United Nations agencies say this has significantly reduced severe anaemia.",
+          "ar": "منذ عام 2002 يضيف الأردن الحديد وحمض الفوليك إلى طحين القمح، ثم أضاف إليه الزنك وفيتامين أ وعددًا من فيتامينات ب وفيتامين د. ويقول باحثون من وزارة الصحة ومنظمات الأمم المتحدة إن فقر الدم الشديد تراجع بذلك تراجعًا واضحًا.",
+          "src": [
+            "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024"
+          ]
+        },
+        {
+          "en": "The National Nutrition Strategy says this flour programme needs to be evaluated and renewed, to reduce shortages of vitamins and minerals further.",
+          "ar": "وتقول الاستراتيجية الوطنية للتغذية إن برنامج تدعيم الطحين هذا يحتاج إلى تقييم وتجديد، ليقلّ نقص الفيتامينات والمعادن أكثر.",
+          "src": [
+            "H-MOH-JO-NUTRITION-STRATEGY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "Which foods and drinks do authorities advise limiting?",
+        "ar": "أي الأطعمة والمشروبات تنصح الجهات الصحية بالتخفيف منها؟"
+      },
+      "points": [
+        {
+          "en": "WHO recommends that pregnant women with a high daily caffeine intake lower it, to reduce the risk of pregnancy loss and of a low birth weight baby.",
+          "ar": "توصي منظمة الصحة العالمية الحامل التي تأخذ كمية عالية من الكافيين في اليوم بأن تخفّفها، لتقليل خطر فقدان الحمل وخطر ولادة طفل ناقص الوزن.",
+          "src": [
+            "H-WHO-CAFFEINE-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Some national bodies set a lower daily limit than WHO's level, as the NHS does in the United Kingdom. In the United States, ACOG says moderate caffeine does not appear to be a major factor in miscarriage or early birth.",
+          "ar": "بعض الجهات الوطنية تضع حدًّا يوميًا أدنى من المستوى الذي تعدّه المنظمة عاليًا، ومنها NHS في المملكة المتحدة. وفي الولايات المتحدة، تقول ACOG إن الكافيين باعتدال لا يبدو عاملًا رئيسيًا في فقدان الحمل أو الولادة المبكرة.",
+          "src": [
+            "H-NHS-FOODS-TO-AVOID",
+            "H-ACOG-CAFFEINE-OPINION-462",
+            "H-ACOG-COFFEE-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Caffeine is not only in coffee. WHO also counts tea, cola drinks, energy drinks, chocolate and caffeine tablets. By the NHS's figures, two mugs of instant coffee reach its daily limit, and a mug of tea has less.",
+          "ar": "الكافيين ليس في القهوة وحدها. المنظمة تحسب معها الشاي، ومشروبات الكولا، ومشروبات الطاقة، والشوكولاتة، وحبوب الكافيين. وبحسب أرقام NHS، يبلغ كوبان كبيران من القهوة سريعة التحضير حدّها اليومي، وفي كوب الشاي الكبير كافيين أقل.",
+          "src": [
+            "H-WHO-CAFFEINE-PREGNANCY",
+            "H-NHS-FOODS-TO-AVOID"
+          ]
+        },
+        {
+          "en": "The NHS advises avoiding liver and liver products in pregnancy. Liver is high in vitamin A, and too much vitamin A can harm the baby's development.",
+          "ar": "تنصح NHS بتجنّب الكبد ومنتجاته في الحمل. فالكبد غني بفيتامين أ، والزيادة منه قد تؤذي نموّ الجنين.",
+          "src": [
+            "H-NHS-FOODS-TO-AVOID",
+            "H-NHS-PREGNANCY-VITAMINS"
+          ]
+        },
+        {
+          "en": "The NHS also lists all types of pâté (a spreadable paste, often of liver or meat), and the fish shark, swordfish and marlin, among the foods to avoid in pregnancy.",
+          "ar": "وتذكر NHS أيضًا بين ما يُتجنَّب في الحمل: الباتيه بكل أنواعه، وهو معجون يُدهن ويُصنع غالبًا من الكبد أو اللحم، وأسماك القرش وأبو سيف والمارلين.",
+          "src": [
+            "H-NHS-FOODS-TO-AVOID"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "How do authorities advise keeping food safe?",
+        "ar": "كيف تنصح الجهات الصحية بالحفاظ على سلامة الطعام؟"
+      },
+      "points": [
+        {
+          "en": "The CDC says pregnant women are more likely to get sick from some germs in food, such as listeria bacteria. It names undercooked meat and eggs, unpasteurised milk and cheese, and unwashed fruit and vegetables as riskier foods.",
+          "ar": "تقول CDC إن الحامل أكثر عرضة للمرض من بعض جراثيم الطعام، مثل بكتيريا الليستيريا (Listeria). وتعدّ من الأطعمة الأكثر خطرًا: اللحم والبيض غير المطهوّين جيدًا، والحليب والجبن غير المبسترين، والخضار والفواكه غير المغسولة.",
+          "src": [
+            "H-CDC-FOOD-PREGNANT-WOMEN"
+          ]
+        },
+        {
+          "en": "Listeria infection in the mother is often mild, but the CDC says it can lead to miscarriage, stillbirth, early birth or a serious infection in the newborn baby.",
+          "ar": "عدوى الليستيريا تكون خفيفة عند الأم في الغالب، لكن CDC تقول إنها قد تؤدي إلى فقدان الحمل، أو وفاة الجنين قبل الولادة، أو الولادة المبكرة، أو عدوى شديدة عند المولود.",
+          "src": [
+            "H-CDC-LISTERIA-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "For milk and cheese, the CDC advises choosing pasteurised products. In the United Kingdom, the NHS says hard cheeses can be eaten and that soft blue-veined cheeses must be thoroughly cooked first.",
+          "ar": "في الحليب والجبن، تنصح CDC باختيار المبستر منهما. وفي المملكة المتحدة، تقول NHS إن الأجبان القاسية يمكن أكلها، وإن الأجبان الطرية ذات العروق الزرقاء لا تؤكل إلا بعد طهيها جيدًا.",
+          "src": [
+            "H-CDC-FOOD-PREGNANT-WOMEN",
+            "H-NHS-FOODS-TO-AVOID"
+          ]
+        },
+        {
+          "en": "The NHS advises avoiding raw or undercooked meat, and cooking meat until there is no trace of pink or blood. Raw meat carries a small risk of toxoplasmosis, an infection that can cause miscarriage.",
+          "ar": "تنصح NHS بتجنّب اللحم النيء أو غير المطهوّ جيدًا، وبطهي اللحم حتى لا يبقى فيه أثر للّون الوردي أو الدم. ففي اللحم النيء خطر قليل لداء المقوّسات (Toxoplasmosis)، وهو عدوى قد تسبّب فقدان الحمل.",
+          "src": [
+            "H-NHS-FOODS-TO-AVOID"
+          ]
+        },
+        {
+          "en": "The CDC lists undercooked eggs as a riskier food. The NHS allows raw or runny eggs only when they come from the British egg safety schemes, and says other hen eggs should be well cooked.",
+          "ar": "تعدّ CDC البيض غير المطهوّ جيدًا من الأطعمة الأكثر خطرًا. أما NHS فلا تجيز البيض النيء أو السائل إلا إذا كان من برامج سلامة البيض البريطانية، وتقول إن بيض الدجاج الآخر يؤكل مطهوًّا جيدًا.",
+          "src": [
+            "H-CDC-FOOD-PREGNANT-WOMEN",
+            "H-NHS-FOODS-TO-AVOID"
+          ]
+        },
+        {
+          "en": "To prevent toxoplasmosis, the CDC advises washing or peeling fruit and vegetables, cleaning cutting boards and knives that touched raw meat, washing hands after contact with soil, and letting someone else change cat litter when possible.",
+          "ar": "للوقاية من داء المقوّسات، تنصح CDC بغسل الخضار والفواكه أو تقشيرها، وتنظيف ألواح التقطيع والسكاكين التي لامست لحمًا نيئًا، وغسل اليدين بعد لمس التراب، وأن يتولّى شخص آخر تغيير رمل القطط كلما أمكن.",
+          "src": [
+            "H-CDC-TOXOPLASMOSIS-PREVENTION"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When to see a doctor, midwife or pharmacist",
+        "ar": "متى تراجعين الطبيب أو القابلة أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "Which supplements you need, and in what amount, is confirmed for you by a doctor or midwife after your check-up and blood tests, for example at a Ministry of Health centre or a maternal and child health clinic.",
+          "ar": "أي المكمّلات تحتاجين، وبأي كمية؟ هذا ما يؤكده لك الطبيب أو القابلة بعد الفحص وتحاليل الدم، في مركز صحي تابع لوزارة الصحة أو في عيادة للأمومة والطفولة مثلًا.",
+          "src": [
+            "H-NHS-PREGNANCY-VITAMINS",
+            "H-MOH-JO-NUTRITION-STRATEGY"
+          ]
+        },
+        {
+          "en": "Two rules protect you. Tell every doctor and pharmacist about a pregnancy or a planned pregnancy, and never start or stop a medicine or supplement on your own.",
+          "ar": "قاعدتان تحميانكِ: أخبري كل طبيب وصيدلاني بأنكِ حامل أو تخططين للحمل، ولا تبدئي دواءً أو مكمّلًا ولا توقفيه من تلقاء نفسك.",
+          "src": [
+            "H-NHS-PREGNANCY-VITAMINS"
+          ]
+        },
+        {
+          "en": "Your pharmacist is a good first person to ask before buying any vitamin product, because the NHS says supplements that contain vitamin A are not for use in pregnancy.",
+          "ar": "الصيدلاني خير من تسألينه أولًا قبل شراء أي منتج فيتامينات، لأن NHS تقول إن المكمّلات التي فيها فيتامين أ لا تُؤخذ في الحمل.",
+          "src": [
+            "H-NHS-PREGNANCY-VITAMINS"
+          ]
+        },
+        {
+          "en": "The CDC advises pregnant women to call a doctor if they have a fever and feel more tired and achy than normal, and to mention any food they are worried about.",
+          "ar": "تنصح CDC الحامل بأن تتصل بطبيبها إذا أصابتها حمّى وشعرت بتعب وأوجاع في الجسم أكثر من المعتاد، وبأن تذكر له أي طعام يقلقها.",
+          "src": [
+            "H-CDC-LISTERIA-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "The NHS says listeriosis in pregnancy can also cause stomach pain or the baby moving less than usual, and advises asking for urgent medical advice. Only an examination or test can tell the cause.",
+          "ar": "تقول NHS إن داء الليستيريا في الحمل قد يسبّب أيضًا ألمًا في البطن، أو أن تلاحظ الحامل أن حركة جنينها أقل من المعتاد، وتنصح بطلب مشورة طبية عاجلة. والفحص أو التحليل وحده يبيّن السبب.",
+          "src": [
+            "H-NHS-LISTERIOSIS"
+          ]
+        },
+        {
+          "en": "The NHS says the risk of toxoplasmosis is lowered by not eating raw or undercooked meat or cured meats, and not drinking unpasteurised goats' milk. A woman who is worried about an exposure can ask her doctor.",
+          "ar": "تقول NHS إن خطر داء المقوّسات يقلّ بتجنّب اللحم النيء أو غير المطهوّ جيدًا واللحوم المقدّدة، وحليب الماعز غير المبستر. ومن يقلقها أنها تعرّضت له تستطيع أن تسأل طبيبها.",
+          "src": [
+            "H-NHS-TOXOPLASMOSIS"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "pregnancy diet",
+      "what to eat when pregnant",
+      "folic acid",
+      "folic acid before pregnancy",
+      "iron tablets pregnancy",
+      "pregnancy vitamins",
+      "vitamin D pregnancy",
+      "calcium pregnancy",
+      "iodine",
+      "anaemia in pregnancy",
+      "weight gain in pregnancy",
+      "coffee in pregnancy",
+      "caffeine",
+      "foods to avoid pregnant",
+      "liver and vitamin A",
+      "listeria",
+      "toxoplasmosis",
+      "unpasteurised cheese",
+      "raw eggs pregnancy",
+      "folic asid"
+    ],
+    "ar": [
+      "تغذية الحامل",
+      "اكل الحامل",
+      "شو لازم تاكل الحامل",
+      "اكلات ممنوعة للحامل",
+      "حمض الفوليك",
+      "حبوب الفوليك",
+      "فوليك اسيد قبل الحمل",
+      "حديد للحامل",
+      "حبوب الحديد للحامل",
+      "فيتامينات الحمل",
+      "فيتامين د للحامل",
+      "كالسيوم للحامل",
+      "فقر الدم عند الحامل",
+      "ضعف الدم بالحمل",
+      "زيادة الوزن بالحمل",
+      "القهوة والشاي للحامل",
+      "الكبدة للحامل",
+      "داء القطط",
+      "الليستيريا",
+      "جبنة وحليب مش مبستر"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": [
+      "preg-antenatal-visits",
+      "preg-warning-signs"
+    ]
+  },
+  "sources": [
+    {
+      "id": "H-WHO-NUTRITION-COUNSELLING",
+      "title": "Nutrition counselling during pregnancy",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/tools/elena/interventions/nutrition-counselling-pregnancy",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-IRON-FOLIC-PREGNANCY",
+      "title": "Daily iron and folic acid supplementation during pregnancy",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/tools/elena/interventions/daily-iron-pregnancy",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-CALCIUM-PREGNANCY",
+      "title": "Calcium supplementation during pregnancy to reduce the risk of pre-eclampsia",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/tools/elena/interventions/calcium-pregnancy",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-VITAMIN-D-PREGNANCY",
+      "title": "Vitamin D supplementation during pregnancy",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/tools/elena/interventions/vitamind-supp-pregnancy",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-IODINE-PREGNANCY",
+      "title": "Iodine supplementation in pregnant and lactating women",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/tools/elena/interventions/iodine-pregnancy",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-CAFFEINE-PREGNANCY",
+      "title": "Restricting caffeine intake during pregnancy",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/tools/elena/interventions/caffeine-pregnancy",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-MOH-JO-NUTRITION-STRATEGY",
+      "title": "National Nutrition Strategy 2023-2030",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://moh.gov.jo/ebv4.0/root_storage/en/eb_list_page/nutriotion_english_final.pdf",
+      "year": "2023",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    },
+    {
+      "id": "H-MOH-JO-JNMNS-2019",
+      "title": "Jordan National Micronutrient and Nutrition Survey 2019",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://www.moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/jnmns19_report_220207_printable.pdf",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    },
+    {
+      "id": "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024",
+      "title": "Evaluation of micronutrient and nutritional status among preschool children in Jordan: results from a Nationwide survey",
+      "publisher": "Frontiers in Nutrition (Barham R and colleagues; Ministry of Health, Jordan, with WFP, UNICEF and WHO authors)",
+      "url": "https://doi.org/10.3389/fnut.2024.1423904",
+      "year": "2024",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-NHS-PREGNANCY-VITAMINS",
+      "title": "Pregnancy vitamins and supplements - NHS",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-FOODS-TO-AVOID",
+      "title": "Foods to avoid in pregnancy - NHS",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-LISTERIOSIS",
+      "title": "Listeriosis - NHS",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/listeriosis/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-TOXOPLASMOSIS",
+      "title": "Toxoplasmosis - NHS",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/toxoplasmosis/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-FOLIC-ACID",
+      "title": "About Folic Acid",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/folic-acid/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-PREGNANCY-WEIGHT",
+      "title": "Weight Gain During Pregnancy",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/maternal-infant-health/pregnancy-weight/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-FOOD-PREGNANT-WOMEN",
+      "title": "Safer Food Choices for Pregnant Women",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/food-safety/foods/pregnant-women.html",
+      "year": "2025",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-TOXOPLASMOSIS-PREVENTION",
+      "title": "Preventing Toxoplasmosis",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/toxoplasmosis/prevention/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-LISTERIA-SYMPTOMS",
+      "title": "Symptoms of Listeria Infection",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/listeria/signs-symptoms/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-ACOG-NUTRITION-PREGNANCY",
+      "title": "Nutrition During Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists",
+      "url": "https://www.acog.org/en/Womens%20Health/FAQs/Nutrition%20During%20Pregnancy",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-COFFEE-PREGNANCY",
+      "title": "How much coffee can I drink while I'm pregnant?",
+      "publisher": "American College of Obstetricians and Gynecologists",
+      "url": "https://www.acog.org/womens-health/experts-and-stories/ask-acog/how-much-coffee-can-i-drink-while-pregnant",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-CAFFEINE-OPINION-462",
+      "title": "ACOG Committee Opinion No. 462: Moderate caffeine consumption during pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists",
+      "url": "https://doi.org/10.1097/AOG.0b013e3181eeb2a1",
+      "year": "2010",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how far the check went",
+        "verdict": "adjusted",
+        "note": "LIMIT. The checker's own web searches could not be run: the session's web search budget was already used up, and page fetching is blocked for www.who.int, www.nhs.uk, www.cdc.gov, www.acog.org and moh.gov.jo (hosts outside the allowed network). No source page was opened and no link could be re-confirmed in search results. Checked in this session through PubMed and PubMed Central only: ACOG on caffeine against Committee Opinion No. 462 (doi 10.1097/AOG.0b013e3181eeb2a1); the fact that WHO's caffeine level is higher than the national limits against Sengpiel et al. 2013 (doi 10.1186/1741-7015-11-42); the WHO iron and folic acid recommendation, its listed outcomes and folic acid from before conception against the CDC and WHO authored Cochrane protocol CD014217 (doi 10.1002/14651858.CD014217); the WHO calcium recommendation against Pokhrel et al. 2022 (doi 10.1080/16549716.2022.2128283); the CDC folic acid advice and the timing of neural tube defects against CDC, MMWR 2015;64(1):1-5 (PMID 25590678); the CDC toxoplasmosis prevention list against CDC, MMWR Recomm Rep 2000;49(RR-2):59-68 (PMID 15580732); the higher listeria risk in pregnancy against CDC Vital Signs, MMWR 2013;62(22):448-52 (PMID 23739339); Jordan's flour fortification and the link of the 2019 survey report against Barham et al. 2024 (doi 10.3389/fnut.2024.1423904). NOT re-read on a live page, resting on the researcher's search extracts: all four NHS pages, the six WHO e-Library pages (wording on vitamin D, iodine and the food list in particular), the five CDC web pages, both ACOG web pages, the National Nutrition Strategy and the 19.1% and 37.3% anaemia figures of the 2019 survey. These need a read of the live pages before release."
+      },
+      {
+        "point": "The NHS says signs such as a fit (seizure) or sudden confusion ... Seek emergency care now",
+        "verdict": "removed",
+        "note": "Rule 5 asks for emergency signs exactly as the authority lists them. The researcher saw only part of the NHS listeriosis list and the page could not be opened, so the partial list was removed rather than shown incomplete. Restore it as an \"urgent\" section from https://www.nhs.uk/conditions/listeriosis/ once the page can be read. The topic now links to preg-warning-signs."
+      },
+      {
+        "point": "WHO recommends that pregnant women with a high caffeine intake, more than 300 mg a day, lower it",
+        "verdict": "adjusted",
+        "note": "The figure was taken out because the project validator rejects any amount in mg as a dose. The recommendation itself is kept (WHO; the 300 mg a day level is confirmed in Sengpiel et al. 2013). The owner decides whether the validator should allow caffeine amounts."
+      },
+      {
+        "point": "Some national bodies set a lower limit ... NHS no more than 200 mg ... ACOG advises less than 200 mg a day",
+        "verdict": "adjusted",
+        "note": "Figures removed for the same validator reason. ACOG's wording corrected: its Committee Opinion No. 462 says moderate caffeine (less than 200 mg per day) does not appear to be a major contributing factor in miscarriage or preterm birth; it is not worded as an instruction. That opinion was added as a source."
+      },
+      {
+        "point": "The NHS gives 100 mg for a mug of instant coffee and 75 mg for a mug of tea",
+        "verdict": "adjusted",
+        "note": "Rewritten without mg: two mugs of instant coffee reach the NHS daily limit and a mug of tea has less. This is arithmetic on the NHS figures in the researcher's extract (200, 100 and 75), not a sentence read on the page; confirm on the NHS foods to avoid page."
+      },
+      {
+        "point": "the NHS says a healthy, varied diet is the main source ... with folic acid and vitamin D as the key supplements",
+        "verdict": "adjusted",
+        "note": "Brought back to what the NHS page is reported to say: a healthy, varied diet helps a woman get most of the vitamins and minerals she needs, and folic acid matters as well. Vitamin D is covered in its own point."
+      },
+      {
+        "point": "and says taking it for longer will not harm the baby",
+        "verdict": "removed",
+        "note": "This clause could not be confirmed for the NHS pregnancy vitamins page and reads as reassurance about taking a supplement longer. The 12 weeks advice stays, with 'the amount your doctor or pharmacist advises'."
+      },
+      {
+        "point": "WHO recommends daily iron and folic acid ... to prevent anaemia, low birth weight and early birth",
+        "verdict": "adjusted",
+        "note": "Infection after birth (puerperal sepsis) added so the list matches the WHO recommendation, as confirmed in the Cochrane protocol CD014217 written with WHO and CDC authors."
+      },
+      {
+        "point": "In the United Kingdom, the NHS advises a vitamin D supplement",
+        "verdict": "adjusted",
+        "note": "Narrowed to autumn and winter, which is what the researcher's own NHS extract says (October to March in the United Kingdom). The WHO part, 'may be given when deficiency is suspected', was not re-read and stays as the researcher reported it."
+      },
+      {
+        "point": "Supplements are medicines too ... The NHS warns against supplements containing vitamin A",
+        "verdict": "adjusted",
+        "note": "Split into two points. 'Supplements are medicines too' had no source and was dropped. The NHS vitamin A warning now stands alone with its reason, and the two protecting rules moved to the doctor section."
+      },
+      {
+        "point": "The strategy also describes Jordan's programme that adds nutrients to wheat flour",
+        "verdict": "adjusted",
+        "note": "Replaced by a confirmed statement: wheat flour fortified with iron and folic acid since 2002, later zinc, vitamin A, B vitamins and vitamin D, with a significant fall in severe anaemia (Barham et al. 2024, Ministry of Health with WFP, UNICEF and WHO authors). The strategy's call to evaluate and renew the programme is kept as its own point, still on the researcher's extract."
+      },
+      {
+        "point": "ACOG lists iodised table salt, dairy products, seafood, meat and eggs as food sources of iodine",
+        "verdict": "adjusted",
+        "note": "Moved from the section on foods to limit into the first section, where food sources belong. Content unchanged (ACOG Nutrition During Pregnancy FAQ, not re-read)."
+      },
+      {
+        "point": "the NHS says hard cheeses are safe",
+        "verdict": "adjusted",
+        "note": "'are safe' changed to 'can be eaten', closer to the NHS list of what can be eaten."
+      },
+      {
+        "point": "The NHS also lists all types of pate",
+        "verdict": "adjusted",
+        "note": "A few words added to explain the term for readers in Jordan."
+      },
+      {
+        "point": "the CDC advises rinsing fruit and vegetables, washing cutting boards and knives after each food",
+        "verdict": "adjusted",
+        "note": "Aligned with the CDC recommendations in MMWR 2000: peel or wash fruit and vegetables, clean surfaces and utensils after contact with raw meat, avoid changing cat litter."
+      },
+      {
+        "point": "The NHS says toxoplasmosis in pregnancy is prevented by avoiding ...",
+        "verdict": "adjusted",
+        "note": "'is prevented' changed to 'the risk is lowered'; the NHS gives ways to reduce the risk, not a guarantee."
+      },
+      {
+        "point": "The CDC advises a pregnant woman to call her doctor if she has a fever ...",
+        "verdict": "adjusted",
+        "note": "Kept in general terms and shortened. The sentence that only an examination or test can tell the cause sits with the next point on listeriosis signs."
+      },
+      {
+        "point": "Section title: What do authorities say about iron, vitamin D, calcium and iodine?",
+        "verdict": "adjusted",
+        "note": "Shortened; the validator allows 10 words in a heading."
+      },
+      {
+        "point": "Sources: Barham et al. 2024 and ACOG Committee Opinion No. 462",
+        "verdict": "added",
+        "note": "Two sources added because their text was read in this session through PubMed. The 19 links gathered by the researcher are kept unchanged; none could be re-confirmed here. The ACOG Nutrition During Pregnancy link has an unusual form and should be opened once to see that it resolves."
+      }
+    ]
+  }
+}

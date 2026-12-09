@@ -466,7 +466,8 @@ export function mount(root, ctx) {
     banner.hidden = false;
     const number = reply.number ? String(reply.number) : "";
     const safeNumber = /^[0-9+]{2,15}$/.test(number) ? number : "";
-    banner.replaceChildren(
+    // (a part that does not apply is left out: an empty place here would be written as a word)
+    const parts = [
       el("div", { class: "emergency__head" },
         el("h2", { class: "emergency__title" }, icon("alert"), el("span", { text: t(level === "urgent" ? "emergency.urgent" : "emergency.title") })),
         el("button", { class: "emergency__close", type: "button", "aria-label": t("emergency.close"), onClick: () => { emergency = null; paintEmergency(); paintAnswer(); } }, icon("close"))
@@ -479,7 +480,8 @@ export function mount(root, ctx) {
         : (level === "emergency" && !String(reply.text || "").trim() ? el("p", { class: "emergency__num", text: t("emergency.local") }) : null),
       reply.pending && reviewPending("health") ? el("span", { class: "pill pill--pending", text: t("talk.pending") }) : null,
       chipsOf(reply.sources || [])
-    );
+    ];
+    banner.replaceChildren(...parts.filter(Boolean));
   }
 
   /* ───────────── her words and the record card ───────────── */

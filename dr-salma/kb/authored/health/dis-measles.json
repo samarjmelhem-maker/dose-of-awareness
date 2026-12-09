@@ -1,0 +1,514 @@
+{
+  "id": "dis-measles",
+  "group": "diseases",
+  "title": {
+    "en": "Measles: how it spreads, the signs and how vaccination protects",
+    "ar": "الحصبة: كيف تنتقل، وما علاماتها، وكيف يحمي منها المطعوم؟"
+  },
+  "summary": {
+    "en": "Measles is an illness caused by a virus, and it passes between people very easily. Unvaccinated young children and pregnant women are at highest risk of serious complications. Vaccination protects against it, and your health centre can check your family's vaccination record.",
+    "ar": "الحصبة مرض يسبّبه فيروس، وينتقل بين الناس بسهولة كبيرة. الأطفال الصغار غير المطعّمين والحوامل هم الأكثر عرضة لمضاعفاتها الشديدة. المطعوم يحمي منها، ويستطيع مركزك الصحي أن يراجع معك سجلّ مطاعيم عائلتك."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "What is measles and how does it spread?",
+        "ar": "ما هي الحصبة، وكيف تنتقل؟"
+      },
+      "points": [
+        {
+          "en": "Measles is an illness caused by a virus. The World Health Organization (WHO) describes it as one of the most contagious diseases in the world, which means it passes between people very easily.",
+          "ar": "الحصبة (Measles) مرض يسبّبه فيروس. تصفها منظمة الصحة العالمية (WHO) بأنها من أشدّ أمراض العالم عدوى، أي أنها تنتقل من شخص إلى آخر بسهولة كبيرة.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "It spreads through contact with fluid from an infected person's nose or throat, for example when they cough or sneeze, or by breathing air that a person with measles has breathed.",
+          "ar": "تنتقل العدوى بملامسة إفرازات أنف المصاب أو حلقه، كما يحدث حين يسعل أو يعطس، أو باستنشاق هواء تنفّس فيه شخص مصاب بالحصبة.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "WHO says the virus stays active and able to infect in the air or on surfaces for up to two hours.",
+          "ar": "وتقول منظمة الصحة العالمية إن الفيروس يبقى نشطًا وقادرًا على العدوى، في الهواء أو على الأسطح، مدة تصل إلى ساعتين.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "What do doctors describe?",
+        "ar": "ما العلامات التي يصفها الأطباء؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS describes first symptoms like a cold: a high temperature, a runny or blocked nose, sneezing, a cough, and red, sore, watery eyes.",
+          "ar": "في المملكة المتحدة، تصف هيئة الخدمات الصحية البريطانية (NHS) أعراضًا أولى تشبه الرشح: حرارة مرتفعة، وسيلان الأنف أو انسداده، وعطاس، وسعال، واحمرار العينين مع ألم ودموع.",
+          "src": [
+            "H-NHS-MEASLES"
+          ]
+        },
+        {
+          "en": "The NHS says small white spots may appear inside the cheeks and on the back of the lips a few days later.",
+          "ar": "وتقول NHS إن بقعًا بيضاء صغيرة قد تظهر بعد أيام قليلة داخل الخدّين وعلى باطن الشفتين.",
+          "src": [
+            "H-NHS-MEASLES"
+          ]
+        },
+        {
+          "en": "The NHS says a rash usually appears a few days after the cold-like symptoms. It starts on the face and behind the ears, then spreads to the rest of the body.",
+          "ar": "وبحسب NHS، يظهر الطفح الجلدي عادةً بعد أيام قليلة من الأعراض الشبيهة بالرشح. يبدأ في الوجه وخلف الأذنين، ثم ينتشر إلى باقي الجسم.",
+          "src": [
+            "H-NHS-MEASLES"
+          ]
+        },
+        {
+          "en": "The NHS notes that the rash looks brown or red on white skin and may be harder to see on brown and black skin.",
+          "ar": "وتذكر NHS أن الطفح يبدو بنّيًّا أو أحمر على البشرة البيضاء، وقد تصعب رؤيته على البشرة السمراء والداكنة.",
+          "src": [
+            "H-NHS-MEASLES"
+          ]
+        },
+        {
+          "en": "Many illnesses cause fever and a rash, so only a doctor's examination or a test can tell the cause. The NHS says measles is unlikely in someone who has had both vaccine doses or has had measles before.",
+          "ar": "أمراض كثيرة تسبّب حرارة وطفحًا، ولذلك لا يُعرف السبب إلا بفحص الطبيب أو بتحليل. وتقول NHS إن الحصبة مستبعدة عند من أخذ جرعتَي المطعوم أو أصيب بها من قبل.",
+          "src": [
+            "H-NHS-MEASLES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "Who is most at risk, and what complications can happen?",
+        "ar": "من الأكثر عرضة للخطر، وما المضاعفات المحتملة؟"
+      },
+      "points": [
+        {
+          "en": "WHO says unvaccinated young children and pregnant women are at highest risk of severe complications from measles.",
+          "ar": "تقول منظمة الصحة العالمية إن الأطفال الصغار غير المطعّمين والحوامل هم الأكثر عرضة للمضاعفات الشديدة للحصبة.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "WHO says measles in pregnancy can be dangerous for the mother and can lead to the baby being born early with a low birth weight.",
+          "ar": "وتقول منظمة الصحة العالمية إن الحصبة في أثناء الحمل قد تكون خطرة على الأم، وقد تؤدي إلى ولادة الطفل قبل أوانه وبوزن منخفض.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "Complications listed by WHO include blindness, encephalitis (swelling of the brain), severe diarrhoea and pneumonia (a lung infection).",
+          "ar": "من المضاعفات التي تذكرها منظمة الصحة العالمية: العمى، والتهاب الدماغ (Encephalitis) أي تورّمه، والإسهال الشديد، والالتهاب الرئوي (Pneumonia) أي عدوى في الرئتين.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "Authorities describe the adult age group differently. WHO says complications are most common in children under 5 years and adults over 30. In the United States, the CDC lists children under 5 and adults over 20.",
+          "ar": "تختلف الجهات الصحية في تحديد فئة البالغين. تقول منظمة الصحة العالمية إن المضاعفات أكثر شيوعًا عند الأطفال دون 5 سنوات والبالغين فوق 30 سنة. وفي الولايات المتحدة، تذكر مراكز مكافحة الأمراض والوقاية منها (CDC) الأطفال دون 5 سنوات والبالغين فوق 20 سنة.",
+          "src": [
+            "H-WHO-MEASLES",
+            "H-CDC-ABOUT-MEASLES"
+          ]
+        },
+        {
+          "en": "The CDC in the United States also lists pregnant women and people with a weakened immune system, the body's defence against infection, among those more likely to have complications.",
+          "ar": "وتذكر CDC في الولايات المتحدة أيضًا الحوامل ومن ضعفت مناعتهم، أي قدرة الجسم على مقاومة العدوى، بين الأكثر عرضة للمضاعفات.",
+          "src": [
+            "H-CDC-ABOUT-MEASLES"
+          ]
+        },
+        {
+          "en": "WHO adds that children who are poorly nourished, especially those low in vitamin A, are more likely to have complications.",
+          "ar": "وتضيف منظمة الصحة العالمية أن الأطفال الذين يعانون سوء التغذية، وخصوصًا من ينقصهم فيتامين أ (Vitamin A)، أكثر عرضة للمضاعفات.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "How is measles cared for?",
+        "ar": "كيف يُعتنى بالمصاب بالحصبة؟"
+      },
+      "points": [
+        {
+          "en": "WHO says there is no specific treatment for measles. Care focuses on relieving symptoms, keeping the person comfortable and preventing complications.",
+          "ar": "تقول منظمة الصحة العالمية إنه لا يوجد علاج خاص بالحصبة. تتركّز الرعاية على تخفيف الأعراض، وإراحة المريض، والوقاية من المضاعفات.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "WHO recommends vitamin A for children with measles as part of their medical care. A doctor or health worker gives it, in the amount and at the times they decide. It is not started at home without medical advice.",
+          "ar": "توصي منظمة الصحة العالمية بإعطاء فيتامين أ للأطفال المصابين بالحصبة ضمن رعايتهم الطبية. يعطيه الطبيب أو الكادر الصحي بالكمية والمواعيد التي يحدّدها، ولا يُبدأ به في البيت من غير مشورة طبية.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "The doctor who examines the person decides what care fits that person. This matters most for a young child, a pregnant woman, or someone with a weakened immune system.",
+          "ar": "الطبيب الذي يفحص المريض هو من يحدّد الرعاية التي تناسبه. ويزداد ذلك أهمية حين يكون المريض طفلًا صغيرًا، أو امرأة حاملًا، أو شخصًا ضعيف المناعة.",
+          "src": [
+            "H-WHO-MEASLES",
+            "H-CDC-ABOUT-MEASLES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "vaccine",
+      "title": {
+        "en": "How does vaccination protect?",
+        "ar": "كيف يحمي المطعوم من الحصبة؟"
+      },
+      "points": [
+        {
+          "en": "Measles can be prevented by vaccination. WHO describes a schedule of two doses, given through each country's routine childhood vaccination programme.",
+          "ar": "الحصبة مرض يمكن الوقاية منه بالمطعوم. تذكر منظمة الصحة العالمية أن مطعوم الحصبة (Measles vaccine) يُعطى على جرعتين، ضمن برنامج المطاعيم الروتيني للأطفال في كل بلد.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "WHO says countries should aim to reach and keep at least 95% of children vaccinated with both doses in every district, so that measles stops spreading.",
+          "ar": "وتقول منظمة الصحة العالمية إن على الدول أن تسعى إلى تطعيم 95% على الأقل من الأطفال بالجرعتين في كل منطقة، وأن تحافظ على هذه النسبة، حتى يتوقف انتشار الحصبة.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "In Jordan, WHO and UNICEF state that the measles-rubella vaccine used is safe and effective at saving children's lives.",
+          "ar": "في الأردن، تؤكد منظمة الصحة العالمية واليونيسف (UNICEF) أن مطعوم الحصبة والحصبة الألمانية (MR) المستخدم آمن، وفعّال في إنقاذ حياة الأطفال.",
+          "src": [
+            "H-WHO-EMRO-JORDAN-MR-VACCINE"
+          ]
+        },
+        {
+          "en": "Jordan's Ministry of Health, with WHO and UNICEF, organised a national catch-up campaign with the measles-rubella vaccine for children who had missed doses.",
+          "ar": "ونظّمت وزارة الصحة الأردنية، مع منظمة الصحة العالمية واليونيسف، حملة وطنية بمطعوم الحصبة والحصبة الألمانية، لتعويض الأطفال عمّا فاتهم من جرعات.",
+          "src": [
+            "H-WHO-EMRO-JORDAN-MR-VACCINE"
+          ]
+        },
+        {
+          "en": "A Ministry of Health health centre or maternal and child health clinic can check a child's vaccination record and say whether any dose is missing.",
+          "ar": "يستطيع المركز الصحي التابع لوزارة الصحة، أو عيادة الأمومة والطفولة، أن يراجع دفتر مطاعيم الطفل ويخبرك إن كانت تنقصه جرعة.",
+          "src": [
+            "H-WHO-EMRO-JORDAN-MR-VACCINE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should you contact a doctor?",
+        "ar": "متى أتواصل مع الطبيب؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS advises asking for an urgent doctor's appointment if you think you or your child may have measles.",
+          "ar": "في المملكة المتحدة، تنصح NHS بطلب موعد عاجل عند الطبيب إذا ظننتِ أنك مصابة بالحصبة، أو أن طفلك مصاب بها.",
+          "src": [
+            "H-NHS-MEASLES"
+          ]
+        },
+        {
+          "en": "The NHS advises phoning the clinic before you go in, because measles spreads to others easily.",
+          "ar": "وتنصح NHS بالاتصال بالعيادة هاتفيًّا قبل الذهاب إليها، لأن الحصبة تنتقل إلى الآخرين بسهولة.",
+          "src": [
+            "H-NHS-MEASLES"
+          ]
+        },
+        {
+          "en": "The NHS advises keeping a child with measles away from school for at least 4 days from when the rash first appears.",
+          "ar": "وتنصح NHS كذلك بإبقاء الطفل المصاب بالحصبة بعيدًا عن المدرسة 4 أيام على الأقل، تبدأ من أول ظهور الطفح.",
+          "src": [
+            "H-NHS-MEASLES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "Which signs need emergency care?",
+        "ar": "أي العلامات تحتاج رعاية طارئة؟"
+      },
+      "points": [
+        {
+          "en": "Seek emergency care now if a person with measles has a seizure (fit), has severe difficulty breathing, cannot stay awake, or suddenly becomes confused. The NHS in the United Kingdom lists these among its emergency signs.",
+          "ar": "اطلبي الرعاية الطارئة الآن إذا أصابت المريضَ بالحصبة نوبة تشنّج أو صعوبة شديدة في التنفّس، أو كان لا يستطيع البقاء مستيقظًا، أو تشوّش ذهنه فجأة. هذه العلامات ترد في قائمة الطوارئ لدى NHS في المملكة المتحدة.",
+          "src": [
+            "H-NHS-MEASLES"
+          ]
+        },
+        {
+          "en": "The NHS list also includes a rash that does not fade when a glass is pressed against it, and a stiff neck or finding light uncomfortable. Seek emergency care now.",
+          "ar": "وتضمّ قائمة NHS أيضًا الطفح الذي لا يختفي عند ضغط كأس زجاجي عليه، وتيبّس الرقبة أو الانزعاج من الضوء. اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-NHS-MEASLES"
+          ]
+        },
+        {
+          "en": "In the United States, the CDC says to go to a hospital emergency department immediately if symptoms get rapidly worse. Signs include trouble breathing, pain when breathing or coughing, dehydration, and a fever or headache that will not go away.",
+          "ar": "في الولايات المتحدة، تنصح CDC بالتوجّه فورًا إلى قسم الطوارئ في المستشفى إذا ساءت الأعراض بسرعة. ومن العلامات التي تذكرها: صعوبة التنفّس، والألم عند التنفّس أو السعال، والجفاف، والحرارة أو الصداع اللذان لا يزولان.",
+          "src": [
+            "H-CDC-MEASLES-SICK-EXPOSED"
+          ]
+        },
+        {
+          "en": "For young children, the CDC also lists bluish colour around the mouth and trouble feeding. Seek emergency care now.",
+          "ar": "وعند الأطفال الصغار، تذكر CDC أيضًا ازرقاق اللون حول الفم وصعوبة الرضاعة أو الأكل. اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-CDC-MEASLES-SICK-EXPOSED"
+          ]
+        },
+        {
+          "en": "The CDC advises having someone phone the hospital before you arrive, so staff know a person with measles is coming.",
+          "ar": "وتنصح CDC بأن يتصل أحد بالمستشفى قبل وصولكم، ليعرف الكادر أن مريضًا بالحصبة في طريقه إليهم.",
+          "src": [
+            "H-CDC-MEASLES-SICK-EXPOSED"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "numbers",
+      "title": {
+        "en": "What do the figures show?",
+        "ar": "ماذا تقول الأرقام؟"
+      },
+      "points": [
+        {
+          "en": "WHO estimates that there were 72 000 deaths from measles worldwide in 2025, mostly among children under 5 years.",
+          "ar": "تقدّر منظمة الصحة العالمية أن الحصبة سبّبت 72 000 وفاة في العالم عام 2025، معظمها بين أطفال دون 5 سنوات.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "WHO estimates that vaccination brought measles deaths down from 770 000 in 2000 to 72 000 in 2025, and prevented more than 60 million deaths between 2000 and 2025.",
+          "ar": "وتقدّر منظمة الصحة العالمية أن المطعوم خفّض وفيات الحصبة من 770 000 عام 2000 إلى 72 000 عام 2025، ومنع أكثر من ستين مليون وفاة بين عامَي 2000 و2025.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "Worldwide, 84% of children received a first dose of measles vaccine in 2025, according to WHO. This was below the 86% recorded in 2019.",
+          "ar": "وبحسب منظمة الصحة العالمية، أخذ 84% من أطفال العالم الجرعة الأولى من مطعوم الحصبة عام 2025. وهذه النسبة أقل من 86% المسجّلة عام 2019.",
+          "src": [
+            "H-WHO-MEASLES"
+          ]
+        },
+        {
+          "en": "In Jordan, WHO and UNICEF reported an outbreak in April 2023, when 163 measles cases were reported in 7 governorates.",
+          "ar": "في الأردن، ذكرت منظمة الصحة العالمية واليونيسف تفشّيًا للحصبة في نيسان 2023، سُجّلت فيه 163 إصابة في 7 محافظات.",
+          "src": [
+            "H-WHO-EMRO-JORDAN-MR-VACCINE"
+          ]
+        },
+        {
+          "en": "The same statement says approximately 112 000 children under 5 years in Jordan had missed routine doses of measles-containing vaccine.",
+          "ar": "ويذكر البيان نفسه أن نحو 112 000 طفل دون 5 سنوات في الأردن فاتتهم جرعات روتينية من المطاعيم الواقية من الحصبة.",
+          "src": [
+            "H-WHO-EMRO-JORDAN-MR-VACCINE"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "measles",
+      "measels",
+      "measles rash",
+      "measles symptoms",
+      "measles in children",
+      "measles in pregnancy",
+      "measles vaccine",
+      "MR vaccine",
+      "MMR",
+      "is measles contagious",
+      "fever and rash",
+      "white spots in mouth",
+      "vitamin A measles",
+      "measles outbreak Jordan",
+      "child rash and fever",
+      "measles complications",
+      "missed vaccine dose",
+      "hasbeh"
+    ],
+    "ar": [
+      "الحصبة",
+      "حصبة",
+      "الحصبه",
+      "حصبه",
+      "اعراض الحصبة",
+      "طفح الحصبة",
+      "حصبة الاطفال",
+      "الحصبة عند الحامل",
+      "هل الحصبة بتعدي",
+      "عدوى الحصبة",
+      "مطعوم الحصبة",
+      "طعم الحصبة",
+      "لقاح الحصبة",
+      "مطعوم MR",
+      "المطعوم الثلاثي",
+      "سخونة وطفح",
+      "حبوب حمرا وحرارة",
+      "ابني طالعله حبوب بجسمه",
+      "بقع بيضا بالتم",
+      "فاتته جرعة مطعوم"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": []
+  },
+  "sources": [
+    {
+      "id": "H-WHO-MEASLES",
+      "title": "Measles",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/measles",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-EMRO-JORDAN-MR-VACCINE",
+      "title": "Measles-rubella vaccine in Jordan is safe and effective at saving children's lives",
+      "publisher": "World Health Organization Regional Office for the Eastern Mediterranean (WHO EMRO), Jordan country office, with UNICEF",
+      "url": "https://www.emro.who.int/jor/jordan-news/measles-rubella-vaccine-in-jordan-is-safe-and-effective-at-saving-childrens-lives-who-and-unicef.html",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NHS-MEASLES",
+      "title": "Measles - NHS",
+      "publisher": "NHS (United Kingdom)",
+      "url": "https://www.nhs.uk/conditions/measles/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-MEASLES-SICK-EXPOSED",
+      "title": "Measles: What to Do If You Get Sick or Exposed",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/measles/if-sick-exposed/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-ABOUT-MEASLES",
+      "title": "About Measles",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/measles/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how far the check went",
+        "verdict": "adjusted",
+        "note": "LIMIT. The checker's own web searches could not be run (the session's search budget was already used up) and page fetching was blocked (www.who.int, www.emro.who.int, www.nhs.uk and www.cdc.gov are outside the session's allowed network). No WHO, NHS or CDC statement in this topic was re-checked on a live page; every point rests on the researcher's search extracts and needs a read of the live pages before release. Checked in this session through PubMed only: a measles outbreak in Jordan in 2023 with over 160 reported cases and a Ministry of Health measles-rubella catch-up campaign starting in mid-October 2023 (Barakat et al., Vaccines 2023, PubMed Central full text, doi 10.3390/vaccines11111672); children admitted with measles in Irbid from April 2023 (Alsulaiman et al., Infection and Drug Resistance 2025, abstract, doi 10.2147/IDR.S518009). Neither paper is cited as a source. The English draft (dis-measles.draft.en.json, with the researcher's basis notes) was kept, not deleted, so that this check can be finished. Read first on the live pages: the full NHS 999 list, the full CDC emergency list, the WHO vitamin A sentence, the WHO pregnancy sentence, and every 2025 figure."
+      },
+      {
+        "point": "All source links, titles and years",
+        "verdict": "adjusted",
+        "note": "LIMIT. Links, titles and publishers could not be confirmed again in a live search; they are kept as the researcher found them in search results, with years left empty. The WHO EMRO title probably ends with ': WHO and UNICEF' (the link suggests it); the NHS page's own heading is probably 'Measles' without '- NHS'. The CDC risk groups (adults over 20, pregnant women, weakened immune system) may sit on the CDC page 'Measles Symptoms and Complications' and not on 'About Measles'; confirm which page carries them."
+      },
+      {
+        "point": "WHO says symptoms usually begin 7 to 14 days after contact with the virus",
+        "verdict": "removed",
+        "note": "A number with an uncertain owner. As the checker knows the two pages, 7 to 14 days is the CDC wording and the WHO fact sheet says 10 to 14 days; the researcher also saw 7 to 18 days for the rash. None could be read on a live page, so the figure was taken out (numbers only when the source gives them). Add it back, with the right authority named, after reading the WHO fact sheet."
+      },
+      {
+        "point": "Doctors describe first symptoms like a cold: a high temperature, a runny or blocked nose ...",
+        "verdict": "adjusted",
+        "note": "The wording is the NHS list, and the researcher could not confirm that the WHO list includes fever. The point now names the NHS and the United Kingdom and cites the NHS page only."
+      },
+      {
+        "point": "Small white spots may appear inside the cheeks and on the back of the lips; A rash usually appears a few days after the cold-like symptoms",
+        "verdict": "adjusted",
+        "note": "Both sentences use NHS wording (WHO says inside the cheeks only, and face and upper neck). They now say 'The NHS says' and cite the NHS page only, so that two descriptions are not blended."
+      },
+      {
+        "point": "WHO says measles in pregnancy ... can lead to miscarriage, or to the baby being born early with a low birth weight",
+        "verdict": "adjusted",
+        "note": "Pregnancy claim narrowed. As the checker knows the WHO fact sheet, it says dangerous for the mother and the baby born prematurely with a low birth weight; miscarriage (with stillbirth) is on the NHS list of risks in pregnancy. 'Miscarriage' was removed from the WHO sentence because the attribution could not be confirmed. If the live NHS page confirms it, add a separate NHS point."
+      },
+      {
+        "point": "Complications listed by WHO include blindness, encephalitis, severe diarrhoea and pneumonia",
+        "verdict": "adjusted",
+        "note": "Text unchanged. The CDC source id was removed from this point because the sentence states the WHO list."
+      },
+      {
+        "point": "WHO recommends vitamin A for children under 5 years with suspected measles",
+        "verdict": "adjusted",
+        "note": "The researcher flagged that the wording of this WHO sentence has changed between versions (earlier versions: all children or adults with measles). Restated as children with measles, which both versions support, with no doses or timing. Added the protective line that vitamin A is given by a doctor or health worker and is not started at home without medical advice (content rule 4). Confirm the age group on the live fact sheet."
+      },
+      {
+        "point": "Jordan's Ministry of Health, with WHO and UNICEF, ran a national catch-up campaign",
+        "verdict": "adjusted",
+        "note": "'Ran' changed to 'organised', because the WHO and UNICEF statement may have been issued when the campaign was starting. A campaign by the Ministry of Health beginning in mid-October 2023 is confirmed in Barakat et al., Vaccines 2023 (PubMed Central, doi 10.3390/vaccines11111672)."
+      },
+      {
+        "point": "A phone call first lets the clinic prepare",
+        "verdict": "adjusted",
+        "note": "Sentence taken out of the point. It was the researcher's own explanation, not something the NHS extract says. The point now keeps only the NHS advice to phone before going in because measles spreads easily."
+      },
+      {
+        "point": "If you are pregnant, or care for a young baby, and have been near someone with measles, phone your doctor or health centre",
+        "verdict": "removed",
+        "note": "The researcher marked it unverified and it cited the WHO fact sheet, which does not give this advice. It could not be verified in this session, so it was deleted as instructed. Worth restoring: as the checker knows the NHS page, it asks for an urgent appointment when a baby under 1 year has been in contact with measles, or when a pregnant woman or a person with a weakened immune system has been in close contact. Add it as an NHS point once the live page confirms the wording."
+      },
+      {
+        "point": "These are the signs listed by the NHS in the United Kingdom",
+        "verdict": "adjusted",
+        "note": "Changed to 'lists these among its emergency signs', because the full NHS 999 list was not seen and probably has more items (for example a child who is limp, floppy or not responding normally). Emergency signs must be copied exactly from the live page before release."
+      },
+      {
+        "point": "The NHS also lists a rash that does not fade when a glass is pressed against it, and a stiff neck or finding light uncomfortable",
+        "verdict": "adjusted",
+        "note": "Kept, with 'The NHS list also includes'. The researcher saw it attributed once to the nhs.uk measles page and once to a local NHS trust guide. The checker knows these two items as part of the NHS 999 wording but could not confirm them on the measles page; delete the point if the live page does not carry them."
+      },
+      {
+        "point": "This was slightly below the 86% recorded in 2019",
+        "verdict": "adjusted",
+        "note": "'Slightly' removed; it is a judgement the source extract does not make. The 2025 figures (72 000 deaths, 770 000 in 2000, more than 60 million deaths prevented, 84% first-dose coverage) are from the researcher's extract of the WHO fact sheet and could not be re-checked; no 2025 report was found on PubMed."
+      },
+      {
+        "point": "In Jordan ... 163 measles cases were reported in 7 governorates; approximately 112 000 children under 5 years",
+        "verdict": "adjusted",
+        "note": "'The same report' changed to 'The same statement'. Partly corroborated on PubMed: over 160 reported cases in the 2023 outbreak (doi 10.3390/vaccines11111672) and hospital admissions in Irbid from April 2023 (doi 10.2147/IDR.S518009). The exact 163, the 7 governorates and the 112 000 children could not be confirmed and rest on the researcher's extract of the WHO EMRO page."
+      },
+      {
+        "point": "Arabic: more than 60 million deaths",
+        "verdict": "adjusted",
+        "note": "In the Arabic line the number is written in words (ستين مليون), because the checking tool reads digits followed by the letters of 'million' in Arabic as a dose. The English keeps the figure 60 million."
+      }
+    ]
+  }
+}

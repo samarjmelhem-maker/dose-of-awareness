@@ -51,7 +51,7 @@ function hairline(psiDeg) {
   return val;
 }
 
-function buildCap() {
+async function buildCap(rest) {
   const NU = 132;
   const NV = 84;
   const count = (NU + 1) * (NV + 1);
@@ -63,6 +63,7 @@ function buildCap() {
   const grad = new Float32Array(count * 3);
   let n = 0;
   for (let j = 0; j <= NV; j++) {
+    if (rest && (j & 3) === 0) await rest();
     const phi = (j / NV) * Math.PI;
     for (let i = 0; i <= NU; i++) {
       const psi = (i / NU) * 2 * Math.PI - Math.PI;
@@ -101,19 +102,27 @@ function buildCap() {
       n++;
     }
   }
-  const idx = [];
+  const idx = new Uint32Array(NU * NV * 6);
   const row = NU + 1;
+  let q = 0;
   for (let j = 0; j < NV; j++) {
     for (let i = 0; i < NU; i++) {
       const a = j * row + i;
-      idx.push(a, a + row, a + 1, a + 1, a + row, a + row + 1);
+      idx[q++] = a;
+      idx[q++] = a + row;
+      idx[q++] = a + 1;
+      idx[q++] = a + 1;
+      idx[q++] = a + row;
+      idx[q++] = a + row + 1;
     }
   }
+  if (rest) await rest();
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-  g.setIndex(idx);
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
   g.computeVertexNormals();
+  if (rest) await rest();
   const nrm = g.attributes.normal;
   for (let j = 0; j <= NV; j++) {
     const a = j * row;
@@ -313,8 +322,10 @@ function lockList() {
   ];
 }
 
-function buildLocks() {
-  return lockList().map((L) => {
+async function buildLocks(rest) {
+  const made = [];
+  for (const L of lockList()) {
+    if (rest) await rest();
     const g = loftSpine(L.pts, {
       rings: L.rings,
       seg: L.seg,
@@ -325,8 +336,9 @@ function buildLocks() {
     });
     const uv = g.attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * L.rep + 0.13);
-    return g;
-  });
+    made.push(g);
+  }
+  return made;
 }
 
 // Painted strands: dark brown with warmer highlight streaks.
@@ -375,7 +387,10 @@ export function hairColors(base = "#3b2317") {
   };
 }
 
-export function buildHairGeometry() {
-  const parts = [buildCap(), ...buildLocks()];
-  return mergeGeometries(parts);
+// rest: an optional pacer (see util.js makePacer); the hair is then built in short turns.
+export async function buildHairGeometry(rest) {
+  const cap = await buildCap(rest);
+  const locks = await buildLocks(rest);
+  if (rest) await rest();
+  return mergeGeometries([cap, ...locks]);
 }

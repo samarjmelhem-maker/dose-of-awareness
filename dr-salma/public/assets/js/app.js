@@ -499,6 +499,7 @@ function openDanger() {
   opened = sheet({ title: t("danger.title"), body, name: "danger" });
 }
 
+let clears = 0; // how many times the person cleared everything; a screen that keeps a game in memory drops it then
 function confirmClear() {
   let opened = null;
   opened = sheet({
@@ -508,6 +509,7 @@ function confirmClear() {
     actions: [
       el("button", { class: "btn btn--danger", type: "button", dataset: { act: "clear-yes" }, onClick: () => {
         opened.close();
+        clears++;
         quietly(() => { try { convo.clear(); } catch (e) { /* nothing was kept */ } });
         if (talk) talk.reset();
         if (page.key) remountPage(); // the open screen forgets its notes, ticks and score too
@@ -609,6 +611,7 @@ const ctx = {
   setSound,
   setCountry,
   confirmClear,
+  clearedCount: () => clears,
   quietly,
   hasServer: () => serverOn,
   sendFeedback,

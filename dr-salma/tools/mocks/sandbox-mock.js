@@ -1,7 +1,7 @@
 // TEST ONLY. Never shipped: this file lives outside public/.
 // What it does: stands in for the helper object of the preview frame, so that the checks can exercise the frame's
-//   AI, voice and dictation without the frame. It works as a page script (add it before the app loads) and in Node
-//   (import it, then pass globalThis.__salmaMock.sandbox.env to createConversation as part of env).
+//   AI, voice and dictation without the frame. Import it, then pass
+//   globalThis.__salmaMock.sandbox.env to createConversation as part of env.
 // Settings, changed at any time through globalThis.__salmaMock.sandbox:
 //   offer: { sample, tts, dictation }   false = that ability resolves to nothing (the app must hide it)
 //   useDelay                            milliseconds before an ability arrives
@@ -128,7 +128,9 @@
     }
   };
 
-  // In a page: the helper sits where the frame puts it. In Node: hand S.env to createConversation.
-  S.env = { claude: host };
-  if (typeof window !== "undefined") window.claude = host;
+  // Hand S.env to createConversation: the engine takes env.frame in place of the frame's own helper.
+  S.env = { frame: host };
+  // In a page (added before the app loads): place(name) puts the stand-in where the frame puts its helper.
+  // The name comes from FRAME_HELPER in the engine file.
+  S.place = (name) => { if (typeof window !== "undefined" && name) window[name] = host; };
 })();

@@ -43,9 +43,13 @@ function replySoFar(text) {
   }
 }
 
+// The name under which the preview frame offers its helper. This line is the only place in the project that knows it.
+export const FRAME_HELPER = "claude";
+
 export function createArtifactEngine({ kb, health = null, index = null, retrieval = null, config = {}, env = {}, onChange = () => {} }) {
   // The frame's helper object (present only inside the preview frame; it carries a single function, "use").
-  const host = env.claude !== undefined ? env.claude : typeof window !== "undefined" ? window.claude : null;
+  // The checks hand a stand-in as env.frame.
+  const host = env.frame !== undefined ? env.frame : typeof window !== "undefined" ? window[FRAME_HELPER] : null;
   const available = !!host && typeof host.use === "function";
 
   const can = { sample: false, tts: false, dictation: false };

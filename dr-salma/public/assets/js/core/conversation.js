@@ -642,7 +642,13 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     }
 
     // 3. The reviewed answer from the device is always prepared; it is also what takes the AI's place if the AI fails.
-    const prepared = device.answer({ text: query, lang, country: S.country, cardId: card?.id, topicId: topic?.id, sectionKey: opts.sectionKey });
+    let prepared = device.answer({ text: query, lang, country: S.country, cardId: card?.id, topicId: topic?.id, sectionKey: opts.sectionKey });
+    // A short question that reads like a follow-up but has its own reviewed answer ("Do I need these vaccines?")
+    // is answered as it was asked, when joining it to the earlier question finds nothing sure.
+    if (follow.elliptical && !prepared.confident) {
+      const alone = safe(() => device.answer({ text: q, lang, country: S.country, sectionKey: opts.sectionKey }));
+      if (alone && alone.confident) prepared = alone;
+    }
     const lead = persona.leadIn(q, lang, S.about);
     const mode = aiMode();
     const wantAI = !button && (mode === "always" || !prepared.confident);

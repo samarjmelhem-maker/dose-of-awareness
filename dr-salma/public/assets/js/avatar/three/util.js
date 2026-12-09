@@ -117,3 +117,42 @@ export function densityMap(density, steps = 512) {
     return (lo + (target - cum[lo]) / span) / steps;
   };
 }
+
+// Long set-up work is done in short turns, so that the page stays responsive while the
+// character is put together in the background. A builder calls "await rest()" between rows or
+// parts; the call only gives way to the page when the turn has used up its time.
+export function makePacer(budgetMs = 8) {
+  const clock = () => performance.now();
+  let t0 = clock();
+  const stats = { turns: 1, longest: 0, work: 0 };
+  const giveWay = () =>
+    new Promise((resolve) => {
+      if (typeof scheduler !== "undefined" && scheduler && typeof scheduler.yield === "function") scheduler.yield().then(resolve, resolve);
+      else setTimeout(resolve, 0);
+    });
+  const close = () => {
+    const used = clock() - t0;
+    stats.work += used;
+    if (used > stats.longest) stats.longest = used;
+  };
+  async function rest(force) {
+    if (!force && clock() - t0 < budgetMs) return;
+    close();
+    await giveWay();
+    stats.turns++;
+    t0 = clock();
+  }
+  // Waits for something that is not her own work (the graphics chip, a file): the time is not counted.
+  rest.wait = async (promise) => {
+    close();
+    try {
+      await promise;
+    } finally {
+      stats.turns++;
+      t0 = clock();
+    }
+  };
+  rest.stats = stats;
+  rest.end = close;
+  return rest;
+}

@@ -1,20 +1,23 @@
 // The 3D form of Dr Salma. One transparent canvas that fills its container; the character is
 // built in code (no model file is needed) and drawn with soft stylised shading.
 //
-//   const form = await createThree(container, { look, quality, reducedMotion, lang });
+//   const form = await createThree(container, { look, quality, reducedMotion, lang, onFrame });
 //
 // The promise rejects when 3D drawing is not available, so that the drawn 2D form can be used.
+// She is put together in short turns (a few milliseconds each), so that the page stays
+// responsive while she is prepared behind her drawn form. onFrame(ms) is told the time between
+// two drawn pictures, so that the caller can judge how well this device keeps up.
 
 import * as THREE from "../../../vendor/three/three.module.min.js";
 import { mergeLook } from "../look.js";
-import { clamp, lerp, smooth } from "./util.js";
+import { clamp, lerp, smooth, makePacer } from "./util.js";
 import { buildCharacter } from "./character.js";
 import { createMotion } from "./motion.js";
 
 const FOV = 21;
 // What the stage shows, in metres of the figure: from the waist up on a roomy stage,
 // closer (bust) on a small one.
-const WIDE = { y0: 1.0, y1: 1.85, half: 0.36 };
+const WIDE = { y0: 0.94, y1: 1.85, half: 0.36 };
 const NEAR = { y0: 1.2, y1: 1.835, half: 0.3 };
 
 function canDraw3d() {
@@ -26,12 +29,14 @@ function canDraw3d() {
   }
 }
 
-export async function createThree(container, { look, quality = "auto", reducedMotion = false, lang = "ar", modelUrl } = {}) {
+export async function createThree(container, { look, quality = "auto", reducedMotion = false, lang = "ar", modelUrl, onFrame = null, onLost: tellLost = null, sliceMs = 8 } = {}) {
   void modelUrl; // the built-in character is always used
   if (!container || !canDraw3d()) throw new Error("3D drawing is not available");
   const colours = mergeLook(look);
   const small = Math.min(window.innerWidth || 800, window.innerHeight || 800) < 520;
   const q = quality === "auto" ? (small && (navigator.hardwareConcurrency || 4) <= 4 ? "low" : "high") : quality;
+  const rest = makePacer(sliceMs);
+  const t0 = performance.now();
 
   const el = document.createElement("div");
   el.className = "s3d";
@@ -50,24 +55,31 @@ export async function createThree(container, { look, quality = "auto", reducedMo
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   const maxRatio = q === "low" ? 1.5 : 2;
+  let ratioCap = maxRatio; // lowered when the device does not keep up
+  let fpsCap = 0; // 0 = as fast as the screen; 30 = every other picture
 
   let alive = true;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 20);
+  await rest(true);
+  if (!alive) throw new Error("the figure was removed while it was being made");
   // The painted face is redrawn while she speaks; its size follows the stage so that a small
   // stage does not pay for detail nobody can see.
   const stagePx = Math.max(container.clientWidth || 0, container.clientHeight || 0) * Math.min(window.devicePixelRatio || 1, maxRatio);
   const faceSize = q === "low" ? 512 : stagePx > 1100 ? 1024 : 768;
-  const ch = buildCharacter(colours, { quality: q, faceSize, lang, alive: () => alive });
+  const ch = await buildCharacter(colours, { quality: q, faceSize, lang, alive: () => alive, rest });
   scene.add(ch.root);
   const motion = createMotion(ch, { reducedMotion });
   container.appendChild(el);
 
   let w = 0;
   let h = 0;
+  let sizedRatio = 0;
   let running = false;
   let raf = 0;
   let last = 0;
+  let lastDraw = 0;
+  let skipTell = 0;
   let lost = false;
   let fade = 1;
 
@@ -75,9 +87,13 @@ export async function createThree(container, { look, quality = "auto", reducedMo
     if (!alive) return;
     const cw = Math.max(1, Math.round(el.clientWidth || container.clientWidth || 320));
     const chh = Math.max(1, Math.round(el.clientHeight || container.clientHeight || 320));
+    const ratio = Math.min(window.devicePixelRatio || 1, ratioCap);
+    // nothing changed: the drawing surface is kept (setting its size again would empty it)
+    if (cw === w && chh === h && ratio === sizedRatio) return;
     w = cw;
     h = chh;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxRatio));
+    sizedRatio = ratio;
+    renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     // closer on a small stage
     const k = smooth(540, 320, Math.min(w, h * 1.15));
@@ -93,7 +109,7 @@ export async function createThree(container, { look, quality = "auto", reducedMo
     camera.position.set(0, cy + 0.01, dist);
     camera.lookAt(0, cy, 0);
     camera.updateProjectionMatrix();
-    if (!running) draw();
+    if (!running && ready) draw();
   }
 
   function draw() {
@@ -104,6 +120,8 @@ export async function createThree(container, { look, quality = "auto", reducedMo
   function frame(now) {
     if (!running) return;
     raf = requestAnimationFrame(frame);
+    // on a device that does not keep up, every other picture is left out (30 a second)
+    if (fpsCap && now - lastDraw < 1000 / fpsCap - 4) return;
     const dt = Math.min((now - last) / 1000 || 0.016, 0.1);
     last = now;
     motion.update(dt);
@@ -118,17 +136,28 @@ export async function createThree(container, { look, quality = "auto", reducedMo
       el.style.opacity = "1";
     }
     draw();
+    // the first pictures after a start or a return carry the cost of sending everything to the
+    // graphics chip; they say nothing about how the device keeps up
+    if (onFrame && lastDraw) {
+      if (skipTell > 0) skipTell--;
+      else onFrame(now - lastDraw);
+    }
+    lastDraw = now;
   }
 
   function resume() {
     if (!alive || running) return;
     running = true;
+    released = false;
     last = performance.now();
+    lastDraw = 0;
+    skipTell = 8;
     raf = requestAnimationFrame(frame);
   }
 
   // Stops drawing. With { release: true } the memory held on the graphics chip is given back
   // as well; everything is sent again by the next resume().
+  let released = false;
   function pause(opts) {
     running = false;
     if (raf) cancelAnimationFrame(raf);
@@ -148,6 +177,7 @@ export async function createThree(container, { look, quality = "auto", reducedMo
       }
     });
     renderer.renderLists.dispose();
+    released = true;
   }
 
   function onLost(e) {
@@ -155,6 +185,7 @@ export async function createThree(container, { look, quality = "auto", reducedMo
     lost = true;
     // forget everything that was held on the graphics chip; it is sent again after the return
     release();
+    if (tellLost) tellLost();
   }
   function onRestored() {
     lost = false;
@@ -227,8 +258,80 @@ export async function createThree(container, { look, quality = "auto", reducedMo
     return p;
   }
 
+  // How hard the device is asked to work: ratio = the most screen pixels drawn per page pixel,
+  // fps = 30 to draw every other picture (0 = every one).
+  function setQuality(o = {}) {
+    if (o.ratio > 0) ratioCap = Math.min(maxRatio, Math.max(0.75, +o.ratio));
+    if (o.fps !== undefined) fpsCap = o.fps > 0 ? +o.fps : 0;
+    skipTell = Math.max(skipTell, 4);
+    resize();
+  }
+
+  // ---- the first sending to the graphics chip, also in short turns: the programs are made
+  // without waiting for them, then one part of her after the other is drawn once (unseen)
+  let ready = false;
+  // Waits, without holding the page, until the graphics chip has finished what it was sent; a
+  // chip that is still busy when her first picture is shown would hold the whole page instead.
+  async function chipDone(limit = 2500) {
+    const gl = renderer.getContext();
+    if (!gl || typeof gl.fenceSync !== "function") return;
+    let sync = null;
+    try {
+      sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+    } catch (e) {
+      return;
+    }
+    const t = performance.now();
+    while (alive && !lost && sync && performance.now() - t < limit) {
+      await new Promise((r) => setTimeout(r, 10));
+      let state = gl.TIMEOUT_EXPIRED;
+      try {
+        state = gl.clientWaitSync(sync, 0, 0);
+      } catch (e) {
+        break;
+      }
+      if (state !== gl.TIMEOUT_EXPIRED) break;
+    }
+    try {
+      gl.deleteSync(sync);
+    } catch (e) {
+      /* the drawing surface has gone */
+    }
+  }
+  el.style.visibility = "hidden";
   resize();
   motion.update(0.016);
+  await rest(true);
+  try {
+    if (typeof renderer.compileAsync === "function") await renderer.compileAsync(scene, camera);
+  } catch (e) {
+    /* the programs are then made by the first picture */
+  }
+  await rest(true);
+  if (alive && !lost) {
+    for (const tex of ch.textures) {
+      if (!alive) break;
+      try {
+        renderer.initTexture(tex);
+      } catch (e) {
+        /* sent with the first picture instead */
+      }
+      await rest(true);
+    }
+    for (const part of ch.parts) part.visible = false;
+    for (const part of ch.parts) {
+      if (!alive) break;
+      part.visible = true;
+      draw();
+      await rest.wait(chipDone());
+    }
+  }
+  for (const part of ch.parts) part.visible = true;
+  rest.end();
+  if (!alive) throw new Error("the figure was removed while it was being made");
+  ready = true;
+  el.style.visibility = "";
   draw();
   resume();
 
@@ -240,6 +343,8 @@ export async function createThree(container, { look, quality = "auto", reducedMo
     lookAt: (x, y) => motion.lookAt(x, y),
     setMouth: (weights) => motion.setMouth(weights),
     setEnergy: (v) => motion.setEnergy(v),
+    blink: (twice) => motion.blink(twice),
+    setPointTo: (where) => motion.setPointTo(where),
     entrance,
     resize,
     pause,
@@ -247,6 +352,15 @@ export async function createThree(container, { look, quality = "auto", reducedMo
     destroy,
     snapshot,
     headBox,
+    setQuality,
+    get quality() {
+      return { ratio: Math.min(window.devicePixelRatio || 1, ratioCap), fps: fpsCap };
+    },
+    // how she was put together: number of turns, the longest of them and the whole time (ms)
+    build: { turns: rest.stats.turns, longest: Math.round(rest.stats.longest * 10) / 10, work: Math.round(rest.stats.work), total: Math.round(performance.now() - t0) },
+    get released() {
+      return released && !running;
+    },
     // for the test bench: turn the figure (radians), hold the eyes still, run the clock forward
     turn: (a) => motion.setTurn(a),
     still: (on) => motion.setStill(on),
@@ -257,6 +371,9 @@ export async function createThree(container, { look, quality = "auto", reducedMo
     },
     get isPaused() {
       return !running;
+    },
+    get pose() {
+      return motion.pose;
     },
   };
 }

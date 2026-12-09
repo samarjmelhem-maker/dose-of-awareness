@@ -1,0 +1,750 @@
+{
+  "id": "med-avoid",
+  "group": "medicines",
+  "title": {
+    "en": "Medicines that can harm a developing baby",
+    "ar": "أدوية قد تؤذي الجنين"
+  },
+  "summary": {
+    "en": "Some medicines can harm a baby in the womb, such as isotretinoin, valproate, warfarin, some blood pressure medicines and methotrexate. Health authorities advise reviewing regular medicines with the doctor before pregnancy, or as soon as a pregnancy is known. Two rules protect you: tell every doctor and pharmacist that you are pregnant or planning a pregnancy, and never start or stop a medicine on your own.",
+    "ar": "بعض الأدوية قد تؤذي الجنين وهو في الرحم، ومنها الإيزوتريتينوين والفالبروات والوارفارين وبعض أدوية الضغط والميثوتركسات. لذلك تنصح الجهات الصحية بمراجعة الأدوية الدائمة مع الطبيب قبل الحمل، أو فور العلم به. وقاعدتان تحميانكِ: أخبري كل طبيب وصيدلاني بأنكِ حامل أو تخططين للحمل، ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "Why do some medicines need extra care in pregnancy?",
+        "ar": "لماذا تحتاج بعض الأدوية إلى حذر خاص في الحمل؟"
+      },
+      "points": [
+        {
+          "en": "Some medicines can affect how a baby forms or grows in the womb. Many are taken for a good reason, so health authorities advise a review with the doctor, not a sudden change.",
+          "ar": "بعض الأدوية قد تؤثر في تكوّن الجنين أو نموّه في الرحم. وكثير منها يؤخذ لسبب وجيه، لذلك تنصح الجهات الصحية بمراجعة الدواء مع الطبيب، لا بتغييره فجأة.",
+          "src": [
+            "H-CDC-MEDICINE-PREGNANCY",
+            "H-ACOG-PREPREGNANCY-CARE"
+          ]
+        },
+        {
+          "en": "Timing matters. MotherToBaby, a pregnancy information service in the United States, explains that a baby's main body structures, such as the heart, arms, legs, lips and palate, form in the first three months.",
+          "ar": "التوقيت مهم. توضّح «MotherToBaby»، وهي خدمة أمريكية لمعلومات الحمل، أن أعضاء الجنين الأساسية، مثل القلب والذراعين والساقين والشفتين وسقف الحلق، تتكوّن في الأشهر الثلاثة الأولى.",
+          "src": [
+            "H-MOTHERTOBABY-CRITICAL-PERIODS"
+          ]
+        },
+        {
+          "en": "Some effects come later. The same service says problems with how a part of the body works, such as hearing, can follow an exposure later in pregnancy. So medicines need care throughout pregnancy.",
+          "ar": "وبعض الآثار يظهر لاحقاً. تقول الخدمة نفسها إن التعرّض لدواء في مرحلة متأخرة من الحمل قد يؤثر في وظيفة عضو من الأعضاء، كالسمع. لذلك يبقى الحذر مطلوباً طوال أشهر الحمل.",
+          "src": [
+            "H-MOTHERTOBABY-CRITICAL-PERIODS"
+          ]
+        },
+        {
+          "en": "Be careful with lists of 'safe' medicines on the internet. In the United States, the Centers for Disease Control and Prevention (CDC) says that for many medicines on such lists there is not enough scientific evidence of safety.",
+          "ar": "انتبهي لقوائم الأدوية «الآمنة» على الإنترنت. تقول مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) إن كثيراً من الأدوية الواردة في هذه القوائم لا تتوفر أدلة علمية كافية على أمانها.",
+          "src": [
+            "H-CDC-MEDICINE-PREGNANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "Which medicines do health authorities warn about most?",
+        "ar": "ما الأدوية التي تحذّر منها الجهات الصحية أكثر من غيرها؟"
+      },
+      "points": [
+        {
+          "en": "Isotretinoin, a capsule for severe acne. In the United Kingdom, the National Health Service (NHS) and the pregnancy medicines service (bumps) say it should not be taken in pregnancy, because it can cause miscarriage and birth defects.",
+          "ar": "الإيزوتريتينوين (isotretinoin)، وهو كبسولات لعلاج حب الشباب الشديد. في المملكة المتحدة، تقول هيئة الخدمات الصحية البريطانية (NHS) والخدمة البريطانية لمعلومات الأدوية في الحمل (bumps) إنه لا يؤخذ في الحمل، لأنه قد يسبّب الإجهاض التلقائي وعيوباً خلقية.",
+          "src": [
+            "H-UKTIS-ISOTRETINOIN",
+            "H-NHS-ISOTRETINOIN-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Valproate (valproic acid), a medicine for epilepsy (repeated seizures) and bipolar disorder (a mood condition). The World Health Organization (WHO) warned in 2023 of a high risk of birth defects and developmental disorders in children exposed in the womb.",
+          "ar": "الفالبروات (valproate)، ويُسمّى أيضاً حمض الفالبرويك، دواء للصرع، أي نوبات التشنّج المتكررة، وللاضطراب ثنائي القطب (bipolar disorder)، وهو اضطراب في المزاج. حذّرت منظمة الصحة العالمية عام 2023 من خطر مرتفع لعيوب خلقية واضطرابات نمائية، أي مشكلات في تطوّر الطفل، عند من تعرّضوا له في الرحم.",
+          "src": [
+            "H-WHO-VALPROATE-STATEMENT"
+          ]
+        },
+        {
+          "en": "Topiramate, another epilepsy medicine, also used to prevent migraine. In the United Kingdom, the medicines regulator (MHRA) introduced pregnancy prevention measures for it in June 2024, because it can harm an unborn baby.",
+          "ar": "التوبيرامات (topiramate)، دواء آخر للصرع يُستعمل أيضاً للوقاية من الصداع النصفي (الشقيقة). في المملكة المتحدة، فرضت الهيئة البريطانية لتنظيم الأدوية (MHRA) في حزيران 2024 إجراءات لمنع الحمل أثناء استعماله، لأنه قد يؤذي الجنين.",
+          "src": [
+            "H-MHRA-TOPIRAMATE"
+          ]
+        },
+        {
+          "en": "Warfarin, a medicine that prevents blood clots. UK information (bumps) says it is avoided in pregnancy where possible because it can cause birth defects, although some women with a mechanical heart valve may still need it.",
+          "ar": "الوارفارين (warfarin)، دواء يمنع تجلّط الدم. تقول الخدمة البريطانية (bumps) إنه يُتجنَّب في الحمل كلما أمكن لأنه قد يسبّب عيوباً خلقية، مع أن بعض النساء اللواتي لديهن صمام قلب معدني قد يحتجن إلى الاستمرار عليه.",
+          "src": [
+            "H-UKTIS-WARFARIN"
+          ]
+        },
+        {
+          "en": "ACE inhibitors and angiotensin receptor blockers, two groups of blood pressure medicines. UK information (bumps) says they can lower the fluid around the baby and damage the baby's kidneys.",
+          "ar": "مثبطات الإنزيم المحوّل للأنجيوتنسين (ACE inhibitors) وحاصرات مستقبلات الأنجيوتنسين (ARBs)، وهما مجموعتان من أدوية ضغط الدم. تقول الخدمة البريطانية (bumps) إنها قد تُنقص السائل المحيط بالجنين وتؤذي كليتيه.",
+          "src": [
+            "H-UKTIS-ACE-INHIBITORS",
+            "H-UKTIS-ARBS"
+          ]
+        },
+        {
+          "en": "Methotrexate, used for some joint, skin and bowel conditions and for some cancers. In the United Kingdom, the NHS says it is not recommended in pregnancy because it can cause birth defects.",
+          "ar": "الميثوتركسات (methotrexate)، ويُستعمل لبعض أمراض المفاصل والجلد والأمعاء ولبعض أنواع السرطان. تقول هيئة الخدمات الصحية البريطانية (NHS) إنه لا يُنصح به في الحمل لأنه قد يسبّب عيوباً خلقية.",
+          "src": [
+            "H-NHS-METHOTREXATE-PREGNANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "Which other medicines and supplements need a check?",
+        "ar": "وما الأدوية والمكمّلات الأخرى التي تستحق السؤال؟"
+      },
+      "points": [
+        {
+          "en": "Tetracycline antibiotics, such as doxycycline. UK information (bumps) says they are usually avoided after about 13 weeks of pregnancy, because they can permanently stain the baby's first teeth.",
+          "ar": "المضادات الحيوية من مجموعة التتراسايكلين (tetracyclines)، مثل الدوكسيسايكلين (doxycycline). تقول الخدمة البريطانية (bumps) إنها تُتجنَّب عادةً بعد نحو 13 أسبوعاً من الحمل، لأنها قد تترك تصبّغاً دائماً في أسنان الطفل اللبنية.",
+          "src": [
+            "H-UKTIS-DOXYCYCLINE",
+            "H-UKTIS-TETRACYCLINES-MONOGRAPH"
+          ]
+        },
+        {
+          "en": "The same UK service says tetracycline use in early pregnancy has not been convincingly linked to birth defects or miscarriage. A woman who took a course before she knew she was pregnant can ask her doctor or pharmacist.",
+          "ar": "وتقول الخدمة نفسها إنه لم يثبت بشكل مقنع أن أخذ التتراسايكلين في بداية الحمل يسبّب عيوباً خلقية أو إجهاضاً تلقائياً. ومن أخذت منه علاجاً قبل أن تعرف بحملها تستطيع أن تسأل طبيبها أو الصيدلاني.",
+          "src": [
+            "H-UKTIS-TETRACYCLINES-MONOGRAPH"
+          ]
+        },
+        {
+          "en": "Lithium, a medicine for bipolar disorder. UK information (bumps) says it may raise the chance of a heart defect in the baby, yet for some women staying on it is likely to be the safest choice.",
+          "ar": "الليثيوم (lithium)، دواء للاضطراب ثنائي القطب. تقول الخدمة البريطانية (bumps) إنه قد يزيد احتمال إصابة الجنين بعيب في القلب، لكن الاستمرار عليه هو على الأرجح الخيار الأسلم لبعض النساء.",
+          "src": [
+            "H-UKTIS-LITHIUM"
+          ]
+        },
+        {
+          "en": "Too much vitamin A. In the United Kingdom, the NHS advises pregnant women to avoid supplements and multivitamins that contain vitamin A (retinol), and fish liver oil, because too much can harm the baby's development.",
+          "ar": "الإكثار من فيتامين «أ». تنصح هيئة الخدمات الصحية البريطانية (NHS) الحامل بتجنّب المكمّلات والفيتامينات المتعددة التي تحتوي على فيتامين «أ» (retinol)، وكذلك زيت كبد السمك، لأن الكثير منه قد يضرّ بنموّ الجنين.",
+          "src": [
+            "H-NHS-PREGNANCY-VITAMINS"
+          ]
+        },
+        {
+          "en": "Medicines bought without a prescription, vitamins and herbal products count too. In the United States, the CDC includes them among the medicines to discuss with a health professional. In the United Kingdom, the NHS advises checking before taking any medicine.",
+          "ar": "وما يُشترى بدون وصفة يدخل في الحساب أيضاً، ومعه الفيتامينات والأعشاب. في الولايات المتحدة، تذكرها مراكز مكافحة الأمراض (CDC) ضمن ما يُناقَش مع مقدّم الرعاية الصحية. وفي المملكة المتحدة، تنصح هيئة الخدمات الصحية (NHS) بالسؤال قبل أخذ أي دواء.",
+          "src": [
+            "H-CDC-MEDICINE-PREGNANCY",
+            "H-NHS-MEDICINES-PREGNANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "planning",
+      "title": {
+        "en": "How does planning ahead protect the baby?",
+        "ar": "كيف يحمي التخطيط المسبق الجنين؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS advises women who take a regular medicine to talk to a doctor about it, ideally before trying for a baby, or as soon as they find out they are pregnant.",
+          "ar": "في المملكة المتحدة، تنصح هيئة الخدمات الصحية البريطانية (NHS) من تأخذ دواءً دائماً بأن تتحدث عنه مع الطبيب، والأفضل قبل أن تبدأ محاولة الحمل، أو فور علمها بأنها حامل.",
+          "src": [
+            "H-NHS-MEDICINES-PREGNANCY"
+          ]
+        },
+        {
+          "en": "A pregnancy prevention programme is a set of safety rules that comes with certain medicines. In the United Kingdom it includes reliable contraception and pregnancy tests, so that a pregnancy does not start during treatment.",
+          "ar": "«برنامج الوقاية من الحمل» (Pregnancy Prevention Programme) مجموعة من قواعد السلامة ترافق أدوية معيّنة. في المملكة المتحدة يشمل وسيلة موثوقة لمنع الحمل وفحوص حمل، حتى لا يبدأ حمل أثناء العلاج.",
+          "src": [
+            "H-UKTIS-VALPROATE",
+            "H-UKTIS-ISOTRETINOIN"
+          ]
+        },
+        {
+          "en": "For isotretinoin, the United Kingdom uses a pregnancy prevention programme. In the United States, the Food and Drug Administration (FDA) allows it only through a restricted programme called iPLEDGE, with registered prescribers and pharmacies.",
+          "ar": "مع الإيزوتريتينوين تطبّق المملكة المتحدة برنامجاً للوقاية من الحمل. أما في الولايات المتحدة فلا تسمح إدارة الغذاء والدواء (FDA) بصرفه إلا ضمن برنامج مقيَّد اسمه iPLEDGE، يُسجَّل فيه الأطباء الذين يصفونه والصيدليات التي تصرفه.",
+          "src": [
+            "H-UKTIS-ISOTRETINOIN",
+            "H-FDA-IPLEDGE-QA"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, women are told to prevent pregnancy during isotretinoin treatment and for one month after it ends.",
+          "ar": "وفي المملكة المتحدة، يُطلب من المرأة أن تتجنّب الحمل طوال العلاج بالإيزوتريتينوين، ولمدة شهر واحد بعد انتهائه.",
+          "src": [
+            "H-NHS-ISOTRETINOIN-PREGNANCY",
+            "H-UKTIS-ISOTRETINOIN"
+          ]
+        },
+        {
+          "en": "For valproate, advice differs. The WHO says it should not be prescribed to women and girls who could become pregnant. In the United Kingdom, it may be offered only when no safer medicine works, within a pregnancy prevention programme.",
+          "ar": "أما الفالبروات فالنصائح فيه مختلفة. منظمة الصحة العالمية تقول إنه لا يوصف للنساء والفتيات القادرات على الحمل. وفي المملكة المتحدة قد يوصف فقط إذا لم ينفع دواء آخر أكثر أماناً، وضمن برنامج للوقاية من الحمل.",
+          "src": [
+            "H-WHO-VALPROATE-STATEMENT",
+            "H-UKTIS-VALPROATE"
+          ]
+        },
+        {
+          "en": "For methotrexate, the British Society for Rheumatology in the United Kingdom advises stopping it ahead of a planned pregnancy and switching to a medicine suited to pregnancy. Sources differ on how long ahead, so the specialist sets the timing.",
+          "ar": "ومع الميثوتركسات، تنصح الجمعية البريطانية لأمراض الروماتيزم (BSR) بإيقافه قبل حمل مخطَّط له، وبالانتقال إلى دواء يناسب الحمل. وتختلف المصادر في المدة اللازمة قبل الحمل، لذلك يحدّد الطبيب المختص التوقيت.",
+          "src": [
+            "H-BSR-PREGNANCY-DRUGS-GUIDELINE",
+            "H-UKTIS-METHOTREXATE-MONOGRAPH"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "Why should a long-term medicine never be stopped suddenly?",
+        "ar": "لماذا لا يُوقَف الدواء الدائم فجأة؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS advises women not to stop a prescribed medicine before talking to a doctor. In the United States, the CDC says that stopping a medicine in pregnancy may sometimes be more harmful than taking it.",
+          "ar": "في المملكة المتحدة، تنصح هيئة الخدمات الصحية البريطانية (NHS) بعدم إيقاف أي دواء موصوف قبل التحدث مع الطبيب. وفي الولايات المتحدة، تقول مراكز مكافحة الأمراض (CDC) إن إيقاف الدواء في الحمل قد يكون أحياناً أكثر ضرراً من أخذه.",
+          "src": [
+            "H-NHS-MEDICINES-PREGNANCY",
+            "H-CDC-MEDICINE-PREGNANCY"
+          ]
+        },
+        {
+          "en": "The WHO says women and girls should not stop valproate without first discussing it with their doctor. In the United Kingdom, the medicines regulator (MHRA) warns that stopping an epilepsy medicine suddenly can bring on seizures.",
+          "ar": "تقول منظمة الصحة العالمية إن على النساء والفتيات ألّا يوقفن الفالبروات قبل مناقشة الأمر مع الطبيب. وتنبّه الهيئة البريطانية لتنظيم الأدوية (MHRA) إلى أن إيقاف دواء الصرع فجأة قد يسبّب نوبات تشنّج.",
+          "src": [
+            "H-WHO-VALPROATE-STATEMENT",
+            "H-MHRA-TOPIRAMATE"
+          ]
+        },
+        {
+          "en": "UK information (bumps) tells women not to stop warfarin unless a doctor advises it, because stopping can be dangerous.",
+          "ar": "وتقول الخدمة البريطانية (bumps) للنساء: لا توقفن الوارفارين إلا إذا نصح الطبيب بذلك، لأن إيقافه قد يكون خطراً.",
+          "src": [
+            "H-UKTIS-WARFARIN"
+          ]
+        },
+        {
+          "en": "The same service advises women taking lithium not to stop or reduce it without medical supervision, because this could put their mental health at risk in pregnancy and after the birth.",
+          "ar": "وتنصح الخدمة نفسها من تأخذ الليثيوم بألّا توقفه ولا تخفّف كميته دون إشراف طبي، لأن ذلك قد يعرّض صحتها النفسية للخطر في الحمل وبعد الولادة.",
+          "src": [
+            "H-UKTIS-LITHIUM"
+          ]
+        },
+        {
+          "en": "In the United States, the American College of Obstetricians and Gynecologists (ACOG) explains that for some medicines the benefits of continuing in pregnancy may be greater than the risks. Only the treating doctor can weigh this for each woman.",
+          "ar": "في الولايات المتحدة، توضّح الكلية الأمريكية لأطباء النساء والتوليد (ACOG) أن فائدة الاستمرار على بعض الأدوية في الحمل قد تفوق مخاطرها. والطبيب المعالج وحده يستطيع أن يوازن بين الأمرين لكل امرأة.",
+          "src": [
+            "H-ACOG-PREPREGNANCY-CARE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should you see the doctor or pharmacist?",
+        "ar": "متى تراجعين الطبيب أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "Before trying for a baby, when a medicine is taken regularly. In the United Kingdom, the NHS advises having this talk early. For valproate, the WHO says every effort should be made to switch to a suitable alternative before conception.",
+          "ar": "قبل محاولة الحمل، لمن تأخذ دواءً بانتظام. تنصح هيئة الخدمات الصحية البريطانية (NHS) بهذا الحديث مبكراً. وفي حالة الفالبروات تقول منظمة الصحة العالمية إنه ينبغي بذل كل جهد للانتقال إلى علاج بديل مناسب قبل الحمل.",
+          "src": [
+            "H-NHS-MEDICINES-PREGNANCY",
+            "H-WHO-VALPROATE-STATEMENT"
+          ]
+        },
+        {
+          "en": "As soon as a pregnancy is known, when one of the medicines named here is being taken. The NHS advises speaking to the doctor as soon as possible. The doctor decides whether the medicine is continued, changed or stopped.",
+          "ar": "فور العلم بالحمل، لمن تأخذ أحد الأدوية المذكورة هنا. تنصح هيئة الخدمات الصحية البريطانية (NHS) بالتحدث مع الطبيب في أقرب وقت. والطبيب هو من يقرّر: يستمر الدواء، أم يُغيَّر، أم يُوقَف.",
+          "src": [
+            "H-NHS-MEDICINES-PREGNANCY",
+            "H-NHS-METHOTREXATE-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Urgently, for women who take warfarin for a metal heart valve. UK information (bumps) advises them to get medical advice within a day or two of a positive pregnancy test, and not to stop warfarin while waiting to be seen.",
+          "ar": "وبسرعة أكبر لمن تأخذ الوارفارين بسبب صمام قلب معدني. تنصحها الخدمة البريطانية (bumps) بطلب المشورة الطبية خلال يوم أو يومين من ظهور نتيجة إيجابية لفحص الحمل، ودون أن توقف الوارفارين وهي تنتظر موعدها.",
+          "src": [
+            "H-UKTIS-WARFARIN"
+          ]
+        },
+        {
+          "en": "Before taking anything new. The NHS advises checking with a pharmacist, midwife or doctor first. In Jordan this can be your pharmacist, or the doctor or midwife at a Ministry of Health centre or a maternal and child health clinic.",
+          "ar": "قبل أخذ أي شيء جديد. تنصح هيئة الخدمات الصحية البريطانية (NHS) بسؤال الصيدلاني أو القابلة أو الطبيب أولاً. وفي الأردن يمكنك سؤال الصيدلاني، أو الطبيب أو القابلة في مركز صحي تابع لوزارة الصحة أو في عيادة الأمومة والطفولة.",
+          "src": [
+            "H-NHS-MEDICINES-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Two rules protect you. Tell every doctor and pharmacist that you are pregnant or planning a pregnancy. Never start or stop a medicine on your own.",
+          "ar": "قاعدتان تحميانكِ. أخبري كل طبيب وصيدلاني بأنكِ حامل أو تخططين للحمل. ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك.",
+          "src": [
+            "H-NHS-MEDICINES-PREGNANCY",
+            "H-CDC-MEDICINE-PREGNANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "numbers",
+      "title": {
+        "en": "What do the numbers say?",
+        "ar": "ماذا تقول الأرقام؟"
+      },
+      "points": [
+        {
+          "en": "An international registry followed pregnancies in 42 countries from 1999 to 2016. In results published in 2018, a major birth defect was found in 142 of 1381 pregnancies exposed to valproate alone, which is 10.3%.",
+          "ar": "تابع سجلّ دولي حالات حمل في 42 بلداً بين عامي 1999 و2016. وفي نتائجه المنشورة عام 2018، وُجد عيب خلقي كبير في 142 من أصل 1381 حملاً أُخذ فيها الفالبروات وحده، أي 10.3%.",
+          "src": [
+            "H-LANCETNEUROL-EURAP-VALPROATE"
+          ]
+        },
+        {
+          "en": "A United States study of births from 2000 to 2010, published in 2017, found a heart defect in 2.41% of babies exposed to lithium in the first three months of pregnancy, compared with 1.15% of babies not exposed.",
+          "ar": "وفي دراسة أمريكية شملت ولادات بين عامي 2000 و2010 ونُشرت عام 2017، وُجد عيب في القلب عند 2.41% من الأطفال الذين تعرّضوا لليثيوم في الأشهر الثلاثة الأولى من الحمل، مقابل 1.15% ممن لم يتعرّضوا له.",
+          "src": [
+            "H-NEJM-LITHIUM-HEART"
+          ]
+        },
+        {
+          "en": "In a study published in 2017, 240 pregnant women were interviewed at the largest hospital in the north of Jordan. Of them, 82.1% said the first three months are the most critical time for harm from medicines.",
+          "ar": "في دراسة نُشرت عام 2017، قابل الباحثون 240 حاملاً في أكبر مستشفى في شمال الأردن. ورأت 82.1% منهن أن الأشهر الثلاثة الأولى هي أخطر فترة لتأثّر الجنين بالأدوية.",
+          "src": [
+            "H-CEOG-JORDAN-MEDICATION-USE"
+          ]
+        },
+        {
+          "en": "In the same Jordanian study, 90.4% of the women relied on doctors as their main source of medicine information, followed by pharmacists at 15.4%. The researchers also found cases of medicines taken without advice.",
+          "ar": "وفي الدراسة الأردنية نفسها، اعتمدت 90.4% من النساء على الطبيب مصدراً رئيسياً لمعلومات الدواء، وجاء بعده الصيدلاني بنسبة 15.4%. ولاحظ الباحثون أيضاً حالات أُخذت فيها أدوية دون استشارة.",
+          "src": [
+            "H-CEOG-JORDAN-MEDICATION-USE"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "medicines to avoid in pregnancy",
+      "dangerous medicines pregnancy",
+      "harmful drugs for baby",
+      "birth defects from medicine",
+      "isotretinoin pregnancy",
+      "acne capsules pregnant",
+      "acne tablets pregnancy",
+      "valproate pregnancy",
+      "epilepsy medicine pregnant",
+      "warfarin pregnancy",
+      "blood thinner pregnant",
+      "blood pressure tablets pregnancy",
+      "methotrexate pregnancy",
+      "antibiotics pregnancy",
+      "lithium pregnancy",
+      "vitamin A pregnancy",
+      "took medicine before knowing pregnant",
+      "stop medicine when pregnant",
+      "planning pregnancy medicines",
+      "medecines to avoid pregnant"
+    ],
+    "ar": [
+      "أدوية ممنوعة للحامل",
+      "ادويه ممنوعه للحامل",
+      "أدوية خطيرة على الجنين",
+      "ادوية بتضر الجنين",
+      "دوا بيشوه الجنين",
+      "تشوهات الجنين من الدوا",
+      "أدوية تسبب عيوب خلقية",
+      "حبوب حب الشباب والحمل",
+      "ايزوتريتينوين والحمل",
+      "دوا الصرع والحمل",
+      "فالبروات والحمل",
+      "وارفارين والحمل",
+      "مميع الدم للحامل",
+      "دوا الضغط والحمل",
+      "ميثوتركسات والحمل",
+      "مضاد حيوي للحامل",
+      "ليثيوم والحمل",
+      "فيتامين أ للحامل",
+      "اخدت دوا وما كنت بعرف اني حامل",
+      "بخطط للحمل وباخد دوا دايم"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": [
+      "med-principles",
+      "med-pain-fever"
+    ]
+  },
+  "sources": [
+    {
+      "id": "H-NHS-MEDICINES-PREGNANCY",
+      "title": "Medicines in pregnancy",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/medicines/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-MEDICINE-PREGNANCY",
+      "title": "Medicine and Pregnancy: An Overview",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/medicine-and-pregnancy/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-VALPROATE-STATEMENT",
+      "title": "Statement on the risks associated with use of valproic acid (sodium valproate) in women and girls of childbearing potential",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news/item/02-05-2023-use-of-valproic-acid-in-women-and-girls-of-childbearing-potential",
+      "year": "2023",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-UKTIS-ISOTRETINOIN",
+      "title": "Isotretinoin capsules",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/isotretinoin-tablets/",
+      "year": "2024",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-NHS-ISOTRETINOIN-PREGNANCY",
+      "title": "Pregnancy, breastfeeding and fertility while taking isotretinoin capsules",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/medicines/isotretinoin-capsules/pregnancy-breastfeeding-and-fertility-while-taking-isotretinoin-capsules/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-FDA-IPLEDGE-QA",
+      "title": "Questions and Answers on the iPLEDGE REMS",
+      "publisher": "U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/questions-and-answers-ipledge-rems",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-UKTIS-VALPROATE",
+      "title": "Valproic acid - Sodium valproate",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/valproic-acid/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-MHRA-TOPIRAMATE",
+      "title": "New pregnancy prevention measures introduced for topiramate",
+      "publisher": "Medicines and Healthcare products Regulatory Agency (MHRA), GOV.UK",
+      "url": "https://www.gov.uk/government/news/new-pregnancy-prevention-measures-introduced-for-topiramate",
+      "year": "2024",
+      "jurisdiction": "UK",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-UKTIS-WARFARIN",
+      "title": "Warfarin",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/warfarin/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-UKTIS-ACE-INHIBITORS",
+      "title": "ACE Inhibitors",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/ace-inhibitors/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-UKTIS-ARBS",
+      "title": "Angiotensin II receptor blockers (ARBs)",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/angiotensin-receptor-blockers/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-NHS-METHOTREXATE-PREGNANCY",
+      "title": "Pregnancy, breastfeeding and fertility while taking methotrexate",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/medicines/methotrexate/pregnancy-breastfeeding-and-fertility-while-taking-methotrexate/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-UKTIS-METHOTREXATE-MONOGRAPH",
+      "title": "USE OF METHOTREXATE IN PREGNANCY",
+      "publisher": "UK Teratology Information Service (monograph for health professionals)",
+      "url": "https://medicinesinpregnancy.org/bumps/monographs/USE-OF-METHOTREXATE-IN-PREGNANCY",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-BSR-PREGNANCY-DRUGS-GUIDELINE",
+      "title": "Executive Summary: British Society for Rheumatology guideline on prescribing drugs in pregnancy and breastfeeding: immunomodulatory anti-rheumatic drugs and corticosteroids",
+      "publisher": "British Society for Rheumatology, published in Rheumatology (Oxford)",
+      "url": "https://doi.org/10.1093/rheumatology/keac558",
+      "year": "2023",
+      "jurisdiction": "UK",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-UKTIS-DOXYCYCLINE",
+      "title": "Doxycycline",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/doxycycline/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-UKTIS-TETRACYCLINES-MONOGRAPH",
+      "title": "USE OF TETRACYCLINES IN PREGNANCY",
+      "publisher": "UK Teratology Information Service (monograph for health professionals)",
+      "url": "https://medicinesinpregnancy.org/bumps/monographs/USE-OF-TETRACYCLINE-IN-PREGNANCY",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-UKTIS-LITHIUM",
+      "title": "Lithium",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/lithium/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-NHS-PREGNANCY-VITAMINS",
+      "title": "Pregnancy vitamins and supplements",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-MOTHERTOBABY-CRITICAL-PERIODS",
+      "title": "Critical Periods of Development",
+      "publisher": "MotherToBaby (Organization of Teratology Information Specialists)",
+      "url": "https://mothertobaby.org/fact-sheets/critical-periods-development/",
+      "year": "2025",
+      "jurisdiction": "US",
+      "kind": "service"
+    },
+    {
+      "id": "H-ACOG-PREPREGNANCY-CARE",
+      "title": "Good Health Before Pregnancy: Prepregnancy Care",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/womens-health/faqs/good-health-before-pregnancy-prepregnancy-care",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-LANCETNEUROL-EURAP-VALPROATE",
+      "title": "Comparative risk of major congenital malformations with eight different antiepileptic drugs: a prospective cohort study of the EURAP registry",
+      "publisher": "The Lancet Neurology (Tomson T and colleagues, EURAP Study Group; PubMed record)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29680205/",
+      "year": "2018",
+      "jurisdiction": "OTHER",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-NEJM-LITHIUM-HEART",
+      "title": "Lithium Use in Pregnancy and the Risk of Cardiac Malformations",
+      "publisher": "The New England Journal of Medicine (Patorno E and colleagues)",
+      "url": "https://doi.org/10.1056/NEJMoa1612222",
+      "year": "2017",
+      "jurisdiction": "US",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-CEOG-JORDAN-MEDICATION-USE",
+      "title": "Medication use during pregnancy and drug information resources utilized by pregnant women in Jordan",
+      "publisher": "Clinical and Experimental Obstetrics & Gynecology (Tahaineh L et al.)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29714869/",
+      "year": "2017",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how far the check went",
+        "verdict": "adjusted",
+        "note": "LIMIT. The checker's own web searches could not be run (the session's shared search budget was already used up) and page fetching is blocked (www.who.int did not resolve; the researcher reported the same for www.nhs.uk and www.medicinesinpregnancy.org). No authority page (WHO, NHS, CDC, FDA, MHRA, ACOG, bumps leaflets and monographs, MotherToBaby) was opened or re-searched by the checker, and no source link, title or year could be confirmed on the web. Checked in this session through PubMed only, each read by the checker: (1) the Jordanian study, abstract of PMID 29714869 (no DOI on the record), all four figures confirmed; (2) the British Society for Rheumatology guideline, full text of the executive summary (PMC10070067, https://doi.org/10.1093/rheumatology/keac558); (3) the EURAP registry study, abstract (https://doi.org/10.1016/S1474-4422(18)30107-8); (4) the lithium cohort study, abstract (https://doi.org/10.1056/NEJMoa1612222); (5) for the dates of the UK measures, the abstract of a 2026 study in Seizure (https://doi.org/10.1016/j.seizure.2026.11.017), which states that a Pregnancy Prevention Programme applied to topiramate from 20 June 2024 and that from 31 January 2024 valproate could not be started in anyone under 55 unless two specialists agreed. Every other point rests on the researcher's search extracts and needs a reading of the live page by the owner before release. No point was found to contradict standard clinical knowledge except the methotrexate waiting time, corrected below."
+      },
+      {
+        "point": "For methotrexate, the waiting time ... makers advise six months, while the British Society for Rheumatology advises stopping at least three months before",
+        "verdict": "adjusted",
+        "note": "ERROR CORRECTED. The current British Society for Rheumatology guideline (2023, read in full text through PubMed Central, https://doi.org/10.1093/rheumatology/keac558) says methotrexate 'should be avoided in pregnancy and stopped at least one month in advance of planned conception, when it should be switched to another pregnancy-compatible drug', not three months. The three-month figure reported from the UKTIS monograph is the older guideline. All month figures were taken out (content rule 3, no schedules; and three sources give three different intervals). The point now says what the Society advises in general, that sources differ on the interval, and that the specialist sets the timing. The guideline was added as a source; the UKTIS monograph stays only as evidence that sources differ, and was not re-checked on a live page."
+      },
+      {
+        "point": "up to 1 in every 10 babies exposed to valproate in the first three months of pregnancy has a physical birth defect",
+        "verdict": "adjusted",
+        "note": "The bumps leaflet figure had no leaflet year (content rule 6: numbers only with year and place) and could not be read on the live page. Replaced with a figure the checker read in this session: EURAP international registry, 42 countries, pregnancies enrolled 20 June 1999 to 20 May 2016, published 2018, major congenital malformations in 142 of 1381 (10.3%) pregnancies exposed to valproate alone (abstract, https://doi.org/10.1016/S1474-4422(18)30107-8). It agrees with the leaflet's 'up to 1 in 10'. For the owner: this is a cohort study, not an authority page, and the registry lists medicine makers among its funders; if that is not acceptable, drop the point or restore the bumps wording once the leaflet year is read."
+      },
+      {
+        "point": "around 2 in every 100 exposed babies are born with a heart defect. This means 98 in every 100 have a normal heart",
+        "verdict": "adjusted",
+        "note": "The bumps leaflet figure had no leaflet year (content rule 6) and could not be read on the live page. Replaced with a figure the checker read in this session: United States Medicaid cohort, live births 2000 to 2010, published 2017, cardiac malformations in 16 of 663 (2.41%) babies exposed to lithium in the first trimester against 1.15% of unexposed babies (abstract, https://doi.org/10.1056/NEJMoa1612222; funded by the US National Institute of Mental Health). It agrees with the leaflet's 'around 2 in 100'."
+      },
+      {
+        "point": "In a study of 240 pregnant women at a large hospital in north Jordan ... 82.1%",
+        "verdict": "adjusted",
+        "note": "Confirmed against the PubMed abstract (PMID 29714869). 'A large hospital' corrected to 'the largest hospital in the north of Jordan', as the abstract says; the women were interviewed."
+      },
+      {
+        "point": "90.4% of the women named doctors as their main source of medicine information and 15.4% named pharmacists",
+        "verdict": "adjusted",
+        "note": "Confirmed against the PubMed abstract (PMID 29714869). Wording brought to the abstract ('relied on physicians (90.4%) to be their main source of information followed by pharmacists (15.4%)'; 'there were also cases of self-medication'). The source id was aligned with the one already used for this study in med-principles (H-CEOG-JORDAN-MEDICATION-USE)."
+      },
+      {
+        "point": "Summary: A few medicines can harm a baby ... Planning ahead with your doctor is the safest path",
+        "verdict": "adjusted",
+        "note": "'A few' became 'some' (no source counts them). 'The safest path' and 'see your doctor as soon as you think you may be pregnant' read as personal advice; replaced by what the NHS advises in general (review regular medicines before pregnancy or as soon as it is known) and by the two protective rules that content rule 4 asks every medicine topic to repeat. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "A small group of medicines can affect how a baby forms ... the answer is a planned review with the doctor, not fear",
+        "verdict": "adjusted",
+        "note": "'A small group' and 'most were prescribed' are not in the CDC or ACOG extracts; now 'some medicines' and 'many are taken for a good reason'. The closing clause now states the advice of the two bodies (talk to the doctor before any change). Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "form in the first three months, often before a woman knows she is pregnant",
+        "verdict": "adjusted",
+        "note": "'Often before a woman knows she is pregnant' is not in the MotherToBaby extract and was removed. MotherToBaby is now named with its country in this point and the next. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Lists of 'safe' medicines found on websites are not reliable",
+        "verdict": "adjusted",
+        "note": "'Are not reliable' goes further than the CDC sentence (for many listed medicines there is not enough scientific evidence of safety). Opening changed to 'Be careful with lists', the wording already used for this CDC sentence in med-principles. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Isotretinoin, a retinoid capsule for severe acne",
+        "verdict": "adjusted",
+        "note": "The unexplained term 'retinoid' was dropped (content rule 7). The rest is unchanged. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Valproate, used for epilepsy and bipolar disorder. The World Health Organization warns",
+        "verdict": "adjusted",
+        "note": "Year of the WHO statement (2023) added, the second name 'valproic acid' added so a reader recognises it on a leaflet, and epilepsy and bipolar disorder explained in a few words (content rule 7). Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "ACE inhibitors and angiotensin receptor blockers ... In later pregnancy they can lower the fluid around the baby",
+        "verdict": "adjusted",
+        "note": "'In later pregnancy' is not in the researcher's extract of the two bumps leaflets, so the timing was removed and the statement is attributed to the UK service. The timing (second and third trimester) is standard pharmacology, and the owner may restore it once the leaflets are read. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "a course taken before a pregnancy was known is a reason to ask, not to panic",
+        "verdict": "adjusted",
+        "note": "The second half was the researcher's own inference. Now it says who can explain it (doctor or pharmacist), without telling the reader how to feel. Both tetracycline points cite a UKTIS monograph written for health professionals, at an older-style link the checker could not confirm. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Lithium ... staying on it is sometimes the safest choice for the mother",
+        "verdict": "adjusted",
+        "note": "Brought to the leaflet extract: continuing lithium 'is likely to be the safest option for some women'. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "High amounts of vitamin A ... and liver and fish liver oil",
+        "verdict": "adjusted",
+        "note": "Liver as a food was removed: the researcher's extract did not make clear that the NHS vitamins page (and not the NHS foods page) carries it, and this topic is about medicines and supplements. Supplements containing vitamin A (retinol) and fish liver oil are kept. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Medicines bought without a prescription, vitamins and herbal products count too",
+        "verdict": "adjusted",
+        "note": "The two countries are now stated separately (CDC in the United States, NHS in the United Kingdom) so that the two bodies are not blended (content rule 2). Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "so that a pregnancy does not start while the medicine is in the body",
+        "verdict": "adjusted",
+        "note": "Changed to 'during treatment' and the United Kingdom named; 'while the medicine is in the body' is not in the leaflet extracts. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "for one month after stopping it, because the medicine leaves the body slowly",
+        "verdict": "adjusted",
+        "note": "The reason 'because the medicine leaves the body slowly' is not in the NHS or bumps extracts and is not accurate pharmacology (the month is a safety margin), so it was removed. The one-month rule itself is kept as the NHS and bumps state it. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "In the United Kingdom it may be offered within the prevention programme when no safer medicine works",
+        "verdict": "adjusted",
+        "note": "Wording tightened to 'only when no safer medicine works, within a pregnancy prevention programme'. The 2026 Seizure abstract read through PubMed (https://doi.org/10.1016/j.seizure.2026.11.017) adds that since 31 January 2024 two specialists must agree before valproate is started in anyone under 55 in the UK; this was not added because no authority page for it was found. The WHO sentence was not re-checked on a live page."
+      },
+      {
+        "point": "Stopping suddenly can harm the mother, and an unwell mother also affects the baby",
+        "verdict": "adjusted",
+        "note": "This sentence had no source in the extracts. Replaced by the CDC sentence that avoiding or stopping a medicine in pregnancy may in some cases be more harmful than taking it, as already used from the same CDC page in med-principles. The source for this point is now NHS and CDC (ACOG is cited in its own point). Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Stopping an epilepsy medicine suddenly can bring on seizures",
+        "verdict": "adjusted",
+        "note": "Now attributed by name to the UK regulator (MHRA). CAUTION: the researcher took this from a search summary of MHRA topiramate pages and could not say that the cited news page carries it. The fact itself is standard, but the owner should confirm the sentence on the cited page or move the citation to the MHRA page that carries it. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "The doctor can review it and, where needed, change it to one better suited to pregnancy before conception",
+        "verdict": "adjusted",
+        "note": "The WHO sentence about switching before conception is about valproate only; the point now says so instead of applying it to every medicine. Rewritten in general terms, not addressed to the reader's own case. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "As soon as a pregnancy is suspected, if you take one of the medicines named here",
+        "verdict": "adjusted",
+        "note": "'Suspected' became 'known' (the NHS wording is as soon as you find out you are pregnant), and the sentence is no longer addressed to the reader's own medicines. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Within a day or two of a positive pregnancy test, if you take warfarin for a metal heart valve",
+        "verdict": "adjusted",
+        "note": "Same facts, rewritten as what the UK service advises these women in general (content rule 4). Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Your pharmacist is a good first point of advice, and doctors and midwives at Ministry of Health centres",
+        "verdict": "adjusted",
+        "note": "The NHS advice is now stated first and the Jordanian signposting is marked as such ('In Jordan this can be ...'), as in med-principles. The signposting has no Jordanian source; none was found."
+      },
+      {
+        "point": "Tell every doctor, dentist and pharmacist that you are pregnant or planning a pregnancy",
+        "verdict": "adjusted",
+        "note": "'Dentist' removed: the check of med-principles could not tie the dentist sentence to the NHS page cited here. The two rules now read exactly as content rule 4 gives them. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Attribution wording only: later-effects point, topiramate, warfarin (both points), methotrexate, tetracycline staining, NHS regular-medicine point, iPLEDGE, lithium (stopping), ACOG",
+        "verdict": "adjusted",
+        "note": "Facts unchanged. The body that says each thing is now named with its country in the sentence (MotherToBaby, MHRA, the UK bumps service, NHS, FDA, ACOG), abbreviations are spelled out at first use, and sentences were shortened. Not re-checked on a live page: the checker's web search budget was used up and page fetching is blocked in this session, so this rests on the researcher's search extracts."
+      },
+      {
+        "point": "Sources: three added, titles and one id tidied",
+        "verdict": "added",
+        "note": "Added three sources read through PubMed in this session: H-BSR-PREGNANCY-DRUGS-GUIDELINE, H-LANCETNEUROL-EURAP-VALPROATE and H-NEJM-LITHIUM-HEART. Site suffixes (' - NHS', ' - GOV.UK', ' - MotherToBaby') were taken off page titles to match the other topics. The two UKTIS monograph links (medicinesinpregnancy.org/bumps/monographs/...) and all page years (WHO 2023, MHRA 2024, bumps isotretinoin 2024, MotherToBaby 2025) are as the researcher reported them and were not confirmed. The NHS vitamins link is the same one another researcher found for preg-nutrition-supplements."
+      }
+    ]
+  }
+}
