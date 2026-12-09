@@ -9,9 +9,19 @@
 //   Every text carries the campaign's name and a link back. A rumour is never shared without its fact: the fact
 //   comes first. The link is a small share page (s/<kind>-<id>.html, or s/solo/ from her own app, written by tools/build-app.mjs) on the public
 //   address in config.js (siteUrl), or this page's own address when siteUrl is empty.
-// What it costs: nothing. Nothing is sent anywhere; the person chooses where the text goes.
+// What it costs: nothing. The text goes only where the person chooses. With the campaign server, one anonymous count
+//   is sent once a way of sharing is chosen: "share.<kind>.<channel>" (for example "share.rumour.whatsapp"), through
+//   kit.count. Never the text, the link, which item or who; the count never holds the share back.
 
 const KINDS = ["video", "rumour", "topic", "card", "journey", "app"];
+// The ways of sharing that are counted (the server accepts these names only).
+const CHANNELS = ["system", "whatsapp", "facebook", "x", "telegram", "copy", "picture"];
+// One anonymous count for a chosen way of sharing. It runs after the share itself and never fails loudly.
+function tally(kit, kind, channel) {
+  if (!kit || typeof kit.count !== "function" || !KINDS.includes(kind) || !CHANNELS.includes(channel)) return;
+  const send = () => { try { kit.count("share." + kind + "." + channel); } catch (e) { /* counting is a courtesy */ } };
+  try { window.setTimeout(send, 0); } catch (e) { send(); }
+}
 // The screen each kind opens in the app.
 export function routeOf(kind, id) {
   if (kind === "video") return "video-" + id;
@@ -233,6 +243,7 @@ function ownSheet(payload, text, link, picture, kit) {
     try { field.focus(); field.select(); } catch (e) { /* the text is on the page either way */ }
   }
   function openOutside(event, item) {
+    tally(kit, payload.kind, item.id);
     if (!framed) return; // a plain link does the work
     event.preventDefault();
     let opened = null;
@@ -240,6 +251,7 @@ function ownSheet(payload, text, link, picture, kit) {
     if (!opened) blocked(item.label);
   }
   function copy() {
+    tally(kit, payload.kind, "copy");
     const value = link || full;
     let attempt = null;
     try { if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") attempt = navigator.clipboard.writeText(value); } catch (e) { attempt = null; }
@@ -265,7 +277,7 @@ function ownSheet(payload, text, link, picture, kit) {
         el("img", { src: url, alt: t("share.picAlt"), width: "216", height: "270" }),
         el("div", { class: "stack" },
           // inside a frame a download is refused: pressing and holding the picture is the way
-          framed ? null : el("a", { class: "btn btn--primary", href: url, download: picture.name, dataset: { act: "save-picture" } }, kit.icon("download"), t("share.save")),
+          framed ? null : el("a", { class: "btn btn--primary", href: url, download: picture.name, dataset: { act: "save-picture" }, onClick: () => tally(kit, payload.kind, "picture") }, kit.icon("download"), t("share.save")),
           el("p", { class: "label", text: t(framed ? "share.saveHold" : "share.saveHint") }))));
     }
   }
@@ -293,6 +305,7 @@ export async function share(payload, kit) {
     } catch (e) { /* the text goes without the picture */ }
     try {
       await navigator.share(data);
+      tally(kit, payload.kind, "system");
       return "system";
     } catch (error) {
       if (error && error.name === "AbortError") return "system"; // the person closed the panel

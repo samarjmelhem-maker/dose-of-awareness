@@ -112,6 +112,23 @@ The server can ask a speech service that accepts an HTTPS request to speak a sen
 | `CONNECT_SRC` | Addresses the app may connect to besides this server. Needed only when the live spoken conversation is on. | none |
 | `TRUST_PROXY` | How many front doors stand between visitors and the server. | 1 |
 
+### Videos
+
+Videos that the campaign's doctors send (and that the supervisor approves in the logbook) appear in the app's Videos screen beside the campaign's own films. A video stays on its own video site: nothing is uploaded.
+
+| Setting | What it is | Default |
+|---|---|---|
+| `VIDEO_EMBED` | `on`: a video on YouTube or Vimeo may play inside the app, after a tap. `off`: every video opens on its own site instead. | off |
+
+Two switches have to agree before a video plays inside the app, and both must be on:
+
+1. `VIDEO_EMBED` set to `on` here, on the host's **Variables** page (this lets the server allow the video site's player).
+2. `embed: true` in the `videos` part of the app's settings file, `public/assets/js/config.js` (this makes the app offer the player).
+
+If only one of the two is on, the videos still work, but they open on their own site. To switch the players off again, set either one back.
+
+To accept links from a video site that is not on the usual list (for example the university's own video site), add its address to `hosts` in that same `videos` part of `config.js`, for example `hosts: ["videos.ju.edu.jo"]`. The server reads that list too, so the app, the page "Send a video" and the logbook all accept the same sites. No server setting is needed for it. A site added this way opens on its own site; only YouTube and Vimeo can play inside the app.
+
 ### Fine tuning
 
 `RATE_ASK_PER_MIN` (12), `RATE_SPEAK_PER_MIN` (20), `RATE_EVENT_PER_MIN` (60), `RATE_FEEDBACK_PER_MIN` (6) and `RATE_LOGIN_PER_15_MIN` (5) limit how often one visitor may call the server. `ANDROID_SHA256` and `ANDROID_PACKAGE` are for an Android app made from the live address. The defaults suit a campaign.
@@ -140,6 +157,10 @@ Open `/admin` at the server's address and sign in. The page shows:
 4. **Feedback people chose to send**.
 5. **Specialist review sign-off** (next part).
 6. **Copies and backup**: tables as CSV files, and the whole database as one file. Download the backup once a month and keep it in the institution's storage.
+
+The card **Shares** counts how often something was shared from the app, by what was shared (a video, a rumour correction, a topic, the vaccine journey, the app) and by the way it was sent (WhatsApp, Facebook, X, Telegram, the phone's own share panel, a copied link, a saved picture). Only these counts are kept: never the text, the link, which item, or who.
+
+The tab **Videos** gives the campaign's doctors a code and PIN for the page "Send a video", and lists what they sent. Approve a video to show it in the app's Videos screen. The shelf and topic pickers use the names the app shows.
 
 Sign out with the button at the top. A sign-in lasts eight hours.
 

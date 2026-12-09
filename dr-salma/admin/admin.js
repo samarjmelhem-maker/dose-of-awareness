@@ -557,11 +557,29 @@ function field(label, name, value, attrs = {}) {
   const id = "vf-" + name + "-" + Math.random().toString(36).slice(2, 8);
   return el("div", { class: "field" }, el("label", { for: id, text: label }), el("input", { id, type: "text", name, value: value == null ? "" : String(value), dir: "auto", ...attrs }));
 }
+// options: [value, text] pairs, or [group name, [[value, text], ...]] for a labelled group of choices.
 function choice(label, name, value, options) {
   const id = "vf-" + name + "-" + Math.random().toString(36).slice(2, 8);
   const select = el("select", { id, name });
-  for (const [v, text] of options) select.append(el("option", { value: v, text, selected: v === value }));
+  const option = (v, text) => el("option", { value: v, text, selected: v === value });
+  for (const [v, text] of options) {
+    if (Array.isArray(text)) select.append(el("optgroup", { label: v }, ...text.map(([inner, words]) => option(inner, words))));
+    else select.append(option(v, text));
+  }
   return el("div", { class: "field" }, el("label", { for: id, text: label }), select);
+}
+
+// The shelves and topics by their English names, as the app shows them; the id stays the stored value.
+const shelfList = () => (vdata && Array.isArray(vdata.shelves) ? vdata.shelves : []).map((s) => (typeof s === "string" ? { id: s, title: s } : s));
+const shelfTitle = (id) => (shelfList().find((s) => s.id === id) || {}).title || id;
+function topicChoices() {
+  const groups = new Map();
+  for (const t of vdata.topics || []) {
+    const name = t.groupTitle || shelfTitle(t.group) || "Other topics";
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push([t.id, t.title]);
+  }
+  return [["", "None"], ...groups.entries()];
 }
 
 function editForm(v, done) {
@@ -586,8 +604,8 @@ function editForm(v, done) {
       { class: "pair three" },
       choice("Language spoken", "lang", v.lang, Object.entries(LANG_WORD)),
       field("Length in minutes", "minutes", v.minutes || "", { inputmode: "decimal", dir: "ltr" }),
-      choice("Shelf of the library", "shelf", v.shelf, [["", "None"], ...vdata.shelves.map((s) => [s, s])]),
-      choice("Related topic", "topics", (v.topics || "").split(" ")[0] || "", [["", "None"], ...vdata.topics.map((t) => [t.id, t.title])])
+      choice("Shelf of the library", "shelf", v.shelf, [["", "None"], ...shelfList().map((s) => [s.id, s.title])]),
+      choice("Related topic", "topics", (v.topics || "").split(" ")[0] || "", topicChoices())
     ),
     el("div", { class: "row" }, el("button", { type: "submit", class: "btn small", text: "Save the changes" }), el("button", { type: "button", class: "btn ghost small", text: "Cancel", "data-cancel": "1" }))
   );
@@ -655,7 +673,7 @@ function drawVideos() {
         el("p", { class: "vhead" }, el("span", { class: "flag " + STATUS_FLAG[v.status], text: STATUS_WORD[v.status] || v.status }), el("span", { class: "muted", text: `v-s-${v.id} · sent ${whenText(v.created_at)}` + (v.contributor ? " · code " + v.contributor : "") })),
         v.title_ar ? el("p", { class: "vtitle", dir: "rtl", lang: "ar", text: v.title_ar }) : null,
         v.title_en ? el("p", { class: "vtitle", dir: "ltr", lang: "en", text: v.title_en }) : null,
-        el("p", { class: "sub" }, el("bdi", { text: [v.speaker_ar || v.speaker_en, v.role_ar || v.role_en].filter(Boolean).join(" · ") }), " · " + (BY_WORD[v.by] || v.by) + " · " + (LANG_WORD[v.lang] || v.lang) + (v.minutes ? ` · ${v.minutes} min` : "") + (v.shelf ? " · shelf " + v.shelf : "")),
+        el("p", { class: "sub" }, el("bdi", { text: [v.speaker_ar || v.speaker_en, v.role_ar || v.role_en].filter(Boolean).join(" · ") }), " · " + (BY_WORD[v.by] || v.by) + " · " + (LANG_WORD[v.lang] || v.lang) + (v.minutes ? ` · ${v.minutes} min` : "") + (v.shelf ? " · shelf: " + shelfTitle(v.shelf) : "") + (v.topics ? " · topic: " + v.topics.split(" ").filter(Boolean).map((id) => ((vdata.topics || []).find((t) => t.id === id) || {}).title || id).join(", ") : "")),
         el("p", { class: "vlink" }, el("a", { href: v.url, target: "_blank", rel: "noopener noreferrer", dir: "ltr", text: v.url })),
         el("div", { class: "row tight" }, ...buttons)
       );

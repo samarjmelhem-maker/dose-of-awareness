@@ -58,7 +58,12 @@ export async function loadShared(root = APP_ROOT) {
   if (existsSync(path.join(root, "public", "assets", "js", "config.js"))) {
     config = (await need("js/config.js", "the settings file")).config || {};
   }
-  return { modules: { safety, retrieval, text, persona, grounding }, kb: kbFile.kb, health, config };
+  // The English names of the library's shelves, as the app shows them (for the logbook's pickers).
+  let words = {};
+  if (existsSync(path.join(root, "public", "assets", "js", "i18n-views.js"))) {
+    words = (await need("js/i18n-views.js", "the words of the screens")).stringsViews?.en || {};
+  }
+  return { modules: { safety, retrieval, text, persona, grounding }, kb: kbFile.kb, health, config, words };
 }
 
 /* --------------------------------------------------- helpers --------------------------------------------------- */
@@ -108,7 +113,7 @@ function readCookie(req, name) {
 
 // Builds the whole server. Everything it needs can be handed in, which is how the checks run it.
 export async function createApp({ env = process.env, appRoot = APP_ROOT, shared = null, fetchImpl = globalThis.fetch } = {}) {
-  const { modules, kb, health, config } = shared || (await loadShared(appRoot));
+  const { modules, kb, health, config, words = {} } = shared || (await loadShared(appRoot));
   const database = openDatabase({ env, appRoot });
   const limits = createLimits({ env, database });
   const ai = createAI(env, { fetchImpl });
@@ -127,6 +132,14 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
   const extraHosts = (Array.isArray(config.videos?.hosts) ? config.videos.hosts : []).map((h) => String(h || "").toLowerCase().trim()).filter(Boolean);
   const videoHosts = [...new Set([...VIDEO_HOSTS, ...extraHosts])];
   const videoStore = createVideoStore({ database, hosts: videoHosts, topicIds });
+  // A shelf of the library by its English name, as the app shows it (the logbook is in English); the id stays the value.
+  const shelfName = (id) => {
+    if (!id) return "";
+    const short = words["learn.g." + id];
+    if (typeof short === "string" && short) return short;
+    const group = (health.groups || []).find((g) => g.id === id);
+    return group?.title?.en || id;
+  };
   // The players of the embeddable video sites may be framed only when VIDEO_EMBED is on (to match config.videos.embed).
   const embedOn = String(env.VIDEO_EMBED || "").trim().toLowerCase() === "on";
 
@@ -533,8 +546,8 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
       counts: videoStore.counts(),
       hosts: videoHosts,
       embed: embedOn,
-      shelves: SHELVES.filter(Boolean),
-      topics: (health.topics || []).map((t) => ({ id: t.id, title: t.title?.en || t.id, group: t.group || "" }))
+      shelves: SHELVES.filter(Boolean).map((id) => ({ id, title: shelfName(id) })),
+      topics: (health.topics || []).map((t) => ({ id: t.id, title: t.title?.en || t.id, group: t.group || "", groupTitle: shelfName(t.group || "") }))
     });
   });
   const bodyOf = (req) => (req.body && typeof req.body === "object" ? req.body : {});
