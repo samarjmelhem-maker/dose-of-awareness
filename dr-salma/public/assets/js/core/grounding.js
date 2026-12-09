@@ -3,6 +3,8 @@
 //   parseAnswer()      reads the AI's reply, keeps only ids that really exist, and refuses a reply that strays
 //   checkGrounded()    refuses a reply that states a number the reviewed material does not contain
 //   resolveFollowUp()  joins a short follow-up ("and in pregnancy?") to the question it continues
+//   followIntent()     names what a short follow-up asks for ("why?", "more detail", «متى؟»), so that the thread
+//                      of the conversation can answer it
 // What it costs: nothing. No page access and no network: the same file runs in the browser and on the server.
 // Use: the instruction below is part of the reviewed material. Change it here, have it checked, then publish.
 
@@ -364,13 +366,53 @@ const AR_OWN_WAW = /^(ولاد|ولد|وليد|وزن|وقت|وجع|ورم|وب�
 const AR_CONNECT = /^(و(لل|ل|ب|في|اذا|لو|كمان|ماذا|شو|كيف|هل|عند|مع|بعد|قبل|ال|هو|هي|انا|عن)|طيب|طب\s|كمان|يعني|بس\s|ماذا عن|شو عن|نفس الشي|نفس الشيء)/;
 const AR_POINTER = /(^|\s)(هو|هي|هاد|هاي|هذا|هذه|ذلك|نفسه|نفسها|منه|منها|عنه|عنها|فيه|فيها|بياخده|ياخده|ياخذه|تاخده|تاخذه|اخده|اخذه)(\s|$)/;
 
-// -> { elliptical, query }  query = the text to search the reviewed answers with
+// What a short follow-up asks for, read from its own words:
+//   "more" | "why" | "when" | "safe" | "side" | "dose" | "protect" | null
+// bare: the message says nothing else, so it can only be understood through the thread of the conversation.
+const INTENTS = {
+  en: [
+    ["more", /^(and |ok |okay |please |can you |could you |yes |yes please )*(more( details?| info(rmation)?)?( please)?|tell me more( about (it|that|this))?|go on|continue|explain( it| that| this)?( more| further| in more detail| again)?|elaborate|in (more )?detail|give me more( details?)?|what else|anything else|and then|i want (more|to know more)|simpler|in simpler words|in plain words)$/],
+    ["why", /^(and |but |ok |so |okay )*(why|why so|why is that|why not|how come|what for|whats the reason|what is the reason|why is it needed|why is it given)( is that| so| exactly| though)?$/],
+    ["when", /^(and |ok |so |okay )*(when|when exactly|at what age|when is it( given| due)?|when (should|do|does|can) (i|we|he|she|they)( get| take| have)?( it)?|how often)$/],
+    ["protect", /\bwhat (does|do|is|are) (it|they|these|those|this|that)( vaccines?| one)? (protect|prevent|cover|for)\b|\bprotects? against( what)?$|\bwhat is it for$/],
+    ["dose", /\b(second|third|first|next|booster|another|2nd|3rd|last) (dose|shot|one|jab)\b|\bhow many (doses|shots|jabs)\b/],
+    ["side", /\bside ?effects?\b|\bafter ?effects?\b|\breactions?\b/],
+    ["safe", /\b(safe|safety|risks?|risky|dangerous|harmful|harm)\b/]
+  ],
+  ar: [
+    ["more", /^(و|طيب |ممكن |لو سمحتي |نعم |اه |ايوه )*(تفاصيل اكثر|تفاصيل اكتر|تفاصيل|اكثر|اكتر|كمان|كملي|اكملي|زيديني|وضحي اكثر|وضحي اكتر|وضحيلي( اكثر| اكتر)?|اشرحي اكثر|اشرحي اكتر|اشرحيلي( اكثر| اكتر)?|بالتفصيل|بتفصيل اكثر|شو كمان|ماذا ايضا|وبعدين|المزيد|احكيلي اكثر|احكيلي اكتر|بكلمات ابسط)$/],
+    ["why", /^(و|طيب )?(ليش|لماذا|ليه|لشو|شو السبب|ما السبب|ما هو السبب|علي شو|ليش لازم|لماذا يعطي)( هيك| ذلك| هذا)?$/],
+    ["when", /^(و|طيب )?(متي|امتي|ايمتي|وقتيش|باي عمر|في اي عمر|علي اي عمر|متي موعده|متي يعطي|متي بياخده|متي بتاخده|متي ياخذه|كل قديش|كل كم)$/],
+    ["protect", /(من )?(شو|ماذا|ايش) (ب)?(يحمي|تحمي)|(ب)?(يحمي|تحمي) من (شو|ماذا|ايش)|(شو|ما) (فايدته|فايدتها|فايدتهم|فائدته|فائدتها)|من ماذا تحمي|لشو (هذا|هاد|هاي|هذه)$/],
+    ["dose", /(ال)?جرعه (ال)?(ثانيه|تانيه|ثالثه|تالته|اولي|داعمه|منشطه|جايه|قادمه|اخيره)|كم جرعه|كم ابره/],
+    ["side", /اعراض جانبيه|اثار جانبيه|اثاره الجانبيه|مضاعفات|اعراضه|اعراضها/],
+    ["safe", /(^| )(امن|امنه|امان|خطر|خطير|خطيره|مضر|بيضر|يضر|اضرار|ضرر)( |$)/]
+  ]
+};
+export function followIntent(text, lang = "") {
+  const raw = String(text || "").trim();
+  const l = pick(lang || detectLang(raw));
+  const s = (l === "ar" ? normalizeAr(raw) : normalizeEn(raw).replace(/'/g, "")).replace(/[.]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!s) return { intent: null, bare: false };
+  for (const [intent, re] of INTENTS[l]) {
+    if (!re.test(s)) continue;
+    const anchored = intent === "more" || intent === "why" || intent === "when";
+    const rest = anchored ? 0 : tokens(s.replace(re, " "), l).filter((w) => !/^(وهل|هل|طيب)$/.test(w)).length;
+    return { intent, bare: anchored || rest <= 1 };
+  }
+  return { intent: null, bare: false };
+}
+
+// -> { elliptical, query, intent }  query = the text to search the reviewed answers with
 //   history: [{ role: "user" | "salma", text }] oldest first
-export function resolveFollowUp(text, history = [], lang = "") {
+//   thread:  optional { subject } — the wording of the reviewed answer the conversation is on. With it, a bare
+//            follow-up ("why?", «متى؟», "is it safe?") is joined to that subject instead of the earlier question.
+export function resolveFollowUp(text, history = [], lang = "", thread = null) {
   const raw = String(text || "").trim();
   const l = pick(lang || detectLang(raw));
   const earlier = asList(history).filter((h) => h && h.role === "user" && typeof h.text === "string" && h.text.trim());
-  if (!raw || !earlier.length) return { elliptical: false, query: raw };
+  const subject = thread && typeof thread.subject === "string" ? thread.subject.trim() : "";
+  if (!raw || (!earlier.length && !subject)) return { elliptical: false, query: raw, intent: null };
 
   const content = tokens(raw, l).length;
   let elliptical = false;
@@ -383,11 +425,18 @@ export function resolveFollowUp(text, history = [], lang = "") {
     if (content <= 4 && EN_CONNECT.test(s)) elliptical = true;
     else if (content <= 2 && EN_POINTER.test(s)) elliptical = true;
   }
-  if (!elliptical) return { elliptical: false, query: raw };
+  let intent = null;
+  if (thread) {
+    const f = followIntent(raw, l);
+    intent = f.intent;
+    if (f.bare && content <= 3) elliptical = true;
+  }
+  if (!elliptical) return { elliptical: false, query: raw, intent };
+  if (subject) return { elliptical: true, query: clip(subject + " " + raw, 600), intent };
 
   // The question it continues: the last thing the person asked (and the one before, when that one was short too).
   const last = earlier[earlier.length - 1].text.trim();
   const parts = [last];
   if (earlier.length > 1 && tokens(last, l).length <= 2) parts.unshift(earlier[earlier.length - 2].text.trim());
-  return { elliptical: true, query: clip(parts.join(" ") + " " + raw, 600) };
+  return { elliptical: true, query: clip(parts.join(" ") + " " + raw, 600), intent };
 }
