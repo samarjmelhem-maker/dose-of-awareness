@@ -41,7 +41,7 @@ function drawMouth(name, m, look, uid) {
   const top = m.top || 0;
   const bot = m.bot || 0;
   const open = top + bot > 0.6;
-  const upperFill = mix(look.lip, look.lipDark, 0.42);
+  const upperFill = mix(look.lip, look.lipDark, 0.34);
   const lowerFill = look.lip;
   const yc = CY - lift; // height of the corners
   const xl = CX - hw;

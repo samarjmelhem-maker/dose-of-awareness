@@ -15,7 +15,7 @@ html[lang="en"] .vhead__title { font-family: var(--font); font-size: 1.8rem; fon
 .vempty { align-items: flex-start; padding-block: var(--s5); }
 
 /* The small mark that turns when a fold opens */
-.fold__mark { flex: none; width: 10px; height: 10px; margin-inline: 6px 4px; border-inline-end: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .18s; }
+.fold__mark { flex: none; width: 10px; height: 10px; margin-inline: 6px 4px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .18s; }
 [aria-expanded="true"] > .fold__mark { transform: translateY(2px) rotate(-135deg); }
 
 /* Search box */
@@ -88,6 +88,11 @@ html[lang="en"] .vhead__title { font-family: var(--font); font-size: 1.8rem; fon
 .topic { --tab: var(--teal-deep); }
 .topic__head { display: flex; flex-direction: column; gap: var(--s2); margin-top: 22px; padding-top: var(--s4); }
 .topic__stamp { align-self: flex-end; margin-top: -6px; background: rgba(255, 255, 255, .7); }
+html[lang="ar"] .topic__stamp { font-size: 1.2rem; }
+
+/* "All sources (n)": shown beside the chips when several references share one authority. */
+.srcs__more { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border: 1px dashed var(--ink); border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: var(--t-xs); font-weight: 700; cursor: pointer; }
+.srcs__more:hover { background: var(--mist); }
 .topic__title { font-size: var(--t-xl); }
 .topic__simple { margin-top: var(--s2); font-size: var(--t-s); color: var(--tab); }
 .topic__summary { font-size: 1.05rem; }
@@ -229,7 +234,7 @@ html[lang="en"] .stop__age { font-family: var(--font); font-size: 1.1rem; font-w
   .jruler__age { font-size: var(--t-s); }
 }
 
-/* ───────────────────────── my next visit ───────────────────────── */
+/* ───────────────────────── the next-visit page ───────────────────────── */
 
 .visit__start { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); background: var(--sand); border-color: var(--sand-deep); }
 .vnotes__list { margin: 0; padding-inline-start: 1.2em; }

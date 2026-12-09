@@ -206,7 +206,8 @@ export async function createThree(container, { look, quality = "auto", reducedMo
     let x1 = -1;
     let y0 = 1;
     let y1 = -1;
-    for (const p of [[-1.02, 0, 0], [1.02, 0, 0], [0, 1.16, 0], [0, -1.24, 0.3], [0, 0, 1.1]]) {
+    // the outline of hair and face: side to side, the top of the hair, the chin
+    for (const p of [[-0.95, 0, 0], [0.95, 0, 0], [0, 1.15, 0], [0, -1.2, 0.3], [0, 0, 1.1]]) {
       corner.set(p[0], p[1], p[2]);
       ch.skull.localToWorld(corner).project(camera);
       x0 = Math.min(x0, corner.x);

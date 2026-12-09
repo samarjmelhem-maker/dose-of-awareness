@@ -4,6 +4,8 @@
 // groups that have topics. A question button goes to the conversation, where Dr Salma answers. A topic opens its page.
 // What it costs: nothing. Everything is read from the knowledge kept inside the app.
 
+import { chipsFor } from "./sources.js";
+
 const VACCINES = "vaccines";
 const MODULES = ["winter", "pregnancy", "children", "cancer", "after", "access"];
 const FIRST_SHOWN = 4;
@@ -151,7 +153,7 @@ export function mount(root, ctx) {
     const tip = el("article", { class: "tabcard tip", dataset: { tab: t("learn.tip"), card: card.id } },
       el("h2", { class: "tip__q", text: card.chip[lang] }),
       el("p", { class: "tip__a", text: card[lang] }),
-      ctx.sourceChips(card.sources),
+      chipsFor(ctx, card.sources),
       el("div", { class: "row" },
         el("button", { class: "btn btn--primary", type: "button", dataset: { act: "tip-ask" }, onClick: () => ctx.ask({ cardId: card.id }) }, ctx.icon ? ctx.icon("talk") : null, t("learn.tipAsk"))));
     tip.style.setProperty("--tab", "var(--amber-ink)");
@@ -201,12 +203,12 @@ export function mount(root, ctx) {
       panelBox.replaceChildren(
         el("h2", { class: "fpanel__title", text: current.title }),
         el("p", { class: "fpanel__blurb", text: t("learn.vaccinesBlurb") }),
-        vaccinesPanel());
+        ...vaccinesPanel());
     } else {
-      panelBox.replaceChildren(
+      panelBox.replaceChildren(...[
         el("h2", { class: "fpanel__title", text: current.title }),
         current.blurb ? el("p", { class: "fpanel__blurb", text: current.blurb }) : null,
-        el("div", { class: "topiclist" }, current.topics.map(topicLink)));
+        el("div", { class: "topiclist" }, current.topics.map(topicLink))].filter(Boolean));
     }
   }
 
@@ -254,7 +256,7 @@ export function mount(root, ctx) {
       el("label", { class: "vsearch__label", for: "learn-q", text: t("learn.searchLabel") }),
       el("div", { class: "vsearch__box" }, input, clearBtn));
 
-    browseBox.replaceChildren(tipCard(), tabsBox, panelBox);
+    browseBox.replaceChildren(...[tipCard(), tabsBox, panelBox].filter(Boolean));
     root.replaceChildren(el("section", { class: "vpage learn" },
       el("header", { class: "vhead" },
         el("h1", { class: "vhead__title", text: t("learn.title") }),

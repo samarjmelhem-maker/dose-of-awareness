@@ -58,13 +58,16 @@ export function buildCharacter(look, { quality = "high", faceSize = 0, lang = "a
   const pearlGeo = new THREE.SphereGeometry(0.04, 16, 12);
   for (const s of [-1, 1]) {
     const ear = new THREE.Mesh(earGeo, skin);
-    ear.position.set(s * 0.868, -0.2, -0.1);
+    ear.position.set(s * 0.824, -0.2, -0.1);
     ear.scale.x = s;
     ear.rotation.y = s * 0.28;
     skull.add(ear);
-    const pearl = new THREE.Mesh(pearlGeo, pearlMat);
-    pearl.position.set(s * 0.885, -0.4, -0.075);
-    skull.add(pearl);
+    // the pearl shows on the side where the hair is tucked behind the ear; the other is under the hair
+    if (s < 0) {
+      const pearl = new THREE.Mesh(pearlGeo, pearlMat);
+      pearl.position.set(s * 0.842, -0.4, -0.075);
+      skull.add(pearl);
+    }
   }
   upper.add(headPivot);
 
@@ -80,11 +83,11 @@ export function buildCharacter(look, { quality = "high", faceSize = 0, lang = "a
     hair: true,
     softSkin: true,
     double: true,
-    spec: 0.32,
+    spec: 0.24,
     gloss: 40,
     glow: mixHex(look.hairLight, "#ffd9b0", 0.35),
     rim: mixHex(look.hairLight, "#ffcf9e", 0.4),
-    rimAmt: 0.5,
+    rimAmt: 0.4,
     rimPow: 2.4,
     band: 0.44,
     soft: 0.26,

@@ -18,16 +18,16 @@ const HAIRLINE = [
   [-97, -0.02],
   [-86, 0.1],
   [-72, 0.2],
-  [-56, 0.52],
-  [-42, 0.76],
-  [-32, 0.84],
-  [-18, 0.83],
-  [0, 0.78],
-  [18, 0.71],
-  [34, 0.58],
-  [48, 0.4],
-  [60, 0.18],
-  [72, -0.08],
+  [-56, 0.5],
+  [-42, 0.72],
+  [-32, 0.8],
+  [-18, 0.78],
+  [0, 0.71],
+  [18, 0.62],
+  [34, 0.49],
+  [48, 0.33],
+  [60, 0.14],
+  [72, -0.1],
   [82, -0.45],
   [90, -0.86],
   [180, -0.86],
@@ -193,7 +193,9 @@ function wavy(base, o) {
 // viewer's right); on the other side the hair is tucked behind the ear.
 function lockList() {
   const mixDir = (a, b) => (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-  const L = (base, o, extra) => ({ ...wavy(base, o), ...extra });
+  // beside the head the locks keep close to the cheeks; lower down they spread as drawn
+  const near = (base) => base.map((p) => [p[0] * (1 - 0.05 * smooth(1.47, 1.56, p[1])), p[1], p[2], p[3], p[4]]);
+  const L = (base, o, extra) => ({ ...wavy(near(base), o), ...extra });
   return [
     // fuller side: the long lock in front of the shoulder, lying on the chest
     L(

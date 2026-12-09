@@ -11,8 +11,8 @@ import { ribbon, strand } from "./hair.js";
 
 let counter = 0;
 
-// The head (hair and face, without the long locks) on the 400 x 440 drawing.
-export const HEAD_BOX = { x: 122, y: 44, w: 156, h: 218 };
+// The head (from the top of the hair to the chin, without the long locks) on the 400 x 440 drawing.
+export const HEAD_BOX = { x: 122, y: 50, w: 156, h: 207 };
 export const VIEW = { w: 400, h: 440 };
 
 // Four nested groups that carry the movements of the head: pose (state),
@@ -44,18 +44,18 @@ export function buildFigure({ look, label }) {
   // ------------------------------------------------------------ paint servers
   const defs = S("defs");
   defs.appendChild(radial(id("bg"), 200, 170, 260, [[0, discIn], [0.55, discMid], [1, discOut]], true));
-  defs.appendChild(linear(id("sk"), 0, 0, 1, 0, [[0, K.skinLight], [0.45, K.skin], [1, mix(K.skin, K.skinShade, 0.45)]]));
-  defs.appendChild(linear(id("fk"), 141, 0, 259, 0, [[0, K.skinLight], [0.45, K.skin], [1, mix(K.skin, K.skinShade, 0.45)]], true));
-  defs.appendChild(linear(id("nk"), 0, 0, 1, 0, [[0, mix(K.skin, K.skinShade, 0.25)], [1, mix(K.skin, K.skinShade, 0.7)]]));
-  defs.appendChild(linear(id("ct"), 0, 0, 1, 0, [[0, K.coat], [1, K.coatShade]]));
+  defs.appendChild(linear(id("sk"), 1, 0, 0, 0, [[0, K.skinLight], [0.45, K.skin], [1, mix(K.skin, K.skinShade, 0.45)]]));
+  defs.appendChild(linear(id("fk"), 259, 0, 141, 0, [[0, K.skinLight], [0.45, K.skin], [1, mix(K.skin, K.skinShade, 0.45)]], true));
+  defs.appendChild(linear(id("nk"), 1, 0, 0, 0, [[0, mix(K.skin, K.skinShade, 0.25)], [1, mix(K.skin, K.skinShade, 0.7)]]));
+  defs.appendChild(linear(id("ct"), 1, 0, 0, 0, [[0, K.coat], [1, K.coatShade]]));
   defs.appendChild(linear(id("tp"), 0, 0, 0, 1, [[0, K.top], [1, K.topShade]]));
   defs.appendChild(linear(id("hr"), 150, 50, 230, 400, [[0, mix(K.hairMid, K.hair, 0.35)], [0.3, K.hairMid], [0.7, mix(K.hairMid, K.hair, 0.25)], [1, mix(K.hairMid, K.hairLight, 0.3)]], true));
   defs.appendChild(linear(id("hb"), 0, 0, 0, 1, [[0, K.hair], [1, mix(K.hair, K.pupil, 0.45)]]));
   defs.appendChild(radial(id("ir"), 0.5, 0.62, 0.6, [[0, K.irisLight], [0.6, K.iris], [1, mix(K.iris, K.pupil, 0.6)]]));
   defs.appendChild(radial(id("bl"), 0.5, 0.5, 0.5, [[0, K.blush, 0.5], [0.6, K.blush, 0.22], [1, K.blush, 0]]));
   defs.appendChild(radial(id("gl"), 0.5, 0.5, 0.5, [[0, K.skinLight, 0.7], [0.55, K.skinLight, 0.3], [1, K.skinLight, 0]]));
-  defs.appendChild(radial(id("pl"), 0.36, 0.32, 0.75, [[0, light], [0.5, K.pearl], [1, mix(K.pearl, K.skinShade, 0.35)]]));
-  defs.appendChild(radial(id("mt"), 0.38, 0.34, 0.75, [[0, light], [0.6, K.stethMetal], [1, mix(K.stethMetal, K.steth, 0.35)]]));
+  defs.appendChild(radial(id("pl"), 0.64, 0.32, 0.75, [[0, light], [0.5, K.pearl], [1, mix(K.pearl, K.skinShade, 0.35)]]));
+  defs.appendChild(radial(id("mt"), 0.62, 0.34, 0.75, [[0, light], [0.6, K.stethMetal], [1, mix(K.stethMetal, K.steth, 0.35)]]));
 
   // shapes used both as a clip and as a drawing
   const FACE = "M141 160C139 118 163 94 200 94C237 94 261 118 259 160C259 190 253 212 240 229C228 245 213 256 200 256C187 256 172 245 160 229C147 212 141 190 141 160Z";
@@ -72,8 +72,13 @@ export function buildFigure({ look, label }) {
 
   const all = G("s-all");
   svg.appendChild(S("circle", { cls: "s-disc", cx: 200, cy: 220, r: 200, fill: url("bg") }));
+  // The figure is drawn with the parting on the right of the drawing and is then turned over
+  // (left to right), so that the parting, the tucked ear, the long lock and the badge sit on
+  // the same sides as in her 3D form. Only the writing on the badge is turned back.
+  const flip = S("g", { cls: "s-flip", transform: "translate(400 0) scale(-1 1)" });
+  svg.appendChild(flip);
   // everything stays inside the circle, also while she comes in
-  svg.appendChild(S("g", { "clip-path": url("dc") }, all));
+  flip.appendChild(S("g", { "clip-path": url("dc") }, all));
   const breath = G("s-breath");
   all.appendChild(breath);
 
@@ -105,15 +110,15 @@ export function buildFigure({ look, label }) {
   body.appendChild(P("M160 308C172 332 228 332 240 308L232 372L210 440L190 440L168 372Z", url("tp")));
   body.appendChild(L("M162 311C174 333 226 333 238 311", mix(K.top, light, 0.32), 1.8, { opacity: 0.85 }));
   // front panels of the coat
-  body.appendChild(P("M162 296L170 372L190 440L40 440C44 372 86 330 150 306C154 304 158 300 162 296Z", K.coat));
-  body.appendChild(P("M238 296L230 372L210 440L360 440C356 372 314 330 250 306C246 304 242 300 238 296Z", mix(K.coat, K.coatShade, 0.6)));
+  body.appendChild(P("M162 296L170 372L190 440L40 440C44 372 86 330 150 306C154 304 158 300 162 296Z", mix(K.coat, K.coatShade, 0.6)));
+  body.appendChild(P("M238 296L230 372L210 440L360 440C356 372 314 330 250 306C246 304 242 300 238 296Z", K.coat));
   // soft folds at the arms
   body.appendChild(L("M98 350C106 374 108 404 104 440", K.coatLine, 2, { opacity: 0.55 }));
   body.appendChild(L("M302 350C294 374 292 404 296 440", K.coatLine, 2, { opacity: 0.55 }));
   // lapels: collar piece, notch, lapel point
   const LAPEL = "M162 296L142 330L153 337L135 353L170 372Z";
-  body.appendChild(P(LAPEL, lapel, { stroke: K.coatLine, "stroke-width": 2.4, "stroke-linejoin": "round" }));
-  body.appendChild(P(mirror(LAPEL), mix(lapel, coatDeep, 0.3), { stroke: K.coatLine, "stroke-width": 2.4, "stroke-linejoin": "round" }));
+  body.appendChild(P(LAPEL, mix(lapel, coatDeep, 0.3), { stroke: K.coatLine, "stroke-width": 2.4, "stroke-linejoin": "round" }));
+  body.appendChild(P(mirror(LAPEL), lapel, { stroke: K.coatLine, "stroke-width": 2.4, "stroke-linejoin": "round" }));
   body.appendChild(L("M170 372L190 440M230 372L210 440", K.coatLine, 2.4));
 
   // stethoscope: tube around the neck, ear pieces on one side, chest piece on the other
@@ -131,7 +136,7 @@ export function buildFigure({ look, label }) {
   body.appendChild(steth);
 
   // badge: her name and "AI"
-  const badge = G("s-badge");
+  const badge = S("g", { cls: "s-badge", transform: "translate(530 0) scale(-1 1)" });
   badge.appendChild(S("rect", { x: 262, y: 361, width: 5, height: 9, rx: 1.5, fill: K.stethMetal }));
   badge.appendChild(S("rect", { x: 238, y: 367, width: 54, height: 34, rx: 5, fill: K.badge }));
   const name = S("text", { cls: "s-badge-name", x: 265, y: 382.5, "text-anchor": "middle", direction: "rtl", "font-size": 11.5, "font-weight": 700, fill: K.badgeText });
@@ -158,9 +163,9 @@ export function buildFigure({ look, label }) {
 
   // her right side (left of the drawing): full waves in front of the shoulder
   const lockL = G("s-lock s-lock-l");
-  const L1 = { x0: 140, y0: 100, x1: 124, y1: 396, amp: 9, amp0: 1, waves: 2.3, phase: 2.6, w0: 9, w1: 23, taper: 0.26 };
-  const L2 = { x0: 150, y0: 190, x1: 150, y1: 374, amp: 7, amp0: 2, waves: 1.7, phase: 0.3, w0: 7, w1: 11, taper: 0.42 };
-  const L3 = { x0: 135, y0: 108, x1: 106, y1: 380, amp: 8, amp0: 1, waves: 2.2, phase: 2.4, w0: 5, w1: 8, taper: 0.45 };
+  const L1 = { x0: 140, y0: 100, x1: 122, y1: 392, amp: 13, amp0: 1, waves: 2.6, phase: 2.6, w0: 9, w1: 25, taper: 0.2 };
+  const L2 = { x0: 150, y0: 190, x1: 150, y1: 374, amp: 10, amp0: 2, waves: 2.1, phase: 0.3, w0: 7, w1: 12, taper: 0.36 };
+  const L3 = { x0: 135, y0: 108, x1: 103, y1: 378, amp: 12, amp0: 1, waves: 2.6, phase: 2.2, w0: 5, w1: 10, taper: 0.36 };
   lay(lockL, L2, hairDeep);
   lay(lockL, L3, hairWarm);
   lay(lockL, L1, url("hr"));
@@ -171,8 +176,8 @@ export function buildFigure({ look, label }) {
 
   // her left side: tucked behind the ear, slimmer waves ending on the shoulder
   const lockR = G("s-lock s-lock-r");
-  const R1 = { x0: 262, y0: 100, x1: 283, y1: 356, amp: 8, amp0: 1, waves: 2, phase: 1.2, w0: 8, w1: 16, taper: 0.3 };
-  const R2 = { x0: 259, y0: 190, x1: 265, y1: 332, amp: 5, amp0: 1, waves: 1.5, phase: 3.2, w0: 5, w1: 8, taper: 0.45 };
+  const R1 = { x0: 262, y0: 100, x1: 284, y1: 356, amp: 11, amp0: 1, waves: 2.4, phase: 1.2, w0: 8, w1: 17, taper: 0.24 };
+  const R2 = { x0: 259, y0: 190, x1: 266, y1: 334, amp: 8, amp0: 1, waves: 1.9, phase: 3.2, w0: 5, w1: 9, taper: 0.38 };
   lay(lockR, R2, hairDeep);
   lay(lockR, R1, url("hr"));
   shine(lockR, R1, 0.3, 0.25, 0.9, 2.8, 0.45);
@@ -293,7 +298,7 @@ export function buildFigure({ look, label }) {
 
   // ------------------------------------------------------------ hands
   const handsClip = S("g", { cls: "s-hands", "clip-path": url("dc") });
-  svg.appendChild(handsClip);
+  flip.appendChild(handsClip);
 
   const sleeve = (g) => {
     g.appendChild(P("M-28 170L-21.5 8Q0 0 21.5 8L28 170Z", url("ct"), { stroke: K.coatLine, "stroke-width": 2.2, "stroke-linejoin": "round" }));

@@ -79,21 +79,15 @@ async function open(browser, viewport, query = "", scale = 2) {
       f.advance(2.5);
     });
   });
+  // the drawn form blinks by itself; in the pictures her eyes stay open
+  await page.addStyleTag({ content: ".s-fig .s-lid { display: none !important; } .s-fig .s-lash { display: block !important; }" });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(250);
   return { context, page };
 }
 
-// Waits until the drawn form is not in the middle of a blink.
-async function eyesOpen(page) {
-  await page
-    .waitForFunction(() => window.__lab.flat().every((f) => f.el.getAttribute("data-lid") === "0" || f.el.style.visibility === "hidden"), null, { timeout: 3000 })
-    .catch(() => {});
-}
-
 async function shoot(page, name, { face = false } = {}) {
   const file = path.join(out, `final-${name}.png`);
-  await eyesOpen(page);
   const target = page.locator("#stages");
   if (face) {
     const stage = await page.locator(".lab-stage").first().boundingBox();
@@ -252,6 +246,9 @@ try {
         const a = window.__lab.avatars[0];
         const paused = a.form("3d").isPaused;
         await a.setMode("3d", { animate: false });
+        // back to the hand-driven clock for the pictures that follow
+        a.form("3d").pause();
+        a.form("3d").still(true);
         a.form("3d").advance(0.5);
         return { pausedWhileHidden: paused, mode: a.mode };
       });

@@ -1,9 +1,11 @@
-// Dr Salma: my next visit (#visit).
+// Dr Salma: the next-visit page (#visit).
 // What it does: gathers the questions asked in the conversation and the next steps Dr Salma gave, and adds the
 // checklist of what to bring, what to ask and what to do after the vaccine (taken from the knowledge inside the app).
 // The page can be copied; sharing and printing appear only where this browser allows them.
 // Everything stays on this device. The ticks are remembered here so the list can be prepared over several days.
 // What it costs: nothing.
+
+import { chipsFor } from "./sources.js";
 
 export function mount(root, ctx) {
   const { el, t, L, kb, store } = ctx;
@@ -100,7 +102,7 @@ export function mount(root, ctx) {
             });
             return el("li", null, el("label", { class: "vcheck__item", for: "vc-" + item.id }, box, el("span", { text: item[lang] || item.en || "" })));
           })),
-          ctx.sourceChips(sources));
+          chipsFor(ctx, sources));
       }),
       el("button", { class: "linkbtn linkbtn--quiet vcheck__reset", type: "button", dataset: { act: "reset-ticks" }, hidden: !done.size, onClick: () => { store.remove("visitChecks"); render(); } }, t("visit.resetTicks")));
   }

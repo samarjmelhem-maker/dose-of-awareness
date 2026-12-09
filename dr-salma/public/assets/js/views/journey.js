@@ -6,6 +6,8 @@
 // always shown. No age and no date of birth is kept.
 // What it costs: nothing.
 
+import { chipsFor } from "./sources.js";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 function svg(tag, attrs) {
@@ -101,7 +103,7 @@ export function mount(root, ctx) {
       } }, el("span", { text: (card.chip && card.chip[lang]) || card.title }), el("span", { class: "fold__mark", "aria-hidden": "true" })),
       el("div", { class: "qa__a", id: pid, role: "region", "aria-labelledby": pid + "-b", hidden: !isOpen },
         el("p", { text: card[lang] || card.en || "" }),
-        ctx.sourceChips(card.sources),
+        chipsFor(ctx, card.sources),
         el("button", { class: "linkbtn", type: "button", dataset: { act: "ask-card" }, onClick: () => ctx.ask({ cardId: card.id }) }, ctx.icon ? ctx.icon("talk") : null, t("journey.askThis"))));
   }
 
@@ -124,7 +126,7 @@ export function mount(root, ctx) {
     return [
       draft(visit.arDraft),
       el("p", { class: "stop__text", text }),
-      ctx.sourceChips(visit.sources),
+      chipsFor(ctx, visit.sources),
       el("button", { class: "btn btn--primary", type: "button", dataset: { act: "explain" }, onClick: () => ctx.explain({ title: L(visit.age), text, sources: visit.sources }) },
         ctx.icon ? ctx.icon("talk") : null, t("journey.explain")),
       related.length ? el("p", { class: "label", text: t("journey.related") }) : null,
@@ -154,7 +156,7 @@ export function mount(root, ctx) {
       el("div", { class: "qa__a", id: pid, role: "region", "aria-labelledby": pid + "-b", hidden: !isOpen },
         draft(v.arDraft),
         el("p", { text: (v.text && v.text[lang]) || "" }),
-        ctx.sourceChips(v.sources)));
+        chipsFor(ctx, v.sources)));
   }
 
   function childTrack() {
@@ -171,12 +173,12 @@ export function mount(root, ctx) {
     return [
       el("h2", { class: "journey__h", text: t("journey.childTitle") }),
       country === "OTHER" ? el("p", { class: "note", dataset: { note: "other-country" }, text: t("journey.otherCountry") }) : null,
+      ruler,
       caution ? el("div", { class: "note caution-dated", dataset: { note: "dated" } },
         el("p", { class: "caution-dated__title", text: t("journey.cautionTitle") }),
         draft(caution.arDraft),
         el("p", { text: caution[lang] || caution.en || "" }),
-        ctx.sourceChips(caution.sources)) : null,
-      ruler,
+        chipsFor(ctx, caution.sources)) : null,
       el("ol", { class: "stops" }, visits.map((visit) => stopItem({ id: visit.id, label: L(visit.age), isOpen: chosen === visit.id, body: () => visitBody(visit) }))),
       vaccines.length ? el("section", { class: "vaccines" },
         el("h2", { class: "journey__h", text: t("journey.vaccinesTitle") }),

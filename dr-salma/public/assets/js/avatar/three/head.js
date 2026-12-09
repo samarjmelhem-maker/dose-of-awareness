@@ -42,21 +42,21 @@ function relief(x, y) {
 export function skullPoint(ux, uy, uz, features = true) {
   // below the eyes the outline is fuller than a ball: a soft oval that keeps its cheeks
   const side = Math.hypot(ux, uz) || 1e-6;
-  const full = Math.pow(side, -0.22 * smooth(0.0, -0.45, uy));
-  let x = ux * 0.86 * full;
+  const full = Math.pow(side, -0.17 * smooth(0.0, -0.45, uy));
+  let x = ux * 0.815 * full;
   let y = uy;
   let z = uz * (uz > 0 ? 0.94 : 1.03);
   const low = smooth(0.02, -1.0, uy);
   const front = smooth(-0.25, 0.55, uz);
   // the lower half of the face comes forward and down to a soft chin
-  y -= 0.15 * low * low * front;
+  y -= 0.18 * low * low * front;
   z += 0.27 * Math.pow(low, 1.5) * front;
   // jaw taper: a soft oval, narrower toward the chin
-  x *= 1 - 0.4 * smooth(-0.55, -1.0, uy) * smooth(-0.7, 0.15, uz);
+  x *= 1 - 0.42 * smooth(-0.5, -1.0, uy) * smooth(-0.7, 0.15, uz);
   // gentle cheekbone width and a slightly narrower temple
   x *= 1 + 0.04 * gauss(0, uy + 0.3, 1, 0.22) * front - 0.03 * gauss(0, uy - 0.35, 1, 0.25) * front;
   // full cheeks and a rounded chin
-  x *= 1 + 0.07 * gauss(0, uy + 0.55, 1, 0.18) * front + 0.1 * smooth(-0.75, -0.96, uy) * front;
+  x *= 1 + 0.055 * gauss(0, uy + 0.55, 1, 0.18) * front + 0.07 * smooth(-0.75, -0.96, uy) * front;
   // behind the jaw the head is narrower, so that the outline of the face stays clean
   x *= 1 - 0.14 * smooth(0.1, -0.35, uz) * smooth(0.0, -0.6, uy);
   // the back of the skull is a touch fuller, the nape tucks in toward the neck

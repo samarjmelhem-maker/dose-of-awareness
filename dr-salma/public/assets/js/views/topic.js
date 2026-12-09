@@ -5,6 +5,8 @@
 // only where a point of this topic is listed, so it adds no new fact.
 // What it costs: nothing.
 
+import { chipsFor } from "./sources.js";
+
 const CAUTION_KEYS = ["urgent", "doctor"];
 // Sections whose points are plainly not a reason to seek care; only these are used as the "no" lines of the check.
 const CALM_KEYS = ["prevent", "care", "what", "spread", "vaccine", "feeding", "planning"];
@@ -158,7 +160,7 @@ export function mount(root, ctx) {
       teachBack(topic),
       el("section", { class: "topic__sources", "aria-labelledby": "topic-src-h" },
         el("h2", { id: "topic-src-h", text: t("topic.sources") }),
-        ctx.sourceChips(allSources),
+        chipsFor(ctx, allSources),
         el("p", { class: "label", text: [gathered ? t("topic.gathered", { d: gathered }) : "", isPending ? t("topic.pendingNote") : ""].filter(Boolean).join(" ") })),
       el("div", { class: "row topic__foot" },
         el("button", { class: "btn btn--primary", type: "button", dataset: { act: "ask-topic-2" }, onClick: () => ctx.ask({ topicId: topic.id }) }, ctx.icon ? ctx.icon("talk") : null, t("topic.ask")),

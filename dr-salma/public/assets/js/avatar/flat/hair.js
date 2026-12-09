@@ -20,7 +20,7 @@ function half(o, t) {
   const taper = o.taper === undefined ? 0.3 : o.taper;
   if (taper <= 0 || t < 1 - taper) return w;
   const k = (1 - t) / taper;
-  return w * Math.pow(Math.max(0, k), 0.6);
+  return w * Math.pow(Math.max(0, k), 0.48);
 }
 
 const f = (n) => String(Math.round(n * 10) / 10);

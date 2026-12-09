@@ -6,6 +6,33 @@
 
 const ORDER = ["JO", "GLOBAL", "US", "UK", "OTHER"];
 
+// A tidy row of source chips for the other screens: one chip for each authority instead of one for each reference,
+// so the same name is not repeated. When references were folded together, a small button says how many there are,
+// and any chip in the row opens the full list.
+export function chipsFor(ctx, ids) {
+  const all = Array.from(new Set((ids || []).filter(Boolean)));
+  const seen = new Set();
+  const first = [];
+  for (const id of all) {
+    const s = (ctx.kb && ctx.kb.sources && ctx.kb.sources[id]) || (ctx.health && ctx.health.sources && ctx.health.sources[id]) || null;
+    const key = s ? (s.jurisdiction || "") + "|" + ((s.authority && (s.authority.en || s.authority.ar)) || s.publisher || s.site || id) : id;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    first.push(id);
+  }
+  const row = ctx.sourceChips(first);
+  row.dataset.all = all.join(" ");
+  if (first.length < all.length && row.querySelector(".src")) {
+    row.appendChild(ctx.el("button", { class: "srcs__more", type: "button", text: ctx.t("sources.more", { n: all.length }) }));
+    row.addEventListener("click", (event) => {
+      if (!event.target.closest("button")) return;
+      event.stopPropagation();
+      ctx.openSources(all);
+    }, true);
+  }
+  return row;
+}
+
 function fold(text) {
   return String(text || "").toLowerCase()
     .replace(/[ً-ْـ]/g, "")

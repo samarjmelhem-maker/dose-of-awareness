@@ -129,7 +129,8 @@ export function createFlat(container, opts = {}) {
 
   // ------------------------------------------------------------ eyes
   function showGaze() {
-    let x = look2.x * 4.4 + drift.x;
+    // the drawing is turned over (see figure.js), so left and right are swapped inside it
+    let x = -look2.x * 4.4 + drift.x;
     let y = look2.y * 3 + drift.y;
     if (state === "thinking") {
       x += 4.2;
@@ -137,7 +138,7 @@ export function createFlat(container, opts = {}) {
     }
     setVar("--s-gx", clamp(x, -5.4, 5.4).toFixed(2));
     setVar("--s-gy", clamp(y, -4, 3.2).toFixed(2));
-    setVar("--s-lx", reduced ? 0 : look2.x.toFixed(2));
+    setVar("--s-lx", reduced ? 0 : (-look2.x).toFixed(2));
   }
   function lookAt(x, y) {
     look2.x = clamp(+x || 0, -1, 1);

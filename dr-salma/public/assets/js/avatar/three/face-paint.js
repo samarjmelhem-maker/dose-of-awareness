@@ -10,9 +10,9 @@ export const FACE = {
   x1: 0.9,
   y0: -1.2,
   y1: 0.96,
-  eyeX: 0.392,
+  eyeX: 0.37,
   eyeY: -0.125,
-  eyeW: 0.5,
+  eyeW: 0.48,
   noseY: -0.475,
   mouthY: -0.752,
 };
@@ -51,16 +51,16 @@ export const MOUTH_KEYS = ["hw", "cy", "pkx", "upk", "udip", "ui", "li", "lo", "
 const M = (o) => MOUTH_KEYS.map((k) => o[k] || 0);
 
 export const MOUTH_SHAPES = {
-  rest: M({ hw: 0.256, cy: 0.014, pkx: 0.068, upk: 0.074, udip: 0.054, ui: 0, li: 0, lo: -0.104, full: 1 }),
-  mbp: M({ hw: 0.25, cy: 0.008, pkx: 0.066, upk: 0.064, udip: 0.048, ui: -0.002, li: -0.002, lo: -0.09, full: 0.8 }),
-  fv: M({ hw: 0.23, cy: 0.006, pkx: 0.066, upk: 0.08, udip: 0.061, ui: 0.032, li: 0.008, lo: -0.086, tT: 1, jaw: 0.1, full: 0.8 }),
-  aa: M({ hw: 0.222, cy: -0.004, pkx: 0.066, upk: 0.088, udip: 0.07, ui: 0.034, li: -0.132, lo: -0.238, tT: 0.75, tB: 0.2, tng: 0.85, jaw: 1, full: 1 }),
-  e: M({ hw: 0.246, cy: 0.006, pkx: 0.068, upk: 0.08, udip: 0.062, ui: 0.03, li: -0.072, lo: -0.178, tT: 0.9, tB: 0.3, tng: 0.5, jaw: 0.55, full: 1 }),
-  ee: M({ hw: 0.288, cy: 0.022, pkx: 0.072, upk: 0.07, udip: 0.054, ui: 0.03, li: -0.04, lo: -0.134, tT: 1, tB: 0.85, tng: 0.1, jaw: 0.25, full: 0.9 }),
-  oo: M({ hw: 0.148, cy: 0.0, pkx: 0.056, upk: 0.092, udip: 0.076, ui: 0.038, li: -0.094, lo: -0.204, tT: 0.12, tng: 0.35, jaw: 0.65, full: 1.15 }),
-  uw: M({ hw: 0.116, cy: 0.0, pkx: 0.05, upk: 0.09, udip: 0.075, ui: 0.02, li: -0.028, lo: -0.138, jaw: 0.3, full: 1.25 }),
-  l: M({ hw: 0.232, cy: 0.008, pkx: 0.068, upk: 0.08, udip: 0.062, ui: 0.032, li: -0.084, lo: -0.186, tT: 0.9, tng: 1, tngY: 0.8, jaw: 0.5, full: 1 }),
-  s: M({ hw: 0.264, cy: 0.014, pkx: 0.07, upk: 0.072, udip: 0.055, ui: 0.03, li: -0.032, lo: -0.126, tT: 1, tB: 1, jaw: 0.15, full: 0.9 }),
+  rest: M({ hw: 0.225, cy: 0.014, pkx: 0.064, upk: 0.083, udip: 0.061, ui: 0, li: 0, lo: -0.119, full: 1 }),
+  mbp: M({ hw: 0.22, cy: 0.008, pkx: 0.063, upk: 0.07, udip: 0.052, ui: -0.002, li: -0.002, lo: -0.1, full: 0.8 }),
+  fv: M({ hw: 0.202, cy: 0.006, pkx: 0.066, upk: 0.08, udip: 0.061, ui: 0.032, li: 0.008, lo: -0.086, tT: 1, jaw: 0.1, full: 0.8 }),
+  aa: M({ hw: 0.195, cy: -0.004, pkx: 0.066, upk: 0.088, udip: 0.07, ui: 0.034, li: -0.132, lo: -0.238, tT: 0.75, tB: 0.2, tng: 0.85, jaw: 1, full: 1 }),
+  e: M({ hw: 0.216, cy: 0.006, pkx: 0.068, upk: 0.08, udip: 0.062, ui: 0.03, li: -0.072, lo: -0.178, tT: 0.9, tB: 0.3, tng: 0.5, jaw: 0.55, full: 1 }),
+  ee: M({ hw: 0.253, cy: 0.022, pkx: 0.072, upk: 0.07, udip: 0.054, ui: 0.03, li: -0.04, lo: -0.134, tT: 1, tB: 0.85, tng: 0.1, jaw: 0.25, full: 0.9 }),
+  oo: M({ hw: 0.13, cy: 0.0, pkx: 0.056, upk: 0.092, udip: 0.076, ui: 0.038, li: -0.094, lo: -0.204, tT: 0.12, tng: 0.35, jaw: 0.65, full: 1.15 }),
+  uw: M({ hw: 0.102, cy: 0.0, pkx: 0.05, upk: 0.09, udip: 0.075, ui: 0.02, li: -0.028, lo: -0.138, jaw: 0.3, full: 1.25 }),
+  l: M({ hw: 0.204, cy: 0.008, pkx: 0.068, upk: 0.08, udip: 0.062, ui: 0.032, li: -0.084, lo: -0.186, tT: 0.9, tng: 1, tngY: 0.8, jaw: 0.5, full: 1 }),
+  s: M({ hw: 0.232, cy: 0.014, pkx: 0.07, upk: 0.072, udip: 0.055, ui: 0.03, li: -0.032, lo: -0.126, tT: 1, tB: 1, jaw: 0.15, full: 0.9 }),
 };
 export const MOUTH_NAMES = Object.keys(MOUTH_SHAPES);
 const IDX = Object.fromEntries(MOUTH_KEYS.map((k, i) => [k, i]));
@@ -85,7 +85,7 @@ export function blendMouth(weights, expr, out) {
     for (let i = 0; i < n; i++) res[i] += V[i] * w;
   }
   const open = clamp((res[IDX.ui] - res[IDX.li]) / 0.12);
-  const round = clamp((0.25 - res[IDX.hw]) / 0.1);
+  const round = clamp((0.22 - res[IDX.hw]) / 0.09);
   const smile = (expr.smile || 0) * (1 - 0.45 * open) * (1 - 0.8 * round);
   const grin = (expr.grin || 0) * (1 - round);
   const serious = expr.serious || 0;
@@ -483,10 +483,10 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     const raise = (side < 0 ? st.browL : st.browR) || 0;
     const inner = st.browInner || 0;
     const by = eyeY + 0.262 + raise * 0.055;
-    const P0 = [side * 0.18, by - 0.012 + inner * 0.055];
-    const C1 = [side * 0.31, by + 0.044 + inner * 0.024 + raise * 0.01];
-    const C2 = [side * 0.56, by + 0.086 + raise * 0.016];
-    const P3 = [side * 0.725, by + 0.004 - inner * 0.014];
+    const P0 = [side * 0.162, by - 0.016 + inner * 0.055];
+    const C1 = [side * 0.3, by + 0.056 + inner * 0.024 + raise * 0.01];
+    const C2 = [side * 0.54, by + 0.114 + raise * 0.016];
+    const P3 = [side * 0.69, by + 0.012 - inner * 0.014];
     const N = 18;
     const topPts = [];
     const botPts = [];
@@ -496,14 +496,14 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       const tg = bezTan(P0, C1, C2, P3, t);
       const nx = -tg[1] * side;
       const ny = tg[0] * side;
-      const body = lerp(0.066, 0.046, t) * (1 - Math.pow(clamp((t - 0.52) / 0.48), 1.5) * 0.9);
+      const body = lerp(0.078, 0.054, t) * (1 - Math.pow(clamp((t - 0.52) / 0.48), 1.5) * 0.9);
       const start = 0.55 + 0.45 * Math.sin(clamp(t / 0.16) * Math.PI * 0.5);
       const th = body * start;
       topPts.push([p[0] + nx * th * 0.5, p[1] + ny * th * 0.5]);
       botPts.push([p[0] - nx * th * 0.5, p[1] - ny * th * 0.5]);
     }
     ctx.save();
-    ctx.fillStyle = rgba(mixHex(pal.brow, pal.hairLight, 0.12), 0.84);
+    ctx.fillStyle = rgba(mixHex(pal.brow, pal.hairLight, 0.1), 0.92);
     ctx.shadowColor = rgba(pal.brow, 0.55);
     ctx.shadowBlur = 0.016 * k;
     ctx.beginPath();
@@ -629,8 +629,8 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     ctx.shadowColor = rgba(pal.lip, 0.55);
     ctx.shadowBlur = 0.008 * k;
     const ug = ctx.createLinearGradient(0, oy + upk, 0, oy + ui - 0.01);
-    ug.addColorStop(0, mixHex(pal.lip, pal.lipLight, 0.25));
-    ug.addColorStop(0.55, pal.lip);
+    ug.addColorStop(0, mixHex(pal.lip, pal.lipDark, 0.15));
+    ug.addColorStop(0.55, mixHex(pal.lip, pal.lipDark, 0.4));
     ug.addColorStop(1, pal.lipDark);
     ctx.fillStyle = ug;
     ctx.beginPath();
@@ -641,7 +641,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     // lower lip
     const lg = ctx.createLinearGradient(0, oy + li, 0, oy + lo);
     lg.addColorStop(0, mixHex(pal.lipDark, pal.lip, 0.4));
-    lg.addColorStop(0.35, mixHex(pal.lip, pal.lipLight, 0.45));
+    lg.addColorStop(0.35, mixHex(pal.lip, pal.lipLight, 0.18));
     lg.addColorStop(1, pal.lip);
     ctx.fillStyle = lg;
     ctx.beginPath();
@@ -653,7 +653,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
 
     // highlights: lower lip sheen and the ridge of the cupid's bow
     const lh = Math.abs(lo - li);
-    blob(ctx, -0.012, oy + li - lh * 0.4, hw * 0.4 * full, lh * 0.22, "#fff0ee", 0.5);
+    blob(ctx, -0.012, oy + li - lh * 0.4, hw * 0.4 * full, lh * 0.22, "#fff0ee", 0.34);
     blob(ctx, hw * 0.4, oy + li - lh * 0.46, hw * 0.12, lh * 0.1, "#fff0ee", 0.22);
     blob(ctx, -m[IDX.pkx] * 0.9, oy + upk - 0.02, 0.03, 0.012, "#fff0ee", 0.2, 0.3);
     blob(ctx, 0, oy + m[IDX.udip] + 0.014, 0.05, 0.012, "#fff6ec", 0.34);

@@ -45,6 +45,17 @@ function check(name, ok, detail) {
   console.log("  FAIL " + name + (detail ? "  [" + detail + "]" : ""));
 }
 const want = (view) => !only || only === view;
+// One screen's checks. A step that cannot run is reported as a failure and the other screens are still checked.
+const open = new Set();
+async function part(view, run) {
+  if (view && !want(view)) return;
+  try {
+    await run();
+  } catch (error) {
+    check((view || "in the app") + ": the checks ran to the end", false, String(error && error.message).split("\n")[0]);
+  }
+  for (const context of Array.from(open)) { open.delete(context); await context.close().catch(() => {}); }
+}
 
 /* ───────────── the bare page and its toolbox (test only; served from memory, never written under public/) ───────────── */
 
@@ -302,6 +313,8 @@ const lowest = { ratio: 99, where: "" };
 
 async function newPage(width, height, query) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, permissions: ["clipboard-read", "clipboard-write"] });
+  open.add(context);
+  context.setDefaultTimeout(8000);
   const page = await context.newPage();
   const errors = [];
   page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
@@ -336,12 +349,17 @@ async function quality(page, label) {
   const worst = await page.evaluate(contrast);
   check(label + ": text contrast is at least 4.5:1", worst.ratio >= 4.5, worst.ratio + " at " + worst.where);
   if (worst.ratio < lowest.ratio) { lowest.ratio = worst.ratio; lowest.where = label + " " + worst.where; }
+  const twice = await page.evaluate(() => Array.from(document.querySelectorAll(".srcs[data-all]")).filter((row) => {
+    const names = Array.from(row.querySelectorAll(".src")).map((n) => n.textContent);
+    return new Set(names).size !== names.length;
+  }).length);
+  check(label + ": no row of source chips repeats an authority", twice === 0, String(twice));
 }
 const calls = (page, kind) => page.evaluate((k) => window.__calls.filter((c) => c[0] === k).map((c) => c.slice(1)), kind);
 const clearCalls = (page) => page.evaluate(() => { window.__calls.length = 0; });
 
 /* ───── library ───── */
-if (want("learn")) {
+await part("learn", async () => {
   for (const lang of LANGS) {
     const { page, context, errors } = await newPage(390, 844, "?date=2026-12-09");
     const label = "library (" + lang + ")";
@@ -440,10 +458,10 @@ if (want("learn")) {
     await shot(b.page, "learn-ar-320");
     await b.context.close();
   }
-}
+});
 
 /* ───── a topic ───── */
-if (want("topic")) {
+await part("topic", async () => {
   const topic = fixture.topics.find((item) => item.id === TOPIC);
   for (const lang of LANGS) {
     const { page, context, errors } = await newPage(390, 844, "");
@@ -497,7 +515,8 @@ if (want("topic")) {
     check(label + ": the check shows the source of each line", (await page.locator(".check__item .src").count()) >= lines.length);
     await shot(page, "topic-" + lang + "-390-check");
     await widths(page, label + ", check answered");
-    check(label + ": lists the topic's sources", (await page.locator(".topic__sources .src").count()) === topic.sources.length);
+    const listed = await page.evaluate(() => { const row = document.querySelector(".topic__sources .srcs"); return { all: row.dataset.all.split(" "), chips: row.querySelectorAll(".src").length }; });
+    check(label + ": lists the topic's sources", listed.all.slice().sort().join() === topic.sources.map((x) => x.id || x).sort().join() && listed.chips >= 1 && listed.chips <= topic.sources.length, JSON.stringify(listed));
     check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
     await context.close();
   }
@@ -517,10 +536,10 @@ if (want("topic")) {
     check("topic variants: no errors", a.errors.length === 0, a.errors.join(" | "));
     await a.context.close();
   }
-}
+});
 
 /* ───── rumour or fact ───── */
-if (want("myths")) {
+await part("myths", async () => {
   for (const lang of LANGS) {
     const { page, context, errors } = await newPage(390, 844, "");
     const label = "rumours (" + lang + ")";
@@ -596,10 +615,10 @@ if (want("myths")) {
     await shot(a.page, "myths-ar-320-answered");
     await a.context.close();
   }
-}
+});
 
 /* ───── journey ───── */
-if (want("journey")) {
+await part("journey", async () => {
   for (const lang of LANGS) {
     const { page, context, errors } = await newPage(390, 844, "");
     const label = "journey (" + lang + ")";
@@ -623,7 +642,7 @@ if (want("journey")) {
       pressed: Array.from(document.querySelectorAll('.jruler__age[aria-pressed="true"]')).map((n) => n.dataset.age),
       dot: Array.from(document.querySelectorAll('.jchart__dot[data-on="true"]')).map((n) => n.dataset.id),
       text: document.querySelector('.stop[data-on="true"] .stop__text') && document.querySelector('.stop[data-on="true"] .stop__text').textContent,
-      srcs: Array.from(document.querySelectorAll('.stop[data-on="true"] .srcs')).length && Array.from(document.querySelectorAll('.stop[data-on="true"] .stop__panel > .srcs .src')).map((n) => n.dataset.id),
+      srcs: (() => { const row = document.querySelector('.stop[data-on="true"] .stop__panel > .srcs'); return row && row.querySelector(".src") ? row.dataset.all.split(" ") : null; })(),
       draft: !!document.querySelector('.stop[data-on="true"] .draft'),
       inView: (() => { const r = document.querySelector('.stop[data-on="true"]').getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight; })()
     }));
@@ -689,10 +708,10 @@ if (want("journey")) {
     await shot(a.page, "journey-ar-1280");
     await a.context.close();
   }
-}
+});
 
-/* ───── my next visit ───── */
-if (want("visit")) {
+/* ───── the next-visit page ───── */
+await part("visit", async () => {
   const items = kb.visit.groups.flatMap((group) => group.items);
   for (const lang of LANGS) {
     const { page, context, errors } = await newPage(390, 844, "");
@@ -702,6 +721,8 @@ if (want("visit")) {
     const shown = await page.evaluate(() => Array.from(document.querySelectorAll(".vcheck__item span")).map((n) => n.textContent));
     check(label + ": the checklist is word for word", shown.length === items.length && items.every((item, i) => shown[i] === item[lang]), shown.length + " of " + items.length);
     check(label + ": each checklist group shows its sources", (await page.evaluate(() => Array.from(document.querySelectorAll(".vcheck__group")).every((n) => n.querySelectorAll(".src").length > 0))));
+    const folded = await page.evaluate(() => { const more = document.querySelector(".vcheck .srcs__more"); if (!more) return null; window.__calls.length = 0; const row = more.closest(".srcs"); row.querySelector(".src").click(); more.click(); return { all: row.dataset.all.split(" "), text: more.textContent, calls: window.__calls.filter((c) => c[0] === "openSources").map((c) => c[1].join(" ")) }; });
+    check(label + ": where references share an authority, any chip opens the full list", !folded || (folded.calls.length === 2 && folded.calls.every((c) => c === folded.all.join(" ")) && folded.text.includes(String(folded.all.length))), JSON.stringify(folded));
     check(label + ": the Arabic checklist carries the first-translation label", ((await page.locator(".vcheck > .pill--pending").count()) === 1) === (lang === "ar"));
     check(label + ": no share or print button where the browser offers none", (await page.locator('[data-act="share"]').count()) === 0);
     await quality(page, label + ", empty");
@@ -757,10 +778,10 @@ if (want("visit")) {
     check("visit with three action buttons at 320 px: no sideways scroll", bad.length === 0, bad.join(" | "));
     await a.context.close();
   }
-}
+});
 
 /* ───── sources ───── */
-if (want("sources")) {
+await part("sources", async () => {
   const total = Object.keys(kb.sources).length + Object.keys(fixture.sources).length;
   for (const lang of LANGS) {
     const { page, context, errors } = await newPage(390, 844, "");
@@ -818,10 +839,10 @@ if (want("sources")) {
     check("sources: the maternal warning-signs source is in the register when the frame knows it", (await a.page.locator('.reg__item[data-id="H-CDC-HEARHER"]').count()) === 1);
     await a.context.close();
   }
-}
+});
 
 /* ───── about ───── */
-if (want("about")) {
+await part("about", async () => {
   const { config } = await import(pathToFileURL(path.join(pub, "assets", "js", "config.js")).href);
   for (const lang of LANGS) {
     const { page, context, errors } = await newPage(390, 844, "");
@@ -857,10 +878,10 @@ if (want("about")) {
     await shot(a.page, "about-ar-320");
     await a.context.close();
   }
-}
+});
 
 /* ───── the same screens inside the real app ───── */
-if (!only && fs.existsSync(path.join(pub, "index.html")) && fs.existsSync(path.join(pub, "assets", "js", "app.js"))) {
+if (!only && fs.existsSync(path.join(pub, "index.html")) && fs.existsSync(path.join(pub, "assets", "js", "app.js"))) await part("", async () => {
   for (const lang of LANGS) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
     const page = await context.newPage();
@@ -913,7 +934,7 @@ if (!only && fs.existsSync(path.join(pub, "index.html")) && fs.existsSync(path.j
     }
     await context.close();
   }
-}
+});
 
 await browser.close();
 await server.close();
