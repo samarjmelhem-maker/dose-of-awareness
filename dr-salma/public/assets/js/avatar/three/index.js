@@ -1,7 +1,8 @@
-// The 3D form of Dr Salma. One transparent canvas that fills its container; the character is
-// built in code (no model file is needed) and drawn with soft stylised shading.
+// The 3D form of a character (Dr Salma or Dr Omar). One transparent canvas that fills its
+// container; the character is built in code (no model file is needed) and drawn with soft
+// stylised shading.
 //
-//   const form = await createThree(container, { look, quality, reducedMotion, lang, onFrame });
+//   const form = await createThree(container, { character, look, quality, reducedMotion, lang, onFrame });
 //
 // The promise rejects when 3D drawing is not available, so that the drawn 2D form can be used.
 // She is put together in short turns (a few milliseconds each), so that the page stays

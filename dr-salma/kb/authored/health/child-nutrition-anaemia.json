@@ -1,0 +1,605 @@
+{
+  "id": "child-nutrition-anaemia",
+  "group": "children",
+  "title": {
+    "en": "Healthy eating for young children and iron-deficiency anaemia",
+    "ar": "الأكل الصحي للأطفال الصغار وفقر الدم الناتج عن نقص الحديد"
+  },
+  "summary": {
+    "en": "Young children do best on varied foods, with iron-rich foods such as meat, chicken, eggs, beans and lentils. Sugary drinks harm the teeth, and too much milk leaves little room for iron. Vitamins and iron are given only as a doctor, pharmacist or health centre advises, and only a blood test can show anaemia.",
+    "ar": "يحتاج الطفل الصغير إلى أكل متنوّع فيه أطعمة غنية بالحديد، مثل اللحم والدجاج والبيض والفاصوليا والعدس. المشروبات السكّرية تضرّ الأسنان، وكثرة الحليب لا تترك مكاناً كافياً للحديد. أما الفيتامينات والحديد فتُعطى فقط بحسب ما ينصح به الطبيب أو الصيدلاني أو المركز الصحي، وتحليل الدم وحده يكشف فقر الدم."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "Which foods give a young child iron?",
+        "ar": "ما الأطعمة التي تعطي الطفل الحديد؟"
+      },
+      "points": [
+        {
+          "en": "UNICEF says that from 6 months of age, children benefit especially from foods of animal origin. It stresses a varied range of iron-rich foods, without added salt, sugar or fat.",
+          "ar": "تقول منظمة اليونيسف (UNICEF) إن الأطفال يستفيدون بشكل خاص من الأطعمة الحيوانية المصدر بدءاً من عمر 6 أشهر. وتؤكد أهمية التنويع في الأطعمة الغنية بالحديد، من غير إضافة ملح أو سكر أو دهون.",
+          "src": [
+            "H-UNICEF-SOWC-2019"
+          ]
+        },
+        {
+          "en": "In the United States, the CDC explains that the body takes up iron more easily from animal foods, such as red meat, chicken and other poultry, seafood and eggs.",
+          "ar": "في الولايات المتحدة، توضّح المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC) أن الجسم يمتصّ الحديد بسهولة أكبر من الأطعمة الحيوانية، مثل اللحم الأحمر والدجاج وغيره من الطيور، والمأكولات البحرية والبيض.",
+          "src": [
+            "H-CDC-IRON-INFANT-TODDLER"
+          ]
+        },
+        {
+          "en": "Plant foods also give iron, though the body absorbs it less easily. The CDC lists beans, lentils, tofu, dark green leafy vegetables and infant cereals with added iron.",
+          "ar": "والأطعمة النباتية تعطي الحديد أيضاً، لكن الجسم يمتصّه منها بسهولة أقل. ومن أمثلتها عند CDC: الفاصوليا والعدس والتوفو والخضار الورقية الداكنة، وحبوب الأطفال المدعّمة بالحديد، أي التي أُضيف إليها الحديد.",
+          "src": [
+            "H-CDC-IRON-INFANT-TODDLER"
+          ]
+        },
+        {
+          "en": "Vitamin C helps the body take in iron from plant foods. The CDC suggests serving them with foods such as citrus fruits, tomatoes, berries, broccoli, cabbage or sweet potatoes.",
+          "ar": "فيتامين C (فيتامين سي) يساعد الجسم على امتصاص الحديد من الأطعمة النباتية. لذلك تقترح CDC تقديمها مع أطعمة مثل الحمضيات والبندورة والتوت والبروكلي والملفوف والبطاطا الحلوة.",
+          "src": [
+            "H-CDC-IRON-INFANT-TODDLER"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "feeding",
+      "title": {
+        "en": "Milk and drinks: how much is right?",
+        "ar": "الحليب والمشروبات: ما الكمية المناسبة؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS says whole cows' milk can be a main drink from the age of one. Skimmed or 1% fat milk is not advised as a main drink before age five.",
+          "ar": "في المملكة المتحدة، تقول هيئة الخدمات الصحية البريطانية (NHS) إن حليب البقر كامل الدسم يمكن أن يكون المشروب الأساسي للطفل من عمر سنة. أما الحليب الخالي الدسم أو الذي فيه 1% دسم فلا يُنصح به مشروباً أساسياً قبل عمر 5 سنوات.",
+          "src": [
+            "H-NHS-DRINKS-CUPS-BABIES"
+          ]
+        },
+        {
+          "en": "NHS guidance suggests at least 350 millilitres (12 ounces) of milk a day for a young child, or two servings of foods made from milk, such as yoghurt or cheese.",
+          "ar": "وتقترح إرشادات NHS أن يأخذ الطفل الصغير 350 ميليلتراً (12 أونصة) من الحليب على الأقل في اليوم، أو حصّتين من أطعمة مصنوعة من الحليب، مثل اللبن أو الجبنة.",
+          "src": [
+            "H-NHS111WALES-WHAT-TO-FEED-YOUNG-CHILDREN"
+          ]
+        },
+        {
+          "en": "Too much milk can also be a problem. In the United States, the American Academy of Pediatrics advises no more than 24 ounces of milk a day after the first birthday.",
+          "ar": "لكن كثرة الحليب قد تسبّب مشكلة أيضاً. ففي الولايات المتحدة، تنصح الأكاديمية الأمريكية لطب الأطفال (AAP) بألّا يزيد الحليب على 24 أونصة في اليوم بعد أن يتمّ الطفل سنته الأولى.",
+          "src": [
+            "H-AAP-ANEMIA-AND-YOUR-CHILD"
+          ]
+        },
+        {
+          "en": "The reason is that milk is low in iron and makes a child feel full. A child who drinks a lot of milk has less room for iron-rich foods.",
+          "ar": "والسبب أن الحليب فقير بالحديد ويُشعر الطفل بالشبع. فالطفل الذي يشرب حليباً كثيراً يبقى عنده مكان أقل للأطعمة الغنية بالحديد.",
+          "src": [
+            "H-AAP-ANEMIA-AND-YOUR-CHILD"
+          ]
+        },
+        {
+          "en": "The NHS says squash, flavoured milk, fruit or juice drinks and fizzy drinks contain sugar and can cause tooth decay, even when diluted with water.",
+          "ar": "وتقول NHS إن الشراب المركّز الذي يُخفَّف بالماء، والحليب المنكَّه، ومشروبات الفواكه أو العصير، والمشروبات الغازية، كلها فيها سكر وقد تسبّب تسوّس الأسنان حتى لو خُفّفت بالماء.",
+          "src": [
+            "H-NHS-DRINKS-CUPS-BABIES"
+          ]
+        },
+        {
+          "en": "The NHS also advises that children under five should not have rice drinks, because they can contain arsenic, a harmful natural element.",
+          "ar": "وتنصح NHS أيضاً بعدم إعطاء مشروب الأرز (حليب الأرز) للأطفال دون 5 سنوات، لأنه قد يحتوي على الزرنيخ، وهو عنصر طبيعي ضارّ.",
+          "src": [
+            "H-NHS-DRINKS-CUPS-BABIES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "Why does iron matter so much?",
+        "ar": "لماذا يهمّ الحديد إلى هذا الحد؟"
+      },
+      "points": [
+        {
+          "en": "Anaemia means the blood has too few red blood cells or too little haemoglobin, the substance that carries oxygen. Low iron is a common cause. WHO says severe anaemia can harm a child's learning and movement development.",
+          "ar": "فقر الدم أو الأنيميا (anaemia) يعني أن الدم فيه عدد قليل من كريات الدم الحمراء أو كمية قليلة من الهيموغلوبين، وهو المادة التي تحمل الأكسجين. ونقص الحديد سبب شائع له. وتقول منظمة الصحة العالمية (WHO) إن فقر الدم الشديد قد يضرّ نموّ الطفل الذهني والحركي.",
+          "src": [
+            "H-WHO-ANAEMIA-FACT-SHEET"
+          ]
+        },
+        {
+          "en": "In Jordan, the national micronutrient and nutrition survey of 2019 found anaemia in 11% of children aged 12 to 59 months. No child in the survey had severe anaemia.",
+          "ar": "في الأردن، وجد المسح الوطني للمغذّيات الدقيقة والتغذية عام 2019 فقر الدم عند 11% من الأطفال بعمر 12 إلى 59 شهراً. ولم يُسجَّل في المسح أي طفل عنده فقر دم شديد.",
+          "src": [
+            "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024"
+          ]
+        },
+        {
+          "en": "The same survey found iron deficiency, meaning low iron stores, in 22.4% of these children, and iron-deficiency anaemia in 5%. So low iron can be present before anaemia appears.",
+          "ar": "ووجد المسح نفسه نقص الحديد، أي قلّة مخزون الحديد في الجسم، عند 22.4% من هؤلاء الأطفال، وفقر الدم الناتج عن نقص الحديد عند 5%. يعني أن نقص الحديد قد يكون موجوداً قبل أن يظهر فقر الدم.",
+          "src": [
+            "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024"
+          ]
+        },
+        {
+          "en": "The 2019 survey also found low vitamin D in 22.9% of preschool children in Jordan, more than in the 2010 survey.",
+          "ar": "ووجد مسح 2019 أيضاً نقص فيتامين د (vitamin D) عند 22.9% من أطفال ما قبل المدرسة في الأردن، وهي نسبة أعلى مما كانت في مسح 2010.",
+          "src": [
+            "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024"
+          ]
+        },
+        {
+          "en": "In the same survey, 6.2% of preschool children were overweight and 2.1% had obesity. Low iron and extra weight are both found among young children in Jordan.",
+          "ar": "وفي المسح نفسه، كان عند 6.2% من أطفال ما قبل المدرسة زيادة في الوزن، وعند 2.1% سمنة. فنقص الحديد وزيادة الوزن كلاهما موجود بين الأطفال الصغار في الأردن.",
+          "src": [
+            "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "What might low iron look like?",
+        "ar": "كيف قد يظهر نقص الحديد؟"
+      },
+      "points": [
+        {
+          "en": "WHO describes tiredness, weakness, dizziness, drowsiness and shortness of breath, especially with effort, as symptoms of anaemia.",
+          "ar": "تذكر منظمة الصحة العالمية من أعراض فقر الدم التعب والضعف والدوخة والنعاس، وضيق النفس خاصة عند بذل مجهود.",
+          "src": [
+            "H-WHO-ANAEMIA-FACT-SHEET"
+          ]
+        },
+        {
+          "en": "The NHS also lists paler skin than usual, headaches, and palpitations, which means feeling the heart beat fast or strongly.",
+          "ar": "وتذكر NHS أيضاً شحوب الجلد أكثر من المعتاد، والصداع، والخفقان، أي الإحساس بأن القلب يدقّ بسرعة أو بقوة.",
+          "src": [
+            "H-NHS-IRON-DEFICIENCY-ANAEMIA"
+          ]
+        },
+        {
+          "en": "These signs can have many causes. Only an examination and a blood test can tell whether low iron is the reason. The NHS describes a full blood count test for this.",
+          "ar": "لكن لهذه العلامات أسباباً كثيرة، والفحص الطبي مع تحليل الدم هما فقط ما يبيّن إن كان نقص الحديد هو السبب. وتذكر NHS لذلك تحليل صورة الدم الكاملة (Full Blood Count).",
+          "src": [
+            "H-NHS-IRON-DEFICIENCY-ANAEMIA",
+            "H-WHO-ANAEMIA-FACT-SHEET"
+          ]
+        },
+        {
+          "en": "In the United States, the American Academy of Pediatrics describes blood tests that check babies and toddlers for low iron. Countries organise these checks differently.",
+          "ar": "في الولايات المتحدة، تصف الأكاديمية الأمريكية لطب الأطفال تحاليل دم تكشف نقص الحديد عند الرضّع والأطفال الصغار. وتختلف الدول في طريقة تنظيم هذه الفحوص.",
+          "src": [
+            "H-AAP-ANEMIA-AND-YOUR-CHILD"
+          ]
+        },
+        {
+          "en": "In Jordan, the doctor or the maternal and child health clinic at a Ministry of Health centre can tell you whether a blood test suits your child, and when.",
+          "ar": "وفي الأردن، يستطيع الطبيب أو عيادة الأمومة والطفولة في مراكز وزارة الصحة أن يحدّد إن كان طفلك يحتاج تحليل دم، ومتى.",
+          "src": [
+            "H-AAP-ANEMIA-AND-YOUR-CHILD",
+            "H-NHS-IRON-DEFICIENCY-ANAEMIA"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "Vitamins and iron: what do authorities say?",
+        "ar": "الفيتامينات والحديد: ماذا تقول الجهات الصحية؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS says the government recommends a daily vitamin supplement containing vitamins A, C and D for all children aged 6 months to 5 years.",
+          "ar": "في المملكة المتحدة، تقول NHS إن الحكومة البريطانية توصي بإعطاء كل الأطفال من عمر 6 أشهر إلى 5 سنوات مكمّلاً يومياً فيه فيتامينات A وC وD.",
+          "src": [
+            "H-NHS111WALES-VITAMINS-CHILDREN"
+          ]
+        },
+        {
+          "en": "That is the United Kingdom's programme, and countries differ. In Jordan, ask the doctor, the pharmacist or the Ministry of Health centre whether a supplement suits your child, and in what amount.",
+          "ar": "هذا برنامج المملكة المتحدة، والدول تختلف في ذلك. وفي الأردن، اسألي الطبيب أو الصيدلاني أو مركز وزارة الصحة إن كان طفلك يحتاج مكمّلاً، وما الكمية المناسبة له.",
+          "src": [
+            "H-NHS111WALES-VITAMINS-CHILDREN",
+            "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024"
+          ]
+        },
+        {
+          "en": "The NHS advises not giving cod liver oil together with vitamin drops, because cod liver oil also contains vitamins A and D. One supplement on its own is enough.",
+          "ar": "وتنصح NHS بألّا يُعطى زيت كبد الحوت مع نقط الفيتامينات، لأن زيت كبد الحوت فيه أيضاً فيتامين A وفيتامين D. ومكمّل واحد وحده يكفي.",
+          "src": [
+            "H-NHS111WALES-VITAMINS-CHILDREN"
+          ]
+        },
+        {
+          "en": "Iron medicine is a treatment, not a tonic. The NHS describes iron being recommended after a blood test shows a low red blood cell count, and the doctor also looks for the cause.",
+          "ar": "دواء الحديد علاج وليس مقوّياً عاماً. وتصف NHS أن الحديد يُنصح به بعد أن يُظهر تحليل الدم نقصاً في كريات الدم الحمراء، ويبحث الطبيب أيضاً عن سبب هذا النقص.",
+          "src": [
+            "H-NHS-IRON-DEFICIENCY-ANAEMIA"
+          ]
+        },
+        {
+          "en": "Tell every doctor and pharmacist about all the medicines and supplements your child takes. Do not start or stop iron or vitamins on your own, and give only the amount they advise.",
+          "ar": "أخبري كل طبيب وصيدلاني بكل الأدوية والمكمّلات التي يأخذها طفلك. ولا تبدئي الحديد أو الفيتامينات ولا توقفيها من نفسك، وأعطي فقط الكمية التي ينصحون بها.",
+          "src": [
+            "H-NHS111WALES-VITAMINS-CHILDREN",
+            "H-NHS-IRON-DEFICIENCY-ANAEMIA"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "myths",
+      "title": {
+        "en": "Common beliefs, and what the evidence says",
+        "ar": "معتقدات شائعة، وماذا يقول العلم؟"
+      },
+      "points": [
+        {
+          "en": "Some people believe milk is a complete food, so more is better. Milk is valuable, but it is low in iron, and too much leaves less room for iron-rich foods.",
+          "ar": "يعتقد بعض الناس أن الحليب غذاء كامل، وكلما زاد كان أفضل. الحليب مفيد، لكنه فقير بالحديد، وكثرته تترك مكاناً أقل للأطعمة الغنية بالحديد.",
+          "src": [
+            "H-AAP-ANEMIA-AND-YOUR-CHILD"
+          ]
+        },
+        {
+          "en": "Some people believe juice and fruit drinks are healthy for little ones. The NHS says these drinks contain sugar and can cause tooth decay, even when diluted.",
+          "ar": "يعتقد بعض الناس أن العصير ومشروبات الفواكه صحية للصغار. وتقول NHS إن هذه المشروبات فيها سكر وقد تسبّب تسوّس الأسنان، حتى لو خُفّفت بالماء.",
+          "src": [
+            "H-NHS-DRINKS-CUPS-BABIES"
+          ]
+        },
+        {
+          "en": "Some people believe a pale or tired child just needs an iron tonic. Pale skin and tiredness have many causes. Only a blood test shows low iron, and a doctor decides on treatment.",
+          "ar": "يعتقد بعض الناس أن الطفل الشاحب أو التعبان يحتاج فقط إلى مقوٍّ فيه حديد. لكن للشحوب والتعب أسباباً كثيرة، وتحليل الدم وحده يبيّن نقص الحديد، والطبيب هو من يقرّر العلاج.",
+          "src": [
+            "H-WHO-ANAEMIA-FACT-SHEET",
+            "H-NHS-IRON-DEFICIENCY-ANAEMIA"
+          ]
+        },
+        {
+          "en": "Some people believe a chubby child is a well-nourished child. Extra weight does not show that a child has enough iron. In Jordan, low iron and overweight are both found among preschool children.",
+          "ar": "يعتقد بعض الناس أن الطفل الممتلئ طفل متغذٍّ جيداً. لكن الوزن الزائد لا يعني أن عند الطفل حديداً كافياً. ففي الأردن، يوجد نقص الحديد وزيادة الوزن كلاهما بين أطفال ما قبل المدرسة.",
+          "src": [
+            "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024"
+          ]
+        },
+        {
+          "en": "Some people worry that a fussy eater will never eat well. An NHS children's hospital in London says up to a third of children around age two are fussy eaters, and most grow out of it.",
+          "ar": "يقلق بعض الأهل من أن الطفل النِّقّي في الأكل لن يأكل جيداً أبداً. ويقول مستشفى أطفال تابع لـ NHS في لندن إن حتى ثلث الأطفال في عمر سنتين تقريباً نِقّيون في الأكل، ومعظمهم يتجاوز ذلك مع الوقت.",
+          "src": [
+            "H-GOSH-FUSSY-EATERS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When to see a doctor or pharmacist",
+        "ar": "متى تراجعين الطبيب أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "See a doctor if your child often seems very tired, pale or short of breath. A blood test can check for anaemia.",
+          "ar": "راجعي الطبيب إذا كان طفلك يبدو في أغلب الأوقات متعباً جداً أو شاحباً، أو يضيق نفَسه. فتحليل الدم يكشف إن كان عنده فقر دم.",
+          "src": [
+            "H-NHS-IRON-DEFICIENCY-ANAEMIA",
+            "H-WHO-ANAEMIA-FACT-SHEET"
+          ]
+        },
+        {
+          "en": "Ask the doctor about a check if your child drinks a lot of milk and eats few iron-rich foods. The American Academy of Pediatrics links too much milk with low iron.",
+          "ar": "اسألي الطبيب عن فحص إذا كان طفلك يشرب حليباً كثيراً ويأكل قليلاً من الأطعمة الغنية بالحديد. فالأكاديمية الأمريكية لطب الأطفال تربط كثرة الحليب بنقص الحديد.",
+          "src": [
+            "H-AAP-ANEMIA-AND-YOUR-CHILD"
+          ]
+        },
+        {
+          "en": "NHS advice is to talk to a health professional if a fussy eater is losing weight, seems lethargic, weak or irritable, or has a fever. Tests may be needed to rule out anaemia.",
+          "ar": "تنصح NHS بالحديث مع مختص صحي إذا كان الطفل النِّقّي في الأكل يخسر وزناً، أو يبدو خاملاً أو ضعيفاً أو سريع الانزعاج، أو عنده حرارة. وقد يلزم إجراء فحوص لاستبعاد فقر الدم.",
+          "src": [
+            "H-GOSH-FUSSY-EATERS"
+          ]
+        },
+        {
+          "en": "Your pharmacist is a good first person to ask about children's vitamins and which products overlap. Decisions about iron treatment belong with the doctor after a blood test.",
+          "ar": "الصيدلاني أول من يمكنك سؤاله عن فيتامينات الأطفال وعن المنتجات التي تتكرر فيها المكوّنات نفسها. أما قرار العلاج بالحديد فهو للطبيب بعد تحليل الدم.",
+          "src": [
+            "H-NHS111WALES-VITAMINS-CHILDREN",
+            "H-NHS-IRON-DEFICIENCY-ANAEMIA"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "child nutrition",
+      "toddler food",
+      "healthy eating for kids",
+      "iron for children",
+      "anaemia in children",
+      "anemia child",
+      "iron deficiency",
+      "low iron",
+      "low haemoglobin",
+      "pale child",
+      "iron rich foods",
+      "vitamin D for children",
+      "vitamin drops",
+      "cod liver oil",
+      "how much milk toddler",
+      "too much milk",
+      "fussy eater",
+      "picky eater",
+      "juice for toddlers",
+      "blood test for anaemia"
+    ],
+    "ar": [
+      "فقر الدم",
+      "فقر دم",
+      "انيميا",
+      "أنيميا",
+      "الانيميا عند الاطفال",
+      "نقص الحديد",
+      "نقص حديد عند الاطفال",
+      "حديد للاطفال",
+      "الهيموغلوبين واطي",
+      "الهيموجلوبين",
+      "ابني اصفر",
+      "ولدي شاحب",
+      "اكل غني بالحديد",
+      "اكل الاطفال",
+      "تغذية الطفل",
+      "قديش حليب للطفل",
+      "كثرة الحليب",
+      "ابني ما بياكل",
+      "نقي بالاكل",
+      "فيتامين د للاطفال"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": []
+  },
+  "sources": [
+    {
+      "id": "H-AAP-ANEMIA-AND-YOUR-CHILD",
+      "title": "Anemia and Your Child",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/chronic/pages/Anemia-and-Your-Child.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-NHS-DRINKS-CUPS-BABIES",
+      "title": "Drinks and cups for babies and young children - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/drinks-and-cups-for-babies-and-young-children/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS111WALES-WHAT-TO-FEED-YOUNG-CHILDREN",
+      "title": "What to feed young children - NHS 111 Wales",
+      "publisher": "NHS 111 Wales",
+      "url": "https://111.wales.nhs.uk/livewell/pregnancy/Whattofeedyoungchildren/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS111WALES-VITAMINS-CHILDREN",
+      "title": "Vitamins for children - NHS 111 Wales - Pregnancy Guide",
+      "publisher": "NHS 111 Wales",
+      "url": "https://111.wales.nhs.uk/doityourself/pregnancy/Weaningvitamins/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-IRON-DEFICIENCY-ANAEMIA",
+      "title": "Iron deficiency anaemia - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-GOSH-FUSSY-EATERS",
+      "title": "Fussy eaters",
+      "publisher": "Great Ormond Street Hospital for Children NHS Foundation Trust (United Kingdom)",
+      "url": "https://www.gosh.nhs.uk/conditions-and-treatments/general-health-advice/food-and-diet/fussy-eaters/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-ANAEMIA-FACT-SHEET",
+      "title": "Anaemia",
+      "publisher": "World Health Organization (WHO), fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-CDC-IRON-INFANT-TODDLER",
+      "title": "Iron",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/iron.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-UNICEF-SOWC-2019",
+      "title": "The State of the World's Children 2019. Children, Food and Nutrition: Growing well in a changing world",
+      "publisher": "UNICEF",
+      "url": "https://www.unicef.org/media/106506/file/The%20State%20of%20the%20World%E2%80%99s%20Children%202019.pdf",
+      "year": "2019",
+      "jurisdiction": "GLOBAL",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024",
+      "title": "Evaluation of micronutrient and nutritional status among preschool children in Jordan: results from a Nationwide survey",
+      "publisher": "Frontiers in Nutrition (Barham R and colleagues; Ministry of Health, Jordan, with WFP, UNICEF and WHO authors)",
+      "url": "https://doi.org/10.3389/fnut.2024.1423904",
+      "year": "2024",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "H-GOSH-FUSSY-EATERS: 'up to a third of children around age two' and the losing-weight, lethargic, weak, irritable or fever advice",
+        "verdict": "unconfirmed",
+        "note": "The GOSH page appeared in the checker's nhs.uk-domain search, and the search summary gave both statements as NHS fussy-eating advice, but it did not say which NHS page each sentence came from. Page fetching was blocked. Read both sentences on the GOSH page before sign-off."
+      },
+      {
+        "point": "H-NHS111WALES-WHAT-TO-FEED-YOUNG-CHILDREN: at least 350 ml of milk or 2 servings of milk foods",
+        "verdict": "unconfirmed",
+        "note": "The figure (350ml, 12oz, or 2 servings of cheese, yoghurt or fromage frais) was in the checker's NHS search summary, and this NHS 111 Wales page was in the results, but the summary did not tie the sentence to one page. Confirm on the page."
+      },
+      {
+        "point": "H-NHS111WALES-VITAMINS-CHILDREN: vitamins A, C and D for all children aged 6 months to 5 years",
+        "verdict": "unconfirmed",
+        "note": "The search summary gave this as NHS advice and quoted the cod liver oil sentence from this NHS 111 Wales page; the nhs.uk page of the draft did not appear. Confirm the A, C and D sentence on the Wales page."
+      },
+      {
+        "point": "H-NHS-DRINKS-CUPS-BABIES: sugary drinks and tooth decay",
+        "verdict": "unconfirmed",
+        "note": "The page and its rice-drink and skimmed-milk advice were confirmed in the checker's search; the tooth-decay sentence rests on the researcher's recorded search result."
+      },
+      {
+        "point": "H-WHO-ANAEMIA-FACT-SHEET: definition (too few red cells or too little haemoglobin)",
+        "verdict": "unconfirmed",
+        "note": "The fact sheet, its symptoms and the severe-anaemia development sentence were confirmed; the definition wording rests on the researcher's recorded result."
+      },
+      {
+        "point": "Summary: 'Healthy eating, iron and vitamin D for young children'",
+        "verdict": "adjusted",
+        "note": "Title set to the topic title given; summary rewritten so every statement rests on a confirmed source (CDC, AAP, NHS)."
+      },
+      {
+        "point": "From the first birthday, a child can eat most of the family's foods... UNICEF advises animal foods every day",
+        "verdict": "adjusted",
+        "note": "The UNICEF 'Feeding your baby: 1-2 years' page did not appear in the checker's search. Replaced with what UNICEF says in The State of the World's Children 2019 (animal-source foods from 6 months; varied iron-rich foods without added salt, sugar or fat), which did appear."
+      },
+      {
+        "point": "UNICEF describes regular meals through the day with healthy snacks",
+        "verdict": "removed",
+        "note": "UNICEF 1-2 years page not confirmed in a live result."
+      },
+      {
+        "point": "WHO advises breastfeeding up to two years and beyond (Healthy diet fact sheet)",
+        "verdict": "removed",
+        "note": "The WHO Healthy diet fact sheet did not appear in the checker's WHO search; the point is covered in child-starting-solids."
+      },
+      {
+        "point": "WHO says good nutrition in the first two years supports growth and learning",
+        "verdict": "removed",
+        "note": "WHO Healthy diet fact sheet not confirmed in a live result."
+      },
+      {
+        "point": "WHO advises not adding salt or sugar... UNICEF advises keeping crisps, sweets away",
+        "verdict": "adjusted",
+        "note": "Kept only the UNICEF State of the World's Children 2019 wording (no added salt, sugar or fat), merged into the first point; WHO Healthy diet and UNICEF 1-2 years pages not confirmed."
+      },
+      {
+        "point": "pasteurised whole or semi-skimmed milk from cows, goats or sheep can be a main drink from age one",
+        "verdict": "adjusted",
+        "note": "NHS pages in the checker's search differ on semi-skimmed milk (from 1 year on one page, from 2 years on others). Only whole cows' milk from age 1 is consistent, so semi-skimmed, goats' and sheep's milk were taken out. Skimmed or 1% milk not as main drink before 5 confirmed."
+      },
+      {
+        "point": "at least 350 ml of milk a day... Full-fat versions are recommended up to age two",
+        "verdict": "adjusted",
+        "note": "The full-fat clause and the labneh example were removed (not in a live result); source changed from the nhs.uk 'What to feed young children' page, which did not appear, to the NHS 111 Wales page of the same name. Written as 350 millilitres (12 ounces): a food amount, not a medicine dose."
+      },
+      {
+        "point": "24 ounces of milk a day... which is three American cups",
+        "verdict": "adjusted",
+        "note": "AAP HealthyChildren.org confirmed 'no more than 24 ounces of milk a day' after the first birthday; the cups conversion is not in the source and was removed. Page title corrected to the title in the search result, 'Anemia and Your Child'."
+      },
+      {
+        "point": "The NHS says water and plain milk are the best drinks",
+        "verdict": "adjusted",
+        "note": "The water-and-milk sentence came from the unconfirmed nhs.uk 'What to feed young children' page and was removed; the sugar and tooth-decay part from the NHS drinks page was kept."
+      },
+      {
+        "point": "diet or reduced-sugar drinks are not recommended. Rice drinks are not advised before age five",
+        "verdict": "adjusted",
+        "note": "Rice drinks before age 5 (arsenic) confirmed on NHS pages in the checker's search; diet drinks clause removed (not seen in a live result)."
+      },
+      {
+        "point": "The CDC explains that iron comes in two forms... meat, chicken and fish",
+        "verdict": "adjusted",
+        "note": "CDC 'Iron' page confirmed; examples changed to the CDC's own list (red meat, poultry, seafood, eggs)."
+      },
+      {
+        "point": "a child who eats no meat or fish can still get enough iron from fortified breakfast cereals... (NHS)",
+        "verdict": "adjusted",
+        "note": "nhs.uk 'What to feed young children' not confirmed; replaced with the CDC list of plant iron sources (beans, lentils, tofu, dark green leafy vegetables, iron-fortified infant cereals), confirmed in the checker's search."
+      },
+      {
+        "point": "same 2019 survey found... vitamin D",
+        "verdict": "added",
+        "note": "Barham et al. 2024 (PubMed 39114127, Front Nutr): vitamin D deficiency increased to 22.9% in 2019. The abstract also gives 27.7% in one sentence; 22.9% is the figure in both the results and the conclusion. Check against the full table before sign-off."
+      },
+      {
+        "point": "Doctors describe tiredness, weakness, pale skin... fast heartbeat",
+        "verdict": "adjusted",
+        "note": "Split by authority: WHO lists tiredness, weakness, dizziness, drowsiness and shortness of breath on exertion; NHS lists pale skin, headaches and palpitations. Full blood count named from the NHS page."
+      },
+      {
+        "point": "AAP routine blood test at about 9 to 12 months... 15 to 18 months",
+        "verdict": "removed",
+        "note": "The ages are on the HealthyChildren.org page, but the checker's search also returned an AAP news item saying the AAP updated its iron-deficiency guidance in July 2026, and the new ages could not be read. Kept only the general statement that the AAP describes screening blood tests, with the Jordanian signpost."
+      },
+      {
+        "point": "NHS: babies who drink more than 500 ml of infant formula a day do not need vitamin supplements",
+        "verdict": "removed",
+        "note": "NHS pages in the checker's search word the formula threshold differently, and the point concerns babies rather than young children; the nhs.uk 'Vitamins for children' page did not appear."
+      },
+      {
+        "point": "The NHS warns against giving two supplements at the same time",
+        "verdict": "adjusted",
+        "note": "Reworded to the NHS 111 Wales sentence in the live result: do not give cod liver oil and vitamin drops, as cod liver oil also contains vitamins A and D; one supplement on its own is enough."
+      },
+      {
+        "point": "Fussy eating and a healthy weight, without blame (section)",
+        "verdict": "removed",
+        "note": "The nhs.uk 'Fussy eaters', 'Overweight children aged 2 to 5' and 'very overweight' pages and the UNICEF 1-2 years page did not appear in the checker's searches. The Jordanian overweight figures (Barham et al. 2024) moved to the 'risk' section; the fussy-eating reassurance moved to 'myths' with the GOSH page."
+      },
+      {
+        "point": "Some people believe a child who refuses a food will never like it",
+        "verdict": "adjusted",
+        "note": "Replaced the unconfirmed nhs.uk advice with the GOSH statement that up to a third of children around age two are fussy eaters and most grow out of it (see unconfirmed note above)."
+      },
+      {
+        "point": "Speak to a health professional if a fussy eater is losing weight",
+        "verdict": "adjusted",
+        "note": "Source changed from the unconfirmed nhs.uk page to the GOSH page in the results; fever and the anaemia test added as given in the search summary."
+      },
+      {
+        "point": "ask for the child to be weighed and measured... maternal and child health clinics",
+        "verdict": "removed",
+        "note": "Rested on the NHS 'Overweight children aged 2 to 5' page, which did not appear in a live result."
+      }
+    ]
+  }
+}

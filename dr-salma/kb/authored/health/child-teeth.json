@@ -1,0 +1,640 @@
+{
+  "id": "child-teeth",
+  "group": "children",
+  "title": {
+    "en": "Children's teeth: first teeth, brushing and preventing decay",
+    "ar": "أسنان الأطفال: أول الأسنان، والتفريش، والوقاية من التسوّس"
+  },
+  "summary": {
+    "en": "Most babies get their first tooth at around 6 months. Teething can make the gums sore and a baby dribble and chew more, but in the United States paediatricians say it does not cause fever or diarrhoea, so these need a doctor's check. Brushing with fluoride toothpaste from the first tooth and keeping sugar low protect the teeth. Numbing gels with benzocaine and amber necklaces are not safe for babies.",
+    "ar": "تطلع أول سنّ عند معظم الأطفال في عمر 6 أشهر تقريباً. قد يسبّب التسنين ألماً في اللثة وكثرة في اللعاب والعضّ، لكن أطباء الأطفال في الولايات المتحدة يقولون إنه لا يسبّب الحرارة ولا الإسهال، فهذه تحتاج إلى فحص الطبيب. تفريش الأسنان بمعجون فيه الفلورايد من أول سنّ، والتقليل من السكر، يحميان الأسنان. أما جل التخدير الذي فيه البنزوكايين وقلائد الكهرمان فليست آمنة للرضّع."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "When do baby teeth come through?",
+        "ar": "متى تطلع أسنان الطفل؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS says most babies start teething at around 6 months. Some start before 4 months and some after 12 months. A few babies are born with a tooth.",
+          "ar": "في المملكة المتحدة، تقول هيئة الخدمات الصحية البريطانية (NHS) إن التسنين يبدأ عند معظم الأطفال في عمر 6 أشهر تقريباً. بعضهم يبدأ قبل 4 أشهر، وبعضهم بعد 12 شهراً. وقليل من الأطفال يولدون ومعهم سنّ.",
+          "src": [
+            "H-NHS-TEETHING-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "The NHS says the bottom front teeth usually come first, at around 5 to 7 months, then the top front teeth. Most children have all their milk teeth, the first set of teeth, by 2 to 3 years.",
+          "ar": "وتقول NHS إن الأسنان الأمامية السفلية تطلع أولاً في العادة، في عمر 5 إلى 7 أشهر تقريباً، ثم تتبعها الأمامية العلوية. ومعظم الأطفال تكتمل عندهم الأسنان اللبنية، أي أول مجموعة من الأسنان، في عمر سنتين إلى 3 سنوات.",
+          "src": [
+            "H-NHS-TEETHING-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "Milk teeth need care too. The World Health Organization (WHO) says tooth decay is the most common disease in the world that does not pass between people. Its fact sheet, updated in 2025, says it affects 2.5 billion people.",
+          "ar": "الأسنان اللبنية تحتاج إلى عناية هي أيضاً. تقول منظمة الصحة العالمية (WHO) إن تسوّس الأسنان هو أكثر الأمراض غير المعدية انتشاراً في العالم. وتذكر صحيفة الوقائع التي حدّثتها عام 2025 أنه يصيب مليارين ونصف مليار شخص.",
+          "src": [
+            "H-WHO-SUGARS-DENTAL-CARIES"
+          ]
+        },
+        {
+          "en": "Decay is common in our region too. A 2020 review in WHO's Eastern Mediterranean Health Journal pooled studies from 9 countries of the region, to which Jordan belongs. It found decay in the milk teeth of 65% of 5-year-olds.",
+          "ar": "والتسوّس منتشر في منطقتنا أيضاً. جمعت مراجعة نُشرت عام 2020 في المجلة الصحية لشرق المتوسط، التابعة لمنظمة الصحة العالمية، دراساتٍ من 9 دول في إقليم شرق المتوسط الذي يضمّ الأردن. ووجدت تسوّساً في الأسنان اللبنية عند 65% من الأطفال بعمر 5 سنوات.",
+          "src": [
+            "H-EMHJ-CARIES-CHILDREN-EMR"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "What does teething cause, and what does it not?",
+        "ar": "ما علامات التسنين، وما الذي لا يسبّبه؟"
+      },
+      "points": [
+        {
+          "en": "The NHS describes these teething signs: a sore, red gum where the tooth is coming through, one flushed cheek, more dribbling than usual, and chewing on things. Some teeth come through with no discomfort at all.",
+          "ar": "تصف NHS علامات التسنين هكذا: لثة حمراء متألمة مكان طلوع السنّ، واحمرار في أحد الخدّين، وسيلان لعاب أكثر من المعتاد، وعضّ الأشياء ومضغها. وبعض الأسنان تطلع دون أي انزعاج.",
+          "src": [
+            "H-NHS-TEETHING-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "Authorities word fever differently. In the United Kingdom, the NHS lists a mild temperature below 38C among teething signs. In the United States, the American Academy of Pediatrics (AAP) says teething does not cause fever, diarrhoea or excess crying.",
+          "ar": "تختلف الجهات الصحية في كلامها عن الحرارة. في المملكة المتحدة تذكر NHS ارتفاعاً خفيفاً في الحرارة، أقل من 38 درجة مئوية، بين علامات التسنين. وفي الولايات المتحدة تقول الأكاديمية الأمريكية لطب الأطفال (AAP) إن التسنين لا يسبّب الحرارة ولا الإسهال ولا البكاء الزائد.",
+          "src": [
+            "H-NHS-TEETHING-SYMPTOMS",
+            "H-AAP-TEETHING-PAIN"
+          ]
+        },
+        {
+          "en": "The NHS says some people think teething causes diarrhoea, but there is no evidence to support this. Fever or diarrhoea in a teething baby may have another cause, and only an examination can tell what it is.",
+          "ar": "تقول NHS إن بعض الناس يظنّون أن التسنين يسبّب الإسهال، لكن لا يوجد دليل على ذلك. فالحرارة أو الإسهال عند طفل يسنّن قد يكون لهما سبب آخر، والفحص وحده يبيّن هذا السبب.",
+          "src": [
+            "H-NHS-TEETHING-SYMPTOMS",
+            "H-AAP-TEETHING-PAIN"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "What can soothe a teething baby?",
+        "ar": "ما الذي يريح الطفل وقت التسنين؟"
+      },
+      "points": [
+        {
+          "en": "The NHS suggests a teething ring, which lets a baby chew safely. Some can be cooled in the fridge first. The NHS says never to put one in the freezer, because a frozen ring could damage the gums.",
+          "ar": "تقترح NHS العضّاضة (teething ring)، وهي حلقة يعضّ عليها الطفل بأمان. بعضها يمكن تبريده في الثلاجة أولاً. وتقول NHS إنها لا توضع في الفريزر أبداً، لأن العضّاضة المجمّدة قد تؤذي اللثة.",
+          "src": [
+            "H-NHS-TEETHING-TIPS"
+          ]
+        },
+        {
+          "en": "Gently rubbing or massaging the gums with a clean finger may also help. Both the NHS and the US Food and Drug Administration (FDA) describe this.",
+          "ar": "وقد يفيد أيضاً فرك اللثة أو تدليكها بلطف بإصبع نظيف. تذكر ذلك NHS، وتذكره أيضاً إدارة الغذاء والدواء الأمريكية (FDA).",
+          "src": [
+            "H-NHS-TEETHING-TIPS",
+            "H-FDA-TEETHING-RISKS"
+          ]
+        },
+        {
+          "en": "For babies from 6 months, the NHS says healthy things to chew, such as soft fruit, can soothe the gums. It advises avoiding rusks, the hard teething biscuits, because nearly all contain some sugar.",
+          "ar": "للأطفال من عمر 6 أشهر، تقول NHS إن مضغ أطعمة صحية، مثل الفواكه الطرية، قد يريح اللثة. وتنصح بتجنّب البسكويت القاسي المخصّص للتسنين، لأن كل أنواعه تقريباً فيها شيء من السكر.",
+          "src": [
+            "H-NHS-TEETHING-TIPS"
+          ]
+        },
+        {
+          "en": "If a baby is in pain, the NHS says a sugar-free pain-relief medicine for babies, such as paracetamol or ibuprofen, may help. Your pharmacist or doctor confirms whether it suits your baby's age, and how much to give.",
+          "ar": "إذا كان الطفل متألماً، تقول NHS إن دواءً مسكّناً للأطفال خالياً من السكر، مثل الباراسيتامول أو الآيبوبروفين، قد يساعده. والصيدلاني أو الطبيب هو من يؤكّد إن كان يناسب عمر طفلك، وكم يُعطى منه.",
+          "src": [
+            "H-NHS-TEETHING-TIPS"
+          ]
+        },
+        {
+          "en": "The NHS warns never to tie a teething ring around a baby's neck, because it could be a choking hazard.",
+          "ar": "وتحذّر NHS من ربط العضّاضة حول رقبة الطفل، في أي وقت، لأنها قد تسبّب الاختناق.",
+          "src": [
+            "H-NHS-TEETHING-TIPS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "Which teething products are not safe?",
+        "ar": "ما منتجات التسنين غير الآمنة؟"
+      },
+      "points": [
+        {
+          "en": "In the United States, the FDA says products containing benzocaine, a numbing medicine put on the gums, should not be used in children under 2. It can cause methaemoglobinaemia, a life-threatening fall in the oxygen the blood carries.",
+          "ar": "في الولايات المتحدة، تقول FDA إن المنتجات التي فيها البنزوكايين (benzocaine)، وهو دواء مخدّر يوضع على اللثة، لا تُستعمل للأطفال دون عمر سنتين. فقد يسبّب ميتهيموغلوبينية الدم (methaemoglobinaemia)، وهي نقص في الأكسجين الذي يحمله الدم قد يهدّد الحياة.",
+          "src": [
+            "H-FDA-TEETHING-RISKS"
+          ]
+        },
+        {
+          "en": "The FDA advises against using benzocaine or other numbing medicines, such as lidocaine, for teething pain in babies and children. It says any benefit does not outweigh the risks.",
+          "ar": "وتنصح FDA بعدم استعمال البنزوكايين أو غيره من الأدوية المخدّرة، مثل الليدوكايين (lidocaine)، لألم التسنين عند الرضّع والأطفال. وتقول إن أي فائدة منها لا تفوق مخاطرها.",
+          "src": [
+            "H-FDA-TEETHING-RISKS"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS says there is a lack of evidence that teething gels work. Gels for general mouth pain are not suitable for children, so ask a pharmacist whether a gel is made for young children.",
+          "ar": "وفي المملكة المتحدة، تقول NHS إنه لا يوجد دليل كافٍ على أن جل التسنين يفيد. وجل ألم الفم العادي لا يناسب الأطفال، لذلك اسألي الصيدلاني إن كان الجل مصنوعاً للأطفال الصغار.",
+          "src": [
+            "H-NHS-TEETHING-TIPS"
+          ]
+        },
+        {
+          "en": "Amber teething necklaces and other teething jewellery are not safe. The FDA has received reports of deaths and serious injuries in babies and children, including strangulation and choking.",
+          "ar": "قلائد الكهرمان وغيرها من حُليّ التسنين ليست آمنة. فقد وصلت إلى FDA بلاغات عن وفيات وإصابات خطيرة عند رضّع وأطفال، منها الخنق والاختناق.",
+          "src": [
+            "H-FDA-TEETHING-RISKS"
+          ]
+        },
+        {
+          "en": "The FDA has warned families against certain homeopathic teething tablets. It found that they contained varying amounts of belladonna, a toxic substance.",
+          "ar": "وحذّرت FDA الأهالي من بعض أقراص التسنين التي تُباع على أنها علاج مِثلي (homeopathic). فقد وجدت أنها تحتوي على كميات متفاوتة من البلادونا (belladonna)، وهي مادة سامّة.",
+          "src": [
+            "H-FDA-TEETHING-RISKS"
+          ]
+        },
+        {
+          "en": "As with any medicine for a child, check with a pharmacist or doctor before using a teething product. Never start or stop a child's medicine on your own.",
+          "ar": "وكما في أي دواء للطفل، اسألي الصيدلاني أو الطبيب قبل استعمال أي منتج للتسنين. ولا تبدئي دواءً للطفل ولا توقفيه من نفسك.",
+          "src": [
+            "H-NHS-TEETHING-TIPS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "How are a young child's teeth brushed?",
+        "ar": "كيف تُفرَّش أسنان الطفل الصغير؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS advises brushing as soon as the first milk tooth comes through, twice a day: last thing at night before bed, and at one other time.",
+          "ar": "في المملكة المتحدة، تنصح NHS بتفريش الأسنان من أول ما تطلع أول سنّ لبنية، مرتين في اليوم: آخر شيء في الليل قبل النوم، ومرة أخرى في أي وقت آخر.",
+          "src": [
+            "H-NHS-BABY-TEETH-CARE",
+            "H-NHS-BSIL-TOOTH-CARE"
+          ]
+        },
+        {
+          "en": "The NHS advises a smear of fluoride toothpaste for children under 3, and a pea-sized amount from 3 to 6. One NHS page says the toothpaste should contain at least 1,000 ppm fluoride, a strength shown on the label.",
+          "ar": "تنصح NHS بمسحة رقيقة من معجون أسنان فيه الفلورايد (fluoride) للأطفال دون 3 سنوات، وبكمية بحجم حبّة البازيلاء من 3 إلى 6 سنوات. وتقول إحدى صفحاتها إن المعجون يحتوي على 1,000 جزء في المليون (ppm) من الفلورايد على الأقل، وهذا الرقم مكتوب على العبوة.",
+          "src": [
+            "H-NHS-BABY-TEETH-CARE",
+            "H-NHS-BSIL-TOOTH-CARE"
+          ]
+        },
+        {
+          "en": "In the United States, the American Academy of Pediatric Dentistry (AAPD) advises the same amounts: a smear or rice-sized amount of fluoride toothpaste under 3, and a pea-sized amount from 3 to 6.",
+          "ar": "وفي الولايات المتحدة، تنصح الأكاديمية الأمريكية لطب أسنان الأطفال (AAPD) بالكميات نفسها: مسحة أو كمية بحجم حبّة الأرز من معجون فيه الفلورايد دون 3 سنوات، وكمية بحجم حبّة البازيلاء من 3 إلى 6 سنوات.",
+          "src": [
+            "H-AAPD-PARENT-FAQ"
+          ]
+        },
+        {
+          "en": "The NHS says to spit the toothpaste out after brushing and not rinse, because rinsing makes the fluoride work less well. It advises helping with brushing until the child does it well, normally until at least 7.",
+          "ar": "تقول NHS إن المعجون يُبصق بعد التفريش دون مضمضة بالماء، لأن المضمضة تُضعف عمل الفلورايد. وتنصح بمساعدة الطفل في التفريش إلى أن يتقنه وحده، ويكون ذلك عادة حتى عمر 7 سنوات على الأقل.",
+          "src": [
+            "H-NHS-BABY-TEETH-CARE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "feeding",
+      "title": {
+        "en": "How does sugar harm teeth?",
+        "ar": "كيف يضرّ السكر بالأسنان؟"
+      },
+      "points": [
+        {
+          "en": "WHO names free sugars, such as the sugar added to food and drinks, as the main risk in the diet for tooth decay.",
+          "ar": "تعدّ منظمة الصحة العالمية السكريات الحرّة، مثل السكر الذي يُضاف إلى الطعام والمشروبات، أهمّ عامل في الغذاء يسبّب تسوّس الأسنان.",
+          "src": [
+            "H-WHO-SUGARS-DENTAL-CARIES"
+          ]
+        },
+        {
+          "en": "WHO suggests keeping free sugars below 10% of the day's total energy intake, and ideally below 5%, to lower the risk.",
+          "ar": "وتقترح المنظمة أن تبقى السكريات الحرّة أقل من 10% من مجموع الطاقة التي يأخذها الجسم في اليوم، والأفضل أقل من 5%، حتى يقلّ الخطر.",
+          "src": [
+            "H-WHO-SUGARS-DENTAL-CARIES"
+          ]
+        },
+        {
+          "en": "For children aged 6 to 23 months, WHO's 2023 feeding guideline advises avoiding foods high in sugar, sugary drinks and sugar-free sweeteners.",
+          "ar": "وللأطفال من عمر 6 إلى 23 شهراً، تنصح إرشادات منظمة الصحة العالمية للتغذية لعام 2023 بتجنّب الأطعمة الغنية بالسكر، والمشروبات المحلّاة، والمُحلّيات الخالية من السكر.",
+          "src": [
+            "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE"
+          ]
+        },
+        {
+          "en": "In the United States, the AAPD advises putting nothing but water in a bottle a child has at bedtime.",
+          "ar": "وفي الولايات المتحدة، تنصح AAPD بألّا يوضع في رضّاعة النوم إلا الماء.",
+          "src": [
+            "H-AAPD-PARENT-FAQ"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When to see a doctor, dentist or pharmacist",
+        "ar": "متى نراجع الطبيب أو طبيب الأسنان أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "The AAP advises calling the child's doctor if a baby has fever, diarrhoea or cries much more than usual, instead of putting these down to teething.",
+          "ar": "تنصح AAP بالاتصال بطبيب الطفل إذا أصابته حرارة أو إسهال أو صار يبكي أكثر بكثير من المعتاد، بدل أن يُنسب ذلك إلى التسنين.",
+          "src": [
+            "H-AAP-TEETHING-PAIN"
+          ]
+        },
+        {
+          "en": "The NHS advises getting medical advice if a teething baby has any symptoms that worry you.",
+          "ar": "وتنصح NHS بطلب المشورة الطبية إذا ظهرت على الطفل الذي يسنّن أي أعراض تقلقك.",
+          "src": [
+            "H-NHS-TEETHING-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "In the United States, the AAPD advises a first dental visit by the child's first birthday.",
+          "ar": "في الولايات المتحدة، تنصح AAPD بأن تكون أول زيارة لطبيب الأسنان قبل أن يُتمّ الطفل سنته الأولى.",
+          "src": [
+            "H-AAPD-PARENT-FAQ"
+          ]
+        },
+        {
+          "en": "In Jordan, you can ask at your Ministry of Health centre or maternal and child health clinic where children's dental checks are offered nearby. The NHS also advises asking a pharmacist about teething products.",
+          "ar": "في الأردن، يمكنك السؤال في مركز وزارة الصحة أو عيادة الأمومة والطفولة القريبة منك عن مكان فحص أسنان الأطفال. وتنصح NHS أيضاً بسؤال الصيدلاني عن منتجات التسنين.",
+          "src": [
+            "H-NHS-TEETHING-TIPS"
+          ]
+        },
+        {
+          "en": "Toothache or a swelling on the gum needs a dentist. The NHS says a dental abscess, a pocket of pus caused by infection, needs urgent treatment by a dentist and will not go away on its own.",
+          "ar": "ألم الأسنان أو الانتفاخ في اللثة يحتاج إلى طبيب أسنان. وتقول NHS إن خُرّاج الأسنان (dental abscess)، وهو تجمّع صديد سببه التهاب جرثومي، يحتاج إلى علاج عاجل عند طبيب الأسنان ولا يزول وحده.",
+          "src": [
+            "H-NHS-DENTAL-ABSCESS",
+            "H-NHS-TOOTHACHE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "When to seek emergency care now",
+        "ar": "متى نطلب الطوارئ فوراً؟"
+      },
+      "points": [
+        {
+          "en": "Seek emergency care now if a child has toothache and the area around the eye or the neck is swollen. The NHS lists this as a reason to go to the emergency department.",
+          "ar": "اطلبي الطوارئ فوراً إذا كان عند الطفل ألم في الأسنان مع انتفاخ حول العين أو في الرقبة. تذكر NHS هذا سبباً للتوجّه إلى قسم الطوارئ.",
+          "src": [
+            "H-NHS-TOOTHACHE"
+          ]
+        },
+        {
+          "en": "Seek emergency care now if swelling in the mouth or neck makes it hard to breathe, swallow or speak. The NHS lists this as an emergency.",
+          "ar": "اطلبي الطوارئ فوراً إذا كان الانتفاخ في الفم أو الرقبة يصعّب التنفّس أو البلع أو الكلام. تعدّ NHS هذا حالة طارئة.",
+          "src": [
+            "H-NHS-TOOTHACHE"
+          ]
+        },
+        {
+          "en": "The FDA says the oxygen problem caused by benzocaine can start within minutes to one to two hours of use, even after the first use. If a child may have had benzocaine and seems unwell, seek emergency care now.",
+          "ar": "تقول FDA إن مشكلة الأكسجين التي يسبّبها البنزوكايين قد تبدأ خلال دقائق إلى ساعة أو ساعتين من استعماله، حتى من أول مرة. إذا احتمل أن الطفل أخذ البنزوكايين وبدا متعباً، اطلبي الطوارئ فوراً.",
+          "src": [
+            "H-FDA-TEETHING-RISKS"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "teething",
+      "teething baby",
+      "first tooth",
+      "baby teeth",
+      "milk teeth",
+      "teething fever",
+      "teething diarrhoea",
+      "teething gel",
+      "benzocaine",
+      "amber necklace",
+      "teething ring",
+      "teether",
+      "brushing baby teeth",
+      "fluoride toothpaste",
+      "tooth decay",
+      "cavities",
+      "bottle at bedtime",
+      "first dentist visit",
+      "toothache child",
+      "teething pain"
+    ],
+    "ar": [
+      "التسنين",
+      "تسنين",
+      "طلوع السنان",
+      "طلوع الاسنان",
+      "سنان البيبي",
+      "اسنان الطفل",
+      "الأسنان اللبنية",
+      "حرارة التسنين",
+      "اسهال التسنين",
+      "عضاضة",
+      "عضّاضة للبيبي",
+      "جل التسنين",
+      "قلادة كهرمان",
+      "سلسال كهرمان",
+      "فرشاية سنان للطفل",
+      "معجون اسنان اطفال",
+      "تسوس الاسنان",
+      "سوسة بالسن",
+      "رضاعة الليل",
+      "وجع سنان"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": [
+      "dis-fever-child",
+      "child-starting-solids",
+      "child-medicines-safety"
+    ]
+  },
+  "sources": [
+    {
+      "id": "H-NHS-TEETHING-SYMPTOMS",
+      "title": "Baby teething symptoms",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/babys-development/teething/baby-teething-symptoms/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-TEETHING-TIPS",
+      "title": "Tips for helping your teething baby",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-BABY-TEETH-CARE",
+      "title": "Looking after your baby's teeth",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/baby/babys-development/teething/looking-after-your-babys-teeth/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-BSIL-TOOTH-CARE",
+      "title": "Baby and toddler tooth care - Best Start in Life",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/best-start-in-life/how-to-take-care-of-your-baby-or-toddlers-teeth/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-TOOTHACHE",
+      "title": "Toothache",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/toothache/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-DENTAL-ABSCESS",
+      "title": "Dental abscess",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/dental-abscess/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-SUGARS-DENTAL-CARIES",
+      "title": "Sugars and dental caries",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries",
+      "year": "2025",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE",
+      "title": "WHO Guideline for complementary feeding of infants and young children 6–23 months of age",
+      "publisher": "World Health Organization",
+      "url": "https://iris.who.int/server/api/core/bitstreams/5abca011-4db2-4cf1-b959-45b756f7b600/content",
+      "year": "2023",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-FDA-TEETHING-RISKS",
+      "title": "Topical Drugs and Teething Jewelry Used for Teething Have Risks",
+      "publisher": "U.S. Food and Drug Administration",
+      "url": "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+      "year": "2024",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-AAP-TEETHING-PAIN",
+      "title": "Teething Pain Relief: How to Soothe Your Baby's Discomfort - HealthyChildren.org",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-Pain.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAPD-PARENT-FAQ",
+      "title": "Parent FAQ",
+      "publisher": "American Academy of Pediatric Dentistry",
+      "url": "https://www.aapd.org/resources/parent/faq/",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-EMHJ-CARIES-CHILDREN-EMR",
+      "title": "Prevalence of dental caries among children aged 5-15 years from 9 countries in the Eastern Mediterranean Region: a meta-analysis",
+      "publisher": "Eastern Mediterranean Health Journal (WHO Regional Office for the Eastern Mediterranean)",
+      "url": "https://doi.org/10.6719/emhj.20.050",
+      "year": "2020",
+      "jurisdiction": "OTHER",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "H-FDA-TEETHING-RISKS: page title",
+        "verdict": "unconfirmed",
+        "note": "The checker's search (2026-12-09) showed this FDA address, its warnings on benzocaine and lidocaine, the 'minutes to one to two hours' onset, teething jewellery and homeopathic tablets, but gave the page title only as the address words 'safely soothing teething pain infants and children'. The title kept is the researcher's; read it on the page before sign-off."
+      },
+      {
+        "point": "H-NHS-TOOTHACHE and H-NHS-DENTAL-ABSCESS",
+        "verdict": "unconfirmed",
+        "note": "Not reached in the checker's 6 searches. The A&E signs (swelling around the eye or neck; swelling making it hard to breathe, swallow or speak) and the abscess sentence rest on the researcher's recorded search result. Check both pages before sign-off; they carry the urgent section."
+      },
+      {
+        "point": "H-AAPD-PARENT-FAQ",
+        "verdict": "unconfirmed",
+        "note": "Not reached in the checker's searches. The toothpaste amounts, the bedtime bottle advice and the first visit by the first birthday rest on the researcher's recorded search result. The researcher's title 'AAPD' was replaced by 'Parent FAQ', which also needs reading on the page."
+      },
+      {
+        "point": "NHS: mild temperature below 38C; signs list; 6 months, before 4, after 12, born with a tooth; 5 to 7 months; 2 to 3 years",
+        "verdict": "unconfirmed",
+        "note": "The checker's search confirmed the NHS 'Baby teething symptoms' address and its sentence that there is no evidence teething causes diarrhoea, but not these other sentences, which rest on the researcher's recorded result."
+      },
+      {
+        "point": "NHS tips: soft fruit from 6 months, rusks; lack of evidence for teething gels; general mouth gels not for children",
+        "verdict": "unconfirmed",
+        "note": "The checker's search confirmed the page and its sentences on cooling in the fridge, never freezing, sugar-free painkilling medicine and never tying a teether around the neck, and found nothing on rusks or gels. These rest on the researcher's recorded result."
+      },
+      {
+        "point": "NHS: brush twice a day, last thing at night; Best Start in Life page title",
+        "verdict": "unconfirmed",
+        "note": "The checker's search confirmed the smear for babies, pea-sized amount from 3 to 6, at least 1,000 ppm on one NHS page, spit and do not rinse, and help until at least 7. The twice-a-day timing and the Best Start in Life page title rest on the researcher's recorded result."
+      },
+      {
+        "point": "Milk teeth ... 510 million children",
+        "verdict": "adjusted",
+        "note": "The checker's search of the WHO 'Sugars and dental caries' fact sheet (updated 14 August 2025) did not show 510 million; it says decay is the most common noncommunicable disease, affecting 2.5 billion people. The point now gives that figure with the year."
+      },
+      {
+        "point": "EMHJ 2020 review: Jordan among them, 65%",
+        "verdict": "adjusted",
+        "note": "PubMed record 32621509 (doi 10.6719/emhj.20.050) confirms 9 countries and 65% for milk teeth at age 5, but the abstract does not name the countries. The point now says the 9 countries are in the region that includes Jordan. Link changed to the DOI address."
+      },
+      {
+        "point": "Another AAP page: fever higher than 38.3C (101F)",
+        "verdict": "removed",
+        "note": "H-AAP-TEETHING-START was not found in the checker's searches. The AAP 'Teething Pain Relief' page, which was found, already says teething does not cause fever."
+      },
+      {
+        "point": "AAP adds that teething rings should be made of firm rubber",
+        "verdict": "removed",
+        "note": "Rested on H-AAP-TEETHING-START, not found. The finger-rubbing sentence is now sourced to the NHS and to the FDA page, whose search result described rubbing or massaging the gums with a finger and a chilled, not frozen, teething ring."
+      },
+      {
+        "point": "Stay with your baby while they chew, in case of choking",
+        "verdict": "removed",
+        "note": "The researcher flagged that it was not in the search extract, and the checker's search did not show it either."
+      },
+      {
+        "point": "Dribble can cause a rash on the chin",
+        "verdict": "removed",
+        "note": "Not shown in the checker's search of the NHS tips page; dropped to keep the care section to confirmed advice."
+      },
+      {
+        "point": "The NHS also does not recommend homeopathic teething products",
+        "verdict": "removed",
+        "note": "The checker's search of the NHS tips page found only that the MHRA keeps a list of licensed homeopathic products, not a recommendation against them. The FDA sentence is kept, worded as the search result gave it (warning against certain homeopathic tablets with inconsistent amounts of belladonna)."
+      },
+      {
+        "point": "Amber necklaces: The American Academy of Pediatrics says they do nothing to relieve pain",
+        "verdict": "removed",
+        "note": "Not shown in the checker's search of the AAP page; the FDA report of deaths and injuries, which was confirmed, is kept."
+      },
+      {
+        "point": "FDA: lidocaine should not be used for teething pain",
+        "verdict": "adjusted",
+        "note": "Reworded to what the FDA search result said: do not use benzocaine or other local anaesthetics for teething pain; any benefit does not outweigh the risks."
+      },
+      {
+        "point": "If a child becomes unwell after a numbing gel ... seek emergency care now",
+        "verdict": "adjusted",
+        "note": "The FDA result says symptoms may appear within minutes to one to two hours, even after the first use, and to seek medical care right away. The point now gives this timing. The FDA list of signs was not in any result, so no signs are listed."
+      },
+      {
+        "point": "WHO: free sugars ... honey, syrups and fruit juice",
+        "verdict": "adjusted",
+        "note": "The definition with honey, syrups and juice was not in the checker's results. The point now keeps only 'such as sugar added to food and drinks' and the confirmed wording 'main dietary risk factor'. The confirmed limits (below 10% of energy, ideally below 5%) were added as their own point."
+      },
+      {
+        "point": "WHO says children under 2 years should not be given sugar-sweetened drinks",
+        "verdict": "adjusted",
+        "note": "Not on the fact sheet in the checker's search. Replaced with the WHO 2023 complementary feeding guideline (H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE, the entry already used in child-starting-solids): avoid foods high in sugar, sugary drinks and sugar-free sweeteners for children aged 6 to 23 months."
+      },
+      {
+        "point": "The World Health Organization ... fluoride toothpaste of 1000 to 1500 ppm (H-WHO-ORAL-HEALTH)",
+        "verdict": "removed",
+        "note": "The WHO oral health fact sheet did not appear in the checker's searches; source dropped. The NHS 'at least 1,000 ppm' wording, which was confirmed, is kept."
+      },
+      {
+        "point": "AAPD advises against nursing a child to sleep",
+        "verdict": "adjusted",
+        "note": "Not reached in the checker's searches, and in a Jordanian app it could be read as advice against breastfeeding, which WHO supports. Only the bottle advice (nothing but water in a bedtime bottle) is kept, flagged above as unconfirmed."
+      },
+      {
+        "point": "NHS hospital leaflet: sugary drinks never in a bottle; free-flow cup at 6 months; sugar-free medicines (H-NHS-ROYALDEVON-BABY-TEETH)",
+        "verdict": "removed",
+        "note": "Local NHS trust leaflet not found in the checker's searches; source dropped."
+      },
+      {
+        "point": "Dummies never dipped in anything sweet (H-NHS-WESTLONDON-BABY-TEETH-GUMS)",
+        "verdict": "removed",
+        "note": "Local NHS leaflet not found in the checker's searches; the researcher also flagged its wording. Source dropped."
+      },
+      {
+        "point": "Dummies and thumb sucking can push the front teeth apart (H-NHS-SWL-DUMMIES-THUMB)",
+        "verdict": "removed",
+        "note": "Not found in the checker's searches; the researcher was unsure it was this page. Source dropped."
+      },
+      {
+        "point": "NHS advice is to take a child to the dentist once the first milk teeth appear (H-NHS-BEDSLUTON-DENTAL-HEALTH)",
+        "verdict": "removed",
+        "note": "Local NHS page not found in the checker's searches; source dropped. The AAPD first-visit advice is kept, flagged above."
+      },
+      {
+        "point": "If a baby is still in pain ... from a certain age",
+        "verdict": "adjusted",
+        "note": "The checker's search confirmed the NHS sentence on sugar-free painkilling medicine. Reworded to name the medicines by general name only, with no ages or amounts, and to say the pharmacist or doctor confirms suitability and amount."
+      },
+      {
+        "point": "As with any medicine for a child, check with a pharmacist or doctor",
+        "verdict": "adjusted",
+        "note": "Added the house rule: never start or stop a child's medicine on your own."
+      },
+      {
+        "point": "In Jordan, you can ask at your Ministry of Health health centre",
+        "verdict": "adjusted",
+        "note": "Kept as signposting only; no Jordanian Ministry of Health page on children's dental services was found, so it makes no claim about which services exist. The pharmacist sentence now attributes the advice to the NHS."
+      },
+      {
+        "point": "Title and summary",
+        "verdict": "adjusted",
+        "note": "Title set to the topic title given. Summary rewritten to say the fever and diarrhoea position is the AAP's in the United States, since the NHS lists a mild temperature below 38C."
+      }
+    ]
+  }
+}

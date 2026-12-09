@@ -1,5 +1,5 @@
-// The painted face of Dr Salma: eyes, lashes, brows, lips, teeth, tongue and blush are drawn
-// on one canvas that is wrapped onto the front of the 3D head.
+// The painted face of a character: eyes, lashes, brows, lips, teeth, tongue, and blush or a
+// beard, are drawn on one canvas that is wrapped onto the front of the 3D head.
 // Everything is drawn in "face units": x to the viewer's right, y up, origin at the centre of
 // the skull; the eye line sits a little below the origin and the chin near y = -1.1.
 

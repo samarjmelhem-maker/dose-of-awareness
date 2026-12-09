@@ -1,6 +1,7 @@
-// Dr Salma's hair: long, dark brown, parted on one side. A sculpted cap follows the skull and
-// sweeps across the forehead; lofted locks fall over one shoulder in front and behind the
-// other, where the hair is tucked behind the ear. Painted streaks give the strands.
+// Hair. Dr Salma's is long, dark brown, parted on one side: a sculpted cap follows the skull
+// and sweeps across the forehead; lofted locks fall over one shoulder in front and behind the
+// other, where the hair is tucked behind the ear. Dr Omar's is short: a cap only, fuller on
+// top, close at the temples and ending in sideburns. Painted streaks give the strands.
 
 import * as THREE from "../../../vendor/three/three.module.min.js";
 import { smooth, gauss, clamp, makeRng, mixHex, spline } from "./util.js";

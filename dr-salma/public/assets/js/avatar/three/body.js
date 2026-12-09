@@ -1,7 +1,8 @@
-// The upper body of Dr Salma: torso in a white coat over a teal top, lapels, collar, buttons,
-// stethoscope and name badge. Sizes are metres in "chest space" (x to her left, y up, z toward
-// the viewer). The coat front, the teal top and the skin of the neckline are painted on one
-// canvas that is wrapped on the front of the torso; lapels and collar are raised geometry.
+// The upper body of a character: torso in a white coat over a teal top (Dr Salma) or over a
+// shirt and tie (Dr Omar), lapels, collar, buttons, stethoscope and name badge. Sizes are
+// metres in "chest space" (x to the character's left, y up, z toward the viewer). The coat
+// front, what is worn under it and the skin of the neckline are painted on one canvas that is
+// wrapped on the front of the torso; lapels and collar are raised geometry.
 
 import * as THREE from "../../../vendor/three/three.module.min.js";
 import { keyed } from "../math.js";
