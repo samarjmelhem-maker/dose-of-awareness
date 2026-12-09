@@ -663,7 +663,7 @@ export function mount(root, ctx) {
     correction.dataset.verdict = verdict;
     correction.lang = turnLang;
     const again = verdict !== "fact" ? firstSentence(item.fact) : "";
-    correction.replaceChildren(
+    correction.replaceChildren(...[
       el("p", { class: "rcard__label" }, icon("check"), el("span", { text: t("talk.rumour.fact") })),
       el("p", { class: "rcard__fact", dir: "auto", text: item.fact }),
       item.statement ? el("div", { class: "rcard__said", dataset: { verdict } },
@@ -672,7 +672,7 @@ export function mount(root, ctx) {
       item.why ? el("h3", { class: "rcard__whyH", text: t("talk.rumour.why." + verdict) }) : null,
       item.why ? el("p", { class: "rcard__why", dir: "auto", text: item.why }) : null,
       again && again !== item.fact.trim() && item.why ? el("p", { class: "rcard__again", dir: "auto" }, el("b", { text: t("talk.rumour.again") }), " ", again) : null
-    );
+    ].filter(Boolean)); // the browser would write a missing part as the word "null"
   }
 
   // The name of the first source of an answer, for the text that is shared.
@@ -850,18 +850,19 @@ export function mount(root, ctx) {
   }
   // The opening row shows what she can talk about, not only vaccines: when the health library has topics and the
   // row holds none, two of them (pregnancy care first, then women's health) take the last places.
-  const TOPIC_ORDER = { "": ["pregnancy", "gyn", "diseases", "medicines"], self: ["gyn", "pregnancy"], pregnant: ["pregnancy", "medicines"], child: ["diseases"], elder: ["diseases"] };
+  const TOPIC_ORDER = { "": ["pregnancy", "gyn", "diseases", "medicines"], self: ["gyn", "pregnancy"], pregnant: ["pregnancy", "medicines"], child: ["children", "children", "diseases"], elder: ["diseases"] };
   function widen(list) {
     const topics = list.filter((item) => item.topicId);
     const cards = list.filter((item) => !item.topicId);
     const room = 5;
-    const want = (state.about || "") === "" ? 2 : 1;
+    // "My child" leans the row towards child care: two of its topics
+    const want = (state.about || "") === "" || state.about === "child" ? 2 : 1;
     if (!topics.length) {
       const lang = ctx.lang();
       const all = (ctx.health && ctx.health.topics) || [];
       for (const group of TOPIC_ORDER[state.about || ""] || TOPIC_ORDER[""]) {
         if (topics.length >= want) break;
-        const topic = all.find((item) => item.group === group && item.title && item.title[lang]);
+        const topic = all.find((item) => item.group === group && item.title && item.title[lang] && !topics.some((have) => have.topicId === item.id));
         if (topic) topics.push({ label: topic.title[lang], topicId: topic.id });
       }
     }

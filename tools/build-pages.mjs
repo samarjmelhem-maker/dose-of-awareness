@@ -210,8 +210,8 @@ const VERSION = "dose-${hash.digest("hex").slice(0, 10)}";
 const CORE = ${JSON.stringify(core)};
 /* Dr Omar's drawn figure, kept one file at a time: a copy of the site without Dr Salma's folder still works offline, with his older drawing. */
 const FIGURE = ${JSON.stringify(figure2d)};
-/* Under dr-salma/ only the files of the figure that Dr Omar's room shares (the avatar module, its style sheet and the 3D library) are kept. */
-const SHARED = /\\/dr-salma\\/public\\/assets\\/(?:js\\/avatar\\/|vendor\\/three\\/|css\\/avatar\\.css$)/;
+/* Under dr-salma/ only the files of the figure that Dr Omar's room shares (the avatar module, its style sheet, the 3D library and the font of its 3D badge) are kept. */
+const SHARED = /\\/dr-salma\\/public\\/assets\\/(?:js\\/avatar\\/|vendor\\/three\\/|css\\/avatar\\.css$|fonts\\/alexandria-arabic\\.woff2$)/;
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE).then(() => Promise.all(FIGURE.map(f => c.add(f).catch(() => null))))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

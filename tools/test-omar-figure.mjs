@@ -2,7 +2,8 @@
 // What it does: opens the site from this folder in a hidden browser (a small local server, nothing leaves this computer)
 //   and checks his room in Arabic and English, on a phone (390 px) and a wide screen (1280 px), in the app view (?app=1)
 //   and inside another page (?embed=1): his drawing shows at once and his figure from the shared avatar module takes its
-//   place, his badge reads «د. عمر», he comes in 3D on a browser that can draw it and then settles into 2D, a typed question
+//   place, his badge reads «د. عمر», he comes in 3D on a browser that can draw it and then settles into 2D (at once when the
+//   question box is tapped), typing is not held up by him (every key timed to the next picture), a typed question
 //   still gets its answer and moves his mouth, a danger sign still gets the emergency answer first, a question in Dr Salma's
 //   field still ends with the line and button to her, no script errors, no missing files, no sideways scrolling.
 //   Then: straight to 2D without WebGL, with reduced motion and with both settings at "2d" (the 3D files are never
@@ -107,18 +108,19 @@ try {
     ok(st.badge === "د. عمر", "his room " + tag + ": his badge reads «د. عمر»", st.badge);
     await page.waitForTimeout(600);
     await shot(page.locator("#o-stage"), name + "-1-2d");
-    /* the avatar must not hold up typing: each key is timed while his 3D entrance is being prepared */
-    await page.click("#o-q");
-    let slow = 0;
-    for (const ch of "hello") { const a = Date.now(); await page.keyboard.type(ch); await page.evaluate(() => new Promise(r => requestAnimationFrame(() => r()))); slow = Math.max(slow, Date.now() - a); }
-    await page.fill("#o-q", "");
-    timings.push(slow);
-    ok(slow < 400, "his room " + tag + ": typing is not held up by the figure (slowest key " + slow + " ms)");
     const in3d = await modeIs(page, "3d", 12000);
     ok(in3d, "his room " + tag + ": he first appears in 3D on a browser that can draw it");
     if (in3d) { await page.waitForTimeout(900); await shot(page.locator("#o-stage"), name + "-2-3d"); }
-    const back = await modeIs(page, "2d", 16000);
-    ok(back, "his room " + tag + ": then he settles into 2D");
+    if (mode === "app") ok(await modeIs(page, "2d", 16000), "his room " + tag + ": then he settles into 2D by himself");
+    /* the visitor about to type: he takes his 2D form at once, and the keys are not held up (each key timed to the next picture) */
+    await page.click("#o-q");
+    if (mode === "embed") ok(await modeIs(page, "2d", 2500), "his room " + tag + ": a tap in the question box brings him to 2D at once");
+    await page.evaluate(() => { window.__k = []; document.addEventListener("keydown", e => { const t = e.timeStamp; requestAnimationFrame(() => window.__k.push(performance.now() - t)); }, true); });
+    for (const ch of "hello there") { await page.keyboard.type(ch); await page.waitForTimeout(90); }
+    const slow = Math.round(Math.max(...(await page.evaluate(() => window.__k))));
+    await page.fill("#o-q", "");
+    timings.push(slow);
+    ok(slow < 250, "his room " + tag + ": typing is not held up by the figure (slowest key " + slow + " ms)");
     await page.waitForTimeout(700);
     await shot(page.locator("#o-stage"), name + "-3-settled");
     const r = await ask(page, Q[lang]);
@@ -219,7 +221,7 @@ try {
   {
     /* beside the subtitles of a live conversation: the small still picture */
     const page = await open(gl, "omar.html?lang=ar", "subtitles face");
-    const s = await page.evaluate(() => { const c = document.querySelector("#o-cap"); c.hidden = false; const i = c.querySelector(".ostill img"); return new Promise(r => setTimeout(() => r(!!(i && i.complete && i.naturalWidth)), 800)); });
+    const s = await page.evaluate(() => { const c = document.querySelector("#o-cap"); c.hidden = false; document.querySelector("#o-cap-t").textContent = document.documentElement.lang === "ar" ? "أهلاً، أنا د. عمر." : "Hello, I am Dr Omar."; c.querySelector(".ofig").classList.add("speaking"); c.scrollIntoView({ block: "center" }); const i = c.querySelector(".ostill img"); return new Promise(r => setTimeout(() => r(!!(i && i.complete && i.naturalWidth)), 800)); });
     ok(s, "his room: the face beside the subtitles is the still picture of his figure");
     await shot(page.locator("#o-cap"), "subtitles-face");
     await page.done();
@@ -229,6 +231,6 @@ try {
 } finally {
   await gl.close(); await nogl.close(); await server.close();
 }
-if (timings.length) console.log("Slowest key while his figure loads: " + Math.max(...timings) + " ms (of " + timings.length + " rooms)");
+if (timings.length) console.log("Slowest key in his room, from key to picture: " + Math.max(...timings) + " ms (of " + timings.length + " rooms)");
 console.log("\n" + passed + " checks passed, " + failures.length + " failed.");
 if (failures.length) { console.log(failures.map(f => "  - " + f).join("\n")); process.exit(1); }

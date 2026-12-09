@@ -225,7 +225,7 @@ async function measure(profileName, lang) {
 
     // the screens were fetched in the background while the page was idle: each change is timed; for each screen
     // the middle of its tries is taken, and the slowest screen counts
-    for (const name of ["learn", "journey", "myths", "visit", "talk"]) {
+    for (const name of ["learn", "videos", "myths", "journey", "talk"]) {
       timer = page.evaluate((view) => window.__time(() => {
         if (view === "talk") return !document.getElementById("view-talk").hidden;
         const box = document.getElementById("view-other");

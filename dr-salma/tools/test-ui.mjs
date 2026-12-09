@@ -32,12 +32,18 @@ const pub = path.join(root, "public");
 const shots = path.join(root, "shots", "app");
 const onDisk = (rel) => fs.existsSync(path.join(pub, rel));
 
-const VIEWS = ["learn", "topic", "myths", "journey", "visit", "sources", "about"];
+const VIEWS = ["learn", "topic", "myths", "journey", "visit", "sources", "about", "videos"];
 // One topic page is opened too: the first topic of the health library, or a made-up id (the page then says so calmly).
 let firstTopic = "demo";
 try { const lib = await import("../public/assets/data/health.js"); if (lib.health.topics.length) firstTopic = lib.health.topics[0].id; } catch (error) { /* no library yet */ }
 const TOPIC_ROUTE = "topic-" + firstTopic;
-const ROUTES = ["talk", "learn", "topics", "journey", "myths", "visit", "sources", "about", TOPIC_ROUTE];
+// One film and one correction are opened too, by their own addresses.
+let firstFilm = "demo", firstRumour = "mf01";
+try { const films = await import("../public/assets/data/videos.js"); if (films.videos.items.length) firstFilm = films.videos.items[0].id; } catch (error) { /* no films yet */ }
+try { const lib = await import("../public/assets/data/health.js"); if ((lib.health.rumours || []).length) firstRumour = lib.health.rumours[0].id; } catch (error) { /* no rumour sets yet */ }
+const FILM_ROUTE = "video-" + firstFilm;
+const RUMOUR_ROUTE = "rumour-" + firstRumour;
+const ROUTES = ["talk", "learn", "topics", "videos", "journey", "myths", "rumours", "visit", "sources", "about", TOPIC_ROUTE, FILM_ROUTE, RUMOUR_ROUTE];
 const WIDTHS = [320, 360, 390, 412];
 const OPTIONAL = ["assets/js/core/conversation.js", "assets/js/avatar/index.js", "assets/css/views.css", "assets/js/i18n-views.js", "assets/data/health.js"]
   .concat(VIEWS.map((name) => `assets/js/views/${name}.js`));
@@ -320,7 +326,7 @@ for (const lang of ["ar", "en"]) {
       const soon = await page.evaluate(() => !!document.querySelector("#view-other:not([hidden]) .soon"));
       if (soon) waiting.push(route);
       const current = await page.evaluate(() => (document.querySelector("#tabbar a[aria-current='page']") || { dataset: {} }).dataset.tab || "");
-      const want = { talk: "talk", learn: "learn", topics: "learn", [TOPIC_ROUTE]: "learn", journey: "journey", myths: "myths", visit: "visit" }[route] || "";
+      const want = { talk: "talk", learn: "learn", topics: "learn", [TOPIC_ROUTE]: "learn", videos: "videos", [FILM_ROUTE]: "videos", journey: "journey", visit: "journey", myths: "myths", rumours: "myths", [RUMOUR_ROUTE]: "myths" }[route] || "";
       need(current === want, `the tab for #${route} is "${current}", expected "${want}"`);
       if (lang === "ar" || route === "talk") await shot(page, `route-${route}-${lang}`);
       if (!soon) await scanContrast(page, `#${route} ${lang}`);
@@ -1072,6 +1078,164 @@ await check("inside a frame that forbids forms (sandbox=\"allow-scripts allow-sa
   await page.screenshot({ path: path.join(shots, "sandboxed-frame-en.png") });
   await context.close();
   need(seen.framed && seen.text > 40 && seen.field === "", "the answer did not show inside the sandboxed frame: " + JSON.stringify(seen));
+  need(!trouble.length, "page errors: " + trouble.join(" | "));
+});
+
+/* ───────────── films, rumours, sharing and the merged app ───────────── */
+
+await check("the five tabs fit at 320 px in both languages, no label cut off", async () => {
+  const problems = [];
+  for (const lang of ["ar", "en"]) {
+    const { page, close } = await open({ width: 320, height: 700, lang });
+    const seen = await page.evaluate(() => Array.from(document.querySelectorAll("#tabbar a")).map((link) => {
+      const label = link.querySelector("span");
+      const box = link.getBoundingClientRect(), text = label.getBoundingClientRect();
+      return { tab: link.dataset.tab, cut: label.scrollWidth > label.clientWidth + 1 || text.left < box.left - 0.5 || text.right > box.right + 0.5, text: label.textContent };
+    }));
+    if (seen.length !== 5) problems.push(`${lang}: ${seen.length} tabs`);
+    for (const tab of seen) if (tab.cut) problems.push(`${lang}: "${tab.text}" does not fit`);
+    if (seen.map((tab) => tab.tab).join() !== "talk,learn,videos,myths,journey") problems.push(`${lang}: order ${seen.map((tab) => tab.tab).join()}`);
+    await shot(page, `tabs-${lang}-320`);
+    await close();
+  }
+  need(!problems.length, problems.join(" | "));
+});
+
+await check("a correction asked from the rumours screen is answered fact first; the answer can be shared through the app's own sheet", async () => {
+  const problems = [];
+  for (const lang of ["en", "ar"]) {
+    const { page, errors, close } = await open({ lang });
+    // from one correction on the rumours screen, "Let Dr Salma explain" asks her for it
+    const before = await turnId(page);
+    await page.evaluate((hash) => { location.hash = hash; }, "#" + RUMOUR_ROUTE);
+    await page.waitForSelector('.rone [data-act="explain"]', { timeout: 15000 });
+    await page.click('.rone [data-act="explain"]');
+    await page.waitForFunction(() => !document.getElementById("view-talk").hidden, null, { timeout: 10000 });
+    await answered(page, before);
+    await page.waitForTimeout(300);
+    const seen = await page.evaluate(() => {
+      const card = document.querySelector(".answer");
+      const rc = card.querySelector(".rcard:not([hidden])");
+      const order = rc ? Array.from(rc.children).map((n) => n.className.split(" ")[0]) : [];
+      return { rumour: card.classList.contains("answer--rumour"), order, fact: rc && rc.querySelector(".rcard__fact") ? rc.querySelector(".rcard__fact").textContent.length : 0, share: !!card.querySelector('[data-act="share-answer"]') };
+    });
+    if (!parts.conversation) { await close(); return { pending: "the real conversation part is not on disk" }; }
+    if (!seen.rumour || seen.fact < 20) problems.push(`${lang}: no correction card: ${JSON.stringify(seen)}`);
+    else if (!(seen.order.indexOf("rcard__fact") >= 0 && seen.order.indexOf("rcard__fact") < seen.order.indexOf("rcard__said"))) problems.push(`${lang}: the fact is not first: ${seen.order.join(",")}`);
+    await shot(page, `talk-${lang}-390-rumour`);
+    if (seen.share) {
+      await page.click('.answer [data-act="share-answer"]');
+      await page.waitForSelector(".sheet .share__grid", { timeout: 8000 }).catch(() => problems.push(`${lang}: the share sheet did not open`));
+      const sheet = await page.evaluate(() => ({
+        links: Array.from(document.querySelectorAll(".share__btn[href]")).map((a) => a.getAttribute("href")),
+        preview: (document.querySelector(".share__preview") || {}).textContent || "",
+        picture: !!document.querySelector(".share__pic img")
+      }));
+      if (!sheet.links.length || !sheet.links.every((href) => /^https:\/\//.test(href))) problems.push(`${lang}: the channels are not plain https links`);
+      if (!["wa.me", "facebook.com", "x.com", "t.me"].every((host) => sheet.links.some((href) => href.includes(host)))) problems.push(`${lang}: a channel is missing`);
+      if (!sheet.picture) problems.push(`${lang}: no picture of the correction`);
+      await shot(page, `share-${lang}-390`);
+      await page.click('.share__btn[data-channel="copy"]');
+      await page.waitForFunction(() => { const s = document.querySelector(".share__status"); const box = document.querySelector(".share__copybox"); return (s && s.textContent.trim()) || (box && !box.hidden); }, null, { timeout: 5000 }).catch(() => problems.push(`${lang}: copying gave no sign`));
+      await page.keyboard.press("Escape");
+    } else problems.push(`${lang}: no share button under the answer`);
+    await close();
+    if (errors.length) problems.push(`${lang}: console: ${errors[0]}`);
+  }
+  need(!problems.length, problems.slice(0, 4).join(" | "));
+});
+
+// Her room inside the merged app: the same files under a /dr-salma/ address.
+async function openInside({ lang = "en", query = "", hash = "talk" } = {}) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", locale: lang === "ar" ? "ar-JO" : "en-GB" });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route("**/site/dr-salma/**", async (route) => {
+    const url = route.request().url().replace("/site/dr-salma/", "/");
+    if (!parts.conversation && url.endsWith("/assets/js/core/conversation.js")) return route.fulfill({ contentType: "text/javascript; charset=utf-8", body: standinSource });
+    const response = await route.fetch({ url });
+    await route.fulfill({ response });
+  });
+  await page.addInitScript(() => { try { localStorage.setItem("drsalma.met", "true"); } catch (error) { /* storage refused */ } });
+  await page.goto(`${base}site/dr-salma/index.html?lang=${lang}${query}#${hash}`);
+  await page.waitForSelector("html[data-ready='1']", { timeout: 20000 });
+  return { page, errors, close: () => context.close() };
+}
+
+await check("inside the merged app: the switch and the app's home in the menu, no install card, her room remembered, a hand-over button to Dr Omar", async () => {
+  const problems = [];
+  const inside = await openInside({ lang: "en" });
+  const state = await inside.page.evaluate(() => ({ manifest: !!document.querySelector('link[rel="manifest"]'), doctor: localStorage.getItem("dw.doctor") }));
+  if (state.manifest) problems.push("the install card is still linked");
+  if (state.doctor !== "salma") problems.push("dw.doctor is " + state.doctor);
+  await inside.page.click('[data-act="more"]');
+  await inside.page.waitForSelector(".sheet");
+  const menu = await inside.page.evaluate(() => ({ swap: (document.querySelector('.sheet [data-act="switch-doctor"]') || {}).href || "", home: (document.querySelector('.sheet [data-act="app-home"]') || {}).href || "" }));
+  if (!/doctors\.html$/.test(menu.swap) || !/index\.html$/.test(menu.home)) problems.push("menu: " + JSON.stringify(menu));
+  await shot(inside.page, "more-merged-en-390");
+  await inside.page.keyboard.press("Escape");
+  const before = await ask(inside.page, "Which vaccines do I need for Umrah?");
+  await answered(inside.page, before);
+  const hand = await inside.page.evaluate(() => { const box = document.querySelector(".answer .handover"); return box ? { line: box.querySelector(".handover__line").textContent.length, go: (box.querySelector(".handover__go") || {}).href || "" } : null; });
+  if (parts.conversation) {
+    if (!hand) problems.push("no hand-over under an Umrah question");
+    else if (!/omar\.html$/.test(hand.go)) problems.push("the hand-over has no button to Dr Omar: " + JSON.stringify(hand));
+  }
+  await shot(inside.page, "handover-merged-en-390");
+  if (inside.errors.length) problems.push("errors: " + inside.errors[0]);
+  await inside.close();
+  // her own app (?solo=1): no switch, no home, a hand-over line with no button
+  const alone = await openInside({ lang: "en", query: "&solo=1" });
+  const own = await alone.page.evaluate(() => ({ manifest: !!document.querySelector('link[rel="manifest"]') }));
+  if (!own.manifest) problems.push("her own app lost its install card");
+  await alone.page.click('[data-act="more"]');
+  await alone.page.waitForSelector(".sheet");
+  if (await alone.page.evaluate(() => !!document.querySelector('.sheet [data-act="switch-doctor"], .sheet [data-act="app-home"]'))) problems.push("her own app offers the merged app's links");
+  await alone.page.keyboard.press("Escape");
+  const b2 = await ask(alone.page, "Which vaccines do I need for Umrah?");
+  await answered(alone.page, b2);
+  const hand2 = await alone.page.evaluate(() => { const box = document.querySelector(".answer .handover"); return box ? { go: !!box.querySelector(".handover__go") } : null; });
+  if (parts.conversation && hand2 && hand2.go) problems.push("her own app shows a button to Dr Omar");
+  if (alone.errors.length) problems.push("errors: " + alone.errors[0]);
+  await alone.close();
+  need(!problems.length, problems.join(" | "));
+});
+
+await check("inside a strict frame (sandbox=\"allow-scripts\", no forms, popups or same origin): the app starts, sharing uses its own sheet, a film shows its player or a clear message, nothing throws", async () => {
+  // (service workers are left alone here: blocking them adds a test script that a strict frame refuses)
+  const context = await browser.newContext({ viewport: { width: 420, height: 900 } });
+  const page = await context.newPage();
+  const trouble = [];
+  page.on("pageerror", (error) => trouble.push(error.message));
+  // A frame with no origin of its own may load the app's files only from a host that allows it, as public file hosts do.
+  await page.route(base + "**", async (route) => {
+    if (!parts.conversation && route.request().url().includes("/assets/js/core/conversation.js")) return route.fulfill({ contentType: "text/javascript; charset=utf-8", body: standinSource, headers: { "Access-Control-Allow-Origin": "*" } });
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), "access-control-allow-origin": "*" } });
+  });
+  const other = await startServer({ port: 0 });
+  await page.goto((other.url.endsWith("/") ? other.url : other.url + "/") + "assets/voice/README.txt");
+  await page.setContent(`<iframe sandbox="allow-scripts" src="${base}index.html?lang=en#talk" width="400" height="860" title="app"></iframe>`);
+  const frame = await (await page.waitForSelector("iframe")).contentFrame();
+  await frame.waitForSelector("html[data-ready='1']", { timeout: 25000 }).catch(() => { throw new Error("the app did not start inside the strict frame: " + (trouble.join(" | ") || "no error was logged")); });
+  // share the app from the menu: the app's own sheet, never the system one
+  await frame.click('[data-act="more"]');
+  await frame.waitForSelector(".sheet");
+  await frame.click('.sheet [data-act="share-app"]');
+  await frame.waitForSelector(".sheet .share__grid", { timeout: 8000 }).catch(() => { throw new Error("sharing did not fall back to the app's own sheet"); });
+  await frame.click('.share__btn[data-channel="copy"]');
+  await frame.waitForFunction(() => { const s = document.querySelector(".share__status"); const box = document.querySelector(".share__copybox"); return (s && s.textContent.trim()) || (box && !box.hidden); }, null, { timeout: 5000 }).catch(() => { throw new Error("copying gave no sign inside the strict frame"); });
+  await page.screenshot({ path: path.join(shots, "strict-frame-share-en.png") });
+  await frame.press("body", "Escape").catch(() => null);
+  await frame.evaluate((hash) => { location.hash = hash; }, "#" + FILM_ROUTE);
+  await frame.waitForSelector(".vone, .vempty-page", { timeout: 15000 });
+  const film = await frame.evaluate(() => ({ player: !!document.querySelector(".vplayer__video, .vplayer__out"), message: !!document.querySelector(".vplayer__trouble, .vempty-page"), frame: !!document.querySelector("iframe") }));
+  await page.screenshot({ path: path.join(shots, "strict-frame-film-en.png") });
+  await context.close();
+  await other.close();
+  need(film.player || film.message, "the film page shows neither a player nor a message");
+  need(!film.frame, "an outside player was loaded inside the strict frame");
   need(!trouble.length, "page errors: " + trouble.join(" | "));
 });
 

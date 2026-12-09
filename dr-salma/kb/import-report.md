@@ -19,7 +19,7 @@ Edition 2026-12-08. Evidence checked 2026-12-08. Produced by `npm run kb` from t
 | scenarios | 24 |
 | conversations | 3 |
 | mythfact | 16 |
-| concepts | 78 |
+| concepts | 86 |
 
 ## Word files
 

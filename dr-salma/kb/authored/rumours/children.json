@@ -36,7 +36,9 @@
           "can I give my 3 month old water in summer?",
           "baby under 6 months needs water in hot weather",
           "newborn gets thirsty in summer, give him water",
-          "give babies anise or herbal tea for thirst"
+          "give babies anise or herbal tea for thirst",
+          "is it ok to give a young baby water to drink when the weather is hot?",
+          "should I offer my newborn a bottle of water in a heatwave?"
         ],
         "ar": [
           "الرضيع بحاجة لمي بالصيف",
@@ -50,7 +52,9 @@
           "شوية ماي للبيبي بالشوب ما بتضر",
           "بقولوا الرضيع بيعطش وبدّه ماي غير الحليب",
           "هل يحتاج الرضيع إلى الماء في الصيف؟",
-          "اعطيه شاي أعشاب أو كمون حتى يرتوي"
+          "اعطيه شاي أعشاب أو كمون حتى يرتوي",
+          "مي للرضيع اللي عمره أقل من ست شهور بأيام الصيف",
+          "البيبي بيعطش بالحر، بعطيه يانسون؟"
         ]
       }
     },
@@ -100,7 +104,9 @@
           "ستي بتحط عسل على لهاية الولد",
           "العسل الطبيعي مفيد للرضيع",
           "هل يجوز إعطاء العسل للرضيع؟",
-          "بقولوا العسل بالرضّاعة بنيّم الطفل"
+          "بقولوا العسل بالرضّاعة بنيّم الطفل",
+          "رأيك أحط شوية عسل بحليب الرضيع؟",
+          "العسل على مصاصة البيبي بيسكّته"
         ]
       }
     },
@@ -190,7 +196,9 @@
           "baby who spits up a lot still sleeps on back",
           "is it right that babies sleep on their back?",
           "will a baby who brings up milk choke if he sleeps on his back?",
-          "is it safer for a sicky baby to sleep on his side or front?"
+          "is it safer for a sicky baby to sleep on his side or front?",
+          "babies who bring up milk should be put down on their tummy",
+          "a baby with reflux is safer sleeping on the side"
         ],
         "ar": [
           "الرضيع لازم ينام على ظهره",
@@ -204,7 +212,9 @@
           "ينام الرضيع على ظهره دائماً",
           "بقولوا النوم على الظهر للرضيع أحسن",
           "إذا نام البيبي على ظهره وهو بيرجّع بيختنق؟",
-          "الأحسن الرضيع اللي بيستفرغ ينام على جنبه أو على بطنه"
+          "الأحسن الرضيع اللي بيستفرغ ينام على جنبه أو على بطنه",
+          "الرضيع اللي بيستفرغ نومته على البطن أأمن من الظهر",
+          "الرضيع اللي بيرجّع أحسن ينام على جنبه"
         ]
       }
     },
@@ -242,7 +252,9 @@
           "fever from teething is normal",
           "my baby has fever because his teeth are coming",
           "diarrhoea is from teething, nothing to worry about",
-          "teething causes diarrhea and temperature"
+          "teething causes diarrhea and temperature",
+          "teething explains the temperature and the runny stools, no doctor needed",
+          "is fever and diarrhoea just from his teeth coming in?"
         ],
         "ar": [
           "التسنين بيجيب حرارة",
@@ -255,7 +267,9 @@
           "بسنّن عشان هيك معه إسهال وحرارة",
           "التسنين يسبب الحمى والإسهال",
           "بقولوا لما يسنن الولد بيسخن عادي",
-          "ما في داعي للدكتور هاد تسنين"
+          "ما في داعي للدكتور هاد تسنين",
+          "السخونة والإسهال من طلوع السنان، ما في داعي للطبيب",
+          "ابني بطلّع سنان وسخن ومعه إسهال، طبيعي؟"
         ]
       }
     },
@@ -292,7 +306,9 @@
           "they say any fever under three months means doctor straight away",
           "does a baby under 3 months with 38C need the doctor?",
           "fever of 38 in a newborn needs checking",
-          "young baby with temperature should be seen at once"
+          "young baby with temperature should be seen at once",
+          "my 6 week old has a temperature of 38, can it wait until morning?",
+          "a newborn with a temperature can wait to see the doctor tomorrow"
         ],
         "ar": [
           "الرضيع تحت 3 شهور إذا سخن لازم دكتور",
@@ -303,7 +319,9 @@
           "المولود إذا سخن ما بنستنى",
           "أي حرارة عند الرضيع تحت ثلاث شهور لازم طبيب",
           "بقولوا سخونة المولود ما بتستنى",
-          "هل يحتاج الرضيع دون 3 أشهر المصاب بالحمى للطبيب فوراً؟"
+          "هل يحتاج الرضيع دون 3 أشهر المصاب بالحمى للطبيب فوراً؟",
+          "الرضيع عمره شهر وحرارته 38، بستنى للصبح؟",
+          "المولود الصغير إذا سخن بنستنى ولا بنروح فورًا؟"
         ]
       }
     },
@@ -353,7 +371,9 @@
           "الرشح ما بروح بدون مضاد",
           "المضاد الحيوي بيخفّض الحرارة",
           "الطفل المزكوم يحتاج مضاداً حيوياً",
-          "بقولوا الكريب بده انتيبيوتيك حتى يطيب"
+          "بقولوا الكريب بده انتيبيوتيك حتى يطيب",
+          "ابني مزكوم وسخن لازم أعطيه أوجمنتين؟",
+          "الرشح عند الولد ما بيطيب إلا بالمضاد"
         ]
       }
     },
@@ -391,7 +411,9 @@
           "can I give my 2 year old cough syrup?",
           "cough mixture makes the little one sleep",
           "night cough syrup for small kids",
-          "cough medicine stops a child coughing at night"
+          "cough medicine stops a child coughing at night",
+          "cough syrup at night for a toddler under four",
+          "give the little one a dose of cough mixture at bedtime"
         ],
         "ar": [
           "شراب الكحة بنيّم الولد",
@@ -402,7 +424,8 @@
           "شراب السعال يساعد الطفل على النوم",
           "معلقة شراب قبل النوم بتهدّي الكحة",
           "بقولوا شراب الكحة بنوّم الأطفال",
-          "دوا الكحة للولد عمره سنتين بيوقف السعلة"
+          "دوا الكحة للولد عمره سنتين بيوقف السعلة",
+          "شراب السعلة قبل النوم للولد الصغير بيريّحه؟"
         ]
       }
     },
@@ -500,7 +523,9 @@
           "بقولوا الكحل بوسّع عيون البيبي",
           "حطّي كحل لابنك حتى تكبر عيونه",
           "الكحل للمولود طبيعي وما بيضر",
-          "الكحل يجمّل عيني الطفل حديث الولادة"
+          "الكحل يجمّل عيني الطفل حديث الولادة",
+          "تكحيل عيون البيبي بيكبّرها وبيحلّيها",
+          "بقدر أكحّل عيون بنتي المولودة؟"
         ]
       }
     },
@@ -539,7 +564,8 @@
           "herbal mixture is the best for colic",
           "fennel tea stops baby colic",
           "give the baby yansoon for gas",
-          "cumin water for colic"
+          "cumin water for colic",
+          "what herbal drink is best for a colicky baby?"
         ],
         "ar": [
           "اليانسون بيشفي مغص الرضيع",
@@ -551,7 +577,9 @@
           "الميرمية بتريّح بطن الرضيع",
           "شاي الأعشاب أحسن علاج للمغص",
           "ابني معه مغص بعطيه يانسون؟",
-          "الأعشاب الطبيعية تعالج مغص الرضع"
+          "الأعشاب الطبيعية تعالج مغص الرضع",
+          "خلطات الأعشاب بتريّح بطن الرضيع من المغص",
+          "اليانسون والكراوية بيروّحوا مغص الرضيع"
         ]
       }
     },
@@ -633,7 +661,9 @@
           "they say put him in a walker so he walks sooner",
           "does a baby walker help walking?",
           "walker makes the little one walk fast",
-          "baby walkers are good for learning to walk"
+          "baby walkers are good for learning to walk",
+          "walkers speed up walking",
+          "is a walker good for a baby learning to walk?"
         ],
         "ar": [
           "المشّاية بتساعد الطفل يمشي بدري",
@@ -643,7 +673,9 @@
           "المشاية مفيدة للبيبي",
           "مشّاية الأطفال تساعد على المشي المبكر",
           "المشاية بتقوّي رجلين الولد",
-          "بدّي أشتري مشاية حتى يمشي بكير"
+          "بدّي أشتري مشاية حتى يمشي بكير",
+          "المشاية فكرة منيحة عشان البيبي يمشي بدري؟",
+          "بشتري ووكر لابني عشان يمشي أسرع؟"
         ]
       }
     },
@@ -692,7 +724,9 @@
           "الرضيع السمين أقوى",
           "الطفل الممتلئ يعني صحة جيدة",
           "بدّي ابني يسمن عشان يكون صحته منيحة",
-          "المربرب أحسن من النحيف"
+          "المربرب أحسن من النحيف",
+          "الولد التخين صحته أقوى من الضعيف",
+          "كل ما كان الرضيع أتخن كان أصح"
         ]
       }
     }

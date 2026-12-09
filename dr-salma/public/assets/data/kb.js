@@ -18,7 +18,7 @@ export const kb = {
    "scenarios": 24,
    "conversations": 3,
    "mythfact": 16,
-   "concepts": 78
+   "concepts": 86
   },
   "generatedFrom": [
    "01_Influenza_and_Pneumococcal_Vaccines.docx",
@@ -9827,7 +9827,9 @@ export const kb = {
      "بعد مطعوم الإنفلونزا الواحد بيمرض بالإنفلونزا",
      "مطعوم الانفلونزا فيه الفيروس وبيعديك",
      "بقولوا لا تاخذ مطعوم الرشح لأنه بيعملك رشح",
-     "لقاح الانفلونزا بيمرّض الولاد"
+     "لقاح الانفلونزا بيمرّض الولاد",
+     "التطعيم ضد الانفلونزا بيجيب المرض نفسه",
+     "انفلونزت من الإبرة الموسمية؟"
     ]
    }
   },
@@ -9888,7 +9890,9 @@ export const kb = {
      "give the child antibiotics for his flu",
      "antibiotics make the flu go faster",
      "you need an antibiotic to get over the flu",
-     "can antibiotcs treat the flu?"
+     "can antibiotcs treat the flu?",
+     "antibiotics are the treatment for flu",
+     "do I need amoxicillin when I have the flu?"
     ],
     "ar": [
      "المضاد الحيوي بيعالج الانفلونزا",
@@ -9900,7 +9904,9 @@ export const kb = {
      "الانفلونزا ما بتروح بدون مضاد حيوي",
      "بدي مضاد حيوي للرشح والانفلونزا",
      "الأوغمنتين بيعالج الانفلونزا",
-     "بقولوا لازم مضاد حيوي إذا الواحد معه انفلونزا"
+     "بقولوا لازم مضاد حيوي إذا الواحد معه انفلونزا",
+     "الانفلونزا بدها مضاد حيوي عشان تطيب",
+     "أوجمنتين بيفيد لما الواحد منفلونز؟"
     ]
    }
   },
@@ -9959,7 +9965,8 @@ export const kb = {
      "they say you can carry on breastfeeding after the flu injection",
      "does the flu vaccine affect breast milk?",
      "breastfeeding mum had the flu shot, can she still feed?",
-     "flu jab while breastfeeding is fine"
+     "flu jab while breastfeeding is fine",
+     "nursing mothers should skip the flu jab"
     ],
     "ar": [
      "الأم بتقدر ترضّع بعد مطعوم الانفلونزا",
@@ -9970,7 +9977,8 @@ export const kb = {
      "أنا مرضعة بقدر آخذ مطعوم الرشح؟",
      "بعد مطعوم الانفلونزا لازم أوقف الرضاعة؟",
      "المرضع بتاخذ إبرة الانفلونزا وبترضّع البيبي",
-     "مطعوم الانفلونزا ما بيضر الرضيع عن طريق الحليب"
+     "مطعوم الانفلونزا ما بيضر الرضيع عن طريق الحليب",
+     "بعد المطعوم لازم أوقف الرضاعة كم يوم؟"
     ]
    }
   },
@@ -10067,7 +10075,9 @@ export const kb = {
      "if your arm doesn't hurt the shot didn't take",
      "does a vaccine only work if you get a temperature?",
      "the jab worked only if the little one gets a fever",
-     "no pain after the injection, so it was useless"
+     "no pain after the injection, so it was useless",
+     "my arm didn't hurt after the jab, does that mean it failed?",
+     "no temperature after the injection, so did the vaccine work?"
     ],
     "ar": [
      "إذا ما في حرارة بعد المطعوم يعني ما زبط",
@@ -10079,7 +10089,8 @@ export const kb = {
      "ما في ألم ولا سخونة يعني التطعيم ما مسك",
      "بقولوا لازم الطفل يسخن عشان نعرف إنه المطعوم فعّال",
      "إذا ما احمرّ مكان الإبرة المطعوم ما فاد",
-     "بنتي ما تأثرت بالمطعوم أبدًا يعني راح عالفاضي"
+     "بنتي ما تأثرت بالمطعوم أبدًا يعني راح عالفاضي",
+     "إذا ما صار ألم ولا حرارة بعد الإبرة معناه المطعوم فاشل"
     ]
    }
   },
@@ -10104,7 +10115,9 @@ export const kb = {
      "can good nutrition protect against flu instead of the vaccine?",
      "vitamin C and healthy eating are enough against flu",
      "strong immunity from food, no need for flu vaccine",
-     "natural foods work better than the flu jab"
+     "natural foods work better than the flu jab",
+     "healthy eating means you can skip the flu vaccine",
+     "fruit and good food protect me so no flu shot"
     ],
     "ar": [
      "الأكل المنيح بيغني عن مطعوم الانفلونزا",
@@ -10115,7 +10128,9 @@ export const kb = {
      "العسل والليمون والأكل الصحي أحسن من المطعوم",
      "المناعة من الأكل بتحمي من الانفلونزا بدون تطعيم",
      "بقولوا الخضرة والفواكه بتغني عن مطعوم الانفلونزا",
-     "الأعشاب والغذاء الجيد بيعملوا شغل المطعوم"
+     "الأعشاب والغذاء الجيد بيعملوا شغل المطعوم",
+     "التغذية المنيحة بتكفي للوقاية من الانفلونزا",
+     "الخضرة والفواكه بتحمي من الانفلونزا بدون مطعوم"
     ]
    }
   },
@@ -10251,7 +10266,9 @@ export const kb = {
      "should my child catch measles instead of having the jab?",
      "getting measles makes a child stronger",
      "measles parties give better protection than vaccines",
-     "is catching measles the best way to be immune?"
+     "is catching measles the best way to be immune?",
+     "only catching measles itself gives real immunity, the jab is weaker",
+     "catching the disease protects better than vaccinating"
     ],
     "ar": [
      "لازم الطفل يمرض بالحصبة عشان يتحصّن منها",
@@ -10262,7 +10279,9 @@ export const kb = {
      "الحصبة بتقوّي مناعة الطفل",
      "بقولوا الولد اللي بيمرض حصبة بيصير أقوى",
      "نخلي الولاد يعدوا بعض بالحصبة عشان يتحصنوا",
-     "المناعة الطبيعية من الحصبة أحسن من التطعيم"
+     "المناعة الطبيعية من الحصبة أحسن من التطعيم",
+     "العدوى الطبيعية بالحصبة أقوى من التطعيم",
+     "اللي بيمرض بالحصبة مناعته أحسن من اللي تطعم"
     ]
    }
   },
@@ -10287,7 +10306,8 @@ export const kb = {
      "breastfeeding is enough protection, skip the vaccines",
      "breast milk gives the baby all the immunity he needs",
      "my little one is on the breast, does he need injections?",
-     "babies fed on mother's milk don't need vaccination"
+     "babies fed on mother's milk don't need vaccination",
+     "breast milk replaces the baby's vaccines"
     ],
     "ar": [
      "الطفل اللي برضع من أمه ما بحتاج مطاعيم",
@@ -10298,7 +10318,9 @@ export const kb = {
      "حليب الأم فيه مناعة كافية بدل المطاعيم",
      "الرضيع على الصدر ما بده مطعوم",
      "بقولوا الولد اللي برضع ما بيمرض فما بده تطعيم",
-     "رضاعة الأم بتكفي عن المطاعيم"
+     "رضاعة الأم بتكفي عن المطاعيم",
+     "الرضاعة الطبيعية بتكفي بدل التطعيمات",
+     "ابني برضع مني فمش محتاج تطعيم"
     ]
    }
   },
@@ -10443,7 +10465,16 @@ export const kb = {
     "جريب",
     "قريب الشتا",
     "نزلة برد شديدة",
-    "انفلاونزا"
+    "انفلاونزا",
+    "منفلونز",
+    "منفلونزة",
+    "منفلونزه",
+    "منفلونزين",
+    "انفلونزت",
+    "تنفلونزت",
+    "متنفلنز",
+    "مكرّب",
+    "مكرب"
    ]
   },
   {
@@ -10526,7 +10557,12 @@ export const kb = {
     "مطعوم عنق الرحم",
     "مطعوم سرطان عنق الرحم",
     "الحليمي",
-    "غارداسيل"
+    "غارداسيل",
+    "جارداسيل",
+    "الجارداسيل",
+    "مطعوم الورم الحليمي",
+    "مطعوم HPV",
+    "لقاح HPV"
    ]
   },
   {
@@ -10824,7 +10860,13 @@ export const kb = {
     "prenatal",
     "conceive",
     "preganant",
-    "pregnent"
+    "pregnent",
+    "unborn",
+    "unborn baby",
+    "foetus",
+    "fetus",
+    "in the womb",
+    "baby in my tummy"
    ],
    "ar": [
     "حامل",
@@ -10838,7 +10880,12 @@ export const kb = {
     "حملت",
     "أحمل",
     "الثلث الأول",
-    "الثلث الأخير"
+    "الثلث الأخير",
+    "جنين",
+    "الجنين",
+    "للجنين",
+    "اللي ببطني",
+    "الولد اللي ببطني"
    ]
   },
   {
@@ -10852,7 +10899,14 @@ export const kb = {
     "lactating",
     "lactation",
     "breast milk",
-    "nurse my baby"
+    "nurse my baby",
+    "breast feed",
+    "breast feeding",
+    "breast-feed",
+    "breast-feeding",
+    "nurse",
+    "feed him myself",
+    "on the breast"
    ],
    "ar": [
     "الرضاعة",
@@ -10866,7 +10920,22 @@ export const kb = {
     "حليب الأم",
     "الرضاعة الطبيعية",
     "رضاعه طبيعيه",
-    "حليبي"
+    "حليبي",
+    "رضعة",
+    "رضعه",
+    "رضعات",
+    "ترضعيه",
+    "ترضعيها",
+    "برضعه",
+    "برضّعه",
+    "بترضع",
+    "ترضع",
+    "أرضّع",
+    "ارضع",
+    "ارضعه",
+    "رضّعيه",
+    "الرضاعه",
+    "رضاعه"
    ]
   },
   {
@@ -11014,7 +11083,9 @@ export const kb = {
     "fever",
     "temperature",
     "feverish",
-    "hot"
+    "hot",
+    "high temperature",
+    "temp"
    ],
    "ar": [
     "حرارة",
@@ -11031,7 +11102,15 @@ export const kb = {
     "سخنت",
     "سخنان",
     "سخنانة",
-    "مسخن"
+    "مسخن",
+    "سخنة",
+    "سخنه",
+    "سخونية",
+    "مسخنة",
+    "محموم",
+    "محمومة",
+    "سخونته",
+    "حرارتها"
    ]
   },
   {
@@ -11124,7 +11203,12 @@ export const kb = {
     "swelling",
     "swollen",
     "swell",
-    "puffy"
+    "puffy",
+    "swollen feet",
+    "swollen legs",
+    "puffiness",
+    "oedema",
+    "edema"
    ],
    "ar": [
     "تورم",
@@ -11138,7 +11222,21 @@ export const kb = {
     "وارمين",
     "وارمات",
     "منفوخ",
-    "منفوخة"
+    "منفوخة",
+    "منفخ",
+    "منفّخ",
+    "منفخين",
+    "منفّخين",
+    "منفخات",
+    "منفّخات",
+    "منفخة",
+    "بتنفخ",
+    "بنفخ",
+    "نفخة",
+    "نفخه",
+    "متورم",
+    "متورمة",
+    "متورمين"
    ]
   },
   {
@@ -11208,7 +11306,11 @@ export const kb = {
     "antibiotics",
     "antibiotc",
     "amoxicillin",
-    "augmentin"
+    "augmentin",
+    "amoxil",
+    "azithromycin",
+    "zithromax",
+    "co-amoxiclav"
    ],
    "ar": [
     "مضاد حيوي",
@@ -11217,7 +11319,17 @@ export const kb = {
     "مضاد",
     "انتيبيوتيك",
     "دوا التهاب",
-    "مضاد التهاب"
+    "مضاد التهاب",
+    "أوجمنتين",
+    "اوجمنتين",
+    "أوغمنتين",
+    "اوغمنتين",
+    "أموكسيل",
+    "اموكسيل",
+    "اموكسيسيلين",
+    "أموكسيسيلين",
+    "زيثرومكس",
+    "مضاد حيوي للالتهاب"
    ]
   },
   {
@@ -11687,7 +11799,12 @@ export const kb = {
     "cold",
     "runny nose",
     "cough",
-    "sniffles"
+    "sniffles",
+    "blocked nose",
+    "stuffy nose",
+    "snotty nose",
+    "sniffly",
+    "the sniffles"
    ],
    "ar": [
     "زكام",
@@ -11699,7 +11816,22 @@ export const kb = {
     "سعلة",
     "كحة",
     "سعال",
-    "مزكوم"
+    "مزكوم",
+    "زكمة",
+    "زكمه",
+    "مزكم",
+    "مزكّم",
+    "مزكومة",
+    "منشول",
+    "منشولة",
+    "نشلة",
+    "نشله",
+    "مرشحة",
+    "مرشحه",
+    "رشحة",
+    "سيلان الأنف",
+    "مناخيره بتنقط",
+    "أنفه بسيل"
    ]
   },
   {
@@ -11847,7 +11979,9 @@ export const kb = {
     "dangerous",
     "danger",
     "risk",
-    "risky"
+    "risky",
+    "riskier",
+    "more dangerous"
    ],
    "ar": [
     "آمن",
@@ -11877,7 +12011,11 @@ export const kb = {
     "protects",
     "useful",
     "useless",
-    "failed"
+    "failed",
+    "did it work",
+    "didn't work",
+    "didn't take",
+    "did not take"
    ],
    "ar": [
     "فعال",
@@ -11893,7 +12031,17 @@ export const kb = {
     "فائدة",
     "بيفيد",
     "نجح",
-    "فشل"
+    "فشل",
+    "بيحميه",
+    "بيحميها",
+    "بتحمي",
+    "بتحميه",
+    "بحمي",
+    "حمايه",
+    "زبط",
+    "ما زبط",
+    "مسك",
+    "فاد"
    ]
   },
   {
@@ -12098,7 +12246,9 @@ export const kb = {
     "enough",
     "sufficient",
     "suffice",
-    "skip"
+    "skip",
+    "not enough",
+    "isn't enough"
    ],
    "ar": [
     "بكفي",
@@ -12113,7 +12263,16 @@ export const kb = {
     "بيغني",
     "بتغني",
     "يستغني",
-    "بستغني"
+    "بستغني",
+    "مكفي",
+    "مكفّي",
+    "مش مكفي",
+    "بيكفيه",
+    "بكفيه",
+    "بيشبع",
+    "بشبع",
+    "بيشبّع",
+    "بشبّع"
    ]
   },
   {
@@ -12161,7 +12320,12 @@ export const kb = {
     "tablets",
     "painkiller",
     "painkillers",
-    "prescription"
+    "prescription",
+    "pill",
+    "pills",
+    "capsule",
+    "capsules",
+    "syrup"
    ],
    "ar": [
     "دوا",
@@ -12196,13 +12360,14 @@ export const kb = {
     "contraceptive",
     "contraceptives",
     "birth control",
-    "the pill",
-    "pill",
-    "pills",
     "iud",
     "coil",
     "implant",
-    "family planning"
+    "family planning",
+    "contraceptive pill",
+    "birth control pill",
+    "pill to avoid pregnancy",
+    "combined pill"
    ],
    "ar": [
     "منع الحمل",
@@ -12343,6 +12508,296 @@ export const kb = {
     "أردنية",
     "الأردنيين",
     "أردنيين"
+   ]
+  },
+  {
+   "id": "ibuprofen",
+   "role": "topic",
+   "en": [
+    "ibuprofen",
+    "brufen",
+    "advil",
+    "nurofen",
+    "diclofenac",
+    "voltaren",
+    "nsaid",
+    "nsaids",
+    "anti-inflammatory",
+    "anti-inflammatories",
+    "anti inflammatory"
+   ],
+   "ar": [
+    "ايبوبروفين",
+    "إيبوبروفين",
+    "الإيبوبروفين",
+    "بروفين",
+    "البروفين",
+    "ادفيل",
+    "أدفيل",
+    "الأدفيل",
+    "نوروفين",
+    "النوروفين",
+    "فولتارين",
+    "الفولتارين",
+    "ديكلوفيناك",
+    "مسكن التهاب",
+    "مسكنات الالتهاب"
+   ]
+  },
+  {
+   "id": "paracetamol",
+   "role": "topic",
+   "en": [
+    "paracetamol",
+    "panadol",
+    "tylenol",
+    "acetaminophen",
+    "calpol",
+    "paracetemol"
+   ],
+   "ar": [
+    "باراسيتامول",
+    "الباراسيتامول",
+    "براسيتامول",
+    "بنادول",
+    "البنادول",
+    "بانادول",
+    "تايلينول",
+    "سيتال",
+    "أدول",
+    "ادول"
+   ]
+  },
+  {
+   "id": "cry",
+   "role": "topic",
+   "en": [
+    "cry",
+    "cries",
+    "crying",
+    "cried",
+    "crys",
+    "screaming",
+    "wailing",
+    "fussy",
+    "unsettled"
+   ],
+   "ar": [
+    "بكاء",
+    "البكاء",
+    "بكا",
+    "بيبكي",
+    "يبكي",
+    "بتبكي",
+    "تبكي",
+    "بكى",
+    "بكت",
+    "عياط",
+    "العياط",
+    "بيعيط",
+    "بعيط",
+    "يعيط",
+    "بتعيط",
+    "تعيط",
+    "عيّط",
+    "زنان",
+    "بيزن"
+   ]
+  },
+  {
+   "id": "ultrasound",
+   "role": "topic",
+   "en": [
+    "ultrasound",
+    "ultrasounds",
+    "scan",
+    "scans",
+    "sonar",
+    "sonogram",
+    "ultra sound"
+   ],
+   "ar": [
+    "سونار",
+    "السونار",
+    "سونارات",
+    "صورة سونار",
+    "صور سونار",
+    "ألتراساوند",
+    "الالتراساوند",
+    "التصوير بالأمواج فوق الصوتية",
+    "تلفزيون للجنين",
+    "صور تلفزيون"
+   ]
+  },
+  {
+   "id": "food",
+   "role": "topic",
+   "en": [
+    "food",
+    "foods",
+    "eat",
+    "eats",
+    "eating",
+    "ate",
+    "diet",
+    "nutrition",
+    "meal",
+    "meals",
+    "eat well",
+    "healthy eating",
+    "healthy food",
+    "portion",
+    "portions",
+    "fruit",
+    "fruits",
+    "vegetables",
+    "veg",
+    "greens"
+   ],
+   "ar": [
+    "أكل",
+    "اكل",
+    "الأكل",
+    "الاكل",
+    "باكل",
+    "بياكل",
+    "ياكل",
+    "تاكل",
+    "بتاكل",
+    "توكل",
+    "تأكل",
+    "أكله",
+    "اكله",
+    "أكلها",
+    "غذاء",
+    "الغذاء",
+    "تغذية",
+    "التغذية",
+    "طعام",
+    "الطعام",
+    "وجبة",
+    "وجبات",
+    "بطعميها",
+    "بطعميه",
+    "أطعمه",
+    "تطعمي",
+    "تطعميه",
+    "كلي",
+    "كُلي",
+    "أكلي",
+    "اكلي",
+    "اوكل",
+    "أوكل",
+    "خضرة",
+    "خضار",
+    "الخضار",
+    "فواكه",
+    "الفواكه",
+    "فاكهة"
+   ]
+  },
+  {
+   "id": "intimacy",
+   "role": "topic",
+   "en": [
+    "sex",
+    "intercourse",
+    "intimacy",
+    "intimate relations",
+    "making love",
+    "make love",
+    "marital relations",
+    "sleep with my husband",
+    "sleeping with my husband",
+    "sleep with your husband",
+    "sleeping with your husband",
+    "sleep with her husband",
+    "relations with my husband",
+    "relations with husband",
+    "relations with your husband",
+    "relations with her husband",
+    "intimate with my husband",
+    "intimate with your husband"
+   ],
+   "ar": [
+    "جماع",
+    "الجماع",
+    "العلاقة الزوجية",
+    "علاقة زوجية",
+    "العلاقة الحميمة",
+    "علاقة حميمة",
+    "المعاشرة",
+    "معاشرة",
+    "المعاشرة الزوجية",
+    "العلاقة مع زوجي",
+    "العلاقة مع الزوج",
+    "النوم مع الزوج",
+    "النوم مع زوجي",
+    "العلاقة مع جوزي",
+    "العلاقة مع الجوز",
+    "العلاقة مع جوزها",
+    "العلاقة مع زوجها",
+    "علاقة مع زوجي",
+    "علاقة مع جوزي",
+    "النوم مع جوزي"
+   ]
+  },
+  {
+   "id": "double",
+   "role": "weak",
+   "en": [
+    "for two",
+    "for 2",
+    "double",
+    "doubled",
+    "double portions",
+    "twice",
+    "twice as much",
+    "two people"
+   ],
+   "ar": [
+    "عن اثنين",
+    "عن اتنين",
+    "عن تنين",
+    "عن ثنين",
+    "عن 2",
+    "لشخصين",
+    "شخصين",
+    "دبل",
+    "ضعف الأكل",
+    "ضعف أكلها",
+    "ضعف أكلي",
+    "مضاعف",
+    "مضاعفة",
+    "تضاعف",
+    "تضاعفي"
+   ]
+  },
+  {
+   "id": "babysex",
+   "role": "topic",
+   "en": [
+    "boy or girl",
+    "boy or a girl",
+    "girl or boy",
+    "girl or a boy",
+    "sex of the baby",
+    "sex of my baby",
+    "baby's sex",
+    "gender of the baby",
+    "baby's gender",
+    "gender"
+   ],
+   "ar": [
+    "ولد ولا بنت",
+    "ولد أو بنت",
+    "ولد او بنت",
+    "بنت ولا ولد",
+    "بنت أو ولد",
+    "جنس الجنين",
+    "جنس البيبي",
+    "جنس المولود",
+    "نوع الجنين"
    ]
   }
  ]

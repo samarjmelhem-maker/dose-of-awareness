@@ -50,7 +50,9 @@
           "النزلة والانفلونزا نفس الاشي",
           "الأنفلونزا ما بتضر، بس رشح",
           "الانفلونزا مرض بسيط وبيمرق",
-          "يعني الانفلونزا مش أكثر من رشح؟"
+          "يعني الانفلونزا مش أكثر من رشح؟",
+          "الانفلونزا مرض بسيط زي الرشح",
+          "الانفلونزا زكمة قوية وبس؟"
         ]
       }
     },
@@ -141,7 +143,9 @@
           "should a pregnant woman see a doctor for the flu?",
           "flu is risky for pregnant women",
           "i am pregnant and have flu, should i call the doctor?",
-          "influenza is serious during pregnancy"
+          "influenza is serious during pregnancy",
+          "flu in pregnancy is no different from flu at any other time",
+          "a pregnant woman with flu can just wait it out"
         ],
         "ar": [
           "الإنفلونزا أخطر على الحامل",
@@ -154,7 +158,8 @@
           "الحامل الانفلونزا عندها أصعب",
           "الأنفلونزا خطرة في الحمل",
           "الحامل والانفلونزا لازم دكتور بسرعة",
-          "هل يجب على الحامل مراجعة الطبيب عند الإصابة بالإنفلونزا؟"
+          "هل يجب على الحامل مراجعة الطبيب عند الإصابة بالإنفلونزا؟",
+          "الحامل إذا انفلونزت بتستنى لحالها وما بتراجع"
         ]
       }
     },
@@ -247,7 +252,8 @@
           "should i let my kids catch measles on purpose?",
           "expose the children to measles to get it over with",
           "catching measles naturally is better than the vaccine",
-          "visit the sick cousin so the kids get measles"
+          "visit the sick cousin so the kids get measles",
+          "measles parties so children get it over with"
         ],
         "ar": [
           "خذي الأولاد يزوروا اللي معه حصبة",
@@ -260,7 +266,8 @@
           "الحصبة الطبيعية أحسن من المطعوم",
           "عدوى الحصبة بقصد أحسن",
           "خلّي الأطفال يلتقطوا الحصبة ويرتاحوا",
-          "نجمّع الولاد عند المحصوب عشان ياخدوها"
+          "نجمّع الولاد عند المحصوب عشان ياخدوها",
+          "أحسن الولاد ياخذوا الحصبة صغار ويخلصوا منها"
         ]
       }
     },
@@ -354,7 +361,9 @@
           "keep the kids from hugging someone with hepatitis",
           "hep B is caught from sharing meals",
           "don't share dishes with a hepatitis B patient",
-          "is hepatitis b contagious by kissing or hugging?"
+          "is hepatitis b contagious by kissing or hugging?",
+          "is it safe to share meals with someone who has hepatitis B?",
+          "can my kids hug a relative with hepatitis B?"
         ],
         "ar": [
           "لا تاكلوا من صحن واحد مع اللي عندها التهاب كبد ب",
@@ -368,7 +377,9 @@
           "التهاب الكبد الفيروسي ب ينتقل بمشاركة الطعام",
           "لا تشربوا من كاسة وحدة مع مريض الكبد",
           "التهاب كبد بي بيعدي بالسلام والحضن",
-          "الصفار ب بينعدي من الأكل"
+          "الصفار ب بينعدي من الأكل",
+          "التهاب الكبد ب بينتقل بالأكل والبوس والحضن",
+          "لازم نبعد الصغار عن المصابة بفيروس الكبد"
         ]
       }
     },
@@ -407,7 +418,8 @@
           "hepatitis B mothers can breastfeed normally",
           "can a mum with hep b breastfeed her baby?",
           "breastfeeding with hepatitis b is fine",
-          "can a mother with hepatitis b nurse her newborn?"
+          "can a mother with hepatitis b nurse her newborn?",
+          "mothers carrying hepatitis b must not nurse"
         ],
         "ar": [
           "الأم اللي عندها التهاب كبد ب بتقدر ترضع",
@@ -421,7 +433,8 @@
           "الأم المصابة بالكبد ب ترضع ابنها",
           "بقدر أرضّع المولود وأنا معي hepatitis B؟",
           "التهاب كبد بي والرضاعة مش مشكلة",
-          "الرضاعة الطبيعية آمنة مع التهاب الكبد ب"
+          "الرضاعة الطبيعية آمنة مع التهاب الكبد ب",
+          "أنا حاملة فيروس الكبد ب، بقدر أرضّع؟"
         ]
       }
     },
@@ -463,7 +476,9 @@
           "bring the fever down immediately or it harms the brain",
           "a high fever causes brain damage in kids",
           "fever fries the brain",
-          "temprature will burn my baby's brain"
+          "temprature will burn my baby's brain",
+          "fever damages the brain unless brought down at once",
+          "is a temperature dangerous for the brain?"
         ],
         "ar": [
           "الحرارة لازم تنزل فوراً",
@@ -477,7 +492,9 @@
           "حرارة 39 بتأثر عالمخ",
           "هل الحمى تحرق دماغ الطفل؟",
           "الحراره العالية بتضر مخ الطفل",
-          "حرارة ٤٠ بتحرق المخ"
+          "حرارة ٤٠ بتحرق المخ",
+          "السخونة بتأذي المخ إذا ما انضبطت",
+          "الحرارة العالية بتعمل ضرر دماغي؟"
         ]
       }
     },
@@ -515,7 +532,8 @@
           "should a feverish child eat?",
           "keep food away from a child with high temperature",
           "no eating when the baby has a fever",
-          "food makes the fever worse"
+          "food makes the fever worse",
+          "no food for a child until his fever is gone"
         ],
         "ar": [
           "الولد السخن ما لازم ياكل",
@@ -529,7 +547,9 @@
           "السخونة بدها صيام عن الأكل",
           "هل يمنع الطعام عن الطفل المصاب بالحمى؟",
           "الأكل بيعلّي السخونية",
-          "لما الحرارة عالية لا تعطيه أكل"
+          "لما الحرارة عالية لا تعطيه أكل",
+          "الطفل المحموم ما لازم ياكل",
+          "بطعمي البنت وهي سخنة ولا بستنى؟"
         ]
       }
     }

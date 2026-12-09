@@ -646,7 +646,7 @@ await part("myths", async () => {
         // the round survives leaving the screen and coming back
         await page.evaluate(() => window.__unmount());
         await mount(page, "myths", lang);
-        check(label + ": the round is still there after leaving and coming back", (await page.locator(".mcard").getAttribute("data-id")) === id && (await page.locator(".mresult").count()) === 1);
+        check(label + ": the round is still there after leaving and coming back", (await page.locator(".mresult").getAttribute("data-id")) === id && (await page.locator(".mresult").count()) === 1);
       }
       if (step === 2) { await page.waitForTimeout(400); await shot(page, "myths-" + lang + "-390-wrong"); }
       await page.locator('[data-act="next"]').click();
@@ -1073,6 +1073,170 @@ await part("about", async () => {
 });
 
 /* ───── the same screens inside the real app ───── */
+/* ───── videos ───── */
+await part("videos", async () => {
+  const { videos: shipped } = await import(pathToFileURL(path.join(pub, "assets", "data", "videos.js")).href);
+  const films = shipped.items.filter((item) => item.reviewed !== false);
+  for (const lang of LANGS) {
+    const { page, context, errors } = await newPage(390, 844, "?health=real&full=1&videos=link");
+    const label = "videos (" + lang + ")";
+    await mount(page, "videos", lang);
+    await page.waitForSelector(".vgrid .vcard", { timeout: 8000 });
+    const cards = await page.locator(".vgrid .vcard").count();
+    check(label + ": every film is listed, with the sample link", cards === films.length + 1, String(cards));
+    const posters = await page.evaluate(() => Array.from(document.querySelectorAll(".vcard__poster")).map((img) => img.getAttribute("src")));
+    check(label + ": posters are files of the app, never pictures from other sites", posters.length > 0 && posters.every((src) => !/^[a-z]+:|^\/\//i.test(src)), posters.slice(0, 2).join(" "));
+    check(label + ": a film with no poster gets a drawn card", (await page.locator(".vcard__drawn").count()) >= 1);
+    const ratio = await page.evaluate(() => { const r = document.querySelector(".vcard__media").getBoundingClientRect(); return r.height / r.width; });
+    check(label + ": the cards stand upright, 9 by 16", Math.abs(ratio - 16 / 9) < 0.05, ratio.toFixed(2));
+    const filterIds = await page.evaluate(() => Array.from(document.querySelectorAll(".vfilter")).map((b) => b.dataset.filter));
+    check(label + ": filters for all, the supervisor, doctors, the campaign and each shelf", ["all", "supervisor", "doctor", "campaign"].every((id) => filterIds.includes(id)) && filterIds.some((id) => id.startsWith("shelf:")), filterIds.join(","));
+    check(label + ": no 'send a film' button while its address is empty", (await page.locator('[data-act="send-video"]').count()) === 0);
+    await quality(page, label);
+    await widths(page, label);
+    await shot(page, "videos-" + lang + "-390");
+    await page.locator('.vfilter[data-filter="supervisor"]').click();
+    check(label + ": a filter with no film gives a kind message and a way back", (await page.locator(".vempty").count()) === 1 && (await page.locator('.vempty [data-act="all"]').count()) === 1);
+    await quality(page, label + ", empty filter");
+    await page.locator('.vempty [data-act="all"]').click();
+    await page.locator('.vfilter[data-filter="campaign"]').click();
+    check(label + ": the campaign filter keeps the campaign films", (await page.locator(".vgrid .vcard").count()) === films.filter((f) => (f.by || "campaign") === "campaign").length);
+
+    // one film from a file
+    const film = films.find((item) => item.source && item.source.kind === "file");
+    await page.evaluate(([l, h]) => window.__mount("videos", l, h), [lang, "#video-" + film.id]);
+    await page.waitForSelector(".vone", { timeout: 8000 });
+    const player = await page.evaluate(() => { const v = document.querySelector(".vplayer__video"); return v ? { inline: v.hasAttribute("playsinline"), preload: v.getAttribute("preload"), controls: v.hasAttribute("controls"), src: (v.querySelector("source") || {}).getAttribute ? v.querySelector("source").getAttribute("src") : "" } : null; });
+    check(label + ": a film plays in the page's own player, inline, fetching only its details first", !!player && player.inline && player.preload === "metadata" && player.controls && player.src === film.source.file, JSON.stringify(player));
+    check(label + ": the film page has its summary, 'ask Dr Salma' and share", (await page.locator(".vone__summary").count()) === 1 && (await page.locator('[data-act="ask-video"]').count()) === 1 && (await page.locator('[data-act="share-video"]').count()) === 1);
+    await quality(page, label + ", one film");
+    await widths(page, label + ", one film");
+    await shot(page, "video-" + lang + "-390");
+    await clearCalls(page);
+    await page.locator('[data-act="ask-video"]').click();
+    const asked = await calls(page, "ask");
+    check(label + ": 'ask Dr Salma about this' asks about the film's subject", asked.length === 1 && (film.cards && film.cards.length ? asked[0][0].cardId === film.cards[0] : true), JSON.stringify(asked).slice(0, 100));
+    await page.locator('[data-act="share-video"]').click();
+    const shared = await calls(page, "share");
+    check(label + ": sharing a film names the film", shared.length === 1 && shared[0][0].kind === "video" && shared[0][0].id === film.id);
+
+    // a film on another site: a link out; no player from that site unless the settings allow it
+    await page.evaluate(([l, h]) => window.__mount("videos", l, h), [lang, "#video-v-test-link"]);
+    await page.waitForSelector(".vone", { timeout: 8000 });
+    check(label + ": a film on another site opens outside the app, with no player from that site", (await page.locator(".vplayer__out[target=_blank]").count()) === 1 && (await page.locator("iframe").count()) === 0 && (await page.locator('[data-act="play-here"]').count()) === 0);
+    await quality(page, label + ", film elsewhere");
+    await page.evaluate(([l, h]) => window.__mount("videos", l, h), [lang, "#video-no-such-film"]);
+    await page.waitForSelector(".vempty-page", { timeout: 8000 });
+    check(label + ": an unknown film gives a calm page with a way back", (await page.locator('.vempty-page a[href="#videos"]').count()) === 1);
+    check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
+  }
+  // the embedded player only after a tap, only when the settings allow it, never inside a frame
+  {
+    const { page, context, errors } = await newPage(390, 844, "?health=real&full=1&videos=link&videos-embed=1");
+    await mount(page, "videos", "en");
+    await page.evaluate(() => window.__mount("videos", "en", "#video-v-test-link"));
+    await page.waitForSelector(".vone");
+    check("videos, embed allowed: nothing from the other site loads before a tap", (await page.locator("iframe").count()) === 0 && (await page.locator('[data-act="play-here"]').count()) === 1);
+    await page.locator('[data-act="play-here"]').click();
+    const src = await page.locator("iframe.vplayer__frame").getAttribute("src");
+    check("videos, embed allowed: a tap opens the privacy-minded player", /^https:\/\/www\.youtube-nocookie\.com\/embed\/abcdefghijk/.test(src || ""), src);
+    check("videos, embed allowed: no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
+    const framed = await newPage(390, 844, "?health=real&full=1&videos=link&videos-embed=1&framed=1");
+    await mount(framed.page, "videos", "en");
+    await framed.page.evaluate(() => window.__mount("videos", "en", "#video-v-test-link"));
+    await framed.page.waitForSelector(".vone");
+    check("videos, inside a frame: no embedded player is offered", (await framed.page.locator('[data-act="play-here"]').count()) === 0 && (await framed.page.locator(".vplayer__out").count()) === 1);
+    await framed.context.close();
+  }
+  // no films, a failed load, and the 'send a film' button
+  for (const lang of LANGS) {
+    const none = await newPage(390, 844, "?full=1&videos=none&submit=" + encodeURIComponent("https://example.org/send"));
+    await mount(none.page, "videos", lang);
+    await none.page.waitForSelector(".vempty", { timeout: 8000 });
+    check("videos with none yet (" + lang + "): a kind empty state with a way to talk", (await none.page.locator('.vempty a[href="#talk"]').count()) === 1);
+    check("videos with none yet (" + lang + "): the 'send a film' button shows once its address is filled", (await none.page.locator('[data-act="send-video"][href="https://example.org/send"]').count()) === 1);
+    await quality(none.page, "videos with none yet (" + lang + ")");
+    await widths(none.page, "videos with none yet (" + lang + ")");
+    await shot(none.page, "videos-" + lang + "-390-none");
+    await none.context.close();
+    const fail = await newPage(390, 844, "?full=1&videos=fail");
+    await mount(fail.page, "videos", lang);
+    await fail.page.waitForSelector('[data-act="retry"]', { timeout: 8000 });
+    check("videos that cannot load (" + lang + "): a calm message and a retry button", true);
+    await quality(fail.page, "videos that cannot load (" + lang + ")");
+    await shot(fail.page, "videos-" + lang + "-390-error");
+    await fail.context.close();
+  }
+});
+
+/* ───── what the new parts add to the other screens ───── */
+await part("links", async () => {
+  const real = (await import(pathToFileURL(path.join(pub, "assets", "data", "health.js")).href)).health;
+  const { videos: shipped } = await import(pathToFileURL(path.join(pub, "assets", "data", "videos.js")).href);
+  for (const lang of LANGS) {
+    const { page, context, errors } = await newPage(390, 844, "?health=real&full=1");
+    // the library: the children's shelf comes first
+    await mount(page, "learn", lang);
+    const firstTab = await page.evaluate(() => { const tab = document.querySelector(".ftabs .ftab"); return tab ? (tab.dataset.group || tab.getAttribute("aria-controls") || tab.id || "") : ""; });
+    const hasChildren = (real.groups || []).some((g) => g.id === "children");
+    if (hasChildren) check("library (" + lang + "): the children's shelf comes first", /children/.test(firstTab), firstTab);
+    await shot(page, "learn-" + lang + "-390-children");
+    // a topic with rumours: its corrections, fact first
+    const withRumours = (real.topics || []).find((topic) => (real.rumours || []).some((r) => r.topicId === topic.id));
+    if (withRumours) {
+      await page.evaluate(([l, h]) => window.__mount("topic", l, h), [lang, "#topic-" + withRumours.id]);
+      await page.waitForTimeout(150);
+      check("topic " + withRumours.id + " (" + lang + "): shows its rumours, fact first", (await page.locator(".trumours .rcard").count()) >= 1 && await page.evaluate(() => { const rc = document.querySelector(".trumours .rcard"); const k = Array.from(rc.children).map((n) => n.className.split(" ")[0]); return k.indexOf("rcard__fact") < k.indexOf("rcard__said"); }));
+      check("topic " + withRumours.id + " (" + lang + "): can be shared", (await page.locator('[data-act="share-topic"]').count()) === 1);
+      await quality(page, "topic with rumours (" + lang + ")");
+      await widths(page, "topic with rumours (" + lang + ")");
+      await shot(page, "topic-" + lang + "-390-rumours");
+    }
+    // a topic with a film
+    const filmed = shipped.items.find((item) => (item.topics || []).length);
+    if (filmed) {
+      await page.evaluate(([l, h]) => window.__mount("topic", l, h), [lang, "#topic-" + filmed.topics[0]]);
+      await page.waitForSelector(".vrelated .vcard", { timeout: 8000 }).catch(() => null);
+      check("topic " + filmed.topics[0] + " (" + lang + "): shows its films", (await page.locator(".vrelated .vcard").count()) >= 1);
+    }
+    // the journey: its two parts, and child-care topics beside the visits, only when they exist
+    await page.evaluate(([l, h]) => window.__mount("journey", l, h), [lang, "#journey"]);
+    check("journey (" + lang + "): the two parts, the journey lit", (await page.locator('.jtabs a[href="#journey"][aria-current="page"]').count()) === 1 && (await page.locator('.jtabs a[href="#visit"]').count()) === 1);
+    const careLinks = await page.evaluate(() => Array.from(document.querySelectorAll(".topiclink--care")).map((a) => a.dataset.topic));
+    const topicIds = new Set((real.topics || []).map((t) => t.id));
+    check("journey (" + lang + "): every child-care link leads to a topic that exists", careLinks.every((id) => topicIds.has(id)), careLinks.filter((id) => !topicIds.has(id)).join(","));
+    await clearCalls(page);
+    await page.locator('[data-act="share-journey"]').click().catch(() => null);
+    check("journey (" + lang + "): the journey can be shared", (await calls(page, "share")).some((c) => c[0].kind === "journey"));
+    await page.evaluate(([l, h]) => window.__mount("visit", l, h), [lang, "#visit"]);
+    check("my visit (" + lang + "): sits in the journey, its part lit", (await page.locator('.jtabs a[href="#visit"][aria-current="page"]').count()) === 1);
+    // about: share the app; no switch while she is on her own
+    await page.evaluate(([l, h]) => window.__mount("about", l, h), [lang, "#about"]);
+    check("about (" + lang + "): the app can be shared", (await page.locator('[data-act="share-app"]').count()) >= 1);
+    check("about (" + lang + "): no 'choose your doctor' in her own app", (await page.locator('[data-act="switch-doctor"]').count()) === 0);
+    check("about (" + lang + "): no social links while none is filled", (await page.locator(".social").count()) === 0);
+    check("links (" + lang + "): no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
+    // the sample library has no child-care topics: the journey then shows none
+    const bare = await newPage(390, 844, "?full=1");
+    await bare.page.evaluate((l) => window.__mount("journey", l, "#journey"), lang);
+    check("journey with no child-care topics (" + lang + "): no links to them", (await bare.page.locator(".topiclink--care").count()) === 0);
+    await bare.context.close();
+    // inside the merged app, with her pages filled in
+    const merged = await newPage(390, 844, "?health=real&full=1&merged=1&links=1&social=1");
+    await merged.page.evaluate((l) => window.__mount("about", l, "#about"), lang);
+    check("about inside the merged app (" + lang + "): 'choose your doctor' is offered", (await merged.page.locator('[data-act="switch-doctor"]').count()) === 1);
+    const social = await merged.page.evaluate(() => Array.from(document.querySelectorAll(".social__link")).map((a) => a.dataset.social));
+    check("about (" + lang + "): only the social pages that are filled in", social.join() === "instagram,youtube", social.join());
+    await quality(merged.page, "about with links (" + lang + ")");
+    await widths(merged.page, "about with links (" + lang + ")");
+    await shot(merged.page, "about-" + lang + "-390-merged");
+    await merged.context.close();
+  }
+});
+
 if (!only && fs.existsSync(path.join(pub, "index.html")) && fs.existsSync(path.join(pub, "assets", "js", "app.js"))) await part("", async () => {
   for (const lang of LANGS) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });

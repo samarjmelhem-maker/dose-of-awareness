@@ -116,9 +116,10 @@ async function mount(at, o = {}) {
   // one picture later, so that the fade is seen
   requestAnimationFrame(() => requestAnimationFrame(() => show(to, true)));
   av.resize();
-  const busy = (o.state && o.state !== "idle") || o.quiet;
+  // a conversation already under way, or the visitor already typing: no entrance, he simply stays drawn
+  const engaged = (o.state && o.state !== "idle") || o.quiet;
   if (pageState !== "idle") av.setState(pageState);
-  if (busy || pageState !== "idle") { settle(); return true; }
+  if (engaged || pageState !== "idle") { settle(); return true; }
   entering = true;
   Promise.resolve(av.entrance()).catch(() => "2d").then((shown) => {
     keep.set(MET, "1");
@@ -176,6 +177,8 @@ function urgent() {
 }
 /* A big moment (the summary at the end): 3D may come back briefly where the device can draw it. */
 function moment(name) { if (av) Promise.resolve(av.moment(name)).catch(() => {}); }
+/* The visitor is about to type: the entrance ends and he takes his everyday form now. */
+function busy() { if (av && (entering || av.mode === "3d")) settle(); }
 /* He is left (another page of the site): his figure rests. */
 function leave() {
   stopMouth();
@@ -187,6 +190,6 @@ DW.omarFig = {
   get on() { return !!av; },
   get mode() { return av ? av.mode : ""; },
   get avatar() { return av; },
-  mount, state, voice, line, say, gesture, urgent, moment, leave
+  mount, state, voice, line, say, gesture, urgent, moment, busy, leave
 };
 window.DW = DW;

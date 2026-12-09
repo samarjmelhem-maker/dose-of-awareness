@@ -20,7 +20,7 @@ const fixtures = new URL("./fixtures/", import.meta.url);
 const RECALL_TARGET = 0.9;
 // Under the target the run warns and lists the misses; under this floor it fails, so a change that loses the
 // matcher's gains is caught. Raise it as recall rises.
-const RECALL_FLOOR = 0.7;
+const RECALL_FLOOR = 0.75;
 const SPEED_LIMIT_MS = 150;
 
 if (!existsSync(new URL("kb.js", data)) || !existsSync(new URL("health.js", data))) {
@@ -178,6 +178,15 @@ const NOT_THIS = [
   ["ar", "ممنوع الحمام وقت العادة الشهرية؟", ["rm-pregnancy-14"]],
   ["ar", "الأعشاب آمنة للحامل لأنها طبيعية؟", ["rm-medicines-10"]],
   ["ar", "إذا مرضت بالانفلونزا بوقف الرضاعة؟", ["mf01"]],
+  ["en", "does catching measles itself protect better than having the jab?", ["rm-diseases-06"]],
+  ["en", "I'm 46 and my periods come and go now, could I still fall pregnant?", ["rm-gyn-03"]],
+  ["ar", "إبرة الانفلونزا بتمرّضك بالانفلونزا نفسها؟", ["mf09"]],
+  ["ar", "الحامل لازم توقف كل علاجها لأن الأدوية بتضر الجنين؟", ["rm-vaccines-09"]],
+  // ordinary questions near a claim's words: not a correction at all
+  ["en", "how much water should a pregnant woman drink?", ["rm-pregnancy-01"]],
+  ["ar", "مطعوم الانفلونزا مجاني بالأردن ولا بدفع حقه؟", ["rm-vaccines-12", "mf04"]],
+  ["ar", "الحامل بتقدر تاكل سمك؟", ["rm-pregnancy-01"]],
+  ["ar", "البيبي بيعيط كل ليلة، شو أعمل؟", ["rm-pregnancy-13"]],
 ];
 {
   const wrong = [];

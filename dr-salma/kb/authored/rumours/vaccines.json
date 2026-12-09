@@ -36,7 +36,8 @@
      "can a newborn's immune system cope with so many shots together?",
      "too many vaccines in one go overwhelm the little one",
      "multiple vacines at the same time are too much for babies",
-     "giving 2 or 3 jabs together overloads the immune system"
+     "giving 2 or 3 jabs together overloads the immune system",
+     "the immune system can't cope with many vaccines at once"
     ],
     "ar": [
      "كثير مطاعيم بمرّة وحدة بتحمّل مناعة الطفل فوق طاقتها",
@@ -48,7 +49,9 @@
      "بيعطوا الأطفال تطعيمات كثير مع بعض وهيك بتتعب المناعة",
      "هل كثرة اللقاحات في وقت واحد ترهق جهاز المناعة عند الرضيع؟",
      "٣ مطاعيم بيوم واحد كثير على البيبي",
-     "بقولوا المطاعيم المجتمعة بتخرّب مناعة الولد"
+     "بقولوا المطاعيم المجتمعة بتخرّب مناعة الولد",
+     "مناعة الرضيع ما بتتحمل كذا تطعيم مع بعض",
+     "خايفة أعطي ابني كذا مطعوم بنفس اليوم، بتحمّل مناعته؟"
     ]
    }
   },
@@ -149,7 +152,8 @@
      "مطاعيم الأطفال معمولة من الخنزير",
      "بقولوا ما بيجوز نطعّم الولاد لأنه المطاعيم فيها خنزير",
      "اللقاحات محرّمة شرعًا لأنها من الخنزير",
-     "في جيلاتين خنزير بكل مطعوم"
+     "في جيلاتين خنزير بكل مطعوم",
+     "مطاعيم الصغار فيها مواد من الخنزير؟"
     ]
    }
   },
@@ -186,7 +190,8 @@
      "no vaccines when the little one has a cough and cold",
      "a sniffly baby should skip the vaccine appointment",
      "is it ok to vaccinate with a runny nose?",
-     "wait until the cold goes before the baby's injection"
+     "wait until the cold goes before the baby's injection",
+     "a runny nose is a reason to put off the jabs"
     ],
     "ar": [
      "الطفل المرشّح ما بصير ياخذ المطعوم",
@@ -198,7 +203,9 @@
      "هل يجوز تطعيم الطفل وهو مصاب بالزكام؟",
      "البيبي عنده سيلان أنف وكحة خفيفة لازم يتأجل اللقاح",
      "ما بيعطوا المطعوم للولد المنشول",
-     "انفه مسكّر يعني بلاش مطعوم هالمرة"
+     "انفه مسكّر يعني بلاش مطعوم هالمرة",
+     "الرشح البسيط بيأجل التطعيم؟",
+     "الطفل المرشّح ما بيتطعم"
     ]
    }
   },
@@ -249,7 +256,9 @@
      "المطعوم المتأخر أخف على المولود",
      "نبعّد بين الإبر شهر شهر أحسن",
      "بقولوا جدول المطاعيم سريع ولازم نبطّأه",
-     "تأخير التطعيمات ما بيضر بالعكس أأمن"
+     "تأخير التطعيمات ما بيضر بالعكس أأمن",
+     "المباعدة بين التطعيمات أأمن من الجدول الرسمي",
+     "بنأخر المطاعيم شوي عشان ما يتعب الولد؟"
     ]
    }
   },
@@ -286,7 +295,8 @@
      "after the jab the little one is contagious",
      "a child who had the vaccine can give it to his siblings",
      "is a baby contagious after vaccines?",
-     "do vaccinated kids shed the virus?"
+     "do vaccinated kids shed the virus?",
+     "children who were just vaccinated are contagious to others"
     ],
     "ar": [
      "الطفل اللي أخذ المطعوم جديد بنقل المرض للأولاد",
@@ -298,7 +308,9 @@
      "ابني أخذ مطعوم الشلل بيعدي أخوه الصغير؟",
      "بعد اللقاح الولد بينشر الفيروس",
      "الطفل المطعّم حديثًا معدي",
-     "بقولوا ما تحملوا البيبي اللي لسا مطعّم"
+     "بقولوا ما تحملوا البيبي اللي لسا مطعّم",
+     "الطفل المطعّم حديثًا بينقل المرض للولاد التانيين",
+     "بعد التطعيم لازم نعزل الولد عن إخوته؟"
     ]
    }
   },
@@ -335,7 +347,8 @@
      "better living conditions stopped measles, vaccines did nothing",
      "clean water and hygiene are enough, no need for vaccines",
      "vaccines get the credit but hygiene did the work",
-     "diseases were already disappearing before vaccines"
+     "diseases were already disappearing before vaccines",
+     "hygiene and sanitation, not jabs, ended the old epidemics"
     ],
     "ar": [
      "الأمراض راحت بسبب النظافة مش بسبب المطاعيم",
@@ -449,7 +462,9 @@
      "إذا أخذت مطعوم وأنا حامل ابني بيتأذى",
      "مطعوم الانفلونزا للحامل بيضر الجنين",
      "بقولوا الإبر بالحمل بتسبب إجهاض",
-     "ما بصير الحامل تتطعّم"
+     "ما بصير الحامل تتطعّم",
+     "التطعيم بفترة الحمل خطر على البيبي",
+     "الدكتورة بدها تطعمني بالحمل، بأثر عالجنين؟"
     ]
    }
   },
@@ -536,7 +551,8 @@
      "a low fever after the vaccine goes away by itself",
      "does a fever after vaccination pass quickly?",
      "slight temperature after baby shots is expected",
-     "is a small fever after the 2 month vaccines normal?"
+     "is a small fever after the 2 month vaccines normal?",
+     "a slight fever after vaccination means something went wrong"
     ],
     "ar": [
      "الحرارة الخفيفة بعد المطعوم طبيعية",
@@ -548,7 +564,9 @@
      "حرارة خفيفة بعد مطعوم الشهرين عادي؟",
      "بعد الإبرة الرضيع بيسخن يوم وبيروح",
      "الحرارة بعد التطعيم بتخف بسرعة",
-     "الطفل بيعمل حمى خفيفة بعد المطاعيم طبيعي"
+     "الطفل بيعمل حمى خفيفة بعد المطاعيم طبيعي",
+     "السخونة البسيطة بعد الإبرة يعني في مشكلة؟",
+     "سخن بعد التطعيم بيوم، بقلق؟"
     ]
    }
   },

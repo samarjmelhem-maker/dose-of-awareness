@@ -327,7 +327,7 @@ html[lang="en"] .idcard__name { font-family: var(--font); font-size: 1.6rem; fon
 /* ───────────────────────── rumours: play and browse ───────────────────────── */
 
 .vfilters { display: flex; flex-wrap: wrap; gap: 6px; }
-.vfilters .chip { min-height: 42px; padding: 4px 14px; border-radius: 999px; font-weight: 600; }
+.vfilters .chip { min-height: 44px; padding: 4px 14px; border-radius: 999px; font-weight: 600; }
 .mresult { position: relative; }
 .mresult .mcard__stamp { position: static; align-self: flex-start; margin-top: var(--s1); font-size: 1.25rem; padding: 0 14px 6px; border-width: 3px; }
 html[lang="en"] .mresult .mcard__stamp { font-size: .95rem; padding: 3px 12px; }

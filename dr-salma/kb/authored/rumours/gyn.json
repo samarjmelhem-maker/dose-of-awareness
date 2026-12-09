@@ -37,7 +37,9 @@
           "girls should keep quiet about painful periods",
           "menstrual pain must be endured, nothing helps",
           "do I really need a doctor for period cramps?",
-          "peroid pain is normal just tolerate it"
+          "peroid pain is normal just tolerate it",
+          "painful periods are just part of being a woman, no need for a doctor",
+          "cramps every month are something to put up with"
         ],
         "ar": [
           "وجع الدورة لازم البنت تتحمله وتسكت",
@@ -50,7 +52,8 @@
           "مغص العادة الشهرية كل البنات بتتحمله وخلص",
           "وجع الدوره عادي ما في اشي بيخففه",
           "عيب البنت تشتكي من وجع الدورة",
-          "ألم الحيض أمر طبيعي لا يحتاج طبيبًا"
+          "ألم الحيض أمر طبيعي لا يحتاج طبيبًا",
+          "كل الستات بتنوجع بالدورة وبتتحمل، ما بدها دكتور"
         ]
       }
     },
@@ -102,7 +105,8 @@
           "بقولوا البنت ما تتحمم أول أيام الدورة",
           "ممنوع الشاور وقت البيريود",
           "غسل الشعر بالدورة بيوقف الدم وبيمرّض",
-          "السباحة وقت العادة بتضر البنت"
+          "السباحة وقت العادة بتضر البنت",
+          "الدوش وقت الدورة بيوقف الدم وبيمرّض"
         ]
       }
     },
@@ -193,7 +197,8 @@
           "is it impossible to conceive with PCOS?",
           "cysts on the ovaries mean you can't have kids",
           "PCOS = infertility",
-          "pcod means no pregnancy"
+          "pcod means no pregnancy",
+          "does PCOS mean I'll never conceive?"
         ],
         "ar": [
           "اللي عندها تكيس مبايض ما بتحمل",
@@ -206,7 +211,8 @@
           "مستحيل الحمل مع تكيّس المبيض",
           "بقولوا PCOS يعني ما رح تجيبي ولاد",
           "تكيس المبايض بيمنع الحبل",
-          "هل التكيس معناه إني ما رح أحمل أبدًا؟"
+          "هل التكيس معناه إني ما رح أحمل أبدًا؟",
+          "تشخصت بتكيس مبايض، يعني عمري ما رح أحمل؟"
         ]
       }
     },
@@ -245,7 +251,8 @@
           "vaginal douche keeps infections away",
           "scented feminine wash keeps you fresh and healthy",
           "should I clean inside my vagina every day?",
-          "douching is healthy"
+          "douching is healthy",
+          "which intimate wash is best for cleaning inside?"
         ],
         "ar": [
           "غسل المهبل من جوا بيحافظ على النظافة",
@@ -258,7 +265,8 @@
           "غسل المنطقة الحساسة من جوا بيمنع الريحة والالتهاب",
           "بقولوا الغسول بريحة بيخلي المنطقة نظيفة",
           "الغسول المهبلي يقي من العدوى",
-          "بصير أغسل من جوا كل يوم عشان النظافة؟"
+          "بصير أغسل من جوا كل يوم عشان النظافة؟",
+          "أحسن غسول للمهبل من جوا للنظافة"
         ]
       }
     },
@@ -308,7 +316,9 @@
           "الفطريات النسائية ما بتنتقل من الرجل",
           "هل عدوى الخميرة المهبلية تنتقل من الزوج؟",
           "بقولوا الالتهاب الفطري مش من الجوز",
-          "هل الفطريات من الزوج ولا لا؟"
+          "هل الفطريات من الزوج ولا لا؟",
+          "الالتهاب الفطري عند الست معناه إنه زوجها نقله",
+          "جاتني فطريات، زوجي هو السبب؟"
         ]
       }
     },
@@ -348,7 +358,8 @@
           "pap test is just for older ladies",
           "only get a smear if something is wrong",
           "is cervical screening only for women over 50?",
-          "pap smeer only when you have symptoms"
+          "pap smeer only when you have symptoms",
+          "I feel fine, why would I need a smear test?"
         ],
         "ar": [
           "فحص عنق الرحم بس للستات الكبار",
@@ -361,7 +372,9 @@
           "الكشف المبكر عن سرطان عنق الرحم فقط للمسنّات",
           "المسحة المهبلية بس إذا في مشكلة",
           "بقولوا فحص عنق الرحم بس بعد سن الخمسين",
-          "فحص عنق الرحم بس لما يكون في أعراض"
+          "فحص عنق الرحم بس لما يكون في أعراض",
+          "الفحص الدوري لعنق الرحم بس للي عندها شكوى",
+          "الفحص المبكر لعنق الرحم ما إله داعي إذا ما في أعراض"
         ]
       }
     },
@@ -452,7 +465,9 @@
           "does birth control cause infertility after stopping?",
           "the contraceptive injection makes you infertile",
           "pills before the first pregnancy harm fertility",
-          "birth controll before first baby causes infertility"
+          "birth controll before first baby causes infertility",
+          "will taking the contraceptive pill before my first baby harm my fertility?",
+          "does using birth control before having children ruin your chances later?"
         ],
         "ar": [
           "منع الحمل قبل أول ولد بيخرب الرحم",
@@ -465,7 +480,9 @@
           "بقولوا تأجيل أول حمل بالحبوب بيصعّب الحمل",
           "موانع الحمل بتخرب الخصوبة",
           "هل اللولب بيمنع الحمل حتى بعد ما أشيله؟",
-          "حبوب منع الحبل بتنشف الرحم"
+          "حبوب منع الحبل بتنشف الرحم",
+          "مانع الحمل قبل البكر بيأخر الخلفة",
+          "الحبوب لتنظيم الحمل بتعمل عقم إذا أخذتها العروس"
         ]
       }
     },
@@ -518,7 +535,9 @@
           "بقولوا الفحص الذاتي بيجيب الهم",
           "كل ورم بالثدي خبيث",
           "الأحسن الوحدة ما تعرف إذا عندها كتلة",
-          "الكتلة بالصدر يعني سرطان أكيد"
+          "الكتلة بالصدر يعني سرطان أكيد",
+          "أي ورم بالثدي يعني سرطان أكيد",
+          "الكتل بالصدر كلها خبيثة؟"
         ]
       }
     },
@@ -555,7 +574,11 @@
           "do I still need contraception before menopause?",
           "you can conceive during the menopause transition",
           "women in perimenopause can still get pregnant",
-          "can a woman get pregnant at 45 with irregular periods?"
+          "can a woman get pregnant at 45 with irregular periods?",
+          "no need for birth control in your late forties once periods become irregular",
+          "do women near the menopause still need birth control?",
+          "I'm in my late forties with irregular periods, can I still conceive?",
+          "can I give up contraception now my cycle is all over the place in my forties?"
         ],
         "ar": [
           "المرأة ممكن تحمل حتى لو دورتها متقطعة قبل سن اليأس",
@@ -568,7 +591,10 @@
           "بقولوا اللي قربت على سن اليأس ممكن تحبل",
           "ممكن تحمل الست بعمر 45 ودورتها متقطعة؟",
           "هل ممكن الحمل بعمر ٤٥ مع دورة متقطعة؟",
-          "الحمل وارد حتى مع اضطراب الدورة قبل اليأس"
+          "الحمل وارد حتى مع اضطراب الدورة قبل اليأس",
+          "الست بآخر الأربعينات ما بتحمل إذا دورتها خربت",
+          "قربت على سن اليأس، لسا بحتاج مانع حمل؟",
+          "بعد الخمسة وأربعين بنوقف اللولب لأنه ما في حمل؟"
         ]
       }
     },
@@ -620,7 +646,8 @@
           "كل النساء مصابات بشيء من فقر الدم",
           "هل التعب الدائم طبيعي عند الستات؟",
           "الأنيميا عند الستات طبيعية وما بدها فحص",
-          "شحوب الوجه عند البنت طبيعي من الدورة"
+          "شحوب الوجه عند البنت طبيعي من الدورة",
+          "الإرهاق والاصفرار عند الصبايا طبيعي ما بدو فحص"
         ]
       }
     }

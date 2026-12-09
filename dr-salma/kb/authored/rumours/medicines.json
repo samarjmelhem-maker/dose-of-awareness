@@ -36,7 +36,9 @@
           "no tablets at all during pregnancy",
           "is it true every medicine harms the fetus?",
           "stop all medication when you are pregnant",
-          "tablets in pregnancy damage the baby"
+          "tablets in pregnancy damage the baby",
+          "no tablet at all is safe in pregnancy",
+          "should a pregnant woman stop every medicine she takes?"
         ],
         "ar": [
           "كل دوا بيضر الجنين",
@@ -50,7 +52,9 @@
           "جميع الأدوية تضر الجنين",
           "بيقولوا الأدوية بتضر الولد اللي ببطني",
           "الحامل توقف الدوا كله",
-          "ادويه الحمل بتضر الجنين"
+          "ادويه الحمل بتضر الجنين",
+          "الحامل لازم توقف أي دوا لأنه بيضر الجنين؟",
+          "كل علاج بتوخذه الحامل خطر على البيبي"
         ]
       }
     },
@@ -89,7 +93,9 @@
           "stop epilepsy medicine when you find out you're pregnant",
           "stop thyroid pills straight away when pregnant",
           "I just found out I'm pregnant, should I stop my medication?",
-          "stop your daily meds to protect the baby"
+          "stop your daily meds to protect the baby",
+          "once you know you are expecting, stop your long-term tablets straight away",
+          "positive test, so do I stop my usual tablets?"
         ],
         "ar": [
           "أول ما يطلع الفحص إيجابي وقفي أدويتك",
@@ -102,7 +108,9 @@
           "هل أوقف أدويتي المزمنة لما يطلع الحمل إيجابي؟",
           "يجب إيقاف الأدوية الدائمة فور تأكد الحمل",
           "وقفي الدوا حتى تحمي البيبي",
-          "لما يطلع الحمل لازم أوقف حبوب الاكتئاب؟"
+          "لما يطلع الحمل لازم أوقف حبوب الاكتئاب؟",
+          "أول ما تعرفي إنك حامل وقفي كل علاجك المزمن",
+          "دوا الغدة أو الضغط بينوقف مع الحمل؟"
         ]
       }
     },
@@ -142,7 +150,9 @@
           "natural remedies can't hurt the baby",
           "can I drink sage or anise tea while pregnant?",
           "herbs have no side effects in pregnancy",
-          "pregnant women can take any herbs"
+          "pregnant women can take any herbs",
+          "is an attar herbal mixture safe in pregnancy?",
+          "are herbal mixes from the herb shop all right when pregnant?"
         ],
         "ar": [
           "الأعشاب طبيعية فهي آمنة على الحامل",
@@ -156,7 +166,8 @@
           "بيقولوا اشربي ميرمية بالحمل عادي",
           "شي طبيعي يعني ما بيضر الجنين",
           "وصفة العطار للحامل آمنة؟",
-          "الأعشاب الطبيعية آمنة أثناء الحمل"
+          "الأعشاب الطبيعية آمنة أثناء الحمل",
+          "خلطة أعشاب من العطار للحامل آمنة؟"
         ]
       }
     },
@@ -253,7 +264,9 @@
           "ibuprofen bad for the baby later in pregnancy",
           "is diclofenac safe in pregnancy?",
           "is Brufen all right near the end of pregnancy?",
-          "ibuprofen in the third trimester"
+          "ibuprofen in the third trimester",
+          "anti-inflammatory painkillers are fine in the third trimester",
+          "is nurofen ok when I'm over 20 weeks?"
         ],
         "ar": [
           "الإيبوبروفين ممنوع بالنص الثاني من الحمل",
@@ -269,7 +282,9 @@
           "مسكنات الالتهاب بتضر الجنين بآخر الحمل",
           "هل الايبوبروفين بيضر الحامل؟",
           "البروفين بالشهور الأخيرة من الحمل بيضر؟",
-          "مسكن الالتهاب بالثلث الأخير من الحمل"
+          "مسكن الالتهاب بالثلث الأخير من الحمل",
+          "مسكنات الالتهاب زي البروفين ما بتضر بآخر الحمل",
+          "الأدفيل للحامل بآخر الحمل؟"
         ]
       }
     },
@@ -308,7 +323,8 @@
           "stop breastfeeding when you're on tablets",
           "any medicine passes into milk so stop breastfeeding",
           "do I have to stop breastfeeding to take antibiotics?",
-          "no breastfeeding while taking pills"
+          "no breastfeeding while taking pills",
+          "do I stop breastfeeding for the whole course of my medicine?"
         ],
         "ar": [
           "المرضعة إذا أخذت دوا لازم توقف الرضاعة",
@@ -321,7 +337,9 @@
           "لازم أفطم الولد إذا بدي آخذ دوا؟",
           "يجب إيقاف الرضاعة عند تناول الأدوية",
           "وقفت الرضاعة عشان باخذ مضاد حيوي",
-          "المرضعة ما بتاخذ حبوب"
+          "المرضعة ما بتاخذ حبوب",
+          "أي علاج بتوخذه المرضعة لازم توقف معه الرضاعة",
+          "طول فترة العلاج لازم أوقف الرضاعة؟"
         ]
       }
     },
@@ -360,7 +378,8 @@
           "express and throw the milk before feeding the baby",
           "should I throw away my milk after taking a tablet?",
           "pump and dump after the dentist injection",
-          "the milk is spoiled after medicine so pour it out"
+          "the milk is spoiled after medicine so pour it out",
+          "any medicine means pumping and dumping the milk"
         ],
         "ar": [
           "بعد الدوا لازم تشفطي الحليب وتكبيه",
@@ -373,7 +392,8 @@
           "بيقولوا الحليب بصير مسموم بعد الدوا",
           "يجب التخلص من حليب الأم بعد تناول الدواء",
           "لازم أرمي الحليب المشفوط بعد المضاد الحيوي؟",
-          "بعد الإبرة لازم أكب الحليب"
+          "بعد الإبرة لازم أكب الحليب",
+          "بعد أي حبة لازم المرضعة تشفط وتكب الحليب"
         ]
       }
     },
@@ -461,7 +481,8 @@
           "same illness, same antibiotic, so share it",
           "use the old antibiotic bottle for the other child",
           "is it OK to reuse leftover amoxicillin?",
-          "give the siblings the antibiotic left from last time"
+          "give the siblings the antibiotic left from last time",
+          "sharing a sibling's antibiotic course is fine for the same symptoms"
         ],
         "ar": [
           "خلي باقي المضاد الحيوي للمرة الجاي",
@@ -474,7 +495,8 @@
           "بقولوا ما في داعي نروح للدكتور، عنا مضاد من قبل",
           "يمكن إعطاء باقي المضاد الحيوي للإخوة",
           "باقي الأموكسيل بنعطيه للصغير",
-          "احتفظي بالمضاد الحيوي للمرض الجاي"
+          "احتفظي بالمضاد الحيوي للمرض الجاي",
+          "ضل نص قنينة مضاد، بعطيه لأخوه إذا مرض؟"
         ]
       }
     },
@@ -513,7 +535,8 @@
           "give the kids lots of vitamins to make them strong",
           "vitamin pills can't hurt you",
           "double the vitamins for a healthier baby",
-          "cod liver oil is good for pregnant women"
+          "cod liver oil is good for pregnant women",
+          "lots of vitamins make kids stronger, any harm?"
         ],
         "ar": [
           "الفيتامينات ما بتضر",
@@ -527,7 +550,9 @@
           "بعطي ولادي حبتين فيتامين بدل وحدة",
           "الإفراط في الفيتامينات لا يضر",
           "فيتامين أ للحامل مفيد",
-          "كل ما زادت الفيتامينات أحسن"
+          "كل ما زادت الفيتامينات أحسن",
+          "الفيتامين الزيادة للولاد ما بيضر",
+          "كثرة الفيتامينات للأطفال ما فيها مشكلة؟"
         ]
       }
     },
@@ -564,7 +589,8 @@
           "injections cure you quicker",
           "give me a shot, it works faster",
           "the needle is stronger than the syrup",
-          "why won't the doctor give an injection?"
+          "why won't the doctor give an injection?",
+          "a jab works faster than tablets for getting well"
         ],
         "ar": [
           "الإبرة أقوى من الحبوب",
@@ -578,7 +604,8 @@
           "بيقولوا الحقنة مفعولها أقوى",
           "الحقن أقوى وأسرع من الأقراص",
           "ليش الدكتور ما بيعطي إبرة؟ هي أسرع",
-          "الابره بتنزل الحرارة أسرع"
+          "الابره بتنزل الحرارة أسرع",
+          "الحقنة بتشفي أسرع من الدوا اللي بالبلع"
         ]
       }
     },
@@ -617,7 +644,9 @@
           "drink fenugreek tea for more milk",
           "lactation tea will surely increase my milk",
           "is helba good for breastfeeding?",
-          "anise and fennel drinks increase milk"
+          "anise and fennel drinks increase milk",
+          "does helba tea really bring in more breast milk?",
+          "will fenugreek make my milk come in for sure?"
         ],
         "ar": [
           "الحلبة بتدر الحليب",
@@ -631,7 +660,8 @@
           "هل يزيد الحلبة إدرار الحليب؟",
           "حليبي قليل بشرب حلبة؟",
           "الكراوية والحلبة بتدر الحليب",
-          "الحلبه بتزيد الحليب للرضاعه"
+          "الحلبه بتزيد الحليب للرضاعه",
+          "حماتي بتشربني حلبة عشان يزيد الحليب"
         ]
       }
     }

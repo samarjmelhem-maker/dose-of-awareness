@@ -314,7 +314,7 @@ export function mount(root, ctx) {
   function paintList() {
     const shown = all.filter(matches);
     // With every group and no search, each group shows its first few; one button opens the whole group.
-    const short = group === "all" && !fold(query).trim();
+    const short = group === "all" && !fold(query).trim() && groupsPresent().length > 1;
     const blocks = [];
     for (const id of GROUPS) {
       const inGroup = shown.filter((item) => item.group === id);

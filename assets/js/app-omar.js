@@ -34,13 +34,15 @@
   function fig(name, x, y) { var f = DW.omarFig; if (f && f.on && typeof f[name] === "function") { try { f[name](x, y); } catch (e) {} } }
   function figLabel() { return T(CO.name) + L("، ", ", ") + T(CO.role) + L(". اضغط عليه ليتفاعل معك.", ". Press him and he responds."); }
   function figure() {
-    var slot = qs("#ofig-p"), photo = slot && qs("img.ophoto", slot);
+    var slot = qs("#ofig-p"), photo = slot && qs("img.ophoto", slot), box = qs("#o-q");
     if (!slot || CO.videoIdle || figLoad === "failed") return;
+    /* the visitor is about to type: he takes his light 2D form at once, so that nothing holds up the keys */
+    if (box) box.addEventListener("focus", function () { fig("busy"); });
     /* the photograph is shown when its file exists: the figure comes only once it is known to be missing */
     if (photo) { if (!photo.complete) { photo.addEventListener("error", function () { setTimeout(figure, 0); }); return; } if (photo.naturalWidth) return; }
     var go = function () {
       var at = qs("#ofig-p"); if (!at || !DW.omarFig || A.route() !== "omar") return;
-      DW.omarFig.mount(at, { lang: A.lang(), label: figLabel(), state: state, quiet: asked > 0, until: figUntil });
+      DW.omarFig.mount(at, { lang: A.lang(), label: figLabel(), state: state, quiet: asked > 0 || document.activeElement === qs("#o-q"), until: figUntil });
     };
     if (DW.omarFig) { go(); return; }
     if (figLoad) return;
@@ -51,8 +53,12 @@
     s.onerror = function () { figLoad = "failed"; };
     document.head.appendChild(s);
   }
-  /* not before the page's first picture, and never in the way of the first questions */
-  function figureLater() { var run = function () { setTimeout(figure, 0); }; if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.requestAnimationFrame(run); }); else run(); }
+  /* not before the page has been painted and loaded, and then in a quiet moment, so that it never holds up the first questions */
+  function figureLater() {
+    var idle = function () { if (window.requestIdleCallback) window.requestIdleCallback(figure, { timeout: 1200 }); else setTimeout(figure, 60); };
+    var run = function () { if (document.readyState === "complete") idle(); else window.addEventListener("load", idle, { once: true }); };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.requestAnimationFrame(run); }); else run();
+  }
 
   /* =============================== UNDERSTANDING =============================== */
   function norm(s) {

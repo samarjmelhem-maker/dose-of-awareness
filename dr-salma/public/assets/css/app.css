@@ -425,7 +425,7 @@ html[lang="en"] .talk[data-dock="docked"] .who__name { font-size: 1rem; }
 /* A correction: the fact first and large, then what people say under a warning mark, then why. Used in her answers
    and on the rumours screen. */
 .rcard { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
-.rcard__label { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 1px 12px 1px 10px; border-radius: 999px; background: #E7F4EF; color: var(--green); font-size: var(--t-xs); font-weight: 800; letter-spacing: .02em; }
+.rcard__label { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 1px 12px 1px 10px; border-radius: 999px; background: #E7F4EF; color: #08664F; font-size: var(--t-xs); font-weight: 800; letter-spacing: .02em; }
 .rcard__label .icon { width: 16px; height: 16px; stroke-width: 2.6; }
 .rcard__fact { font-size: 1.14rem; font-weight: 700; line-height: 1.8; color: var(--ink); overflow-wrap: anywhere; text-wrap: pretty; }
 html[lang="en"] .rcard__fact { line-height: 1.45; }

@@ -1,5 +1,6 @@
-// Takes phone-size pictures (390 x 844) of the finished app, in Arabic and English, for looking at every screen, and
-// pictures of the conversation screen on a wide window (1200 x 800).
+// Takes phone-size pictures (390 x 844) of the finished app, in Arabic and English, for looking at every screen,
+// pictures of the conversation screen on a wide window (1200 x 800), and the films, rumours, sharing and journey
+// screens at 390 and 1280 px.
 // What it does: opens the app from a plain file server, as a visitor who has been here before (so Dr Salma is in her
 //   everyday drawn form), visits every screen, asks a question, raises a danger notice, opens a topic, the "more"
 //   menu and the notice shown before a live conversation, and saves each as a picture in shots/final/. The
@@ -34,6 +35,9 @@ fs.mkdirSync(out, { recursive: true });
 for (const file of fs.readdirSync(out)) if (file.endsWith(".png")) fs.rmSync(path.join(out, file));
 
 let topic = "";
+let film = "", rumour = "";
+try { const films = await import("../public/assets/data/videos.js"); film = films.videos.items.length ? films.videos.items[0].id : ""; } catch (error) { film = ""; }
+try { const lib = await import("../public/assets/data/health.js"); rumour = (lib.health.rumours || []).length ? lib.health.rumours[0].id : "mf01"; } catch (error) { rumour = "mf01"; }
 try { const lib = await import("../public/assets/data/health.js"); topic = lib.health.topics.length ? lib.health.topics[0].id : ""; } catch (error) { topic = ""; }
 
 const server = await startServer({ port: 0 });
@@ -81,7 +85,7 @@ for (const lang of ["ar", "en"]) {
     const { page, close } = await open(lang);
     await shot(page, `01-talk-${lang}`);
     let n = 2;
-    for (const route of ["learn", topic ? "topic-" + topic : "", "journey", "myths", "visit", "sources", "about"].filter(Boolean)) {
+    for (const route of ["learn", topic ? "topic-" + topic : "", "journey", "myths", "visit", "sources", "about", "videos"].filter(Boolean)) {
       await go(page, route);
       const name = route.startsWith("topic-") ? "topic" : route;
       await shot(page, `${String(n).padStart(2, "0")}-${name}-${lang}`);
@@ -92,6 +96,41 @@ for (const lang of ["ar", "en"]) {
     await go(page, "myths");
     await page.click("#view-other .mcard [data-say='rumour']");
     await shot(page, `10-myths-answered-${lang}`, 900);
+    await close();
+  }
+  // films, rumours, sharing and the journey's two parts, on a phone and on a wide window
+  for (const width of [390, 1280]) {
+    const { page, close } = await open(lang, { width, height: width < 800 ? 844 : 800 });
+    const tag = `${width}-${lang}`;
+    await go(page, "videos");
+    await page.waitForSelector(".vgrid .vcard, .vempty", { timeout: 15000 });
+    await shot(page, `40-videos-${tag}`, 900);
+    if (film) {
+      await go(page, "video-" + film);
+      await page.waitForSelector(".vone, .vempty-page", { timeout: 15000 });
+      await shot(page, `41-video-${tag}`, 900);
+    }
+    await go(page, "myths");
+    await page.click('#view-other .rmode [data-mode="browse"]').catch(() => {});
+    await shot(page, `42-rumours-browse-${tag}`, 700);
+    await page.click('#view-other .rmode [data-mode="play"]').catch(() => {});
+    await go(page, "rumour-" + rumour);
+    await shot(page, `43-rumour-one-${tag}`, 700);
+    await page.click('#view-other .rone [data-act="explain"]').catch(() => {});
+    await page.waitForFunction(() => !document.getElementById("view-talk").hidden && !!document.querySelector(".answer.answer--rumour[data-done='true']"), null, { timeout: 20000 }).catch(() => problems.push(`[${lang}] no correction in the conversation`));
+    await page.evaluate(() => { const card = document.querySelector(".answer"); if (card) card.scrollIntoView({ block: "start" }); });
+    await shot(page, `44-talk-correction-${tag}`, 1200);
+    const share = await page.$('.answer [data-act="share-answer"]');
+    if (share) {
+      await share.click();
+      await page.waitForSelector(".sheet .share__grid", { timeout: 8000 }).catch(() => {});
+      await shot(page, `45-share-${tag}`, 900);
+      await page.keyboard.press("Escape");
+    }
+    await go(page, "journey");
+    await shot(page, `46-journey-${tag}`, 700);
+    await go(page, "visit");
+    await shot(page, `47-visit-${tag}`, 700);
     await close();
   }
   // a typed question with its answer, its sources, the more-menu

@@ -64,6 +64,9 @@ const GRAM_IDEA = 2; // a named idea (flu, measles) counts as much as two pieces
 const SUBJECT_SHARE = 0.5;
 // Among the items near enough, the one that leads is ranked by its closeness plus this much of its share of the subject.
 const SUBJECT_RANK = 0.4;
+// ... and this much of the share of its own claim the question names, so that of two items on one subject the one
+// whose claim is put leads ("any medicine harms the baby" before "medicines in breastfeeding").
+const NAMED_RANK = 0.2;
 // An item that is about as near to the question as a reviewed answer or a topic is (no more than SUBJECT_WINDOW less
 // near) still comes first when it holds this much more of the question's subject than the answer's question button
 // and keywords, or the topic's title and keywords, do.
@@ -114,8 +117,15 @@ const MIDLIFE = {
   ar: /(^|\s)((?:و|ب)?(?:عمري|عمرها|بعمر|سني|سنها)\s+(?:4\d|5[0-5]|(?:\S+\s+)?و?(?:اربعين|خمسين)))(?=\s|$)(?!\s*(?:اسبوع|اسابيع|يوم|ايام|شهر|اشهر|درجه))/g,
 };
 
+// A woman who says how far along she is ("I'm 30 weeks", «وأنا بالشهر السابع») is pregnant, though she may not say so.
+const CARRYING = {
+  en: /\b((?:i'?m|i am|she'?s|she is)\s+(?:\d{1,2}|(?:twenty|thirty)(?:[\s-]+[a-z]+)?|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|forty)\s+(?:weeks?|wks?))\b(?!\s+old)/g,
+  ar: /(^|\s)((?:و)?(?:انا|هي)\s+(?:بال(?:شهر\s+ال)?(?:ثاني|تاني|ثالث|تالت|رابع|خامس|سادس|سابع|ثامن|تامن|تاسع)|بالشهر\s+\d|بالاسبوع\s+\d+))(?=\s|$)/g,
+};
+
 function markMidlife(text, lang) {
-  return lang === "ar" ? text.replace(MIDLIFE.ar, `$1$2 ${CONCEPT_PREFIX}menopause `) : text.replace(MIDLIFE.en, `$1 ${CONCEPT_PREFIX}menopause `);
+  if (lang === "ar") return text.replace(MIDLIFE.ar, `$1$2 ${CONCEPT_PREFIX}menopause `).replace(CARRYING.ar, `$1$2 ${CONCEPT_PREFIX}pregnant `);
+  return text.replace(MIDLIFE.en, `$1 ${CONCEPT_PREFIX}menopause `).replace(CARRYING.en, `$1 ${CONCEPT_PREFIX}pregnant `);
 }
 
 // The ways people bring up something they were told ("is it true that", "I heard that", «هل صحيح أن», «سمعت أن»,
@@ -150,9 +160,13 @@ const HEARSAY_AR = [
 // A question that opens with what, how, when, which, how much («شو», «كيف», «إمتى», «قديش») asks for information; it
 // states no claim, so it is never read as a rumour by its nearness to the phrasings alone ("why" may carry a claim).
 // It may follow a first clause: «ابني عمره شهرين، ما المطاعيم المطلوبة؟», "my son is 2 months, what does he need?"
+// "What do you think of…", «شو رأيك بـ…» asks for a verdict on a claim, and «أي» at the start is as often "any" («أي دوا
+// بيضر الجنين؟») as "which", so neither marks an open question.
+// A few words ask for a time or an amount wherever they stand ("after a caesarean how long until…",
+// «بعد القيصرية بقديش…»), and so does "what can I do" after a description («بيعيط كل ليلة، شو أعمل؟»).
 const OPEN_QUESTION = {
-  en: /(?:^|[,.;:!?]\s)\W*(?:what|how|when|which|where|who|whom|whose|at what|in what|from what)\b/i,
-  ar: /(?:^|[،,؛.!؟:])[\s"«(]*(?:و)?(?:ما\s+ال[ء-ي]+|شو|ايش|إيش|اش|كيف|إمتى|امتى|ايمتى|إيمتى|متى|قديش|قديش|كم|ماذا|ما هي|ما هو|ما هى|وين|أين|اين|أي|اي|أيّ|مين|من شو|من ماذا|عن ماذا|من وين|شلون|بأي|بأيّ|في أي|لأي)(?=$|[\s،؛.!؟"»)])/,
+  en: /(?:^|[,.;:!?]\s)\W*(?:what(?!\s+do\s+you\s+(?:think|say))|how|when|which|where|who|whom|whose|at what|in what|from what)\b|\s(?:how (?:long|soon|many|much|often)|when (?:can|should|do|does|will)|at what age|what age|what (?:can|should|could|do) (?:i|we) (?:do|give|try))\b/i,
+  ar: /(?:^|[،,؛.!؟:])[\s"«(]*(?:و)?(?:ما\s+ال[ء-ي]+|شو(?!\s+(?:رأيك|رايك|رأيكم|رايكم|بتقولي|بتقول))|ايش(?!\s+(?:رأيك|رايك))|إيش|اش|كيف|إمتى|امتى|ايمتى|إيمتى|متى|قديش|قديش|كم|ماذا|ما هي|ما هو|ما هى|وين|أين|اين|مين|من شو|من ماذا|عن ماذا|من وين|شلون|بأي|بأيّ|في أي|لأي)(?=$|[\s،؛.!؟"»)])|\s(?:ب|ل)?(?:قديش|إمتى|امتى|ايمتى|إيمتى|متى|اديش)(?=$|[\s،؛.!؟"»)])|\s(?:شو|ايش|إيش)\s+(?:لازم\s+|بقدر\s+)?(?:أعمل|اعمل|بعمل|نعمل|بنعمل|أساوي|اساوي|بساوي|أعطيه|اعطيه|بعطيه|أعطيها|اعطيها|بعطيها)(?=$|[\s،؛.!؟"»)])/,
 };
 
 // A full stop that ends a sentence is not part of the word before it (the point inside 38.5 stays).
@@ -357,7 +371,7 @@ function weightOf(index, term) {
 // with the phrasings of an item, so that two sentences are never near through them alone.
 const NEAR_FILLER = {
   en: "much many more most less one two day days each every all some any only just very really always never ever also still even give gives gave given giving make makes made making get gets got getting need needs needed want wants wanted thing things way ok okay put take lot lots little bit fine while whilst during because since though although whether as right true i'm im i've ive i'd i'll it's he's she's that's there's don't dont doesn't doesnt didn't can't cant won't isn't aren't up",
-  ar: "بقدر بتقدر بيقدر يقدر اقدر نقدر اعطي اعطيه اعطيها بعطي بيعطي يعطي عطي كتير كثير كثيرا يوم ايام عادي عاديه شي اشي شيء منيح مليح زي مثل متل دايما دائما ابدا نفس هيك هاد هاي واحد واحده يعني فعلا اكيد طيب بصير يصير صار بيصير خلي بخلي يخلي تخلي حط احط حطي حطيه حطه شويه شوي بدو بده بدها بدهم وانا وانتي انتي احنا كلنا بعمل بيعمل يعمل تعمل بتعمل بيعملوا عملت ولا كله كلها",
+  ar: "بقدر بتقدر بيقدر يقدر اقدر نقدر اعطي اعطيه اعطيها بعطي بيعطي يعطي عطي كتير كثير كثيرا يوم ايام عادي عاديه شي اشي شيء منيح مليح زي مثل متل دايما دائما ابدا نفس هيك هاد هاي واحد واحده يعني فعلا اكيد طيب بصير يصير صار بيصير خلي بخلي يخلي تخلي حط احط حطي حطيه حطه شويه شوي بدو بده بدها بدهم وانا وانتي انتي احنا كلنا بعمل بيعمل يعمل تعمل بتعمل بيعملوا عملت ولا كله كلها معي معه معها معهم عندي عنده عندها عندهم",
 };
 
 // What a sentence brings to the comparison with the phrasings: its words (ideas folded, the generic and everyday ones
@@ -971,9 +985,10 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
   const near = open ? null : nearPhrasings(index, text, lang);
   const keys = near ? near.keys : null;
   // put plainly, a question that names something no item speaks of, though the answers and topics do ("cow's milk"),
-  // asks about that, and is never read as a rumour
+  // asks about that, and is never read as a rumour: any idea of kb.concepts no item names, or an ordinary word of a
+  // question button or a topic title (an ordinary word no item holds is too often only the asker's own detail)
   const titled = index.near[lang] ? index.near[lang].titled : null;
-  const elsewhere = !!keys && !heard && [...keys.known].some((k) => !index.subjectDf[lang].has(k) && (process.env.EW === "0" || (titled && titled.has(k))));
+  const elsewhere = !!keys && !heard && [...keys.known].some((k) => !index.subjectDf[lang].has(k) && (k.startsWith(CONCEPT_PREFIX) || (titled && titled.has(k))));
   const out = [];
   const candidates = [];
   for (const doc of index.rumourDocs[lang]) {
@@ -995,12 +1010,13 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
     // put plainly and at least as near as to any phrasing of an answer or a topic
     const fit = near ? near.items.get(doc) : null;
     const subject = fit ? ofSubject(index, doc, keys, lang) : null;
-    // and the question names enough of the item's own claim; put plainly, every idea nearly all its phrasings name
+    // and the question names enough of the item's own claim; put plainly, every idea nearly all its phrasings name;
+    // put as hearsay without them, no idea of the role "topic" that none of its phrasings names (see strayIdea)
     const named = fit ? claimNamed(index, doc, keys, lang) : 0;
     const coreNamed = fit ? doc.core.filter((k) => keys.has(k)).length : 0;
-    const stray = fit && heard && coreNamed < doc.core.length && process.env.ST !== "0" ? strayIdea(index, doc, keys) : false;
-    const whole = !!fit && (heard ? !stray : coreNamed === doc.core.length);
-    const enough = whole && subject.ok && named >= CLAIM_NAMED[heard ? "heard" : "plain"] && (fit.best >= NEAR || (heard && fit.best >= NEAR_HEARD && fit.held >= NEAR_HELD[lang] && subject.share >= SUBJECT_SHARE));
+    const stray = fit && heard && coreNamed < doc.core.length ? strayIdea(index, doc, keys) : false;
+    const whole = !!fit && !stray && (heard || coreNamed === doc.core.length);
+    const enough = whole && subject.ok && named >= CLAIM_NAMED[heard ? "heard" : "plain"] && (fit.best >= NEAR || (heard && coreNamed === doc.core.length && fit.best >= NEAR_HEARD && fit.held >= NEAR_HELD[lang] && subject.share >= SUBJECT_SHARE));
     const close = enough && (heard || fit.best >= near.nearestOther || nearerInSubject(index, near, fit.best, subject.share, keys, lang));
     const worded = doc.wordings.has(query.signature);
     const entry = {
@@ -1016,10 +1032,13 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
       close,
       lift: RUMOUR_LIFT * (heard ? HEARSAY_LIFT : 1),
       share: subject ? subject.share : 0,
-      rank: fit ? fit.fit + SUBJECT_RANK * subject.share + Number(process.env.NR ?? 0.2) * named : 0,
+      rank: fit ? fit.fit + SUBJECT_RANK * subject.share + NAMED_RANK * named : 0,
     };
     if (enough) candidates.push(entry);
-    entry.stated = claim >= CLAIM_SHARE || worded;
+    // put plainly, a question states the claim only when it also names every idea nearly all its phrasings name (the
+    // vaccine, which weighs almost nothing among the words of "a child with a cold cannot have his vaccine"); an open
+    // question ("how much water should a pregnant woman drink?") states none, whatever words it shares
+    entry.stated = worded || (claim >= CLAIM_SHARE && !open && (heard || !fit || coreNamed === doc.core.length));
     if (!every && !entry.stated && !close) continue;
     if (!found && !close) continue;
     out.push(entry);
@@ -1097,7 +1116,6 @@ function rumourFirst(r, other) {
     if (other.type !== "card") return true;
     const there = (r.others && r.others.get(other.card.id)) || 0;
     if (r.nearest > there * (1 + TIE)) return true;
-    if (process.env.TIED !== "0" && other.card.id === r.rumour.cardId && r.nearest >= there * (1 - SUBJECT_WINDOW)) return true;
     return r.nearest >= there * (1 - SUBJECT_WINDOW) && !!r.cardShare && r.share >= r.cardShare(other.card.id) + SUBJECT_EDGE;
   }
   // a reviewed vaccine answer that fits equally well keeps its place

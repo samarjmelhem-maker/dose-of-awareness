@@ -35,7 +35,9 @@
           "should a pregnant woman eat twice as much?",
           "you need to eat for 2 now you are pregnant",
           "eat for two pregnancy is it true",
-          "eatting for two while pregnent"
+          "eatting for two while pregnent",
+          "a mum-to-be needs twice the food",
+          "do I need to eat a lot more food during pregnancy?"
         ],
         "ar": [
           "الحامل لازم تاكل عن اثنين",
@@ -49,7 +51,11 @@
           "الحامل لازم توكل كثير عشان البيبي",
           "بقولوا الحبلى لازم تاكل عن 2",
           "الحامل بتحتاج ضعف الأكل",
-          "لازم الحامل تاكل كميات مضاعفة"
+          "لازم الحامل تاكل كميات مضاعفة",
+          "الحمل بدو أكل لشخصين",
+          "لازم أوكل أكثر من العادة بكثير لأني حامل؟",
+          "الحامل بدها تاكل أكل اثنين",
+          "أكل الحامل لازم يصير دبل"
         ]
       }
     },
@@ -138,7 +144,9 @@
           "can sex in pregnancy make me lose the baby?",
           "no sex when pregnant because of the baby",
           "does making love while pregnant harm the baby?",
-          "are marital relations safe during pregnancy?"
+          "are marital relations safe during pregnancy?",
+          "intimacy during a normal pregnancy harms the baby",
+          "can sleeping with your husband in pregnancy hurt the baby?"
         ],
         "ar": [
           "العلاقة الزوجية بالحمل بتضر الجنين",
@@ -150,7 +158,9 @@
           "الجماع بيضر الجنين بالشهور الأولى",
           "هل الجماع خطر على الحمل؟",
           "العلاقة الحميمة في الحمل تؤذي الجنين",
-          "بقولوا لازم توقفي العلاقة طول الحمل"
+          "بقولوا لازم توقفي العلاقة طول الحمل",
+          "الجماع بفترة الحمل الطبيعي خطر على الجنين",
+          "المعاشرة الزوجية ممنوعة طول الحمل؟"
         ]
       }
     },
@@ -188,7 +198,9 @@
           "is swelling in pregnancy always normal?",
           "all pregnant women get swollen legs it is fine",
           "puffy feet pregnancy just ignore it",
-          "swelling in pregnancy does not need checking"
+          "swelling in pregnancy does not need checking",
+          "swollen hands and feet in pregnancy are nothing to mention",
+          "do I need to tell anyone about swelling in pregnancy?"
         ],
         "ar": [
           "انتفاخ الرجلين بالحمل طبيعي دايمًا",
@@ -200,7 +212,9 @@
           "نفخة الرجلين بالحمل شي طبيعي",
           "تورم القدمين في الحمل طبيعي ولا يحتاج طبيب",
           "انتفاخ الإيدين والرجلين بالحمل مش مشكلة",
-          "الحامل لازم تنفخ عادي"
+          "الحامل لازم تنفخ عادي",
+          "تورم الوجه والإيدين بالحمل طبيعي ما بدو مراجعة",
+          "النفخة بالحمل ما بدها نحكي عنها للدكتور"
         ]
       }
     },
@@ -300,7 +314,9 @@
           "حبة الحديد بتكبّر الجنين وبتضره",
           "مكملات الحديد في الحمل تضر الجنين",
           "هل حبوب الحديد خطيرة على الحمل؟",
-          "بقولوا وقفي الحديد عشان الجنين"
+          "بقولوا وقفي الحديد عشان الجنين",
+          "مكملات الحديد بالحمل مضرة للجنين",
+          "وقف الحديد أحسن للحامل"
         ]
       }
     },
@@ -338,7 +354,8 @@
           "avoid ultrasound in pregnancy",
           "does the pregnancy scan harm the baby?",
           "ultrasound radiation hurts the foetus",
-          "sonar scan bad for baby"
+          "sonar scan bad for baby",
+          "can too many pregnancy scans harm the baby?"
         ],
         "ar": [
           "السونار بيضر الجنين",
@@ -350,7 +367,9 @@
           "الالتراساوند بيضر الجنين",
           "السونار فيه أشعة بتضر البيبي",
           "هل صورة السونار خطيرة على الحمل؟",
-          "السونار بيسخن الجنين وبيضره"
+          "السونار بيسخن الجنين وبيضره",
+          "الألتراساوند الكثير بيضر البيبي ببطن أمه",
+          "التصوير التلفزيوني للجنين بيأذيه؟"
         ]
       }
     },
@@ -401,7 +420,9 @@
           "اللبا وسخ ما بيرضعوه للبيبي",
           "الحليب الأول ثقيل على الرضيع",
           "هل أول حليب الأم الأصفر نظيف؟",
-          "بقولوا الحليب الأصفر خربان"
+          "بقولوا الحليب الأصفر خربان",
+          "أول حليب بعد الولادة لازم ينشفط ويتكب",
+          "اللبأ ثقيل ومش نظيف، بنرميه؟"
         ]
       }
     },
@@ -438,7 +459,9 @@
           "breast size decides how much milk you make",
           "small boobs means not enough breast milk",
           "is my milk not enough because my breasts are small?",
-          "little breasts little milk"
+          "little breasts little milk",
+          "breast size decides how much milk a mother makes",
+          "flat or small breasts mean a poor milk supply"
         ],
         "ar": [
           "الصدر الصغير حليبه ما بيكفي",
@@ -449,7 +472,9 @@
           "الثدي الصغير لا ينتج حليبًا كافيًا",
           "اللي صدرها صغير ما بتقدر ترضع",
           "هل حجم الثدي بأثر على الرضاعة؟",
-          "صاحبة الصدر الصغير حليبها قليل"
+          "صاحبة الصدر الصغير حليبها قليل",
+          "حجم الثدي بيحدد كمية الحليب",
+          "الصدر الصغير ما بيعمل حليب كفاية للرضيع"
         ]
       }
     },
@@ -487,7 +512,9 @@
           "can I keep nursing my baby while sick with flu?",
           "breastfeeding with influenza is it safe?",
           "should I keep breastfeeding when I have a fever and flu?",
-          "mum has flu can she still breastfeed"
+          "mum has flu can she still breastfeed",
+          "I've got the flu, can I keep breastfeeding my baby?",
+          "mothers with a cold or flu must keep the baby off the breast"
         ],
         "ar": [
           "الأم المريضة بالإنفلونزا بتقدر ترضع",
@@ -498,7 +525,9 @@
           "معي كريب بقدر أضل أرضع؟",
           "الأم المريضة بالرشح بتكمل رضاعة",
           "هل حليب الأم المريضة بالإنفلونزا آمن؟",
-          "ممكن أرضّع وأنا معي حرارة وإنفلونزا؟"
+          "ممكن أرضّع وأنا معي حرارة وإنفلونزا؟",
+          "الأم المريضة بالرشح أو الانفلونزا لازم تبطل ترضع",
+          "الأم اللي معها انفلونزا بتضل ترضع؟"
         ]
       }
     },
@@ -537,7 +566,9 @@
           "should I just deal with feeling down after birth on my own?",
           "postpartum depression is just being weak",
           "new mums should toughen up and get over it",
-          "feeling down after having a baby is all in your head"
+          "feeling down after having a baby is all in your head",
+          "crying a lot since the birth is just weakness, toughen up",
+          "new mums who feel low should just snap out of it"
         ],
         "ar": [
           "الحزن بعد الولادة ضعف",
@@ -549,7 +580,9 @@
           "النفاس والحزن شي عادي بتطلعي منه لحالك",
           "اكتئاب النفاس دلع وقلة إيمان",
           "الأم القوية ما بتزعل بعد الولادة",
-          "بقولوا كآبة الولادة بس تعب نفسي وبيروح لحاله لو كنتي قوية"
+          "بقولوا كآبة الولادة بس تعب نفسي وبيروح لحاله لو كنتي قوية",
+          "الكآبة بعد الولادة دلع وقلة إيمان",
+          "الزعل بعد الولادة بيروح لحاله ما بدو دكتور"
         ]
       }
     },
@@ -588,7 +621,9 @@
           "is it true babies under six months do not need water?",
           "do newborns need water in summer if breastfed?",
           "exclusively breastfed baby water in the heat",
-          "baby only on breast milk no water even in summer"
+          "baby only on breast milk no water even in summer",
+          "a breastfed newborn needs a bottle of water when it is hot",
+          "breast milk alone is not enough to quench a baby's thirst on hot days"
         ],
         "ar": [
           "الرضيع على حليب الأم ما بيحتاج مي",
@@ -600,7 +635,9 @@
           "الطفل الرضيع لا يحتاج الماء في أول ستة أشهر",
           "بقولوا ما في داعي للمي للرضيع حتى بالشوب",
           "هل الرضيع تحت الست شهور بيشرب مي؟",
-          "حليب الأم بيغني عن المي للبيبي"
+          "حليب الأم بيغني عن المي للبيبي",
+          "الرضيع على حليب الأم بس، لازم أسقيه مي بالشوب؟",
+          "البيبي اللي برضع طبيعي بحتاج مي إذا الجو حر؟"
         ]
       }
     },
@@ -651,7 +688,9 @@
           "الطفل يبكي بعد الرضعة إذن الحليب لا يكفيه",
           "هل بكاء البيبي بعد الرضعة يعني حليبي قليل؟",
           "زيدي الحليب الصناعي احتياطًا للمولود",
-          "بقولوا حليبك خفيف ما بيشبع الولد"
+          "بقولوا حليبك خفيف ما بيشبع الولد",
+          "عياط الرضيع معناه إنه الحليب ما بيشبعه",
+          "بيعيط كثير يعني بدو حليب علبة؟"
         ]
       }
     },

@@ -7,7 +7,8 @@
 //   questions to Dr Salma and keeps vaccine questions, a danger sign still gets the emergency answer first, the settings
 //   for social links work, and the offline copy never keeps anything of Dr Salma's page.
 //   Then the same walk in Dr Omar's edition, reached once by ?edition=omar and once by a copy of the site whose config.js says
-//   edition: "omar" (made in a temporary folder and removed at the end): nothing names Dr Salma or the choice of doctor, her
+//   edition: "omar" (made in a temporary folder and removed at the end, with only the shared files of Dr Omar's figure from
+//   Dr Salma's folder, as that edition is packed): nothing names Dr Salma or the choice of doctor, her
 //   pages lead to his, the edition's own manifest is linked, and a danger sign still gets the emergency answer first.
 //   Last, Dr Omar's danger signs in both languages: a sign told as happening now always gets the emergency answer, and
 //   ordinary questions do not.
@@ -357,9 +358,12 @@ try {
   ok(mf.shortcuts.every(s => fs.existsSync(path.join(root, s.url.replace(/^\.\//, "").split(/[?#]/)[0]))), "manifest: every shortcut leads to a file that exists");
   ok(mf.start_url === "./index.html?app=1&edition=both" && mf.shortcuts.filter(s => s.url.startsWith("./index.html")).every(s => /edition=both/.test(s.url)), "manifest: the merged app starts in its own edition, so that it stays apart from Dr Omar's app on one phone", mf.start_url);
   const core = JSON.parse(/const CORE = (\[.*?\]);/.exec(sw)[1]);
-  ok(["doctors.html", "about-omar.html", "about-salma.html", "assets/js/app-doctors.js", "assets/img/dr-omar.png", "assets/img/dr-salma.webp", "assets/js/edition.js", "manifest-omar.webmanifest"].every(f => core.includes(f)), "offline list: the new pages, their script and the portraits are included");
+  ok(["doctors.html", "about-omar.html", "about-salma.html", "assets/js/app-doctors.js", "assets/img/dr-omar.webp", "assets/img/dr-salma.webp", "assets/js/edition.js", "manifest-omar.webmanifest"].every(f => core.includes(f)), "offline list: the new pages, their script and the portraits are included");
   ok(core.every(f => fs.existsSync(path.join(root, f))), "offline list: every file exists");
-  ok(!core.some(f => f.includes("dr-salma/")) && /pathname\.includes\("\/dr-salma\/"\)/.test(sw), "offline list: nothing under dr-salma/ is listed, and requests under it are left alone");
+  ok(!core.some(f => f.includes("dr-salma/")) && /pathname\.includes\("\/dr-salma\/"\) && !SHARED\.test/.test(sw), "offline list: nothing under dr-salma/ is listed, and requests under it are left alone except the figure Dr Omar's room shares");
+  /* Dr Omar's figure: only the drawn files of the shared avatar module (and his loader), each kept on its own so that a copy without Dr Salma's folder still installs */
+  const figure = JSON.parse(/const FIGURE = (\[.*?\]);/.exec(sw)[1]), SHARED = new RegExp(/const SHARED = \/(.*)\/;/.exec(sw)[1]);
+  ok(figure.length > 5 && figure.every(f => f === "assets/js/omar-figure.js" || SHARED.test("/" + f)) && !figure.some(f => /\/three\//.test(f)) && figure.every(f => fs.existsSync(path.join(root, f))), "offline list: Dr Omar's figure keeps only the drawn files of the shared module, never the 3D ones", figure.filter(f => /\/three\//.test(f)).join(" "));
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), page = await open(ctx, "doctors.html", "offline copy");
     const ready = await page.evaluate(() => navigator.serviceWorker ? Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise(r => setTimeout(() => r(false), 12000))]) : false);
@@ -367,7 +371,7 @@ try {
       await page.reload(); await page.waitForSelector(".docs-grid");
       await page.goto(base + SALMA); await page.waitForTimeout(2500);
       const kept = await page.evaluate(async () => { const out = []; for (const k of await caches.keys()) { if (!/^dose-/.test(k)) continue; for (const r of await (await caches.open(k)).keys()) out.push(new URL(r.url).pathname); } return out; });
-      ok(kept.length > 20 && !kept.some(p => p.includes("/dr-salma/")), "offline copy: the site keeps " + kept.length + " files and none of Dr Salma's page", kept.filter(p => p.includes("/dr-salma/")).slice(0, 3).join(" "));
+      ok(kept.length > 20 && !kept.some(p => p.includes("/dr-salma/") && !SHARED.test(p)), "offline copy: the site keeps " + kept.length + " files and none of Dr Salma's page (only the figure Dr Omar's room shares)", kept.filter(p => p.includes("/dr-salma/") && !SHARED.test(p)).slice(0, 3).join(" "));
       await page.goto(base + "doctors.html"); await page.waitForSelector(".docs-grid");
       await ctx.setOffline(true);
       await page.reload().catch(() => {});
@@ -384,7 +388,9 @@ try {
     const bad = /د\.\s?سلمى|Dr\.?\s?Salma|اختر طبيبك|Choose your doctor|الطبيبان|طبيبان|two doctors|two virtual doctors|بدّل الطبيب|Switch doctor|One app, two doctors|تطبيق واحد، طبيبان/i;
     const way = /dr-salma|doctors\.html|about-salma|#doctors(?![a-z-])/;
     const out = [], m = bad.exec(document.body.textContent); if (m) out.push("text: " + m[0]);
-    document.querySelectorAll("[href], [src], [srcset]").forEach(e => { const h = [e.getAttribute("href"), e.getAttribute("src"), e.getAttribute("srcset")].filter(Boolean).join(" "); if (way.test(h)) out.push("link: " + h.slice(0, 60)); });
+    /* the files of his figure live under dr-salma/public/assets/ in every edition: a style sheet or script of them names nobody */
+    const figure = /\/dr-salma\/public\/assets\/(?:js\/avatar\/|vendor\/three\/|css\/avatar\.css$)/;
+    document.querySelectorAll("[href], [src], [srcset]").forEach(e => { if ((e.matches("link[rel~='stylesheet'], script") && figure.test(e.href || e.src))) return; const h = [e.getAttribute("href"), e.getAttribute("src"), e.getAttribute("srcset")].filter(Boolean).join(" "); if (way.test(h)) out.push("link: " + h.slice(0, 60)); });
     document.querySelectorAll("[aria-label], [alt], [title]").forEach(e => { const t = [e.getAttribute("aria-label"), e.getAttribute("alt"), e.getAttribute("title")].filter(Boolean).join(" "); if (bad.test(t)) out.push("label: " + t.slice(0, 60)); });
     const head = [document.title].concat(Array.from(document.querySelectorAll("meta[content]")).map(x => x.getAttribute("content"))).join(" | ");
     if (bad.test(head)) out.push("head: " + bad.exec(head)[0]);
@@ -392,7 +398,10 @@ try {
   };
   const copyDir = fs.mkdtempSync(path.join(os.tmpdir(), "dose-omar-"));
   const SKIP = new Set([".git", "dr-salma", "docs", "apps", "node_modules", "dist"]);
-  fs.cpSync(root, copyDir, { recursive: true, filter: src => !SKIP.has(path.relative(root, src).split(path.sep)[0]) });
+  /* as the Dr Omar edition is packed: without Dr Salma's folder, except the shared files of his figure (ADDENDUM 9.4) */
+  const SHARED_FIG = ["dr-salma/public/assets/js/avatar", "dr-salma/public/assets/css/avatar.css", "dr-salma/public/assets/vendor/three", "dr-salma/public/assets/fonts/alexandria-arabic.woff2"];
+  const keepFig = rel => SHARED_FIG.some(f => rel === f || rel.startsWith(f + "/") || f.startsWith(rel + "/") || rel === "dr-salma");
+  fs.cpSync(root, copyDir, { recursive: true, filter: src => { const rel = path.relative(root, src).split(path.sep).join("/"); return !SKIP.has(rel.split("/")[0]) || keepFig(rel); } });
   const cfgCopy = path.join(copyDir, "assets/js/config.js"), cfgText = fs.readFileSync(cfgCopy, "utf8");
   ok(/^\s*edition: "both",/m.test(cfgText), 'copy: config.js holds the line edition: "both",');
   fs.writeFileSync(cfgCopy, cfgText.replace(/^(\s*)edition: "both",/m, '$1edition: "omar",'));
