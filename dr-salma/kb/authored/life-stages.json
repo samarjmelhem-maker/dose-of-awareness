@@ -1,0 +1,10 @@
+{
+ "about": "The stages of a woman's life shown on the journey page. Each stage lists the reviewed answers that belong to it; \"match\" is the heading of the Word file the stage is read from.",
+ "stages": [
+  { "id": "adolescence", "title": { "en": "Adolescence and early adulthood", "ar": "المراهقة وبداية الشباب" }, "match": "Adolescence and early adulthood", "cardIds": ["A01", "A02", "A03", "A23", "A30"] },
+  { "id": "before-pregnancy", "title": { "en": "Before pregnancy", "ar": "قبل الحمل" }, "match": "Before conception, during pregnancy and postpartum", "cardIds": ["A05", "A06", "A04"] },
+  { "id": "pregnancy", "title": { "en": "During pregnancy", "ar": "أثناء الحمل" }, "match": "Before conception, during pregnancy and postpartum", "cardIds": ["R07", "A07", "A08", "A10", "A25", "A26"] },
+  { "id": "after-birth", "title": { "en": "After the birth", "ar": "بعد الولادة" }, "match": "Before conception, during pregnancy and postpartum", "cardIds": ["A24", "R08", "A09", "A11", "A12", "A17"] },
+  { "id": "later-life", "title": { "en": "Midlife and later life", "ar": "منتصف العمر وما بعده" }, "match": "Midlife, later life and caregiving for adults", "cardIds": ["A22", "R14", "R28", "R26", "R03"] }
+ ]
+}

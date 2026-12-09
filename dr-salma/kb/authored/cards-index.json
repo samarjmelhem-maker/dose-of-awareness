@@ -56,7 +56,7 @@
    "chip": { "en": "Can the flu shot give me the flu?", "ar": "هل مطعوم الإنفلونزا يسبّب الإنفلونزا؟" },
    "keywords": {
     "en": ["flu shot gave me the flu", "got sick after the flu shot", "every time I get the shot I get flu", "vaccine causes flu", "flu jab made me ill", "caught flu from the vaccine", "sick after flu vaccine", "shot gives you the flu"],
-    "ar": ["المطعوم يسبب الإنفلونزا", "مرضت بعد مطعوم الإنفلونزا", "كل ما آخذ المطعوم بمرض", "الإبرة بتمرّض", "انفلونزا من المطعوم", "تعبت بعد إبرة الإنفلونزا", "رشحت بعد المطعوم", "لقاح الانفلونزا يسبب انفلونزا", "المطعوم جابلي انفلونزا", "بمرض بعد الطعم"]
+    "ar": ["المطعوم يسبب الإنفلونزا", "مرضت بعد مطعوم الإنفلونزا", "كل ما آخذ المطعوم بمرض", "الإبرة بتمرّض", "انفلونزا من المطعوم", "تعبت بعد إبرة الإنفلونزا", "رشحت بعد المطعوم", "لقاح الانفلونزا يسبب انفلونزا", "المطعوم جابلي انفلونزا", "بمرض بعد الطعم", "كل مرة باخذ إبرة الإنفلونزا بمرض"]
    }
   },
   "R02": {
@@ -64,7 +64,7 @@
    "chip": { "en": "Can I still catch flu after the vaccine?", "ar": "هل ممكن أُصاب بالإنفلونزا مع أني أخذت المطعوم؟" },
    "keywords": {
     "en": ["still got flu after vaccine", "vaccinated but got influenza", "flu vaccine did not work", "strain mismatch", "breakthrough infection", "how effective is the flu vaccine", "vaccinated and still caught flu", "flu shot effectiveness"],
-    "ar": ["أخذت المطعوم وانصبت بالإنفلونزا", "المطعوم ما نفع", "أصبت بالإنفلونزا رغم المطعوم", "فعالية مطعوم الإنفلونزا", "تطابق السلالة", "مطعوم الانفلونزا ما اشتغل", "اخذت اللقاح ومرضت انفلونزا", "قديش بيحمي مطعوم الإنفلونزا", "انصبت مع اني مطعّم"]
+    "ar": ["أخذت المطعوم وانصبت بالإنفلونزا", "المطعوم ما نفع", "أصبت بالإنفلونزا رغم المطعوم", "فعالية مطعوم الإنفلونزا", "تطابق السلالة", "مطعوم الانفلونزا ما اشتغل", "اخذت اللقاح وانصبت بالانفلونزا", "قديش بيحمي مطعوم الإنفلونزا", "انصبت مع اني مطعّم"]
    }
   },
   "R03": {
@@ -183,8 +183,8 @@
    "module": "access", "topics": ["access", "family"], "urgency": "routine", "rumour": false,
    "chip": { "en": "Afraid of needles, cost or the trip", "ar": "خوف من الإبرة أو الكلفة أو المواصلات" },
    "keywords": {
-    "en": ["afraid of needles", "needle phobia", "how much does the vaccine cost", "price of the vaccine", "is it free", "transport to the clinic", "cannot afford", "scared of injections", "far from the health centre", "fee"],
-    "ar": ["بخاف من الإبرة", "خوف من الإبر", "قديش سعر المطعوم", "كم سعر المطعوم", "هل المطعوم مجاني", "المواصلات", "المركز بعيد", "غالي", "رهاب الإبر", "بخاف من الابر", "كلفة المطعوم", "بكم المطعوم", "ما معي مصاري"]
+    "en": ["where can I get the vaccine", "nearest health centre", "afraid of needles", "terrified of needles", "fear of needles", "needle phobia", "how much does the vaccine cost", "price of the vaccine", "is it free", "transport to the clinic", "cannot afford", "scared of injections", "far from the health centre", "fee"],
+    "ar": ["وين آخذ المطعوم", "وين أقرب مركز صحي", "بخاف من الإبرة", "خوف من الإبر", "قديش سعر المطعوم", "كم سعر المطعوم", "هل المطعوم مجاني", "المواصلات", "المركز بعيد", "غالي", "رهاب الإبر", "بخاف من الابر", "كلفة المطعوم", "بكم المطعوم", "ما معي مصاري"]
    }
   },
   "R18": {
@@ -247,7 +247,7 @@
    "module": "after", "topics": ["side-effects", "effectiveness", "rumour"], "urgency": "routine", "rumour": true,
    "chip": { "en": "No side effects: did the vaccine work?", "ar": "ما ظهرت أعراض بعد المطعوم، هل اشتغل؟" },
    "keywords": {
-    "en": ["no side effects did it work", "I feel well after the shot", "no reaction to the vaccine", "no sore arm", "no fever after vaccine means no protection", "felt nothing after the jab", "does no reaction mean it failed"],
+    "en": ["no side effects did it work", "I feel well after the shot", "no reaction so did the vaccine work", "no sore arm", "no fever after vaccine means no protection", "felt nothing after the jab", "does no reaction mean it failed"],
     "ar": ["ما حسيت بشي بعد المطعوم", "ما صار معي أعراض", "المطعوم اشتغل ولا لا", "ما طلعت حرارة بعد المطعوم", "بدون أعراض جانبية", "ما وجعتني ايدي", "ما تعبت بعد المطعوم", "هل نجح المطعوم", "لا اعراض بعد اللقاح"]
    }
   },
@@ -447,8 +447,8 @@
    "module": "after", "topics": ["side-effects"], "urgency": "routine", "rumour": false,
    "chip": { "en": "Soreness or mild fever after a vaccine: what helps?", "ar": "ألم خفيف أو حرارة بعد المطعوم: ماذا أفعل؟" },
    "keywords": {
-    "en": ["sore arm after vaccine", "mild fever after vaccination", "what to do after the shot", "pain at the injection site", "fussy after vaccines", "paracetamol after vaccine", "swelling where the needle went", "comfort my child after vaccination", "redness at injection site"],
-    "ar": ["وجع مكان الإبرة", "حرارة خفيفة بعد المطعوم", "شو أعمل بعد المطعوم", "تورم مكان المطعوم", "خافض حرارة بعد المطعوم", "طفلي متضايق بعد المطعوم", "احمرار مكان الإبرة", "كمادات", "سخونة خفيفة", "رجله بتوجعه من الابره", "اعراض جانبيه خفيفه"]
+    "en": ["what are the side effects of the vaccine", "side effects after vaccination", "sore arm after vaccine", "mild fever after vaccination", "what to do after the shot", "pain at the injection site", "fussy after vaccines", "paracetamol after vaccine", "swelling where the needle went", "comfort my child after vaccination", "redness at injection site"],
+    "ar": ["شو أعراض المطعوم", "الأعراض الجانبية للمطعوم", "أعراض بعد المطعوم", "وجع مكان الإبرة", "حرارة خفيفة بعد المطعوم", "شو أعمل بعد المطعوم", "تورم مكان المطعوم", "خافض حرارة بعد المطعوم", "طفلي متضايق بعد المطعوم", "احمرار مكان الإبرة", "كمادات", "سخونة خفيفة", "رجله بتوجعه من الابره", "اعراض جانبيه خفيفه"]
    }
   },
   "A21": {

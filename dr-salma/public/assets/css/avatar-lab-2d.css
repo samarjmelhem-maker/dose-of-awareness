@@ -1,0 +1,22 @@
+/* The bench page of the 2D form only (avatar-lab-2d.html). Not used by the app. */
+@font-face { font-family: "Alexandria"; src: url("../fonts/alexandria-arabic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Alexandria"; src: url("../fonts/alexandria-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+.lab { margin: 0; font-family: "Alexandria", system-ui, sans-serif; color: #16264F; background: #FFFDF9; }
+.lab-main { max-width: 860px; margin: 0 auto; padding: 16px; }
+.lab-title { font-size: 20px; margin: 0 0 4px; }
+.lab-note { margin: 0 0 12px; color: #51607F; font-size: 14px; }
+.lab-stage { position: relative; width: 390px; max-width: 100%; aspect-ratio: 400 / 440; margin: 0 auto 8px; border-radius: 18px; background: linear-gradient(#F6EFE6, #EADCCB); overflow: hidden; }
+.lab-stage[data-size="200"] { width: 200px; }
+.lab-stage[data-size="120"] { width: 120px; }
+.lab-stage[data-size="640"] { width: 640px; }
+.lab-status { min-height: 1.4em; margin: 0 0 8px; text-align: center; font-size: 13px; color: #51607F; }
+.lab-panel { display: grid; gap: 10px; }
+.lab-group { border: 1px solid #D9E2EE; border-radius: 12px; padding: 8px 10px 10px; margin: 0; }
+.lab-group legend { font-size: 13px; font-weight: 700; padding: 0 6px; }
+.lab-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lab-btn { font: inherit; font-size: 13px; padding: 7px 11px; border-radius: 999px; border: 1px solid #0B67B2; background: #fff; color: #0B67B2; cursor: pointer; }
+.lab-btn:hover { background: #EAF4FC; }
+.lab-btn:focus-visible { outline: 3px solid #FFC533; outline-offset: 2px; }
+.lab-btn[aria-pressed="true"] { background: #0B67B2; color: #fff; }
+.lab-text { font: inherit; font-size: 14px; flex: 1 1 260px; min-width: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid #D9E2EE; }
+.lab-shot { display: block; width: 200px; height: 220px; border: 1px solid #D9E2EE; border-radius: 12px; margin-top: 8px; }

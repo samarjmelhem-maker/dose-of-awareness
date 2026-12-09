@@ -1,0 +1,626 @@
+// Finds the reviewed answer that fits a question.
+//
+// What it does: turns a typed or spoken question into search words, folds everyday names,
+// Levantine wording and common misspellings into one idea (kb.concepts), and scores every
+// reviewed answer (kb.cards) and every health topic (health.topics) against it.
+// It also spots the few questions that need one clarifying question first, picks the
+// paragraphs that ground a longer answer, and works out which sources stand behind a reply.
+//
+// What it costs: nothing. Everything runs on the device; no page access and no network.
+//
+// Use:
+//   const index = createIndex(kb, health);
+//   best(index, "هل مطعوم الإنفلونزا يسبّب الإنفلونزا؟", { lang: "ar" })
+//     -> { type: "card", card, score, coverage, confident } or null
+
+import { detectLang, normalizeAr, normalizeEn, tokens } from "./text.js";
+
+// How much a search word counts, by the role of its idea in kb.concepts.
+const ROLE_WEIGHT = { generic: 0.1, person: 0.45, weak: 0.5, topic: 1 };
+// How much a match counts, by where the word sits in an answer.
+const FIELD = { keyword: 3, chip: 3, title: 2, summary: 1.5, text: 1 };
+const PHRASE_BONUS = 1.5;
+const UNKNOWN_WEIGHT = 0.75;
+const EXACT_BUTTON = 1000;
+// An answer is given without asking the AI only when the question is well covered
+// and clearly ahead of the next candidate.
+const CONFIDENT_COVERAGE = 0.42;
+const CONFIDENT_LEAD = 1.08;
+const TIE = 0.05;
+
+const CONCEPT_PREFIX = "zz";
+const TASHKEEL = /[ؐ-ًؚ-ٰٟۖ-ۭـ]/g;
+const EDGE = "(^|[\\s،؛.!؟\"«(])";
+const END = "(?=$|[\\s،؛.!؟\"»)])";
+
+// «عمرة» (Umrah, a journey) and «عمره» (his age) become the same letters once the spelling
+// is folded, so the journey is recognised here, before folding: the word written with «ة»,
+// the word with the article, or the word after a verb of travelling.
+const UMRAH_PATTERNS = [
+  new RegExp(`${EDGE}(?:و|ف)?(?:ال|لل|بال)عمر[ةه]${END}`, "g"),
+  new RegExp(`${EDGE}(?:و|ل|ب)?عمرة${END}`, "g"),
+  new RegExp(`${EDGE}((?:رايح|رايحه|رايحة|رايحين|طالع|طالعه|طالعة|طالعين|نطلع|اطلع|أطلع|نروح|اروح|أروح|مسافر|مسافره|مسافرة|مسافرين|رحلة|رحله|اداء|أداء|موسم|مناسك|نعتمر|اعتمر|أعتمر)\\s+(?:على\\s+|ع\\s+)?)عمره${END}`, "g"),
+];
+
+function markUmrah(text) {
+  let s = String(text || "").replace(TASHKEEL, "");
+  s = s.replace(UMRAH_PATTERNS[0], `$1 ${CONCEPT_PREFIX}travel `);
+  s = s.replace(UMRAH_PATTERNS[1], `$1 ${CONCEPT_PREFIX}travel `);
+  s = s.replace(UMRAH_PATTERNS[2], `$1$2 ${CONCEPT_PREFIX}travel `);
+  return s;
+}
+
+// Everyday question words that carry no topic (in their folded spelling).
+const EXTRA_STOP_AR = new Set("متي ايمتي امتي الي علي اللي هاد هاي هيك طيب لما انه انو عشان مشان لانه حتي ايش ليه هلا هلق هلا يلي".split(" "));
+
+// Search words before ideas are folded: normalised, stop words removed, lightly stemmed.
+// A sentence may mix Arabic with Latin names such as HPV or PCV; each word is handled in its own script.
+function rawTokens(text, lang) {
+  const language = lang || detectLang(text);
+  const out = [];
+  if (language === "ar") {
+    for (const word of normalizeAr(markUmrah(text)).split(" ")) {
+      if (!word) continue;
+      if (word.startsWith(CONCEPT_PREFIX) && /^[a-z]+$/.test(word)) out.push(word);
+      else if (/[a-z]/.test(word)) out.push(...tokens(word, "en"));
+      else if (!EXTRA_STOP_AR.has(word)) out.push(...tokens(word, "ar"));
+    }
+    return out;
+  }
+  for (const word of normalizeEn(text).split(" ")) if (word) out.push(...tokens(word, "en"));
+  return out;
+}
+
+function editDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    let low = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev[j - 1]);
+      row.push(v);
+      if (v < low) low = v;
+    }
+    if (low > max) return max + 1;
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+// A near-misspelling of a known word is read as that word («انفلونزاا», "pneumoccocal").
+function nearest(index, word) {
+  if (word.length < 5 || /^\d/.test(word) || word.startsWith(CONCEPT_PREFIX)) return null;
+  const cached = index.fuzzy.get(word);
+  if (cached !== undefined) return cached;
+  const max = word.length >= 8 ? 2 : 1;
+  let found = null;
+  let foundAt = max + 1;
+  const bucket = index.byFirst.get(word[0]) || [];
+  for (const known of bucket) {
+    const d = editDistance(word, known, max);
+    if (d < foundAt) {
+      found = known;
+      foundAt = d;
+      if (d === 1) break;
+    }
+  }
+  index.fuzzy.set(word, found);
+  return found;
+}
+
+// Folds runs of up to four words into the idea they name, longest run first.
+function fold(index, words) {
+  const out = [];
+  for (let i = 0; i < words.length; ) {
+    let matched = false;
+    for (let n = Math.min(4, words.length - i); n >= 1; n--) {
+      const id = index.conceptOf.get(words.slice(i, i + n).join(" "));
+      if (id) {
+        out.push(CONCEPT_PREFIX + id);
+        i += n;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) out.push(words[i++]);
+  }
+  return out;
+}
+
+// The search words of a sentence, with ideas folded. `known` is false for words the
+// knowledge base has never seen (after trying the nearest spelling).
+function analyse(index, text, lang, { repair = false } = {}) {
+  let words = rawTokens(text, lang);
+  if (repair) {
+    words = words.map((w) => (index.vocabulary.has(w) || w.startsWith(CONCEPT_PREFIX) ? w : nearest(index, w) || w));
+  }
+  return fold(index, words);
+}
+
+export function terms(index, text, lang) {
+  return analyse(index, text, lang, { repair: true });
+}
+
+function weightOf(index, term) {
+  if (term.startsWith(CONCEPT_PREFIX)) {
+    const role = index.roleOf.get(term.slice(CONCEPT_PREFIX.length));
+    return ROLE_WEIGHT[role] ?? 1;
+  }
+  return /^\d+(\.\d+)?$/.test(term) ? 0.6 : 1;
+}
+
+function addField(doc, list, weight) {
+  for (const t of list) if ((doc.fields.get(t) || 0) < weight) doc.fields.set(t, weight);
+}
+
+function makeDoc(index, base) {
+  return { ...base, fields: new Map(), phrases: [], wordings: new Set() };
+}
+
+function addPhrases(index, doc, phrases, lang) {
+  const seen = new Map();
+  for (const phrase of phrases || []) {
+    const list = [...new Set(analyse(index, phrase, lang || detectLang(phrase)))];
+    for (const t of list) seen.set(t, (seen.get(t) || 0) + 1);
+    const strong = list.filter((t) => weightOf(index, t) >= 0.4);
+    if (strong.length >= 2) doc.phrases.push(strong);
+    doc.wordings.add(list.slice().sort().join(" "));
+  }
+  // A word that returns in several of an answer's phrasings is central to it and counts a little more.
+  for (const [t, count] of seen) addField(doc, [t], FIELD.keyword + Math.min(1, 0.25 * (count - 1)));
+}
+
+function exactKey(text) {
+  const lang = detectLang(text);
+  return (lang === "ar" ? normalizeAr(text) : normalizeEn(text)).replace(/[.']/g, "").replace(/\s+/g, " ").trim();
+}
+
+function collectVocabulary(index, text, lang) {
+  for (const w of rawTokens(text, lang)) index.vocabulary.add(w);
+}
+
+export function createIndex(kb, health) {
+  const index = {
+    kb,
+    health: health && Array.isArray(health.topics) ? health : { groups: [], topics: [], sources: {} },
+    conceptOf: new Map(),
+    roleOf: new Map(),
+    vocabulary: new Set(),
+    byFirst: new Map(),
+    fuzzy: new Map(),
+    docs: { ar: [], en: [] },
+    idf: { ar: new Map(), en: new Map() },
+    maxIdf: { ar: 1, en: 1 },
+    buttons: new Map(),
+    cardById: new Map(),
+    topicById: new Map(),
+    passages: [],
+    passageIdf: new Map(),
+  };
+
+  // Ideas: every way of saying a thing points at one id. Longer names win over shorter ones.
+  for (const concept of kb.concepts || []) {
+    index.roleOf.set(concept.id, concept.role || "topic");
+    for (const lang of ["en", "ar"]) {
+      for (const variant of concept[lang] || []) {
+        const words = rawTokens(variant, lang);
+        if (!words.length) continue;
+        const key = words.join(" ");
+        if (!index.conceptOf.has(key)) index.conceptOf.set(key, concept.id);
+        for (const w of words) index.vocabulary.add(w);
+      }
+    }
+  }
+  index.roleOf.set("travel", index.roleOf.get("travel") || "topic");
+
+  // The words the knowledge base itself uses (for repairing near-misspellings).
+  for (const card of kb.cards || []) {
+    for (const lang of ["en", "ar"]) {
+      collectVocabulary(index, card[lang], lang);
+      collectVocabulary(index, card.chip && card.chip[lang], lang);
+      for (const k of (card.keywords && card.keywords[lang]) || []) collectVocabulary(index, k, lang);
+    }
+    collectVocabulary(index, card.title, detectLang(card.title, "en"));
+  }
+  for (const topic of index.health.topics) {
+    for (const lang of ["en", "ar"]) {
+      collectVocabulary(index, topic.title && topic.title[lang], lang);
+      collectVocabulary(index, topic.summary && topic.summary[lang], lang);
+      for (const k of (topic.keywords && topic.keywords[lang]) || []) collectVocabulary(index, k, lang);
+      for (const s of topic.sections || []) {
+        collectVocabulary(index, s.title && s.title[lang], lang);
+        for (const p of s.points || []) collectVocabulary(index, p[lang], lang);
+      }
+    }
+  }
+  for (const w of index.vocabulary) {
+    if (w.length < 5 || w.startsWith(CONCEPT_PREFIX)) continue;
+    if (!index.byFirst.has(w[0])) index.byFirst.set(w[0], []);
+    index.byFirst.get(w[0]).push(w);
+  }
+
+  // One entry per reviewed answer and language.
+  for (const card of kb.cards || []) {
+    index.cardById.set(card.id, card);
+    for (const lang of ["en", "ar"]) {
+      const doc = makeDoc(index, { type: "card", id: card.id, card, lang, module: card.module });
+      addPhrases(index, doc, card.keywords && card.keywords[lang], lang);
+      addField(doc, analyse(index, card.chip && card.chip[lang], lang), FIELD.chip);
+      if (detectLang(card.title, "en") === lang) addField(doc, analyse(index, card.title, lang), FIELD.title);
+      addField(doc, analyse(index, card[lang], lang), FIELD.text);
+      index.docs[lang].push(doc);
+      if (card.chip && card.chip[lang]) index.buttons.set(exactKey(card.chip[lang]), card.id);
+    }
+  }
+
+  // One entry per health topic and language, with its sections kept apart.
+  for (const topic of index.health.topics) {
+    index.topicById.set(topic.id, topic);
+    for (const lang of ["en", "ar"]) {
+      const doc = makeDoc(index, { type: "topic", id: topic.id, topic, lang, module: topic.group, sections: [] });
+      addPhrases(index, doc, topic.keywords && topic.keywords[lang], lang);
+      addField(doc, analyse(index, topic.title && topic.title[lang], lang), FIELD.keyword);
+      addField(doc, analyse(index, topic.summary && topic.summary[lang], lang), FIELD.summary);
+      for (const section of topic.sections || []) {
+        const head = analyse(index, section.title && section.title[lang], lang);
+        const body = (section.points || []).flatMap((p) => analyse(index, p[lang], lang));
+        addField(doc, head, FIELD.summary);
+        addField(doc, body, FIELD.text);
+        doc.sections.push({ section, head: new Set(head), body: new Set(body) });
+      }
+      index.docs[lang].push(doc);
+    }
+  }
+
+  for (const lang of ["en", "ar"]) {
+    const df = new Map();
+    for (const doc of index.docs[lang]) for (const t of doc.fields.keys()) df.set(t, (df.get(t) || 0) + 1);
+    const n = index.docs[lang].length || 1;
+    for (const [t, count] of df) index.idf[lang].set(t, Math.log(1 + n / count));
+    index.maxIdf[lang] = Math.log(1 + n);
+  }
+
+  // Paragraphs and table rows of the clinical chapters, for grounding a longer answer.
+  const pdf = new Map();
+  for (const chapter of kb.chapters || []) {
+    if (chapter.audience && chapter.audience !== "clinical") continue;
+    for (const block of chapter.blocks || []) {
+      if (block.show === false || block.persona) continue;
+      const items = [];
+      if (block.type === "p" && block.text) {
+        items.push({ id: block.id, text: block.text, sources: block.sources || [], lang: block.lang || detectLang(block.text, "en") });
+      } else if (block.type === "table") {
+        (block.rows || []).forEach((row, n) => {
+          const [first, ...rest] = row;
+          items.push({
+            id: `${block.id}-r${String(n + 1).padStart(2, "0")}`,
+            text: `${first}: ${rest.join(" | ")}`,
+            sources: (block.rowSources && block.rowSources[n]) || block.sources || [],
+            lang: block.lang || "en",
+          });
+        });
+      }
+      for (const item of items) {
+        if (!item.sources.length) continue;
+        item.terms = new Set(analyse(index, item.text, item.lang));
+        for (const t of item.terms) pdf.set(t, (pdf.get(t) || 0) + 1);
+        index.passages.push(item);
+      }
+    }
+  }
+  // The draft Arabic of the childhood tables is searchable too, so an Arabic question finds it.
+  const schedule = kb.schedule || {};
+  for (const [kind, list] of [["visit", schedule.visits], ["vaccine", schedule.vaccines]]) {
+    for (const entry of list || []) {
+      const label = kind === "visit" ? entry.age : entry.name;
+      if (!label || !label.ar || !entry.text || !entry.text.ar) continue;
+      const item = { id: `schedule-${kind}-${entry.id}`, text: `${label.ar}: ${entry.text.ar}`, sources: entry.sources || [], lang: "ar", arDraft: true };
+      item.terms = new Set(analyse(index, item.text, "ar"));
+      for (const t of item.terms) pdf.set(t, (pdf.get(t) || 0) + 1);
+      index.passages.push(item);
+    }
+  }
+  const total = index.passages.length || 1;
+  for (const [t, count] of pdf) index.passageIdf.set(t, Math.log(1 + total / count));
+  index.passageMaxIdf = Math.log(1 + total);
+  return index;
+}
+
+function scoreDoc(index, doc, query, lang) {
+  const idf = index.idf[lang];
+  let score = 0;
+  let strong = 0;
+  const hits = [];
+  for (const t of query.set) {
+    const field = doc.fields.get(t);
+    if (!field) continue;
+    const w = weightOf(index, t);
+    score += w * (idf.get(t) || 1) * field;
+    hits.push(t);
+    // A named idea (flu, pregnancy, the card) counts fully; an ordinary word counts half,
+    // so one everyday word alone is never enough to answer with confidence.
+    if (w >= 1 && field >= FIELD.summary) strong += t.startsWith(CONCEPT_PREFIX) ? 1 : 0.5;
+  }
+  if (!hits.length) return null;
+  let bonus = 0;
+  for (const phrase of doc.phrases) {
+    if (!phrase.every((t) => query.set.has(t))) continue;
+    const value = phrase.reduce((sum, t) => sum + weightOf(index, t) * (idf.get(t) || 1), 0) * PHRASE_BONUS;
+    if (value > bonus) bonus = value;
+  }
+  // The question is, word for word, one of the phrasings listed for this answer.
+  if (doc.wordings.has(query.signature)) bonus += Math.max(2, score * 0.5);
+  return { score: score + bonus, base: score, strong, hits };
+}
+
+function bestSection(index, doc, query, lang) {
+  const idf = index.idf[lang];
+  let top = null;
+  let topScore = 0;
+  for (const entry of doc.sections) {
+    let s = 0;
+    for (const t of query.set) {
+      const w = weightOf(index, t) * (idf.get(t) || 1);
+      if (entry.head.has(t)) s += w * 2;
+      else if (entry.body.has(t)) s += w;
+    }
+    if (s > topScore) {
+      topScore = s;
+      top = entry.section;
+    }
+  }
+  return top || (doc.sections[0] && doc.sections[0].section) || null;
+}
+
+function readQuery(index, text, lang) {
+  const list = analyse(index, text, lang, { repair: true });
+  const set = new Set(list);
+  const idf = index.idf[lang];
+  let total = 0;
+  for (const t of set) {
+    const known = idf.has(t);
+    total += (known ? weightOf(index, t) * idf.get(t) : UNKNOWN_WEIGHT * index.maxIdf[lang]) * FIELD.keyword;
+  }
+  return { list, set, total, signature: [...set].sort().join(" ") };
+}
+
+// The answers that fit a question, best first.
+// Each result: { type: "card" | "topic", card?, topic?, section?, score, coverage, hits }.
+export function search(index, text, { lang, limit = 5, module } = {}) {
+  const language = lang || detectLang(text);
+  const query = readQuery(index, text, language);
+  const button = index.buttons.get(exactKey(text));
+  if (!query.set.size && !button) return [];
+  const results = [];
+  for (const doc of index.docs[language]) {
+    if (module && doc.module !== module) continue;
+    const found = scoreDoc(index, doc, query, language);
+    const exact = doc.type === "card" && button === doc.id;
+    if (!found && !exact) continue;
+    const base = found ? found.base : 0;
+    const result = {
+      type: doc.type,
+      score: (found ? found.score : 0) + (exact ? EXACT_BUTTON : 0),
+      coverage: exact ? 1 : query.total ? Math.min(1, base / query.total) : 0,
+      strong: exact ? 1 : found.strong,
+      hits: found ? found.hits : [],
+    };
+    if (doc.type === "card") result.card = doc.card;
+    else {
+      result.topic = doc.topic;
+      result.section = bestSection(index, doc, query, language);
+    }
+    results.push(result);
+  }
+  // Best score first. When a reviewed vaccine answer and a health topic fit equally well,
+  // the vaccine answer comes first.
+  results.sort((a, b) => {
+    const close = Math.abs(a.score - b.score) <= TIE * Math.max(a.score, b.score);
+    if (close && a.type !== b.type) return a.type === "card" ? -1 : 1;
+    return b.score - a.score || (a.type === "card" ? -1 : 1);
+  });
+  return results.slice(0, limit);
+}
+
+// The single best answer, and whether it is sure enough to be given without asking the AI.
+export function best(index, text, { lang, module } = {}) {
+  const results = search(index, text, { lang, limit: 3, module });
+  const top = results[0];
+  if (!top || top.score <= 0) return null;
+  const next = results[1];
+  const clear = !next || top.score >= next.score * CONFIDENT_LEAD || top.score >= EXACT_BUTTON;
+  const confident = top.strong >= 1 && top.coverage >= CONFIDENT_COVERAGE && clear;
+  const out = { type: top.type, score: top.score, coverage: top.coverage, confident, hits: top.hits };
+  if (top.type === "card") out.card = top.card;
+  else {
+    out.topic = top.topic;
+    out.section = top.section;
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Questions that need one short clarifying question first
+// ---------------------------------------------------------------------------------------------
+
+const FILLER_AR = new Set(
+  ("عن احكيلي احكي خبريني خبرني معلومات معلومه بدي اعرف شو هو هي ما هل اريد اسال سوال ممكن لو سمحتي سمحت عندي دكتوره دكتور يا " +
+    "مرحبا سلام السلام عليكم اشرحيلي اشرحي لي قوليلي بخصوص حول موضوع").split(" ")
+);
+const FILLER_EN = new Set(
+  ("about tell me the what is info information i want to know ask a question please can you explain need do hello hi dr doctor " +
+    "salma on regarding more some s it for give get should").split(" ")
+);
+
+function leftover(text, phrase, filler) {
+  return text
+    .replace(phrase, " ")
+    .split(" ")
+    .filter((w) => w && !filler.has(w));
+}
+
+const CLARIFY = {
+  year: {
+    ar: {
+      // The wording of this question is given in the reviewed material.
+      question: "تقصد مطعوم الطفل على عمر سنة، أم مطعوم الإنفلونزا الموسمي؟",
+      options: [
+        { label: "مطعوم الطفل على عمر سنة", value: "مطاعيم الطفل على عمر سنة", visitId: "m12" },
+        { label: "مطعوم الإنفلونزا الموسمي", value: "ليش مطعوم الإنفلونزا كل سنة؟", cardId: "R03" },
+      ],
+    },
+    en: {
+      question: "Do you mean the child's vaccines at one year of age, or the seasonal flu vaccine?",
+      options: [
+        { label: "The child's vaccines at one year", value: "The child's vaccines at one year of age", visitId: "m12" },
+        { label: "The seasonal flu vaccine", value: "Why a flu vaccine every year?", cardId: "R03" },
+      ],
+    },
+  },
+  allergy: {
+    ar: {
+      question: "شو اللي صار بالضبط؟ حساسية من أكل مثل البيض، تحسّس بعد مطعوم سابق، أم ربو وضيق نفس؟",
+      options: [
+        { label: "حساسية من البيض أو من أكل", value: "هل تمنع حساسية البيض مطعوم الإنفلونزا؟", cardId: "R06" },
+        { label: "تحسّس بعد مطعوم سابق", value: "تحسّس بعد مطعوم سابق", cardId: "R06" },
+        { label: "ربو أو حساسية صدر", value: "عنده ربو، هل يأخذ مطعوم الإنفلونزا؟" },
+      ],
+    },
+    en: {
+      question: "What actually happened? A food allergy such as egg, a reaction after an earlier vaccine, or asthma and wheezing?",
+      options: [
+        { label: "Egg or food allergy", value: "Egg allergy: can I have the flu vaccine?", cardId: "R06" },
+        { label: "A reaction after an earlier vaccine", value: "Allergic reaction to an earlier vaccine", cardId: "R06" },
+        { label: "Asthma or a chest allergy", value: "He has asthma. Can he have the flu vaccine?" },
+      ],
+    },
+  },
+  flu: {
+    ar: {
+      question: "تقصد الإنفلونزا الموسمية، أم نقط الروتا للإسهال، أم اسمًا مكتوبًا على البطاقة؟",
+      options: [
+        { label: "الإنفلونزا الموسمية", value: "ليش مطعوم الإنفلونزا كل سنة؟", cardId: "R03" },
+        { label: "نقط الروتا", value: "مطعوم الروتا", vaccineId: "rota" },
+        { label: "اسم مكتوب على البطاقة (Hib)", value: "هل مطعوم السحايا هو نفسه مطعوم الرئة؟", cardId: "A27", vaccineId: "hib" },
+      ],
+    },
+    en: {
+      question: "Do you mean seasonal flu, the rotavirus drops, or a name written on the card?",
+      options: [
+        { label: "Seasonal flu", value: "Why a flu vaccine every year?", cardId: "R03" },
+        { label: "Rotavirus drops", value: "Rotavirus vaccine", vaccineId: "rota" },
+        { label: "A name on the card (Hib)", value: "Is the meningitis vaccine the same as the pneumococcal one?", cardId: "A27", vaccineId: "hib" },
+      ],
+    },
+  },
+  pneumonia: {
+    ar: {
+      question: "لمين المطعوم: لطفل رضيع، أم لشخص بالغ أو كبير في السن؟",
+      options: [
+        { label: "لطفل رضيع", value: "متى جرعات مطعوم المكورات الرئوية للرضّع في الأردن؟", cardId: "R13" },
+        { label: "لشخص بالغ أو كبير في السن", value: "هل مطعوم الرئة كل سنة؟", cardId: "R14" },
+        { label: "لشخص عنده مرض مزمن", value: "السكري ومطعوم الرئة", cardId: "R28" },
+      ],
+    },
+    en: {
+      question: "Who is the vaccine for: a baby, or an adult or older person?",
+      options: [
+        { label: "A baby", value: "When are the PCV doses for babies in Jordan?", cardId: "R13" },
+        { label: "An adult or older person", value: "Is the pneumonia vaccine needed every year?", cardId: "R14" },
+        { label: "Someone with a long-term condition", value: "Diabetes and the pneumococcal vaccine", cardId: "R28" },
+      ],
+    },
+  },
+};
+
+function clarifyKind(text, lang) {
+  if (lang === "ar") {
+    const s = normalizeAr(markUmrah(text));
+    if (/(^| )(مطعوم|مطاعيم|لقاح|طعم|ابره|تطعيم) (ال)?سنه( |$)/.test(s) && !/انفلونزا|فلونزا|كريب|موسم|عمر|طفل|ابن|بنت|رضيع|توحد|حصب|كل سنه|ريه|ولد/.test(s)) return "year";
+    if (/(انفلونزا|فلونزا|نزله|برد) (ال)?(معده|معويه|امعاء)/.test(s) || (/(^| )(hib|هيب|المستدميه)( |$)/.test(s) && /انفلونزا/.test(s) && !/سحايا|ريه/.test(s))) return "flu";
+    if (/حساسيه|تحسس/.test(s) && !/بيض|سابق|قبل|ربو|لسان|نفس|تنفس|تورم|انتفخ|انتفاخ|جيلاتين|حليب|بنسلين|شديد|صدمه|دوا|دواء|طوارئ|بلغ|تبليغ|مطعوم ال/.test(s)) return "allergy";
+    const phrase = /(مطعوم|مطاعيم|لقاح|طعم|ابره|تطعيم) (ال)?(ريه|التهاب الريوي|التهاب ريوي|التهاب الريه|صدر|مكورات الريويه|مكورات ريويه|مكورات|ذات الريه)/;
+    if (phrase.test(s) && !leftover(s, phrase, FILLER_AR).length) return "pneumonia";
+    return null;
+  }
+  const s = normalizeEn(text).replace(/[.']/g, " ").replace(/\s+/g, " ").trim();
+  if (/\b(the )?(one |1 )?year(ly)? (vaccine|shot|jab|injection)s?\b/.test(s) && !/flu|influenza|child|baby|kid|son|daughter|old|month|pneumo|every year|autism|measles|mmr/.test(s)) return "year";
+  if (/\b(stomach|gastric|tummy) (flu|bug)\b/.test(s) || (/\bhib\b/.test(s) && /\b(flu|influenza)\b/.test(s) && !/mening|pneumo/.test(s))) return "flu";
+  if (/\ballerg(y|ic|ies)\b/.test(s) && !/egg|previous|earlier|last time|asthma|breath|tongue|throat|swell|severe|anaphyl|gelatin|latex|penicillin|allergic to|(food|drug|medicine|nut|peanut|dust|pollen|vaccine) allerg|report|emergency/.test(s)) return "allergy";
+  const phrase = /\b((pneumonia|pneumococcal|chest infection|lung) (vaccine|shot|jab|injection)s?|pcv ?\d*( vaccine)?)\b/;
+  if (phrase.test(s) && !leftover(s, phrase, FILLER_EN).length) return "pneumonia";
+  return null;
+}
+
+// Returns the one short question to ask before answering, or null when the question is clear.
+// Each option carries the text to ask next and, where one exists, the reviewed answer
+// (`cardId`), the childhood visit (`visitId`) or the vaccine explanation (`vaccineId`) it leads to.
+export function clarify(text, lang) {
+  const language = lang || detectLang(text);
+  const kind = clarifyKind(String(text || ""), language);
+  if (!kind) return null;
+  const entry = CLARIFY[kind][language];
+  return { kind, question: entry.question, options: entry.options.map((o) => ({ ...o })) };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Grounding passages and sources
+// ---------------------------------------------------------------------------------------------
+
+// The paragraphs and table rows that best support an answer to this question.
+export function passages(index, text, { lang, limit = 6 } = {}) {
+  const language = lang || detectLang(text);
+  const query = new Set(analyse(index, text, language, { repair: true }));
+  if (!query.size) return [];
+  const scored = [];
+  for (const item of index.passages) {
+    let s = 0;
+    for (const t of query) if (item.terms.has(t)) s += weightOf(index, t) * (index.passageIdf.get(t) || 1);
+    if (s <= 0) continue;
+    if (item.lang === language) s *= 1.15;
+    scored.push({ item, s: s / Math.sqrt(8 + item.terms.size) });
+  }
+  scored.sort((a, b) => b.s - a.s);
+  return scored.slice(0, limit).map(({ item, s }) => {
+    const out = { id: item.id, text: item.text, sources: item.sources.slice(), lang: item.lang, score: s };
+    if (item.arDraft) out.arDraft = true;
+    return out;
+  });
+}
+
+function sourcesOf(result) {
+  if (!result) return [];
+  if (result.type === "card" || result.card) return result.card.sources || [];
+  const points = (result.section && result.section.points) || [];
+  return points.slice(0, 4).flatMap((p) => p.src || []);
+}
+
+// The sources that stand behind a reply the AI gave without naming them:
+// those of the reviewed answer closest to the question, then of the answers and
+// paragraphs closest to the reply itself. Only ids that resolve are returned.
+export function inferSources(index, question, answer, { limit = 5 } = {}) {
+  const ids = [];
+  const add = (list) => {
+    for (const id of list || []) {
+      const known = (index.kb.sources && index.kb.sources[id]) || (index.health.sources && index.health.sources[id]);
+      if (known && !ids.includes(id)) ids.push(id);
+    }
+  };
+  const q = String(question || "");
+  const a = String(answer || "");
+  if (q.trim()) {
+    const top = best(index, q, { lang: detectLang(q) });
+    if (top && (top.confident || top.coverage >= 0.3)) add(sourcesOf(top));
+  }
+  if (a.trim()) {
+    for (const r of search(index, a, { lang: detectLang(a), limit: 2 })) if (r.coverage >= 0.3 && r.strong >= 1) add(sourcesOf(r));
+  }
+  if (ids.length < 2) {
+    const both = `${q} ${a}`.trim();
+    if (both) for (const p of passages(index, both, { lang: detectLang(both), limit: 2 })) add(p.sources);
+  }
+  return ids.slice(0, limit);
+}

@@ -1,0 +1,16 @@
+node_modules
+data
+shots
+android
+ios
+kb
+docs
+tools
+!tools/build-app.mjs
+.git
+.github
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

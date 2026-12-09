@@ -1,0 +1,30 @@
+{
+ "about": "The checklist on the \"my next visit\" page. Every line restates one instruction of the Word files; \"from\" is the wording it is taken from, so the line keeps that paragraph's sources. The Arabic is a draft awaiting review.",
+ "groups": [
+  {
+   "id": "bring", "title": { "en": "Bring with you", "ar": "خذي معكِ" },
+   "items": [
+    { "id": "bring-record", "from": "bring the vaccination record or dates", "en": "The vaccination card, or the dates you know.", "ar": "بطاقة المطاعيم، أو التواريخ التي تعرفينها." },
+    { "id": "bring-reaction", "from": "the name and timing of any previous reaction", "en": "The name and timing of any previous reaction.", "ar": "اسم أي تفاعل سابق بعد مطعوم ومتى حدث." },
+    { "id": "bring-medicines", "from": "medication list and relevant treatment plans", "en": "A list of medicines and any treatment plan.", "ar": "قائمة الأدوية وأي خطة علاج." }
+   ]
+  },
+  {
+   "id": "ask", "title": { "en": "Ask at the centre", "ar": "اسألي في المركز" },
+   "items": [
+    { "id": "ask-which", "from": "Ask which disease and product the dose covers", "en": "Which disease and which product does this dose cover?", "ar": "من أي مرض تحمي هذه الجرعة، وما اسم المطعوم؟" },
+    { "id": "ask-next", "from": "whether another dose is due", "en": "Is another dose due, and when?", "ar": "هل توجد جرعة أخرى، ومتى موعدها؟" },
+    { "id": "ask-record", "from": "where it will be recorded", "en": "Where will the dose be recorded?", "ar": "أين ستُسجَّل الجرعة؟" },
+    { "id": "ask-private", "from": "Discuss pregnancy, significant acute illness, immunosuppression and severe allergies privately with the vaccinator", "en": "Tell the vaccinator in private about pregnancy, a significant illness, weak immunity or a severe allergy.", "ar": "أخبري من يعطي المطعوم على انفراد عن الحمل، أو مرض شديد حالي، أو ضعف المناعة، أو حساسية شديدة." }
+   ]
+  },
+  {
+   "id": "after", "title": { "en": "After the vaccine", "ar": "بعد المطعوم" },
+   "items": [
+    { "id": "after-wait", "from": "remain seated for the observation period advised by staff, often 15 minutes", "en": "Stay seated for the observation time the staff advise, often 15 minutes.", "ar": "ابقي جالسة مدة المراقبة التي ينصح بها الطاقم، وهي غالبًا 15 دقيقة." },
+    { "id": "after-cloth", "from": "A cool damp cloth can ease local discomfort", "en": "A cool damp cloth can ease soreness where the injection was given.", "ar": "قطعة قماش باردة ورطبة تخفّف الانزعاج في موضع الإبرة." },
+    { "id": "after-card", "from": "After the visit check the card and the next date", "en": "Check the card and the date of the next visit.", "ar": "راجعي البطاقة وموعد الزيارة القادمة." }
+   ]
+  }
+ ]
+}

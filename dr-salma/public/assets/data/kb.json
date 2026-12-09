@@ -12,12 +12,12 @@
    "tableRows": 75,
    "visits": 8,
    "vaccines": 11,
-   "lifeStages": 0,
+   "lifeStages": 5,
    "records": 5,
    "scenarios": 24,
    "conversations": 3,
-   "mythfact": 0,
-   "concepts": 0
+   "mythfact": 16,
+   "concepts": 73
   },
   "generatedFrom": [
    "01_Influenza_and_Pneumococcal_Vaccines.docx",
@@ -85,12 +85,270 @@
   "referencesNote": "Choose a title to open the source. Source IDs are stable across all three documents. Access date for this edition is December 8, 2026. For live guidance, confirm the version in force at the time of use."
  },
  "labels": {
-  "kinds": {},
-  "jurisdictions": {},
-  "groups": {},
-  "modules": {},
-  "urgency": {},
-  "topics": {}
+  "kinds": {
+   "national-policy": {
+    "en": "National policy",
+    "ar": "سياسة وطنية"
+   },
+   "who-guidance": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "other-country-guidance": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "clinical-evidence": {
+    "en": "Clinical evidence",
+    "ar": "دليل علمي سريري"
+   },
+   "observed-discourse": {
+    "en": "Observed online claim, not clinical evidence",
+    "ar": "ادّعاء متداول مرصود، وليس دليلًا سريريًا"
+   },
+   "service": {
+    "en": "Service information",
+    "ar": "معلومات عن الخدمة"
+   },
+   "regulator": {
+    "en": "Medicines regulator",
+    "ar": "جهة تنظيم الدواء"
+   },
+   "professional-body": {
+    "en": "Professional body",
+    "ar": "هيئة مهنية"
+   }
+  },
+  "jurisdictions": {
+   "JO": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   },
+   "US": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   },
+   "GLOBAL": {
+    "en": "International",
+    "ar": "دولي"
+   },
+   "UK": {
+    "en": "United Kingdom",
+    "ar": "المملكة المتحدة"
+   },
+   "OTHER": {
+    "en": "Another country",
+    "ar": "بلد آخر"
+   }
+  },
+  "groups": {
+   "C": {
+    "en": "Childhood and general vaccination practice",
+    "ar": "مطاعيم الأطفال والممارسة العامة للتطعيم"
+   },
+   "D": {
+    "en": "Behaviour, communication and governance",
+    "ar": "السلوك والتواصل والحوكمة"
+   },
+   "F": {
+    "en": "Influenza",
+    "ar": "الإنفلونزا"
+   },
+   "J": {
+    "en": "Jordan: policy and services",
+    "ar": "الأردن: السياسات والخدمات"
+   },
+   "L": {
+    "en": "Studies from Jordan",
+    "ar": "دراسات من الأردن"
+   },
+   "M": {
+    "en": "Online claims and their checks",
+    "ar": "ادّعاءات متداولة والتحقّق منها"
+   },
+   "P": {
+    "en": "Pneumococcal disease",
+    "ar": "أمراض المكورات الرئوية"
+   },
+   "W": {
+    "en": "Women, pregnancy and adults",
+    "ar": "النساء والحمل والبالغون"
+   }
+  },
+  "modules": {
+   "winter": {
+    "en": "Winter vaccines: flu and pneumococcal",
+    "ar": "مطاعيم الشتاء: الإنفلونزا والمكورات الرئوية"
+   },
+   "pregnancy": {
+    "en": "Before, during and after pregnancy",
+    "ar": "قبل الحمل وخلاله وبعد الولادة"
+   },
+   "children": {
+    "en": "Children, from birth to school",
+    "ar": "الأطفال من الولادة إلى المدرسة"
+   },
+   "cancer": {
+    "en": "Vaccines that help prevent cancer",
+    "ar": "مطاعيم تساعد على الوقاية من السرطان"
+   },
+   "after": {
+    "en": "After the vaccine and danger signs",
+    "ar": "بعد المطعوم وعلامات الخطر"
+   },
+   "access": {
+    "en": "Cost, cards and health centres",
+    "ar": "الكلفة والبطاقة والمراكز الصحية"
+   }
+  },
+  "urgency": {
+   "routine": {
+    "en": "Routine",
+    "ar": "اعتيادي"
+   },
+   "urgent": {
+    "en": "Call a clinician now",
+    "ar": "اتصال فوري بالطبيب"
+   },
+   "emergency": {
+    "en": "Emergency",
+    "ar": "طوارئ"
+   }
+  },
+  "topics": {
+   "flu": {
+    "en": "Influenza",
+    "ar": "الإنفلونزا"
+   },
+   "pneumococcal": {
+    "en": "Pneumococcal disease",
+    "ar": "المكورات الرئوية"
+   },
+   "hpv": {
+    "en": "HPV",
+    "ar": "فيروس الورم الحليمي البشري"
+   },
+   "hepatitis-b": {
+    "en": "Hepatitis B",
+    "ar": "التهاب الكبد ب"
+   },
+   "measles": {
+    "en": "Measles, mumps and rubella",
+    "ar": "الحصبة والنكاف والحصبة الألمانية"
+   },
+   "rsv": {
+    "en": "RSV",
+    "ar": "الفيروس المخلوي التنفسي"
+   },
+   "covid": {
+    "en": "COVID-19",
+    "ar": "كوفيد-19"
+   },
+   "pertussis": {
+    "en": "Tetanus and whooping cough",
+    "ar": "الكزاز والسعال الديكي"
+   },
+   "rotavirus": {
+    "en": "Rotavirus",
+    "ar": "الروتا"
+   },
+   "shingles": {
+    "en": "Shingles",
+    "ar": "الحزام الناري"
+   },
+   "meningitis": {
+    "en": "Meningitis",
+    "ar": "التهاب السحايا"
+   },
+   "pregnancy": {
+    "en": "Pregnancy",
+    "ar": "الحمل"
+   },
+   "breastfeeding": {
+    "en": "Breastfeeding",
+    "ar": "الرضاعة"
+   },
+   "newborn": {
+    "en": "Newborn",
+    "ar": "حديث الولادة"
+   },
+   "older-adults": {
+    "en": "Older adults",
+    "ar": "كبار السن"
+   },
+   "chronic": {
+    "en": "Long-term conditions and medicines",
+    "ar": "الأمراض المزمنة والأدوية"
+   },
+   "allergy": {
+    "en": "Allergy",
+    "ar": "الحساسية"
+   },
+   "ingredients": {
+    "en": "Ingredients",
+    "ar": "المكوّنات"
+   },
+   "faith": {
+    "en": "Faith and fasting",
+    "ar": "الدين والصيام"
+   },
+   "schedule": {
+    "en": "Timing and doses",
+    "ar": "المواعيد والجرعات"
+   },
+   "catch-up": {
+    "en": "Missed doses",
+    "ar": "الجرعات الفائتة"
+   },
+   "together": {
+    "en": "Vaccines given together",
+    "ar": "مطاعيم في زيارة واحدة"
+   },
+   "effectiveness": {
+    "en": "How well it works",
+    "ar": "مدى الفائدة"
+   },
+   "safety": {
+    "en": "Safety",
+    "ar": "السلامة"
+   },
+   "side-effects": {
+    "en": "After the vaccine",
+    "ar": "بعد المطعوم"
+   },
+   "danger-signs": {
+    "en": "Danger signs",
+    "ar": "علامات الخطر"
+   },
+   "reporting": {
+    "en": "Reporting",
+    "ar": "الإبلاغ"
+   },
+   "records": {
+    "en": "Cards and records",
+    "ar": "البطاقة والسجل"
+   },
+   "access": {
+    "en": "Cost and access",
+    "ar": "الكلفة والوصول"
+   },
+   "screening": {
+    "en": "Screening",
+    "ar": "الفحص المبكر"
+   },
+   "family": {
+    "en": "Family conversations",
+    "ar": "حوار الأسرة"
+   },
+   "school": {
+    "en": "School",
+    "ar": "المدرسة"
+   },
+   "rumour": {
+    "en": "Rumours",
+    "ar": "الإشاعات"
+   }
+  }
  },
  "sources": {
   "C01": {
@@ -100,8 +358,8 @@
    "url": "https://www.who.int/publications/m/item/table-2-summary-of-who-position-papers-recommended-routine-immunizations-for-children",
    "group": "C",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -110,7 +368,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "C02": {
    "id": "C02",
@@ -119,8 +385,8 @@
    "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -128,7 +394,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C03": {
    "id": "C03",
@@ -137,8 +411,8 @@
    "url": "https://www.cdc.gov/rotavirus/vaccines/",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -147,7 +421,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C04": {
    "id": "C04",
@@ -156,8 +438,8 @@
    "url": "https://www.cdc.gov/vaccines-children/before-during-after-shots/?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fparents%2Fvisit%2Findex.html",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -167,7 +449,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C05": {
    "id": "C05",
@@ -176,8 +466,8 @@
    "url": "https://www.healthychildren.org/english/health-issues/conditions/fever/pages/fever-and-your-baby.aspx",
    "group": "C",
    "authority": {
-    "en": "healthychildren.org",
-    "ar": "healthychildren.org"
+    "en": "American Academy of Pediatrics",
+    "ar": "الأكاديمية الأمريكية لطب الأطفال"
    },
    "org": "aap",
    "jurisdiction": "US",
@@ -187,7 +477,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Professional body",
+    "ar": "هيئة مهنية"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C06": {
    "id": "C06",
@@ -196,8 +494,8 @@
    "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/preventing-managing-adverse-reactions.html",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -207,7 +505,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C07": {
    "id": "C07",
@@ -216,8 +522,8 @@
    "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-2-general-best-practice-guidance.html",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -227,7 +533,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C08": {
    "id": "C08",
@@ -236,8 +550,8 @@
    "url": "https://www.cdc.gov/hepatitis-b/media/perinatalalgorithm-unavailable.pdf#page=1",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -246,7 +560,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C09": {
    "id": "C09",
@@ -255,8 +577,8 @@
    "url": "https://www.who.int/ar/news-room/questions-and-answers/item/vaccines-and-immunization-what-is-vaccination",
    "group": "C",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -266,7 +588,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "C10": {
    "id": "C10",
@@ -275,8 +605,8 @@
    "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/special-situations.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fhcp%2Facip-recs%2Fgeneral-recs%2Fspecial-situations.html",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -286,7 +616,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C11": {
    "id": "C11",
@@ -295,8 +633,8 @@
    "url": "https://www.cdc.gov/hepatitis-b/hcp/perinatal-provider-overview/guidelines-for-post-vaccination-serologic-testing.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fhepatitis%2Fhbv%2Fpvst.htm",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -305,7 +643,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C12": {
    "id": "C12",
@@ -314,8 +660,8 @@
    "url": "https://www.aap.org/en/patient-care/respiratory-syncytial-virus-rsv-prevention/rsv-frequently-asked-questions",
    "group": "C",
    "authority": {
-    "en": "aap.org",
-    "ar": "aap.org"
+    "en": "American Academy of Pediatrics",
+    "ar": "الأكاديمية الأمريكية لطب الأطفال"
    },
    "org": "aap",
    "jurisdiction": "US",
@@ -323,7 +669,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Professional body",
+    "ar": "هيئة مهنية"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C13": {
    "id": "C13",
@@ -332,8 +686,8 @@
    "url": "https://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization/implementation/multiple-injections",
    "group": "C",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -342,7 +696,15 @@
    "docs": [
     "01",
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "C14": {
    "id": "C14",
@@ -351,8 +713,8 @@
    "url": "https://www.cdc.gov/vaccines/vpd/rsv/downloads/Infant-RSV-Prevention-At-A-Glance.pdf#page=1",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -361,7 +723,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C15": {
    "id": "C15",
@@ -370,8 +740,8 @@
    "url": "https://www.cdc.gov/hepatitis-b/media/perinatalalgorithm-avaliable.pdf#page=1",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -380,7 +750,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C16": {
    "id": "C16",
@@ -389,8 +767,8 @@
    "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-19-rotavirus.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fpubs%2Fpinkbook%2Frota.html",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -398,7 +776,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C17": {
    "id": "C17",
@@ -407,8 +793,8 @@
    "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/child-schedule-vaccines.html",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -416,7 +802,15 @@
    "lang": "en",
    "docs": [
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "C18": {
    "id": "C18",
@@ -425,8 +819,8 @@
    "url": "https://www.cdc.gov/measles/if-sick-exposed/index.html",
    "group": "C",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -434,7 +828,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "D01": {
    "id": "D01",
@@ -443,8 +845,8 @@
    "url": "https://www.who.int/publications/i/item/9789240049680",
    "group": "D",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -453,7 +855,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "D02": {
    "id": "D02",
@@ -462,16 +872,24 @@
    "url": "https://www.unicef.org/mena/media/10591/file/VACCINE%2BMISINFORMATION%2BFIELD%2BGUIDE_eng.pdf%20.pdf#page=3",
    "group": "D",
    "authority": {
-    "en": "unicef.org",
-    "ar": "unicef.org"
+    "en": "UNICEF",
+    "ar": "اليونيسف"
    },
-   "org": "other",
-   "jurisdiction": "OTHER",
-   "kind": "clinical-evidence",
+   "org": "unicef",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance",
    "lang": "en",
    "docs": [
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "UN programme guidance",
+    "ar": "إرشادات برامج الأمم المتحدة"
+   },
+   "place": {
+    "en": "Middle East and North Africa",
+    "ar": "الشرق الأوسط وشمال أفريقيا"
+   }
   },
   "D03": {
    "id": "D03",
@@ -480,16 +898,24 @@
    "url": "https://www.cochrane.org/evidence/CD003941_do-strategies-remind-people-have-vaccinations-increase-number-people-who-receive-vaccinations",
    "group": "D",
    "authority": {
-    "en": "cochrane.org",
-    "ar": "cochrane.org"
+    "en": "Cochrane",
+    "ar": "مؤسسة كوكرين"
    },
-   "org": "study",
+   "org": "cochrane",
    "jurisdiction": "GLOBAL",
    "kind": "clinical-evidence",
    "lang": "en",
    "docs": [
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Systematic review",
+    "ar": "مراجعة منهجية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "D04": {
    "id": "D04",
@@ -498,8 +924,8 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/40607109/",
    "group": "D",
    "authority": {
-    "en": "pubmed.ncbi.nlm.nih.gov",
-    "ar": "pubmed.ncbi.nlm.nih.gov"
+    "en": "Peer-reviewed studies",
+    "ar": "دراسات علمية محكَّمة"
    },
    "org": "study",
    "jurisdiction": "GLOBAL",
@@ -507,7 +933,15 @@
    "lang": "en",
    "docs": [
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Clinical evidence",
+    "ar": "دليل علمي سريري"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "D05": {
    "id": "D05",
@@ -516,8 +950,8 @@
    "url": "https://www.who.int/publications/b/70584",
    "group": "D",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -525,7 +959,15 @@
    "lang": "en",
    "docs": [
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "F01": {
    "id": "F01",
@@ -534,8 +976,8 @@
    "url": "https://www.cdc.gov/flu/hcp/vax-summary/seasonal-influenza-vaccines.html",
    "group": "F",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -545,7 +987,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F02": {
    "id": "F02",
@@ -554,8 +1004,8 @@
    "url": "https://www.who.int/publications/i/item/who-wer9719",
    "group": "F",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -564,7 +1014,15 @@
    "docs": [
     "01",
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "F03": {
    "id": "F03",
@@ -573,8 +1031,8 @@
    "url": "https://www.cdc.gov/flu/prevention/misconceptions.html",
    "group": "F",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -582,7 +1040,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F04": {
    "id": "F04",
@@ -591,8 +1057,8 @@
    "url": "https://www.cdc.gov/flu/hcp/vax-summary/vaccine-safety.html",
    "group": "F",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -601,7 +1067,15 @@
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F05": {
    "id": "F05",
@@ -610,8 +1084,8 @@
    "url": "https://www.cdc.gov/flu/vaccines/egg-allergies.html?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprotect%2Fvaccine%2Fegg-allergies.htm",
    "group": "F",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -620,7 +1094,15 @@
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F06": {
    "id": "F06",
@@ -629,8 +1111,8 @@
    "url": "https://www.cdc.gov/flu/hcp/vax-summary/vaccine-safety-pregnant.html",
    "group": "F",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -640,7 +1122,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F07": {
    "id": "F07",
@@ -649,8 +1139,8 @@
    "url": "https://www.cdc.gov/flu/whats-new/2023-2024-study-vaccination-6-months.html",
    "group": "F",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -660,7 +1150,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F08": {
    "id": "F08",
@@ -669,8 +1167,8 @@
    "url": "https://www.cdc.gov/flu-vaccines-work/benefits/?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprevent%2Fvaccineeffect.htm",
    "group": "F",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -678,7 +1176,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F09": {
    "id": "F09",
@@ -687,8 +1193,8 @@
    "url": "https://www.who.int/ar/news-room/fact-sheets/detail/influenza-%28seasonal%29",
    "group": "F",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -697,7 +1203,15 @@
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "F10": {
    "id": "F10",
@@ -706,8 +1220,8 @@
    "url": "https://www.cdc.gov/flu/takingcare/caring-for-someone.html",
    "group": "F",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -716,7 +1230,15 @@
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F11": {
    "id": "F11",
@@ -725,8 +1247,8 @@
    "url": "https://www.aafp.org/assets/image/upload/v1791920850/pdf_2026_through_2027_influenza_guidance.pdf#page=2",
    "group": "F",
    "authority": {
-    "en": "aafp.org",
-    "ar": "aafp.org"
+    "en": "American Academy of Family Physicians",
+    "ar": "الأكاديمية الأمريكية لأطباء الأسرة"
    },
    "org": "aafp",
    "jurisdiction": "US",
@@ -734,7 +1256,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Professional body",
+    "ar": "هيئة مهنية"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F12": {
    "id": "F12",
@@ -743,16 +1273,24 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10728798/",
    "group": "F",
    "authority": {
-    "en": "pmc.ncbi.nlm.nih.gov",
-    "ar": "pmc.ncbi.nlm.nih.gov"
+    "en": "Peer-reviewed studies",
+    "ar": "دراسات علمية محكَّمة"
    },
    "org": "study",
-   "jurisdiction": "GLOBAL",
+   "jurisdiction": "US",
    "kind": "clinical-evidence",
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Clinical evidence",
+    "ar": "دليل علمي سريري"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F13": {
    "id": "F13",
@@ -761,8 +1299,8 @@
    "url": "https://www.cdc.gov/flu/hcp/antivirals/treatment_obstetric.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprofessionals%2Fantivirals%2Favrec_ob.htm",
    "group": "F",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -770,7 +1308,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F14": {
    "id": "F14",
@@ -779,8 +1325,8 @@
    "url": "https://www.who.int/publications/m/item/recommended-composition-of-influenza-virus-vaccines-for-use-in-the-2026-2027-northern-hemisphere-influenza-season",
    "group": "F",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -788,7 +1334,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "F15": {
    "id": "F15",
@@ -797,8 +1351,8 @@
    "url": "https://www.cdc.gov/flu/vaccine-safety/guillainbarre.html",
    "group": "F",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -806,7 +1360,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "F16": {
    "id": "F16",
@@ -815,8 +1377,8 @@
    "url": "https://www.who.int/news-room/spotlight/influenza-are-we-ready/5-myths-about-the-flu-vaccine",
    "group": "F",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -824,7 +1386,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "F17": {
    "id": "F17",
@@ -833,8 +1403,8 @@
    "url": "https://stacks.cdc.gov/view/cdc/108143/cdc_108143_DS1.pdf#page=3",
    "group": "F",
    "authority": {
-    "en": "stacks.cdc.gov",
-    "ar": "stacks.cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -842,7 +1412,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "J01": {
    "id": "J01",
@@ -851,18 +1429,26 @@
    "url": "https://www.moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1_%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D8%A7%D9%84%D8%AE%D8%B7%D8%A9_%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9_2023-2025_%D9%84%D9%84%D8%B9%D8%A7%D9%85_2025.pdf#page=16",
    "group": "J",
    "authority": {
-    "en": "moh.gov.jo",
-    "ar": "moh.gov.jo"
+    "en": "Jordan Ministry of Health",
+    "ar": "وزارة الصحة الأردنية"
    },
    "org": "moh-jo",
    "jurisdiction": "JO",
    "kind": "national-policy",
-   "lang": "en",
+   "lang": "ar",
    "docs": [
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "National policy",
+    "ar": "سياسة وطنية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J02": {
    "id": "J02",
@@ -871,18 +1457,26 @@
    "url": "https://www.msc-mu.com/file_download?file=1759815074-493864451.pdf&id=28072#page=19",
    "group": "J",
    "authority": {
-    "en": "msc-mu.com",
-    "ar": "msc-mu.com"
+    "en": "Jordan Ministry of Health, as reported in the press",
+    "ar": "وزارة الصحة الأردنية، نقلًا عن الصحافة"
    },
-   "org": "moh-jo",
+   "org": "moh-jo-press",
    "jurisdiction": "JO",
    "kind": "national-policy",
-   "lang": "en",
+   "lang": "ar",
    "docs": [
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "National policy, from a secondary report",
+    "ar": "سياسة وطنية، نقلًا عن مصدر ثانوي"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J03": {
    "id": "J03",
@@ -891,8 +1485,8 @@
    "url": "https://moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/the_national_integrated_priority_respiratory_infection_case_management_protocol_%281%29.pdf#page=45",
    "group": "J",
    "authority": {
-    "en": "moh.gov.jo",
-    "ar": "moh.gov.jo"
+    "en": "Jordan Ministry of Health",
+    "ar": "وزارة الصحة الأردنية"
    },
    "org": "moh-jo",
    "jurisdiction": "JO",
@@ -902,7 +1496,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "National policy",
+    "ar": "سياسة وطنية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J04": {
    "id": "J04",
@@ -911,17 +1513,25 @@
    "url": "https://moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC_%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9_%D9%84%D8%B5%D8%AD%D8%A9_%D8%AD%D8%AF%D9%8A%D8%AB%D9%8A_%D8%A7%D9%84%D9%88%D9%84%D8%A7%D8%AF%D8%A9_%D9%88%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84_%D9%81%D9%8A_%D9%85%D8%B1%D8%A7%D9%83%D8%B2_%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%8A%D8%A9_%28_%D8%AF%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D8%A3%D8%B7%D8%A8%D8%A7%D8%A1_2023%29_.pdf#page=25",
    "group": "J",
    "authority": {
-    "en": "moh.gov.jo",
-    "ar": "moh.gov.jo"
+    "en": "Jordan Ministry of Health",
+    "ar": "وزارة الصحة الأردنية"
    },
    "org": "moh-jo",
    "jurisdiction": "JO",
    "kind": "national-policy",
-   "lang": "en",
+   "lang": "ar",
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "National policy",
+    "ar": "سياسة وطنية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J05": {
    "id": "J05",
@@ -930,8 +1540,8 @@
    "url": "https://www.unicef.org/jordan/media/12741/file/MOH_Vac_ManualA.pdf#page=19",
    "group": "J",
    "authority": {
-    "en": "unicef.org",
-    "ar": "unicef.org"
+    "en": "Jordan Ministry of Health",
+    "ar": "وزارة الصحة الأردنية"
    },
    "org": "moh-jo",
    "jurisdiction": "JO",
@@ -940,7 +1550,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "National policy",
+    "ar": "سياسة وطنية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J06": {
    "id": "J06",
@@ -949,18 +1567,26 @@
    "url": "https://www.moh.gov.jo/AR/List/%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%83%D8%B2_%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9",
    "group": "J",
    "authority": {
-    "en": "moh.gov.jo",
-    "ar": "moh.gov.jo"
+    "en": "Jordan Ministry of Health",
+    "ar": "وزارة الصحة الأردنية"
    },
    "org": "moh-jo",
    "jurisdiction": "JO",
-   "kind": "national-policy",
+   "kind": "service",
    "lang": "ar",
    "docs": [
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Service information",
+    "ar": "معلومات عن الخدمة"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J07": {
    "id": "J07",
@@ -969,8 +1595,8 @@
    "url": "https://help.unhcr.org/jordan/en/topics/health/",
    "group": "J",
    "authority": {
-    "en": "help.unhcr.org",
-    "ar": "help.unhcr.org"
+    "en": "UNHCR Jordan",
+    "ar": "المفوضية السامية للأمم المتحدة لشؤون اللاجئين في الأردن"
    },
    "org": "unhcr",
    "jurisdiction": "JO",
@@ -980,7 +1606,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Service information",
+    "ar": "معلومات عن الخدمة"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J08": {
    "id": "J08",
@@ -989,8 +1623,8 @@
    "url": "https://www.psd.gov.jo/ar-jo/%D9%87%D9%88%D8%A7%D8%AA%D9%81-%D8%B6%D8%B1%D9%88%D8%B1%D9%8A%D8%A9/",
    "group": "J",
    "authority": {
-    "en": "psd.gov.jo",
-    "ar": "psd.gov.jo"
+    "en": "Jordan Public Security Directorate",
+    "ar": "مديرية الأمن العام"
    },
    "org": "psd",
    "jurisdiction": "JO",
@@ -999,7 +1633,15 @@
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Service information",
+    "ar": "معلومات عن الخدمة"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J09": {
    "id": "J09",
@@ -1008,8 +1650,8 @@
    "url": "https://services.jfda.jo/JFDA/SideEffectsForms/MonitorSideEffects.aspx",
    "group": "J",
    "authority": {
-    "en": "services.jfda.jo",
-    "ar": "services.jfda.jo"
+    "en": "Jordan Food and Drug Administration (JFDA)",
+    "ar": "المؤسسة العامة للغذاء والدواء"
    },
    "org": "jfda",
    "jurisdiction": "JO",
@@ -1018,7 +1660,15 @@
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Medicines regulator",
+    "ar": "جهة تنظيم الدواء"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J10": {
    "id": "J10",
@@ -1027,8 +1677,8 @@
    "url": "https://www.who.int/news-room/feature-stories/detail/counting-the-uncounted-mapping-influenza-vaccination-coverage-in-jordan",
    "group": "J",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "JO",
@@ -1037,7 +1687,15 @@
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO report",
+    "ar": "تقرير لمنظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J11": {
    "id": "J11",
@@ -1046,8 +1704,8 @@
    "url": "https://immunizationdata.who.int/global/wiise-detail-page/vaccination-schedule-for-hepatitis-a",
    "group": "J",
    "authority": {
-    "en": "immunizationdata.who.int",
-    "ar": "immunizationdata.who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "JO",
@@ -1055,7 +1713,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO immunization data",
+    "ar": "بيانات التمنيع لدى منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J12": {
    "id": "J12",
@@ -1064,16 +1730,24 @@
    "url": "https://www.alwakeelnews.com/Section_1/%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D9%85%D8%AD%D9%84%D9%8A%D8%A9/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D8%AA%D8%AF%D8%B9%D9%88-%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A9-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%8A%D9%85_464115",
    "group": "J",
    "authority": {
-    "en": "alwakeelnews.com",
-    "ar": "alwakeelnews.com"
+    "en": "Jordan Ministry of Health, as reported in the press",
+    "ar": "وزارة الصحة الأردنية، نقلًا عن الصحافة"
    },
-   "org": "moh-jo",
+   "org": "moh-jo-press",
    "jurisdiction": "JO",
    "kind": "national-policy",
    "lang": "ar",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "National policy, from a secondary report",
+    "ar": "سياسة وطنية، نقلًا عن مصدر ثانوي"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J13": {
    "id": "J13",
@@ -1082,17 +1756,25 @@
    "url": "https://jordan.un.org/ar/247563-%D9%84%D9%82%D8%A7%D8%AD-%D8%A7%D9%84%D8%AD%D8%B5%D8%A8%D8%A9-%D9%88%D8%A7%D9%84%D8%AD%D8%B5%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86-%D8%A2%D9%85%D9%86-%D9%88%D9%81%D8%B9%D8%A7%D9%84-%D9%81%D9%8A-%D8%A5%D9%86%D9%82%D8%A7%D8%B0-%D8%AD%D9%8A%D8%A7%D8%A9-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%E2%80%93-%D9%85%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9",
    "group": "J",
    "authority": {
-    "en": "jordan.un.org",
-    "ar": "jordan.un.org"
+    "en": "WHO and UNICEF",
+    "ar": "منظمة الصحة العالمية واليونيسف"
    },
-   "org": "moh-jo",
+   "org": "who-unicef",
    "jurisdiction": "JO",
-   "kind": "national-policy",
+   "kind": "who-guidance",
    "lang": "ar",
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO and UNICEF statement",
+    "ar": "بيان لمنظمة الصحة العالمية واليونيسف"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J14": {
    "id": "J14",
@@ -1101,18 +1783,26 @@
    "url": "https://jfda.jo/Default/Ar",
    "group": "J",
    "authority": {
-    "en": "jfda.jo",
-    "ar": "jfda.jo"
+    "en": "Jordan Food and Drug Administration (JFDA)",
+    "ar": "المؤسسة العامة للغذاء والدواء"
    },
    "org": "jfda",
    "jurisdiction": "JO",
    "kind": "regulator",
-   "lang": "en",
+   "lang": "ar",
    "docs": [
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Medicines regulator",
+    "ar": "جهة تنظيم الدواء"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J15": {
    "id": "J15",
@@ -1121,16 +1811,24 @@
    "url": "https://dosweb.dos.gov.jo/DataBank/Population/Health/DHS2023.pdf#page=30",
    "group": "J",
    "authority": {
-    "en": "dosweb.dos.gov.jo",
-    "ar": "dosweb.dos.gov.jo"
+    "en": "Jordan Department of Statistics",
+    "ar": "دائرة الإحصاءات العامة"
    },
-   "org": "moh-jo",
+   "org": "dos-jo",
    "jurisdiction": "JO",
-   "kind": "national-policy",
+   "kind": "clinical-evidence",
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "National survey",
+    "ar": "مسح وطني"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "J16": {
    "id": "J16",
@@ -1139,16 +1837,24 @@
    "url": "https://www.jmc.gov.jo/sites/default/files/2022-01/Elements%20of%20Prevention%20%281%29.pdf#page=68",
    "group": "J",
    "authority": {
-    "en": "jmc.gov.jo",
-    "ar": "jmc.gov.jo"
+    "en": "Jordan Medical Council",
+    "ar": "المجلس الطبي الأردني"
    },
-   "org": "moh-jo",
+   "org": "jmc",
    "jurisdiction": "JO",
-   "kind": "national-policy",
+   "kind": "professional-body",
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Educational material",
+    "ar": "مادة تعليمية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "L01": {
    "id": "L01",
@@ -1157,8 +1863,8 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9537490/",
    "group": "L",
    "authority": {
-    "en": "pmc.ncbi.nlm.nih.gov",
-    "ar": "pmc.ncbi.nlm.nih.gov"
+    "en": "Peer-reviewed studies from Jordan",
+    "ar": "دراسات علمية محكَّمة من الأردن"
    },
    "org": "study-jo",
    "jurisdiction": "JO",
@@ -1168,7 +1874,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Survey study",
+    "ar": "دراسة مسحية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "L02": {
    "id": "L02",
@@ -1177,8 +1891,8 @@
    "url": "https://www.sciencedirect.com/science/article/pii/S2590136225000373",
    "group": "L",
    "authority": {
-    "en": "sciencedirect.com",
-    "ar": "sciencedirect.com"
+    "en": "Peer-reviewed studies from Jordan",
+    "ar": "دراسات علمية محكَّمة من الأردن"
    },
    "org": "study-jo",
    "jurisdiction": "JO",
@@ -1186,7 +1900,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Survey study",
+    "ar": "دراسة مسحية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "L03": {
    "id": "L03",
@@ -1195,8 +1917,8 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11359532/",
    "group": "L",
    "authority": {
-    "en": "pmc.ncbi.nlm.nih.gov",
-    "ar": "pmc.ncbi.nlm.nih.gov"
+    "en": "Peer-reviewed studies from Jordan",
+    "ar": "دراسات علمية محكَّمة من الأردن"
    },
    "org": "study-jo",
    "jurisdiction": "JO",
@@ -1205,7 +1927,15 @@
    "docs": [
     "01",
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Survey study",
+    "ar": "دراسة مسحية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "L04": {
    "id": "L04",
@@ -1214,8 +1944,8 @@
    "url": "https://jjournals.ju.edu.jo/index.php/JMJ/article/download/1099/285#page=1",
    "group": "L",
    "authority": {
-    "en": "jjournals.ju.edu.jo",
-    "ar": "jjournals.ju.edu.jo"
+    "en": "Peer-reviewed studies from Jordan",
+    "ar": "دراسات علمية محكَّمة من الأردن"
    },
    "org": "study-jo",
    "jurisdiction": "JO",
@@ -1223,7 +1953,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Survey study",
+    "ar": "دراسة مسحية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "L05": {
    "id": "L05",
@@ -1232,8 +1970,8 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11391994/",
    "group": "L",
    "authority": {
-    "en": "pmc.ncbi.nlm.nih.gov",
-    "ar": "pmc.ncbi.nlm.nih.gov"
+    "en": "Peer-reviewed studies from Jordan",
+    "ar": "دراسات علمية محكَّمة من الأردن"
    },
    "org": "study-jo",
    "jurisdiction": "JO",
@@ -1242,7 +1980,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Study of online content",
+    "ar": "دراسة لمحتوى الإنترنت"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "L06": {
    "id": "L06",
@@ -1251,8 +1997,8 @@
    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/phn.70180",
    "group": "L",
    "authority": {
-    "en": "onlinelibrary.wiley.com",
-    "ar": "onlinelibrary.wiley.com"
+    "en": "Peer-reviewed studies from Jordan",
+    "ar": "دراسات علمية محكَّمة من الأردن"
    },
    "org": "study-jo",
    "jurisdiction": "JO",
@@ -1260,7 +2006,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Survey study",
+    "ar": "دراسة مسحية"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "M01": {
    "id": "M01",
@@ -1269,16 +2023,24 @@
    "url": "https://politifact.com/factchecks/2023/oct/06/instagram-posts/social-media-post-misleads-about-flu-vaccine-ingre/",
    "group": "M",
    "authority": {
-    "en": "politifact.com",
-    "ar": "politifact.com"
+    "en": "Fact-checks and reports on online claims",
+    "ar": "تدقيق معلومات وتقارير عن ادّعاءات متداولة"
    },
-   "org": "media",
-   "jurisdiction": "OTHER",
+   "org": "claims",
+   "jurisdiction": "US",
    "kind": "observed-discourse",
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Observed online claim, not clinical evidence",
+    "ar": "ادّعاء متداول مرصود، وليس دليلًا سريريًا"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "M02": {
    "id": "M02",
@@ -1287,17 +2049,25 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/37896922/",
    "group": "M",
    "authority": {
-    "en": "pubmed.ncbi.nlm.nih.gov",
-    "ar": "pubmed.ncbi.nlm.nih.gov"
+    "en": "Studies of online content",
+    "ar": "دراسات لمحتوى منصّات التواصل"
    },
-   "org": "study",
+   "org": "content-study",
    "jurisdiction": "GLOBAL",
-   "kind": "clinical-evidence",
+   "kind": "observed-discourse",
    "lang": "en",
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Study of online content",
+    "ar": "دراسة لمحتوى الإنترنت"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "M03": {
    "id": "M03",
@@ -1306,17 +2076,25 @@
    "url": "https://www.voicesforvaccines.org/jtf_topics/can-pneumococcal-vaccines-backfire/",
    "group": "M",
    "authority": {
-    "en": "voicesforvaccines.org",
-    "ar": "voicesforvaccines.org"
+    "en": "Fact-checks and reports on online claims",
+    "ar": "تدقيق معلومات وتقارير عن ادّعاءات متداولة"
    },
-   "org": "media",
-   "jurisdiction": "OTHER",
+   "org": "claims",
+   "jurisdiction": "US",
    "kind": "observed-discourse",
    "lang": "en",
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Observed online claim, not clinical evidence",
+    "ar": "ادّعاء متداول مرصود، وليس دليلًا سريريًا"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "M04": {
    "id": "M04",
@@ -1325,16 +2103,24 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/35896853/",
    "group": "M",
    "authority": {
-    "en": "pubmed.ncbi.nlm.nih.gov",
-    "ar": "pubmed.ncbi.nlm.nih.gov"
+    "en": "Studies of online content",
+    "ar": "دراسات لمحتوى منصّات التواصل"
    },
-   "org": "study",
+   "org": "content-study",
    "jurisdiction": "GLOBAL",
-   "kind": "clinical-evidence",
+   "kind": "observed-discourse",
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Study of online content",
+    "ar": "دراسة لمحتوى الإنترنت"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "M05": {
    "id": "M05",
@@ -1343,16 +2129,24 @@
    "url": "https://www.unicef.org/jordan/press-releases/measles-rubella-vaccine-jordan-safe-and-effective-saving-childrens-lives-who-and",
    "group": "M",
    "authority": {
-    "en": "unicef.org",
-    "ar": "unicef.org"
+    "en": "WHO and UNICEF",
+    "ar": "منظمة الصحة العالمية واليونيسف"
    },
-   "org": "media",
-   "jurisdiction": "OTHER",
-   "kind": "observed-discourse",
+   "org": "who-unicef",
+   "jurisdiction": "JO",
+   "kind": "who-guidance",
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO and UNICEF statement",
+    "ar": "بيان لمنظمة الصحة العالمية واليونيسف"
+   },
+   "place": {
+    "en": "Jordan",
+    "ar": "الأردن"
+   }
   },
   "M06": {
    "id": "M06",
@@ -1361,8 +2155,8 @@
    "url": "https://www.who.int/news/item/11-12-2025-statement-gacvs-vaccines-autism",
    "group": "M",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -1371,7 +2165,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "M07": {
    "id": "M07",
@@ -1380,8 +2182,8 @@
    "url": "https://www.who.int/groups/global-advisory-committee-on-vaccine-safety/topics/human-papillomavirus-vaccines/infertility",
    "group": "M",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -1390,7 +2192,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "M08": {
    "id": "M08",
@@ -1399,8 +2209,8 @@
    "url": "https://www.gov.uk/government/publications/vaccines-and-porcine-gelatine",
    "group": "M",
    "authority": {
-    "en": "gov.uk",
-    "ar": "gov.uk"
+    "en": "UK Government (GOV.UK)",
+    "ar": "حكومة المملكة المتحدة"
    },
    "org": "govuk",
    "jurisdiction": "UK",
@@ -1409,7 +2219,15 @@
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United Kingdom",
+    "ar": "المملكة المتحدة"
+   }
   },
   "M09": {
    "id": "M09",
@@ -1418,8 +2236,8 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/26864126/",
    "group": "M",
    "authority": {
-    "en": "pubmed.ncbi.nlm.nih.gov",
-    "ar": "pubmed.ncbi.nlm.nih.gov"
+    "en": "Peer-reviewed studies",
+    "ar": "دراسات علمية محكَّمة"
    },
    "org": "study",
    "jurisdiction": "GLOBAL",
@@ -1427,7 +2245,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Systematic review",
+    "ar": "مراجعة منهجية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "M10": {
    "id": "M10",
@@ -1436,8 +2262,8 @@
    "url": "https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/common-ingredients-fda-approved-vaccines",
    "group": "M",
    "authority": {
-    "en": "fda.gov",
-    "ar": "fda.gov"
+    "en": "U.S. Food and Drug Administration (FDA)",
+    "ar": "إدارة الغذاء والدواء الأمريكية (FDA)"
    },
    "org": "fda",
    "jurisdiction": "US",
@@ -1446,7 +2272,15 @@
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Medicines regulator",
+    "ar": "جهة تنظيم الدواء"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "M11": {
    "id": "M11",
@@ -1455,16 +2289,24 @@
    "url": "https://journals.sagepub.com/doi/10.1177/2150132720932722",
    "group": "M",
    "authority": {
-    "en": "journals.sagepub.com",
-    "ar": "journals.sagepub.com"
+    "en": "Studies of online content",
+    "ar": "دراسات لمحتوى منصّات التواصل"
    },
-   "org": "study",
+   "org": "content-study",
    "jurisdiction": "GLOBAL",
-   "kind": "clinical-evidence",
+   "kind": "observed-discourse",
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Study of online content",
+    "ar": "دراسة لمحتوى الإنترنت"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "M12": {
    "id": "M12",
@@ -1473,16 +2315,24 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/40248416/",
    "group": "M",
    "authority": {
-    "en": "pubmed.ncbi.nlm.nih.gov",
-    "ar": "pubmed.ncbi.nlm.nih.gov"
+    "en": "Studies of online content",
+    "ar": "دراسات لمحتوى منصّات التواصل"
    },
-   "org": "study",
+   "org": "content-study",
    "jurisdiction": "GLOBAL",
-   "kind": "clinical-evidence",
+   "kind": "observed-discourse",
    "lang": "en",
    "docs": [
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Study of online content",
+    "ar": "دراسة لمحتوى الإنترنت"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "M13": {
    "id": "M13",
@@ -1491,16 +2341,24 @@
    "url": "https://www.annahar.com/arabic/section/5-%D8%B5%D8%AD%D8%A9/18102020075130637",
    "group": "M",
    "authority": {
-    "en": "annahar.com",
-    "ar": "annahar.com"
+    "en": "Fact-checks and reports on online claims",
+    "ar": "تدقيق معلومات وتقارير عن ادّعاءات متداولة"
    },
-   "org": "media",
+   "org": "claims",
    "jurisdiction": "OTHER",
    "kind": "observed-discourse",
    "lang": "ar",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Observed online claim, not clinical evidence",
+    "ar": "ادّعاء متداول مرصود، وليس دليلًا سريريًا"
+   },
+   "place": {
+    "en": "Another country",
+    "ar": "بلد آخر"
+   }
   },
   "M14": {
    "id": "M14",
@@ -1509,16 +2367,24 @@
    "url": "https://www.factcheck.org/2020/04/no-evidence-that-flu-shot-increases-risk-of-covid-19/",
    "group": "M",
    "authority": {
-    "en": "factcheck.org",
-    "ar": "factcheck.org"
+    "en": "Fact-checks and reports on online claims",
+    "ar": "تدقيق معلومات وتقارير عن ادّعاءات متداولة"
    },
-   "org": "media",
-   "jurisdiction": "OTHER",
+   "org": "claims",
+   "jurisdiction": "US",
    "kind": "observed-discourse",
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Observed online claim, not clinical evidence",
+    "ar": "ادّعاء متداول مرصود، وليس دليلًا سريريًا"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "P01": {
    "id": "P01",
@@ -1527,8 +2393,8 @@
    "url": "https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html",
    "group": "P",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1538,7 +2404,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "P02": {
    "id": "P02",
@@ -1547,8 +2421,8 @@
    "url": "https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html",
    "group": "P",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1558,7 +2432,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "P03": {
    "id": "P03",
@@ -1567,8 +2449,8 @@
    "url": "https://www.who.int/publications/i/item/who-wer10039-411-437",
    "group": "P",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -1578,7 +2460,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "P04": {
    "id": "P04",
@@ -1587,8 +2477,8 @@
    "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-17-pneumococcal-disease.html",
    "group": "P",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1597,7 +2487,15 @@
    "docs": [
     "01",
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "P05": {
    "id": "P05",
@@ -1606,17 +2504,25 @@
    "url": "https://doi.org/10.1056/NEJMoa1408544",
    "group": "P",
    "authority": {
-    "en": "doi.org",
-    "ar": "doi.org"
+    "en": "Peer-reviewed studies",
+    "ar": "دراسات علمية محكَّمة"
    },
    "org": "study",
-   "jurisdiction": "GLOBAL",
+   "jurisdiction": "OTHER",
    "kind": "clinical-evidence",
    "lang": "en",
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Randomized trial",
+    "ar": "تجربة عشوائية"
+   },
+   "place": {
+    "en": "Netherlands",
+    "ar": "هولندا"
+   }
   },
   "P06": {
    "id": "P06",
@@ -1625,17 +2531,25 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538845/",
    "group": "P",
    "authority": {
-    "en": "pmc.ncbi.nlm.nih.gov",
-    "ar": "pmc.ncbi.nlm.nih.gov"
+    "en": "Peer-reviewed studies",
+    "ar": "دراسات علمية محكَّمة"
    },
    "org": "study",
-   "jurisdiction": "GLOBAL",
+   "jurisdiction": "OTHER",
    "kind": "clinical-evidence",
    "lang": "en",
    "docs": [
     "01",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Cohort study",
+    "ar": "دراسة أترابية"
+   },
+   "place": {
+    "en": "Spain (Catalonia)",
+    "ar": "إسبانيا (كتالونيا)"
+   }
   },
   "P07": {
    "id": "P07",
@@ -1644,8 +2558,8 @@
    "url": "https://www.cdc.gov/pneumococcal/vaccines/",
    "group": "P",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1653,7 +2567,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "P08": {
    "id": "P08",
@@ -1662,8 +2584,8 @@
    "url": "https://www.cdc.gov/vaccines/hcp/by-disease/pneumo.html",
    "group": "P",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1671,7 +2593,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "P09": {
    "id": "P09",
@@ -1680,8 +2610,8 @@
    "url": "https://www.cdc.gov/vaccines/basics/possible-side-effects.html",
    "group": "P",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1691,7 +2621,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "P10": {
    "id": "P10",
@@ -1700,16 +2638,24 @@
    "url": "https://www.sciencedirect.com/science/article/pii/S3050501126000118",
    "group": "P",
    "authority": {
-    "en": "sciencedirect.com",
-    "ar": "sciencedirect.com"
+    "en": "Peer-reviewed studies",
+    "ar": "دراسات علمية محكَّمة"
    },
    "org": "study",
-   "jurisdiction": "GLOBAL",
+   "jurisdiction": "OTHER",
    "kind": "clinical-evidence",
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Surveillance study",
+    "ar": "دراسة ترصّد"
+   },
+   "place": {
+    "en": "Kenya",
+    "ar": "كينيا"
+   }
   },
   "P11": {
    "id": "P11",
@@ -1718,8 +2664,8 @@
    "url": "https://www.who.int/publications/i/item/WER9623-217-228",
    "group": "P",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -1727,7 +2673,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "P12": {
    "id": "P12",
@@ -1736,8 +2690,8 @@
    "url": "https://www.fda.gov/files/bioinformatics%20tools/published/Package-Insert---Prevnar-13.pdf#page=25",
    "group": "P",
    "authority": {
-    "en": "fda.gov",
-    "ar": "fda.gov"
+    "en": "U.S. Food and Drug Administration (FDA)",
+    "ar": "إدارة الغذاء والدواء الأمريكية (FDA)"
    },
    "org": "fda",
    "jurisdiction": "US",
@@ -1745,7 +2699,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Official product label",
+    "ar": "النشرة الرسمية للمستحضر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "P13": {
    "id": "P13",
@@ -1754,8 +2716,8 @@
    "url": "https://www.cdc.gov/flu/vaccine-safety/febrile.html",
    "group": "P",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1763,7 +2725,15 @@
    "lang": "en",
    "docs": [
     "01"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W01": {
    "id": "W01",
@@ -1772,8 +2742,8 @@
    "url": "https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1783,7 +2753,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W02": {
    "id": "W02",
@@ -1792,8 +2770,8 @@
    "url": "https://www.idsociety.org/practice-guideline/maternal-immunizations/",
    "group": "W",
    "authority": {
-    "en": "idsociety.org",
-    "ar": "idsociety.org"
+    "en": "American College of Obstetricians and Gynecologists",
+    "ar": "الكلية الأمريكية لأطباء النساء والتوليد"
    },
    "org": "acog",
    "jurisdiction": "US",
@@ -1803,7 +2781,15 @@
     "01",
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Professional body",
+    "ar": "هيئة مهنية"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W03": {
    "id": "W03",
@@ -1812,8 +2798,8 @@
    "url": "https://www.who.int/publications/i/item/who-wer-10022-193-218/",
    "group": "W",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -1822,7 +2808,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "W04": {
    "id": "W04",
@@ -1831,8 +2825,8 @@
    "url": "https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/pregnant-people.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1841,7 +2835,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W05": {
    "id": "W05",
@@ -1850,8 +2852,8 @@
    "url": "https://www.cdc.gov/rsv/vaccines/protect-infants.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1860,7 +2862,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W06": {
    "id": "W06",
@@ -1869,8 +2879,8 @@
    "url": "https://www.who.int/Publications/i/item/who-wer9750-645-672",
    "group": "W",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -1879,7 +2889,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "W07": {
    "id": "W07",
@@ -1888,8 +2906,8 @@
    "url": "https://www.cdc.gov/vaccines/vpd/hpv/hcp/administration.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1898,7 +2916,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W08": {
    "id": "W08",
@@ -1907,8 +2933,8 @@
    "url": "https://www.cdc.gov/covid/vaccines/pregnant-or-breastfeeding.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1917,7 +2943,15 @@
    "docs": [
     "02",
     "03"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W09": {
    "id": "W09",
@@ -1926,8 +2960,8 @@
    "url": "https://www.who.int/news-room/questions-and-answers/item/coronavirus-disease-%28Covid-19%29-vaccines",
    "group": "W",
    "authority": {
-    "en": "who.int",
-    "ar": "who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -1936,7 +2970,15 @@
    "docs": [
     "01",
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "W10": {
    "id": "W10",
@@ -1945,8 +2987,8 @@
    "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1955,7 +2997,15 @@
    "docs": [
     "01",
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W11": {
    "id": "W11",
@@ -1964,8 +3014,8 @@
    "url": "https://iris.who.int/bitstream/10665/250796/1/9789241549912-eng.pdf#page=88",
    "group": "W",
    "authority": {
-    "en": "iris.who.int",
-    "ar": "iris.who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -1973,7 +3023,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "W12": {
    "id": "W12",
@@ -1982,8 +3040,8 @@
    "url": "https://www.cdc.gov/yellow-book/hcp/family-travel/pregnant-travelers.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -1991,7 +3049,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W13": {
    "id": "W13",
@@ -2000,8 +3066,8 @@
    "url": "https://www.cdc.gov/shingles/hcp/vaccine-considerations/?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fvpd%2Fshingles%2Fhcp%2Fshingrix%2Frecommendations.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -2009,7 +3075,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W14": {
    "id": "W14",
@@ -2018,8 +3092,8 @@
    "url": "https://cdn.who.int/media/docs/default-source/immunization/position_paper_documents/pertussis/pertussis-pp-2015-presentation.pdf#page=14",
    "group": "W",
    "authority": {
-    "en": "cdn.who.int",
-    "ar": "cdn.who.int"
+    "en": "World Health Organization (WHO)",
+    "ar": "منظمة الصحة العالمية"
    },
    "org": "who",
    "jurisdiction": "GLOBAL",
@@ -2027,7 +3101,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "WHO guidance",
+    "ar": "إرشادات منظمة الصحة العالمية"
+   },
+   "place": {
+    "en": "International",
+    "ar": "دولي"
+   }
   },
   "W15": {
    "id": "W15",
@@ -2036,8 +3118,8 @@
    "url": "https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/adults.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -2045,7 +3127,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W16": {
    "id": "W16",
@@ -2054,16 +3144,24 @@
    "url": "https://www.nejm.org/doi/10.1056/NEJMoa1917338",
    "group": "W",
    "authority": {
-    "en": "nejm.org",
-    "ar": "nejm.org"
+    "en": "Peer-reviewed studies",
+    "ar": "دراسات علمية محكَّمة"
    },
    "org": "study",
-   "jurisdiction": "GLOBAL",
+   "jurisdiction": "OTHER",
    "kind": "clinical-evidence",
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Registry cohort study",
+    "ar": "دراسة أترابية من السجلات"
+   },
+   "place": {
+    "en": "Sweden",
+    "ar": "السويد"
+   }
   },
   "W17": {
    "id": "W17",
@@ -2072,8 +3170,8 @@
    "url": "https://www.cdc.gov/media/releases/2023/p0206-pertussis.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -2081,7 +3179,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W18": {
    "id": "W18",
@@ -2090,8 +3196,8 @@
    "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-11-human-papillomavirus.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fpubs%2Fpinkbook%2Fhpv.html",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -2099,7 +3205,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   },
   "W19": {
    "id": "W19",
@@ -2108,8 +3222,8 @@
    "url": "https://www.cdc.gov/mmwr/volumes/72/wr/pdfs/mm7241e1-H.pdf#page=3",
    "group": "W",
    "authority": {
-    "en": "cdc.gov",
-    "ar": "cdc.gov"
+    "en": "U.S. Centers for Disease Control and Prevention (CDC)",
+    "ar": "المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)"
    },
    "org": "cdc",
    "jurisdiction": "US",
@@ -2117,7 +3231,15 @@
    "lang": "en",
    "docs": [
     "02"
-   ]
+   ],
+   "kindLabel": {
+    "en": "Guidance from another country",
+    "ar": "إرشادات بلد آخر"
+   },
+   "place": {
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   }
   }
  },
  "cards": [
@@ -2131,18 +3253,43 @@
     "F03",
     "F09"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "flu",
+    "safety",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Can the flu shot give me the flu?",
+    "ar": "هل مطعوم الإنفلونزا يسبّب الإنفلونزا؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "flu shot gave me the flu",
+     "got sick after the flu shot",
+     "every time I get the shot I get flu",
+     "vaccine causes flu",
+     "flu jab made me ill",
+     "caught flu from the vaccine",
+     "sick after flu vaccine",
+     "shot gives you the flu"
+    ],
+    "ar": [
+     "المطعوم يسبب الإنفلونزا",
+     "مرضت بعد مطعوم الإنفلونزا",
+     "كل ما آخذ المطعوم بمرض",
+     "الإبرة بتمرّض",
+     "انفلونزا من المطعوم",
+     "تعبت بعد إبرة الإنفلونزا",
+     "رشحت بعد المطعوم",
+     "لقاح الانفلونزا يسبب انفلونزا",
+     "المطعوم جابلي انفلونزا",
+     "بمرض بعد الطعم",
+     "كل مرة باخذ إبرة الإنفلونزا بمرض"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "R02",
@@ -2154,16 +3301,38 @@
     "F03",
     "F08"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "flu",
+    "effectiveness"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Can I still catch flu after the vaccine?",
+    "ar": "هل ممكن أُصاب بالإنفلونزا مع أني أخذت المطعوم؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "still got flu after vaccine",
+     "vaccinated but got influenza",
+     "flu vaccine did not work",
+     "strain mismatch",
+     "breakthrough infection",
+     "how effective is the flu vaccine",
+     "vaccinated and still caught flu",
+     "flu shot effectiveness"
+    ],
+    "ar": [
+     "أخذت المطعوم وانصبت بالإنفلونزا",
+     "المطعوم ما نفع",
+     "أصبت بالإنفلونزا رغم المطعوم",
+     "فعالية مطعوم الإنفلونزا",
+     "تطابق السلالة",
+     "مطعوم الانفلونزا ما اشتغل",
+     "اخذت اللقاح وانصبت بالانفلونزا",
+     "قديش بيحمي مطعوم الإنفلونزا",
+     "انصبت مع اني مطعّم"
+    ]
    },
    "rumour": false
   },
@@ -2177,16 +3346,40 @@
     "F01",
     "F02"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "flu",
+    "schedule"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Why a flu vaccine every year?",
+    "ar": "ليش مطعوم الإنفلونزا كل سنة؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "flu vaccine every year",
+     "annual flu shot",
+     "had it last winter why again",
+     "yearly flu jab",
+     "repeat the flu vaccine",
+     "seasonal flu vaccine",
+     "took it last year",
+     "new flu shot each season",
+     "do I need it again this year"
+    ],
+    "ar": [
+     "مطعوم الإنفلونزا كل سنة",
+     "أخذته السنة الماضية",
+     "ليش أعيده",
+     "مطعوم الإنفلونزا السنوي",
+     "المطعوم الموسمي",
+     "أخذته الشتا الماضي",
+     "تجديد مطعوم الإنفلونزا",
+     "كل موسم",
+     "لقاح الانفلونزا سنوي",
+     "اخذته السنه الماضيه ليش كمان مره"
+    ]
    },
    "rumour": false
   },
@@ -2201,16 +3394,42 @@
     "P03",
     "F02"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "flu",
+    "pneumococcal",
+    "schedule"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "I am healthy. Do I need these vaccines?",
+    "ar": "صحتي جيدة، هل أحتاج المطعوم؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "healthy adult",
+     "healthy child",
+     "I never get sick",
+     "do healthy people need the flu vaccine",
+     "who should get the flu vaccine",
+     "strong immunity",
+     "priority groups",
+     "I am fit and well",
+     "who needs the vaccine"
+    ],
+    "ar": [
+     "أنا سليم",
+     "صحتي منيحة",
+     "مناعتي قوية",
+     "ما بمرض",
+     "من يحتاج مطعوم الإنفلونزا",
+     "الفئات ذات الأولوية",
+     "طفل سليم",
+     "شخص سليم",
+     "لمين مطعوم الإنفلونزا",
+     "مين لازم ياخذ المطعوم",
+     "صحتي تمام"
+    ]
    },
    "rumour": false
   },
@@ -2225,18 +3444,41 @@
     "F09",
     "F13"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "flu",
+    "pneumococcal",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Can antibiotics replace the vaccine?",
+    "ar": "هل يغني المضاد الحيوي عن المطعوم؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "antibiotics instead of vaccine",
+     "wait until I am sick and take antibiotics",
+     "antibiotic for flu",
+     "antibiotics treat flu",
+     "take medicine when ill instead",
+     "antibiotic cures influenza",
+     "amoxicillin for flu",
+     "treat it later"
+    ],
+    "ar": [
+     "مضاد حيوي بدل المطعوم",
+     "بستنى لما أمرض وباخذ مضاد",
+     "المضاد الحيوي للإنفلونزا",
+     "مضاد حيوي يعالج الانفلونزا",
+     "باخذ التهاب",
+     "دوا التهاب بدل المطعوم",
+     "مضاد حيوي",
+     "انتيبيوتيك",
+     "اذا مرضت باخذ مضاد حيوي"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "R06",
@@ -2248,16 +3490,40 @@
     "F04",
     "F05"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "flu",
+    "allergy",
+    "safety"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Egg allergy: can I have the flu vaccine?",
+    "ar": "هل تمنع حساسية البيض مطعوم الإنفلونزا؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "egg allergy",
+     "allergic to eggs",
+     "allergy to a previous vaccine",
+     "allergic reaction to an earlier vaccine",
+     "vaccine allergy",
+     "eggs in flu vaccine",
+     "severe reaction to a previous shot",
+     "allergic to egg flu jab"
+    ],
+    "ar": [
+     "حساسية البيض",
+     "عندي حساسية بيض",
+     "حساسية من مطعوم سابق",
+     "تحسّس بعد مطعوم سابق",
+     "تحسست من المطعوم قبل",
+     "حساسيه البيض",
+     "حساسية من البيض",
+     "المطعوم فيه بيض",
+     "حساسية مطاعيم",
+     "تحسس من اللقاح"
+    ]
    },
    "rumour": false
   },
@@ -2271,16 +3537,41 @@
     "F06",
     "W02"
    ],
-   "module": "",
-   "topics": [],
+   "module": "pregnancy",
+   "topics": [
+    "flu",
+    "pregnancy",
+    "safety"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Is the flu vaccine safe in early pregnancy?",
+    "ar": "هل مطعوم الإنفلونزا آمن في أول الحمل؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "flu vaccine in pregnancy",
+     "pregnant first trimester flu shot",
+     "flu shot miscarriage",
+     "flu vaccine while pregnant",
+     "is the flu jab safe when pregnant",
+     "expecting and flu vaccine",
+     "flu vaccine harm the baby",
+     "influenza vaccine pregnant"
+    ],
+    "ar": [
+     "مطعوم الإنفلونزا للحامل",
+     "حامل بالشهور الأولى",
+     "المطعوم والإجهاض",
+     "مطعوم الإنفلونزا في الحمل",
+     "أنا حامل هل آخذ مطعوم الإنفلونزا",
+     "المطعوم بيسقط الجنين",
+     "حامل ومطعوم الانفلونزا",
+     "الثلث الأول",
+     "خايفة على الجنين من مطعوم الإنفلونزا",
+     "لقاح الانفلونزا للحامل",
+     "اجهاض"
+    ]
    },
    "rumour": false
   },
@@ -2294,16 +3585,39 @@
     "F06",
     "F07"
    ],
-   "module": "",
-   "topics": [],
+   "module": "pregnancy",
+   "topics": [
+    "flu",
+    "breastfeeding",
+    "newborn"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Flu vaccine while breastfeeding?",
+    "ar": "هل آخذ مطعوم الإنفلونزا وأنا أُرضع؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "flu shot while breastfeeding",
+     "nursing and flu vaccine",
+     "baby too young for flu vaccine",
+     "baby under six months flu",
+     "breastfeed after flu shot",
+     "protect my newborn from flu",
+     "flu vaccine breast milk",
+     "lactating flu vaccine"
+    ],
+    "ar": [
+     "مطعوم الإنفلونزا للمرضع",
+     "برضّع وبدي آخذ مطعوم الإنفلونزا",
+     "الرضاعة بعد مطعوم الإنفلونزا",
+     "طفلي أقل من ستة أشهر والإنفلونزا",
+     "رضيع صغير على مطعوم الإنفلونزا",
+     "مرضعة ومطعوم الانفلونزا",
+     "كيف أحمي المولود من الإنفلونزا",
+     "حليب الأم ومطعوم الإنفلونزا",
+     "مطعوم الانفلونزا والرضاعه"
+    ]
    },
    "rumour": false
   },
@@ -2318,16 +3632,41 @@
     "M10",
     "F01"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "ingredients",
+    "faith",
+    "flu"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Does the vaccine contain pork gelatin?",
+    "ar": "هل في المطعوم جيلاتين من الخنزير؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "pork in vaccine",
+     "porcine gelatin",
+     "gelatine",
+     "is the vaccine halal",
+     "contains pig",
+     "nasal spray gelatin",
+     "something I avoid in the vaccine",
+     "halal vaccine",
+     "animal ingredients"
+    ],
+    "ar": [
+     "جيلاتين خنزير",
+     "المطعوم فيه خنزير",
+     "هل المطعوم حلال",
+     "مشتقات الخنزير",
+     "جلاتين",
+     "جيلاتين",
+     "بخاخ الإنفلونزا الأنفي",
+     "مطعوم حلال",
+     "مكونات حيوانية",
+     "فيه شي حرام"
+    ]
    },
    "rumour": false
   },
@@ -2341,18 +3680,47 @@
     "M01",
     "M10"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "ingredients",
+    "safety",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Are vaccine ingredients toxic?",
+    "ar": "هل مكوّنات المطعوم سامّة؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "toxic ingredients",
+     "ingredient list online",
+     "mercury in vaccines",
+     "aluminium",
+     "aluminum",
+     "preservative",
+     "adjuvant",
+     "thimerosal",
+     "chemicals in vaccines",
+     "poison in the vaccine",
+     "formaldehyde"
+    ],
+    "ar": [
+     "مكونات المطعوم سامة",
+     "مواد سامة",
+     "زئبق في المطعوم",
+     "ألمنيوم",
+     "مادة حافظة",
+     "مادة مساندة",
+     "سموم في المطاعيم",
+     "قائمة المكونات",
+     "منشور عن مكونات المطعوم",
+     "كيماويات",
+     "المطعوم فيه سم",
+     "الثيميروسال"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "R11",
@@ -2364,18 +3732,40 @@
     "P04",
     "P05"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "pneumococcal",
+    "effectiveness",
+    "older-adults"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Pneumonia after the pneumonia vaccine: why?",
+    "ar": "ليش صار التهاب رئوي مع أنه أخذ مطعوم الرئة؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "pneumonia shot failed",
+     "my father still got pneumonia",
+     "got pneumonia after the vaccine",
+     "pneumococcal vaccine did not work",
+     "vaccinated but got a chest infection",
+     "pneumonia vaccine useless",
+     "still got pneumonia"
+    ],
+    "ar": [
+     "مطعوم الرئة ما نفع",
+     "أبوي أخذ المطعوم وصار معه التهاب رئوي",
+     "التهاب رئوي بعد المطعوم",
+     "مطعوم الالتهاب الرئوي فشل",
+     "أخذ مطعوم الرئة ومرض",
+     "التهاب رئة مع المطعوم",
+     "مطعوم الرئه ما اشتغل",
+     "نزلة صدرية بعد مطعوم الرئة",
+     "ما حماه مطعوم الرئة"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "R12",
@@ -2387,18 +3777,41 @@
     "P04",
     "P12"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "pneumococcal",
+    "safety",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Can PCV cause the disease it prevents?",
+    "ar": "هل مطعوم المكورات الرئوية يسبّب المرض نفسه؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "PCV causes pneumonia",
+     "is PCV a live vaccine",
+     "pneumococcal vaccine gives the disease",
+     "what is in PCV",
+     "conjugate vaccine",
+     "live bacteria in the vaccine",
+     "PCV infect my child",
+     "does prevnar cause infection"
+    ],
+    "ar": [
+     "مطعوم المكورات يسبب المرض",
+     "هل مطعوم الرئة حي",
+     "المطعوم المقترن",
+     "بكتيريا حية في المطعوم",
+     "مطعوم الرئة بيعدي",
+     "مطعوم المكورات الرئوية يسبب التهاب رئوي",
+     "شو فيه مطعوم المكورات",
+     "مكورات رئوية حية",
+     "المطعوم بيجيب المرض"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "R13",
@@ -2411,16 +3824,41 @@
     "J02",
     "P01"
    ],
-   "module": "",
-   "topics": [],
+   "module": "children",
+   "topics": [
+    "pneumococcal",
+    "schedule",
+    "records"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "When are the PCV doses for babies in Jordan?",
+    "ar": "متى جرعات مطعوم المكورات الرئوية للرضّع في الأردن؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "PCV schedule Jordan",
+     "pneumococcal doses for babies",
+     "two four and twelve months",
+     "US schedule differs from Jordan",
+     "infant pneumococcal schedule",
+     "born in 2025",
+     "PCV13 doses",
+     "dose given abroad",
+     "which schedule do I follow"
+    ],
+    "ar": [
+     "جدول مطعوم المكورات الرئوية",
+     "مواعيد مطعوم الرئة للأطفال",
+     "شهرين وأربعة أشهر وسنة",
+     "الجدول الأمريكي والجدول الأردني",
+     "مواليد 2025",
+     "جرعات مطعوم الرئة للرضيع",
+     "أخذ جرعة برا الأردن",
+     "مطعوم المكورات للرضع",
+     "اي جدول اتبع",
+     "جرعات مطعوم المكورات"
+    ]
    },
    "rumour": false
   },
@@ -2435,16 +3873,40 @@
     "P02",
     "P11"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "pneumococcal",
+    "older-adults",
+    "schedule"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Is the pneumonia vaccine needed every year?",
+    "ar": "هل مطعوم الرئة كل سنة؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "pneumonia shot every year",
+     "older adult pneumococcal vaccine",
+     "had a pneumonia shot before",
+     "do I need another pneumococcal dose",
+     "pneumococcal booster",
+     "elderly pneumonia vaccine",
+     "over 65 pneumonia vaccine",
+     "second pneumonia shot",
+     "pneumovax again"
+    ],
+    "ar": [
+     "مطعوم الرئة كل سنة",
+     "مطعوم الرئة لكبار السن",
+     "أخذت مطعوم الرئة قبل",
+     "هل أحتاج جرعة ثانية من مطعوم الرئة",
+     "مطعوم الالتهاب الرئوي لكبار السن",
+     "جرعة ثانية مكورات رئوية",
+     "مطعوم الرئه سنوي",
+     "ختيار ومطعوم الرئة",
+     "مطعوم الرئة مرة وحدة"
+    ]
    },
    "rumour": false
   },
@@ -2459,16 +3921,40 @@
     "P09",
     "P13"
    ],
-   "module": "",
-   "topics": [],
+   "module": "children",
+   "topics": [
+    "together",
+    "safety",
+    "side-effects"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Two shots in one visit: too much for my child?",
+    "ar": "إبرتان في زيارة واحدة: هل هذا كثير على الطفل؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "two shots overwhelm my child",
+     "two vaccines same day",
+     "too many vaccines at once",
+     "febrile seizure",
+     "fever seizure after vaccines",
+     "flu and pneumococcal together for a child",
+     "overload the immune system",
+     "child had a seizure before"
+    ],
+    "ar": [
+     "مطعومين بنفس اليوم",
+     "إبرتين مع بعض",
+     "كثير على الطفل",
+     "تشنج حراري",
+     "تشنج مع الحرارة",
+     "بيتعب مناعة الطفل",
+     "مطعومين بنفس الزيارة",
+     "ابرتين بنفس اليوم",
+     "اختلاج حراري",
+     "صار معه تشنج قبل"
+    ]
    },
    "rumour": false
   },
@@ -2482,16 +3968,44 @@
     "P02",
     "F01"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "chronic",
+    "schedule"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Vaccines with cancer treatment or steroids?",
+    "ar": "المطاعيم مع علاج السرطان أو الكورتيزون؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "chemotherapy and vaccines",
+     "cancer treatment",
+     "steroids",
+     "cortisone",
+     "splenectomy",
+     "spleen removed",
+     "weak immune system",
+     "immunosuppressed",
+     "timing around chemo",
+     "biologic medicine",
+     "radiotherapy"
+    ],
+    "ar": [
+     "علاج كيماوي",
+     "كيماوي والمطعوم",
+     "علاج السرطان",
+     "كورتيزون",
+     "استئصال الطحال",
+     "شال الطحال",
+     "مناعة ضعيفة",
+     "أدوية مثبطة للمناعة",
+     "جرعة الكيماوي",
+     "كورتزون",
+     "علاج بيولوجي",
+     "مريض سرطان ومطعوم"
+    ]
    },
    "rumour": false
   },
@@ -2506,16 +4020,50 @@
     "J07",
     "C04"
    ],
-   "module": "",
-   "topics": [],
+   "module": "access",
+   "topics": [
+    "access",
+    "family"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Afraid of needles, cost or the trip",
+    "ar": "خوف من الإبرة أو الكلفة أو المواصلات"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "where can I get the vaccine",
+     "nearest health centre",
+     "afraid of needles",
+     "terrified of needles",
+     "fear of needles",
+     "needle phobia",
+     "how much does the vaccine cost",
+     "price of the vaccine",
+     "is it free",
+     "transport to the clinic",
+     "cannot afford",
+     "scared of injections",
+     "far from the health centre",
+     "fee"
+    ],
+    "ar": [
+     "وين آخذ المطعوم",
+     "وين أقرب مركز صحي",
+     "بخاف من الإبرة",
+     "خوف من الإبر",
+     "قديش سعر المطعوم",
+     "كم سعر المطعوم",
+     "هل المطعوم مجاني",
+     "المواصلات",
+     "المركز بعيد",
+     "غالي",
+     "رهاب الإبر",
+     "بخاف من الابر",
+     "كلفة المطعوم",
+     "بكم المطعوم",
+     "ما معي مصاري"
+    ]
    },
    "rumour": false
   },
@@ -2529,16 +4077,43 @@
     "C06",
     "J08"
    ],
-   "module": "",
-   "topics": [],
-   "urgency": "routine",
+   "module": "after",
+   "topics": [
+    "danger-signs",
+    "allergy"
+   ],
+   "urgency": "emergency",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Trouble breathing or swelling after a vaccine",
+    "ar": "ضيق نفس أو تورّم بعد المطعوم"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "trouble breathing after vaccine",
+     "face swelling",
+     "tongue swelling",
+     "throat swelling",
+     "severe allergic reaction",
+     "anaphylaxis",
+     "cannot breathe",
+     "lips swollen",
+     "hives all over and wheezing",
+     "danger signs after a vaccine"
+    ],
+    "ar": [
+     "ضيق تنفس بعد المطعوم",
+     "تورم الوجه",
+     "تورم اللسان",
+     "تورم الحلق",
+     "تحسس شديد",
+     "صدمة تحسسية",
+     "مش قادر أتنفس",
+     "وجهه انتفخ",
+     "لسانه انتفخ",
+     "ضيقة نفس",
+     "علامات الخطر بعد المطعوم",
+     "انتفاخ الشفايف"
+    ]
    },
    "rumour": false
   },
@@ -2553,18 +4128,40 @@
     "P06",
     "P05"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "pneumococcal",
+    "safety",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Does PCV increase deaths?",
+    "ar": "هل مطعوم المكورات الرئوية يزيد الوفيات؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "study says PCV increases deaths",
+     "pneumococcal vaccine kills",
+     "vaccine raises mortality",
+     "published claim about deaths",
+     "died after pneumonia vaccine",
+     "PCV13 trial older adults",
+     "a paper says the vaccine causes death"
+    ],
+    "ar": [
+     "دراسة تقول المطعوم يزيد الوفيات",
+     "مطعوم الرئة بيموّت",
+     "مطعوم المكورات يسبب الوفاة",
+     "وفيات بعد مطعوم الرئة",
+     "المطعوم بيقتل",
+     "دراسة عن وفيات المطعوم",
+     "مات بعد مطعوم الرئة",
+     "المطعوم الثلاثي عشر",
+     "منشور عن وفيات مطعوم المكورات"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "R20",
@@ -2576,16 +4173,40 @@
     "J09",
     "C06"
    ],
-   "module": "",
-   "topics": [],
+   "module": "after",
+   "topics": [
+    "reporting",
+    "side-effects"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "How do I report a side effect?",
+    "ar": "كيف أبلّغ عن عرض جانبي بعد المطعوم؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "report a side effect",
+     "report a reaction",
+     "should I report what happened",
+     "who do I tell about a reaction",
+     "adverse event report",
+     "JFDA reporting",
+     "complaint about a vaccine",
+     "pharmacovigilance",
+     "where to report"
+    ],
+    "ar": [
+     "التبليغ عن عرض جانبي",
+     "أبلغ عن أعراض المطعوم",
+     "وين أبلغ",
+     "المؤسسة العامة للغذاء والدواء",
+     "بلاغ عن مطعوم",
+     "شكوى على مطعوم",
+     "الغذاء والدواء",
+     "اشتكي من اعراض المطعوم",
+     "لمين أحكي عن اللي صار",
+     "تبليغ عن اثار جانبيه"
+    ]
    },
    "rumour": false
   },
@@ -2600,16 +4221,43 @@
     "J07",
     "C07"
    ],
-   "module": "",
-   "topics": [],
+   "module": "access",
+   "topics": [
+    "records",
+    "catch-up",
+    "access"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Lost card or missed appointment",
+    "ar": "ضاعت البطاقة أو فات الموعد"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "lost vaccination card",
+     "forgot the appointment",
+     "missed appointment",
+     "newly arrived family",
+     "no vaccine record",
+     "catch-up plan",
+     "lost the record",
+     "we are new in Jordan",
+     "refugee family vaccines",
+     "misplaced the card"
+    ],
+    "ar": [
+     "ضاعت بطاقة المطاعيم",
+     "نسيت الموعد",
+     "فات الموعد",
+     "وصلنا جديد على الأردن",
+     "ما معي سجل مطاعيم",
+     "دفتر المطاعيم ضاع",
+     "ضيعت الكرت",
+     "كرت المطاعيم ضايع",
+     "استدراك الجرعات",
+     "راح علينا الموعد",
+     "ضاع دفتر التطعيم"
+    ]
    },
    "rumour": false
   },
@@ -2623,16 +4271,39 @@
     "F10",
     "P04"
    ],
-   "module": "",
-   "topics": [],
-   "urgency": "routine",
+   "module": "after",
+   "topics": [
+    "danger-signs",
+    "pneumococcal"
+   ],
+   "urgency": "emergency",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Chest pain now: will a vaccine help today?",
+    "ar": "ألم في الصدر الآن: هل يفيد المطعوم اليوم؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "chest pain",
+     "my father has chest pain",
+     "will a shot help today",
+     "difficulty breathing now",
+     "vaccine treats pneumonia",
+     "sick now can a vaccine cure it",
+     "has pneumonia now",
+     "pain in the chest and cough"
+    ],
+    "ar": [
+     "ألم في الصدر",
+     "وجع صدر",
+     "أبوي صدره بوجعه",
+     "هل المطعوم يعالج الالتهاب الرئوي",
+     "مريض هلأ هل المطعوم بفيده",
+     "صعوبة تنفس الآن",
+     "عنده التهاب رئوي هلق",
+     "وجع بالصدر",
+     "صدره بيوجعه",
+     "الم صدر"
+    ]
    },
    "rumour": false
   },
@@ -2647,16 +4318,43 @@
     "F01",
     "F03"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "flu",
+    "schedule",
+    "catch-up"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Can I be vaccinated with a cold?",
+    "ar": "هل ينفع أخذ المطعوم مع الزكام؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "vaccinate with a cold",
+     "mild cold",
+     "runny nose",
+     "taking antibiotics can I get the vaccine",
+     "on antibiotics",
+     "missed my flu appointment",
+     "sick on vaccine day",
+     "cough and vaccine",
+     "antiviral recently",
+     "postpone the vaccine"
+    ],
+    "ar": [
+     "مطعوم مع الرشح",
+     "زكام خفيف",
+     "مرشّح وبدي آخذ المطعوم",
+     "باخذ مضاد حيوي هل آخذ المطعوم",
+     "فاتني موعد مطعوم الإنفلونزا",
+     "مريض يوم المطعوم",
+     "سعلة ورشح",
+     "رشح",
+     "ازكام",
+     "أأجل المطعوم",
+     "عندي رشح"
+    ]
    },
    "rumour": false
   },
@@ -2670,16 +4368,40 @@
     "M08",
     "J06"
    ],
-   "module": "",
-   "topics": [],
+   "module": "access",
+   "topics": [
+    "faith",
+    "ingredients"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Fasting and religious questions",
+    "ar": "الصيام والحكم الشرعي للمطعوم"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "fasting",
+     "Ramadan",
+     "does the vaccine break the fast",
+     "religious ruling",
+     "fatwa",
+     "religious concerns",
+     "vaccine while fasting",
+     "is it permitted in my religion"
+    ],
+    "ar": [
+     "الصيام",
+     "رمضان",
+     "هل المطعوم يفطّر",
+     "الإبرة بتفطر",
+     "حكم شرعي",
+     "فتوى",
+     "صايم وبدي آخذ المطعوم",
+     "الحكم الديني",
+     "المطعوم بيفطر",
+     "صيام",
+     "حرام ولا حلال"
+    ]
    },
    "rumour": false
   },
@@ -2694,18 +4416,40 @@
     "F04",
     "F02"
    ],
-   "module": "",
-   "topics": [],
+   "module": "after",
+   "topics": [
+    "side-effects",
+    "effectiveness",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "No side effects: did the vaccine work?",
+    "ar": "ما ظهرت أعراض بعد المطعوم، هل اشتغل؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "no side effects did it work",
+     "I feel well after the shot",
+     "no reaction so did the vaccine work",
+     "no sore arm",
+     "no fever after vaccine means no protection",
+     "felt nothing after the jab",
+     "does no reaction mean it failed"
+    ],
+    "ar": [
+     "ما حسيت بشي بعد المطعوم",
+     "ما صار معي أعراض",
+     "المطعوم اشتغل ولا لا",
+     "ما طلعت حرارة بعد المطعوم",
+     "بدون أعراض جانبية",
+     "ما وجعتني ايدي",
+     "ما تعبت بعد المطعوم",
+     "هل نجح المطعوم",
+     "لا اعراض بعد اللقاح"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "R26",
@@ -2718,16 +4462,37 @@
     "P03",
     "P08"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "flu",
+    "pneumococcal",
+    "together"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Is a flu shot enough without the pneumococcal one?",
+    "ar": "هل يكفي مطعوم الإنفلونزا عن مطعوم الرئة؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "flu shot enough",
+     "flu and pneumococcal difference",
+     "both flu and pneumonia vaccines",
+     "flu and PCV same visit",
+     "do I need both vaccines",
+     "difference between flu and pneumonia vaccine",
+     "flu jab and pneumonia jab together"
+    ],
+    "ar": [
+     "مطعوم الإنفلونزا بكفي",
+     "الفرق بين مطعوم الإنفلونزا ومطعوم الرئة",
+     "آخذ المطعومين مع بعض",
+     "الإنفلونزا والمكورات الرئوية بنفس الزيارة",
+     "هل أحتاج المطعومين",
+     "مطعوم الانفلونزا ومطعوم الرئه",
+     "واحد بيغني عن الثاني",
+     "الانفلونزا والرئة سوا"
+    ]
    },
    "rumour": false
   },
@@ -2742,16 +4507,39 @@
     "F16",
     "J03"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "flu",
+    "schedule"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Winter has started: is it too late for the flu vaccine?",
+    "ar": "بدأ الشتاء: هل فات وقت مطعوم الإنفلونزا؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "too late for flu shot",
+     "winter already started",
+     "best time for flu vaccine",
+     "when to get the flu shot",
+     "how long until it works",
+     "two weeks to protect",
+     "late in the season",
+     "is it still worth it in January"
+    ],
+    "ar": [
+     "فات وقت المطعوم",
+     "بدأ الشتاء",
+     "أفضل وقت لمطعوم الإنفلونزا",
+     "متى آخذ مطعوم الإنفلونزا",
+     "بعد قديش بيشتغل المطعوم",
+     "أسبوعين للحماية",
+     "تأخرت على مطعوم الإنفلونزا",
+     "الشتا بلش",
+     "ايمتى مطعوم الانفلونزا",
+     "هل بعده بيفيد"
+    ]
    },
    "rumour": false
   },
@@ -2765,16 +4553,39 @@
     "P02",
     "J06"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "pneumococcal",
+    "chronic",
+    "older-adults"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Diabetes and the pneumococcal vaccine",
+    "ar": "السكري ومطعوم الرئة"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "diabetes pneumococcal vaccine",
+     "my mother has diabetes",
+     "diabetic pneumonia shot",
+     "chronic disease pneumonia vaccine",
+     "sugar patient vaccine",
+     "diabetic and vaccines",
+     "heart disease pneumonia vaccine"
+    ],
+    "ar": [
+     "أمي عندها سكري",
+     "مريض سكري ومطعوم الرئة",
+     "السكري والمطعوم",
+     "مرض مزمن ومطعوم الرئة",
+     "سكر",
+     "مطعوم الرئة لمرضى السكري",
+     "معها سكري",
+     "السكري ومطعوم الالتهاب الرئوي",
+     "مريضة سكري",
+     "عندها سكر"
+    ]
    },
    "rumour": false
   },
@@ -2788,16 +4599,43 @@
     "C10",
     "C07"
    ],
-   "module": "",
-   "topics": [],
+   "module": "after",
+   "topics": [
+    "chronic",
+    "safety"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Blood thinners: should I stop them for the shot?",
+    "ar": "مميّع الدم: هل أوقفه قبل المطعوم؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "blood thinner",
+     "anticoagulant",
+     "warfarin",
+     "aspirin and vaccine",
+     "bleeding disorder",
+     "bruising after injection",
+     "stop my medicine before the vaccine",
+     "hemophilia",
+     "clopidogrel",
+     "on blood thinning tablets"
+    ],
+    "ar": [
+     "مميع الدم",
+     "مميعات",
+     "وارفارين",
+     "أسبرين والمطعوم",
+     "اضطراب نزفي",
+     "سيولة الدم",
+     "أوقف الدوا قبل المطعوم",
+     "هيموفيليا",
+     "كدمة بعد الإبرة",
+     "دوا السيولة",
+     "مسيل الدم",
+     "بوخذ مميع"
+    ]
    },
    "rumour": false
   },
@@ -2812,18 +4650,44 @@
     "F09",
     "F16"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "flu",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Can home remedies replace the vaccine?",
+    "ar": "هل تغني العلاجات المنزلية عن المطعوم؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "home remedy",
+     "herbs instead of vaccine",
+     "honey and lemon",
+     "vitamin C instead",
+     "natural immunity food",
+     "garlic and ginger",
+     "good food protects better",
+     "natural alternatives to the vaccine",
+     "boost immunity naturally"
+    ],
+    "ar": [
+     "علاج منزلي",
+     "أعشاب بدل المطعوم",
+     "عسل وليمون",
+     "فيتامين سي",
+     "الثوم والزنجبيل",
+     "الأكل الصحي بيكفي",
+     "وصفات طبيعية",
+     "تقوية المناعة طبيعيا",
+     "اعشاب",
+     "زنجبيل",
+     "بدائل طبيعية للمطعوم",
+     "يانسون وزهورات"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "A01",
@@ -2836,16 +4700,41 @@
     "W07",
     "M09"
    ],
-   "module": "",
-   "topics": [],
+   "module": "cancer",
+   "topics": [
+    "hpv",
+    "schedule",
+    "family"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Why offer the HPV vaccine to a young girl?",
+    "ar": "ليش يُعطى مطعوم الورم الحليمي للبنات في سنّ صغيرة؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "HPV vaccine for my daughter",
+     "why so young",
+     "HPV vaccine age",
+     "she is only a child",
+     "cervical cancer vaccine for girls",
+     "HPV before adulthood",
+     "gardasil for my daughter",
+     "papilloma vaccine teenagers",
+     "what is the HPV vaccine"
+    ],
+    "ar": [
+     "مطعوم الورم الحليمي لبنتي",
+     "ليش بهالعمر الصغير",
+     "عمر مطعوم الورم الحليمي",
+     "بنتي صغيرة",
+     "مطعوم سرطان عنق الرحم للبنات",
+     "مطعوم اتش بي في",
+     "فيروس الورم الحليمي البشري",
+     "مطعوم عنق الرحم",
+     "الورم الحليمي للمراهقات",
+     "شو هو مطعوم الورم الحليمي"
+    ]
    },
    "rumour": false
   },
@@ -2860,18 +4749,40 @@
     "M07",
     "W06"
    ],
-   "module": "",
-   "topics": [],
+   "module": "cancer",
+   "topics": [
+    "hpv",
+    "safety",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Does the HPV vaccine cause infertility?",
+    "ar": "هل مطعوم الورم الحليمي يسبّب العقم؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "HPV infertility",
+     "HPV vaccine fertility",
+     "cannot have children after HPV vaccine",
+     "sterility",
+     "ovarian failure",
+     "HPV vaccine makes girls infertile",
+     "affects having babies later"
+    ],
+    "ar": [
+     "مطعوم الورم الحليمي والعقم",
+     "المطعوم بيسبب عقم",
+     "الخصوبة ومطعوم الورم الحليمي",
+     "ما بتخلف بعد المطعوم",
+     "عقم البنات",
+     "مطعوم عنق الرحم يسبب العقم",
+     "بيأثر على الإنجاب",
+     "قالوا بيعقّم البنات",
+     "العقم"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "A03",
@@ -2884,16 +4795,38 @@
     "W07",
     "W18"
    ],
-   "module": "",
-   "topics": [],
+   "module": "cancer",
+   "topics": [
+    "hpv",
+    "screening"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Do I still need cervical screening after the HPV vaccine?",
+    "ar": "هل أحتاج فحص عنق الرحم بعد مطعوم الورم الحليمي؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "cervical screening after HPV vaccine",
+     "pap smear",
+     "smear test",
+     "does HPV vaccine treat infection",
+     "abnormal pap result",
+     "already have HPV",
+     "screening still needed",
+     "HPV test positive vaccine"
+    ],
+    "ar": [
+     "فحص عنق الرحم بعد المطعوم",
+     "مسحة عنق الرحم",
+     "هل المطعوم يعالج الفيروس",
+     "نتيجة مسحة غير طبيعية",
+     "عندي فيروس الورم الحليمي",
+     "الفحص المبكر لعنق الرحم",
+     "مسحه",
+     "بعالج العدوى الموجودة",
+     "لطاخة عنق الرحم"
+    ]
    },
    "rumour": false
   },
@@ -2907,16 +4840,34 @@
     "W01",
     "W07"
    ],
-   "module": "",
-   "topics": [],
+   "module": "cancer",
+   "topics": [
+    "hpv",
+    "pregnancy",
+    "schedule"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Pregnant midway through the HPV doses",
+    "ar": "حملت قبل ما أكمل جرعات مطعوم الورم الحليمي"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "pregnant during HPV series",
+     "HPV dose before I knew I was pregnant",
+     "positive pregnancy test HPV vaccine",
+     "HPV vaccine in pregnancy",
+     "finish HPV doses after pregnancy",
+     "got HPV shot while pregnant"
+    ],
+    "ar": [
+     "حامل وأخذت مطعوم الورم الحليمي",
+     "أخذت جرعة الورم الحليمي قبل ما أعرف إني حامل",
+     "فحص الحمل إيجابي ومطعوم الورم الحليمي",
+     "أكمل جرعات الورم الحليمي بعد الحمل",
+     "مطعوم الورم الحليمي للحامل",
+     "طلعت حامل بنص الجرعات"
+    ]
    },
    "rumour": false
   },
@@ -2930,16 +4881,41 @@
     "W01",
     "W10"
    ],
-   "module": "",
-   "topics": [],
+   "module": "pregnancy",
+   "topics": [
+    "measles",
+    "pregnancy",
+    "schedule"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Planning a pregnancy: rubella immunity",
+    "ar": "قبل الحمل: مناعة الحصبة الألمانية"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "trying to conceive",
+     "rubella immunity",
+     "MMR before pregnancy",
+     "planning pregnancy vaccines",
+     "how long to wait after MMR",
+     "28 days",
+     "german measles before pregnancy",
+     "preconception vaccines",
+     "want to get pregnant"
+    ],
+    "ar": [
+     "بخطط للحمل",
+     "مناعة الحصبة الألمانية",
+     "المطعوم الثلاثي قبل الحمل",
+     "مطاعيم قبل الحمل",
+     "كم أستنى بعد المطعوم الثلاثي",
+     "28 يوم",
+     "بدي أحمل",
+     "فحص الحصبة الألمانية",
+     "الحصبه الالمانيه قبل الحمل",
+     "تحضير للحمل"
+    ]
    },
    "rumour": false
   },
@@ -2952,16 +4928,37 @@
    "sources": [
     "W01"
    ],
-   "module": "",
-   "topics": [],
+   "module": "pregnancy",
+   "topics": [
+    "measles",
+    "pregnancy",
+    "safety"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Had a live vaccine, then found out I am pregnant",
+    "ar": "أخذت مطعومًا حيًّا ثم عرفت أني حامل"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "live vaccine while pregnant",
+     "MMR by mistake in pregnancy",
+     "chickenpox vaccine pregnant",
+     "vaccinated then found out pregnant",
+     "should I end the pregnancy",
+     "varicella vaccine pregnancy accident",
+     "got MMR and I am pregnant"
+    ],
+    "ar": [
+     "مطعوم حي وأنا حامل",
+     "أخذت المطعوم الثلاثي بالغلط وأنا حامل",
+     "مطعوم جدري الماء والحمل",
+     "أخذت مطعوم وطلعت حامل",
+     "هل أنزل الجنين",
+     "إنهاء الحمل بسبب مطعوم",
+     "اخذت مطعوم الحصبه وانا حامل",
+     "مطعوم حي والحمل"
+    ]
    },
    "rumour": false
   },
@@ -2976,16 +4973,42 @@
     "W02",
     "W14"
    ],
-   "module": "",
-   "topics": [],
+   "module": "pregnancy",
+   "topics": [
+    "pertussis",
+    "pregnancy",
+    "newborn"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Tetanus or whooping cough vaccine in pregnancy?",
+    "ar": "مطعوم الكزاز والسعال الديكي في الحمل"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "tetanus shot in pregnancy",
+     "Tdap",
+     "Td",
+     "whooping cough vaccine pregnant",
+     "pertussis",
+     "tetanus last pregnancy",
+     "is my new baby protected",
+     "tetanus toxoid",
+     "tdap every pregnancy"
+    ],
+    "ar": [
+     "مطعوم الكزاز للحامل",
+     "السعال الديكي",
+     "مطعوم التيتانوس",
+     "أخذت الكزاز بالحمل الماضي",
+     "هل طفلي الجديد محمي",
+     "المطعوم الثنائي",
+     "الشاهوق",
+     "ابرة الكزاز للحامل",
+     "كزاز",
+     "تيتانوس",
+     "السعال الديكي للحامل"
+    ]
    },
    "rumour": false
   },
@@ -2999,16 +5022,39 @@
     "W03",
     "W04"
    ],
-   "module": "",
-   "topics": [],
+   "module": "pregnancy",
+   "topics": [
+    "rsv",
+    "pregnancy",
+    "schedule"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "RSV vaccine in pregnancy: when?",
+    "ar": "متى يُعطى مطعوم الفيروس المخلوي للحامل؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "RSV vaccine pregnancy",
+     "maternal RSV",
+     "which week for RSV vaccine",
+     "RSV shot third trimester",
+     "respiratory syncytial virus pregnant",
+     "RSV timing",
+     "bronchiolitis vaccine for pregnant women",
+     "abrysvo"
+    ],
+    "ar": [
+     "مطعوم الفيروس المخلوي للحامل",
+     "مطعوم ار اس في",
+     "الفيروس المخلوي التنفسي",
+     "بأي أسبوع مطعوم المخلوي",
+     "مطعوم المخلوي بالثلث الأخير",
+     "التهاب القصيبات",
+     "المخلوي",
+     "ار اس في للحامل",
+     "الفيروس التنفسي المخلوي"
+    ]
    },
    "rumour": false
   },
@@ -3022,16 +5068,37 @@
     "W05",
     "C14"
    ],
-   "module": "",
-   "topics": [],
+   "module": "pregnancy",
+   "topics": [
+    "rsv",
+    "newborn"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Baby born soon after my RSV vaccine",
+    "ar": "وُلد الطفل بعد مطعوم الفيروس المخلوي بأيام"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "baby born a week after RSV vaccine",
+     "born less than 14 days after",
+     "RSV antibody for baby",
+     "nirsevimab",
+     "long-acting antibody",
+     "infant RSV protection",
+     "delivered early after RSV shot",
+     "beyfortus"
+    ],
+    "ar": [
+     "ولدت بعد أسبوع من مطعوم المخلوي",
+     "أقل من 14 يوم",
+     "جسم مضاد للرضيع",
+     "أجسام مضادة طويلة المفعول",
+     "حماية الرضيع من المخلوي",
+     "ولدت بعد المطعوم بأيام",
+     "ابرة المخلوي للمولود",
+     "نيرسيفيماب"
+    ]
    },
    "rumour": false
   },
@@ -3046,16 +5113,38 @@
     "W08",
     "W02"
    ],
-   "module": "",
-   "topics": [],
+   "module": "pregnancy",
+   "topics": [
+    "covid",
+    "pregnancy",
+    "breastfeeding"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "COVID-19 vaccine in pregnancy or breastfeeding",
+    "ar": "مطعوم كورونا للحامل والمرضع"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "covid vaccine pregnant",
+     "coronavirus vaccine breastfeeding",
+     "covid-19 pregnancy",
+     "covid shot and fertility",
+     "corona vaccine while nursing",
+     "covid booster pregnant",
+     "covid vaccine safe for the baby"
+    ],
+    "ar": [
+     "مطعوم كورونا للحامل",
+     "كوفيد والحمل",
+     "مطعوم كوفيد للمرضع",
+     "كورونا والخصوبة",
+     "لقاح كورونا والرضاعة",
+     "كوفيد 19",
+     "كورونا",
+     "مطعوم الكورونا وانا حامل",
+     "جرعة كورونا للحامل"
+    ]
    },
    "rumour": false
   },
@@ -3069,16 +5158,42 @@
     "C15",
     "C11"
    ],
-   "module": "",
-   "topics": [],
-   "urgency": "routine",
+   "module": "pregnancy",
+   "topics": [
+    "hepatitis-b",
+    "newborn",
+    "danger-signs"
+   ],
+   "urgency": "urgent",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Mother has hepatitis B: what does the newborn need?",
+    "ar": "الأم مصابة بالتهاب الكبد ب: ماذا يحتاج المولود؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "I have hepatitis B and my baby was just born",
+     "hepatitis B positive mother",
+     "HBsAg positive",
+     "newborn hepatitis B vaccine",
+     "immune globulin",
+     "HBIG",
+     "within 12 hours",
+     "hep B carrier mother",
+     "birth dose"
+    ],
+    "ar": [
+     "عندي التهاب الكبد ب وولدت",
+     "الأم حاملة لفيروس الكبد ب",
+     "المستضد السطحي إيجابي",
+     "مطعوم الكبد ب للمولود",
+     "الغلوبولين المناعي",
+     "خلال 12 ساعة",
+     "الكبد الوبائي ب",
+     "فيروس ب",
+     "جرعة الولادة",
+     "معي الكبد البائي",
+     "ابرة الكبد للمولود"
+    ]
    },
    "rumour": false
   },
@@ -3092,16 +5207,37 @@
     "C08",
     "C11"
    ],
-   "module": "",
-   "topics": [],
-   "urgency": "routine",
+   "module": "pregnancy",
+   "topics": [
+    "hepatitis-b",
+    "newborn",
+    "danger-signs"
+   ],
+   "urgency": "urgent",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Hepatitis B test result unknown at birth",
+    "ar": "نتيجة فحص الكبد ب غير معروفة عند الولادة"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "do not know my hepatitis B result",
+     "hepatitis B test unknown",
+     "not tested for hepatitis B",
+     "birth weight under 2000 grams",
+     "result not back yet",
+     "never had the hep B test",
+     "low birth weight hepatitis B"
+    ],
+    "ar": [
+     "ما بعرف نتيجة فحص الكبد ب",
+     "ما عملت فحص الكبد ب",
+     "النتيجة مجهولة",
+     "وزن المولود أقل من كيلوين",
+     "ما طلعت نتيجة الفحص",
+     "فحص الكبد ما انعمل",
+     "نتيجة فحص الكبد مش معروفة",
+     "وزنه قليل والكبد ب"
+    ]
    },
    "rumour": false
   },
@@ -3115,18 +5251,40 @@
     "M06",
     "M05"
    ],
-   "module": "",
-   "topics": [],
+   "module": "children",
+   "topics": [
+    "measles",
+    "safety",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Does the MMR vaccine cause autism?",
+    "ar": "هل المطعوم الثلاثي يسبّب التوحّد؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "MMR autism",
+     "vaccines cause autism",
+     "autistic after vaccine",
+     "measles vaccine autism",
+     "speech delay after vaccine",
+     "stopped talking after MMR",
+     "autism link"
+    ],
+    "ar": [
+     "المطعوم الثلاثي والتوحد",
+     "المطاعيم بتسبب توحد",
+     "توحد بعد المطعوم",
+     "مطعوم الحصبة والتوحد",
+     "تأخر النطق بعد المطعوم",
+     "بطل يحكي بعد المطعوم",
+     "التوحد",
+     "طيف التوحد",
+     "مطعوم السنة بيسبب توحد"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "A14",
@@ -3138,18 +5296,43 @@
     "L05",
     "M05"
    ],
-   "module": "",
-   "topics": [],
+   "module": "children",
+   "topics": [
+    "measles",
+    "safety",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Was the measles vaccine used in Jordan experimental?",
+    "ar": "هل كان مطعوم الحصبة في الأردن تجريبيًا؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "measles vaccine experimental",
+     "video about the Jordan campaign",
+     "Indian measles vaccine",
+     "2023 measles rubella campaign",
+     "MR vaccine prequalified",
+     "unapproved vaccine in Jordan",
+     "who made the measles vaccine",
+     "campaign vaccine not tested"
+    ],
+    "ar": [
+     "مطعوم الحصبة تجريبي",
+     "فيديو عن مطعوم الحصبة",
+     "المطعوم الهندي",
+     "حملة الحصبة 2023",
+     "مطعوم الحصبة والحصبة الألمانية",
+     "مطعوم غير معتمد",
+     "مطعوم الحملة",
+     "الحصبه الهندي",
+     "مين صنع مطعوم الحصبة",
+     "مطعوم ام ار",
+     "غير مجرب"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "A15",
@@ -3162,18 +5345,41 @@
     "C09",
     "C18"
    ],
-   "module": "",
-   "topics": [],
+   "module": "children",
+   "topics": [
+    "measles",
+    "rumour",
+    "effectiveness"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Is catching measles better than the vaccine?",
+    "ar": "هل الإصابة بالحصبة أفضل من المطعوم؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "natural immunity measles",
+     "better to catch measles",
+     "natural protection",
+     "measles party",
+     "let the child get measles",
+     "is measles dangerous",
+     "natural infection stronger",
+     "measles complications"
+    ],
+    "ar": [
+     "المناعة الطبيعية",
+     "خليه ينصاب بالحصبة أحسن",
+     "الحصبة بتقوي المناعة",
+     "مناعة طبيعية أقوى",
+     "هل الحصبة خطيرة",
+     "مضاعفات الحصبة",
+     "العدوى الطبيعية",
+     "الحصبه احسن من المطعوم",
+     "ينصاب ويتمنّع"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "A16",
@@ -3185,16 +5391,42 @@
     "C13",
     "J04"
    ],
-   "module": "",
-   "topics": [],
+   "module": "children",
+   "topics": [
+    "together",
+    "records"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Several vaccines in one day or one combined injection",
+    "ar": "عدة مطاعيم في يوم واحد أو إبرة مركّبة"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "combination vaccine",
+     "combined injection",
+     "several vaccines same day",
+     "multiple vaccines",
+     "five in one",
+     "six in one",
+     "hexavalent",
+     "pentavalent",
+     "many shots one visit",
+     "what is in the combined shot"
+    ],
+    "ar": [
+     "إبرة مركبة",
+     "المطعوم الخماسي",
+     "المطعوم السداسي",
+     "عدة مطاعيم بنفس اليوم",
+     "أكثر من مطعوم",
+     "خماسي",
+     "سداسي",
+     "ابره مركبه",
+     "شو في بالإبرة المركبة",
+     "مطاعيم كثيرة بيوم واحد",
+     "المطعوم الرباعي"
+    ]
    },
    "rumour": false
   },
@@ -3209,18 +5441,39 @@
     "C10",
     "F07"
    ],
-   "module": "",
-   "topics": [],
+   "module": "children",
+   "topics": [
+    "breastfeeding",
+    "rumour",
+    "newborn"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "My baby is breastfed. Can we skip vaccines?",
+    "ar": "طفلي يرضع رضاعة طبيعية، هل يستغني عن المطاعيم؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "breastfed baby skip vaccines",
+     "breast milk is enough",
+     "breastfeeding instead of vaccines",
+     "mother's milk protects",
+     "does breastfeeding replace vaccines",
+     "exclusively breastfed no need for vaccines",
+     "antibodies in breast milk"
+    ],
+    "ar": [
+     "الرضاعة الطبيعية بتكفي",
+     "حليب الأم بدل المطاعيم",
+     "برضع طبيعي وما بحتاج مطاعيم",
+     "حليبي بحميه",
+     "الرضاعة بتغني عن المطعوم",
+     "رضاعه طبيعيه والمطاعيم",
+     "مناعة حليب الأم",
+     "طفلي برضع مني"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "A18",
@@ -3232,16 +5485,40 @@
     "C03",
     "P09"
    ],
-   "module": "",
-   "topics": [],
-   "urgency": "routine",
+   "module": "after",
+   "topics": [
+    "rotavirus",
+    "danger-signs"
+   ],
+   "urgency": "emergency",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "After rotavirus drops: crying and belly pain",
+    "ar": "بعد نقط الروتا: بكاء شديد وألم بطن"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "after rotavirus drops crying",
+     "drawing up the legs",
+     "pulling legs up",
+     "blood in stool",
+     "intussusception",
+     "repeated vomiting after rotavirus",
+     "severe belly pain baby",
+     "bowel blockage",
+     "screaming after the oral drops"
+    ],
+    "ar": [
+     "بعد نقط الروتا ببكي",
+     "بضم رجليه لبطنه",
+     "دم في البراز",
+     "انغلاف الأمعاء",
+     "استفراغ متكرر بعد الروتا",
+     "مغص شديد بعد النقط",
+     "دم مع الخروج",
+     "بيصرخ وبيشد رجليه",
+     "تداخل الامعاء",
+     "وجع بطن بعد مطعوم الروتا"
+    ]
    },
    "rumour": false
   },
@@ -3255,16 +5532,40 @@
     "C05",
     "C04"
    ],
-   "module": "",
-   "topics": [],
-   "urgency": "routine",
+   "module": "after",
+   "topics": [
+    "side-effects",
+    "danger-signs",
+    "newborn"
+   ],
+   "urgency": "urgent",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Fever in a baby younger than 3 months",
+    "ar": "حرارة عند رضيع عمره أقل من 3 أشهر"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "fever in a two month old",
+     "baby under three months temperature 38",
+     "fever after two month vaccines",
+     "newborn fever",
+     "infant fever after vaccination",
+     "hard to wake",
+     "baby looks blue",
+     "temperature 38 baby"
+    ],
+    "ar": [
+     "حرارة رضيع عمره شهرين",
+     "سخونة بعد مطعوم الشهرين",
+     "حرارته 38",
+     "رضيع أقل من ثلاثة أشهر سخن",
+     "حرارة مولود",
+     "صعب يصحى",
+     "لونه أزرق",
+     "سخونه بعد المطعوم عمره شهر",
+     "ابني سخن بعد مطعوم الشهرين",
+     "حمى رضيع"
+    ]
    },
    "rumour": false
   },
@@ -3278,16 +5579,45 @@
     "C04",
     "P09"
    ],
-   "module": "",
-   "topics": [],
+   "module": "after",
+   "topics": [
+    "side-effects"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Soreness or mild fever after a vaccine: what helps?",
+    "ar": "ألم خفيف أو حرارة بعد المطعوم: ماذا أفعل؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "what are the side effects of the vaccine",
+     "side effects after vaccination",
+     "sore arm after vaccine",
+     "mild fever after vaccination",
+     "what to do after the shot",
+     "pain at the injection site",
+     "fussy after vaccines",
+     "paracetamol after vaccine",
+     "swelling where the needle went",
+     "comfort my child after vaccination",
+     "redness at injection site"
+    ],
+    "ar": [
+     "شو أعراض المطعوم",
+     "الأعراض الجانبية للمطعوم",
+     "أعراض بعد المطعوم",
+     "وجع مكان الإبرة",
+     "حرارة خفيفة بعد المطعوم",
+     "شو أعمل بعد المطعوم",
+     "تورم مكان المطعوم",
+     "خافض حرارة بعد المطعوم",
+     "طفلي متضايق بعد المطعوم",
+     "احمرار مكان الإبرة",
+     "كمادات",
+     "سخونة خفيفة",
+     "رجله بتوجعه من الابره",
+     "اعراض جانبيه خفيفه"
+    ]
    },
    "rumour": false
   },
@@ -3303,16 +5633,41 @@
     "J06",
     "J07"
    ],
-   "module": "",
-   "topics": [],
+   "module": "access",
+   "topics": [
+    "catch-up",
+    "records",
+    "rotavirus"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "We moved and my child missed a dose",
+    "ar": "انتقلنا وفاتت طفلي جرعة"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "missed a dose while moving",
+     "moved from another country",
+     "catch up missed vaccines",
+     "delayed dose",
+     "record from previous country",
+     "late for a vaccine",
+     "is it too late to catch up",
+     "restart the series",
+     "dose overdue"
+    ],
+    "ar": [
+     "فاتت جرعة",
+     "انتقلنا من بلد ثاني",
+     "تأخرنا على المطعوم",
+     "جرعة متأخرة",
+     "سجل من البلد السابق",
+     "استكمال المطاعيم",
+     "تأخر مطعوم ابني",
+     "هل نعيد المطاعيم من الأول",
+     "جرعه فايته",
+     "رجعنا من السفر وفاتته جرعة"
+    ]
    },
    "rumour": false
   },
@@ -3326,16 +5681,41 @@
     "W13",
     "W15"
    ],
-   "module": "",
-   "topics": [],
+   "module": "winter",
+   "topics": [
+    "shingles",
+    "rsv",
+    "older-adults"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Shingles and RSV vaccines for older adults",
+    "ar": "مطعوم الحزام الناري والفيروس المخلوي لكبار السن"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "shingles vaccine",
+     "zoster",
+     "RSV vaccine for older adults",
+     "grandmother vaccines",
+     "vaccines after 50",
+     "herpes zoster",
+     "vaccines for seniors",
+     "age 75 RSV",
+     "shingrix"
+    ],
+    "ar": [
+     "مطعوم الحزام الناري",
+     "الحزام الناري",
+     "مطعوم المخلوي لكبار السن",
+     "مطاعيم الجدة",
+     "مطاعيم بعد الخمسين",
+     "زنار النار",
+     "مطاعيم كبار السن",
+     "ستي شو تاخذ مطاعيم",
+     "الهربس النطاقي",
+     "العصبي"
+    ]
    },
    "rumour": false
   },
@@ -3350,16 +5730,38 @@
     "L06",
     "D01"
    ],
-   "module": "",
-   "topics": [],
+   "module": "cancer",
+   "topics": [
+    "hpv",
+    "family"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "My family disagrees about the HPV vaccine",
+    "ar": "أهلي مختلفون على مطعوم الورم الحليمي"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "family disagreement HPV",
+     "husband refuses HPV vaccine",
+     "my parents say no",
+     "convince my family",
+     "talk privately about HPV",
+     "a source to share with my family",
+     "embarrassed to ask about HPV",
+     "relatives against the vaccine"
+    ],
+    "ar": [
+     "أهلي مش موافقين على المطعوم",
+     "زوجي رافض مطعوم الورم الحليمي",
+     "كيف أقنع أهلي",
+     "خلاف في العيلة",
+     "بدي مصدر أشاركه مع أهلي",
+     "مستحية أسأل عن الورم الحليمي",
+     "حماتي ضد المطعوم",
+     "العيله مش متفقه",
+     "ابوها رافض"
+    ]
    },
    "rumour": false
   },
@@ -3373,16 +5775,37 @@
     "C10",
     "W01"
    ],
-   "module": "",
-   "topics": [],
+   "module": "pregnancy",
+   "topics": [
+    "breastfeeding",
+    "measles",
+    "schedule"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Vaccines after giving birth while breastfeeding",
+    "ar": "مطاعيم الأم بعد الولادة مع الرضاعة"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "vaccinate after giving birth",
+     "vaccines while nursing",
+     "MMR after delivery",
+     "postpartum vaccines",
+     "breastfeeding and vaccines for the mother",
+     "travel vaccine breastfeeding",
+     "is it safe to get vaccinated while breastfeeding"
+    ],
+    "ar": [
+     "مطاعيم بعد الولادة",
+     "مطعوم وأنا برضّع",
+     "المطعوم الثلاثي بعد الولادة",
+     "النفاس والمطاعيم",
+     "هل المطعوم بيأثر على الحليب",
+     "مطاعيم السفر للمرضع",
+     "مرضعة وبدي آخذ مطعوم",
+     "تطعيم الام المرضع"
+    ]
    },
    "rumour": false
   },
@@ -3397,18 +5820,40 @@
     "W04",
     "W03"
    ],
-   "module": "",
-   "topics": [],
+   "module": "pregnancy",
+   "topics": [
+    "rsv",
+    "pregnancy",
+    "rumour",
+    "safety"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Does a vaccine cause preterm birth?",
+    "ar": "هل المطعوم يسبّب ولادة مبكّرة؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "vaccine causes preterm birth",
+     "premature birth RSV vaccine",
+     "early delivery after vaccine",
+     "preterm labour",
+     "RSV trial preterm",
+     "born too early because of the vaccine",
+     "premature baby vaccine in pregnancy"
+    ],
+    "ar": [
+     "المطعوم بيسبب ولادة مبكرة",
+     "ولادة قبل الأوان",
+     "خداج",
+     "مطعوم المخلوي والولادة المبكرة",
+     "قالوا المطعوم بيولّد بكير",
+     "ولاده مبكره",
+     "طلق مبكر بعد المطعوم",
+     "بتولد بالسابع"
+    ]
    },
-   "rumour": false
+   "rumour": true
   },
   {
    "id": "A26",
@@ -3420,16 +5865,35 @@
     "C18",
     "W01"
    ],
-   "module": "",
-   "topics": [],
-   "urgency": "routine",
+   "module": "pregnancy",
+   "topics": [
+    "measles",
+    "pregnancy",
+    "danger-signs"
+   ],
+   "urgency": "urgent",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Exposed to measles while pregnant",
+    "ar": "خالطتُ مصابًا بالحصبة وأنا حامل"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "measles exposure pregnant",
+     "contact with measles while pregnant",
+     "pregnant and someone has measles",
+     "measles in the house pregnant",
+     "exposed to measles",
+     "my child has measles and I am pregnant"
+    ],
+    "ar": [
+     "خالطت مصاب بالحصبة وأنا حامل",
+     "حامل وابني معه حصبة",
+     "مخالطة الحصبة في الحمل",
+     "حصبة بالبيت وأنا حامل",
+     "تعرضت للحصبة",
+     "حامل وقعدت مع واحد معه حصبه",
+     "عدوى الحصبة للحامل"
+    ]
    },
    "rumour": false
   },
@@ -3444,16 +5908,40 @@
     "C01",
     "C02"
    ],
-   "module": "",
-   "topics": [],
+   "module": "children",
+   "topics": [
+    "meningitis",
+    "pneumococcal",
+    "records"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Is the meningitis vaccine the same as the pneumococcal one?",
+    "ar": "هل مطعوم السحايا هو نفسه مطعوم الرئة؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "meningitis vaccine",
+     "Hib vaccine",
+     "meningococcal",
+     "is meningitis vaccine the same as pneumonia vaccine",
+     "haemophilus influenzae type b",
+     "MenACWY",
+     "difference between Hib and pneumococcal",
+     "brain fever vaccine"
+    ],
+    "ar": [
+     "مطعوم السحايا",
+     "التهاب السحايا",
+     "المستدمية النزلية",
+     "المكورات السحائية",
+     "مطعوم الحمى الشوكية",
+     "السحايا والرئة نفس المطعوم",
+     "هيب",
+     "مطعوم السحايا للأطفال",
+     "الفرق بين السحايا والمكورات",
+     "سحايا"
+    ]
    },
    "rumour": false
   },
@@ -3466,16 +5954,38 @@
    "sources": [
     "C03"
    ],
-   "module": "",
-   "topics": [],
+   "module": "children",
+   "topics": [
+    "rotavirus",
+    "catch-up"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "My older child missed the rotavirus drops",
+    "ar": "طفلي كبر وفاتته نقط الروتا"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "missed rotavirus drops",
+     "eight year old rotavirus",
+     "rotavirus catch-up",
+     "too old for rotavirus vaccine",
+     "rotavirus age limit",
+     "older child rotavirus",
+     "never had the rota drops",
+     "can he take rotavirus now"
+    ],
+    "ar": [
+     "فاتته نقط الروتا",
+     "طفل عمره ثماني سنوات والروتا",
+     "استدراك مطعوم الروتا",
+     "كبر على مطعوم الروتا",
+     "الحد الأقصى لعمر الروتا",
+     "ما أخذ نقط الروتا وهو صغير",
+     "الروتا لطفل كبير",
+     "بقدر ياخذ الروتا هلأ",
+     "فيروس الروتا"
+    ]
    },
    "rumour": false
   },
@@ -3489,16 +5999,41 @@
     "J12",
     "J06"
    ],
-   "module": "",
-   "topics": [],
+   "module": "access",
+   "topics": [
+    "school",
+    "records",
+    "access"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "A school vaccine note I cannot read",
+    "ar": "ورقة مطعوم من المدرسة ما فهمتها"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "school note",
+     "school vaccine letter",
+     "cannot read the note",
+     "consent form from school",
+     "note in another language",
+     "what vaccine is the school giving",
+     "school vaccination paper",
+     "first grade vaccine",
+     "tenth grade vaccine"
+    ],
+    "ar": [
+     "ورقة من المدرسة",
+     "إشعار مطعوم المدرسة",
+     "مش فاهمة الورقة",
+     "ورقة موافقة من المدرسة",
+     "مطعوم المدرسة",
+     "شو المطعوم اللي بيعطوه بالمدرسة",
+     "مطعوم الصف الأول",
+     "مطعوم الصف العاشر",
+     "ما بعرف أقرأ الورقة",
+     "ورقه المدرسه"
+    ]
    },
    "rumour": false
   },
@@ -3513,18 +6048,39 @@
     "C01",
     "C11"
    ],
-   "module": "",
-   "topics": [],
+   "module": "cancer",
+   "topics": [
+    "hpv",
+    "hepatitis-b",
+    "rumour"
+   ],
    "urgency": "routine",
    "chip": {
-    "en": "",
-    "ar": ""
+    "en": "Does the HPV vaccine replace the hepatitis B vaccine?",
+    "ar": "هل يغني مطعوم الورم الحليمي عن مطعوم الكبد ب؟"
    },
    "keywords": {
-    "en": [],
-    "ar": []
+    "en": [
+     "HPV replaces hepatitis B",
+     "HPV and hepatitis B difference",
+     "cancer prevention vaccines",
+     "liver cancer vaccine",
+     "one vaccine for all cancers",
+     "which vaccine prevents cancer",
+     "hepatitis B vaccine and cancer"
+    ],
+    "ar": [
+     "الورم الحليمي بدل الكبد ب",
+     "الفرق بين مطعوم الورم الحليمي والكبد ب",
+     "مطاعيم الوقاية من السرطان",
+     "مطعوم سرطان الكبد",
+     "مطعوم واحد لكل السرطانات",
+     "أي مطعوم بيحمي من السرطان",
+     "مطعوم الكبد والسرطان",
+     "مطعوم ضد السرطان"
+    ]
    },
-   "rumour": false
+   "rumour": true
   }
  ],
  "chapters": [
@@ -5998,7 +8554,7 @@
   "arDraft": true,
   "caution": {
    "en": "Use the table to explain what a family can expect. It combines the MoH 2023 childhood illness manual with the documented 2025 PCV change. The older MoH/UNICEF manual clarifies BCG at first contact. This reconstruction is dated. The current clinic card and subsequent MoH circulars govern catch-up, eligibility and product substitutions. Vitamin A is a supplement. It does not substitute for a vaccine.",
-   "ar": "",
+   "ar": "يوضّح هذا الجدول ما يمكن أن تتوقّعه الأسرة. وهو يجمع بين دليل وزارة الصحة لأمراض الطفولة الصادر عام 2023 والتغيير الموثّق عام 2025 بإدخال مطعوم المكورات الرئوية. ويوضّح دليل الوزارة واليونيسف الأقدم أن مطعوم السلّ (BCG) يُعطى عند أول زيارة. هذا الجدول مؤرَّخ وقد يتغيّر، والمرجع في استدراك الجرعات والأهلية وتبديل المستحضرات هو بطاقة المطاعيم الحالية في المركز وتعاميم وزارة الصحة اللاحقة. فيتامين أ مكمّل غذائي، ولا يغني عن أي مطعوم.",
    "sources": [
     "J04",
     "J05",
@@ -6011,14 +8567,14 @@
   },
   "visits": [
    {
-    "id": "visit-1",
+    "id": "birth",
     "age": {
      "en": "Birth or first visit",
-     "ar": ""
+     "ar": "عند الولادة أو أول زيارة"
     },
     "text": {
      "en": "BCG at first contact, as early as possible. Ask the maternity team about hepatitis B test results and newborn protection before discharge. WHO recommends a timely hepatitis B birth dose. Exposure at birth requires immediate attention.",
-     "ar": ""
+     "ar": "مطعوم السلّ (BCG) عند أول زيارة، في أبكر وقت ممكن. اسألي فريق الولادة قبل الخروج من المستشفى عن نتيجة فحص التهاب الكبد ب وعن حماية المولود. توصي منظمة الصحة العالمية بإعطاء جرعة الولادة من مطعوم التهاب الكبد ب في وقتها. وإذا تعرّض المولود للفيروس عند الولادة فيحتاج إلى رعاية فورية."
     },
     "sources": [
      "J05",
@@ -6027,18 +8583,21 @@
      "C15"
     ],
     "arDraft": true,
-    "cardIds": [],
+    "cardIds": [
+     "A11",
+     "A12"
+    ],
     "blockId": "02-03-02-r01"
    },
    {
-    "id": "visit-2",
+    "id": "m2",
     "age": {
      "en": "2 months",
-     "ar": ""
+     "ar": "عمر شهرين"
     },
     "text": {
      "en": "IPV, diphtheria/tetanus/pertussis-containing vaccine, Hib, hepatitis B and oral rotavirus. PCV at 2 months for the eligible cohort. Some antigens can be in one combined injection.",
-     "ar": ""
+     "ar": "مطعوم شلل الأطفال بالحقن (IPV)، ومطعوم يحتوي على الدفتيريا والكزاز والسعال الديكي، ومطعوم المستدمية النزلية من النمط ب (Hib)، ومطعوم التهاب الكبد ب، ونقط الروتا بالفم. ويُعطى مطعوم المكورات الرئوية (PCV) بعمر شهرين للأطفال المشمولين. قد تُجمع بعض هذه المطاعيم في إبرة مركّبة واحدة."
     },
     "sources": [
      "J04",
@@ -6046,70 +8605,83 @@
      "J02"
     ],
     "arDraft": true,
-    "cardIds": [],
+    "cardIds": [
+     "R13",
+     "A16",
+     "A19"
+    ],
     "blockId": "02-03-02-r02"
    },
    {
-    "id": "visit-3",
+    "id": "m3",
     "age": {
      "en": "3 months",
-     "ar": ""
+     "ar": "عمر 3 أشهر"
     },
     "text": {
      "en": "IPV, diphtheria/tetanus/pertussis, Hib, hepatitis B, oral rotavirus and oral polio in the MoH manual. Check how the combination is recorded on the card.",
-     "ar": ""
+     "ar": "بحسب دليل وزارة الصحة: مطعوم شلل الأطفال بالحقن (IPV)، والدفتيريا والكزاز والسعال الديكي، والمستدمية النزلية من النمط ب (Hib)، والتهاب الكبد ب، ونقط الروتا بالفم، ونقط شلل الأطفال بالفم (OPV). تأكّدي من طريقة تسجيل الإبرة المركّبة على البطاقة."
     },
     "sources": [
      "J04"
     ],
     "arDraft": true,
-    "cardIds": [],
+    "cardIds": [
+     "A16",
+     "A18"
+    ],
     "blockId": "02-03-02-r03"
    },
    {
-    "id": "visit-4",
+    "id": "m4",
     "age": {
      "en": "4 months",
-     "ar": ""
+     "ar": "عمر 4 أشهر"
     },
     "text": {
      "en": "The manual lists the same antigens as at three months. The PCV introduction also specifies the second PCV dose for eligible children.",
-     "ar": ""
+     "ar": "يذكر الدليل المطاعيم نفسها التي تُعطى بعمر ثلاثة أشهر. وعند إدخال مطعوم المكورات الرئوية (PCV) حُدّدت جرعته الثانية في هذا العمر للأطفال المشمولين."
     },
     "sources": [
      "J04",
      "J02"
     ],
     "arDraft": true,
-    "cardIds": [],
+    "cardIds": [
+     "R13",
+     "A16"
+    ],
     "blockId": "02-03-02-r04"
    },
    {
-    "id": "visit-5",
+    "id": "m9",
     "age": {
      "en": "9 months",
-     "ar": ""
+     "ar": "عمر 9 أشهر"
     },
     "text": {
      "en": "Measles and oral polio. Vitamin A is listed at this visit. A later MMR appointment remains important.",
-     "ar": ""
+     "ar": "مطعوم الحصبة ونقط شلل الأطفال بالفم. ويُذكر فيتامين أ في هذه الزيارة. ويبقى موعد المطعوم الثلاثي الفيروسي (MMR) اللاحق مهمًّا."
     },
     "sources": [
      "J04"
     ],
     "arDraft": true,
-    "cardIds": [],
+    "cardIds": [
+     "A15",
+     "A14"
+    ],
     "blockId": "02-03-02-r05"
    },
    {
-    "id": "visit-6",
+    "id": "m12",
     "age": {
      "en": "12 months",
-     "ar": ""
+     "ar": "عمر سنة (12 شهرًا)"
     },
     "text": {
      "en": "MMR and hepatitis A. The PCV rollout specifies its booster at one year for the eligible birth cohort.",
-     "ar": ""
+     "ar": "المطعوم الثلاثي الفيروسي (MMR) ومطعوم التهاب الكبد أ. وبحسب خطة إدخال مطعوم المكورات الرئوية (PCV)، تُعطى جرعته الداعمة بعمر سنة للمواليد المشمولين."
     },
     "sources": [
      "J04",
@@ -6118,72 +8690,89 @@
      "J02"
     ],
     "arDraft": true,
-    "cardIds": [],
+    "cardIds": [
+     "A13",
+     "R13"
+    ],
     "blockId": "02-03-02-r06"
    },
    {
-    "id": "visit-7",
+    "id": "m18",
     "age": {
      "en": "18 months",
-     "ar": ""
+     "ar": "عمر 18 شهرًا"
     },
     "text": {
      "en": "Diphtheria/tetanus/pertussis booster, oral polio, MMR and hepatitis A. Vitamin A is also listed.",
-     "ar": ""
+     "ar": "جرعة داعمة من مطعوم الدفتيريا والكزاز والسعال الديكي، ونقط شلل الأطفال بالفم، والمطعوم الثلاثي الفيروسي (MMR)، ومطعوم التهاب الكبد أ. ويُذكر فيتامين أ أيضًا."
     },
     "sources": [
      "J04",
      "J11"
     ],
     "arDraft": true,
-    "cardIds": [],
+    "cardIds": [
+     "A13",
+     "A20"
+    ],
     "blockId": "02-03-02-r07"
    },
    {
-    "id": "visit-8",
+    "id": "school",
     "age": {
      "en": "School years",
-     "ar": ""
+     "ar": "سنوات المدرسة"
     },
     "text": {
      "en": "A published MoH communication describes diphtheria–tetanus and polio at first grade and diphtheria–tetanus at tenth grade. Ask for the current school-health notice and check any missed doses.",
-     "ar": ""
+     "ar": "يذكر إعلان منشور لوزارة الصحة مطعوم الدفتيريا والكزاز ومطعوم شلل الأطفال في الصف الأول، ومطعوم الدفتيريا والكزاز في الصف العاشر. اطلبوا إشعار الصحة المدرسية الحالي وراجعوا أي جرعات فائتة."
     },
     "sources": [
      "J12"
     ],
     "arDraft": true,
-    "cardIds": [],
+    "cardIds": [
+     "A29",
+     "A21"
+    ],
     "blockId": "02-03-02-r08"
    }
   ],
   "vaccines": [
    {
-    "id": "vaccine-1",
+    "id": "bcg",
     "name": {
      "en": "BCG",
-     "ar": ""
+     "ar": "مطعوم السلّ (BCG)"
     },
     "text": {
      "en": "Helps protect young children against serious forms of tuberculosis, including TB meningitis. It does not guarantee lifelong protection against all pulmonary TB.",
-     "ar": ""
+     "ar": "يساعد على حماية الأطفال الصغار من الأشكال الخطيرة من السلّ، ومنها التهاب السحايا السلّي. ولا يضمن حماية مدى الحياة من كل أشكال السلّ الرئوي."
     },
     "sources": [
      "J03",
      "C01"
     ],
     "arDraft": true,
-    "blockId": "02-03-04-r01"
+    "blockId": "02-03-04-r01",
+    "short": {
+     "ar": "مطعوم السلّ (BCG). يحمي الأطفال الصغار من أشكال خطيرة من السلّ، ومنها التهاب السحايا السلّي. يظهر اسم المطعوم عادةً ضمن مطاعيم بداية الحياة. إذا كانت البطاقة غير واضحة، اطلبي من المركز مراجعتها.",
+     "sources": [
+      "J05",
+      "J03"
+     ],
+     "blockId": "02-07-02"
+    }
    },
    {
-    "id": "vaccine-2",
+    "id": "polio",
     "name": {
      "en": "IPV and OPV",
-     "ar": ""
+     "ar": "مطعوم شلل الأطفال (IPV و OPV)"
     },
     "text": {
      "en": "Both target poliovirus, which can cause paralysis. IPV is injected and inactivated. OPV is an oral live vaccine used in some national programs. Ask the immunization team about severe immune deficiency in the child or household before a live vaccine.",
-     "ar": ""
+     "ar": "يستهدف النوعان فيروس شلل الأطفال الذي قد يسبّب الشلل. مطعوم IPV يُعطى بالحقن وفيروسه معطَّل، ومطعوم OPV مطعوم حيّ يُعطى نقطًا بالفم وتستخدمه بعض البرامج الوطنية. قبل أي مطعوم حيّ، أخبري فريق التطعيم إذا كان لدى الطفل أو أحد أفراد الأسرة نقص شديد في المناعة."
     },
     "sources": [
      "J04",
@@ -6191,17 +8780,26 @@
      "C07"
     ],
     "arDraft": true,
-    "blockId": "02-03-04-r02"
+    "blockId": "02-03-04-r02",
+    "short": {
+     "ar": "مطعوم شلل الأطفال. يُعطى أحد أنواعه بالحقن (IPV) ويُعطى نوع آخر على شكل نقط بالفم (OPV). يحدّد البرنامج الوطني النوع والموعد. إذا كان طفلكِ أو أحد أفراد الأسرة لديه نقص شديد في المناعة، أخبري فريق التطعيم قبل أخذ أي مطعوم حيّ.",
+     "sources": [
+      "J04",
+      "C01",
+      "C07"
+     ],
+     "blockId": "02-07-03"
+    }
    },
    {
-    "id": "vaccine-3",
+    "id": "dtp",
     "name": {
      "en": "Diphtheria, tetanus and pertussis",
-     "ar": ""
+     "ar": "مطعوم الدفتيريا والكزاز والسعال الديكي"
     },
     "text": {
      "en": "Diphtheria can damage the airway and heart. Tetanus causes dangerous muscle spasms after bacteria enter wounds. Pertussis can be particularly severe in infants. Toxoids train the immune system to recognize harmful toxins. DTaP/DTP, Td and Tdap contain different components or amounts and have different uses.",
-     "ar": ""
+     "ar": "قد تؤذي الدفتيريا مجرى التنفّس والقلب. ويسبّب الكزاز تشنّجات عضلية خطيرة بعد دخول البكتيريا من الجروح. وقد يكون السعال الديكي شديدًا خصوصًا عند الرضّع. تدرّب الذوفانات (سموم معطَّلة) جهاز المناعة على التعرّف إلى السموم الضارّة. تختلف مطاعيم DTaP/DTP و Td و Tdap في مكوّناتها أو كمّياتها، ولكلٍّ منها استعماله."
     },
     "sources": [
      "C01",
@@ -6209,17 +8807,29 @@
      "W14"
     ],
     "arDraft": true,
-    "blockId": "02-03-04-r03"
+    "blockId": "02-03-04-r03",
+    "short": {
+     "ar": "مطعوم الدفتيريا والكزاز والسعال الديكي. يحمي من ثلاثة أمراض مختلفة. قد يؤثر السعال الديكي في تنفّس الرضيع، وقد يسبّب الكزاز تشنّجات عضلية شديدة. الجرعات الداعمة تجدّد الحماية، ويعتمد نوعها على العمر والجرعات السابقة.",
+     "sources": [
+      "C01",
+      "W14",
+      "C02"
+     ],
+     "blockId": "02-07-04"
+    },
+    "cardIds": [
+     "A07"
+    ]
    },
    {
-    "id": "vaccine-4",
+    "id": "hib",
     "name": {
      "en": "Hib",
-     "ar": ""
+     "ar": "مطعوم المستدمية النزلية من النمط ب (Hib)"
     },
     "text": {
      "en": "Protects against serious infection such as meningitis caused by Haemophilus influenzae type b. Despite its name, Hib is a bacterium. It does not replace seasonal influenza or pneumococcal vaccination.",
-     "ar": ""
+     "ar": "يحمي من عدوى خطيرة مثل التهاب السحايا الذي تسبّبه المستدمية النزلية من النمط ب. ورغم تشابه الاسم مع الإنفلونزا، فالمستدمية بكتيريا. ولا يغني هذا المطعوم عن مطعوم الإنفلونزا الموسمية ولا عن مطعوم المكورات الرئوية."
     },
     "sources": [
      "J04",
@@ -6228,17 +8838,28 @@
      "F02"
     ],
     "arDraft": true,
-    "blockId": "02-03-04-r04"
+    "blockId": "02-03-04-r04",
+    "short": {
+     "ar": "مطعوم المستدمية النزلية من النمط ب (Hib). المستدمية بكتيريا قد تسبّب التهاب السحايا، والتشابه في الاسم مع الإنفلونزا لا يعني أنهما العدوى نفسها. يُعطى مطعوم الإنفلونزا الموسمية للوقاية من فيروس مختلف.",
+     "sources": [
+      "C01",
+      "F02"
+     ],
+     "blockId": "02-07-05"
+    },
+    "cardIds": [
+     "A27"
+    ]
    },
    {
-    "id": "vaccine-5",
+    "id": "hepatitis",
     "name": {
      "en": "Hepatitis B and A",
-     "ar": ""
+     "ar": "مطعوما التهاب الكبد ب وأ"
     },
     "text": {
      "en": "Hepatitis B can pass at birth or through blood, become chronic and lead to cirrhosis or liver cancer. Hepatitis A spreads mainly by the fecal–oral route and causes acute liver disease. A dose of one does not replace the other.",
-     "ar": ""
+     "ar": "قد ينتقل التهاب الكبد ب عند الولادة أو عن طريق الدم، وقد يصبح مزمنًا ويؤدّي إلى تشمّع الكبد أو سرطان الكبد. وينتقل التهاب الكبد أ غالبًا عن طريق الفم بعد تلوّث الطعام أو الماء بالبراز، ويسبّب مرضًا حادًّا في الكبد. جرعة أحدهما لا تغني عن الآخر."
     },
     "sources": [
      "J04",
@@ -6247,34 +8868,60 @@
      "C11"
     ],
     "arDraft": true,
-    "blockId": "02-03-04-r05"
+    "blockId": "02-03-04-r05",
+    "short": {
+     "ar": "مطعوما التهاب الكبد أ وب. ينتقل فيروس أ غالبًا عن طريق طعام أو ماء ملوّث، بينما يمكن أن ينتقل فيروس ب عند الولادة أو عن طريق الدم، وقد تصبح الإصابة به مزمنة. لكل منهما مطعومه ومواعيده.",
+     "sources": [
+      "J04",
+      "J11",
+      "C01",
+      "C11"
+     ],
+     "blockId": "02-07-06"
+    },
+    "cardIds": [
+     "A11",
+     "A30"
+    ]
    },
    {
-    "id": "vaccine-6",
+    "id": "rota",
     "name": {
      "en": "Rotavirus",
-     "ar": ""
+     "ar": "مطعوم الروتا"
     },
     "text": {
      "en": "Oral vaccine reduces severe diarrheal illness in infancy. A child can still get diarrhea from other causes. Product and age limits matter. In the U.S., begin before age 15 weeks and finish by age 8 months 0 days. Prior intussusception or severe combined immunodeficiency prevents routine use.",
-     "ar": ""
+     "ar": "مطعوم يُعطى بالفم ويقلّل الإسهال الشديد في مرحلة الرضاعة. وقد يصاب الطفل بإسهال لأسباب أخرى. نوع المستحضر وحدود العمر مهمّان. في الولايات المتحدة تبدأ السلسلة قبل عمر 15 أسبوعًا وتنتهي عند بلوغ 8 أشهر و0 يوم. ولا يُعطى روتينيًا لمن سبق أن أصيب بانغلاف الأمعاء أو لديه نقص مناعة مشترك شديد."
     },
     "sources": [
      "C03",
      "C02"
     ],
     "arDraft": true,
-    "blockId": "02-03-04-r06"
+    "blockId": "02-03-04-r06",
+    "short": {
+     "ar": "مطعوم الروتا. نقط تُعطى بالفم لتقليل احتمال الإسهال الشديد بسبب فيروس الروتا. إذا تأخّر الموعد، اتّصلي بالمركز مباشرة لأن لهذا المطعوم حدودًا عمرية.",
+     "sources": [
+      "C03",
+      "J04"
+     ],
+     "blockId": "02-07-07"
+    },
+    "cardIds": [
+     "A18",
+     "A28"
+    ]
    },
    {
-    "id": "vaccine-7",
+    "id": "mmr",
     "name": {
      "en": "Measles, mumps and rubella",
-     "ar": ""
+     "ar": "مطعوم الحصبة والنكاف والحصبة الألمانية (MMR)"
     },
     "text": {
      "en": "Measles can cause pneumonia and brain inflammation. Mumps can cause gland swelling and complications. Rubella in early pregnancy can seriously harm the fetus. MR covers two diseases and MMR covers three. A campaign dose must be reconciled with the routine record.",
-     "ar": ""
+     "ar": "قد تسبّب الحصبة التهابًا رئويًا والتهابًا في الدماغ. وقد يسبّب النكاف تورّمًا في الغدد ومضاعفات. وقد تؤذي الحصبة الألمانية الجنين أذًى شديدًا إذا أصابت الأم في بداية الحمل. يغطّي المطعوم الثنائي (MR) مرضين، ويغطّي المطعوم الثلاثي الفيروسي (MMR) ثلاثة أمراض. وجرعة الحملة يجب أن تُراجَع مع سجلّ المطاعيم الروتيني."
     },
     "sources": [
      "M05",
@@ -6283,17 +8930,31 @@
      "W01"
     ],
     "arDraft": true,
-    "blockId": "02-03-04-r07"
+    "blockId": "02-03-04-r07",
+    "short": {
+     "ar": "المطعوم الثلاثي الفيروسي (MMR). يشمل الحصبة والنكاف والحصبة الألمانية. يختلف عن مطعوم الحصبة والحصبة الألمانية الثنائي (MR) الذي استُخدم في إحدى الحملات. اطلبي تسجيل اسم الجرعة وتاريخها حتى يتمكّن الفريق من تحديد ما تبقّى من الجدول.",
+     "sources": [
+      "J04",
+      "M05",
+      "J13"
+     ],
+     "blockId": "02-07-08"
+    },
+    "cardIds": [
+     "A13",
+     "A14",
+     "A15"
+    ]
    },
    {
-    "id": "vaccine-8",
+    "id": "pcv",
     "name": {
      "en": "PCV",
-     "ar": ""
+     "ar": "مطعوم المكورات الرئوية المقترن (PCV)"
     },
     "text": {
      "en": "Protects against disease from covered types of pneumococcus, including meningitis and bloodstream infection. It does not cover every cause of ear infection or pneumonia.",
-     "ar": ""
+     "ar": "يحمي من الأمراض التي تسبّبها الأنماط التي يغطّيها من المكورات الرئوية، ومنها التهاب السحايا وعدوى مجرى الدم. ولا يغطّي كل أسباب التهاب الأذن أو الالتهاب الرئوي."
     },
     "sources": [
      "P03",
@@ -6301,34 +8962,47 @@
      "J01"
     ],
     "arDraft": true,
-    "blockId": "02-03-04-r08"
+    "blockId": "02-03-04-r08",
+    "cardIds": [
+     "R12",
+     "R13"
+    ]
    },
    {
-    "id": "vaccine-9",
+    "id": "varicella",
     "name": {
      "en": "Varicella",
-     "ar": ""
+     "ar": "مطعوم جدري الماء"
     },
     "text": {
      "en": "Prevents chickenpox and reduces severe illness. The U.S. routine series is given at 12–15 months and 4–6 years. Check local policy, validated history and immune status.",
-     "ar": ""
+     "ar": "يقي من جدري الماء ويخفّف شدّة المرض. في الولايات المتحدة تُعطى السلسلة الروتينية بعمر 12 إلى 15 شهرًا ثم بعمر 4 إلى 6 سنوات. راجعوا سياسة بلدكم، وما هو موثّق من إصابة سابقة، وحالة المناعة."
     },
     "sources": [
      "C02",
      "W01"
     ],
     "arDraft": true,
-    "blockId": "02-03-04-r09"
+    "blockId": "02-03-04-r09",
+    "short": {
+     "ar": "مطعوم جدري الماء. يساعد على الوقاية من جدري الماء ومضاعفاته. وهو مطعوم حيّ يحتاج إلى مراجعة خاصة عند وجود نقص شديد في المناعة ويُتجنّب أثناء الحمل. اسألي المركز عن إدراجه في برنامج بلدكِ.",
+     "sources": [
+      "W01",
+      "C02",
+      "C07"
+     ],
+     "blockId": "02-07-09"
+    }
    },
    {
-    "id": "vaccine-10",
+    "id": "adolescent",
     "name": {
      "en": "Adolescent vaccines",
-     "ar": ""
+     "ar": "مطاعيم المراهقين"
     },
     "text": {
      "en": "U.S. examples include Tdap at 11–12 years, HPV routinely at 11–12 and MenACWY at 11–12 with a booster at 16. MenB decisions depend on risk, age and local policy. Do not replace Jordan’s school program with this example.",
-     "ar": ""
+     "ar": "من الأمثلة الأمريكية: مطعوم Tdap بعمر 11 إلى 12 سنة، ومطعوم فيروس الورم الحليمي البشري (HPV) روتينيًا بعمر 11 إلى 12 سنة، ومطعوم المكورات السحائية MenACWY بعمر 11 إلى 12 سنة مع جرعة داعمة بعمر 16 سنة. أمّا مطعوم MenB فيعتمد قراره على عوامل الخطورة والعمر وسياسة البلد. هذا مثال فقط، ولا يحلّ محلّ برنامج المطاعيم المدرسية في الأردن."
     },
     "sources": [
      "C02",
@@ -6336,17 +9010,31 @@
      "J12"
     ],
     "arDraft": true,
-    "blockId": "02-03-04-r10"
+    "blockId": "02-03-04-r10",
+    "short": {
+     "ar": "مطاعيم المراهقين. اسألوا مدرسة الطفل أو مركزه الصحي عن الجرعات المدرسية، وناقشوا مطعوم فيروس الورم الحليمي للوقاية من بعض السرطانات. تخضع مطاعيم المكوّرات السحائية لتوصيات البلد والعمر والحالة الصحية والسفر.",
+     "sources": [
+      "J12",
+      "W06",
+      "C02",
+      "W12"
+     ],
+     "blockId": "02-07-10"
+    },
+    "cardIds": [
+     "A01",
+     "A29"
+    ]
    },
    {
-    "id": "vaccine-11",
+    "id": "travel",
     "name": {
      "en": "Travel and special risks",
-     "ar": ""
+     "ar": "مطاعيم السفر والحالات الخاصة"
     },
     "text": {
      "en": "Destination, departure date, prior doses, health conditions and outbreak notices govern travel advice. Meningococcal, hepatitis A and other requirements can vary by destination or season. Refer early to a travel service for current entry rules and pregnancy-specific advice.",
-     "ar": ""
+     "ar": "تعتمد نصيحة السفر على الوجهة وتاريخ المغادرة والجرعات السابقة والحالة الصحية وإعلانات تفشّي الأمراض. وقد تختلف متطلّبات مطعوم المكورات السحائية ومطعوم التهاب الكبد أ وغيرهما بحسب الوجهة أو الموسم. راجعوا مبكرًا عيادة مختصّة بصحة المسافرين لمعرفة شروط الدخول الحالية والنصيحة الخاصة بالحمل."
     },
     "sources": [
      "W12",
@@ -6356,11 +9044,296 @@
     "blockId": "02-03-04-r11"
    }
   ],
-  "lifeStages": []
+  "lifeStages": [
+   {
+    "id": "adolescence",
+    "title": {
+     "en": "Adolescence and early adulthood",
+     "ar": "المراهقة وبداية الشباب"
+    },
+    "cardIds": [
+     "A01",
+     "A02",
+     "A03",
+     "A23",
+     "A30"
+    ],
+    "sources": [
+     "W06",
+     "W07",
+     "M09",
+     "M04",
+     "M07",
+     "W18",
+     "L06",
+     "D01",
+     "C01",
+     "C11"
+    ],
+    "headingId": "02-02-01"
+   },
+   {
+    "id": "before-pregnancy",
+    "title": {
+     "en": "Before pregnancy",
+     "ar": "قبل الحمل"
+    },
+    "cardIds": [
+     "A05",
+     "A06",
+     "A04"
+    ],
+    "sources": [
+     "W01",
+     "W10",
+     "W07"
+    ],
+    "headingId": "02-02-08"
+   },
+   {
+    "id": "pregnancy",
+    "title": {
+     "en": "During pregnancy",
+     "ar": "أثناء الحمل"
+    },
+    "cardIds": [
+     "R07",
+     "A07",
+     "A08",
+     "A10",
+     "A25",
+     "A26"
+    ],
+    "sources": [
+     "F06",
+     "W02",
+     "W01",
+     "W14",
+     "W03",
+     "W04",
+     "W09",
+     "W08",
+     "W19",
+     "C18"
+    ],
+    "headingId": "02-02-08"
+   },
+   {
+    "id": "after-birth",
+    "title": {
+     "en": "After the birth",
+     "ar": "بعد الولادة"
+    },
+    "cardIds": [
+     "A24",
+     "R08",
+     "A09",
+     "A11",
+     "A12",
+     "A17"
+    ],
+    "sources": [
+     "C10",
+     "W01",
+     "F06",
+     "F07",
+     "W05",
+     "C14",
+     "C15",
+     "C11",
+     "C08",
+     "C01"
+    ],
+    "headingId": "02-02-08"
+   },
+   {
+    "id": "later-life",
+    "title": {
+     "en": "Midlife and later life",
+     "ar": "منتصف العمر وما بعده"
+    },
+    "cardIds": [
+     "A22",
+     "R14",
+     "R28",
+     "R26",
+     "R03"
+    ],
+    "sources": [
+     "W13",
+     "W15",
+     "P01",
+     "P02",
+     "P11",
+     "J06",
+     "F02",
+     "P03",
+     "P08",
+     "F01"
+    ],
+    "headingId": "02-02-17"
+   }
+  ]
  },
  "visit": {
   "arDraft": true,
-  "groups": []
+  "groups": [
+   {
+    "id": "bring",
+    "title": {
+     "en": "Bring with you",
+     "ar": "خذي معكِ"
+    },
+    "items": [
+     {
+      "id": "bring-record",
+      "en": "The vaccination card, or the dates you know.",
+      "ar": "بطاقة المطاعيم، أو التواريخ التي تعرفينها.",
+      "sources": [
+       "C04",
+       "C06",
+       "C07",
+       "F01",
+       "P02"
+      ],
+      "blockId": "01-06-01"
+     },
+     {
+      "id": "bring-reaction",
+      "en": "The name and timing of any previous reaction.",
+      "ar": "اسم أي تفاعل سابق بعد مطعوم ومتى حدث.",
+      "sources": [
+       "C04",
+       "C06",
+       "C07",
+       "F01",
+       "P02"
+      ],
+      "blockId": "01-06-01"
+     },
+     {
+      "id": "bring-medicines",
+      "en": "A list of medicines and any treatment plan.",
+      "ar": "قائمة الأدوية وأي خطة علاج.",
+      "sources": [
+       "C04",
+       "C06",
+       "C07",
+       "F01",
+       "P02"
+      ],
+      "blockId": "01-06-01"
+     }
+    ]
+   },
+   {
+    "id": "ask",
+    "title": {
+     "en": "Ask at the centre",
+     "ar": "اسألي في المركز"
+    },
+    "items": [
+     {
+      "id": "ask-which",
+      "en": "Which disease and which product does this dose cover?",
+      "ar": "من أي مرض تحمي هذه الجرعة، وما اسم المطعوم؟",
+      "sources": [
+       "C04",
+       "C06",
+       "C07",
+       "F01",
+       "P02"
+      ],
+      "blockId": "01-06-01"
+     },
+     {
+      "id": "ask-next",
+      "en": "Is another dose due, and when?",
+      "ar": "هل توجد جرعة أخرى، ومتى موعدها؟",
+      "sources": [
+       "C04",
+       "C06",
+       "C07",
+       "F01",
+       "P02"
+      ],
+      "blockId": "01-06-01"
+     },
+     {
+      "id": "ask-record",
+      "en": "Where will the dose be recorded?",
+      "ar": "أين ستُسجَّل الجرعة؟",
+      "sources": [
+       "C04",
+       "C06",
+       "C07",
+       "F01",
+       "P02"
+      ],
+      "blockId": "01-06-01"
+     },
+     {
+      "id": "ask-private",
+      "en": "Tell the vaccinator in private about pregnancy, a significant illness, weak immunity or a severe allergy.",
+      "ar": "أخبري من يعطي المطعوم على انفراد عن الحمل، أو مرض شديد حالي، أو ضعف المناعة، أو حساسية شديدة.",
+      "sources": [
+       "C04",
+       "C06",
+       "C07",
+       "F01",
+       "P02"
+      ],
+      "blockId": "01-06-01"
+     }
+    ]
+   },
+   {
+    "id": "after",
+    "title": {
+     "en": "After the vaccine",
+     "ar": "بعد المطعوم"
+    },
+    "items": [
+     {
+      "id": "after-wait",
+      "en": "Stay seated for the observation time the staff advise, often 15 minutes.",
+      "ar": "ابقي جالسة مدة المراقبة التي ينصح بها الطاقم، وهي غالبًا 15 دقيقة.",
+      "sources": [
+       "C04",
+       "C05",
+       "C06",
+       "F10",
+       "J08"
+      ],
+      "blockId": "01-06-02"
+     },
+     {
+      "id": "after-cloth",
+      "en": "A cool damp cloth can ease soreness where the injection was given.",
+      "ar": "قطعة قماش باردة ورطبة تخفّف الانزعاج في موضع الإبرة.",
+      "sources": [
+       "C04",
+       "C05",
+       "C06",
+       "F10",
+       "J08"
+      ],
+      "blockId": "01-06-02"
+     },
+     {
+      "id": "after-card",
+      "en": "Check the card and the date of the next visit.",
+      "ar": "راجعي البطاقة وموعد الزيارة القادمة.",
+      "sources": [
+       "C04",
+       "C06",
+       "C03"
+      ],
+      "blockId": "02-06-01"
+     }
+    ]
+   }
+  ]
  },
  "records": [
   {
@@ -6819,6 +9792,1973 @@
    ]
   }
  ],
- "mythfact": [],
- "concepts": []
+ "mythfact": [
+  {
+   "id": "mf01",
+   "statement": {
+    "en": "The flu shot gives you the flu.",
+    "ar": "مطعوم الإنفلونزا بالحقن يسبّب الإنفلونزا."
+   },
+   "verdict": "rumour",
+   "cardId": "R01",
+   "sources": [
+    "F03",
+    "F09"
+   ]
+  },
+  {
+   "id": "mf02",
+   "statement": {
+    "en": "The flu vaccine is renewed every season.",
+    "ar": "يُجدَّد مطعوم الإنفلونزا كل موسم."
+   },
+   "verdict": "fact",
+   "cardId": "R03",
+   "sources": [
+    "F01",
+    "F02"
+   ]
+  },
+  {
+   "id": "mf03",
+   "statement": {
+    "en": "An antibiotic treats the flu.",
+    "ar": "المضاد الحيوي يعالج الإنفلونزا."
+   },
+   "verdict": "rumour",
+   "cardId": "R05",
+   "sources": [
+    "P04",
+    "F09",
+    "F13"
+   ]
+  },
+  {
+   "id": "mf04",
+   "statement": {
+    "en": "The injected flu vaccine is recommended in any trimester of pregnancy.",
+    "ar": "يُوصى بمطعوم الإنفلونزا بالحقن في أي مرحلة من الحمل."
+   },
+   "verdict": "fact",
+   "cardId": "R07",
+   "sources": [
+    "F06",
+    "W02"
+   ]
+  },
+  {
+   "id": "mf05",
+   "statement": {
+    "en": "A mother can keep breastfeeding after the flu shot.",
+    "ar": "تستطيع الأم الاستمرار في الرضاعة بعد حقنة الإنفلونزا."
+   },
+   "verdict": "fact",
+   "cardId": "R08",
+   "sources": [
+    "F06",
+    "F07"
+   ]
+  },
+  {
+   "id": "mf06",
+   "statement": {
+    "en": "The pneumococcal conjugate vaccine contains live bacteria.",
+    "ar": "مطعوم المكورات الرئوية المقترن يحتوي على بكتيريا حيّة."
+   },
+   "verdict": "rumour",
+   "cardId": "R12",
+   "sources": [
+    "P04",
+    "P12"
+   ]
+  },
+  {
+   "id": "mf07",
+   "statement": {
+    "en": "A study proved that the pneumococcal vaccine causes deaths.",
+    "ar": "أثبتت دراسة أن مطعوم المكورات الرئوية يسبّب الوفاة."
+   },
+   "verdict": "rumour",
+   "cardId": "R19",
+   "sources": [
+    "M03",
+    "P06",
+    "P05"
+   ]
+  },
+  {
+   "id": "mf08",
+   "statement": {
+    "en": "No sore arm and no fever means the vaccine did not work.",
+    "ar": "إذا لم يظهر ألم أو حرارة بعد المطعوم فهذا يعني أنه لم ينجح."
+   },
+   "verdict": "rumour",
+   "cardId": "R25",
+   "sources": [
+    "F03",
+    "F04",
+    "F02"
+   ]
+  },
+  {
+   "id": "mf09",
+   "statement": {
+    "en": "Eating well does the same job as the flu vaccine.",
+    "ar": "الغذاء الجيد يقوم بعمل مطعوم الإنفلونزا."
+   },
+   "verdict": "rumour",
+   "cardId": "R30",
+   "sources": [
+    "F02",
+    "F09",
+    "F16"
+   ]
+  },
+  {
+   "id": "mf10",
+   "statement": {
+    "en": "The HPV vaccine causes infertility.",
+    "ar": "مطعوم فيروس الورم الحليمي البشري يسبّب العقم."
+   },
+   "verdict": "rumour",
+   "cardId": "A02",
+   "sources": [
+    "M04",
+    "M07",
+    "W06"
+   ]
+  },
+  {
+   "id": "mf11",
+   "statement": {
+    "en": "Cervical screening is still needed after the HPV vaccine.",
+    "ar": "تبقى فحوصات عنق الرحم مطلوبة بعد مطعوم فيروس الورم الحليمي البشري."
+   },
+   "verdict": "fact",
+   "cardId": "A03",
+   "sources": [
+    "W06",
+    "W07",
+    "W18"
+   ]
+  },
+  {
+   "id": "mf12",
+   "statement": {
+    "en": "Vaccination causes autism.",
+    "ar": "التطعيم يسبّب التوحّد."
+   },
+   "verdict": "rumour",
+   "cardId": "A13",
+   "sources": [
+    "M06",
+    "M05"
+   ]
+  },
+  {
+   "id": "mf13",
+   "statement": {
+    "en": "A child has to go through measles to be protected from it.",
+    "ar": "لا بدّ أن يمرّ الطفل بالحصبة حتى يكتسب الحماية منها."
+   },
+   "verdict": "rumour",
+   "cardId": "A15",
+   "sources": [
+    "M05",
+    "C09",
+    "C18"
+   ]
+  },
+  {
+   "id": "mf14",
+   "statement": {
+    "en": "A breastfed baby does not need his own vaccines.",
+    "ar": "الطفل الذي يرضع رضاعة طبيعية لا يحتاج إلى مطاعيمه."
+   },
+   "verdict": "rumour",
+   "cardId": "A17",
+   "sources": [
+    "C01",
+    "C10",
+    "F07"
+   ]
+  },
+  {
+   "id": "mf15",
+   "statement": {
+    "en": "The rotavirus vaccine can be given as a catch-up dose at any age.",
+    "ar": "يمكن إعطاء مطعوم الروتا كجرعة استدراكية في أي عمر."
+   },
+   "verdict": "rumour",
+   "cardId": "A28",
+   "sources": [
+    "C03"
+   ]
+  },
+  {
+   "id": "mf16",
+   "statement": {
+    "en": "The HPV vaccine and the hepatitis B vaccine protect against the same infection.",
+    "ar": "مطعوم فيروس الورم الحليمي البشري ومطعوم التهاب الكبد ب يحميان من العدوى نفسها."
+   },
+   "verdict": "rumour",
+   "cardId": "A30",
+   "sources": [
+    "W06",
+    "C01",
+    "C11"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "vaccine",
+   "role": "generic",
+   "en": [
+    "vaccine",
+    "vaccines",
+    "vaccination",
+    "vaccinate",
+    "vaccinated",
+    "shot",
+    "shots",
+    "jab",
+    "jabs",
+    "injection",
+    "immunization",
+    "immunisation",
+    "immunize",
+    "dose",
+    "vacine",
+    "vaccin",
+    "vacsine"
+   ],
+   "ar": [
+    "مطعوم",
+    "مطاعيم",
+    "المطعوم",
+    "لقاح",
+    "لقاحات",
+    "طعم",
+    "طعوم",
+    "تطعيم",
+    "تطعيمات",
+    "إبرة",
+    "ابره",
+    "حقنة",
+    "حقنه",
+    "جرعة",
+    "جرعات",
+    "مطعّم",
+    "تلقيح",
+    "ابرة",
+    "مطعومات"
+   ]
+  },
+  {
+   "id": "flu",
+   "role": "topic",
+   "en": [
+    "flu",
+    "influenza",
+    "grippe",
+    "influensa",
+    "seasonal flu",
+    "the flu"
+   ],
+   "ar": [
+    "إنفلونزا",
+    "انفلونزا",
+    "أنفلونزا",
+    "الانفلونزا",
+    "انفلوانزا",
+    "انفلونزه",
+    "فلونزا",
+    "الفلونزا",
+    "كريب",
+    "الكريب",
+    "جريب",
+    "قريب الشتا",
+    "نزلة برد شديدة",
+    "انفلاونزا"
+   ]
+  },
+  {
+   "id": "pneumo",
+   "role": "topic",
+   "en": [
+    "pneumococcal",
+    "pneumococcus",
+    "pneumococci",
+    "pcv",
+    "pcv13",
+    "pneumonia vaccine",
+    "pneumonia shot",
+    "pneumonia jab",
+    "prevnar",
+    "pneumovax",
+    "neumococcal",
+    "pneumoccocal",
+    "numococcal",
+    "chest infection vaccine"
+   ],
+   "ar": [
+    "المكورات الرئوية",
+    "مكورات رئوية",
+    "مكوّرات رئوية",
+    "مطعوم الرئة",
+    "مطعوم الرئه",
+    "لقاح الرئة",
+    "ابرة الرئة",
+    "مطعوم الالتهاب الرئوي",
+    "مطعوم التهاب الرئة",
+    "مطعوم ذات الرئة",
+    "المطعوم المقترن",
+    "بي سي في",
+    "مطعوم الصدر",
+    "المكورات",
+    "طعم الرئة"
+   ]
+  },
+  {
+   "id": "pneumonia",
+   "role": "topic",
+   "en": [
+    "pneumonia",
+    "chest infection",
+    "lung infection",
+    "neumonia",
+    "pnemonia"
+   ],
+   "ar": [
+    "التهاب رئوي",
+    "الالتهاب الرئوي",
+    "التهاب الرئة",
+    "ذات الرئة",
+    "التهاب صدر",
+    "التهاب بالرئة",
+    "نزلة صدرية",
+    "التهاب رئه"
+   ]
+  },
+  {
+   "id": "hpv",
+   "role": "topic",
+   "en": [
+    "hpv",
+    "human papillomavirus",
+    "papillomavirus",
+    "papilloma",
+    "gardasil",
+    "cervical cancer vaccine",
+    "h p v"
+   ],
+   "ar": [
+    "الورم الحليمي",
+    "فيروس الورم الحليمي البشري",
+    "فيروس الورم الحليمي",
+    "ورم حليمي",
+    "اتش بي في",
+    "إتش بي في",
+    "مطعوم عنق الرحم",
+    "مطعوم سرطان عنق الرحم",
+    "الحليمي",
+    "غارداسيل"
+   ]
+  },
+  {
+   "id": "cervix",
+   "role": "topic",
+   "en": [
+    "cervical",
+    "cervix",
+    "pap",
+    "smear",
+    "cervical cancer"
+   ],
+   "ar": [
+    "عنق الرحم",
+    "سرطان عنق الرحم",
+    "مسحة",
+    "مسحه",
+    "لطاخة"
+   ]
+  },
+  {
+   "id": "hepatitis",
+   "role": "topic",
+   "en": [
+    "hepatitis",
+    "hepatitis b",
+    "hep b",
+    "hepb",
+    "hbv",
+    "hbsag",
+    "hepatitus",
+    "liver virus",
+    "jaundice virus"
+   ],
+   "ar": [
+    "التهاب الكبد",
+    "التهاب الكبد ب",
+    "الكبد ب",
+    "الكبد الوبائي",
+    "الكبد البائي",
+    "فيروس الكبد",
+    "التهاب الكبد الوبائي",
+    "كبد وبائي",
+    "فيروس ب",
+    "الصفار الوبائي"
+   ]
+  },
+  {
+   "id": "measles",
+   "role": "topic",
+   "en": [
+    "measles",
+    "mmr",
+    "mr vaccine",
+    "measels",
+    "meazles",
+    "rubeola"
+   ],
+   "ar": [
+    "الحصبة",
+    "حصبة",
+    "حصبه",
+    "الحصبه",
+    "المطعوم الثلاثي",
+    "الثلاثي الفيروسي",
+    "المطعوم الثلاثي الفيروسي",
+    "ام ام ار",
+    "إم إم آر",
+    "حصبا",
+    "مطعوم الحصبة"
+   ]
+  },
+  {
+   "id": "rubella",
+   "role": "topic",
+   "en": [
+    "rubella",
+    "german measles"
+   ],
+   "ar": [
+    "الحصبة الألمانية",
+    "حصبة ألمانية",
+    "الحصبه الالمانيه",
+    "حميراء"
+   ]
+  },
+  {
+   "id": "autism",
+   "role": "topic",
+   "en": [
+    "autism",
+    "autistic",
+    "autisim"
+   ],
+   "ar": [
+    "التوحد",
+    "توحد",
+    "توحّد",
+    "طيف التوحد"
+   ]
+  },
+  {
+   "id": "rsv",
+   "role": "topic",
+   "en": [
+    "rsv",
+    "respiratory syncytial virus",
+    "syncytial",
+    "r s v",
+    "bronchiolitis"
+   ],
+   "ar": [
+    "الفيروس المخلوي التنفسي",
+    "الفيروس المخلوي",
+    "المخلوي",
+    "مخلوي",
+    "ار اس في",
+    "آر إس في",
+    "الفيروس التنفسي المخلوي",
+    "التهاب القصيبات"
+   ]
+  },
+  {
+   "id": "covid",
+   "role": "topic",
+   "en": [
+    "covid",
+    "covid-19",
+    "covid19",
+    "coronavirus",
+    "corona",
+    "sars-cov-2"
+   ],
+   "ar": [
+    "كورونا",
+    "كوفيد",
+    "كوفيد-19",
+    "كوفيد 19",
+    "الكورونا",
+    "فيروس كورونا"
+   ]
+  },
+  {
+   "id": "tetanus",
+   "role": "topic",
+   "en": [
+    "tetanus",
+    "tdap",
+    "td",
+    "lockjaw",
+    "tetnus"
+   ],
+   "ar": [
+    "الكزاز",
+    "كزاز",
+    "تيتانوس",
+    "التيتانوس",
+    "المطعوم الثنائي",
+    "كزاز الحامل"
+   ]
+  },
+  {
+   "id": "pertussis",
+   "role": "topic",
+   "en": [
+    "pertussis",
+    "whooping cough",
+    "whooping"
+   ],
+   "ar": [
+    "السعال الديكي",
+    "سعال ديكي",
+    "الشاهوق",
+    "شاهوق",
+    "السعله الديكيه"
+   ]
+  },
+  {
+   "id": "rota",
+   "role": "topic",
+   "en": [
+    "rotavirus",
+    "rota",
+    "rotarix",
+    "rota drops",
+    "rotavirus drops",
+    "oral drops"
+   ],
+   "ar": [
+    "الروتا",
+    "روتا",
+    "فيروس الروتا",
+    "نقط الروتا",
+    "مطعوم الروتا",
+    "الروتا فيروس",
+    "نقط الإسهال",
+    "الفيروس العجلي"
+   ]
+  },
+  {
+   "id": "shingles",
+   "role": "topic",
+   "en": [
+    "shingles",
+    "zoster",
+    "herpes zoster",
+    "shingrix"
+   ],
+   "ar": [
+    "الحزام الناري",
+    "حزام ناري",
+    "زنار النار",
+    "الهربس النطاقي",
+    "الحزام النارى"
+   ]
+  },
+  {
+   "id": "meningitis",
+   "role": "topic",
+   "en": [
+    "meningitis",
+    "meningococcal",
+    "menacwy",
+    "menb",
+    "hib",
+    "haemophilus",
+    "brain fever"
+   ],
+   "ar": [
+    "السحايا",
+    "سحايا",
+    "التهاب السحايا",
+    "الحمى الشوكية",
+    "المكورات السحائية",
+    "المستدمية النزلية",
+    "المستدمية",
+    "هيب"
+   ]
+  },
+  {
+   "id": "chickenpox",
+   "role": "topic",
+   "en": [
+    "chickenpox",
+    "varicella",
+    "chicken pox"
+   ],
+   "ar": [
+    "جدري الماء",
+    "الجدري المائي",
+    "جديري",
+    "جدري المي",
+    "ابو خريان"
+   ]
+  },
+  {
+   "id": "polio",
+   "role": "topic",
+   "en": [
+    "polio",
+    "ipv",
+    "opv",
+    "poliovirus"
+   ],
+   "ar": [
+    "شلل الأطفال",
+    "شلل اطفال",
+    "الشلل"
+   ]
+  },
+  {
+   "id": "bcg",
+   "role": "topic",
+   "en": [
+    "bcg",
+    "tuberculosis",
+    "tb"
+   ],
+   "ar": [
+    "السل",
+    "مطعوم السل",
+    "بي سي جي",
+    "التدرن"
+   ]
+  },
+  {
+   "id": "pregnant",
+   "role": "topic",
+   "en": [
+    "pregnant",
+    "pregnancy",
+    "expecting",
+    "trimester",
+    "antenatal",
+    "prenatal",
+    "conceive",
+    "preganant",
+    "pregnent"
+   ],
+   "ar": [
+    "حامل",
+    "الحمل",
+    "حمل",
+    "حملي",
+    "حبلى",
+    "حبله",
+    "الحامل",
+    "بالحمل",
+    "حملت",
+    "أحمل",
+    "الثلث الأول",
+    "الثلث الأخير"
+   ]
+  },
+  {
+   "id": "breastfeed",
+   "role": "topic",
+   "en": [
+    "breastfeeding",
+    "breastfeed",
+    "breastfed",
+    "nursing",
+    "lactating",
+    "lactation",
+    "breast milk",
+    "nurse my baby"
+   ],
+   "ar": [
+    "الرضاعة",
+    "رضاعة",
+    "مرضع",
+    "مرضعة",
+    "برضّع",
+    "برضع",
+    "أرضع",
+    "يرضع",
+    "حليب الأم",
+    "الرضاعة الطبيعية",
+    "رضاعه طبيعيه",
+    "حليبي"
+   ]
+  },
+  {
+   "id": "birth",
+   "role": "weak",
+   "en": [
+    "birth",
+    "delivery",
+    "born",
+    "postpartum",
+    "delivered",
+    "gave birth"
+   ],
+   "ar": [
+    "الولادة",
+    "ولادة",
+    "ولدت",
+    "وُلد",
+    "انولد",
+    "النفاس",
+    "بعد الولادة",
+    "خلّفت"
+   ]
+  },
+  {
+   "id": "baby",
+   "role": "person",
+   "en": [
+    "baby",
+    "infant",
+    "newborn",
+    "babies",
+    "infants",
+    "new baby"
+   ],
+   "ar": [
+    "رضيع",
+    "الرضيع",
+    "مولود",
+    "المولود",
+    "البيبي",
+    "بيبي",
+    "حديث الولادة",
+    "الرضع",
+    "رضّع"
+   ]
+  },
+  {
+   "id": "child",
+   "role": "person",
+   "en": [
+    "child",
+    "children",
+    "kid",
+    "kids",
+    "son",
+    "daughter",
+    "toddler",
+    "boy",
+    "girl"
+   ],
+   "ar": [
+    "طفل",
+    "طفلي",
+    "طفلتي",
+    "أطفال",
+    "ابني",
+    "بنتي",
+    "ابنتي",
+    "ولدي",
+    "الولد",
+    "البنت",
+    "أولادي",
+    "ولادي",
+    "صغير",
+    "صغيري"
+   ]
+  },
+  {
+   "id": "elder",
+   "role": "person",
+   "en": [
+    "father",
+    "mother",
+    "grandmother",
+    "grandfather",
+    "elderly",
+    "older",
+    "senior",
+    "seniors",
+    "parent",
+    "old age",
+    "dad",
+    "mum",
+    "mom"
+   ],
+   "ar": [
+    "أبوي",
+    "والدي",
+    "أمي",
+    "والدتي",
+    "ستي",
+    "جدتي",
+    "جدي",
+    "سيدي",
+    "كبار السن",
+    "كبير بالعمر",
+    "ختيار",
+    "ختيارة",
+    "مسن",
+    "الحجة"
+   ]
+  },
+  {
+   "id": "age",
+   "role": "weak",
+   "en": [
+    "age",
+    "aged",
+    "old",
+    "years",
+    "year",
+    "months",
+    "month"
+   ],
+   "ar": [
+    "عمر",
+    "عمره",
+    "عمرها",
+    "عمري",
+    "سنة",
+    "سنه",
+    "سنين",
+    "سنوات",
+    "شهر",
+    "أشهر",
+    "شهور",
+    "شهرين"
+   ]
+  },
+  {
+   "id": "fever",
+   "role": "topic",
+   "en": [
+    "fever",
+    "temperature",
+    "feverish",
+    "hot"
+   ],
+   "ar": [
+    "حرارة",
+    "حراره",
+    "سخونة",
+    "سخونه",
+    "سخن",
+    "حمى",
+    "مسخّن",
+    "حرارته",
+    "حامي"
+   ]
+  },
+  {
+   "id": "allergy",
+   "role": "topic",
+   "en": [
+    "allergy",
+    "allergic",
+    "allergies",
+    "alergy",
+    "anaphylaxis"
+   ],
+   "ar": [
+    "حساسية",
+    "حساسيه",
+    "تحسس",
+    "تحسّس",
+    "تحسست",
+    "حساسيّة"
+   ]
+  },
+  {
+   "id": "sideeffect",
+   "role": "topic",
+   "en": [
+    "side effect",
+    "side effects",
+    "reaction",
+    "reactions",
+    "adverse",
+    "symptoms after"
+   ],
+   "ar": [
+    "أعراض جانبية",
+    "عرض جانبي",
+    "اثار جانبيه",
+    "آثار جانبية",
+    "مضاعفات المطعوم",
+    "أعراض المطعوم",
+    "اعراض بعد المطعوم"
+   ]
+  },
+  {
+   "id": "pain",
+   "role": "topic",
+   "en": [
+    "pain",
+    "sore",
+    "soreness",
+    "ache",
+    "aching",
+    "hurts",
+    "painful"
+   ],
+   "ar": [
+    "ألم",
+    "وجع",
+    "بوجع",
+    "بيوجع",
+    "توجع",
+    "موجوع",
+    "وجعه"
+   ]
+  },
+  {
+   "id": "breathing",
+   "role": "topic",
+   "en": [
+    "breathing",
+    "breathe",
+    "breath",
+    "breathless",
+    "wheezing"
+   ],
+   "ar": [
+    "تنفس",
+    "التنفس",
+    "نفس",
+    "ضيق نفس",
+    "ضيقة نفس",
+    "ضيق تنفس",
+    "أتنفس",
+    "يتنفس"
+   ]
+  },
+  {
+   "id": "swelling",
+   "role": "topic",
+   "en": [
+    "swelling",
+    "swollen",
+    "swell",
+    "puffy"
+   ],
+   "ar": [
+    "تورم",
+    "تورّم",
+    "ورم",
+    "انتفاخ",
+    "انتفخ",
+    "منتفخ",
+    "وارم"
+   ]
+  },
+  {
+   "id": "infertility",
+   "role": "topic",
+   "en": [
+    "infertility",
+    "infertile",
+    "fertility",
+    "sterile",
+    "sterility"
+   ],
+   "ar": [
+    "العقم",
+    "عقم",
+    "الخصوبة",
+    "خصوبة",
+    "الإنجاب",
+    "بتخلف",
+    "تخلّف",
+    "عاقر"
+   ]
+  },
+  {
+   "id": "miscarriage",
+   "role": "topic",
+   "en": [
+    "miscarriage",
+    "miscarry",
+    "lose the baby",
+    "pregnancy loss"
+   ],
+   "ar": [
+    "الإجهاض",
+    "إجهاض",
+    "اجهاض",
+    "تسقيط",
+    "بيسقط",
+    "سقط الجنين",
+    "نزل الجنين"
+   ]
+  },
+  {
+   "id": "preterm",
+   "role": "topic",
+   "en": [
+    "preterm",
+    "premature",
+    "early birth",
+    "early delivery",
+    "preemie"
+   ],
+   "ar": [
+    "ولادة مبكرة",
+    "ولاده مبكره",
+    "خداج",
+    "قبل الأوان",
+    "ولادة قبل وقتها",
+    "بكير"
+   ]
+  },
+  {
+   "id": "antibiotic",
+   "role": "topic",
+   "en": [
+    "antibiotic",
+    "antibiotics",
+    "antibiotc",
+    "amoxicillin",
+    "augmentin"
+   ],
+   "ar": [
+    "مضاد حيوي",
+    "المضاد الحيوي",
+    "مضادات حيوية",
+    "مضاد",
+    "انتيبيوتيك",
+    "دوا التهاب",
+    "مضاد التهاب"
+   ]
+  },
+  {
+   "id": "egg",
+   "role": "topic",
+   "en": [
+    "egg",
+    "eggs"
+   ],
+   "ar": [
+    "بيض",
+    "البيض",
+    "بيضة"
+   ]
+  },
+  {
+   "id": "gelatin",
+   "role": "topic",
+   "en": [
+    "gelatin",
+    "gelatine",
+    "pork",
+    "porcine",
+    "pig",
+    "halal",
+    "haram"
+   ],
+   "ar": [
+    "جيلاتين",
+    "جلاتين",
+    "خنزير",
+    "الخنزير",
+    "حلال",
+    "حرام",
+    "خنزيري"
+   ]
+  },
+  {
+   "id": "ingredient",
+   "role": "topic",
+   "en": [
+    "ingredient",
+    "ingredients",
+    "contains",
+    "contents",
+    "components",
+    "toxic",
+    "toxin",
+    "toxins",
+    "mercury",
+    "aluminium",
+    "aluminum",
+    "preservative",
+    "chemicals",
+    "poison"
+   ],
+   "ar": [
+    "مكونات",
+    "مكوّنات",
+    "المكونات",
+    "تركيبة",
+    "محتويات",
+    "سامة",
+    "سام",
+    "سموم",
+    "سم",
+    "زئبق",
+    "ألمنيوم",
+    "مادة حافظة",
+    "كيماويات"
+   ]
+  },
+  {
+   "id": "fasting",
+   "role": "topic",
+   "en": [
+    "fasting",
+    "fast",
+    "ramadan",
+    "religious",
+    "religion",
+    "fatwa",
+    "ruling"
+   ],
+   "ar": [
+    "صيام",
+    "الصيام",
+    "صايم",
+    "صائم",
+    "رمضان",
+    "يفطر",
+    "بيفطر",
+    "يفطّر",
+    "فتوى",
+    "شرعي",
+    "الحكم الشرعي",
+    "ديني"
+   ]
+  },
+  {
+   "id": "cost",
+   "role": "topic",
+   "en": [
+    "cost",
+    "price",
+    "free",
+    "fee",
+    "fees",
+    "pay",
+    "afford",
+    "expensive",
+    "cheap",
+    "costs",
+    "charge",
+    "priced"
+   ],
+   "ar": [
+    "سعر",
+    "السعر",
+    "كلفة",
+    "تكلفة",
+    "الكلفة",
+    "مجاني",
+    "ببلاش",
+    "بلاش",
+    "غالي",
+    "بكم",
+    "قديش حقه",
+    "مصاري",
+    "فلوس",
+    "رسوم"
+   ]
+  },
+  {
+   "id": "needle",
+   "role": "topic",
+   "en": [
+    "needle",
+    "needles"
+   ],
+   "ar": [
+    "الإبر",
+    "الابر",
+    "إبر",
+    "ابر",
+    "الوخز"
+   ]
+  },
+  {
+   "id": "card",
+   "role": "topic",
+   "en": [
+    "card",
+    "record",
+    "records",
+    "booklet",
+    "vaccination card",
+    "vaccine card",
+    "certificate"
+   ],
+   "ar": [
+    "بطاقة",
+    "البطاقة",
+    "بطاقة المطاعيم",
+    "دفتر",
+    "دفتر المطاعيم",
+    "كرت",
+    "الكرت",
+    "سجل",
+    "السجل",
+    "كرت المطاعيم",
+    "دفتر التطعيم"
+   ]
+  },
+  {
+   "id": "lost",
+   "role": "topic",
+   "en": [
+    "lost",
+    "lose",
+    "misplaced",
+    "forgot",
+    "forgotten"
+   ],
+   "ar": [
+    "ضاع",
+    "ضاعت",
+    "ضايع",
+    "ضيعت",
+    "ضيّعت",
+    "مفقود",
+    "نسيت",
+    "ناسي"
+   ]
+  },
+  {
+   "id": "missed",
+   "role": "topic",
+   "en": [
+    "missed",
+    "miss",
+    "late",
+    "delayed",
+    "overdue",
+    "catch-up",
+    "catch up",
+    "skipped",
+    "behind"
+   ],
+   "ar": [
+    "فات",
+    "فاتت",
+    "فاتني",
+    "فاتته",
+    "فايت",
+    "فايته",
+    "تأخر",
+    "تأخرت",
+    "تأخرنا",
+    "متأخر",
+    "متأخرة",
+    "استدراك",
+    "استكمال",
+    "راح علينا"
+   ]
+  },
+  {
+   "id": "centre",
+   "role": "weak",
+   "en": [
+    "clinic",
+    "centre",
+    "center",
+    "health centre",
+    "health center",
+    "hospital",
+    "pharmacy",
+    "pharmacist",
+    "doctor"
+   ],
+   "ar": [
+    "المركز",
+    "مركز",
+    "المركز الصحي",
+    "عيادة",
+    "العيادة",
+    "مستشفى",
+    "صيدلية",
+    "صيدلي",
+    "الدكتور",
+    "الطبيب",
+    "طبيب"
+   ]
+  },
+  {
+   "id": "where",
+   "role": "topic",
+   "en": [
+    "where can i get",
+    "nearest clinic",
+    "nearest centre",
+    "location",
+    "directory",
+    "opening hours",
+    "where to go"
+   ],
+   "ar": [
+    "وين آخذ",
+    "وين بلاقي",
+    "أقرب مركز",
+    "اقرب مركز",
+    "دليل المراكز",
+    "وين المركز",
+    "أين أجد",
+    "ساعات الدوام"
+   ]
+  },
+  {
+   "id": "report",
+   "role": "topic",
+   "en": [
+    "report",
+    "reporting",
+    "complaint",
+    "complain",
+    "notify"
+   ],
+   "ar": [
+    "أبلغ",
+    "ابلغ",
+    "تبليغ",
+    "بلاغ",
+    "إبلاغ",
+    "شكوى",
+    "اشتكي",
+    "أشتكي",
+    "بلّغ"
+   ]
+  },
+  {
+   "id": "school",
+   "role": "topic",
+   "en": [
+    "school",
+    "grade",
+    "class",
+    "teacher",
+    "school note"
+   ],
+   "ar": [
+    "المدرسة",
+    "مدرسة",
+    "المدرسه",
+    "الصف",
+    "صف",
+    "الروضة",
+    "المعلمة"
+   ]
+  },
+  {
+   "id": "travel",
+   "role": "topic",
+   "en": [
+    "travel",
+    "travelling",
+    "traveling",
+    "trip",
+    "abroad",
+    "umrah",
+    "hajj",
+    "pilgrimage",
+    "journey"
+   ],
+   "ar": [
+    "سفر",
+    "السفر",
+    "مسافر",
+    "مسافرة",
+    "مسافرين",
+    "أسافر",
+    "رحلة",
+    "الحج",
+    "حج",
+    "المسافرين"
+   ]
+  },
+  {
+   "id": "diabetes",
+   "role": "topic",
+   "en": [
+    "diabetes",
+    "diabetic",
+    "sugar",
+    "diabetis"
+   ],
+   "ar": [
+    "السكري",
+    "سكري",
+    "سكر",
+    "السكر",
+    "مرض السكر"
+   ]
+  },
+  {
+   "id": "chronic",
+   "role": "topic",
+   "en": [
+    "chronic",
+    "long-term",
+    "heart disease",
+    "asthma",
+    "kidney",
+    "blood pressure",
+    "condition"
+   ],
+   "ar": [
+    "مزمن",
+    "مرض مزمن",
+    "أمراض مزمنة",
+    "القلب",
+    "ربو",
+    "الربو",
+    "كلى",
+    "ضغط",
+    "الضغط"
+   ]
+  },
+  {
+   "id": "cancer",
+   "role": "topic",
+   "en": [
+    "cancer",
+    "chemo",
+    "chemotherapy",
+    "tumour",
+    "tumor",
+    "oncology",
+    "radiotherapy"
+   ],
+   "ar": [
+    "سرطان",
+    "السرطان",
+    "كيماوي",
+    "الكيماوي",
+    "علاج كيماوي",
+    "ورم خبيث",
+    "أورام"
+   ]
+  },
+  {
+   "id": "immune",
+   "role": "topic",
+   "en": [
+    "immune",
+    "immunity",
+    "immunosuppressed",
+    "immunocompromised",
+    "steroid",
+    "steroids",
+    "cortisone",
+    "spleen",
+    "splenectomy"
+   ],
+   "ar": [
+    "مناعة",
+    "المناعة",
+    "مناعته",
+    "مناعتي",
+    "كورتيزون",
+    "كورتزون",
+    "الطحال",
+    "طحال",
+    "مثبط للمناعة",
+    "نقص المناعة"
+   ]
+  },
+  {
+   "id": "bloodthinner",
+   "role": "topic",
+   "en": [
+    "blood thinner",
+    "blood thinners",
+    "anticoagulant",
+    "warfarin",
+    "aspirin",
+    "bleeding",
+    "bruise",
+    "bruising"
+   ],
+   "ar": [
+    "مميع",
+    "مميّع",
+    "مميعات",
+    "مميع الدم",
+    "سيولة",
+    "مسيل",
+    "وارفارين",
+    "أسبرين",
+    "نزيف",
+    "كدمة"
+   ]
+  },
+  {
+   "id": "cold",
+   "role": "topic",
+   "en": [
+    "cold",
+    "runny nose",
+    "cough",
+    "sniffles"
+   ],
+   "ar": [
+    "زكام",
+    "الزكام",
+    "رشح",
+    "الرشح",
+    "مرشح",
+    "مرشّح",
+    "سعلة",
+    "كحة",
+    "سعال",
+    "مزكوم"
+   ]
+  },
+  {
+   "id": "natural",
+   "role": "topic",
+   "en": [
+    "natural",
+    "naturally",
+    "herbs",
+    "herbal",
+    "remedy",
+    "remedies",
+    "honey",
+    "vitamin",
+    "vitamins",
+    "garlic",
+    "ginger",
+    "home remedy"
+   ],
+   "ar": [
+    "طبيعي",
+    "طبيعية",
+    "أعشاب",
+    "اعشاب",
+    "عسل",
+    "فيتامين",
+    "فيتامينات",
+    "ثوم",
+    "زنجبيل",
+    "وصفة",
+    "وصفات",
+    "علاج منزلي",
+    "زهورات"
+   ]
+  },
+  {
+   "id": "death",
+   "role": "topic",
+   "en": [
+    "death",
+    "deaths",
+    "die",
+    "died",
+    "kills",
+    "kill",
+    "fatal",
+    "mortality",
+    "dead"
+   ],
+   "ar": [
+    "وفاة",
+    "وفيات",
+    "الوفيات",
+    "موت",
+    "بيموت",
+    "مات",
+    "يقتل",
+    "بيقتل",
+    "قاتل",
+    "بموّت"
+   ]
+  },
+  {
+   "id": "seizure",
+   "role": "topic",
+   "en": [
+    "seizure",
+    "seizures",
+    "convulsion",
+    "convulsions",
+    "fit",
+    "fits"
+   ],
+   "ar": [
+    "تشنج",
+    "تشنّج",
+    "تشنجات",
+    "اختلاج",
+    "اختلاجات",
+    "نوبة"
+   ]
+  },
+  {
+   "id": "together",
+   "role": "topic",
+   "en": [
+    "together",
+    "same visit",
+    "same day",
+    "at once",
+    "combined",
+    "combination",
+    "both",
+    "two shots",
+    "several vaccines"
+   ],
+   "ar": [
+    "مع بعض",
+    "سوا",
+    "بنفس اليوم",
+    "بنفس الزيارة",
+    "الزيارة نفسها",
+    "مركبة",
+    "مركّبة",
+    "خماسي",
+    "سداسي",
+    "مطعومين",
+    "إبرتين",
+    "ابرتين",
+    "إبرتان",
+    "مطعومان"
+   ]
+  },
+  {
+   "id": "everyyear",
+   "role": "topic",
+   "en": [
+    "every year",
+    "each year",
+    "yearly",
+    "annual",
+    "annually",
+    "every season",
+    "every winter",
+    "again"
+   ],
+   "ar": [
+    "كل سنة",
+    "كل سنه",
+    "سنوي",
+    "سنويا",
+    "كل موسم",
+    "كل شتا",
+    "كل شتاء",
+    "كل عام",
+    "كمان مرة"
+   ]
+  },
+  {
+   "id": "safe",
+   "role": "weak",
+   "en": [
+    "safe",
+    "safety",
+    "harm",
+    "harmful",
+    "dangerous",
+    "danger",
+    "risk",
+    "risky"
+   ],
+   "ar": [
+    "آمن",
+    "امن",
+    "آمنة",
+    "مأمون",
+    "ضرر",
+    "بضر",
+    "يضر",
+    "خطر",
+    "خطير",
+    "خطورة",
+    "أمان"
+   ]
+  },
+  {
+   "id": "work",
+   "role": "weak",
+   "en": [
+    "work",
+    "works",
+    "worked",
+    "effective",
+    "effectiveness",
+    "protect",
+    "protection",
+    "protects",
+    "useful",
+    "useless",
+    "failed"
+   ],
+   "ar": [
+    "فعال",
+    "فعالية",
+    "بيحمي",
+    "يحمي",
+    "حماية",
+    "نفع",
+    "بينفع",
+    "اشتغل",
+    "بيشتغل",
+    "فايدة",
+    "فائدة",
+    "بيفيد",
+    "نجح",
+    "فشل"
+   ]
+  },
+  {
+   "id": "family",
+   "role": "topic",
+   "en": [
+    "family",
+    "husband",
+    "relatives",
+    "in-laws",
+    "disagree",
+    "disagreement",
+    "refuses",
+    "convince"
+   ],
+   "ar": [
+    "أهلي",
+    "اهلي",
+    "العيلة",
+    "العائلة",
+    "الأسرة",
+    "زوجي",
+    "جوزي",
+    "حماتي",
+    "رافض",
+    "رافضين",
+    "خلاف",
+    "أقنع"
+   ]
+  },
+  {
+   "id": "experimental",
+   "role": "topic",
+   "en": [
+    "experimental",
+    "experiment",
+    "untested",
+    "unapproved",
+    "trial vaccine",
+    "indian"
+   ],
+   "ar": [
+    "تجريبي",
+    "تجريبية",
+    "تجارب",
+    "غير معتمد",
+    "غير مجرب",
+    "الهندي",
+    "هندي",
+    "حقل تجارب"
+   ]
+  },
+  {
+   "id": "live",
+   "role": "topic",
+   "en": [
+    "live vaccine",
+    "live",
+    "attenuated"
+   ],
+   "ar": [
+    "مطعوم حي",
+    "حي",
+    "حيّ",
+    "حية",
+    "حيّة",
+    "مضعف"
+   ]
+  },
+  {
+   "id": "diarrhoea",
+   "role": "topic",
+   "en": [
+    "diarrhea",
+    "diarrhoea",
+    "vomiting",
+    "vomit",
+    "stool",
+    "belly",
+    "tummy",
+    "stomach"
+   ],
+   "ar": [
+    "إسهال",
+    "اسهال",
+    "استفراغ",
+    "قيء",
+    "تقيؤ",
+    "براز",
+    "بطن",
+    "بطنه",
+    "مغص",
+    "المعدة"
+   ]
+  },
+  {
+   "id": "take",
+   "role": "generic",
+   "en": [
+    "take",
+    "took",
+    "taken",
+    "taking",
+    "receive",
+    "received",
+    "given",
+    "getting",
+    "gets"
+   ],
+   "ar": [
+    "آخذ",
+    "باخذ",
+    "أخذت",
+    "اخذت",
+    "أخذ",
+    "ياخذ",
+    "يأخذ",
+    "تاخذ",
+    "تأخذ",
+    "بوخذ",
+    "بتاخذ",
+    "بياخذ",
+    "ناخذ",
+    "أخذته",
+    "اخذته",
+    "آخذه",
+    "ياخذه",
+    "أخذنا",
+    "اخذنا",
+    "أخذها",
+    "بوخذه"
+   ]
+  },
+  {
+   "id": "sick",
+   "role": "topic",
+   "en": [
+    "sick",
+    "ill",
+    "poorly",
+    "get sick",
+    "got sick",
+    "made me ill"
+   ],
+   "ar": [
+    "بمرض",
+    "مرضت",
+    "أمرض",
+    "بتمرض",
+    "يمرض",
+    "مرّضني",
+    "مرضني",
+    "تعبت",
+    "بتعب",
+    "بيمرض",
+    "مرضنا"
+   ]
+  },
+  {
+   "id": "better",
+   "role": "weak",
+   "en": [
+    "better",
+    "instead",
+    "replace",
+    "replaces",
+    "rather",
+    "alternative",
+    "alternatives",
+    "substitute"
+   ],
+   "ar": [
+    "أحسن",
+    "احسن",
+    "أفضل",
+    "افضل",
+    "بدل",
+    "بدال",
+    "بديل",
+    "بدائل",
+    "عوض"
+   ]
+  },
+  {
+   "id": "enough",
+   "role": "weak",
+   "en": [
+    "enough",
+    "sufficient",
+    "suffice",
+    "skip"
+   ],
+   "ar": [
+    "بكفي",
+    "بتكفي",
+    "بيكفي",
+    "يكفي",
+    "تكفي",
+    "كافي",
+    "كافية",
+    "يغني",
+    "تغني",
+    "بيغني",
+    "بتغني",
+    "يستغني",
+    "بستغني"
+   ]
+  },
+  {
+   "id": "fear",
+   "role": "topic",
+   "en": [
+    "afraid",
+    "scared",
+    "terrified",
+    "fear",
+    "frightened",
+    "phobia",
+    "worried",
+    "anxious",
+    "nervous"
+   ],
+   "ar": [
+    "بخاف",
+    "خوف",
+    "خايف",
+    "خايفة",
+    "خايفه",
+    "رهاب",
+    "مرعوب",
+    "مرعوبة",
+    "قلقانة",
+    "قلقان",
+    "خوفي",
+    "بيخاف",
+    "بتخاف"
+   ]
+  }
+ ]
 }

@@ -3,12 +3,13 @@
 // way the palm faces. Hands have a palm, four three-jointed fingers and a thumb.
 
 import * as THREE from "../../../vendor/three/three.module.min.js";
-import { smooth, gauss, clamp } from "./util.js";
+import { smooth, gauss, clamp, hex } from "./util.js";
 import { softMat } from "./shading.js";
 import { SHOULDER } from "./body.js";
 
 export const ARM = { upper: 0.262, fore: 0.236 };
 const DOWN = new THREE.Vector3(0, -1, 0);
+const HAND_SIZE = 0.88;
 
 // A rounded limb along -Y: radius r0 at the joint (y = 0), r1 at the far end (y = -len).
 function limb(r0, r1, len, seg = 20, bulge = 0) {
@@ -57,7 +58,7 @@ const FINGERS = [
   { base: [0.0248, 0.0815, 0], len: 0.053, rz: -0.13, r: 0.86 },
 ];
 const PH = [0.46, 0.3, 0.24];
-const PR = [0.0084, 0.0075, 0.0067, 0.0058];
+const PR = [0.0076, 0.0068, 0.006, 0.0052];
 
 // Named hand shapes: how far each finger is curled (index, middle, ring, little), the thumb,
 // and how far the fingers fan apart.
@@ -75,7 +76,7 @@ export const HAND_SHAPES = {
 function buildHand(side, skinMat) {
   const root = new THREE.Group();
   const inner = new THREE.Group();
-  inner.scale.x = side;
+  inner.scale.set(side * HAND_SIZE, HAND_SIZE, HAND_SIZE);
   root.add(inner);
   const wrist = new THREE.Mesh(limb(0.0225, 0.0235, 0.07, 16), skinMat);
   wrist.position.y = 0.014;
@@ -105,8 +106,8 @@ function buildHand(side, skinMat) {
   {
     let parent = inner;
     let offset = [-0.027, 0.03, 0.006];
-    const lens = [0.038, 0.03, 0.025];
-    const rad = [0.0112, 0.0096, 0.0084, 0.0072];
+    const lens = [0.035, 0.028, 0.022];
+    const rad = [0.0104, 0.0088, 0.0076, 0.0064];
     for (let k = 0; k < 3; k++) {
       const j = new THREE.Group();
       j.rotation.order = "ZXY";
@@ -130,7 +131,7 @@ function buildHand(side, skinMat) {
       f.joints[2].rotation.x = c * 1.05;
     }
     const t = cur.thumb;
-    thumb[0].rotation.set(0.18 + 0.62 * t, -0.5 * t, 0.92 - 0.5 * t + 0.16 * (cur.spread - 0.5));
+    thumb[0].rotation.set(0.22 + 0.6 * t, -0.5 * t, 0.62 - 0.3 * t + 0.2 * (cur.spread - 0.5));
     thumb[1].rotation.set(0.55 * t, 0, -0.3 * t - 0.1);
     thumb[2].rotation.set(0.75 * t + 0.08, 0, -0.08);
   }
@@ -153,12 +154,12 @@ export function buildArm(side, look, mats) {
   const S = new THREE.Vector3(side * SHOULDER.x, SHOULDER.y, SHOULDER.z);
   const upper = new THREE.Group();
   upper.position.copy(S);
-  upper.add(new THREE.Mesh(limb(0.0505, 0.041, ARM.upper, 22, 0.002), mats.coat));
+  upper.add(new THREE.Mesh(limb(0.042, 0.037, ARM.upper, 22, 0.002), mats.coat));
   const fore = new THREE.Group();
   const sleeveLen = ARM.fore - 0.03;
-  fore.add(new THREE.Mesh(limb(0.041, 0.0335, sleeveLen, 22, 0.0015), mats.coat));
+  fore.add(new THREE.Mesh(limb(0.037, 0.032, sleeveLen, 22, 0.0015), mats.coat));
   // the cuff: a slightly wider band at the end of the sleeve
-  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.0352, 0.0345, 0.034, 22, 1, false), mats.coat);
+  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.0338, 0.0332, 0.034, 22, 1, false), mats.coat);
   cuff.position.y = -sleeveLen + 0.006;
   fore.add(cuff);
   const hand = buildHand(side, mats.skin);
@@ -209,25 +210,31 @@ export function buildArm(side, look, mats) {
 
 export function armMaterials(look) {
   return {
-    coat: softMat({ color: look.coat, shade: "#c9d3e6", rim: "#ffffff", rimAmt: 0.25, band: 0.4, soft: 0.3, fill: 0.55 }),
+    coat: softMat({ color: look.coat, shade: "#c6d0e4", rim: "#ffffff", rimAmt: 0.25, band: 0.46, soft: 0.36, fill: 0.5, edge: 0.35 }),
     skin: skinMaterial(look),
   };
 }
 
-// One skin shading for the head, neck, ears and hands, so that they match.
+// One skin shading for the head, neck, ears and hands, so that they match. The shade is the
+// palette's own darker skin tone, expressed as a tint of the base tone.
 export function skinMaterial(look, extra = {}) {
+  const a = hex(look.skin);
+  const b = hex(look.skinShade);
+  const tint = a.map((v, i) => clamp((b[i] / v) * (i === 0 ? 1.0 : 0.94), 0, 1));
+  const shade = "#" + tint.map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
   return softMat({
     color: look.skin,
-    shade: "#e0a892",
+    shade,
     rim: "#ffe9d6",
-    glow: "#ff7448",
-    rimAmt: 0.3,
+    glow: "#ff8a5c",
+    rimAmt: 0.28,
     rimPow: 3.0,
-    band: 0.42,
-    soft: 0.3,
-    sss: 0.06,
-    fill: 0.5,
-    spec: 0.04,
+    band: 0.5,
+    soft: 0.36,
+    sss: 0.03,
+    fill: 0.42,
+    edge: 0.5,
+    spec: 0.03,
     gloss: 18,
     ...extra,
   });

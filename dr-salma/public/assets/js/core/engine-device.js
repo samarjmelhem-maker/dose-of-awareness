@@ -20,6 +20,21 @@ export function fingerprint(text) {
   return ("0000000" + h.toString(16)).slice(-8);
 }
 
+// Cuts a long text into parts of at most `max` characters, at the end of a sentence where it can.
+export function splitForSpeech(text, max) {
+  const out = [];
+  let rest = String(text || "").trim();
+  while (rest.length > max) {
+    const part = rest.slice(0, max);
+    const cut = Math.max(part.lastIndexOf("\n"), part.lastIndexOf(". "), part.lastIndexOf("؟ "), part.lastIndexOf("? "), part.lastIndexOf("! "), part.lastIndexOf("، "));
+    const at = cut > max * 0.4 ? cut + 1 : max;
+    out.push(rest.slice(0, at).trim());
+    rest = rest.slice(at).trim();
+  }
+  if (rest) out.push(rest);
+  return out;
+}
+
 const uniq = (list) => [...new Set((list || []).filter(Boolean))];
 const pick = (lang) => (lang === "en" ? "en" : "ar");
 const SILENCE = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
@@ -209,6 +224,7 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
   let clipsP = null;
   let clipsBase = "";
   let clipsCount = 0;
+  let clipsKnown = false;
 
   function loadClips() {
     if (clipsP) return clipsP;
@@ -230,6 +246,7 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     }
     clipsP = clipsP.then((c) => {
       const table = c && typeof c === "object" ? c : {};
+      clipsKnown = true;
       clipsCount = ["ar", "en"].reduce((n, l) => n + (table[l] && typeof table[l] === "object" ? Object.keys(table[l]).length : 0), 0);
       return table;
     });
@@ -289,11 +306,12 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
   // Nothing is prepared unless there is something to play (a recording or the phone's own voice).
   function unlock() {
     if (unlocked) return;
+    if (!clipsKnown) {
+      loadClips(); // the list is not read yet: the next tap unlocks
+      return;
+    }
     unlocked = true;
-    loadClips().then(() => {
-      /* the count is known for the next tap */
-    });
-    if (!clipsCount && !env.clips) return;
+    if (!clipsCount) return;
     try {
       const a = element();
       if (a) {

@@ -1,0 +1,21 @@
+{
+ "about": "Short statements for the \"rumour or fact?\" game. Each one is tied to a reviewed answer, and that answer's own text is shown as the explanation. A statement only restates what its answer says.",
+ "items": [
+  { "id": "mf01", "cardId": "R01", "verdict": "rumour", "statement": { "en": "The flu shot gives you the flu.", "ar": "مطعوم الإنفلونزا بالحقن يسبّب الإنفلونزا." } },
+  { "id": "mf02", "cardId": "R03", "verdict": "fact", "statement": { "en": "The flu vaccine is renewed every season.", "ar": "يُجدَّد مطعوم الإنفلونزا كل موسم." } },
+  { "id": "mf03", "cardId": "R05", "verdict": "rumour", "statement": { "en": "An antibiotic treats the flu.", "ar": "المضاد الحيوي يعالج الإنفلونزا." } },
+  { "id": "mf04", "cardId": "R07", "verdict": "fact", "statement": { "en": "The injected flu vaccine is recommended in any trimester of pregnancy.", "ar": "يُوصى بمطعوم الإنفلونزا بالحقن في أي مرحلة من الحمل." } },
+  { "id": "mf05", "cardId": "R08", "verdict": "fact", "statement": { "en": "A mother can keep breastfeeding after the flu shot.", "ar": "تستطيع الأم الاستمرار في الرضاعة بعد حقنة الإنفلونزا." } },
+  { "id": "mf06", "cardId": "R12", "verdict": "rumour", "statement": { "en": "The pneumococcal conjugate vaccine contains live bacteria.", "ar": "مطعوم المكورات الرئوية المقترن يحتوي على بكتيريا حيّة." } },
+  { "id": "mf07", "cardId": "R19", "verdict": "rumour", "statement": { "en": "A study proved that the pneumococcal vaccine causes deaths.", "ar": "أثبتت دراسة أن مطعوم المكورات الرئوية يسبّب الوفاة." } },
+  { "id": "mf08", "cardId": "R25", "verdict": "rumour", "statement": { "en": "No sore arm and no fever means the vaccine did not work.", "ar": "إذا لم يظهر ألم أو حرارة بعد المطعوم فهذا يعني أنه لم ينجح." } },
+  { "id": "mf09", "cardId": "R30", "verdict": "rumour", "statement": { "en": "Eating well does the same job as the flu vaccine.", "ar": "الغذاء الجيد يقوم بعمل مطعوم الإنفلونزا." } },
+  { "id": "mf10", "cardId": "A02", "verdict": "rumour", "statement": { "en": "The HPV vaccine causes infertility.", "ar": "مطعوم فيروس الورم الحليمي البشري يسبّب العقم." } },
+  { "id": "mf11", "cardId": "A03", "verdict": "fact", "statement": { "en": "Cervical screening is still needed after the HPV vaccine.", "ar": "تبقى فحوصات عنق الرحم مطلوبة بعد مطعوم فيروس الورم الحليمي البشري." } },
+  { "id": "mf12", "cardId": "A13", "verdict": "rumour", "statement": { "en": "Vaccination causes autism.", "ar": "التطعيم يسبّب التوحّد." } },
+  { "id": "mf13", "cardId": "A15", "verdict": "rumour", "statement": { "en": "A child has to go through measles to be protected from it.", "ar": "لا بدّ أن يمرّ الطفل بالحصبة حتى يكتسب الحماية منها." } },
+  { "id": "mf14", "cardId": "A17", "verdict": "rumour", "statement": { "en": "A breastfed baby does not need his own vaccines.", "ar": "الطفل الذي يرضع رضاعة طبيعية لا يحتاج إلى مطاعيمه." } },
+  { "id": "mf15", "cardId": "A28", "verdict": "rumour", "statement": { "en": "The rotavirus vaccine can be given as a catch-up dose at any age.", "ar": "يمكن إعطاء مطعوم الروتا كجرعة استدراكية في أي عمر." } },
+  { "id": "mf16", "cardId": "A30", "verdict": "rumour", "statement": { "en": "The HPV vaccine and the hepatitis B vaccine protect against the same infection.", "ar": "مطعوم فيروس الورم الحليمي البشري ومطعوم التهاب الكبد ب يحميان من العدوى نفسها." } }
+ ]
+}

@@ -1,25 +1,28 @@
 // The painted face of Dr Salma: eyes, lashes, brows, lips, teeth, tongue and blush are drawn
 // on one canvas that is wrapped onto the front of the 3D head.
 // Everything is drawn in "face units": x to the viewer's right, y up, origin at the centre of
-// the skull; the eye line sits a little below the origin and the chin near y = -1.27.
+// the skull; the eye line sits a little below the origin and the chin near y = -1.1.
 
 import { clamp, lerp, rgba, bez, bezTan, mixHex } from "./util.js";
 
 export const FACE = {
-  x0: -0.92,
-  x1: 0.92,
-  y0: -1.4,
-  y1: 0.44,
-  eyeX: 0.35,
-  eyeY: -0.135,
-  eyeW: 0.4,
-  noseY: -0.56,
-  mouthY: -0.85,
+  x0: -0.9,
+  x1: 0.9,
+  y0: -1.2,
+  y1: 0.96,
+  eyeX: 0.392,
+  eyeY: -0.125,
+  eyeW: 0.5,
+  noseY: -0.475,
+  mouthY: -0.752,
 };
 
 export const PALETTE = {
   skin: "#e9bd9b",
   skinShade: "#c98c6c",
+  skinLight: "#f3d2b8",
+  hair: "#2e1b14",
+  hairLight: "#7a4a30",
   lip: "#c9616d",
   lipDark: "#a84655",
   lipLight: "#dc8088",
@@ -48,8 +51,8 @@ export const MOUTH_KEYS = ["hw", "cy", "pkx", "upk", "udip", "ui", "li", "lo", "
 const M = (o) => MOUTH_KEYS.map((k) => o[k] || 0);
 
 export const MOUTH_SHAPES = {
-  rest: M({ hw: 0.238, cy: 0.012, pkx: 0.068, upk: 0.074, udip: 0.054, ui: 0, li: 0, lo: -0.104, full: 1 }),
-  mbp: M({ hw: 0.234, cy: 0.006, pkx: 0.066, upk: 0.064, udip: 0.048, ui: -0.002, li: -0.002, lo: -0.09, full: 0.8 }),
+  rest: M({ hw: 0.256, cy: 0.014, pkx: 0.068, upk: 0.074, udip: 0.054, ui: 0, li: 0, lo: -0.104, full: 1 }),
+  mbp: M({ hw: 0.25, cy: 0.008, pkx: 0.066, upk: 0.064, udip: 0.048, ui: -0.002, li: -0.002, lo: -0.09, full: 0.8 }),
   fv: M({ hw: 0.23, cy: 0.006, pkx: 0.066, upk: 0.08, udip: 0.061, ui: 0.032, li: 0.008, lo: -0.086, tT: 1, jaw: 0.1, full: 0.8 }),
   aa: M({ hw: 0.222, cy: -0.004, pkx: 0.066, upk: 0.088, udip: 0.07, ui: 0.034, li: -0.132, lo: -0.238, tT: 0.75, tB: 0.2, tng: 0.85, jaw: 1, full: 1 }),
   e: M({ hw: 0.246, cy: 0.006, pkx: 0.068, upk: 0.08, udip: 0.062, ui: 0.03, li: -0.072, lo: -0.178, tT: 0.9, tB: 0.3, tng: 0.5, jaw: 0.55, full: 1 }),
@@ -82,12 +85,14 @@ export function blendMouth(weights, expr, out) {
     for (let i = 0; i < n; i++) res[i] += V[i] * w;
   }
   const open = clamp((res[IDX.ui] - res[IDX.li]) / 0.12);
-  const round = clamp((0.238 - res[IDX.hw]) / 0.1);
+  const round = clamp((0.25 - res[IDX.hw]) / 0.1);
   const smile = (expr.smile || 0) * (1 - 0.45 * open) * (1 - 0.8 * round);
   const grin = (expr.grin || 0) * (1 - round);
   const serious = expr.serious || 0;
-  res[IDX.hw] += 0.036 * smile - 0.012 * serious;
-  res[IDX.cy] += 0.036 * smile - 0.02 * serious;
+  res[IDX.hw] += 0.042 * smile - 0.012 * serious;
+  res[IDX.cy] += 0.062 * smile - 0.026 * serious;
+  res[IDX.ui] += 0.012 * smile;
+  res[IDX.li] += 0.012 * smile;
   res[IDX.upk] -= 0.007 * smile;
   res[IDX.udip] -= 0.005 * smile;
   res[IDX.lo] += 0.008 * smile;
@@ -166,7 +171,10 @@ function blob(ctx, x, y, rx, ry, color, alpha, rot = 0) {
   ctx.restore();
 }
 
-export function createFacePainter({ size = 1024, palette = {} } = {}) {
+// hairline: optional list of [x, y] points (face units, from her right to her left) below
+// which there is skin and above which there is hair; it is painted on the forehead so that
+// the edge of the hair is soft.
+export function createFacePainter({ size = 1024, palette = {}, hairline = null } = {}) {
   const pal = { ...PALETTE, ...palette };
   const canvas = document.createElement("canvas");
   const base = document.createElement("canvas");
@@ -185,64 +193,101 @@ export function createFacePainter({ size = 1024, palette = {} } = {}) {
     c.fillStyle = pal.skin;
     c.fillRect(0, 0, base.width, base.height);
     toFace(c);
+    paintModelling(c);
+    if (hairline) paintHairline(c);
+  }
+
+  function paintHairline(c) {
+    const trace = () => {
+      c.beginPath();
+      c.moveTo(FACE.x0 - 0.1, hairline[0][1]);
+      for (const q of hairline) c.lineTo(q[0], q[1]);
+      c.lineTo(FACE.x1 + 0.1, hairline[hairline.length - 1][1]);
+      c.lineTo(FACE.x1 + 0.1, FACE.y1 + 0.1);
+      c.lineTo(FACE.x0 - 0.1, FACE.y1 + 0.1);
+      c.closePath();
+    };
+    // the shade that the hair casts on the forehead and temples
+    c.save();
+    c.shadowColor = rgba(mixHex(pal.skinShade, "#7a3f30", 0.45), 0.55);
+    c.shadowBlur = 0.085 * k;
+    c.shadowOffsetY = 0.03 * k;
+    c.fillStyle = pal.hair;
+    trace();
+    c.fill();
+    c.restore();
+    // a soft root line: fine hairs fading into the skin
+    c.save();
+    c.shadowColor = rgba(pal.hair, 0.9);
+    c.shadowBlur = 0.022 * k;
+    c.fillStyle = pal.hair;
+    trace();
+    c.fill();
+    c.restore();
+  }
+
+  function paintModelling(c) {
     const sh = mixHex(pal.skinShade, "#8a4a38", 0.35);
+    const light = mixHex(pal.skinLight, "#fff6ea", 0.4);
     const { eyeX, eyeY, noseY, mouthY } = FACE;
+    // a soft glow over the middle of the face
+    blob(c, 0, noseY + 0.12, 0.78, 0.8, light, 0.3);
+    // light on the forehead, the bridge and the chin
+    blob(c, -0.04, eyeY + 0.5, 0.42, 0.24, light, 0.3);
+    blob(c, 0, mouthY - 0.27, 0.11, 0.07, light, 0.22);
     for (const s of [-1, 1]) {
-      // eye socket and lid tone
-      blob(c, s * (eyeX + 0.01), eyeY + 0.05, 0.3, 0.2, sh, 0.2);
-      blob(c, s * (eyeX + 0.03), eyeY + 0.13, 0.25, 0.085, "#9a5a50", 0.24);
-      blob(c, s * (eyeX + 0.1), eyeY + 0.1, 0.16, 0.07, "#8a4d48", 0.16);
+      // eye socket and a soft lid tone
+      blob(c, s * (eyeX + 0.01), eyeY + 0.06, 0.33, 0.21, sh, 0.2);
+      blob(c, s * (eyeX + 0.03), eyeY + 0.15, 0.28, 0.09, "#9a5a50", 0.26);
+      blob(c, s * (eyeX + 0.13), eyeY + 0.11, 0.17, 0.075, "#8a4d48", 0.18);
       // under-eye softness
-      blob(c, s * (eyeX - 0.02), eyeY - 0.11, 0.2, 0.05, sh, 0.1);
-      // blush
-      blob(c, s * 0.5, -0.44, 0.27, 0.17, pal.blush, 0.38, s * 0.25);
-      blob(c, s * 0.46, -0.42, 0.14, 0.09, "#f28a86", 0.16);
-      // cheekbone light
-      blob(c, s * 0.5, -0.27, 0.16, 0.05, "#fff1e2", 0.16, s * 0.2);
+      blob(c, s * (eyeX - 0.02), eyeY - 0.12, 0.22, 0.05, sh, 0.08);
+      // blush and the light on the cheekbone
+      blob(c, s * 0.49, noseY + 0.05, 0.27, 0.17, pal.blush, 0.36, s * 0.25);
+      blob(c, s * 0.45, noseY + 0.07, 0.14, 0.09, "#f28a86", 0.15);
+      blob(c, s * 0.5, noseY + 0.2, 0.17, 0.05, light, 0.3, s * 0.2);
+      // the soft shade under the cheekbone toward the jaw
+      blob(c, s * 0.6, mouthY + 0.02, 0.14, 0.2, sh, 0.12, s * -0.3);
     }
-    // nose: a soft shadow down the far side of the bridge, a light on the ridge and tip
+    // nose: soft shades down the sides of the bridge, a light on the ridge and the tip
     c.save();
     c.lineCap = "round";
-    c.shadowColor = rgba(sh, 0.5);
     c.shadowBlur = 0.03 * k;
-    c.strokeStyle = rgba(sh, 0.16);
-    c.lineWidth = 0.034;
-    c.beginPath();
-    c.moveTo(0.105, eyeY + 0.13);
-    c.bezierCurveTo(0.06, eyeY - 0.02, 0.07, noseY + 0.2, 0.1, noseY + 0.02);
-    c.stroke();
-    c.strokeStyle = rgba(sh, 0.07);
-    c.beginPath();
-    c.moveTo(-0.105, eyeY + 0.13);
-    c.bezierCurveTo(-0.06, eyeY - 0.02, -0.07, noseY + 0.2, -0.1, noseY + 0.02);
-    c.stroke();
-    c.restore();
-    blob(c, -0.004, noseY + 0.22, 0.022, 0.2, "#fff3e6", 0.2);
-    blob(c, -0.012, noseY + 0.02, 0.05, 0.042, "#fff3e6", 0.34);
-    // under the tip, the wings and the nostrils
-    blob(c, 0, noseY - 0.105, 0.1, 0.028, sh, 0.34);
     for (const s of [-1, 1]) {
-      blob(c, s * 0.064, noseY - 0.082, 0.034, 0.015, "#6e3328", 0.7, s * 0.35);
+      c.shadowColor = rgba(sh, s > 0 ? 0.55 : 0.3);
+      c.strokeStyle = rgba(sh, s > 0 ? 0.13 : 0.06);
+      c.lineWidth = 0.03;
+      c.beginPath();
+      c.moveTo(s * 0.1, eyeY + 0.14);
+      c.bezierCurveTo(s * 0.05, eyeY - 0.02, s * 0.06, noseY + 0.2, s * 0.088, noseY + 0.03);
+      c.stroke();
+    }
+    c.restore();
+    blob(c, -0.004, noseY + 0.2, 0.02, 0.18, light, 0.3);
+    blob(c, -0.01, noseY + 0.02, 0.036, 0.032, "#fff6ec", 0.34);
+    // under the tip, the wings and the nostrils
+    blob(c, 0, noseY - 0.09, 0.07, 0.02, sh, 0.26);
+    for (const s of [-1, 1]) {
+      blob(c, s * 0.048, noseY - 0.07, 0.024, 0.0105, "#6e3328", 0.62, s * 0.4);
       c.save();
       c.lineCap = "round";
-      c.strokeStyle = rgba(sh, 0.36);
-      c.lineWidth = 0.008;
+      c.strokeStyle = rgba(sh, 0.34);
+      c.lineWidth = 0.007;
       c.beginPath();
-      c.moveTo(s * 0.108, noseY - 0.01);
-      c.bezierCurveTo(s * 0.132, noseY - 0.04, s * 0.128, noseY - 0.085, s * 0.098, noseY - 0.095);
+      c.moveTo(s * 0.092, noseY - 0.004);
+      c.bezierCurveTo(s * 0.114, noseY - 0.03, s * 0.11, noseY - 0.072, s * 0.084, noseY - 0.082);
       c.stroke();
       c.restore();
     }
-    // philtrum and the hollow under the lower lip
-    blob(c, 0, mouthY + 0.125, 0.02, 0.045, sh, 0.12);
-    blob(c, 0, -1.115, 0.1, 0.06, "#fff3e6", 0.1);
+    // philtrum
+    blob(c, 0, mouthY + 0.115, 0.018, 0.04, sh, 0.12);
   }
 
   function resize(n) {
     size = n;
-    canvas.width = canvas.height = n;
-    base.width = base.height = n;
     k = n / (FACE.x1 - FACE.x0);
+    canvas.width = base.width = n;
+    canvas.height = base.height = Math.round(k * (FACE.y1 - FACE.y0));
     ctx = canvas.getContext("2d");
     paintBase();
     lastSig = "";
@@ -257,8 +302,8 @@ export function createFacePainter({ size = 1024, palette = {} } = {}) {
     const wide = st.wide || 0;
     const gx = clamp(st.gazeX || 0, -1, 1);
     const gy = clamp(st.gazeY || 0, -1, 1);
-    const up = 0.118 * (1 + 0.2 * wide) + gy * 0.012 - squint * 0.008;
-    const lo = 0.066 * (1 - 0.42 * squint) * (1 + 0.1 * wide);
+    const up = 0.136 * (1 + 0.2 * wide) + gy * 0.012 - squint * 0.012;
+    const lo = 0.075 * (1 - 0.45 * squint) * (1 + 0.1 * wide);
     const X = (lx, ly) => [ex + side * lx, eyeY + ly];
     const I = X(-0.5 * w, -0.012);
     const O = X(0.5 * w, 0.04);
@@ -289,9 +334,9 @@ export function createFacePainter({ size = 1024, palette = {} } = {}) {
       ctx.fillRect(ex - 0.3, eyeY - 0.2, 0.6, 0.4);
       blob(ctx, I[0] + side * 0.012, I[1] + 0.004, 0.03, 0.022, "#dc8f8a", 0.55);
       // iris
-      const r = 0.104;
-      const cx = ex + gx * 0.05;
-      const cy = eyeY + 0.035 + gy * 0.03;
+      const r = 0.125;
+      const cx = ex + gx * 0.062;
+      const cy = eyeY + 0.032 + gy * 0.032;
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -323,7 +368,7 @@ export function createFacePainter({ size = 1024, palette = {} } = {}) {
         ctx.stroke();
       }
       // pupil
-      ctx.fillStyle = "#120906";
+      ctx.fillStyle = pal.pupil || "#120906";
       ctx.beginPath();
       ctx.arc(cx, cy, r * 0.43, 0, Math.PI * 2);
       ctx.fill();
@@ -338,11 +383,11 @@ export function createFacePainter({ size = 1024, palette = {} } = {}) {
       // catchlights (same side on both eyes: the key light is up and to the viewer's left)
       ctx.fillStyle = "rgba(255,255,255,0.97)";
       ctx.beginPath();
-      ctx.ellipse(cx - 0.034, cy + 0.04, 0.027, 0.031, -0.3, 0, Math.PI * 2);
+      ctx.ellipse(cx - 0.038, cy + 0.045, 0.03, 0.034, -0.3, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = "rgba(255,255,255,0.7)";
       ctx.beginPath();
-      ctx.arc(cx + 0.04, cy - 0.036, 0.012, 0, Math.PI * 2);
+      ctx.arc(cx + 0.045, cy - 0.04, 0.0135, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
@@ -363,7 +408,7 @@ export function createFacePainter({ size = 1024, palette = {} } = {}) {
     // upper lash line with a small wing
     const tIn = 0.012;
     const tOut = 0.03 + 0.006 * open;
-    const wing = X(0.5 * w + 0.07, 0.04 + 0.052 - 0.02 * blink);
+    const wing = X(0.5 * w + 0.04, 0.04 + 0.034 - 0.02 * blink);
     ctx.fillStyle = pal.lash;
     ctx.beginPath();
     ctx.moveTo(I[0] - side * 0.004, I[1] - 0.004);
@@ -417,11 +462,11 @@ export function createFacePainter({ size = 1024, palette = {} } = {}) {
     const { eyeY } = FACE;
     const raise = (side < 0 ? st.browL : st.browR) || 0;
     const inner = st.browInner || 0;
-    const by = eyeY + 0.235 + raise * 0.05;
-    const P0 = [side * 0.165, by - 0.012 + inner * 0.05];
-    const C1 = [side * 0.31, by + 0.052 + inner * 0.022 + raise * 0.01];
-    const C2 = [side * 0.52, by + 0.082 + raise * 0.014];
-    const P3 = [side * 0.672, by + 0.004 - inner * 0.012];
+    const by = eyeY + 0.262 + raise * 0.055;
+    const P0 = [side * 0.18, by - 0.012 + inner * 0.055];
+    const C1 = [side * 0.31, by + 0.044 + inner * 0.024 + raise * 0.01];
+    const C2 = [side * 0.56, by + 0.086 + raise * 0.016];
+    const P3 = [side * 0.725, by + 0.004 - inner * 0.014];
     const N = 18;
     const topPts = [];
     const botPts = [];
@@ -431,16 +476,16 @@ export function createFacePainter({ size = 1024, palette = {} } = {}) {
       const tg = bezTan(P0, C1, C2, P3, t);
       const nx = -tg[1] * side;
       const ny = tg[0] * side;
-      const body = lerp(0.05, 0.036, t) * (1 - Math.pow(clamp((t - 0.5) / 0.5), 1.6) * 0.93);
+      const body = lerp(0.066, 0.046, t) * (1 - Math.pow(clamp((t - 0.52) / 0.48), 1.5) * 0.9);
       const start = 0.55 + 0.45 * Math.sin(clamp(t / 0.16) * Math.PI * 0.5);
       const th = body * start;
       topPts.push([p[0] + nx * th * 0.5, p[1] + ny * th * 0.5]);
       botPts.push([p[0] - nx * th * 0.5, p[1] - ny * th * 0.5]);
     }
     ctx.save();
-    ctx.fillStyle = rgba(pal.brow, 0.93);
-    ctx.shadowColor = rgba(pal.brow, 0.55);
-    ctx.shadowBlur = 0.012 * k;
+    ctx.fillStyle = rgba(pal.brow, 0.88);
+    ctx.shadowColor = rgba(pal.brow, 0.6);
+    ctx.shadowBlur = 0.016 * k;
     ctx.beginPath();
     ctx.moveTo(topPts[0][0], topPts[0][1]);
     for (let i = 1; i <= N; i++) ctx.lineTo(topPts[i][0], topPts[i][1]);

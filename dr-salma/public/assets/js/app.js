@@ -1,0 +1,604 @@
+// Dr Salma: the frame of the app.
+// What it does: chooses the language and the reading direction, shows the header, the five tabs and the "more" menu,
+// moves between the screens (plain #hash addresses), finds out what this browser allows (microphone, sharing, frames),
+// and hands every screen one shared toolbox (ctx). The conversation screen stays loaded so that Dr Salma is not
+// rebuilt on every visit to it; the other screens are fetched only when they are opened.
+// What it costs: nothing. Nothing here contacts another address.
+
+import { config } from "./config.js";
+import { kb } from "../data/kb.js";
+import { store } from "./core/store.js";
+import { translate, loadViewStrings, formatDate } from "./i18n.js";
+import { mount as mountTalk } from "./views/talk.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const params = new URLSearchParams(location.search);
+
+/* ───────────── what this browser allows ───────────── */
+
+function detectEnv() {
+  let inFrame = false;
+  try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+  const nav = navigator;
+  let reducedMotion = false;
+  try { reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { /* stays false */ }
+  return {
+    inFrame,
+    embed: params.get("embed") === "1",
+    app: params.get("app") === "1",
+    online: nav.onLine !== false,
+    review: params.get("review") || "",
+    reducedMotion,
+    canShare: !inFrame && typeof nav.share === "function",
+    canPrint: !inFrame && typeof window.print === "function",
+    canCopy: !!(nav.clipboard && typeof nav.clipboard.writeText === "function"),
+    canServiceWorker: !inFrame && "serviceWorker" in nav && location.protocol !== "file:" && params.get("embed") !== "1"
+  };
+}
+const env = detectEnv();
+
+/* ───────────── small DOM helpers (data always goes in as text) ───────────── */
+
+export function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const key of Object.keys(attrs)) {
+      const value = attrs[key];
+      if (value == null || value === false) continue;
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = value;
+      else if (key === "dataset") Object.assign(node.dataset, value);
+      else if (key === "on") { for (const type of Object.keys(value)) node.addEventListener(type, value[type]); }
+      else if (key.startsWith("on") && typeof value === "function") node.addEventListener(key.slice(2).toLowerCase(), value);
+      else if (value === true) node.setAttribute(key, "");
+      else node.setAttribute(key, String(value));
+    }
+  }
+  append(node, children);
+  return node;
+}
+function append(node, children) {
+  for (const child of children) {
+    if (child == null || child === false) continue;
+    if (Array.isArray(child)) append(node, child);
+    else node.appendChild(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+}
+
+const ICONS = {
+  talk: "M4 5.5h16v10.5h-8.5L7 19.5V16H4z",
+  learn: "M12 6c-2.7-1.5-5.3-1.5-8-.5v13c2.7-1 5.3-1 8 .5 2.7-1.5 5.3-1.5 8-.5v-13c-2.7-1-5.3-1-8 .5z M12 6v13",
+  journey: "M6 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M8 17.5h6.5a3 3 0 0 0 0-6h-5a2.5 2.5 0 0 1 0-5H16",
+  myths: "M4 10v4h3l7 4V6l-7 4z M17 9.5a3.5 3.5 0 0 1 0 5 M19.3 7a7 7 0 0 1 0 10",
+  visit: "M9 4.5h6v3H9z M9 6H5.5v14.5h13V6H15 M9 14l2.2 2.2L15.5 12",
+  more: "M5 12h.01 M12 12h.01 M19 12h.01",
+  alert: "M12 4 2.8 19.5h18.4z M12 10v4.5 M12 17.2v.1",
+  send: "M4 12h15 M13 6l6 6-6 6",
+  mic: "M12 3.5a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V6.5a3 3 0 0 0-3-3z M5.5 11a6.5 6.5 0 0 0 13 0 M12 17.5V21",
+  stop: "M7.5 7.5h9v9h-9z",
+  sound: "M4 9.5v5h3.5L12 18V6L7.5 9.5z M15.5 9a4 4 0 0 1 0 6 M18 6.5a7.5 7.5 0 0 1 0 11",
+  mute: "M4 9.5v5h3.5L12 18V6L7.5 9.5z M16 9.5l5 5 M21 9.5l-5 5",
+  close: "M6 6l12 12 M18 6 6 18",
+  source: "M7 3.5h10v17l-5-3.5-5 3.5z",
+  external: "M9 6h9v9 M18 6 7 17",
+  phone: "M6 3.5h3.5l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5V18a2.5 2.5 0 0 1-2.5 2.5C10.5 20.5 3.5 13.5 3.5 6A2.5 2.5 0 0 1 6 3.5z",
+  trash: "M5 7h14 M9.5 7V4.5h5V7 M7 7l1 13h8l1-13",
+  info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 11v5.5 M12 7.6v.1",
+  globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.8 3 2.8 15 0 18 M12 3c-2.8 3-2.8 15 0 18",
+  list: "M8.5 7H19 M8.5 12H19 M8.5 17H19 M5 7h.01 M5 12h.01 M5 17h.01",
+  pin: "M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  arrow: "M5 12h14 M13 6l6 6-6 6"
+};
+export function icon(name) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const path = document.createElementNS(SVG_NS, "path");
+  path.setAttribute("d", ICONS[name] || ICONS.info);
+  if (name === "more" || name === "list") path.setAttribute("stroke-width", name === "more" ? "3" : "2");
+  svg.appendChild(path);
+  return svg;
+}
+
+/* ───────────── language ───────────── */
+
+function firstLang() {
+  const asked = params.get("lang");
+  if (asked === "ar" || asked === "en") return asked;
+  const kept = store.get("lang", null);
+  return kept === "en" ? "en" : "ar";
+}
+let lang = firstLang();
+const t = (key, vars) => translate(lang, key, vars);
+const L = (pair) => (pair && typeof pair === "object" ? (pair[lang] || pair.ar || pair.en || "") : (pair || ""));
+
+function applyLang() {
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = lang === "ar" ? "د. سلمى · Dr Salma" : "Dr Salma · د. سلمى";
+}
+
+/* ───────────── announcements, toast, sheets ───────────── */
+
+const announcer = document.getElementById("announcer");
+function announce(text) {
+  if (!announcer) return;
+  announcer.textContent = "";
+  window.setTimeout(() => { announcer.textContent = text || ""; }, 60);
+}
+
+const toastBox = document.getElementById("toast");
+let toastTimer = 0;
+function toast(text) {
+  if (!toastBox || !text) return;
+  toastBox.textContent = text;
+  toastBox.classList.add("is-on");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    toastBox.classList.remove("is-on");
+    window.setTimeout(() => { if (!toastBox.classList.contains("is-on")) toastBox.textContent = ""; }, 260);
+  }, Math.min(9000, 3200 + text.length * 45));
+}
+
+const sheetHost = document.getElementById("sheets");
+const behind = ["top", "main", "tabbar", "ribbon"].map((id) => document.getElementById(id)).filter(Boolean);
+let sheetSeq = 0;
+const openSheets = [];
+
+// Opens a panel over the page. Returns { close(), panel }. Escape, the close button and a tap outside close it.
+function sheet({ title, body, actions, onClose, closable = true, name = "" }) {
+  const id = "sheet-title-" + (++sheetSeq);
+  const before = document.activeElement;
+  let closed = false;
+  const closeBtn = closable ? el("button", { class: "sheet__close", type: "button", "aria-label": t("sheet.close"), onClick: () => api.close("button") }, icon("close")) : null;
+  const panel = el("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": id, tabindex: "-1", dataset: { sheet: name } },
+    el("div", { class: "sheet__head" }, el("h2", { class: "sheet__title", id, text: title }), closeBtn),
+    el("div", { class: "sheet__body" }, body),
+    actions && actions.length ? el("div", { class: "sheet__actions" }, actions) : null
+  );
+  const back = el("div", { class: "sheet-back" }, panel);
+  back.addEventListener("mousedown", (event) => { if (event.target === back && closable) api.close("outside"); });
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && closable) { event.stopPropagation(); api.close("escape"); return; }
+    if (event.key !== "Tab") return;
+    const items = panel.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex="0"]');
+    if (!items.length) { event.preventDefault(); return; }
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  const api = {
+    panel,
+    close(reason) {
+      if (closed) return;
+      closed = true;
+      back.remove();
+      const at = openSheets.indexOf(api);
+      if (at >= 0) openSheets.splice(at, 1);
+      if (!openSheets.length) behind.forEach((node) => { node.inert = false; });
+      if (before && typeof before.focus === "function" && document.contains(before)) { try { before.focus({ preventScroll: true }); } catch (e) { /* nothing to restore */ } }
+      if (onClose) onClose(reason || "");
+    }
+  };
+  openSheets.push(api);
+  behind.forEach((node) => { node.inert = true; });
+  sheetHost.appendChild(back);
+  const target = panel.querySelector(".sheet__actions .btn, .sheet__body button, .sheet__body a[href]") || closeBtn || panel;
+  try { target.focus({ preventScroll: true }); } catch (e) { /* focus is a courtesy */ }
+  return api;
+}
+
+/* ───────────── sources ───────────── */
+
+let health = { groups: [], topics: [], sources: {} };
+
+// A source that the safety rules name and that the health library may not hold yet.
+const EXTRA_SOURCES = {
+  "H-CDC-HEARHER": { id: "H-CDC-HEARHER", title: "Urgent Maternal Warning Signs", publisher: "CDC Hear Her campaign", url: "https://www.cdc.gov/hearher/maternal-warning-signs/index.html", jurisdiction: "US", kind: "other-country-guidance" }
+};
+
+function findSource(id) {
+  const raw = (kb.sources && kb.sources[id]) || (health.sources && health.sources[id]) || EXTRA_SOURCES[id];
+  if (!raw) return null;
+  const url = typeof raw.url === "string" && /^https?:\/\//i.test(raw.url) ? raw.url : "";
+  return {
+    id,
+    title: raw.title || id,
+    url,
+    who: L(raw.authority) || raw.publisher || raw.site || "",
+    jurisdiction: raw.jurisdiction || "OTHER",
+    kind: raw.kind || "",
+    year: raw.year || ""
+  };
+}
+function uniqueSources(ids) {
+  const seen = new Set();
+  const list = [];
+  for (const id of ids || []) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const found = findSource(id);
+    if (found) list.push(found);
+  }
+  return list;
+}
+function jurisdictionLabel(code) {
+  return t("src.j." + (["JO", "GLOBAL", "US", "UK"].includes(code) ? code : "OTHER"));
+}
+
+// A row of small source chips. Pressing one opens the stamped source cards.
+function sourceChips(ids) {
+  const list = uniqueSources(ids);
+  const row = el("div", { class: "srcs" });
+  for (const item of list) {
+    row.appendChild(el("button", { class: "src", type: "button", dataset: { j: item.jurisdiction, id: item.id }, onClick: () => openSources(ids, item.id) },
+      el("span", { class: "src__where", text: jurisdictionLabel(item.jurisdiction) }),
+      el("span", { class: "src__who", text: item.who || item.title })
+    ));
+  }
+  if (!list.length) row.hidden = true;
+  return row;
+}
+
+function openSources(ids, focusId) {
+  const list = uniqueSources(ids);
+  if (!list.length) return null;
+  const checked = t("src.checked", { d: formatDate(config.reviewed || (kb.meta && kb.meta.evidenceChecked) || "", lang) });
+  const cards = list.map((item) => {
+    const kindKey = "src.k." + item.kind;
+    const kind = item.kind && t(kindKey) !== kindKey ? t(kindKey) : "";
+    return el("article", { class: "srccard", dataset: { j: item.jurisdiction, id: item.id } },
+      el("div", { class: "srccard__top" },
+        el("span", { class: "srccard__who", text: item.who, dir: "auto" }),
+        el("span", { class: "stamp", text: jurisdictionLabel(item.jurisdiction) })
+      ),
+      el("p", { class: "srccard__title", text: item.title, dir: "auto" }),
+      el("p", { class: "srccard__meta", text: [kind, item.id, checked].filter(Boolean).join(" · ") }),
+      item.url ? el("a", { class: "srccard__link", href: item.url, target: "_blank", rel: "noopener noreferrer" }, t("src.open"), icon("external")) : null,
+      item.url ? el("p", { class: "srccard__meta", text: item.url.replace(/^https?:\/\//i, "").split("/")[0], dir: "ltr" }) : null
+    );
+  });
+  const opened = sheet({ title: t("talk.sourcesFor"), body: cards, name: "sources" });
+  if (focusId) {
+    const card = Array.from(opened.panel.querySelectorAll(".srccard")).find((node) => node.dataset.id === focusId);
+    if (card && card.scrollIntoView) card.scrollIntoView({ block: "center" });
+  }
+  return opened;
+}
+
+/* ───────────── the conversation (built elsewhere; the frame must stand without it) ───────────── */
+
+// A quiet stand-by used only when the conversation part could not be loaded, so that no screen breaks.
+function quietConversation() {
+  const state = { lang, country: "", about: "", sound: false, turns: [], busy: false, engine: "device", voice: "off",
+    can: { ai: false, listen: false, speak: false, liveVoice: false }, consent: { live: null }, visit: { questions: [], steps: [] }, sessionMs: 0 };
+  const nothing = () => {};
+  return { ready: false, state, on: () => nothing, setAvatar: nothing, setLang: nothing, setCountry: nothing, setAbout: nothing, setSound: nothing,
+    greet: nothing, ask: () => Promise.resolve(null), answerClarify: nothing, explain: () => Promise.resolve(null),
+    startListening: nothing, stopListening: nothing, stopSpeaking: nothing, consent: nothing, clear: nothing, destroy: nothing };
+}
+let convo = quietConversation();
+
+/* ───────────── moving between screens ───────────── */
+
+const TABS = [
+  { id: "talk", icon: "talk" },
+  { id: "learn", icon: "learn" },
+  { id: "journey", icon: "journey" },
+  { id: "myths", icon: "myths" },
+  { id: "visit", icon: "visit" }
+];
+const PAGES = { talk: "talk", learn: "learn", topics: "learn", journey: "journey", myths: "myths", visit: "visit", sources: "sources", about: "about" };
+
+function readRoute() {
+  const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+  if (raw.startsWith("topic-") && raw.length > 6) return { name: "topic", id: raw.slice(6), hash: raw, tab: "learn" };
+  const name = PAGES[raw] || "talk";
+  return { name, id: "", hash: raw || "talk", tab: name === "sources" || name === "about" ? "" : name };
+}
+function go(target) {
+  const hash = "#" + String(target || "talk").replace(/^#/, "");
+  if (location.hash === hash) showRoute();
+  else location.hash = hash;
+}
+
+const talkRoot = document.getElementById("view-talk");
+const pageRoot = document.getElementById("view-other");
+const mainEl = document.getElementById("main");
+let talk = null;
+let page = { key: "", view: null };
+let routeSeq = 0;
+
+function placeholder(root) {
+  root.replaceChildren(el("section", { class: "soon" },
+    el("h1", { text: t("page.soon") }),
+    el("p", { text: t("page.soonBody") }),
+    el("a", { class: "btn btn--primary", href: "#talk" }, icon("talk"), t("page.toTalk"))
+  ));
+}
+
+async function showRoute(opts) {
+  const route = readRoute();
+  const seq = ++routeSeq;
+  const quiet = opts && opts.quiet;
+  paintTabs(route);
+  if (route.name === "talk") {
+    if (page.view && page.view.unmount) { try { page.view.unmount(); } catch (e) { /* the screen is leaving anyway */ } }
+    page = { key: "", view: null };
+    pageRoot.hidden = true;
+    pageRoot.replaceChildren();
+    talkRoot.hidden = false;
+    if (talk) talk.show();
+  } else {
+    talkRoot.hidden = true;
+    if (talk) talk.hide();
+    pageRoot.hidden = false;
+    if (page.key !== route.hash) {
+      if (page.view && page.view.unmount) { try { page.view.unmount(); } catch (e) { /* the screen is leaving anyway */ } }
+      page = { key: route.hash, view: null };
+      pageRoot.replaceChildren();
+      pageRoot.dataset.view = route.name;
+      await loadViewStrings();
+      let mod = null;
+      try { mod = await import("./views/" + route.name + ".js"); } catch (e) { mod = null; }
+      if (seq !== routeSeq) return;
+      if (mod && typeof mod.mount === "function") {
+        try { page.view = mod.mount(pageRoot, ctx) || {}; } catch (e) { page.view = null; placeholder(pageRoot); }
+      } else {
+        placeholder(pageRoot);
+      }
+    }
+  }
+  if (!quiet) {
+    window.scrollTo(0, 0);
+    try { mainEl.focus({ preventScroll: true }); } catch (e) { /* focus is a courtesy */ }
+    const key = "nav." + (route.name === "topic" ? "learn" : route.name);
+    announce(t(key));
+  }
+}
+
+/* ───────────── header, tabs, ribbon, menus ───────────── */
+
+const topEl = document.getElementById("top");
+const tabEl = document.getElementById("tabbar");
+const ribbonEl = document.getElementById("ribbon");
+
+function today() {
+  const asked = params.get("date");
+  if (asked && /^\d{4}-\d{2}-\d{2}$/.test(asked)) return asked;
+  const now = new Date();
+  const two = (n) => String(n).padStart(2, "0");
+  return now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate());
+}
+function previewOn() {
+  if (config.preview === true) return true;
+  if (config.preview === "auto" && /^\d{4}-\d{2}-\d{2}$/.test(config.launch || "")) return today() < config.launch;
+  return false;
+}
+
+function paintFrame() {
+  ribbonEl.hidden = !previewOn() || env.embed;
+  ribbonEl.textContent = t("app.ribbon");
+
+  const langBtn = el("button", { class: "top__btn top__lang", type: "button", lang: lang === "ar" ? "en" : "ar", "aria-label": t("lang.switch"), text: t("lang.short"), dataset: { act: "lang" }, onClick: () => setLang(lang === "ar" ? "en" : "ar") });
+  topEl.replaceChildren(
+    el("a", { class: "brand", href: "#talk", "aria-label": L(config.salma.name) + " · " + L(config.campaign) },
+      el("img", { class: "brand__mark", src: "assets/img/icons/icon.svg", alt: "", width: "34", height: "34" }),
+      el("span", { class: "brand__text" },
+        el("span", { class: "brand__name", text: L(config.salma.name) }),
+        el("span", { class: "brand__sub", text: L(config.campaign) })
+      )
+    ),
+    el("button", { class: "top__danger", type: "button", dataset: { act: "danger" }, onClick: openDanger }, icon("alert"), el("span", { text: t("danger.button") })),
+    langBtn,
+    el("button", { class: "top__btn", type: "button", "aria-label": t("nav.more"), "aria-haspopup": "dialog", dataset: { act: "more" }, onClick: openMore }, icon("more"))
+  );
+
+  tabEl.setAttribute("aria-label", t("nav.label"));
+  tabEl.replaceChildren(...TABS.map((tab) => el("a", { href: "#" + tab.id, dataset: { tab: tab.id } }, icon(tab.icon), el("span", { text: t("nav." + tab.id) }))));
+  paintTabs(readRoute());
+}
+function paintTabs(route) {
+  for (const link of tabEl.querySelectorAll("a")) {
+    if (link.dataset.tab === route.tab) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+function openMore() {
+  let opened = null;
+  const state = convo.state || {};
+  const close = () => opened && opened.close();
+  const items = [
+    el("a", { class: "menu-item", href: "#sources", onClick: close }, icon("source"), el("span", { text: t("nav.sources") })),
+    el("a", { class: "menu-item", href: "#about", onClick: close }, icon("info"), el("span", { text: t("nav.about") })),
+    el("button", { class: "menu-item", type: "button", lang: lang === "ar" ? "en" : "ar", dataset: { act: "lang" }, onClick: () => { close(); setLang(lang === "ar" ? "en" : "ar"); } },
+      icon("globe"), el("span", null, t("more.lang"), el("small", { lang, text: t("more.langHint") })))
+  ];
+  if (state.can && state.can.speak) {
+    items.push(el("button", { class: "menu-item", type: "button", "aria-pressed": String(!!state.sound), dataset: { act: "sound" }, onClick: () => { close(); setSound(!state.sound); } },
+      icon(state.sound ? "sound" : "mute"), el("span", { text: t(state.sound ? "more.soundOn" : "more.soundOff") })));
+  }
+  items.push(el("button", { class: "menu-item menu-item--danger", type: "button", dataset: { act: "clear" }, onClick: () => { close(); confirmClear(); } }, icon("trash"), el("span", { text: t("more.clear") })));
+  opened = sheet({ title: t("more.title"), body: el("ul", { class: "menu-list" }, items.map((item) => el("li", null, item))), name: "more" });
+}
+
+// The red button. Shows the emergency number at once, then the reviewed danger-sign questions (answered on the device).
+function openDanger() {
+  let opened = null;
+  const inJordan = (convo.state && convo.state.country) === "JO";
+  const body = [el("p", { class: "note note--danger", text: t(inJordan ? "danger.nowJO" : "danger.nowOther") })];
+  if (inJordan) {
+    body.push(el("div", { class: "row" },
+      el("a", { class: "btn btn--danger", href: "tel:911" }, icon("phone"), t("emergency.call", { n: "911" })),
+      el("strong", { text: t("emergency.number", { n: "911" }) })
+    ));
+  }
+  body.push(el("p", { text: t("danger.askLead") }));
+  const ask = (question, cardId) => () => { opened.close(); askSalma(cardId ? { cardId } : question); };
+  const list = el("div", { class: "stack" }, el("button", { class: "chip", type: "button", dataset: { act: "danger-ask" }, onClick: ask(t("danger.ask")) }, t("danger.ask")));
+  const urgent = (kb.cards || []).filter((card) => (card.urgency === "emergency" || card.urgency === "urgent") && card.chip && card.chip[lang]).slice(0, 6);
+  for (const card of urgent) list.appendChild(el("button", { class: "chip", type: "button", onClick: ask(card.chip[lang], card.id) }, card.chip[lang]));
+  body.push(list);
+  opened = sheet({ title: t("danger.title"), body, name: "danger" });
+}
+
+function confirmClear() {
+  let opened = null;
+  opened = sheet({
+    title: t("talk.clearTitle"),
+    body: el("p", { text: t("talk.clearBody") }),
+    name: "clear",
+    actions: [
+      el("button", { class: "btn btn--danger", type: "button", dataset: { act: "clear-yes" }, onClick: () => {
+        opened.close();
+        quietly(() => { try { convo.clear(); } catch (e) { /* nothing was kept */ } });
+        if (talk) talk.reset();
+        toast(t("talk.cleared"));
+        announce(t("talk.cleared"));
+      } }, t("talk.clearYes")),
+      el("button", { class: "btn btn--ghost", type: "button", onClick: () => opened.close() }, t("talk.clearNo"))
+    ]
+  });
+}
+
+/* ───────────── settings the person changes ───────────── */
+
+function setLang(next) {
+  if (next !== "ar" && next !== "en") return;
+  if (next === lang) return;
+  lang = next;
+  store.set("lang", lang);
+  applyLang();
+  paintFrame();
+  try { convo.setLang(lang); } catch (e) { /* the frame still changes language */ }
+  if (talk) talk.onLang(lang);
+  if (page.view && typeof page.view.onLang === "function") { try { page.view.onLang(lang); } catch (e) { remountPage(); } }
+  else if (page.key) remountPage();
+}
+function remountPage() {
+  page.key = "";
+  showRoute({ quiet: true });
+}
+function setSound(on) {
+  try { convo.setSound(!!on); } catch (e) { /* stays as it was */ }
+}
+function setCountry(code) {
+  try { convo.setCountry(code === "JO" || code === "OTHER" ? code : ""); } catch (e) { /* stays as it was */ }
+}
+// Runs a step without its passing messages (used when the greeting is renewed in another language).
+let hush = 0;
+function quietly(step) {
+  hush++;
+  try { return step(); } finally { hush--; }
+}
+
+// Goes to the conversation and asks. x is a question, or { cardId }, or { topicId, sectionKey }.
+function askSalma(x, opts) {
+  go("talk");
+  let text = "";
+  const how = { via: (opts && opts.via) || "chip" };
+  if (typeof x === "string") text = x;
+  else if (x && x.cardId) {
+    const card = (kb.cards || []).find((item) => item.id === x.cardId);
+    how.cardId = x.cardId;
+    text = x.text || (card && ((card.chip && card.chip[lang]) || card.title)) || x.cardId;
+  } else if (x && x.topicId) {
+    const topic = (health.topics || []).find((item) => item.id === x.topicId);
+    how.topicId = x.topicId;
+    if (x.sectionKey) how.sectionKey = x.sectionKey;
+    text = x.text || (topic && L(topic.title)) || x.topicId;
+  }
+  text = String(text || "").trim();
+  if (!text) return Promise.resolve(null);
+  if (talk) talk.beforeAsk();
+  return Promise.resolve().then(() => convo.ask(text, how)).catch(() => null);
+}
+function explain(passage) {
+  go("talk");
+  if (talk) talk.beforeAsk();
+  const given = Object.assign({ lang }, passage || {});
+  return Promise.resolve().then(() => convo.explain(given)).catch(() => null);
+}
+
+/* ───────────── the shared toolbox handed to every screen ───────────── */
+
+const ctx = {
+  kb,
+  get health() { return health; },
+  config,
+  get convo() { return convo; },
+  store,
+  env,
+  lang: () => lang,
+  t,
+  L,
+  go,
+  el,
+  icon,
+  ask: askSalma,
+  explain,
+  sourceChips,
+  openSources,
+  findSource,
+  avatarGesture: (name) => { if (talk) talk.gesture(name); },
+  announce,
+  toast,
+  sheet,
+  setLang,
+  setSound,
+  setCountry,
+  confirmClear,
+  quietly,
+  formatDate: (iso) => formatDate(iso, lang)
+};
+
+/* ───────────── start ───────────── */
+
+async function start() {
+  applyLang();
+  document.body.classList.toggle("is-embed", env.embed);
+  document.body.classList.toggle("is-framed", env.inFrame);
+  paintFrame();
+
+  const [core, lib] = await Promise.all([
+    import("./core/conversation.js").catch(() => null),
+    import("../data/health.js").catch(() => null)
+  ]);
+  if (lib && lib.health && Array.isArray(lib.health.topics)) health = lib.health;
+  if (core && typeof core.createConversation === "function") {
+    try {
+      convo = core.createConversation({ kb, health, config, env: { inFrame: env.inFrame } }) || convo;
+    } catch (e) {
+      convo = quietConversation();
+    }
+  }
+  // The conversation part restores the place of care, "who is this about" and sound by itself; the frame sets the language.
+  try { convo.setLang(lang); } catch (e) { /* the default language stays */ }
+  try {
+    convo.on("notice", (note) => {
+      if (!note || hush > 0 || note.code === "country") return;
+      const known = t("notice." + note.code);
+      const text = note.text || (known !== "notice." + note.code ? known : "");
+      if (text) toast(text);
+    });
+  } catch (e) { /* no notices */ }
+
+  talk = mountTalk(talkRoot, ctx);
+  window.addEventListener("hashchange", () => showRoute());
+  window.addEventListener("online", () => { env.online = true; });
+  window.addEventListener("offline", () => { env.online = false; toast(t("notice.offline")); });
+  await showRoute({ quiet: true });
+  document.documentElement.dataset.ready = "1";
+
+  if (env.canServiceWorker) {
+    const register = () => { navigator.serviceWorker.register("sw.js").catch(() => {}); };
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register, { once: true });
+  }
+}
+
+start();

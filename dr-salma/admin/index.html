@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dr Salma · Supervisor's logbook</title>
+  <link rel="icon" href="../assets/img/icons/icon.svg">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <div>
+        <p class="eyebrow">A Dose of Awareness · Dr Salma</p>
+        <h1>Supervisor's logbook</h1>
+      </div>
+      <div class="top-side">
+        <p class="stamp-line" id="edition"></p>
+        <button type="button" class="btn ghost" id="signout" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Shown while the logbook is closed or the supervisor is not signed in -->
+    <section class="card narrow" id="closed" hidden>
+      <h2>The logbook is closed</h2>
+      <p>No supervisor password has been set on the host. Add the variable <code>ADMIN_PASSWORD</code>, deploy, and open this page again.</p>
+    </section>
+
+    <section class="card narrow" id="login" hidden>
+      <h2>Sign in</h2>
+      <p>For the campaign's supervisors. A sign-in lasts eight hours on this device.</p>
+      <form id="login-form" autocomplete="off">
+        <label for="password">Supervisor password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+        <button type="submit" class="btn">Open the logbook</button>
+        <p class="msg" id="login-msg" role="alert"></p>
+      </form>
+    </section>
+
+    <div id="book" hidden>
+      <section class="card" aria-labelledby="h-status">
+        <h2 id="h-status">Today</h2>
+        <dl class="ledger-notes" id="status"></dl>
+      </section>
+
+      <section class="card" aria-labelledby="h-answers">
+        <div class="card-head">
+          <div>
+            <h2 id="h-answers">Questions answered, by day</h2>
+            <p class="sub">How each question was answered. Reviewed answers are free; a generated answer is one paid request.</p>
+          </div>
+          <div class="range" role="group" aria-label="Period">
+            <button type="button" class="seg" data-days="14">14 days</button>
+            <button type="button" class="seg" data-days="30" aria-pressed="true">30 days</button>
+            <button type="button" class="seg" data-days="90">90 days</button>
+          </div>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch reviewed"></span>Reviewed answer, word for word</li>
+          <li><span class="swatch generated"></span>Generated from the reviewed knowledge</li>
+          <li><span class="swatch bridge"></span>Could not be settled (referred on)</li>
+        </ul>
+        <div class="chart-wrap">
+          <svg id="chart" role="img" aria-labelledby="h-answers" viewBox="0 0 960 280" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="tip" id="tip" hidden></div>
+        </div>
+        <p class="empty" id="chart-empty" hidden>No questions have been counted in this period yet.</p>
+        <details class="table-view">
+          <summary>The same figures as a table</summary>
+          <div class="scroll">
+            <table class="ledger" id="daily">
+              <thead>
+                <tr>
+                  <th scope="col">Day</th><th scope="col" class="num">Visits</th><th scope="col" class="num">Questions</th>
+                  <th scope="col" class="num">Reviewed</th><th scope="col" class="num">Generated</th><th scope="col" class="num">Referred on</th>
+                  <th scope="col" class="num">Danger signs</th><th scope="col" class="num">Clarified</th>
+                  <th scope="col" class="num">Arabic</th><th scope="col" class="num">English</th><th scope="col" class="num">Paid requests</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="h-gaps">
+        <h2 id="h-gaps">Questions the reviewed text did not settle</h2>
+        <p class="sub" id="gaps-note"></p>
+        <div class="scroll">
+          <table class="ledger" id="gaps">
+            <thead>
+              <tr><th scope="col">Last asked</th><th scope="col" class="num">Times</th><th scope="col">Language</th><th scope="col">Question</th><th scope="col">Closest reviewed answers</th><th scope="col">Answered by</th><th scope="col"><span class="sr">Remove</span></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty" id="gaps-empty" hidden>Nothing here yet.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-feedback">
+        <h2 id="h-feedback">Feedback people chose to send</h2>
+        <p class="sub" id="feedback-note"></p>
+        <div class="scroll">
+          <table class="ledger" id="feedback">
+            <thead>
+              <tr><th scope="col">Sent</th><th scope="col">Helpful?</th><th scope="col">Language</th><th scope="col">Question</th><th scope="col">Answer came from</th><th scope="col">Note</th><th scope="col"><span class="sr">Remove</span></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty" id="feedback-empty" hidden>No feedback has been sent yet.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-review">
+        <div class="card-head">
+          <div>
+            <h2 id="h-review">Specialist review sign-off</h2>
+            <p class="sub" id="review-note"></p>
+          </div>
+          <div class="signer">
+            <label for="reviewer">Signing as</label>
+            <input id="reviewer" type="text" maxlength="80" placeholder="Name and title of the reviewer" autocomplete="off">
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Show">
+          <button type="button" class="seg" data-filter="all" aria-pressed="true">Everything</button>
+          <button type="button" class="seg" data-filter="card">Vaccine answers</button>
+          <button type="button" class="seg" data-filter="topic">Health topics</button>
+          <button type="button" class="seg" data-filter="open">Not yet approved</button>
+        </div>
+        <div class="scroll">
+          <table class="ledger" id="review">
+            <thead>
+              <tr><th scope="col">Id</th><th scope="col">Answer or topic</th><th scope="col">Decision</th><th scope="col">Reviewer</th><th scope="col">Note</th><th scope="col">Signed</th><th scope="col"><span class="sr">Save</span></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="msg" id="review-msg" role="status"></p>
+      </section>
+
+      <section class="card" aria-labelledby="h-export">
+        <h2 id="h-export">Copies and backup</h2>
+        <p class="sub">Spreadsheet files open in Excel. The backup is the whole database in one file; keep a copy before any change of host.</p>
+        <ul class="downloads">
+          <li><a href="../api/admin/export/daily.csv" download>Figures by day</a></li>
+          <li><a href="../api/admin/export/events.csv" download>Anonymous counts</a></li>
+          <li><a href="../api/admin/export/unanswered.csv" download>Unsettled questions</a></li>
+          <li><a href="../api/admin/export/feedback.csv" download>Feedback</a></li>
+          <li><a href="../api/admin/export/review.csv" download>Review sign-off</a></li>
+          <li><a href="../api/admin/export/review-history.csv" download>Review history</a></li>
+          <li><a href="../api/admin/backup" download>Full backup of the database</a></li>
+        </ul>
+        <div class="row">
+          <button type="button" class="btn ghost" id="clear-cache">Empty the stored generated answers</button>
+          <p class="msg" id="cache-msg" role="status"></p>
+        </div>
+        <p class="sub">Generated answers are stored so that the same question is paid for once. Empty the store after a correction to the knowledge, so that no earlier wording is served again.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Dr Samar J. Melhem and the Infectious Disease and Vaccine Center, The University of Jordan. All rights reserved.</p>
+    <p>This logbook holds counts, never people: no name, no phone number and no network address is stored.</p>
+  </footer>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

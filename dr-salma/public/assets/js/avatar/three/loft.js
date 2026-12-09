@@ -1,7 +1,7 @@
 // Lofted volumes: a smooth spine with an oval cross-section that changes along its length.
 // Used for hair locks, the collar, the stethoscope tube and similar sculpted forms.
 
-import * as THREE from "../../vendor/three/three.module.min.js";
+import * as THREE from "../../../vendor/three/three.module.min.js";
 import { spline, clamp } from "./util.js";
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

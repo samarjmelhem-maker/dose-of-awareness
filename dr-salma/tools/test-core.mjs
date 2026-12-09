@@ -1,0 +1,1112 @@
+// Checks the conversation core without a browser.
+// Run with: node tools/test-core.mjs
+// What it checks: the order of every conversation (danger signs first, then the clarifying question, then the reviewed
+// answer from the device, then the AI, then the closest verified information), the caring opening line, the notice
+// before the live service, the clocks, late answers, clearing, recorded-answer fingerprints, listening and speaking.
+// Part 1 uses small stand-ins for the knowledge, the search and the danger-sign check, so every step is exact.
+// Part 2 runs the same conversation over the real knowledge base, search and danger-sign check.
+
+import { existsSync } from "node:fs";
+import { register } from "node:module";
+
+const core = new URL("../public/assets/js/core/", import.meta.url);
+const realSafety = existsSync(new URL("safety.js", core));
+if (!realSafety) register("./mocks/stub-loader.mjs", import.meta.url);
+
+await import("./mocks/sandbox-mock.js");
+await import("./mocks/live-mock.js");
+await import("./mocks/speech-mock.js");
+const MOCK = globalThis.__salmaMock;
+
+const { createConversation } = await import(new URL("conversation.js", core));
+const { createDeviceEngine, fingerprint } = await import(new URL("engine-device.js", core));
+const { createLiveEngine } = await import(new URL("engine-live.js", core));
+const { plain } = await import(new URL("engine-artifact.js", core));
+const persona = await import(new URL("persona.js", core));
+
+/* ------------------------------------------------- a tiny test bench ------------------------------------------------- */
+
+let passed = 0;
+const failures = [];
+const queue = [];
+const test = (name, fn) => queue.push({ name, fn });
+function ok(cond, message) {
+  if (!cond) throw new Error(message || "expected a true value");
+}
+function eq(a, b, message) {
+  const x = JSON.stringify(a);
+  const y = JSON.stringify(b);
+  if (x !== y) throw new Error(`${message || "not equal"}\n      got:      ${x}\n      expected: ${y}`);
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* --------------------------------------------- stand-ins used in part 1 --------------------------------------------- */
+
+const src = (id) => ({ id, title: "Source " + id, url: "https://example.org/" + id, jurisdiction: "GLOBAL", kind: "who-guidance" });
+const card = (id, module, en, ar, chipEn, chipAr, sources) => ({ id, doc: "01", title: chipEn, en, ar, sources, module, topics: [], urgency: "routine", chip: { en: chipEn, ar: chipAr }, keywords: { en: [], ar: [] }, rumour: false });
+const fakeKb = {
+  sources: { S1: src("S1"), S2: src("S2"), S3: src("S3"), J06: src("J06") },
+  cards: [
+    card("C1", "winter", "Card one, word for word.", "البطاقة الأولى حرفيًّا.", "Why a flu vaccine every year?", "ليش مطعوم الإنفلونزا كل سنة؟", ["S1", "S2"]),
+    card("C2", "winter", "Card two, word for word.", "البطاقة الثانية حرفيًّا.", "Who needs the pneumococcal vaccine?", "مين بحتاج مطعوم المكورات الرئوية؟", ["S2"]),
+    card("C3", "children", "In Jordan's national programme this is the visit. Card three.", "في البرنامج الوطني في الأردن هذه هي الزيارة. البطاقة الثالثة.", "What happens at the one-year visit?", "شو بصير بزيارة عمر السنة؟", ["S3"]),
+    card("C4", "pregnancy", "Card four, word for word.", "البطاقة الرابعة حرفيًّا.", "Which vaccines in pregnancy?", "أي مطاعيم بالحمل؟", ["S1"])
+  ],
+  schedule: {
+    visits: [{ id: "m12", age: { en: "12 months", ar: "عمر 12 شهرًا" }, text: { en: "The twelve-month visit, word for word.", ar: "زيارة عمر 12 شهرًا حرفيًّا." }, sources: ["S3"], arDraft: true, cardIds: ["C3"] }],
+    vaccines: []
+  }
+};
+const point = (n) => ({ en: `Point ${n} in English.`, ar: `النقطة ${n} بالعربية.`, src: [n % 2 ? "H-T1" : "H-T2"] });
+const fakeHealth = {
+  groups: [{ id: "pregnancy", title: { en: "Pregnancy care", ar: "رعاية الحمل" } }],
+  topics: [
+    {
+      id: "test-topic",
+      group: "pregnancy",
+      title: { en: "Test topic", ar: "موضوع تجريبي" },
+      summary: { en: "The summary in simple words.", ar: "الخلاصة بكلمات بسيطة." },
+      sections: [
+        { key: "what", title: { en: "What it is", ar: "ما هو" }, points: [point(1), point(2)] },
+        { key: "care", title: { en: "Care", ar: "العناية" }, points: [point(3), point(4), point(5), point(6), point(7)] },
+        { key: "doctor", title: { en: "When to see a doctor", ar: "متى تُراجَع الطبيبة" }, points: [point(8), point(9)] }
+      ],
+      sources: [{ id: "H-T1" }, { id: "H-T2" }]
+    }
+  ],
+  sources: { "H-T1": { id: "H-T1", title: "Health source 1", url: "https://example.org/h1" }, "H-T2": { id: "H-T2", title: "Health source 2", url: "https://example.org/h2" } }
+};
+
+const C = Object.fromEntries(fakeKb.cards.map((c) => [c.id, c]));
+const hit = (id, confident = true, score = 10) => ({ type: "card", card: C[id], score, coverage: 1, confident, hits: [] });
+// The search stand-in: exact sentences only, so that each check decides what the search "finds".
+const BEST = {
+  "Why a flu vaccine every year?": hit("C1"),
+  "ليش مطعوم الإنفلونزا كل سنة؟": hit("C1"),
+  "I'm so worried, why a flu vaccine every year?": hit("C1"),
+  "أنا قلقانة، ليش مطعوم الإنفلونزا كل سنة؟": hit("C1"),
+  "What happens at the one-year visit?": hit("C3"),
+  "pneumococcal who": hit("C2", true, 7),
+  "tell me about the test topic care": { type: "topic", topic: fakeHealth.topics[0], section: fakeHealth.topics[0].sections[1], score: 9, coverage: 1, confident: true, hits: [] },
+  "Why a flu vaccine every year? and in pregnancy?": hit("C4"),
+  "something nobody reviewed": hit("C2", false, 2)
+};
+const fakeRetrieval = {
+  createIndex: (kb, health) => ({ kb, health }),
+  best: (index, text) => BEST[text] || null,
+  search: (index, text, { limit = 5, module } = {}) => fakeKb.cards.filter((c) => !module || c.module === module).slice(0, limit).map((c) => ({ type: "card", card: c, score: 1, coverage: 0.2, hits: [] })),
+  clarify: (text, lang) =>
+    /^(the year vaccine|مطعوم السنة)$/.test(text)
+      ? {
+          kind: "year",
+          question: lang === "ar" ? "تقصد مطعوم الطفل على عمر سنة، أم مطعوم الإنفلونزا الموسمي؟" : "Do you mean the child's vaccines at one year of age, or the seasonal flu vaccine?",
+          options: [
+            { label: lang === "ar" ? "مطعوم الطفل على عمر سنة" : "The child's vaccines at one year", value: "child at one year", visitId: "m12" },
+            { label: lang === "ar" ? "مطعوم الإنفلونزا الموسمي" : "The seasonal flu vaccine", value: "Why a flu vaccine every year?", cardId: "C1" },
+            { label: "Something else", value: "something nobody reviewed" }
+          ]
+        }
+      : null,
+  passages: () => [{ id: "P1", text: "A reviewed passage.", sources: ["S1"] }],
+  inferSources: () => ["S2", "NOT-A-SOURCE"]
+};
+const fakeSafety = {
+  assess: (text, { lang }) => {
+    const level = /EMERGENCY|طوارئ الآن/.test(text) ? "emergency" : /URGENT/.test(text) ? "urgent" : "routine";
+    return { level, rule: level === "routine" ? null : "test", tense: "present", lang, cardIds: level === "routine" ? [] : ["C1"], matched: [] };
+  },
+  emergencyReply: (a, { lang, country }) => ({ text: lang === "ar" ? "الاتصال بالطوارئ الآن." : "Get emergency help now.", number: country === "JO" ? "911" : null, sources: ["S1"] })
+};
+
+function memoryStore() {
+  const m = new Map();
+  return { get: (k, f = null) => (m.has(k) ? JSON.parse(m.get(k)) : f), set: (k, v) => (m.set(k, JSON.stringify(v)), true), remove: (k) => m.delete(k), clearAll: () => m.clear(), map: m };
+}
+function fakeAvatar() {
+  const log = [];
+  const rec = (name) => (...args) => void log.push([name, ...args]);
+  return { log, isWebGL: false, setState: rec("state"), gesture: rec("gesture"), setExpression: rec("face"), autoGesture: rec("auto"), lookAt() {}, speak: { fromText: rec("fromText"), fromFrequency: rec("fromFrequency"), fromLevel: rec("fromLevel"), stop: rec("quiet") } };
+}
+
+const baseConfig = { lang: "en", ai: { mode: "smart" }, live: { on: false, voice: "", chat: "", sdk: "assets/vendor/voice/" }, salma: { session: { nudge: 5, end: 7 }, deviceVoice: false, clips: "" }, review: { health: "pending" }, country: "", siteUrl: "https://example.org/dr-salma" };
+const liveOn = { on: true, reviewCode: "code", voice: "voice-id", chat: "chat-id", sdk: "assets/vendor/voice/" };
+const made = [];
+
+// One conversation over the stand-ins. sandbox: the frame's helper is present. live: the live library is present.
+async function make({ config = {}, env = {}, sandbox = false, live = false, kb = fakeKb, health = fakeHealth, doubles = true } = {}) {
+  MOCK.sandbox.reset();
+  MOCK.sandbox.offer = { sample: true, tts: true, dictation: true };
+  MOCK.sandbox.stream = true;
+  MOCK.live.reset();
+  MOCK.speech.reset();
+  const store = memoryStore();
+  const tabStore = memoryStore();
+  const cfg = { ...baseConfig, ...config, live: { ...baseConfig.live, ...(live ? liveOn : {}), ...(config.live || {}) } };
+  const e = { store, tabStore, online: true, inFrame: false, speech: null, clips: {}, ...(doubles ? { server: null } : {}), ...(doubles ? { safety: fakeSafety, retrieval: fakeRetrieval } : {}), ...(sandbox ? MOCK.sandbox.env : { ...Object.fromEntries(Object.keys(MOCK.sandbox.env).map((k) => [k, null])) }), ...(live ? { voiceLib: MOCK.live.lib, microphone: true } : {}), ...env };
+  const convo = createConversation({ kb, health, config: cfg, env: e });
+  const events = [];
+  for (const name of ["turn", "partial", "heard", "emergency", "clarify", "consent", "suggest", "notice"]) convo.on(name, (p) => events.push([name, p]));
+  const avatar = fakeAvatar();
+  convo.setAvatar(avatar);
+  made.push(convo);
+  await wait(8); // the frame's abilities arrive a moment later
+  const of = (name) => events.filter((x) => x[0] === name).map((x) => x[1]);
+  return { convo, events, of, avatar, store, tabStore, sampleCalls: () => MOCK.sandbox.calls.filter((c) => c.ability === "sample") };
+}
+const salma = (convo) => convo.state.turns.filter((t) => t.role === "salma");
+const FILES_WORDS = /\b(file|files|document|documents|knowledge base)\b|ملف|مستند|وثائق|وثيقة/i;
+
+/* ================================================ Part 1: exact steps ================================================ */
+
+test("fingerprint: FNV-1a 32-bit hex over the UTF-16 units of the exact text", () => {
+  eq(fingerprint(""), "811c9dc5");
+  eq(fingerprint("a"), "e40c292c");
+  eq(fingerprint("foobar"), "bf9cf968");
+  eq(fingerprint("hello"), "4f9f2cab");
+  // an independent calculation for Arabic text
+  const slow = (s) => {
+    let h = 0x811c9dc5n;
+    for (let i = 0; i < s.length; i++) h = ((h ^ BigInt(s.charCodeAt(i))) * 0x01000193n) & 0xffffffffn;
+    return h.toString(16).padStart(8, "0");
+  };
+  const ar = "المطعوم الذي يُعطى بالحقن لا يسبّب الإنفلونزا.";
+  eq(fingerprint(ar), slow(ar));
+  eq(fingerprint("مطعوم"), slow("مطعوم"));
+  ok(fingerprint("a ") !== fingerprint("a"), "the exact text counts, spaces included");
+  ok(/^[0-9a-f]{8}$/.test(fingerprint(ar)));
+});
+
+test("an emergency phrase shows the device notice and calls no engine", async () => {
+  const t = await make({ sandbox: true, live: true });
+  t.convo.consent("live", true);
+  const turn = await t.convo.ask("EMERGENCY my tongue is swelling", { via: "text" });
+  eq(turn.kind, "emergency");
+  eq(turn.engine, null);
+  eq(turn.text, "Get emergency help now.");
+  eq(turn.number, null, "no 911 unless the country is known to be Jordan");
+  eq(turn.sources, ["S1"]);
+  eq(turn.lead, "", "no opening line before an emergency notice");
+  eq(t.sampleCalls().length, 0, "the frame's AI was not asked");
+  eq(MOCK.live.sessions.length, 0, "the live service was not contacted");
+  eq(t.of("emergency").length, 1);
+  eq(t.of("emergency")[0].level, "emergency");
+  ok(t.avatar.log.some((x) => x[0] === "state" && x[1] === "concerned"), "she turns concerned");
+  ok(t.avatar.log.some((x) => x[0] === "gesture" && x[1] === "stop"), "she raises the stop hand");
+  t.convo.setCountry("JO");
+  const again = await t.convo.ask("EMERGENCY again");
+  eq(again.number, "911");
+  const urgent = await t.convo.ask("URGENT baby with fever");
+  eq(urgent.kind, "urgent");
+  eq(t.sampleCalls().length, 0);
+});
+
+test("a confident question is answered from the device, word for word, with its sources", async () => {
+  const t = await make({ sandbox: true });
+  const turn = await t.convo.ask("Why a flu vaccine every year?", { via: "text" });
+  eq(turn.kind, "answer");
+  eq(turn.engine, "device");
+  eq(turn.text, C.C1.en);
+  eq(turn.sources, ["S1", "S2"]);
+  eq(turn.cardIds, ["C1"]);
+  eq(turn.done, true);
+  eq(turn.pending, false);
+  ok(turn.nextStep && turn.nextStep.startsWith(persona.STEP_OPENING.en), "one step the person can take");
+  ok(turn.followUps.length > 0 && turn.followUps.every((f) => f.label && f.cardId && f.cardId !== "C1"), "related question buttons");
+  eq(t.sampleCalls().length, 0, "free and instant: the AI was not asked");
+  ok(t.avatar.log.some((x) => x[0] === "auto"), "a fitting gesture");
+  eq(t.of("suggest").pop(), turn.followUps);
+  // Arabic
+  t.convo.setLang("ar");
+  const ar = await t.convo.ask("ليش مطعوم الإنفلونزا كل سنة؟");
+  eq(ar.text, C.C1.ar);
+  eq(ar.lang, "ar");
+  // a question button: always from the device
+  const chip = await t.convo.ask("", { via: "chip", cardId: "C2" });
+  eq(chip.text, C.C2.ar);
+  eq(chip.sources, ["S2"]);
+  eq(t.convo.state.turns.at(-2).text, C.C2.chip.ar, "the button's own wording is shown as the question");
+  eq(t.sampleCalls().length, 0);
+});
+
+test("an unknown question goes to the AI in smart mode, tied to passages, with checked ids", async () => {
+  const t = await make({ sandbox: true });
+  eq(t.convo.state.can.ai, true);
+  eq(t.convo.state.engine, "artifact");
+  MOCK.sandbox.reply = { focus: "never shown", reply: "Of course. **This** is what the reviewed passage says [S1].", source_ids: ["S1", "ZZ9"], card_ids: ["C2", "NOPE"], topic_ids: [], follow_up: ["What should I ask next?"] };
+  const turn = await t.convo.ask("something nobody reviewed");
+  eq(turn.engine, "artifact");
+  eq(turn.kind, "answer");
+  eq(turn.text, "Of course. This is what the reviewed passage says.");
+  eq(turn.sources, ["S1"], "unknown source ids are dropped");
+  eq(turn.cardIds, ["C2"], "unknown card ids are dropped");
+  eq(turn.followUps[0], { label: "What should I ask next?", text: "What should I ask next?" });
+  eq(turn.lead, "");
+  eq(turn.done, true);
+  ok(!JSON.stringify(turn).includes("never shown"), "the AI's private note is never shown");
+  ok(t.of("partial").length > 0, "the answer is shown as it is written");
+  ok(t.of("partial").every((p) => p.id === turn.id && !p.text.includes("never shown")));
+  eq(t.sampleCalls().length, 1);
+  const sent = t.sampleCalls()[0].input;
+  ok(typeof sent === "string" && sent.includes("To the best of my verified information,") && sent.includes("بحسب أفضل ما لديّ من معلومات موثّقة،"), "the wording rule is sent");
+  ok(/Never mention files, documents/.test(sent), "the rule about files and documents is sent");
+  ok(/You are an AI/.test(sent) && /Never assume the country from the language/.test(sent) && /No diagnosis/.test(sent), "identity, country and no-diagnosis rules are sent");
+  ok(/PERSON: language English; has not said where she or he receives care/.test(sent), "what the person said about country travels, and nothing is assumed");
+  ok(sent.includes("A reviewed passage.") && sent.includes("[reviewed answer C1]"), "passages and reviewed answers travel with the question");
+  ok(sent.includes("QUESTION:\nsomething nobody reviewed"), "the person's message is the question");
+  ok(/"reply"/.test(sent) && /"source_ids"/.test(sent) && /"card_ids"/.test(sent) && /"follow_up"/.test(sent), "the JSON shape is demanded");
+  eq(t.sampleCalls()[0].options.modelTier, "default");
+
+  // no usable ids from the AI: the sources are worked out from the knowledge
+  MOCK.sandbox.reply = { reply: "A plain reply without ids.", source_ids: ["NOPE"], card_ids: [], follow_up: [] };
+  const second = await t.convo.ask("something nobody reviewed");
+  eq(second.engine, "artifact");
+  eq(second.sources, ["S2"]);
+
+  // what the person said about herself and her country travels with the question
+  t.convo.setCountry("JO");
+  t.convo.setAbout("child");
+  await t.convo.ask("something nobody reviewed");
+  ok(/receives care in Jordan; asking about her or his child/.test(t.sampleCalls().at(-1).input));
+  ok(/CONVERSATION SO FAR/.test(t.sampleCalls().at(-1).input));
+});
+
+test("the AI's wording is checked: files, documents and missing answers are refused", async () => {
+  const t = await make({ sandbox: true });
+  for (const bad of ["I don't have that in my documents, sorry.", "This is not covered in the reviewed material.", "ليس لديّ معلومات عن هذا في ملفاتي.", "Take 3 doses over 6 months and you are covered.", "See https://example.org for the details of this."]) {
+    MOCK.sandbox.reply = { reply: bad, source_ids: ["S1"], card_ids: [], follow_up: [] };
+    const turn = await t.convo.ask("something nobody reviewed");
+    eq(turn.engine, "device", "refused: " + bad);
+    eq(turn.kind, "bridge");
+    ok(turn.text.startsWith("To the best of my verified information,"));
+  }
+  MOCK.sandbox.reply = "this is not JSON at all";
+  eq((await t.convo.ask("something nobody reviewed")).engine, "device", "an unreadable reply falls back to the device");
+  MOCK.sandbox.reply = { reply: "To the best of my verified information, the general rule is this. Your health centre confirms the rest.", source_ids: ["S1"], card_ids: [], follow_up: [] };
+  const okTurn = await t.convo.ask("something nobody reviewed");
+  eq(okTurn.engine, "artifact");
+  eq(okTurn.kind, "bridge");
+});
+
+test("with no AI, an unknown question gets the closest verified information (never a missing-answer line)", async () => {
+  const t = await make({});
+  eq(t.convo.state.can.ai, false);
+  eq(t.convo.state.engine, "device");
+  const turn = await t.convo.ask("something nobody reviewed");
+  eq(turn.kind, "bridge");
+  eq(turn.engine, "device");
+  ok(turn.text.startsWith("To the best of my verified information,"));
+  ok(!FILES_WORDS.test(turn.text), "no mention of files or documents");
+  eq(turn.sources, ["J06"], "the directory of health centres stands behind the pointer");
+  eq(turn.followUps.length, 3, "the three closest question buttons");
+  ok(turn.followUps.every((f) => f.label && f.cardId));
+  t.convo.setLang("ar");
+  const ar = await t.convo.ask("شي ما حدا راجعه");
+  ok(ar.text.startsWith("بحسب أفضل ما لديّ من معلومات موثّقة،"));
+  ok(!FILES_WORDS.test(ar.text));
+  t.convo.setCountry("OTHER");
+  const other = await t.convo.ask("شي ما حدا راجعه");
+  eq(other.sources, [], "Jordan's directory is not offered to a person who receives care elsewhere");
+});
+
+test('"off" never asks the AI; "always" asks it first', async () => {
+  const off = await make({ sandbox: true, live: true, config: { ai: { mode: "off" } } });
+  off.convo.consent("live", true);
+  eq(off.convo.state.can.ai, false);
+  eq(off.convo.state.engine, "device");
+  const a = await off.convo.ask("something nobody reviewed");
+  eq(a.engine, "device");
+  eq(a.kind, "bridge");
+  const b = await off.convo.ask("Why a flu vaccine every year?");
+  eq(b.engine, "device");
+  eq(off.sampleCalls().length, 0);
+  eq(MOCK.live.sessions.length, 0);
+
+  const always = await make({ sandbox: true, config: { ai: { mode: "always" } } });
+  MOCK.sandbox.reply = { reply: "The AI answers first.", source_ids: ["S1"], card_ids: ["C1"], follow_up: "" };
+  const c = await always.convo.ask("Why a flu vaccine every year?");
+  eq(c.engine, "artifact");
+  eq(always.sampleCalls().length, 1);
+  const d = await always.convo.ask("", { via: "chip", cardId: "C1" });
+  eq(d.engine, "device", "a question button never uses the AI");
+  eq(always.sampleCalls().length, 1);
+});
+
+test("clarify: one short question, then the chosen meaning is answered", async () => {
+  const t = await make({ sandbox: true });
+  const q = await t.convo.ask("the year vaccine");
+  eq(q.kind, "clarify");
+  eq(q.engine, "device");
+  eq(t.of("clarify").length, 1);
+  eq(t.of("clarify")[0].options.length, 3);
+  eq(q.followUps.map((f) => f.value), ["child at one year", "Why a flu vaccine every year?", "something nobody reviewed"]);
+  eq(t.sampleCalls().length, 0, "no AI for the clarifying question");
+  // the option that leads to a reviewed answer
+  const a = await t.convo.answerClarify("Why a flu vaccine every year?");
+  eq(a.text, C.C1.en);
+  eq(a.engine, "device");
+  eq(t.convo.state.turns.at(-2).text, "The seasonal flu vaccine", "the person's choice is shown in her own words");
+  eq(await t.convo.answerClarify("anything"), null, "nothing is pending any more");
+  // the option that leads to the childhood visits table
+  await t.convo.ask("the year vaccine");
+  const v = await t.convo.answerClarify("child at one year");
+  eq(v.text, "The twelve-month visit, word for word.");
+  eq(v.sources, ["S3"]);
+  eq(v.engine, "device");
+  ok(v.nextStep.includes("Jordan"), "a schedule answer says which country it describes");
+  ok(t.of("notice").some((n) => n.code === "country"), "the country is asked only now");
+  // a free option is asked again without a second clarifying question
+  await t.convo.ask("the year vaccine");
+  MOCK.sandbox.reply = { reply: "An AI answer after the choice.", source_ids: ["S1"], card_ids: [], follow_up: "" };
+  const f = await t.convo.answerClarify("something nobody reviewed");
+  eq(f.engine, "artifact");
+  eq(t.of("clarify").length, 3);
+  // Arabic, with the draft label on the schedule answer
+  t.convo.setLang("ar");
+  await t.convo.ask("مطعوم السنة");
+  const arV = await t.convo.answerClarify("child at one year");
+  eq(arV.text, "زيارة عمر 12 شهرًا حرفيًّا.");
+  eq(arV.arDraft, true);
+});
+
+test("a health-library answer: summary and up to four points, word for word, marked as awaiting review", async () => {
+  const t = await make({});
+  const turn = await t.convo.ask("tell me about the test topic care");
+  eq(turn.kind, "answer");
+  eq(turn.engine, "device");
+  eq(turn.pending, true);
+  eq(turn.topicIds, ["test-topic"]);
+  eq(turn.cardIds, []);
+  eq(turn.text.split("\n"), ["The summary in simple words.", "Care", "Point 3 in English.", "Point 4 in English.", "Point 5 in English.", "Point 6 in English."]);
+  eq(turn.sources, ["H-T1", "H-T2"]);
+  eq(turn.followUps[0].topicId, "test-topic");
+  eq(turn.followUps[0].route, "#topic-test-topic");
+  // straight from a library button, with a chosen section, in Arabic
+  t.convo.setLang("ar");
+  const b = await t.convo.ask("", { via: "chip", topicId: "test-topic", sectionKey: "doctor" });
+  eq(b.text.split("\n"), ["الخلاصة بكلمات بسيطة.", "متى تُراجَع الطبيبة", "النقطة 8 بالعربية.", "النقطة 9 بالعربية."]);
+  eq(b.pending, true);
+  // once the specialists have signed
+  const r = await make({ config: { review: { health: "reviewed" } } });
+  eq((await r.convo.ask("tell me about the test topic care")).pending, false);
+});
+
+test("a caring opening line for a worried message, and none otherwise", async () => {
+  const t = await make({ sandbox: true });
+  const worried = await t.convo.ask("I'm so worried, why a flu vaccine every year?");
+  ok(worried.lead.length > 0, "a lead-in is present");
+  eq(worried.text, C.C1.en, "the reviewed text is untouched");
+  ok(!worried.text.includes(worried.lead));
+  const calm = await t.convo.ask("Why a flu vaccine every year?");
+  eq(calm.lead, "");
+  t.convo.setLang("ar");
+  t.convo.setAbout("child");
+  const ar = await t.convo.ask("أنا قلقانة، ليش مطعوم الإنفلونزا كل سنة؟");
+  eq(ar.lead, "قلقك على طفلك مفهوم تمامًا.");
+  eq(ar.text, C.C1.ar);
+
+  // the function itself
+  const L = persona.leadIn;
+  ok(L("I'm scared of the needle", "en") && L("I feel so guilty, I forgot the appointment", "en") && L("I'm exhausted", "en") && L("I'm confused by all this", "en"));
+  ok(L("أنا خايفة كتير", "ar") && L("حاسة بالذنب، نسيت الموعد", "ar") && L("أنا تعبانة ومرهقة", "ar") && L("أنا محتارة ومش فاهمة", "ar"));
+  eq(L("I'm not worried, just curious", "en"), "");
+  eq(L("مش خايفة، بس بسأل", "ar"), "");
+  eq(L("Is it normal to feel tired after the vaccine?", "en"), "", "a symptom is not a feeling");
+  eq(L("هل التعب طبيعي بعد المطعوم؟", "ar"), "");
+  eq(L("When is the next dose?", "en"), "");
+  eq(L("أنا خايفة على ابني", "ar", "child"), "خوفك على طفلك مفهوم تمامًا.");
+  eq(L("I'm afraid for my baby", "en", "child"), "Being afraid for your child is completely understandable.");
+  eq(persona.feeling("I am terrified", "en"), "fear");
+  eq(persona.feeling("بالي مشغول", "ar"), "worry");
+  for (const text of ["I'm worried", "I'm scared", "I feel guilty", "I'm exhausted", "I'm confused", "أنا قلقانة", "أنا خايفة", "ذنبي", "مرهقة", "محتارة"]) {
+    for (const about of ["", "self", "pregnant", "child", "elder"]) {
+      const lang = /[a-z]/i.test(text) ? "en" : "ar";
+      const line = L(text, lang, about);
+      ok(line && !/\d/.test(line), "a lead-in carries no number: " + line);
+      ok(!/vaccine|dose|safe|مطعوم|جرعة|آمن/.test(line), "a lead-in carries no medical claim: " + line);
+    }
+  }
+});
+
+test("a short follow-up is read together with the question it continues", async () => {
+  const t = await make({ sandbox: true });
+  await t.convo.ask("Why a flu vaccine every year?");
+  const turn = await t.convo.ask("and in pregnancy?");
+  eq(turn.engine, "device");
+  eq(turn.text, C.C4.en, "the follow-up found the reviewed answer about pregnancy");
+  eq(t.sampleCalls().length, 0);
+});
+
+// A stand-in for the campaign's server: probe() says what it offers, ask() returns what the check decides.
+function fakeServer(offer, answer) {
+  const s = { asked: [], spoken: [], probe: async () => offer, review: async () => s.signed || {}, ask: async (payload) => (s.asked.push(payload), typeof answer === "function" ? answer(payload) : answer), speak: async (text) => (s.spoken.push(text), null) };
+  return s;
+}
+
+test("the campaign's server writes the answer first; the frame's AI and the bridge follow; buttons and danger signs never reach it", async () => {
+  const generated = { kind: "answer", engine: "generated", reply: "A grounded answer from the server.", lead: "A caring line.", source_ids: ["S1", "NOPE"], card_ids: ["C2"], topic_ids: [], follow_up: [{ label: "Next?", text: "Next?" }], pending: false };
+  const srv = fakeServer({ ok: true, ai: true, voice: false }, generated);
+  const t = await make({ sandbox: true, env: { server: srv } });
+  eq(t.convo.state.engine, "server");
+  eq(t.convo.state.can.ai, true);
+  ok(t.convo.server === srv, "the page can reach the same server object for counts and feedback");
+  const turn = await t.convo.ask("something nobody reviewed");
+  eq(turn.engine, "server");
+  eq(turn.text, "A grounded answer from the server.");
+  eq(turn.lead, "A caring line.");
+  eq(turn.sources, ["S1"]);
+  eq(turn.cardIds, ["C2"]);
+  eq(turn.followUps, [{ label: "Next?", text: "Next?" }]);
+  eq(srv.asked.length, 1);
+  eq(srv.asked[0].text, "something nobody reviewed");
+  eq(srv.asked[0].lang, "en");
+  eq(t.sampleCalls().length, 0, "the frame's AI is not asked when the server answered");
+  // free paths never reach the server
+  await t.convo.ask("Why a flu vaccine every year?");
+  await t.convo.ask("", { via: "chip", cardId: "C1" });
+  await t.convo.ask("EMERGENCY now");
+  await t.convo.ask("the year vaccine");
+  eq(srv.asked.length, 1);
+
+  // the server could not ground an answer: the next AI is asked
+  const weak = fakeServer({ ok: true, ai: true, voice: false }, { kind: "bridge", engine: "bridge", reply: "To the best of my verified information, …", source_ids: [], card_ids: [], topic_ids: [], follow_up: [] });
+  const w = await make({ sandbox: true, env: { server: weak } });
+  MOCK.sandbox.reply = { reply: "The frame's AI answers instead.", source_ids: ["S1"], card_ids: [], follow_up: [] };
+  eq((await w.convo.ask("something nobody reviewed")).engine, "artifact");
+  eq(weak.asked.length, 1);
+
+  // the server is not reachable and there is no other AI: the device's own bridge answer
+  const down = fakeServer({ ok: true, ai: true, voice: false }, null);
+  const d = await make({ env: { server: down } });
+  const bridged = await d.convo.ask("something nobody reviewed");
+  eq(bridged.engine, "device");
+  eq(bridged.kind, "bridge");
+  // a polite refusal (too many questions): a gentle notice and the device answer
+  const full = fakeServer({ ok: true, ai: true, voice: false }, { error: "limit", reply: "Please wait a little." });
+  const f = await make({ env: { server: full } });
+  eq((await f.convo.ask("something nobody reviewed")).engine, "device");
+  ok(f.of("notice").some((n) => n.code === "limit"));
+  // a danger sign the server saw: shown as the device's notice would be
+  const alert = fakeServer({ ok: true, ai: true, voice: false }, { kind: "urgent", engine: "reviewed", reply: "See a doctor today.", number: null, source_ids: ["S1"], card_ids: [] });
+  const a = await make({ env: { server: alert } });
+  const urgent = await a.convo.ask("something nobody reviewed");
+  eq(urgent.kind, "urgent");
+  eq(urgent.engine, null);
+  eq(a.of("emergency").length, 1);
+  // "off", a declined notice, no AI on the server, offline: never asked
+  for (const [config, env, decline] of [[{ ai: { mode: "off" } }, {}, false], [{}, {}, true], [{}, { online: false }, false]]) {
+    const s = fakeServer({ ok: true, ai: true, voice: true }, generated);
+    const c = await make({ config, env: { server: s, ...env } });
+    if (decline) c.convo.consent("live", false);
+    eq((await c.convo.ask("something nobody reviewed")).engine, "device");
+    eq(s.asked.length, 0);
+    eq(c.convo.state.can.ai, false);
+  }
+  const noAI = fakeServer({ ok: true, ai: false, voice: false }, generated);
+  const n = await make({ env: { server: noAI } });
+  eq(n.convo.state.engine, "device");
+  await n.convo.ask("something nobody reviewed");
+  eq(noAI.asked.length, 0);
+
+  // the specialists' sign-off, read from the server, removes the stamp from an approved topic
+  const signed = fakeServer({ ok: true, ai: false, voice: false }, null);
+  signed.signed = { "test-topic": { status: "approved", reviewer: "A reviewer", at: "2026-12-09" } };
+  const r = await make({ env: { server: signed } });
+  eq((await r.convo.ask("tell me about the test topic care")).pending, false);
+});
+
+test("a late answer never lands on a newer question", async () => {
+  const t = await make({ sandbox: true });
+  MOCK.sandbox.delay = 120;
+  MOCK.sandbox.reply = { reply: "THE LATE ANSWER", source_ids: ["S1"], card_ids: [], follow_up: "" };
+  const first = t.convo.ask("something nobody reviewed");
+  await wait(20);
+  eq(t.convo.state.busy, true);
+  const second = await t.convo.ask("", { via: "chip", cardId: "C1" });
+  eq(second.text, C.C1.en);
+  await wait(200);
+  const firstTurn = await first;
+  const turns = t.convo.state.turns;
+  eq(turns.map((x) => x.role), ["user", "salma", "user", "salma"]);
+  ok(turns.every((x) => !x.text.includes("THE LATE ANSWER")), "the late answer was dropped");
+  eq(turns[1].kind, "bridge", "the older question was closed with its device answer");
+  eq(turns[1].engine, "device");
+  eq(turns[1].done, true);
+  eq(firstTurn.id, turns[1].id);
+  eq(turns[3].text, C.C1.en);
+  eq(t.convo.state.busy, false);
+});
+
+test("the clocks: no first words in time, or an answer that never ends, falls back to the device", async () => {
+  const t = await make({ sandbox: true, config: { ai: { mode: "smart", firstTextMs: 50, totalMs: 140 } } });
+  MOCK.sandbox.reply = { reply: "TOO SLOW", source_ids: ["S1"], card_ids: [], follow_up: "" };
+  MOCK.sandbox.stream = false;
+  MOCK.sandbox.delay = 300;
+  let at = Date.now();
+  const a = await t.convo.ask("something nobody reviewed");
+  ok(Date.now() - at < 130, "gave up when no words had started");
+  eq(a.engine, "device");
+  eq(a.kind, "bridge");
+  ok(t.of("notice").some((n) => n.code === "slow" && n.text));
+  await wait(320);
+  ok(t.convo.state.turns.every((x) => !x.text.includes("TOO SLOW")), "the slow answer did not replace the device answer");
+
+  MOCK.sandbox.stream = true;
+  MOCK.sandbox.delay = 0;
+  MOCK.sandbox.hang = 400; // first words arrive, then nothing
+  at = Date.now();
+  const b = await t.convo.ask("something nobody reviewed");
+  const took = Date.now() - at;
+  ok(took >= 120 && took < 330, "gave up at the limit for the whole answer, after " + took + " ms");
+  eq(b.engine, "device");
+
+  // too many requests: a gentle notice, the device answer, and no loop
+  MOCK.sandbox.hang = 0;
+  MOCK.sandbox.fail.sample = "rate_limited";
+  const before = t.sampleCalls().length;
+  const c = await t.convo.ask("something nobody reviewed");
+  eq(c.engine, "device");
+  ok(t.of("notice").some((n) => n.code === "limit"));
+  eq(t.sampleCalls().length, before + 1, "asked once, not again");
+  eq(t.convo.state.can.ai, false, "the AI rests for a while");
+  await t.convo.ask("something nobody reviewed");
+  eq(t.sampleCalls().length, before + 1);
+
+  // the viewer said no: the AI is not offered again
+  const d = await make({ sandbox: true });
+  MOCK.sandbox.fail.sample = "not_granted";
+  eq((await d.convo.ask("something nobody reviewed")).engine, "device");
+  eq(d.convo.state.can.ai, false);
+});
+
+test("clear() wipes the turns, the visit notes and what was kept on the device", async () => {
+  const t = await make({ live: true });
+  t.convo.consent("live", false);
+  t.convo.setCountry("JO");
+  t.convo.setAbout("pregnant");
+  t.convo.greet();
+  await t.convo.ask("Why a flu vaccine every year?");
+  ok(t.convo.state.turns.length === 3);
+  eq(t.convo.state.visit.questions, ["Why a flu vaccine every year?"]);
+  eq(t.convo.state.visit.steps.length, 1);
+  ok(t.store.get("visit").questions.length === 1, "the visit notes are kept on the device");
+  eq(t.store.get("country"), "JO");
+  eq(t.tabStore.get("consent.live"), false);
+  t.convo.clear();
+  eq(t.convo.state.turns, []);
+  eq(t.convo.state.visit, { questions: [], steps: [] });
+  eq(t.convo.state.about, "");
+  eq(t.convo.state.country, "");
+  eq(t.convo.state.consent, { live: null });
+  eq(t.store.get("visit"), null);
+  eq(t.store.get("about"), null);
+  eq(t.store.get("country"), null);
+  eq(t.tabStore.get("consent.live"), null);
+  ok(t.of("notice").some((n) => n.code === "cleared"));
+  ok(t.convo.greet().kind === "greeting", "a fresh greeting can follow");
+});
+
+test("the notice before the live service: nothing is sent before the person agrees", async () => {
+  const t = await make({ live: true });
+  eq(t.convo.state.consent, { live: null });
+  eq(t.convo.state.can.ai, true);
+  eq(t.convo.state.engine, "live");
+  MOCK.live.reply = () => ({ text: "A live written answer. (Source: WHO)", source_ids: ["S3", "BAD"], card_ids: ["C2"] });
+  const pending = t.convo.ask("something nobody reviewed");
+  await wait(15);
+  eq(t.of("consent").length, 1, "the notice is shown");
+  eq(t.of("consent")[0].kind, "live");
+  ok(t.of("consent")[0].lines.points.length >= 4);
+  eq(MOCK.live.sessions.length, 0, "nothing was sent yet");
+  t.of("consent")[0].accept();
+  const turn = await pending;
+  eq(turn.engine, "live");
+  eq(turn.text, "A live written answer. (Source: WHO)");
+  eq(turn.sources, ["S3", "S2"], "the sources the AI asked the page to show, checked, plus those of its card");
+  eq(turn.cardIds, ["C2"]);
+  eq(MOCK.live.sessions.length, 1);
+  eq(MOCK.live.sessions[0].textOnly, true);
+  eq(MOCK.live.sessions[0].options.agentId, "chat-id");
+  eq(MOCK.live.sessions[0].sent, ["something nobody reviewed"]);
+  ok(MOCK.live.sessions[0].notes.some((n) => n.startsWith("Page note:") && n.includes("has not said where care is received")), "a page note carries the context");
+  eq(t.convo.state.consent, { live: true });
+  eq(t.tabStore.get("consent.live"), true, "remembered for this tab");
+  ok(t.of("partial").length > 0);
+  // a second question does not ask again, and reuses the open line
+  await t.convo.ask("something nobody reviewed");
+  eq(t.of("consent").length, 1);
+  eq(MOCK.live.sessions.length, 1);
+  // a confident question still costs nothing
+  const free = await t.convo.ask("Why a flu vaccine every year?");
+  eq(free.engine, "device");
+  eq(MOCK.live.sessions[0].sent.length, 2);
+
+  // declining: the device answers, and the live service is never used afterwards
+  const d = await make({ live: true });
+  const p2 = d.convo.ask("something nobody reviewed");
+  await wait(15);
+  d.of("consent")[0].decline();
+  const declined = await p2;
+  eq(declined.engine, "device");
+  eq(declined.kind, "bridge");
+  eq(d.convo.state.consent, { live: false });
+  eq(d.convo.state.can.ai, false);
+  eq(d.convo.state.can.liveVoice, false);
+  await d.convo.ask("something nobody reviewed");
+  eq(d.of("consent").length, 1, "not asked twice");
+  eq(MOCK.live.sessions.length, 0);
+
+  // a newer question while the notice is still open: the older one is closed from the device
+  const s = await make({ live: true });
+  const p3 = s.convo.ask("something nobody reviewed");
+  await wait(10);
+  const chip = await s.convo.ask("", { via: "chip", cardId: "C1" });
+  eq(chip.text, C.C1.en);
+  eq(s.convo.state.turns.map((x) => [x.role, x.done]), [["user", true], ["salma", true], ["user", true], ["salma", true]]);
+  eq(s.convo.state.turns[1].kind, "bridge");
+  s.of("consent")[0].accept();
+  await p3;
+  eq(MOCK.live.sessions.length, 0, "the older question is not sent after all");
+});
+
+test('config.live.on: true, false and "review"; ids, frames and offline', () => {
+  const engine = (live, env = {}) => createLiveEngine({ config: { live }, env: { voiceLib: MOCK.live.lib, microphone: true, ...env } });
+  ok(engine({ on: true, voice: "v", chat: "c" }).canChat() && engine({ on: true, voice: "v", chat: "c" }).canVoice());
+  ok(!engine({ on: false, voice: "v", chat: "c" }).allowed());
+  ok(!engine({ on: true, voice: "", chat: "" }).allowed(), "empty ids keep it off");
+  ok(engine({ on: true, voice: "", chat: "c" }).canChat() && !engine({ on: true, voice: "", chat: "c" }).canVoice());
+  ok(!engine({ on: "review", reviewCode: "jo2027", voice: "v", chat: "c" }).allowed(), "review mode without the code is off");
+  ok(!engine({ on: "review", reviewCode: "jo2027", voice: "v", chat: "c" }, { review: false }).allowed());
+  ok(engine({ on: "review", reviewCode: "jo2027", voice: "v", chat: "c" }, { review: true }).canChat());
+  ok(!engine({ on: true, voice: "v", chat: "c" }, { inFrame: true }).canChat(), "off inside a frame");
+  ok(!engine({ on: true, voice: "v", chat: "c" }, { online: false }).canVoice(), "off when offline");
+  ok(!engine({ on: true, voice: "v", chat: "c" }, { microphone: false }).canVoice());
+  ok(!createLiveEngine({ config: { live: { on: true, voice: "v", chat: "c" } }, env: {} }).canChat(), "no page, no library: off");
+});
+
+test("a live spoken conversation: consent, turns, the mouth, the echo guard, danger signs and the ending", async () => {
+  const t = await make({ live: true });
+  eq(t.convo.state.can.liveVoice, true);
+  eq(t.convo.state.can.listen, true);
+  t.convo.greet();
+  MOCK.live.failFast = true; // the fast route is blocked: the plain one must be tried
+  MOCK.live.greeting = "Hello from the service.";
+  MOCK.live.reply = (text) => ({ text: "Spoken answer about " + text, source_ids: ["S1"], card_ids: [] });
+  t.convo.startListening();
+  eq(t.of("consent").length, 1);
+  eq(MOCK.live.sessions.length, 0, "no call before the person agrees");
+  t.of("consent")[0].accept();
+  eq(t.convo.state.voice, "connecting");
+  await wait(40);
+  eq(t.convo.state.voice, "listening");
+  eq(MOCK.live.sessions.length, 1);
+  eq(MOCK.live.sessions[0].route, "websocket", "fast route first, then the fallback");
+  eq(MOCK.live.sessions[0].options.agentId, "voice-id");
+  eq(MOCK.live.sessions[0].options.overrides.agent.language, "en");
+  ok(typeof MOCK.live.sessions[0].options.clientTools.show_sources === "function" && typeof MOCK.live.sessions[0].options.clientTools.flag_urgency === "function");
+  ok(MOCK.live.sessions[0].notes.some((n) => n.includes("greeting is already on the screen")));
+  eq(salma(t.convo).length, 1, "the service's greeting is not shown twice");
+
+  await MOCK.live.hear("which vaccine in winter");
+  await wait(40);
+  let turns = t.convo.state.turns;
+  eq(turns.at(-2).role, "user");
+  eq(turns.at(-2).via, "voice");
+  eq(turns.at(-1).engine, "live");
+  eq(turns.at(-1).text, "Spoken answer about which vaccine in winter");
+  eq(turns.at(-1).sources, ["S1"], "sources from the show_sources tool");
+  ok(t.of("heard").some((h) => h.final && h.text === "which vaccine in winter"));
+  ok(t.avatar.log.some((x) => x[0] === "fromFrequency"), "the mouth follows the live sound");
+  ok(t.avatar.log.some((x) => x[0] === "state" && x[1] === "listening"));
+  const reader = t.avatar.log.find((x) => x[0] === "fromFrequency")[1];
+  ok(reader() === null || reader() instanceof Uint8Array);
+
+  // a typed question during the call is answered aloud, and its echo is not shown twice
+  const before = t.convo.state.turns.length;
+  await t.convo.ask("typed during the call");
+  await wait(50);
+  turns = t.convo.state.turns;
+  eq(turns.filter((x) => x.role === "user" && x.text === "typed during the call").length, 1, "the echo guard");
+  eq(turns.length, before + 2);
+  eq(turns.at(-1).text, "Spoken answer about typed during the call");
+  eq(MOCK.live.sessions[0].sent, ["typed during the call"]);
+
+  // a question button during the call: from the device, and the live voice is told what the page showed
+  const chip = await t.convo.ask("", { via: "chip", cardId: "C1" });
+  eq(chip.engine, "device");
+  ok(MOCK.live.sessions[0].notes.some((n) => n.includes("reviewed answer in writing")));
+
+  // danger signs are shown from the device even during a call
+  await MOCK.live.hear("EMERGENCY she cannot breathe");
+  await wait(30);
+  eq(t.of("emergency").length, 1);
+  ok(t.convo.state.turns.some((x) => x.kind === "emergency" && x.engine === null));
+  ok(MOCK.live.sessions[0].notes.some((n) => n.includes("emergency notice is already on the screen")));
+
+  // changing the language hangs up
+  t.convo.setLang("ar");
+  eq(t.convo.state.voice, "off");
+  eq(MOCK.live.sessions[0].ended, true);
+  ok(t.of("notice").some((n) => n.code === "lang-changed"));
+
+  // a new call, ended by the person: it closes with the way to the summary
+  t.convo.startListening();
+  await wait(40);
+  eq(t.convo.state.voice, "listening");
+  eq(MOCK.live.sessions.at(-1).options.overrides.agent.language, "ar");
+  ok(MOCK.live.sessions.at(-1).notes.some((n) => n.includes("began earlier on the same page")), "a recap goes to the new line");
+  await MOCK.live.hear("سؤال قصير");
+  await wait(30);
+  t.convo.stopListening();
+  eq(t.convo.state.voice, "off");
+  const last = t.convo.state.turns.at(-1);
+  eq(last.text, persona.closing("ar"));
+  eq(last.followUps, [{ label: "زيارتي", route: "#visit" }]);
+  ok(t.of("notice").some((n) => n.code === "session-ended"));
+
+  // a refused microphone gets its own plain message
+  const d = await make({ live: true });
+  d.convo.consent("live", true);
+  MOCK.live.deny = true;
+  d.convo.startListening();
+  await wait(30);
+  eq(d.convo.state.voice, "off");
+  ok(d.of("notice").some((n) => n.code === "mic-denied"));
+});
+
+test("listening without the live service: the frame's dictation, then the browser's own recognition", async () => {
+  // inside the frame
+  const f = await make({ sandbox: true, env: { inFrame: true } });
+  eq(f.convo.state.can.listen, true);
+  f.convo.startListening();
+  eq(MOCK.sandbox.calls.filter((c) => c.ability === "dictation").map((c) => c.input), ["start"], "started straight from the tap");
+  eq(f.convo.state.voice, "listening");
+  MOCK.sandbox.say("Why a flu vaccine every year?");
+  await wait(20);
+  ok(f.of("heard").some((h) => !h.final) && f.of("heard").some((h) => h.final));
+  eq(f.convo.state.turns.at(-1).text, C.C1.en);
+  eq(f.convo.state.turns.at(-2).via, "voice");
+  eq(f.convo.state.voice === "listening", false);
+  // refused: not offered again
+  MOCK.sandbox.fail.dictation = "not_granted";
+  f.convo.startListening();
+  await wait(10);
+  eq(f.convo.state.can.listen, false);
+  ok(f.of("notice").some((n) => n.code === "mic-denied"));
+
+  // the browser's recognition: language chain, best of the alternatives, one plain privacy line
+  const b = await make({ env: { speech: MOCK.speech.Recognition } });
+  b.convo.setLang("ar");
+  MOCK.speech.unsupported = ["ar-JO"];
+  b.convo.startListening();
+  await wait(15);
+  eq(MOCK.speech.tried, ["ar-JO", "ar-SA"]);
+  eq(b.of("notice").filter((n) => n.code === "dictation-privacy").length, 1);
+  MOCK.speech.say(["كلام غير مفهوم", "ليش مطعوم الإنفلونزا كل سنة؟", "شيء آخر"]);
+  await wait(15);
+  eq(b.convo.state.turns.at(-2).text, "ليش مطعوم الإنفلونزا كل سنة؟", "the alternative the reviewed answers match best");
+  eq(b.convo.state.turns.at(-1).text, C.C1.ar);
+  b.convo.setLang("en");
+  MOCK.speech.reset();
+  b.convo.startListening();
+  eq(MOCK.speech.tried, ["en-US"]);
+  eq(b.of("notice").filter((n) => n.code === "dictation-privacy").length, 1, "said once only");
+  MOCK.speech.say(["something else", "pneumococcal who"]);
+  await wait(15);
+  eq(b.convo.state.turns.at(-1).text, C.C2.en);
+  // nothing heard
+  b.convo.startListening();
+  b.convo.stopListening();
+  ok(b.of("notice").some((n) => n.code === "not-heard"));
+});
+
+test("inside a frame: no live service, no dead microphone button, a way to her own page", async () => {
+  const t = await make({ live: true, env: { inFrame: true } });
+  eq(t.convo.state.can, { ai: false, listen: false, speak: false, liveVoice: false, openOwnPage: true });
+  t.convo.startListening();
+  eq(t.convo.state.voice, "off");
+  ok(t.of("notice").some((n) => n.code === "own-page" && n.url === "https://example.org/dr-salma"));
+  eq(MOCK.live.sessions.length, 0);
+  const turn = await t.convo.ask("something nobody reviewed");
+  eq(turn.engine, "device");
+  eq(t.of("consent").length, 0);
+  // offline behaves the same for the live service
+  const off = await make({ live: true, env: { online: false } });
+  eq(off.convo.state.can.ai, false);
+  eq((await off.convo.ask("something nobody reviewed")).engine, "device");
+  eq(MOCK.live.sessions.length, 0);
+});
+
+test("the frame's abilities light up late, or not at all, without a dead control", async () => {
+  MOCK.sandbox.useDelay = 60;
+  const t = await make({ sandbox: true });
+  eq(t.convo.state.can.ai, false, "nothing is offered before it arrives");
+  await wait(90);
+  eq(t.convo.state.can.ai, true);
+  eq(t.convo.state.can.speak, true);
+  MOCK.sandbox.useDelay = 0;
+  const none = await make({ sandbox: true });
+  none.convo.destroy();
+  MOCK.sandbox.offer = { sample: false, tts: false, dictation: false };
+  const t2 = createConversation({ kb: fakeKb, health: fakeHealth, config: baseConfig, env: { ...MOCK.sandbox.env, safety: fakeSafety, retrieval: fakeRetrieval, store: memoryStore(), tabStore: memoryStore(), online: true, inFrame: true, speech: null, clips: {} } });
+  made.push(t2);
+  await wait(10);
+  eq(t2.state.can, { ai: false, listen: false, speak: false, liveVoice: false, openOwnPage: true });
+});
+
+test("speaking: the frame's voice after a tap, captions with mouthing otherwise", async () => {
+  const t = await make({ sandbox: true });
+  eq(t.convo.state.can.speak, true);
+  const turn = await t.convo.ask("I'm so worried, why a flu vaccine every year?");
+  await wait(20);
+  eq(MOCK.sandbox.spoken.length, 1);
+  eq(MOCK.sandbox.spoken[0], { text: turn.lead + " " + C.C1.en, language: "en" });
+  eq(MOCK.sandbox.calls.find((c) => c.ability === "tts").options, { language: "en", voice: "airy", rate: 1 });
+  eq(t.convo.state.voice, "speaking");
+  ok(t.avatar.log.some((x) => x[0] === "fromText" && typeof x[3]?.clock === "function"), "the mouth follows the voice's clock");
+  await wait(500);
+  eq(t.convo.state.voice, "off");
+  eq(t.avatar.log.filter((x) => x[0] === "state").pop()[1], "idle");
+  // stop
+  await t.convo.ask("Why a flu vaccine every year?");
+  await wait(10);
+  t.convo.stopSpeaking();
+  eq(t.convo.state.voice, "off");
+  // sound off: nothing is spoken, the words are mouthed
+  t.convo.setSound(false);
+  MOCK.sandbox.spoken.length = 0;
+  t.avatar.log.length = 0;
+  await t.convo.ask("Why a flu vaccine every year?");
+  await wait(20);
+  eq(MOCK.sandbox.spoken.length, 0);
+  ok(t.avatar.log.some((x) => x[0] === "fromText" && x[1] === C.C1.en));
+  // the greeting before any tap: captions only
+  const g = await make({ sandbox: true });
+  g.convo.greet();
+  await wait(20);
+  eq(MOCK.sandbox.spoken.length, 0, "not spoken before the first tap");
+  ok(g.avatar.log.some((x) => x[0] === "fromText"));
+  // a long text is spoken in parts of at most 2,000 characters
+  const long = Array.from({ length: 60 }, (_, i) => `Sentence number ${i} of a long reviewed passage.`).join(" ");
+  await g.convo.explain({ title: "Long", text: long, sources: ["S1"], lang: "en" });
+  await wait(1200);
+  ok(MOCK.sandbox.spoken.length >= 2 && MOCK.sandbox.spoken.every((s) => s.text.length <= 2000));
+  eq(MOCK.sandbox.spoken.map((s) => s.text).join(" "), long);
+});
+
+test("recorded answers play only when their fingerprint equals the exact text", async () => {
+  const clips = { en: { C1: { src: "assets/voice/en/C1.mp3", h: fingerprint(C.C1.en) }, C2: { src: "assets/voice/en/C2.mp3", h: "00000000" } }, ar: { C1: { src: "assets/voice/ar/C1.mp3", h: fingerprint(C.C1.en) } } };
+  const device = createDeviceEngine({ kb: fakeKb, health: fakeHealth, index: {}, retrieval: fakeRetrieval, config: baseConfig, env: { clips } });
+  eq(await device.clipFor("C1", "en", C.C1.en), "assets/voice/en/C1.mp3");
+  eq(await device.clipFor("C1", "en", C.C1.en + " "), null, "a changed text stops playing");
+  eq(await device.clipFor("C2", "en", C.C2.en), null, "an old recording does not play");
+  eq(await device.clipFor("C1", "ar", C.C1.ar), null);
+  eq(await device.clipFor("C4", "en", C.C4.en), null);
+  eq(device.hasClips(), true);
+  const none = createDeviceEngine({ kb: fakeKb, config: baseConfig, env: { clips: {} } });
+  await none.loadClips();
+  eq(none.hasClips(), false);
+  eq(none.canDeviceVoice(), false, "the phone's own voice stays off by default");
+  // the older list shape (no fingerprints) never plays
+  const old = createDeviceEngine({ kb: fakeKb, config: baseConfig, env: { clips: { C1: { en: "C1.en.mp3" } } } });
+  eq(await old.clipFor("C1", "en", C.C1.en), null);
+});
+
+test("who the question is about tailors the suggestions; the greeting is said once", async () => {
+  const t = await make({});
+  const g = t.convo.greet();
+  eq(g.kind, "greeting");
+  eq(g.text, persona.GREETING.en);
+  ok(/an AI vaccine educator/.test(g.text));
+  eq(t.convo.greet().id, g.id, "greeting once only");
+  eq(salma(t.convo).length, 1);
+  ok(g.followUps.length >= 3);
+  t.convo.setAbout("child");
+  eq(t.convo.state.about, "child");
+  eq(t.of("suggest").pop()[0], { label: C.C3.chip.en, cardId: "C3" });
+  t.convo.setAbout("pregnant");
+  eq(t.of("suggest").pop()[0].cardId, "C4");
+  ok(t.of("suggest").pop().some((s) => s.topicId === "test-topic"), "a matching library topic is offered");
+  t.convo.setAbout("nonsense");
+  eq(t.convo.state.about, "");
+  eq(t.store.get("about"), "");
+  t.convo.setLang("ar");
+  ok(t.of("suggest").pop().every((s) => /[؀-ۿ]/.test(s.label)));
+  eq(persona.greeting("ar"), persona.GREETING.ar);
+  ok(/مثقِّفة صحية بالذكاء الاصطناعي/.test(persona.GREETING.ar));
+});
+
+test("a schedule answer names the country; explain() reads a passage with no AI", async () => {
+  const t = await make({ sandbox: true });
+  const unknown = await t.convo.ask("What happens at the one-year visit?");
+  eq(unknown.text, C.C3.en);
+  ok(unknown.nextStep.includes("Where do you receive care"));
+  ok(t.of("notice").some((n) => n.code === "country"));
+  t.convo.setCountry("OTHER");
+  ok((await t.convo.ask("What happens at the one-year visit?")).nextStep.includes("your own health service confirms yours"));
+  t.convo.setCountry("JO");
+  ok((await t.convo.ask("What happens at the one-year visit?")).nextStep.startsWith(persona.STEP_OPENING.en));
+  eq(t.of("notice").filter((n) => n.code === "country").length, 1);
+  ok(!(await t.convo.ask("Why a flu vaccine every year?")).nextStep.includes("Jordan"), "the country is not raised when the answer does not depend on it");
+
+  const e = await t.convo.explain({ title: "A stop on the journey", text: "A reviewed passage, word for word.", sources: ["S1", "NOPE", "H-T1"], lang: "en" });
+  eq(e.kind, "explain");
+  eq(e.engine, "device");
+  eq(e.text, "A reviewed passage, word for word.");
+  eq(e.sources, ["S1", "H-T1"]);
+  eq(e.pending, true, "a passage that rests on the health library is marked as awaiting review");
+  eq(t.sampleCalls().length, 0);
+  eq(await t.convo.explain({ text: "  " }), null);
+});
+
+test("Dr Salma's own lines: no files, no documents, no missing answers, no vendor, feminine for herself", () => {
+  const lines = [];
+  for (const lang of ["ar", "en"]) {
+    lines.push(persona.greeting(lang), persona.greeting(lang, "pregnant"), persona.closing(lang));
+    for (const c of ["JO", "OTHER", ""]) lines.push(persona.bridge(lang, c, true).text, persona.bridge(lang, c, false).text, persona.jordanNote(lang, c), ...persona.consentLines(lang, c).points);
+    for (const k of ["default", "children", "pregnancy", "winter", "cancer", "after", "access", "topic", "bridge"]) lines.push(persona.nextStep(lang, k));
+    for (const code of ["offline", "limit", "slow", "mic-denied", "no-mic", "voice-library", "voice-connect", "session-ending", "session-ended", "dictation-privacy", "not-heard", "lang-changed", "own-page", "cleared"]) {
+      ok(persona.notice(code, lang), `a ${lang} line for ${code}`);
+      lines.push(persona.notice(code, lang));
+    }
+  }
+  for (const line of lines.filter(Boolean)) {
+    ok(!FILES_WORDS.test(line), "mentions files or documents: " + line);
+    ok(!/I (don't|do not) have|no reviewed answer|ليس لدي|ما عندي جواب/.test(line), "a missing-answer line: " + line);
+    ok(!/لقاح/.test(line), "the house word is مطعوم: " + line);
+  }
+  for (const c of ["JO", "OTHER", ""]) {
+    ok(persona.bridge("en", c).text.startsWith(persona.BRIDGE_OPENING.en));
+    ok(persona.bridge("ar", c).text.startsWith(persona.BRIDGE_OPENING.ar));
+  }
+  eq(persona.bridge("en", "JO").sources, ["J06"]);
+  eq(persona.bridge("en", "OTHER").sources, []);
+  ok(persona.consentLines("en", "").points.some((p) => /not recorded/.test(p)) && persona.consentLines("en", "").points.some((p) => /30 days/.test(p)));
+  ok(persona.consentLines("ar", "JO").points.some((p) => /911/.test(p)) && !persona.consentLines("ar", "OTHER").points.some((p) => /911/.test(p)));
+  ok([..."abcdefgh"].some((x) => /فاهمة/.test(persona.leadIn("أنا قلقانة " + x, "ar"))), "she speaks of herself in the feminine");
+});
+
+test("small tools: plain text for the captions while an answer is being written", () => {
+  eq(plain("**Bold** and `code`\n- item one\n# Heading [J01, W02] done"), "Bold and code\nitem one\nHeading done");
+});
+
+/* ============================================ Part 2: the real knowledge ============================================ */
+
+const realFiles = existsSync(new URL("retrieval.js", core)) && existsSync(new URL("../../data/kb.js", core));
+let kb = null;
+let health = null;
+if (realFiles) {
+  kb = (await import(new URL("../../data/kb.js", core))).kb;
+  health = existsSync(new URL("../../data/health.js", core)) ? (await import(new URL("../../data/health.js", core))).health : null;
+}
+const real = (extra = {}) => make({ kb, health, doubles: false, ...extra });
+const authored = !!kb && kb.cards.every((c) => c.chip?.en && c.chip?.ar && c.module);
+
+if (kb) {
+  test("real knowledge: every question button answers word for word with sources that resolve", async () => {
+    ok(authored, "every card has a module and a question button in both languages");
+    const t = await real({ sandbox: true });
+    for (const lang of ["en", "ar"]) {
+      t.convo.setLang(lang);
+      for (const c of kb.cards) {
+        const turn = await t.convo.ask("", { via: "chip", cardId: c.id });
+        if (turn.text !== c[lang]) throw new Error(`${c.id} ${lang}: the text is not word for word`);
+        if (!turn.sources.length || turn.sources.some((id) => !kb.sources[id])) throw new Error(`${c.id}: a source is missing or does not resolve`);
+        if (turn.engine !== "device" || !turn.nextStep) throw new Error(`${c.id}: not a complete device answer`);
+      }
+    }
+    eq(t.sampleCalls().length, 0, "no AI for the question buttons");
+  });
+
+  test("real knowledge: typed button questions are answered from the device; an unrelated one goes to the AI or the bridge", async () => {
+    const t = await real({ sandbox: true });
+    MOCK.sandbox.reply = { reply: "To the best of my verified information, this needs confirming with your health centre.", source_ids: [], card_ids: [], follow_up: "" };
+    let onDevice = 0;
+    const sample = kb.cards.filter((_, i) => i % 4 === 0);
+    for (const c of sample) {
+      const turn = await t.convo.ask(c.chip.en, { via: "text" });
+      if (turn.kind === "clarify" || turn.kind === "emergency" || turn.kind === "urgent") continue;
+      if (turn.engine === "device" && turn.cardIds[0] === c.id && turn.text === c.en) onDevice++;
+    }
+    ok(onDevice >= sample.length - 2, `only ${onDevice} of ${sample.length} typed button questions were answered from the device`);
+    const calls = t.sampleCalls().length;
+    const far = await t.convo.ask("How do I renew my passport at the embassy?");
+    eq(far.engine, "artifact");
+    eq(t.sampleCalls().length, calls + 1);
+    const grounded = t.sampleCalls().at(-1).input;
+    ok(grounded.includes("REVIEWED MATERIAL") && grounded.includes("QUESTION:\nHow do I renew my passport at the embassy?"));
+
+    const d = await real({});
+    const bridge = await d.convo.ask("How do I renew my passport at the embassy?");
+    eq(bridge.kind, "bridge");
+    ok(bridge.text.startsWith("To the best of my verified information,"));
+    ok(kb.sources.J06 ? bridge.sources.includes("J06") : true);
+    d.convo.setLang("ar");
+    const arBridge = await d.convo.ask("كيف أجدد جواز السفر من السفارة؟");
+    eq(arBridge.kind, "bridge");
+    ok(arBridge.text.startsWith("بحسب أفضل ما لديّ من معلومات موثّقة،"));
+  });
+
+  test("real knowledge: «مطعوم السنة» is clarified, then answered", async () => {
+    const t = await real({});
+    t.convo.setLang("ar");
+    const q = await t.convo.ask("مطعوم السنة");
+    eq(q.kind, "clarify");
+    ok(q.followUps.length >= 2);
+    const options = t.of("clarify")[0].options;
+    for (const o of options) {
+      await t.convo.ask("مطعوم السنة");
+      const a = await t.convo.answerClarify(o.value);
+      ok(a && a.kind !== "clarify" && a.text && a.sources.length, "the option «" + o.label + "» leads to a sourced answer");
+      eq(a.engine, "device");
+    }
+  });
+
+  test(`real danger-sign check${realSafety ? "" : " (STAND-IN: core/safety.js is not on disk yet)"}: an emergency in each language calls no engine; denied and past ones do not alarm`, async () => {
+    const t = await real({ sandbox: true, live: true });
+    t.convo.consent("live", true);
+    const en = await t.convo.ask("I can't breathe and my tongue is swelling");
+    eq(en.kind, "emergency");
+    eq(en.engine, null);
+    ok(en.text.length > 10 && !/911/.test(en.text), "no 911 while the country is unknown");
+    t.convo.setLang("ar");
+    t.convo.setCountry("JO");
+    const ar = await t.convo.ask("مش قادرة أتنفس ولساني عم ينتفخ");
+    eq(ar.kind, "emergency");
+    eq(ar.number, "911");
+    ok(/911|٩١١/.test(ar.text), "the number is written in the text");
+    eq(t.sampleCalls().length, 0);
+    eq(MOCK.live.sessions.length, 0);
+    eq(t.of("emergency").length, 2);
+    MOCK.sandbox.reply = { reply: "A calm answer.", source_ids: [], card_ids: [], follow_up: "" };
+    MOCK.live.reply = () => ({ text: "A calm answer." });
+    for (const calm of ["ما صار معي ضيق نفس بعد المطعوم", "I had no trouble breathing after the vaccine", "Last year my lips swelled after a vaccine, what should I do next time?"]) {
+      const turn = await t.convo.ask(calm);
+      ok(turn.kind !== "emergency", "must not alarm: " + calm);
+    }
+    eq(t.of("emergency").filter((e) => e.level === "emergency").length, 2);
+  });
+} else {
+  console.log("  (part 2 skipped: the knowledge base or the search is not on disk yet)");
+}
+
+/* ------------------------------------------------------- run ------------------------------------------------------- */
+
+for (const { name, fn } of queue) {
+  try {
+    await fn();
+    passed++;
+    console.log("ok    " + name);
+  } catch (e) {
+    failures.push(name);
+    console.log("FAIL  " + name + "\n      " + String(e && e.message ? e.message : e));
+  }
+  while (made.length) {
+    try {
+      made.pop().destroy();
+    } catch {
+      /* already closed */
+    }
+  }
+}
+console.log(`\n${passed} of ${queue.length} checks pass.` + (realSafety ? "" : "\nNote: core/safety.js was not on disk, so a small stand-in (tools/mocks/stub-safety.js) answered for it."));
+process.exit(failures.length ? 1 : 0);

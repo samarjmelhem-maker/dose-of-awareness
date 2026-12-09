@@ -2,9 +2,9 @@
 // sweeps across the forehead; lofted locks fall over one shoulder in front and behind the
 // other, where the hair is tucked behind the ear. Painted streaks give the strands.
 
-import * as THREE from "../../vendor/three/three.module.min.js";
-import { smooth, gauss, clamp, makeRng, mixHex } from "./util.js";
-import { skullPoint, headToChest, HEAD } from "./head.js";
+import * as THREE from "../../../vendor/three/three.module.min.js";
+import { smooth, gauss, clamp, makeRng, mixHex, spline } from "./util.js";
+import { skullPoint, headToChest } from "./head.js";
 import { loftSpine, mergeGeometries } from "./loft.js";
 
 const DEG = Math.PI / 180;
@@ -18,18 +18,18 @@ const HAIRLINE = [
   [-97, -0.02],
   [-86, 0.1],
   [-72, 0.2],
-  [-56, 0.48],
-  [-42, 0.7],
-  [-32, 0.8],
-  [-18, 0.79],
-  [0, 0.74],
-  [18, 0.66],
-  [34, 0.53],
-  [48, 0.36],
-  [58, 0.14],
-  [65, -0.16],
-  [70, -0.5],
-  [75, -0.86],
+  [-56, 0.52],
+  [-42, 0.76],
+  [-32, 0.84],
+  [-18, 0.83],
+  [0, 0.78],
+  [18, 0.71],
+  [34, 0.58],
+  [48, 0.4],
+  [60, 0.18],
+  [72, -0.08],
+  [82, -0.45],
+  [90, -0.86],
   [180, -0.86],
 ];
 
@@ -76,12 +76,12 @@ function buildCap() {
       const s = (uy - hb) / Math.sqrt(1 + slope * slope);
       // thickness: volume on top and on the swept side, sleek where it is tucked back
       const sideBig = smooth(-0.34, -0.12, ux);
-      let T = 0.07 + 0.05 * smooth(0.1, 0.8, uy);
-      T += 0.055 * sideBig * smooth(-0.5, 0.4, uz) * smooth(-0.9, 0.2, uy);
+      let T = 0.08 + 0.06 * smooth(0.1, 0.8, uy);
+      T += 0.04 * sideBig * smooth(-0.5, 0.4, uz) * smooth(-0.9, 0.2, uy);
       T += 0.03 * smooth(0.1, -0.6, uz);
       T *= 1 - 0.3 * (1 - sideBig) * smooth(-0.2, 0.4, uz);
       // the part: a soft groove running back from the forehead
-      const groove = gauss(ux + 0.3 - 0.05 * (1 - uz), 0, 0.03, 1) * smooth(-0.45, 0.05, uz) * smooth(0.4, 0.68, uy);
+      const groove = gauss(ux + 0.3 - 0.05 * (1 - uz), 0, 0.03, 1) * smooth(-0.45, 0.05, uz) * smooth(0.45, 0.74, uy);
       T -= 0.05 * groove;
       const inHair = smooth(0.0, 0.085, s);
       const under = smooth(0.0, -0.07, s);
@@ -146,117 +146,167 @@ function buildCap() {
   return g;
 }
 
+// The edge of the hair as it appears from the front (face units), for the painted face.
+export function hairlineFront() {
+  const pts = [];
+  for (let d = -90; d <= 90; d += 2) {
+    const uy = clamp(hairline(d) - 0.03, -0.98, 0.98);
+    const sn = Math.sqrt(1 - uy * uy);
+    const p = skullPoint(sn * Math.sin(d * DEG), uy, sn * Math.cos(d * DEG), true);
+    pts.push([p[0], p[1]]);
+  }
+  return pts;
+}
+
 // Hair below the jaw follows the shoulders instead of the head, and sways at the tips.
 const lockAttr = (swayAmt) => (p, t) => {
-  const head = smooth(1.4, 1.525, p[1]);
-  return { head, sway: (1 - head) * smooth(0.25, 1, t) * swayAmt };
+  const head = smooth(1.44, 1.555, p[1]);
+  return { head, sway: (1 - head) * smooth(0.3, 1, t) * swayAmt };
 };
 
-// The falling lengths (chest space, metres). x > 0 is the fuller side (the viewer's right).
+// A lock is drawn as a few points [x, y, z, halfWidth, halfThickness]; soft waves that grow
+// toward the tip are added on top (ax = sideways, az = toward the viewer). len is the length
+// of one wave in metres.
+function wavy(base, o) {
+  let length = 0;
+  for (let i = 1; i < base.length; i++) length += Math.hypot(base[i][0] - base[i - 1][0], base[i][1] - base[i - 1][1], base[i][2] - base[i - 1][2]);
+  const freq = (Math.PI * 2 * length) / (o.len || 0.11);
+  const N = Math.max(12, Math.round((length / (o.len || 0.11)) * 7));
+  const out = [];
+  const tmp = new Array(5);
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    spline(base, t, tmp);
+    const grow = smooth(o.from ?? 0.2, o.full ?? 0.7, t);
+    const ph = o.phase || 0;
+    const x = tmp[0] + (o.ax || 0) * grow * Math.sin(t * freq + ph);
+    const z = tmp[2] + (o.az || 0) * grow * Math.cos(t * freq + ph);
+    // a lock is a little fuller on the outside of each wave
+    const w = tmp[3] * (1 + 0.1 * grow * Math.cos(t * freq * 2 + ph));
+    out.push({ p: [x, tmp[1], z], w, h: tmp[4], out: o.out(t) });
+  }
+  return { pts: out, rings: Math.round(N * 3.2) };
+}
+
+// The falling lengths (chest space, metres). x > 0 is the fuller side (her left, the
+// viewer's right); on the other side the hair is tucked behind the ear.
 function lockList() {
-  const F = [0.45, 0.05, 0.9];
-  const S = [0.9, 0, 0.4];
+  const mixDir = (a, b) => (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const L = (base, o, extra) => ({ ...wavy(base, o), ...extra });
   return [
-    // the long front lock over the shoulder and chest
-    {
-      pts: [
-        { p: [0.058, 1.712, 0.058], w: 0.03, h: 0.02, out: [0.6, 0.3, 0.75] },
-        { p: [0.08, 1.652, 0.05], w: 0.04, h: 0.024, out: S },
-        { p: [0.09, 1.585, 0.04], w: 0.043, h: 0.026, out: S },
-        { p: [0.093, 1.515, 0.038], w: 0.042, h: 0.026, out: [0.75, 0, 0.65] },
-        { p: [0.1, 1.445, 0.062], w: 0.042, h: 0.025, out: F },
-        { p: [0.108, 1.375, 0.098], w: 0.044, h: 0.024, out: F },
-        { p: [0.106, 1.305, 0.124], w: 0.042, h: 0.023, out: F },
-        { p: [0.097, 1.24, 0.131], w: 0.034, h: 0.021, out: F },
-        { p: [0.086, 1.195, 0.128], w: 0.02, h: 0.016, out: F },
+    // fuller side: the long lock in front of the shoulder, lying on the chest
+    L(
+      [
+        [0.064, 1.745, 0.046, 0.024, 0.015],
+        [0.112, 1.695, 0.048, 0.031, 0.019],
+        [0.136, 1.631, 0.036, 0.033, 0.021],
+        [0.137, 1.567, 0.03, 0.033, 0.021],
+        [0.13, 1.506, 0.032, 0.034, 0.021],
+        [0.109, 1.4734, 0.056, 0.036, 0.021],
+        [0.111, 1.42, 0.09, 0.038, 0.021],
+        [0.114, 1.36, 0.121, 0.038, 0.02],
+        [0.112, 1.3, 0.137, 0.035, 0.019],
+        [0.105, 1.245, 0.142, 0.027, 0.017],
+        [0.097, 1.205, 0.14, 0.014, 0.011],
       ],
-      rings: 46,
-      seg: 16,
-      capStart: 0.1,
-      capEnd: 0.2,
-      rep: 3,
-      sway: 1,
-      wave: (t) => 0.006 * Math.sin(t * 9 + 0.5) * smooth(0.25, 0.6, t),
-    },
-    // a second lock outside it, over the top of the shoulder
-    {
-      pts: [
-        { p: [0.082, 1.69, 0.0], w: 0.032, h: 0.022, out: [1, 0.1, 0.1] },
-        { p: [0.097, 1.62, -0.004], w: 0.04, h: 0.026, out: [1, 0, 0.15] },
-        { p: [0.104, 1.545, 0.0], w: 0.042, h: 0.027, out: [0.95, 0, 0.3] },
-        { p: [0.116, 1.47, 0.012], w: 0.042, h: 0.026, out: [0.8, 0.3, 0.5] },
-        { p: [0.138, 1.405, 0.04], w: 0.04, h: 0.024, out: [0.55, 0.55, 0.6] },
-        { p: [0.148, 1.34, 0.076], w: 0.036, h: 0.022, out: [0.6, 0.1, 0.8] },
-        { p: [0.142, 1.275, 0.1], w: 0.028, h: 0.02, out: F },
-        { p: [0.13, 1.225, 0.108], w: 0.016, h: 0.014, out: F },
+      { ax: 0.015, az: 0.006, len: 0.118, phase: 0.6, from: 0.3, full: 0.62, out: mixDir([0.85, 0.2, 0.5], [0.3, 0.05, 0.95]) },
+      { seg: 16, capStart: 0.08, capEnd: 0.2, rep: 3, sway: 1 }
+    ),
+    // fuller side: a second lock outside it, over the top of the shoulder
+    L(
+      [
+        [0.08, 1.739, -0.004, 0.03, 0.02],
+        [0.121, 1.685, -0.006, 0.036, 0.024],
+        [0.137, 1.621, -0.01, 0.038, 0.026],
+        [0.14, 1.555, -0.016, 0.038, 0.026],
+        [0.136, 1.4986, -0.014, 0.038, 0.026],
+        [0.136, 1.464, 0.004, 0.04, 0.024],
+        [0.138, 1.418, 0.036, 0.04, 0.022],
+        [0.148, 1.366, 0.072, 0.036, 0.021],
+        [0.148, 1.308, 0.09, 0.03, 0.019],
+        [0.14, 1.262, 0.096, 0.018, 0.013],
       ],
-      rings: 40,
-      seg: 14,
-      capStart: 0.1,
-      capEnd: 0.22,
-      rep: 3,
-      sway: 1,
-      wave: (t) => -0.005 * Math.sin(t * 8) * smooth(0.3, 0.7, t),
-    },
-    // a slim inner strand that frames the cheek
-    {
-      pts: [
-        { p: [0.05, 1.71, 0.075], w: 0.018, h: 0.014, out: [0.5, 0.3, 0.8] },
-        { p: [0.073, 1.655, 0.07], w: 0.022, h: 0.015, out: [0.75, 0, 0.65] },
-        { p: [0.083, 1.59, 0.058], w: 0.022, h: 0.015, out: [0.8, 0, 0.6] },
-        { p: [0.082, 1.525, 0.055], w: 0.02, h: 0.014, out: [0.7, 0, 0.7] },
-        { p: [0.078, 1.46, 0.068], w: 0.018, h: 0.013, out: F },
-        { p: [0.076, 1.395, 0.096], w: 0.014, h: 0.011, out: F },
-        { p: [0.07, 1.345, 0.11], w: 0.008, h: 0.007, out: F },
+      { ax: 0.014, az: 0.006, len: 0.118, phase: 1.5, from: 0.32, full: 0.65, out: mixDir([1, 0.15, 0.1], [0.65, 0.1, 0.75]) },
+      { seg: 14, capStart: 0.08, capEnd: 0.22, rep: 3, sway: 1 }
+    ),
+    // fuller side: the slim strand that sweeps from the part across the corner of the
+    // forehead and frames the cheek
+    L(
+      [
+        [-0.03, 1.758, 0.074, 0.018, 0.01],
+        [0.016, 1.746, 0.092, 0.026, 0.012],
+        [0.06, 1.723, 0.084, 0.03, 0.013],
+        [0.096, 1.684, 0.058, 0.028, 0.014],
+        [0.117, 1.634, 0.046, 0.022, 0.013],
+        [0.124, 1.584, 0.042, 0.018, 0.012],
+        [0.121, 1.538, 0.044, 0.016, 0.011],
+        [0.113, 1.4988, 0.05, 0.012, 0.009],
+        [0.107, 1.4732, 0.06, 0.007, 0.006],
       ],
-      rings: 34,
-      seg: 10,
-      capStart: 0.12,
-      capEnd: 0.3,
-      rep: 2,
-      sway: 1.2,
-      wave: (t) => 0.004 * Math.sin(t * 10 + 1) * smooth(0.3, 0.7, t),
-    },
-    // tucked side: behind the ear and down behind the shoulder
-    {
-      pts: [
-        { p: [-0.078, 1.668, -0.03], w: 0.03, h: 0.02, out: [-1, 0, -0.2] },
-        { p: [-0.088, 1.61, -0.046], w: 0.036, h: 0.024, out: [-0.9, 0, -0.4] },
-        { p: [-0.086, 1.54, -0.052], w: 0.04, h: 0.026, out: [-0.85, 0, -0.5] },
-        { p: [-0.094, 1.47, -0.05], w: 0.042, h: 0.026, out: [-0.8, 0.2, -0.5] },
-        { p: [-0.112, 1.405, -0.05], w: 0.042, h: 0.025, out: [-0.6, 0.5, -0.6] },
-        { p: [-0.122, 1.335, -0.07], w: 0.038, h: 0.024, out: [-0.6, 0, -0.8] },
-        { p: [-0.116, 1.265, -0.085], w: 0.026, h: 0.02, out: [-0.5, 0, -0.85] },
-        { p: [-0.106, 1.215, -0.09], w: 0.014, h: 0.012, out: [-0.5, 0, -0.85] },
+      { ax: 0.004, az: 0.002, len: 0.12, phase: 1, from: 0.55, full: 0.9, out: mixDir([0.1, 0.5, 0.86], [0.8, 0, 0.6]) },
+      { seg: 10, capStart: 0.12, capEnd: 0.3, rep: 2, sway: 1.1 }
+    ),
+    // tucked side: behind the ear, down beside the neck and behind the shoulder
+    L(
+      [
+        [-0.09, 1.701, -0.03, 0.028, 0.02],
+        [-0.111, 1.639, -0.048, 0.034, 0.024],
+        [-0.112, 1.575, -0.056, 0.036, 0.026],
+        [-0.104, 1.513, -0.056, 0.038, 0.026],
+        [-0.102, 1.4769, -0.05, 0.04, 0.026],
+        [-0.112, 1.43, -0.047, 0.042, 0.025],
+        [-0.126, 1.378, -0.062, 0.04, 0.024],
+        [-0.13, 1.316, -0.08, 0.034, 0.022],
+        [-0.122, 1.262, -0.09, 0.02, 0.016],
       ],
-      rings: 38,
-      seg: 14,
-      capStart: 0.1,
-      capEnd: 0.22,
-      rep: 3,
-      sway: 0.8,
-      wave: (t) => 0.005 * Math.sin(t * 8 + 2) * smooth(0.3, 0.7, t),
-    },
+      { ax: 0.013, az: 0.004, len: 0.115, phase: 3, from: 0.3, full: 0.6, out: mixDir([-1, 0.1, -0.15], [-0.6, 0.1, -0.8]) },
+      { seg: 14, capStart: 0.08, capEnd: 0.2, rep: 3, sway: 0.8 }
+    ),
+    // tucked side: a lock that comes forward over the top of the shoulder
+    L(
+      [
+        [-0.096, 1.663, -0.034, 0.022, 0.016],
+        [-0.113, 1.607, -0.044, 0.026, 0.019],
+        [-0.11, 1.549, -0.04, 0.028, 0.02],
+        [-0.107, 1.4998, -0.03, 0.028, 0.02],
+        [-0.114, 1.4723, -0.01, 0.028, 0.019],
+        [-0.116, 1.44, 0.018, 0.027, 0.018],
+        [-0.133, 1.404, 0.046, 0.025, 0.017],
+        [-0.143, 1.364, 0.062, 0.02, 0.015],
+        [-0.144, 1.33, 0.068, 0.011, 0.009],
+      ],
+      { ax: 0.01, az: 0.004, len: 0.105, phase: 4.2, from: 0.3, full: 0.6, out: mixDir([-1, 0.1, 0.0], [-0.6, 0.3, 0.75]) },
+      { seg: 12, capStart: 0.08, capEnd: 0.22, rep: 2, sway: 0.9 }
+    ),
+    // fuller side, behind: fills the space between the neck and the shoulder
+    L(
+      [
+        [0.076, 1.689, -0.075, 0.04, 0.026],
+        [0.094, 1.609, -0.085, 0.046, 0.03],
+        [0.097, 1.529, -0.082, 0.048, 0.03],
+        [0.098, 1.4758, -0.072, 0.05, 0.03],
+        [0.106, 1.414, -0.066, 0.05, 0.028],
+        [0.11, 1.35, -0.08, 0.044, 0.026],
+        [0.106, 1.285, -0.092, 0.03, 0.02],
+      ],
+      { ax: 0.01, az: 0.003, len: 0.12, phase: 5, from: 0.3, full: 0.7, out: mixDir([0.6, 0.1, -0.8], [0.4, 0.1, -0.9]) },
+      { seg: 14, capStart: 0.08, capEnd: 0.2, rep: 4, sway: 0.6 }
+    ),
     // the broad fall of hair down the back
-    {
-      pts: [
-        { p: [0, 1.66, -0.085], w: 0.085, h: 0.04, out: [0, 0, -1] },
-        { p: [0.004, 1.58, -0.092], w: 0.104, h: 0.046, out: [0, 0, -1] },
-        { p: [0.006, 1.5, -0.088], w: 0.118, h: 0.046, out: [0, 0, -1] },
-        { p: [0.008, 1.42, -0.092], w: 0.132, h: 0.044, out: [0, 0.1, -1] },
-        { p: [0.008, 1.34, -0.108], w: 0.138, h: 0.042, out: [0, 0, -1] },
-        { p: [0.006, 1.25, -0.116], w: 0.128, h: 0.04, out: [0, 0, -1] },
-        { p: [0.004, 1.17, -0.114], w: 0.1, h: 0.034, out: [0, 0, -1] },
-        { p: [0.002, 1.1, -0.108], w: 0.05, h: 0.022, out: [0, 0, -1] },
+    L(
+      [
+        [0.0, 1.709, -0.095, 0.085, 0.04],
+        [0.002, 1.629, -0.11, 0.104, 0.046],
+        [0.003, 1.543, -0.108, 0.114, 0.046],
+        [0.004, 1.4786, -0.1, 0.12, 0.044],
+        [0.004, 1.4, -0.102, 0.124, 0.042],
+        [0.003, 1.315, -0.114, 0.12, 0.04],
+        [0.002, 1.24, -0.118, 0.098, 0.034],
+        [0.001, 1.18, -0.114, 0.05, 0.022],
       ],
-      rings: 40,
-      seg: 22,
-      capStart: 0.1,
-      capEnd: 0.16,
-      rep: 8,
-      power: 0.8,
-      sway: 0.5,
-    },
+      { ax: 0.004, az: 0.003, len: 0.14, phase: 0, from: 0.4, full: 0.8, out: () => [0, 0.05, -1] },
+      { seg: 24, capStart: 0.1, capEnd: 0.16, rep: 8, power: 0.8, sway: 0.5 }
+    ),
   ];
 }
 
@@ -268,7 +318,6 @@ function buildLocks() {
       capStart: L.capStart,
       capEnd: L.capEnd,
       power: L.power || 0.92,
-      wave: L.wave,
       attr: lockAttr(L.sway),
     });
     const uv = g.attributes.uv;
@@ -327,5 +376,3 @@ export function buildHairGeometry() {
   const parts = [buildCap(), ...buildLocks()];
   return mergeGeometries(parts);
 }
-
-export { HEAD as _HEAD };

@@ -87,181 +87,181 @@ Each numbered entry has a trigger, an English reply and an Arabic reply with the
 
 #### R01  “Every time I get the shot, I get flu.” [F03 F09]
 
-Question button: 
+Question button: Can the flu shot give me the flu?
 
 The injected vaccine cannot cause influenza. An aching arm or a day of tiredness can follow the shot. You may also catch a respiratory infection shortly before or after vaccination. What symptoms did you have, and when did they start?
 
 #### R02  Breakthrough infection and strain mismatch [F03 F08]
 
-Question button: 
+Question button: Can I still catch flu after the vaccine?
 
 Yes, you can still get influenza. Protection varies with the season, age and the match between the vaccine and circulating viruses. Vaccination can still lower the chance of serious illness. Did a test confirm influenza, or did you have cold symptoms?
 
 #### R03  “I had it last winter. Why again?” [F01 F02]
 
-Question button: 
+Question button: Why a flu vaccine every year?
 
 The viruses change over time and protection fades. A dose of this season’s vaccine renews protection. If you missed the start of winter, ask whether flu is still circulating locally and this season’s vaccine is available.
 
 #### R04  Healthy adult or healthy child [J03 P03 F02]
 
-Question button: 
+Question button: I am healthy. Do I need these vaccines?
 
 Healthy people can become seriously ill too. The priority depends on age, medical conditions and which vaccine you mean. In Jordan, young children are among the groups prioritized for flu vaccination, and eligible infants have a separate pneumococcal schedule. How old is the person you are asking about?
 
 #### R05  “Can I wait until I’m sick and take antibiotics?” [P04 F09 F13]
 
-Question button: 
+Question button: Can antibiotics replace the vaccine?
 
 The flu is viral, so an antibiotic does not treat it. Pneumococcus is bacterial and can cause illness that needs urgent treatment. A vaccine prepares your body ahead of exposure. If you are pregnant and have flu symptoms now, contact your clinician today about early antiviral treatment.
 
 #### R06  Egg allergy or prior vaccine allergy [F04 F05]
 
-Question button: 
+Question button: Egg allergy: can I have the flu vaccine?
 
 CDC guidance allows an age-appropriate flu vaccine for people with egg allergy. A severe reaction to a previous vaccine requires a different assessment. Was your reaction to eating eggs or to a vaccine, and did you have breathing difficulty or swelling of the tongue?
 
 #### R07  Pregnant in the first trimester, worried about miscarriage [F06 W02]
 
-Question button: 
+Question button: Is the flu vaccine safe in early pregnancy?
 
 The injected flu vaccine is recommended during any trimester, including the first. Studies overall are reassuring about miscarriage risk. Influenza itself can be serious during pregnancy. At your prenatal visit, ask for the pregnancy-appropriate injected vaccine.
 
 #### R08  Breastfeeding or a baby too young for flu vaccine [F06 F07]
 
-Question button: 
+Question button: Flu vaccine while breastfeeding?
 
 You can continue breastfeeding after the flu shot. A baby younger than six months is too young for a flu vaccine. Vaccination during pregnancy can provide early protection, and eligible close contacts can also get their seasonal vaccine.
 
 #### R09  “Does it contain pork, gelatin or something I avoid?” [M08 M10 F01]
 
-Question button: 
+Question button: Does the vaccine contain pork gelatin?
 
 The answer depends on the exact vaccine and presentation. Some nasal flu vaccines contain porcine gelatin. Bring the name or leaflet to your pharmacist and ask about an appropriate alternative available locally. If you want a religious opinion, you can take the ingredient information to an adviser you trust.
 
 #### R10  “The ingredient list online says it is toxic.” [M01 M10]
 
-Question button: 
+Question button: Are vaccine ingredients toxic?
 
 Which ingredient and which product does the post name? A list assembled from different products can be misleading. The leaflet shows what that product contains. A preservative prevents contamination in some presentations, and an adjuvant helps the immune response in some vaccines.
 
 #### R11  “The pneumonia shot failed. My father still got pneumonia.” [P04 P05]
 
-Question button: 
+Question button: Pneumonia after the pneumonia vaccine: why?
 
 I can understand why that would make you question the vaccine. Pneumonia has several causes. The pneumococcal vaccine protects against particular types of one bacterium. Do you know which vaccine he had or whether the cause of his pneumonia was identified?
 
 #### R12  “Does PCV cause the disease it prevents?” [P04 P12]
 
-Question button: 
+Question button: Can PCV cause the disease it prevents?
 
 PCV contains pieces of the bacterial coating attached to a protein. It contains no live pneumococci. Soreness or fever afterward can occur. A child who looks seriously unwell should be examined, whatever the timing of vaccination.
 
 #### R13  Conflicting U.S. and Jordanian infant schedules [J01 J02 P01]
 
-Question button: 
+Question button: When are the PCV doses for babies in Jordan?
 
 Where will your child receive the next dose? Jordan’s introduction specified doses at two months, four months and one year for children born from January 1, 2025. U.S. schedules differ. Bring the dates on the child’s card if a dose was missed or given abroad.
 
 #### R14  Older adult with a previous “pneumonia shot” [P01 P02 P11]
 
-Question button: 
+Question button: Is the pneumonia vaccine needed every year?
 
 A pneumococcal vaccine is usually not yearly. The next step depends on which product you had, when you had it, your health and your country. Can the clinic that gave it confirm the name and date?
 
 #### R15  “Will the two shots overwhelm my child?” [C13 P09 P13]
 
-Question button: 
+Question button: Two shots in one visit: too much for my child?
 
 Many recommended vaccines can be given at one visit. The vaccinator uses separate sites. Some young children have a small increased risk of a fever-related seizure with particular combinations. Tell the vaccinator if your child has had a seizure so you can discuss what to watch for.
 
 #### R16  Timing around cancer treatment, steroids or splenectomy [P02 F01]
 
-Question button: 
+Question button: Vaccines with cancer treatment or steroids?
 
 Your treatment and its timing can affect the protection you develop. Take the names of your medicines and your vaccine record to your treating team before the next treatment if possible. They can choose the appropriate product and timing. Continue prescribed medicines unless your treating team changes them.
 
 #### R17  Needles, cost or transport [J06 J07 C04]
 
-Question button: 
+Question button: Afraid of needles, cost or the trip
 
 What would make the visit easier? If it is the needle, tell the vaccinator beforehand and ask to sit down. If the issue is cost or travel, call the health center about the particular vaccine, clinic day and charge before making the trip.
 
 #### R18  Trouble breathing or facial swelling now [C06 J08]
 
-Question button: 
+Question button: Trouble breathing or swelling after a vaccine
 
 Difficulty breathing or swelling of the tongue or throat after a vaccine can be a severe allergic reaction. Call 911 now if you are in Jordan, or your local emergency number elsewhere. If you are still at the clinic, alert staff immediately.
 
 #### R19  Published claim that PCV increases deaths [M03 P06 P05]
 
-Question button: 
+Question button: Does PCV increase deaths?
 
 One study compared people whose doctors had already decided whether to vaccinate them. The groups had different health risks. Those results cannot establish that a shot caused a death. A randomized trial found fewer cases of pneumonia caused by vaccine-covered types in older adults who received PCV13.
 
 #### R20  “Should I report what happened?” [J09 C06]
 
-Question button: 
+Question button: How do I report a side effect?
 
 Yes, you can discuss a suspected reaction with the clinic and use Jordan’s food and drug regulator’s reporting service. Record the vaccine name, date and symptoms if available. A report helps investigate safety. Urgent symptoms need medical attention first.
 
 #### R21  Forgotten appointment, lost card or newly arrived family [J06 J07 C07]
 
-Question button: 
+Question button: Lost card or missed appointment
 
 Contact the clinic that gave the earlier doses and ask for a record. Bring any legible dates from your old card to the local health center. Many interrupted series can continue, but age limits and earlier products matter. The clinic can make a catch-up plan.
 
 #### R22  “My father has chest pain. Will a shot help today?” [F10 P04]
 
-Question button: 
+Question button: Chest pain now: will a vaccine help today?
 
 New or persistent chest pain or difficulty breathing needs urgent medical assessment. If that is happening now, call emergency services. Vaccines help prevent future illness. They do not treat an episode of pneumonia already underway.
 
 #### R23  Mild cold, antibiotics or a missed winter appointment [C07 F01 F03]
 
-Question button: 
+Question button: Can I be vaccinated with a cold?
 
 A mild cold usually allows vaccination. Tell the clinic if you are significantly unwell, what medicines you take and whether you recently used a flu antiviral. If you missed an appointment, ask for the next suitable date while the seasonal vaccine is available.
 
 #### R24  Fasting or religious concerns [M08 J06]
 
-Question button: 
+Question button: Fasting and religious questions
 
 Would you like to discuss the ingredients, the timing of your appointment, or a religious ruling? I can help you identify the vaccine and what its leaflet says. Your clinic can discuss appointment times, and a religious adviser of your choice can address the ruling.
 
 #### R25  “I feel well after the shot. Did it work?” [F03 F04 F02]
 
-Question button: 
+Question button: No side effects: did the vaccine work?
 
 People differ in how they feel after vaccination. A sore arm or fever is not needed for protection to develop. Keep the record of the dose. If you are unsure whether a child needs another dose this season, the clinic can check the dates.
 
 #### R26  “Is a flu shot enough if I am also due for PCV?” [F02 P03 P08]
 
-Question button: 
+Question button: Is a flu shot enough without the pneumococcal one?
 
 They protect against different infections. Flu is caused by a virus and pneumococcal disease by a bacterium. Some people are eligible for both vaccines. Ask whether you can receive both at the same visit and have each entered in your record.
 
 #### R27  Winter has already started [F01 F16 J03]
 
-Question button: 
+Question button: Winter has started: is it too late for the flu vaccine?
 
 If flu is still circulating, vaccination can still help later in the season. It takes about two weeks for protection to develop. Ask the clinic whether this season’s vaccine is available and suitable for you.
 
 #### R28  «أمي عندها سكري، هل مطعوم الرئة مناسب إلها؟» [P02 J06]
 
-Question button: 
+Question button: Diabetes and the pneumococcal vaccine
 
 Diabetes is a reason to review pneumococcal protection. How old is your mother, where does she receive care, and is a previous pneumococcal vaccine recorded? Those details let the clinician decide whether another dose is appropriate.
 
 #### R29  “I take a blood thinner. Should I stop it for my shot?” [C10 C07]
 
-Question button: 
+Question button: Blood thinners: should I stop them for the shot?
 
 Tell the vaccinator which medicine you take and whether you have a bleeding disorder. The clinician can plan the injection and pressure afterward to reduce bruising. Do not stop an anticoagulant on your own.
 
 #### R30  “Could a home remedy protect my family instead?” [F02 F09 F16]
 
-Question button: 
+Question button: Can home remedies replace the vaccine?
 
 Eating well supports general health. A vaccine trains the immune system to recognize selected influenza viruses before exposure. Can we talk about the part of vaccination that concerns you, or would you prefer information on other ways to reduce spread too?
 
@@ -387,181 +387,181 @@ Parents in a Jordanian survey voiced safety concerns even when they reported fol
 
 #### A01  “Why offer HPV vaccination to my young daughter?” [W06 W07 M09]
 
-Question button: 
+Question button: Why offer the HPV vaccine to a young girl?
 
 The aim is to prevent cancers caused by HPV. Vaccination works best before exposure, which is why it is offered well before adulthood. Offering it says nothing about your daughter’s behavior. Would you like to hear about protection or the number of doses where you live?
 
 #### A02  HPV vaccine and infertility [M04 M07 W06]
 
-Question button: 
+Question button: Does the HPV vaccine cause infertility?
 
 WHO’s vaccine safety committee reviewed concerns about fertility and found no evidence that HPV vaccination causes infertility. It protects against infections that can lead to cervical cancer. If you have a specific study or symptom in mind, we can look at that separately.
 
 #### A03  Screening or treatment after HPV vaccination [W06 W07 W18]
 
-Question button: 
+Question button: Do I still need cervical screening after the HPV vaccine?
 
 Keep your cervical screening appointments after vaccination. The vaccine helps prevent new infections with covered types. It does not treat an existing infection or an abnormal result. Your screening service can explain when your next test is due.
 
 #### A04  A positive pregnancy test midway through HPV vaccination [W01 W07]
 
-Question button: 
+Question button: Pregnant midway through the HPV doses
 
 Tell your maternity team when the dose was given. If you received HPV vaccine before knowing you were pregnant, special treatment is generally unnecessary because of that dose. Postpone remaining doses until after pregnancy. Your clinic can complete the series.
 
 #### A05  Trying to conceive and unsure of rubella immunity [W01 W10]
 
-Question button: 
+Question button: Planning a pregnancy: rubella immunity
 
 Ask the clinic to review your MMR record or evidence of rubella immunity before pregnancy. If an MMR dose is needed, wait 28 days afterward before trying to conceive. If you may already be pregnant, tell the clinic before vaccination.
 
 #### A06  “I received a live vaccine and just found out I’m pregnant.” [W01]
 
-Question button: 
+Question button: Had a live vaccine, then found out I am pregnant
 
 Which vaccine did you receive, and on what date? Contact your obstetric team to review the timing. Accidental MMR or chickenpox vaccination during pregnancy is not, by itself, a reason to end a pregnancy.
 
 #### A07  “I had a tetanus shot last pregnancy. Is my new baby protected?” [W01 W02 W14]
 
-Question button: 
+Question button: Tetanus or whooping cough vaccine in pregnancy?
 
 Could you check whether the record says Td or Tdap? Tdap includes whooping cough protection. U.S. obstetric guidance recommends Tdap during each pregnancy so antibodies can reach that baby. In Jordan, ask your maternity clinic which product and timing it offers.
 
 #### A08  Maternal RSV timing, country unclear [W03 W04]
 
-Question button: 
+Question button: RSV vaccine in pregnancy: when?
 
 How many weeks pregnant are you, and in which country will you receive care? WHO gives countries a third-trimester strategy. The U.S. uses a narrower seasonal window with one specific maternal vaccine. Your local guidance and exact product determine the next step.
 
 #### A09  “My baby was born a week after my RSV vaccine.” [W05 C14]
 
-Question button: 
+Question button: Baby born soon after my RSV vaccine
 
 Tell the baby’s clinician the vaccination and birth dates. Under U.S. guidance, a baby born less than 14 days after the maternal dose may still need a long-acting antibody for the first RSV season. This gives the baby protective antibodies directly. Ask which approach is available locally.
 
 #### A10  COVID-19 vaccine while pregnant or breastfeeding [W09 W08 W02]
 
-Question button: 
+Question button: COVID-19 vaccine in pregnancy or breastfeeding
 
 Pregnancy increases the chance of severe COVID-19. WHO recommends vaccination during each pregnancy, and available evidence is reassuring about fertility and pregnancy outcomes. Breastfeeding can continue. Your clinic can check the dose and product for your age, vaccine history and country.
 
 #### A11  “I have hepatitis B and my baby was just born.” [C15 C11]
 
-Question button: 
+Question button: Mother has hepatitis B: what does the newborn need?
 
 Tell the maternity or newborn team immediately. With a confirmed positive maternal hepatitis B surface antigen test, the newborn needs hepatitis B vaccine and hepatitis B immune globulin, within 12 hours of birth, followed by completion of the series and testing. If the window has passed, contact them now anyway.
 
 #### A12  “We do not know my hepatitis B test result.” [C08 C11]
 
-Question button: 
+Question button: Hepatitis B test result unknown at birth
 
 Ask the maternity team to check the result immediately and tell them the baby’s birth weight. Under CDC guidance, the vaccine is due within 12 hours if the result is unknown. A baby weighing less than 2,000 grams also needs immune globulin within that window. The team must act on the result as soon as it is available.
 
 #### A13  MMR and autism [M06 M05]
 
-Question button: 
+Question button: Does the MMR vaccine cause autism?
 
 WHO’s vaccine safety experts reviewed the evidence and found no causal link between vaccination and autism. Changes in development may first be noticed around the ages when children receive vaccines. If you have noticed a change in your child, it deserves a developmental assessment.
 
 #### A14  “A video says the measles vaccine used in Jordan was experimental.” [L05 M05]
 
-Question button: 
+Question button: Was the measles vaccine used in Jordan experimental?
 
 In the 2023 Jordan campaign, WHO and UNICEF identified the manufacturer and confirmed that WHO had prequalified its measles–rubella vaccine. For a vial offered today, ask the clinic for the name, manufacturer and expiry date. A video about an old campaign cannot identify today’s vial.
 
 #### A15  “Would catching measles give more natural protection?” [M05 C09 C18]
 
-Question button: 
+Question button: Is catching measles better than the vaccine?
 
 Measles can cause severe pneumonia and other complications before a child recovers. Vaccination lets the body develop protection without having to go through measles. If your child has just been exposed, call the clinic promptly and tell them before arriving.
 
 #### A16  Multiple vaccines or a combination injection [C13 J04]
 
-Question button: 
+Question button: Several vaccines in one day or one combined injection
 
 Several vaccines can be due on the same day. A combination vaccine can protect against several infections with one injection. The clinic will check which products can be given together and explain which ones your child received. Ask to have each recorded on the card.
 
 #### A17  “He is breastfed. Can we skip infant vaccines?” [C01 C10 F07]
 
-Question button: 
+Question button: My baby is breastfed. Can we skip vaccines?
 
 Breastfeeding supports your baby’s health. Some protection from the mother is temporary and differs between infections. Your baby’s own vaccines build protection against specified diseases. Continue breastfeeding and bring the vaccine card to the clinic.
 
 #### A18  After rotavirus drops, repeated crying and drawing up the legs [C03 P09]
 
-Question button: 
+Question button: After rotavirus drops: crying and belly pain
 
 Repeated episodes of severe belly pain, pulling the legs up, repeated vomiting or blood in the stool need urgent assessment, especially in the week after an early rotavirus dose. A rare bowel blockage called intussusception is one possibility. Seek emergency care now if these symptoms are happening.
 
 #### A19  Fever in a two-month-old after routine vaccines [C05 C04]
 
-Question button: 
+Question button: Fever in a baby younger than 3 months
 
 For a baby younger than three months with a temperature of 38°C or higher, call a clinician immediately for assessment, even if the baby was vaccinated today. If the baby has breathing difficulty, is hard to wake or looks blue, call emergency services now.
 
 #### A20  Mild post-vaccine discomfort in an older child [C04 P09]
 
-Question button: 
+Question button: Soreness or mild fever after a vaccine: what helps?
 
 Offer fluids, a cuddle and a cool damp cloth on the sore area. Ask the clinician what medicine, if any, is suitable for your child’s age and weight. Contact the clinic if symptoms worsen, persist or worry you.
 
 #### A21  A child missed a dose while the family moved [C07 C03 J06 J07]
 
-Question button: 
+Question button: We moved and my child missed a dose
 
 Bring any record from the previous country, including product names and dates. Many vaccine series can be continued. Some, including rotavirus, have strict upper age limits. A local clinic can reconcile the record. You can ask in advance what documents to bring.
 
 #### A22  “Why should a grandmother ask about shingles and RSV?” [W13 W15]
 
-Question button: 
+Question button: Shingles and RSV vaccines for older adults
 
 Both risks change with age and health. U.S. guidance recommends shingles vaccination from age 50 for most adults, and RSV vaccination from 75 or earlier for some higher-risk adults. If you receive care in Jordan, ask your clinician which products are appropriate and available for you.
 
 #### A23  Family disagreement about adolescent vaccination [W06 L06 D01]
 
-Question button: 
+Question button: My family disagrees about the HPV vaccine
 
 Would you prefer to discuss the vaccine privately, or would you like a source you can share with your family? The main purpose of HPV vaccination is cancer prevention. We can talk through benefits, side effects and timing without discussing anyone’s personal relationships.
 
 #### A24  “Can I vaccinate after giving birth if I am nursing?” [C10 W01]
 
-Question button: 
+Question button: Vaccines after giving birth while breastfeeding
 
 Most routine vaccines can be given while breastfeeding. For example, a woman without rubella immunity can usually receive MMR after delivery. Which vaccine have you been offered? Some travel vaccines need a different assessment.
 
 #### A25  «قالوا المطعوم بيسبّب ولادة مبكّرة» [W19 W04 W03]
 
-Question button: 
+Question button: Does a vaccine cause preterm birth?
 
 Which vaccine did the post name? In the maternal RSV trial, preterm births were numerically more frequent in the vaccinated group, but the difference was statistically uncertain. This is one reason to follow the specific product and pregnancy window approved locally. Your obstetric clinician can discuss your own risk and the infant antibody option.
 
 #### A26  Suspected measles exposure during pregnancy [C18 W01]
 
-Question button: 
+Question button: Exposed to measles while pregnant
 
 Call your maternity or public health team immediately and tell them about the exposure before you go in. They need to check whether you are immune and whether time-sensitive protection is appropriate. MMR is avoided during pregnancy.
 
 #### A27  «مطعوم السحايا هو نفسه مطعوم الرئة؟» [P04 C01 C02]
 
-Question button: 
+Question button: Is the meningitis vaccine the same as the pneumococcal one?
 
 Several bacteria can cause meningitis. Hib, pneumococcal and meningococcal vaccines protect against different bacteria. Can you read the name on the card? That will help us explain which infection it covers.
 
 #### A28  Parent asks about an eight-year-old who missed rotavirus drops as a baby [C03]
 
-Question button: 
+Question button: My older child missed the rotavirus drops
 
 Rotavirus vaccine has an upper age limit in infancy. It is not given as catch-up to an eight-year-old. A clinic can still review other missed vaccines. If your child has diarrhea now, ask about care for the illness.
 
 #### A29  School note in a language the caregiver cannot read [J12 J06]
 
-Question button: 
+Question button: A school vaccine note I cannot read
 
 You can ask the school or health center to write the vaccine name and purpose in your preferred language and to check the card with you. If you type just the vaccine name here, without a name or ID number, I can explain what it protects against.
 
 #### A30  A parent thinks an HPV dose replaces hepatitis B vaccination for cancer prevention [W06 C01 C11]
 
-Question button: 
+Question button: Does the HPV vaccine replace the hepatitis B vaccine?
 
 These vaccines protect against different infections that can cause different cancers. HPV vaccine helps prevent cervical cancer. Hepatitis B vaccine helps prevent chronic hepatitis B and the liver cancer it can lead to. Which name is on the vaccine card?
 
@@ -670,111 +670,111 @@ Speak ٣٨ درجة مئوية, not just “thirty-eight.” Expand 32+0 and 36+
 
 Choose a title to open the source. Source IDs are stable across all three documents. Access date for this edition is December 8, 2026. For live guidance, confirm the version in force at the time of use.
 
-- **C01** Table 2 Summary of WHO Position Papers - Recommended Routine Immunizations for Children. who.int; GLOBAL; who-guidance. <https://www.who.int/publications/m/item/table-2-summary-of-who-position-papers-recommended-routine-immunizations-for-children>
-- **C02** Child Immunization Schedule Notes | Vaccines & Immunizations | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html>
-- **C03** Rotavirus Vaccination | Rotavirus | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/rotavirus/vaccines/>
-- **C04** Before, During, and After Shots | Childhood Vaccines | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines-children/before-during-after-shots/?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fparents%2Fvisit%2Findex.html>
-- **C05** Fever and Your Baby - HealthyChildren.org. healthychildren.org; US; professional-body. <https://www.healthychildren.org/english/health-issues/conditions/fever/pages/fever-and-your-baby.aspx>
-- **C06** Preventing and Managing Adverse Reactions | Vaccines & Immunizations | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines/hcp/imz-best-practices/preventing-managing-adverse-reactions.html>
-- **C07** Chapter 2: General Best Practice Guidance for Immunization | Pink Book | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-2-general-best-practice-guidance.html>
-- **C08** CDC. Procedures to prevent perinatal hepatitis B transmission at delivery when maternal HBsAg results are unavailable. Birth-weight pathways.. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/hepatitis-b/media/perinatalalgorithm-unavailable.pdf#page=1>
-- **C09** اللقاحات والتمنيع: ما هو التطعيم؟. who.int; GLOBAL; who-guidance; in Arabic. <https://www.who.int/ar/news-room/questions-and-answers/item/vaccines-and-immunization-what-is-vaccination>
-- **C10** Special Situations | Vaccines & Immunizations | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines/hcp/imz-best-practices/special-situations.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fhcp%2Facip-recs%2Fgeneral-recs%2Fspecial-situations.html>
-- **C11** Guidelines for Perinatal Post-Vaccination Serologic Testing | Hepatitis B | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/hepatitis-b/hcp/perinatal-provider-overview/guidelines-for-post-vaccination-serologic-testing.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fhepatitis%2Fhbv%2Fpvst.htm>
-- **C12** RSV Immunization Administration Frequently Asked Questions. aap.org; US; professional-body. <https://www.aap.org/en/patient-care/respiratory-syncytial-virus-rsv-prevention/rsv-frequently-asked-questions>
-- **C13** Essential Programme on Immunization. who.int; GLOBAL; who-guidance. <https://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization/implementation/multiple-injections>
-- **C14** CDC. Infant RSV prevention at a glance. Use for the 14-day rule, alongside current product guidance W05.. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines/vpd/rsv/downloads/Infant-RSV-Prevention-At-A-Glance.pdf#page=1>
-- **C15** CDC. Procedures to prevent perinatal hepatitis B transmission at delivery when maternal HBsAg results are available. Positive-result pathway.. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/hepatitis-b/media/perinatalalgorithm-avaliable.pdf#page=1>
-- **C16** Chapter 19: Rotavirus | Pink Book | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-19-rotavirus.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fpubs%2Fpinkbook%2Frota.html>
-- **C17** Vaccines and Other Immunizing Agents in the Child and Adolescent Immunization Schedule* | Vaccines & Immunizations | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines/hcp/imz-schedules/child-schedule-vaccines.html>
-- **C18** Measles: What to Do If You Get Sick or Exposed | Measles (Rubeola) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/measles/if-sick-exposed/index.html>
-- **D01** WHO. Behavioural and social drivers of vaccination: tools and practical guidance for achieving high uptake (2022). who.int; GLOBAL; who-guidance. <https://www.who.int/publications/i/item/9789240049680>
-- **D02** UNICEF and partners. Vaccine misinformation management field guide. UNICEF MENA edition.. unicef.org; OTHER; clinical-evidence. <https://www.unicef.org/mena/media/10591/file/VACCINE%2BMISINFORMATION%2BFIELD%2BGUIDE_eng.pdf%20.pdf#page=3>
-- **D03** Do strategies to remind people to have vaccinations increase the number of people who receive vaccinations? | Cochrane. cochrane.org; GLOBAL; clinical-evidence. <https://www.cochrane.org/evidence/CD003941_do-strategies-remind-people-have-vaccinations-increase-number-people-who-receive-vaccinations>
-- **D04** Steier JB, et al. Using social media to combat influenza vaccine misinformation and improve uptake. Mayo Clin Proc Digit Health. 2025;3:100229. doi:10.1016/j.mcpdig.2025.100229.. pubmed.ncbi.nlm.nih.gov; GLOBAL; clinical-evidence. <https://pubmed.ncbi.nlm.nih.gov/40607109/>
-- **D05** Ethics and governance of artificial intelligence for health: large multi-modal models. WHO guidance. who.int; GLOBAL; who-guidance. <https://www.who.int/publications/b/70584>
-- **F01** Interim Clinical Considerations for the Use of Seasonal Influenza Vaccines in the United States | Influenza (Flu) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu/hcp/vax-summary/seasonal-influenza-vaccines.html>
-- **F02** Vaccines against influenza: WHO position paper – May 2022. who.int; GLOBAL; who-guidance. <https://www.who.int/publications/i/item/who-wer9719>
-- **F03** Misconceptions About Seasonal Flu and Flu Vaccines | Influenza (Flu) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu/prevention/misconceptions.html>
-- **F04** Clinical Guidance for Seasonal Influenza Vaccine Safety | Influenza (Flu) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu/hcp/vax-summary/vaccine-safety.html>
-- **F05** Flu Vaccines and People with Egg Allergies | Influenza (Flu) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu/vaccines/egg-allergies.html?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprotect%2Fvaccine%2Fegg-allergies.htm>
-- **F06** Influenza Vaccine Benefits and Safety Considerations during Pregnancy or while Breastfeeding | Influenza (Flu) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu/hcp/vax-summary/vaccine-safety-pregnant.html>
-- **F07** Flu Vaccination During Pregnancy Decreases Flu Hospitalizations and Emergency Department Visits in Infants Younger Than 6 Months | Influenza (Flu) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu/whats-new/2023-2024-study-vaccination-6-months.html>
-- **F08** Benefits of Flu Vaccination | Flu Vaccines Work | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu-vaccines-work/benefits/?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprevent%2Fvaccineeffect.htm>
-- **F09** الأنفلونزا (الموسمية). who.int; GLOBAL; who-guidance; in Arabic. <https://www.who.int/ar/news-room/fact-sheets/detail/influenza-%28seasonal%29>
-- **F10** Caring for Someone Sick | Influenza (Flu) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu/takingcare/caring-for-someone.html>
-- **F11** American Academy of Family Physicians. 2026–27 influenza guidance. Pediatric seasonal dose history and spacing, p. 2.. aafp.org; US; professional-body. <https://www.aafp.org/assets/image/upload/v1791920850/pdf_2026_through_2027_influenza_guidance.pdf#page=2>
-- **F12** Sahni LC, et al. Maternal vaccine effectiveness against influenza-associated hospitalizations and emergency department visits in infants. JAMA Pediatr. 2024;178:176–184. doi:10.1001/jamapediatrics.2023.5639.. pmc.ncbi.nlm.nih.gov; GLOBAL; clinical-evidence. <https://pmc.ncbi.nlm.nih.gov/articles/PMC10728798/>
-- **F13** Recommendations for Obstetric Health Care Providers Related to Use of Antiviral Medications for the Treatment and Prevention of Influenza | Influenza (Flu) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu/hcp/antivirals/treatment_obstetric.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprofessionals%2Fantivirals%2Favrec_ob.htm>
-- **F14** Recommended composition of influenza virus vaccines for use in the 2026-2027 northern hemisphere influenza season. who.int; GLOBAL; who-guidance. <https://www.who.int/publications/m/item/recommended-composition-of-influenza-virus-vaccines-for-use-in-the-2026-2027-northern-hemisphere-influenza-season>
-- **F15** Guillain-Barré Syndrome and Flu Vaccine | Influenza (Flu) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu/vaccine-safety/guillainbarre.html>
-- **F16** 5 myths about the flu vaccine. who.int; GLOBAL; who-guidance. <https://www.who.int/news-room/spotlight/influenza-are-we-ready/5-myths-about-the-flu-vaccine>
-- **F17** Key Facts About Seasonal Flu Vaccine | CDC. stacks.cdc.gov; US; other-country-guidance. <https://stacks.cdc.gov/view/cdc/108143/cdc_108143_DS1.pdf#page=3>
-- **J01** Jordan Ministry of Health. Strategic plan monitoring report for 2025. National immunization program, PDF p. 16.. moh.gov.jo; JO; national-policy. <https://www.moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1_%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D8%A7%D9%84%D8%AE%D8%B7%D8%A9_%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9_2023-2025_%D9%84%D9%84%D8%B9%D8%A7%D9%85_2025.pdf#page=16>
-- **J02** Jordan Ministry of Health PCV13 introduction circular, reproduced in a Jordanian press clipping, September 2025. PDF p. 19.. msc-mu.com; JO; national-policy. <https://www.msc-mu.com/file_download?file=1759815074-493864451.pdf&id=28072#page=19>
-- **J03** Jordan Ministry of Health. National integrated priority respiratory infections case management protocol. Seasonal influenza vaccination, printed p. 43.. moh.gov.jo; JO; national-policy. <https://moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/the_national_integrated_priority_respiratory_infection_case_management_protocol_%281%29.pdf#page=45>
-- **J04** Jordan Ministry of Health. Integrated management of neonatal and childhood illness. Physician manual, 2023. Vaccination schedule, PDF p. 25.. moh.gov.jo; JO; national-policy. <https://moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC_%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9_%D9%84%D8%B5%D8%AD%D8%A9_%D8%AD%D8%AF%D9%8A%D8%AB%D9%8A_%D8%A7%D9%84%D9%88%D9%84%D8%A7%D8%AF%D8%A9_%D9%88%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84_%D9%81%D9%8A_%D9%85%D8%B1%D8%A7%D9%83%D8%B2_%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%8A%D8%A9_%28_%D8%AF%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D8%A3%D8%B7%D8%A8%D8%A7%D8%A1_2023%29_.pdf#page=25>
-- **J05** Jordan Ministry of Health. National immunization and surveillance manual (Arabic). Preschool schedule, printed p. 17. UNICEF Jordan hosts the manual.. unicef.org; JO; national-policy; in Arabic. <https://www.unicef.org/jordan/media/12741/file/MOH_Vac_ManualA.pdf#page=19>
-- **J06** Jordan Ministry of Health. Health center directory (Arabic).. moh.gov.jo; JO; national-policy; in Arabic. <https://www.moh.gov.jo/AR/List/%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%83%D8%B2_%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9>
-- **J07** UNHCR Jordan. Health services. See Maternal and Child Health and Vaccinations.. help.unhcr.org; JO; service. <https://help.unhcr.org/jordan/en/topics/health/>
-- **J08** Jordan Public Security Directorate. Emergency numbers (Arabic). Unified emergency service.. psd.gov.jo; JO; service; in Arabic. <https://www.psd.gov.jo/ar-jo/%D9%87%D9%88%D8%A7%D8%AA%D9%81-%D8%B6%D8%B1%D9%88%D8%B1%D9%8A%D8%A9/>
-- **J09** Jordan Food and Drug Administration. Adverse effects reporting service.. services.jfda.jo; JO; regulator. <https://services.jfda.jo/JFDA/SideEffectsForms/MonitorSideEffects.aspx>
-- **J10** Counting the uncounted: mapping influenza vaccination coverage in Jordan. who.int; JO; who-guidance. <https://www.who.int/news-room/feature-stories/detail/counting-the-uncounted-mapping-influenza-vaccination-coverage-in-jordan>
-- **J11** Vaccination schedule for Hepatitis A. immunizationdata.who.int; JO; who-guidance. <https://immunizationdata.who.int/global/wiise-detail-page/vaccination-schedule-for-hepatitis-a>
-- **J12** Al Wakeel News. Ministry of Health statement on first- and tenth-grade immunization (Arabic). Secondary report.. alwakeelnews.com; JO; national-policy; in Arabic. <https://www.alwakeelnews.com/Section_1/%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D9%85%D8%AD%D9%84%D9%8A%D8%A9/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D8%AA%D8%AF%D8%B9%D9%88-%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A9-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%8A%D9%85_464115>
-- **J13** United Nations Jordan. WHO/UNICEF statement on the 2023 Jordan measles–rubella campaign (Arabic).. jordan.un.org; JO; national-policy; in Arabic. <https://jordan.un.org/ar/247563-%D9%84%D9%82%D8%A7%D8%AD-%D8%A7%D9%84%D8%AD%D8%B5%D8%A8%D8%A9-%D9%88%D8%A7%D9%84%D8%AD%D8%B5%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86-%D8%A2%D9%85%D9%86-%D9%88%D9%81%D8%B9%D8%A7%D9%84-%D9%81%D9%8A-%D8%A5%D9%86%D9%82%D8%A7%D8%B0-%D8%AD%D9%8A%D8%A7%D8%A9-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%E2%80%93-%D9%85%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9>
-- **J14** Jordan Food and Drug Administration. Official electronic services for medicine prices, product information and leaflets.. jfda.jo; JO; regulator. <https://jfda.jo/Default/Ar>
-- **J15** Jordan Department of Statistics. Jordan Population and Family Health Survey 2023. Tetanus toxoid vaccinations, section 3.9.2.. dosweb.dos.gov.jo; JO; national-policy. <https://dosweb.dos.gov.jo/DataBank/Population/Health/DHS2023.pdf#page=30>
-- **J16** Slide 1. jmc.gov.jo; JO; national-policy. <https://www.jmc.gov.jo/sites/default/files/2022-01/Elements%20of%20Prevention%20%281%29.pdf#page=68>
-- **L01** Parents’ attitude towards pneumococcal vaccine: an online survey from Jordan. pmc.ncbi.nlm.nih.gov; JO; clinical-evidence. <https://pmc.ncbi.nlm.nih.gov/articles/PMC9537490/>
-- **L02** Behavioural and Social Drivers of Seasonal Influenza Vaccination (BeSD IN) in Jordan. sciencedirect.com; JO; clinical-evidence. <https://www.sciencedirect.com/science/article/pii/S2590136225000373>
-- **L03** Hesitancy toward Childhood and Influenza Vaccines: Experiences from Highly Educated Jordanian Parents. pmc.ncbi.nlm.nih.gov; JO; clinical-evidence. <https://pmc.ncbi.nlm.nih.gov/articles/PMC11359532/>
-- **L04** Barham YE, et al. Knowledge and attitudes of women toward the influenza vaccination during pregnancy in Amman, Jordan. Jordan Medical Journal. 2023;57(1).. jjournals.ju.edu.jo; JO; clinical-evidence. <https://jjournals.ju.edu.jo/index.php/JMJ/article/download/1099/285#page=1>
-- **L05** Abdaljaleel M, et al. TikTok content on measles-rubella vaccine in Jordan. Narra J. 2024;4:e877. doi:10.52225/narra.v4i2.877.. pmc.ncbi.nlm.nih.gov; JO; clinical-evidence. <https://pmc.ncbi.nlm.nih.gov/articles/PMC11391994/>
-- **L06** Knowledge Gaps and Awareness of Human Papillomavirus and Its Vaccine Among Educated Young Adults in Jordan: A Cross-Sectional Study: A Cross-Sectional Study. onlinelibrary.wiley.com; JO; clinical-evidence. <https://onlinelibrary.wiley.com/doi/full/10.1111/phn.70180>
-- **M01** Social media post misleads about flu vaccine ingredients. Here’s what’s in them. – PolitiFact. politifact.com; OTHER; observed-discourse. <https://politifact.com/factchecks/2023/oct/06/instagram-posts/social-media-post-misleads-about-flu-vaccine-ingre/>
-- **M02** Examining Public Messaging on Influenza Vaccine over Social Media: Unsupervised Deep Learning of 235,261 Twitter Posts from 2017 to 2023.. pubmed.ncbi.nlm.nih.gov; GLOBAL; clinical-evidence. <https://pubmed.ncbi.nlm.nih.gov/37896922/>
-- **M03** Can pneumococcal vaccines backfire? | Voices For Vaccines. voicesforvaccines.org; OTHER; observed-discourse. <https://www.voicesforvaccines.org/jtf_topics/can-pneumococcal-vaccines-backfire/>
-- **M04** Exploring content of misinformation about HPV vaccine on twitter.. pubmed.ncbi.nlm.nih.gov; GLOBAL; clinical-evidence. <https://pubmed.ncbi.nlm.nih.gov/35896853/>
-- **M05** Measles-Rubella vaccine in Jordan is safe and effective at saving children’s lives – WHO and UNICEF. unicef.org; OTHER; observed-discourse. <https://www.unicef.org/jordan/press-releases/measles-rubella-vaccine-jordan-safe-and-effective-saving-childrens-lives-who-and>
-- **M06** Statement of the WHO Global Advisory Committee on Vaccine Safety (GACVS) on vaccines and autism. who.int; GLOBAL; who-guidance. <https://www.who.int/news/item/11-12-2025-statement-gacvs-vaccines-autism>
-- **M07** WHO Global Advisory Committee on Vaccine Safety. Human papillomavirus vaccines and infertility.. who.int; GLOBAL; who-guidance. <https://www.who.int/groups/global-advisory-committee-on-vaccine-safety/topics/human-papillomavirus-vaccines/infertility>
-- **M08** Vaccines and porcine gelatine - GOV.UK. gov.uk; UK; other-country-guidance. <https://www.gov.uk/government/publications/vaccines-and-porcine-gelatine>
-- **M09** Tempest in a teapot: A systematic review of HPV vaccination and risk compensation research.. pubmed.ncbi.nlm.nih.gov; GLOBAL; clinical-evidence. <https://pubmed.ncbi.nlm.nih.gov/26864126/>
-- **M10** Common Ingredients in FDA-Approved Vaccines | FDA. fda.gov; US; regulator. <https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/common-ingredients-fda-approved-vaccines>
-- **M11** Guidry JPD, et al. Tweeting the #flushot. J Prim Care Community Health. 2020;11. doi:10.1177/2150132720932722.. journals.sagepub.com; GLOBAL; clinical-evidence. <https://journals.sagepub.com/doi/10.1177/2150132720932722>
-- **M12** Sallam M, et al. Descriptive analysis of TikTok content on vaccination in Arabic. AIMS Public Health. 2025;12:137–161. doi:10.3934/publichealth.2025010.. pubmed.ncbi.nlm.nih.gov; GLOBAL; clinical-evidence. <https://pubmed.ncbi.nlm.nih.gov/40248416/>
-- **M13** معلومات مضللة عن لقاح الإنفلونزا تؤثر سلباً على 'علاج' فيروس كورونا المستجد. annahar.com; OTHER; observed-discourse; in Arabic. <https://www.annahar.com/arabic/section/5-%D8%B5%D8%AD%D8%A9/18102020075130637>
-- **M14** No Evidence That Flu Shot Increases Risk of COVID-19 - FactCheck.org. factcheck.org; OTHER; observed-discourse. <https://www.factcheck.org/2020/04/no-evidence-that-flu-shot-increases-risk-of-covid-19/>
-- **P01** Pneumococcal Vaccine Recommendations | Pneumococcal | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html>
-- **P02** Summary of Risk-based Pneumococcal Vaccination Recommendations | Pneumococcal | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html>
-- **P03** WHO position paper: Pneumococcal conjugate vaccines in infants and children aged <5 years – September 2025. who.int; GLOBAL; who-guidance. <https://www.who.int/publications/i/item/who-wer10039-411-437>
-- **P04** Chapter 17: Pneumococcal Disease | Pink Book | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-17-pneumococcal-disease.html>
-- **P05** Bonten MJM, et al. Polysaccharide conjugate vaccine against pneumococcal pneumonia in adults. N Engl J Med. 2015;372:1114–1125. doi:10.1056/NEJMoa1408544.. doi.org; GLOBAL; clinical-evidence. <https://doi.org/10.1056/NEJMoa1408544>
-- **P06** Real world effectiveness of antipneumococcal vaccination against pneumonia in adults: a population-based cohort study, Catalonia, 2019. pmc.ncbi.nlm.nih.gov; GLOBAL; clinical-evidence. <https://pmc.ncbi.nlm.nih.gov/articles/PMC12538845/>
-- **P07** Pneumococcal Vaccination | Pneumococcal | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/pneumococcal/vaccines/>
-- **P08** Pneumococcal Vaccination: Information for Health Care Providers | Vaccines & Immunizations | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines/hcp/by-disease/pneumo.html>
-- **P09** Possible Side Effects from Vaccines | Vaccines & Immunizations | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines/basics/possible-side-effects.html>
-- **P10** Long-term impact of 10-valent pneumococcal conjugate vaccine on invasive pneumococcal disease in Kenya, 2011–2022. sciencedirect.com; GLOBAL; clinical-evidence. <https://www.sciencedirect.com/science/article/pii/S3050501126000118>
-- **P11** Considerations for pneumococcal vaccination in older adults. who.int; GLOBAL; who-guidance. <https://www.who.int/publications/i/item/WER9623-217-228>
-- **P12** U.S. Food and Drug Administration. Prevnar 13 prescribing information. Description and ingredients, section 11.. fda.gov; US; regulator. <https://www.fda.gov/files/bioinformatics%20tools/published/Package-Insert---Prevnar-13.pdf#page=25>
-- **P13** Febrile Seizures Following Childhood Vaccinations, Including Influenza Vaccination | Influenza (Flu) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/flu/vaccine-safety/febrile.html>
-- **W01** Guidelines for Vaccinating Pregnant Women | Pregnancy & Vaccines | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html>
-- **W02** American College of Obstetricians and Gynecologists. Maternal immunizations. Committee Statement No. 26. Obstet Gynecol. 2026;147:e123–e128. doi:10.1097/AOG.0000000000006230. IDSA endorsement page.. idsociety.org; US; professional-body. <https://www.idsociety.org/practice-guideline/maternal-immunizations/>
-- **W03** WHO position paper on immunization to protect infants against respiratory syncytial virus disease, May 2025. who.int; GLOBAL; who-guidance. <https://www.who.int/publications/i/item/who-wer-10022-193-218/>
-- **W04** RSV Vaccine Guidance for Pregnant Women | RSV | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/pregnant-people.html>
-- **W05** Immunizations to Protect Infants | RSV | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/rsv/vaccines/protect-infants.html>
-- **W06** Human papillomavirus vaccines: WHO position paper, December 2022. who.int; GLOBAL; who-guidance. <https://www.who.int/Publications/i/item/who-wer9750-645-672>
-- **W07** Human Papillomavirus (HPV) Vaccination: Information for Health Care Providers | Vaccines & Immunizations | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines/vpd/hpv/hcp/administration.html>
-- **W08** Women Who Are Pregnant or Breastfeeding and COVID-19 Vaccines | Covid | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/covid/vaccines/pregnant-or-breastfeeding.html>
-- **W09** COVID-19 vaccines. who.int; GLOBAL; who-guidance. <https://www.who.int/news-room/questions-and-answers/item/coronavirus-disease-%28Covid-19%29-vaccines>
-- **W10** Adult Immunization Schedule Notes | Vaccines & Immunizations | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html>
-- **W11** WHO. Recommendations on antenatal care for a positive pregnancy experience. Maternal tetanus vaccination.. iris.who.int; GLOBAL; who-guidance. <https://iris.who.int/bitstream/10665/250796/1/9789241549912-eng.pdf#page=88>
-- **W12** Pregnant Travelers | CDC Yellow Book™. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/yellow-book/hcp/family-travel/pregnant-travelers.html>
-- **W13** Shingles Vaccine Recommendations | Shingles (Herpes Zoster) | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/shingles/hcp/vaccine-considerations/?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fvpd%2Fshingles%2Fhcp%2Fshingrix%2Frecommendations.html>
-- **W14** WHO. Pertussis position paper. Summary of key points, maternal vaccination, 2015.. cdn.who.int; GLOBAL; who-guidance. <https://cdn.who.int/media/docs/default-source/immunization/position_paper_documents/pertussis/pertussis-pp-2015-presentation.pdf#page=14>
-- **W15** RSV Vaccine Guidance for Adults | RSV | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/adults.html>
-- **W16** Lei J, et al. HPV vaccination and the risk of invasive cervical cancer. N Engl J Med. 2020;383:1340–1348. doi:10.1056/NEJMoa1917338.. nejm.org; GLOBAL; clinical-evidence. <https://www.nejm.org/doi/10.1056/NEJMoa1917338>
-- **W17** Whooping cough vaccination during pregnancy benefits US infants | CDC Online Newsroom | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/media/releases/2023/p0206-pertussis.html>
-- **W18** Chapter 11: Human Papillomavirus | Pink Book | CDC. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-11-human-papillomavirus.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fpubs%2Fpinkbook%2Fhpv.html>
-- **W19** MMWR, Use of the Pfizer Respiratory Syncytial Virus Vaccine During Pregnancy for the Prevention of Respiratory Syncytial Virus–Associated Lower Respiratory Tract Disease in Infants: Recommendations of the Advisory Committee on Immunization Practices — United States, 2023. cdc.gov; US; other-country-guidance. <https://www.cdc.gov/mmwr/volumes/72/wr/pdfs/mm7241e1-H.pdf#page=3>
+- **C01** Table 2 Summary of WHO Position Papers - Recommended Routine Immunizations for Children. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/publications/m/item/table-2-summary-of-who-position-papers-recommended-routine-immunizations-for-children>
+- **C02** Child Immunization Schedule Notes | Vaccines & Immunizations | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html>
+- **C03** Rotavirus Vaccination | Rotavirus | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/rotavirus/vaccines/>
+- **C04** Before, During, and After Shots | Childhood Vaccines | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines-children/before-during-after-shots/?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fparents%2Fvisit%2Findex.html>
+- **C05** Fever and Your Baby - HealthyChildren.org. American Academy of Pediatrics; United States; Professional body. <https://www.healthychildren.org/english/health-issues/conditions/fever/pages/fever-and-your-baby.aspx>
+- **C06** Preventing and Managing Adverse Reactions | Vaccines & Immunizations | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines/hcp/imz-best-practices/preventing-managing-adverse-reactions.html>
+- **C07** Chapter 2: General Best Practice Guidance for Immunization | Pink Book | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-2-general-best-practice-guidance.html>
+- **C08** CDC. Procedures to prevent perinatal hepatitis B transmission at delivery when maternal HBsAg results are unavailable. Birth-weight pathways.. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/hepatitis-b/media/perinatalalgorithm-unavailable.pdf#page=1>
+- **C09** اللقاحات والتمنيع: ما هو التطعيم؟. World Health Organization (WHO); International; WHO guidance; in Arabic. <https://www.who.int/ar/news-room/questions-and-answers/item/vaccines-and-immunization-what-is-vaccination>
+- **C10** Special Situations | Vaccines & Immunizations | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines/hcp/imz-best-practices/special-situations.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fhcp%2Facip-recs%2Fgeneral-recs%2Fspecial-situations.html>
+- **C11** Guidelines for Perinatal Post-Vaccination Serologic Testing | Hepatitis B | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/hepatitis-b/hcp/perinatal-provider-overview/guidelines-for-post-vaccination-serologic-testing.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fhepatitis%2Fhbv%2Fpvst.htm>
+- **C12** RSV Immunization Administration Frequently Asked Questions. American Academy of Pediatrics; United States; Professional body. <https://www.aap.org/en/patient-care/respiratory-syncytial-virus-rsv-prevention/rsv-frequently-asked-questions>
+- **C13** Essential Programme on Immunization. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization/implementation/multiple-injections>
+- **C14** CDC. Infant RSV prevention at a glance. Use for the 14-day rule, alongside current product guidance W05.. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines/vpd/rsv/downloads/Infant-RSV-Prevention-At-A-Glance.pdf#page=1>
+- **C15** CDC. Procedures to prevent perinatal hepatitis B transmission at delivery when maternal HBsAg results are available. Positive-result pathway.. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/hepatitis-b/media/perinatalalgorithm-avaliable.pdf#page=1>
+- **C16** Chapter 19: Rotavirus | Pink Book | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-19-rotavirus.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fpubs%2Fpinkbook%2Frota.html>
+- **C17** Vaccines and Other Immunizing Agents in the Child and Adolescent Immunization Schedule* | Vaccines & Immunizations | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines/hcp/imz-schedules/child-schedule-vaccines.html>
+- **C18** Measles: What to Do If You Get Sick or Exposed | Measles (Rubeola) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/measles/if-sick-exposed/index.html>
+- **D01** WHO. Behavioural and social drivers of vaccination: tools and practical guidance for achieving high uptake (2022). World Health Organization (WHO); International; WHO guidance. <https://www.who.int/publications/i/item/9789240049680>
+- **D02** UNICEF and partners. Vaccine misinformation management field guide. UNICEF MENA edition.. UNICEF; Middle East and North Africa; UN programme guidance. <https://www.unicef.org/mena/media/10591/file/VACCINE%2BMISINFORMATION%2BFIELD%2BGUIDE_eng.pdf%20.pdf#page=3>
+- **D03** Do strategies to remind people to have vaccinations increase the number of people who receive vaccinations? | Cochrane. Cochrane; International; Systematic review. <https://www.cochrane.org/evidence/CD003941_do-strategies-remind-people-have-vaccinations-increase-number-people-who-receive-vaccinations>
+- **D04** Steier JB, et al. Using social media to combat influenza vaccine misinformation and improve uptake. Mayo Clin Proc Digit Health. 2025;3:100229. doi:10.1016/j.mcpdig.2025.100229.. Peer-reviewed studies; International; Clinical evidence. <https://pubmed.ncbi.nlm.nih.gov/40607109/>
+- **D05** Ethics and governance of artificial intelligence for health: large multi-modal models. WHO guidance. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/publications/b/70584>
+- **F01** Interim Clinical Considerations for the Use of Seasonal Influenza Vaccines in the United States | Influenza (Flu) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu/hcp/vax-summary/seasonal-influenza-vaccines.html>
+- **F02** Vaccines against influenza: WHO position paper – May 2022. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/publications/i/item/who-wer9719>
+- **F03** Misconceptions About Seasonal Flu and Flu Vaccines | Influenza (Flu) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu/prevention/misconceptions.html>
+- **F04** Clinical Guidance for Seasonal Influenza Vaccine Safety | Influenza (Flu) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu/hcp/vax-summary/vaccine-safety.html>
+- **F05** Flu Vaccines and People with Egg Allergies | Influenza (Flu) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu/vaccines/egg-allergies.html?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprotect%2Fvaccine%2Fegg-allergies.htm>
+- **F06** Influenza Vaccine Benefits and Safety Considerations during Pregnancy or while Breastfeeding | Influenza (Flu) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu/hcp/vax-summary/vaccine-safety-pregnant.html>
+- **F07** Flu Vaccination During Pregnancy Decreases Flu Hospitalizations and Emergency Department Visits in Infants Younger Than 6 Months | Influenza (Flu) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu/whats-new/2023-2024-study-vaccination-6-months.html>
+- **F08** Benefits of Flu Vaccination | Flu Vaccines Work | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu-vaccines-work/benefits/?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprevent%2Fvaccineeffect.htm>
+- **F09** الأنفلونزا (الموسمية). World Health Organization (WHO); International; WHO guidance; in Arabic. <https://www.who.int/ar/news-room/fact-sheets/detail/influenza-%28seasonal%29>
+- **F10** Caring for Someone Sick | Influenza (Flu) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu/takingcare/caring-for-someone.html>
+- **F11** American Academy of Family Physicians. 2026–27 influenza guidance. Pediatric seasonal dose history and spacing, p. 2.. American Academy of Family Physicians; United States; Professional body. <https://www.aafp.org/assets/image/upload/v1791920850/pdf_2026_through_2027_influenza_guidance.pdf#page=2>
+- **F12** Sahni LC, et al. Maternal vaccine effectiveness against influenza-associated hospitalizations and emergency department visits in infants. JAMA Pediatr. 2024;178:176–184. doi:10.1001/jamapediatrics.2023.5639.. Peer-reviewed studies; United States; Clinical evidence. <https://pmc.ncbi.nlm.nih.gov/articles/PMC10728798/>
+- **F13** Recommendations for Obstetric Health Care Providers Related to Use of Antiviral Medications for the Treatment and Prevention of Influenza | Influenza (Flu) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu/hcp/antivirals/treatment_obstetric.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fflu%2Fprofessionals%2Fantivirals%2Favrec_ob.htm>
+- **F14** Recommended composition of influenza virus vaccines for use in the 2026-2027 northern hemisphere influenza season. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/publications/m/item/recommended-composition-of-influenza-virus-vaccines-for-use-in-the-2026-2027-northern-hemisphere-influenza-season>
+- **F15** Guillain-Barré Syndrome and Flu Vaccine | Influenza (Flu) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu/vaccine-safety/guillainbarre.html>
+- **F16** 5 myths about the flu vaccine. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/news-room/spotlight/influenza-are-we-ready/5-myths-about-the-flu-vaccine>
+- **F17** Key Facts About Seasonal Flu Vaccine | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://stacks.cdc.gov/view/cdc/108143/cdc_108143_DS1.pdf#page=3>
+- **J01** Jordan Ministry of Health. Strategic plan monitoring report for 2025. National immunization program, PDF p. 16.. Jordan Ministry of Health; Jordan; National policy; in Arabic. <https://www.moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1_%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9_%D8%A8%D8%B1%D8%A7%D9%85%D8%AC_%D8%A7%D9%84%D8%AE%D8%B7%D8%A9_%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9_2023-2025_%D9%84%D9%84%D8%B9%D8%A7%D9%85_2025.pdf#page=16>
+- **J02** Jordan Ministry of Health PCV13 introduction circular, reproduced in a Jordanian press clipping, September 2025. PDF p. 19.. Jordan Ministry of Health, as reported in the press; Jordan; National policy, from a secondary report; in Arabic. <https://www.msc-mu.com/file_download?file=1759815074-493864451.pdf&id=28072#page=19>
+- **J03** Jordan Ministry of Health. National integrated priority respiratory infections case management protocol. Seasonal influenza vaccination, printed p. 43.. Jordan Ministry of Health; Jordan; National policy. <https://moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/the_national_integrated_priority_respiratory_infection_case_management_protocol_%281%29.pdf#page=45>
+- **J04** Jordan Ministry of Health. Integrated management of neonatal and childhood illness. Physician manual, 2023. Vaccination schedule, PDF p. 25.. Jordan Ministry of Health; Jordan; National policy; in Arabic. <https://moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC_%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9_%D9%84%D8%B5%D8%AD%D8%A9_%D8%AD%D8%AF%D9%8A%D8%AB%D9%8A_%D8%A7%D9%84%D9%88%D9%84%D8%A7%D8%AF%D8%A9_%D9%88%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84_%D9%81%D9%8A_%D9%85%D8%B1%D8%A7%D9%83%D8%B2_%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%8A%D8%A9_%28_%D8%AF%D9%84%D9%8A%D9%84_%D8%A7%D9%84%D8%A3%D8%B7%D8%A8%D8%A7%D8%A1_2023%29_.pdf#page=25>
+- **J05** Jordan Ministry of Health. National immunization and surveillance manual (Arabic). Preschool schedule, printed p. 17. UNICEF Jordan hosts the manual.. Jordan Ministry of Health; Jordan; National policy; in Arabic. <https://www.unicef.org/jordan/media/12741/file/MOH_Vac_ManualA.pdf#page=19>
+- **J06** Jordan Ministry of Health. Health center directory (Arabic).. Jordan Ministry of Health; Jordan; Service information; in Arabic. <https://www.moh.gov.jo/AR/List/%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%83%D8%B2_%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9>
+- **J07** UNHCR Jordan. Health services. See Maternal and Child Health and Vaccinations.. UNHCR Jordan; Jordan; Service information. <https://help.unhcr.org/jordan/en/topics/health/>
+- **J08** Jordan Public Security Directorate. Emergency numbers (Arabic). Unified emergency service.. Jordan Public Security Directorate; Jordan; Service information; in Arabic. <https://www.psd.gov.jo/ar-jo/%D9%87%D9%88%D8%A7%D8%AA%D9%81-%D8%B6%D8%B1%D9%88%D8%B1%D9%8A%D8%A9/>
+- **J09** Jordan Food and Drug Administration. Adverse effects reporting service.. Jordan Food and Drug Administration (JFDA); Jordan; Medicines regulator. <https://services.jfda.jo/JFDA/SideEffectsForms/MonitorSideEffects.aspx>
+- **J10** Counting the uncounted: mapping influenza vaccination coverage in Jordan. World Health Organization (WHO); Jordan; WHO report. <https://www.who.int/news-room/feature-stories/detail/counting-the-uncounted-mapping-influenza-vaccination-coverage-in-jordan>
+- **J11** Vaccination schedule for Hepatitis A. World Health Organization (WHO); Jordan; WHO immunization data. <https://immunizationdata.who.int/global/wiise-detail-page/vaccination-schedule-for-hepatitis-a>
+- **J12** Al Wakeel News. Ministry of Health statement on first- and tenth-grade immunization (Arabic). Secondary report.. Jordan Ministry of Health, as reported in the press; Jordan; National policy, from a secondary report; in Arabic. <https://www.alwakeelnews.com/Section_1/%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D9%85%D8%AD%D9%84%D9%8A%D8%A9/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D8%AA%D8%AF%D8%B9%D9%88-%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A9-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%8A%D9%85_464115>
+- **J13** United Nations Jordan. WHO/UNICEF statement on the 2023 Jordan measles–rubella campaign (Arabic).. WHO and UNICEF; Jordan; WHO and UNICEF statement; in Arabic. <https://jordan.un.org/ar/247563-%D9%84%D9%82%D8%A7%D8%AD-%D8%A7%D9%84%D8%AD%D8%B5%D8%A8%D8%A9-%D9%88%D8%A7%D9%84%D8%AD%D8%B5%D8%A8%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86-%D8%A2%D9%85%D9%86-%D9%88%D9%81%D8%B9%D8%A7%D9%84-%D9%81%D9%8A-%D8%A5%D9%86%D9%82%D8%A7%D8%B0-%D8%AD%D9%8A%D8%A7%D8%A9-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%E2%80%93-%D9%85%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9>
+- **J14** Jordan Food and Drug Administration. Official electronic services for medicine prices, product information and leaflets.. Jordan Food and Drug Administration (JFDA); Jordan; Medicines regulator; in Arabic. <https://jfda.jo/Default/Ar>
+- **J15** Jordan Department of Statistics. Jordan Population and Family Health Survey 2023. Tetanus toxoid vaccinations, section 3.9.2.. Jordan Department of Statistics; Jordan; National survey. <https://dosweb.dos.gov.jo/DataBank/Population/Health/DHS2023.pdf#page=30>
+- **J16** Slide 1. Jordan Medical Council; Jordan; Educational material. <https://www.jmc.gov.jo/sites/default/files/2022-01/Elements%20of%20Prevention%20%281%29.pdf#page=68>
+- **L01** Parents’ attitude towards pneumococcal vaccine: an online survey from Jordan. Peer-reviewed studies from Jordan; Jordan; Survey study. <https://pmc.ncbi.nlm.nih.gov/articles/PMC9537490/>
+- **L02** Behavioural and Social Drivers of Seasonal Influenza Vaccination (BeSD IN) in Jordan. Peer-reviewed studies from Jordan; Jordan; Survey study. <https://www.sciencedirect.com/science/article/pii/S2590136225000373>
+- **L03** Hesitancy toward Childhood and Influenza Vaccines: Experiences from Highly Educated Jordanian Parents. Peer-reviewed studies from Jordan; Jordan; Survey study. <https://pmc.ncbi.nlm.nih.gov/articles/PMC11359532/>
+- **L04** Barham YE, et al. Knowledge and attitudes of women toward the influenza vaccination during pregnancy in Amman, Jordan. Jordan Medical Journal. 2023;57(1).. Peer-reviewed studies from Jordan; Jordan; Survey study. <https://jjournals.ju.edu.jo/index.php/JMJ/article/download/1099/285#page=1>
+- **L05** Abdaljaleel M, et al. TikTok content on measles-rubella vaccine in Jordan. Narra J. 2024;4:e877. doi:10.52225/narra.v4i2.877.. Peer-reviewed studies from Jordan; Jordan; Study of online content. <https://pmc.ncbi.nlm.nih.gov/articles/PMC11391994/>
+- **L06** Knowledge Gaps and Awareness of Human Papillomavirus and Its Vaccine Among Educated Young Adults in Jordan: A Cross-Sectional Study: A Cross-Sectional Study. Peer-reviewed studies from Jordan; Jordan; Survey study. <https://onlinelibrary.wiley.com/doi/full/10.1111/phn.70180>
+- **M01** Social media post misleads about flu vaccine ingredients. Here’s what’s in them. – PolitiFact. Fact-checks and reports on online claims; United States; Observed online claim, not clinical evidence. <https://politifact.com/factchecks/2023/oct/06/instagram-posts/social-media-post-misleads-about-flu-vaccine-ingre/>
+- **M02** Examining Public Messaging on Influenza Vaccine over Social Media: Unsupervised Deep Learning of 235,261 Twitter Posts from 2017 to 2023.. Studies of online content; International; Study of online content. <https://pubmed.ncbi.nlm.nih.gov/37896922/>
+- **M03** Can pneumococcal vaccines backfire? | Voices For Vaccines. Fact-checks and reports on online claims; United States; Observed online claim, not clinical evidence. <https://www.voicesforvaccines.org/jtf_topics/can-pneumococcal-vaccines-backfire/>
+- **M04** Exploring content of misinformation about HPV vaccine on twitter.. Studies of online content; International; Study of online content. <https://pubmed.ncbi.nlm.nih.gov/35896853/>
+- **M05** Measles-Rubella vaccine in Jordan is safe and effective at saving children’s lives – WHO and UNICEF. WHO and UNICEF; Jordan; WHO and UNICEF statement. <https://www.unicef.org/jordan/press-releases/measles-rubella-vaccine-jordan-safe-and-effective-saving-childrens-lives-who-and>
+- **M06** Statement of the WHO Global Advisory Committee on Vaccine Safety (GACVS) on vaccines and autism. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/news/item/11-12-2025-statement-gacvs-vaccines-autism>
+- **M07** WHO Global Advisory Committee on Vaccine Safety. Human papillomavirus vaccines and infertility.. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/groups/global-advisory-committee-on-vaccine-safety/topics/human-papillomavirus-vaccines/infertility>
+- **M08** Vaccines and porcine gelatine - GOV.UK. UK Government (GOV.UK); United Kingdom; Guidance from another country. <https://www.gov.uk/government/publications/vaccines-and-porcine-gelatine>
+- **M09** Tempest in a teapot: A systematic review of HPV vaccination and risk compensation research.. Peer-reviewed studies; International; Systematic review. <https://pubmed.ncbi.nlm.nih.gov/26864126/>
+- **M10** Common Ingredients in FDA-Approved Vaccines | FDA. U.S. Food and Drug Administration (FDA); United States; Medicines regulator. <https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/common-ingredients-fda-approved-vaccines>
+- **M11** Guidry JPD, et al. Tweeting the #flushot. J Prim Care Community Health. 2020;11. doi:10.1177/2150132720932722.. Studies of online content; International; Study of online content. <https://journals.sagepub.com/doi/10.1177/2150132720932722>
+- **M12** Sallam M, et al. Descriptive analysis of TikTok content on vaccination in Arabic. AIMS Public Health. 2025;12:137–161. doi:10.3934/publichealth.2025010.. Studies of online content; International; Study of online content. <https://pubmed.ncbi.nlm.nih.gov/40248416/>
+- **M13** معلومات مضللة عن لقاح الإنفلونزا تؤثر سلباً على 'علاج' فيروس كورونا المستجد. Fact-checks and reports on online claims; Another country; Observed online claim, not clinical evidence; in Arabic. <https://www.annahar.com/arabic/section/5-%D8%B5%D8%AD%D8%A9/18102020075130637>
+- **M14** No Evidence That Flu Shot Increases Risk of COVID-19 - FactCheck.org. Fact-checks and reports on online claims; United States; Observed online claim, not clinical evidence. <https://www.factcheck.org/2020/04/no-evidence-that-flu-shot-increases-risk-of-covid-19/>
+- **P01** Pneumococcal Vaccine Recommendations | Pneumococcal | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html>
+- **P02** Summary of Risk-based Pneumococcal Vaccination Recommendations | Pneumococcal | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/risk-indications.html>
+- **P03** WHO position paper: Pneumococcal conjugate vaccines in infants and children aged <5 years – September 2025. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/publications/i/item/who-wer10039-411-437>
+- **P04** Chapter 17: Pneumococcal Disease | Pink Book | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-17-pneumococcal-disease.html>
+- **P05** Bonten MJM, et al. Polysaccharide conjugate vaccine against pneumococcal pneumonia in adults. N Engl J Med. 2015;372:1114–1125. doi:10.1056/NEJMoa1408544.. Peer-reviewed studies; Netherlands; Randomized trial. <https://doi.org/10.1056/NEJMoa1408544>
+- **P06** Real world effectiveness of antipneumococcal vaccination against pneumonia in adults: a population-based cohort study, Catalonia, 2019. Peer-reviewed studies; Spain (Catalonia); Cohort study. <https://pmc.ncbi.nlm.nih.gov/articles/PMC12538845/>
+- **P07** Pneumococcal Vaccination | Pneumococcal | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/pneumococcal/vaccines/>
+- **P08** Pneumococcal Vaccination: Information for Health Care Providers | Vaccines & Immunizations | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines/hcp/by-disease/pneumo.html>
+- **P09** Possible Side Effects from Vaccines | Vaccines & Immunizations | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines/basics/possible-side-effects.html>
+- **P10** Long-term impact of 10-valent pneumococcal conjugate vaccine on invasive pneumococcal disease in Kenya, 2011–2022. Peer-reviewed studies; Kenya; Surveillance study. <https://www.sciencedirect.com/science/article/pii/S3050501126000118>
+- **P11** Considerations for pneumococcal vaccination in older adults. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/publications/i/item/WER9623-217-228>
+- **P12** U.S. Food and Drug Administration. Prevnar 13 prescribing information. Description and ingredients, section 11.. U.S. Food and Drug Administration (FDA); United States; Official product label. <https://www.fda.gov/files/bioinformatics%20tools/published/Package-Insert---Prevnar-13.pdf#page=25>
+- **P13** Febrile Seizures Following Childhood Vaccinations, Including Influenza Vaccination | Influenza (Flu) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/flu/vaccine-safety/febrile.html>
+- **W01** Guidelines for Vaccinating Pregnant Women | Pregnancy & Vaccines | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html>
+- **W02** American College of Obstetricians and Gynecologists. Maternal immunizations. Committee Statement No. 26. Obstet Gynecol. 2026;147:e123–e128. doi:10.1097/AOG.0000000000006230. IDSA endorsement page.. American College of Obstetricians and Gynecologists; United States; Professional body. <https://www.idsociety.org/practice-guideline/maternal-immunizations/>
+- **W03** WHO position paper on immunization to protect infants against respiratory syncytial virus disease, May 2025. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/publications/i/item/who-wer-10022-193-218/>
+- **W04** RSV Vaccine Guidance for Pregnant Women | RSV | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/pregnant-people.html>
+- **W05** Immunizations to Protect Infants | RSV | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/rsv/vaccines/protect-infants.html>
+- **W06** Human papillomavirus vaccines: WHO position paper, December 2022. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/Publications/i/item/who-wer9750-645-672>
+- **W07** Human Papillomavirus (HPV) Vaccination: Information for Health Care Providers | Vaccines & Immunizations | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines/vpd/hpv/hcp/administration.html>
+- **W08** Women Who Are Pregnant or Breastfeeding and COVID-19 Vaccines | Covid | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/covid/vaccines/pregnant-or-breastfeeding.html>
+- **W09** COVID-19 vaccines. World Health Organization (WHO); International; WHO guidance. <https://www.who.int/news-room/questions-and-answers/item/coronavirus-disease-%28Covid-19%29-vaccines>
+- **W10** Adult Immunization Schedule Notes | Vaccines & Immunizations | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html>
+- **W11** WHO. Recommendations on antenatal care for a positive pregnancy experience. Maternal tetanus vaccination.. World Health Organization (WHO); International; WHO guidance. <https://iris.who.int/bitstream/10665/250796/1/9789241549912-eng.pdf#page=88>
+- **W12** Pregnant Travelers | CDC Yellow Book™. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/yellow-book/hcp/family-travel/pregnant-travelers.html>
+- **W13** Shingles Vaccine Recommendations | Shingles (Herpes Zoster) | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/shingles/hcp/vaccine-considerations/?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fvpd%2Fshingles%2Fhcp%2Fshingrix%2Frecommendations.html>
+- **W14** WHO. Pertussis position paper. Summary of key points, maternal vaccination, 2015.. World Health Organization (WHO); International; WHO guidance. <https://cdn.who.int/media/docs/default-source/immunization/position_paper_documents/pertussis/pertussis-pp-2015-presentation.pdf#page=14>
+- **W15** RSV Vaccine Guidance for Adults | RSV | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/adults.html>
+- **W16** Lei J, et al. HPV vaccination and the risk of invasive cervical cancer. N Engl J Med. 2020;383:1340–1348. doi:10.1056/NEJMoa1917338.. Peer-reviewed studies; Sweden; Registry cohort study. <https://www.nejm.org/doi/10.1056/NEJMoa1917338>
+- **W17** Whooping cough vaccination during pregnancy benefits US infants | CDC Online Newsroom | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/media/releases/2023/p0206-pertussis.html>
+- **W18** Chapter 11: Human Papillomavirus | Pink Book | CDC. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-11-human-papillomavirus.html?CDC_AAref_Val=https%3A%2F%2Fwww.cdc.gov%2Fvaccines%2Fpubs%2Fpinkbook%2Fhpv.html>
+- **W19** MMWR, Use of the Pfizer Respiratory Syncytial Virus Vaccine During Pregnancy for the Prevention of Respiratory Syncytial Virus–Associated Lower Respiratory Tract Disease in Infants: Recommendations of the Advisory Committee on Immunization Practices — United States, 2023. U.S. Centers for Disease Control and Prevention (CDC); United States; Guidance from another country. <https://www.cdc.gov/mmwr/volumes/72/wr/pdfs/mm7241e1-H.pdf#page=3>

@@ -6,26 +6,26 @@
 import * as THREE from "../../../vendor/three/three.module.min.js";
 import { keyed } from "../math.js";
 import { smooth, gauss, rgba, mixHex, clamp } from "./util.js";
-import { loftSpine, mergeGeometries } from "./loft.js";
+import { loftSpine } from "./loft.js";
 import { softMat, canvasTexture } from "./shading.js";
 
 // ---------------------------------------------------------------- torso shape
 const CZ = -0.012;
 const EXP = 0.86;
 const halfW = keyed([
-  [0.86, 0.158], [0.94, 0.15], [1.03, 0.128], [1.12, 0.131], [1.22, 0.142], [1.3, 0.15], [1.36, 0.154],
-  [1.395, 0.15], [1.418, 0.134], [1.438, 0.108], [1.454, 0.082], [1.468, 0.062],
+  [0.86, 0.138], [0.94, 0.128], [1.03, 0.108], [1.12, 0.111], [1.22, 0.122], [1.3, 0.127], [1.355, 0.128],
+  [1.39, 0.122], [1.415, 0.108], [1.436, 0.092], [1.454, 0.076], [1.468, 0.062], [1.5, 0.03],
 ]);
 const depthF = keyed([
   [0.86, 0.1], [0.94, 0.096], [1.03, 0.086], [1.12, 0.094], [1.2, 0.108], [1.25, 0.114], [1.31, 0.104],
-  [1.37, 0.084], [1.41, 0.066], [1.44, 0.054], [1.468, 0.046],
+  [1.37, 0.084], [1.41, 0.066], [1.44, 0.054], [1.468, 0.046], [1.5, 0.026],
 ]);
 const depthB = keyed([
-  [0.86, 0.1], [1.03, 0.084], [1.2, 0.09], [1.32, 0.094], [1.4, 0.086], [1.44, 0.07], [1.468, 0.056],
+  [0.86, 0.1], [1.03, 0.084], [1.2, 0.09], [1.32, 0.094], [1.4, 0.086], [1.44, 0.07], [1.468, 0.056], [1.5, 0.03],
 ]);
 
-export const SHOULDER = { x: 0.146, y: 1.396, z: -0.014 };
-export const TORSO_TOP = 1.468;
+export const SHOULDER = { x: 0.118, y: 1.378, z: -0.014 };
+export const TORSO_TOP = 1.498;
 export const TORSO_BOTTOM = 0.86;
 
 // Height of the coat front over the point (x, y): the surface that lapels and buttons sit on.
@@ -114,7 +114,7 @@ function lapelInner(y) {
   return V_TOP[0] + (V_POINT[0] - V_TOP[0]) * t - 0.005 * Math.sin(Math.PI * clamp(t));
 }
 const LAPEL_OUTER = [
-  [1.446, 0.094], [1.41, 0.107], [1.382, 0.11], [1.368, 0.081], [1.347, 0.114], [1.318, 0.097], [1.28, 0.068],
+  [1.446, 0.082], [1.41, 0.094], [1.382, 0.099], [1.368, 0.074], [1.347, 0.102], [1.318, 0.089], [1.28, 0.064],
   [1.24, 0.038], [1.21, 0.014], [1.192, 0.002],
 ];
 function lapelOuter(y) {
@@ -259,6 +259,14 @@ function paintTorso(look) {
     x.fill();
     x.restore();
   };
+  // the sides of the coat turn into shade; the arms cast a soft shade on them
+  for (const s of [-1, 1]) {
+    const g = x.createLinearGradient(s * 0.07, 0, s * 0.135, 0);
+    g.addColorStop(0, rgba(look.coatShade, 0));
+    g.addColorStop(1, rgba(mixHex(look.coatShade, look.coatLine, 0.75), 0.95));
+    x.fillStyle = g;
+    x.fillRect(s > 0 ? 0.07 : -0.24, 0.86, 0.17, 0.5);
+  }
   // soft folds of the coat
   blob(-0.085, 1.1, 0.03, 0.16, look.coatShade, 0.5);
   blob(0.09, 1.08, 0.03, 0.17, look.coatShade, 0.5);
@@ -300,8 +308,8 @@ function paintTorso(look) {
     x.beginPath();
     x.moveTo(-0.11, 1.5);
     x.lineTo(-0.11, 1.452 + dy);
-    x.bezierCurveTo(-0.07, 1.44 + dy, -0.046, 1.388 + dy, 0, 1.386 + dy);
-    x.bezierCurveTo(0.046, 1.388 + dy, 0.07, 1.44 + dy, 0.11, 1.452 + dy);
+    x.bezierCurveTo(-0.07, 1.446 + dy, -0.046, 1.408 + dy, 0, 1.406 + dy);
+    x.bezierCurveTo(0.046, 1.408 + dy, 0.07, 1.446 + dy, 0.11, 1.452 + dy);
     x.lineTo(0.11, 1.5);
     x.closePath();
   };
@@ -314,7 +322,7 @@ function paintTorso(look) {
   // the shade under the chin and the collar bones
   const sh = mixHex(look.skinShade, "#8a4a38", 0.3);
   blob(0, 1.475, 0.075, 0.05, sh, 0.55);
-  blob(0, 1.4, 0.014, 0.014, sh, 0.22);
+  blob(0, 1.42, 0.014, 0.012, sh, 0.2);
   for (const s of [-1, 1]) {
     x.save();
     x.lineCap = "round";
@@ -323,11 +331,11 @@ function paintTorso(look) {
     x.shadowColor = rgba(sh, 0.4);
     x.shadowBlur = 0.008 * k;
     x.beginPath();
-    x.moveTo(s * 0.014, 1.41);
-    x.quadraticCurveTo(s * 0.04, 1.416, s * 0.07, 1.432);
+    x.moveTo(s * 0.014, 1.426);
+    x.quadraticCurveTo(s * 0.04, 1.43, s * 0.066, 1.442);
     x.stroke();
     x.restore();
-    blob(s * 0.04, 1.426, 0.03, 0.008, look.skinLight, 0.35);
+    blob(s * 0.04, 1.438, 0.028, 0.007, look.skinLight, 0.3);
   }
   x.restore();
   // the trim of the neckline
@@ -336,15 +344,15 @@ function paintTorso(look) {
   x.lineWidth = 0.0045;
   x.beginPath();
   x.moveTo(-0.11, 1.452);
-  x.bezierCurveTo(-0.07, 1.44, -0.046, 1.388, 0, 1.386);
-  x.bezierCurveTo(0.046, 1.388, 0.07, 1.44, 0.11, 1.452);
+  x.bezierCurveTo(-0.07, 1.446, -0.046, 1.408, 0, 1.406);
+  x.bezierCurveTo(0.046, 1.408, 0.07, 1.446, 0.11, 1.452);
   x.stroke();
   x.strokeStyle = rgba(mixHex(look.top, "#ffffff", 0.35), 0.5);
   x.lineWidth = 0.0016;
   x.beginPath();
   x.moveTo(-0.1, 1.444);
-  x.bezierCurveTo(-0.068, 1.433, -0.046, 1.381, 0, 1.379);
-  x.bezierCurveTo(0.046, 1.381, 0.068, 1.433, 0.1, 1.444);
+  x.bezierCurveTo(-0.068, 1.439, -0.046, 1.401, 0, 1.399);
+  x.bezierCurveTo(0.046, 1.401, 0.068, 1.439, 0.1, 1.444);
   x.stroke();
   x.restore();
   x.restore();
@@ -383,10 +391,10 @@ function paintTorso(look) {
   x.shadowBlur = 0.005 * k;
   x.shadowOffsetY = 0.002 * k;
   x.beginPath();
-  x.moveTo(-0.126, 1.264);
-  x.lineTo(-0.064, 1.258);
-  x.lineTo(-0.066, 1.19);
-  x.quadraticCurveTo(-0.096, 1.18, -0.124, 1.194);
+  x.moveTo(-0.108, 1.262);
+  x.lineTo(-0.052, 1.257);
+  x.lineTo(-0.054, 1.192);
+  x.quadraticCurveTo(-0.082, 1.183, -0.106, 1.196);
   x.closePath();
   x.stroke();
   x.restore();
@@ -447,7 +455,7 @@ function loadBadgeFont(badge, texture, alive) {
 export function buildBody(look, { lang = "ar", alive = () => true } = {}) {
   const group = new THREE.Group();
   const torsoTex = canvasTexture(paintTorso(look));
-  const coatOpts = { color: look.coat, shade: "#c9d3e6", rim: "#ffffff", rimAmt: 0.25, band: 0.4, soft: 0.3, fill: 0.55 };
+  const coatOpts = { color: look.coat, shade: "#c6d0e4", rim: "#ffffff", rimAmt: 0.25, band: 0.46, soft: 0.36, fill: 0.5, edge: 0.35 };
   const torso = new THREE.Mesh(buildTorsoGeometry(), softMat({ ...coatOpts, map: torsoTex }));
   group.add(torso);
   const coatMat = softMat(coatOpts);
@@ -467,7 +475,7 @@ export function buildBody(look, { lang = "ar", alive = () => true } = {}) {
   // badge on the breast pocket
   const badge = paintBadge(look, lang);
   const badgeTex = canvasTexture(badge.canvas);
-  const bx = -0.095;
+  const bx = -0.08;
   const by = 1.236;
   const bz = torsoFront(bx, by);
   const slope = (torsoFront(bx + 0.01, by) - torsoFront(bx - 0.01, by)) / 0.02;
@@ -486,5 +494,3 @@ export function buildBody(look, { lang = "ar", alive = () => true } = {}) {
   loadBadgeFont(badge, badgeTex, alive);
   return { group, torso };
 }
-
-export { mergeGeometries };

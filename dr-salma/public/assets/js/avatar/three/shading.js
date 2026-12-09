@@ -2,7 +2,7 @@
 // terminator, a cool fill, a warm rim light, a gentle highlight and (for hair) a silky band.
 // Colours are display values: what is painted on the canvases is what appears on screen.
 
-import * as THREE from "../../vendor/three/three.module.min.js";
+import * as THREE from "../../../vendor/three/three.module.min.js";
 import { hex } from "./util.js";
 
 const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
@@ -11,7 +11,7 @@ const dir = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
 // Shared by every material: light directions (world space) and the soft-skinning values
 // that let hair and neck follow the head smoothly.
 export const shared = {
-  uKey: { value: dir(-0.42, 0.62, 0.66) },
+  uKey: { value: dir(-0.5, 0.62, 0.6) },
   uFill: { value: dir(0.75, 0.15, 0.55) },
   uBack: { value: dir(0.55, 0.45, -0.7) },
   uHeadMat: { value: new THREE.Matrix4() },
@@ -75,6 +75,7 @@ uniform float uBand;
 uniform float uSoft;
 uniform float uSss;
 uniform float uFillAmt;
+uniform float uEdge;
 uniform sampler2D uMap;
 uniform vec3 uKey;
 uniform vec3 uFill;
@@ -111,12 +112,15 @@ void main() {
   lit *= 1.0 - vAo;
   vec3 dark = base * uShade;
   vec3 col = mix(dark, base, lit);
+  col *= mix(vec3(1.0), uShade, 0.9 * vAo);
   // a little form inside the lit side, and soft occlusion on faces that look down
   col *= 0.93 + 0.07 * smoothstep(0.45, 1.0, w);
   col *= mix(0.9, 1.0, smoothstep(-1.0, -0.1, N.y));
   // warm glow where light turns to shade (skin)
   col += uGlow * uSss * lit * (1.0 - lit) * 4.0;
   float nv = max(dot(N, V), 0.0);
+  // forms turn a little darker toward their outline: a soft, rounded look
+  col = mix(col, dark, uEdge * pow(1.0 - nv, 1.7) * (1.0 - 0.6 * smoothstep(-0.2, 0.6, dot(N, uBack))));
   float fres = pow(1.0 - nv, uRimPow);
   float rimMask = smoothstep(-0.25, 0.55, dot(N, uBack));
   col += uRim * fres * rimMask * uRimAmt;
@@ -175,6 +179,7 @@ export function softMat(o = {}) {
       uSoft: { value: o.soft ?? 0.16 },
       uSss: { value: o.sss ?? 0.0 },
       uFillAmt: { value: o.fill ?? 0.35 },
+      uEdge: { value: o.edge ?? 0.0 },
       uMap: { value: o.map || null },
       uOutline: { value: 0 },
       uKey: shared.uKey,
