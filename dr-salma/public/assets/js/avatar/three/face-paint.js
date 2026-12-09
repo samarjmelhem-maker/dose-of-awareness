@@ -357,9 +357,9 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
       c.closePath();
       if (hole) {
         // a clearing under the lower lip, so that the lips read inside the beard
-        c.moveTo(-0.25, mouthY + 0.012);
-        c.bezierCurveTo(-0.22, mouthY - 0.1, -0.12, mouthY - 0.15, 0, mouthY - 0.15);
-        c.bezierCurveTo(0.12, mouthY - 0.15, 0.22, mouthY - 0.1, 0.25, mouthY + 0.012);
+        c.moveTo(-0.23, mouthY + 0.012);
+        c.bezierCurveTo(-0.2, mouthY - 0.09, -0.11, mouthY - 0.135, 0, mouthY - 0.135);
+        c.bezierCurveTo(0.11, mouthY - 0.135, 0.2, mouthY - 0.09, 0.23, mouthY + 0.012);
         c.closePath();
       }
     };
@@ -367,13 +367,17 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     // the soft edge: stubble that thins into the skin
     c.shadowColor = rgba(tone, 0.6);
     c.shadowBlur = 0.07 * k;
-    c.fillStyle = rgba(tone, 0.32);
+    c.fillStyle = rgba(tone, 0.3);
     shape(true);
     c.fill("evenodd");
+    c.shadowBlur = 0.04 * k;
+    c.shadowColor = rgba(tone, 0.5);
+    c.fillStyle = rgba(tone, 0.5);
+    shape(true, 0.02);
+    c.fill("evenodd");
     c.shadowBlur = 0.03 * k;
-    c.shadowColor = rgba(tone, 0.6);
-    c.fillStyle = rgba(tone, 0.78);
-    shape(true);
+    c.fillStyle = rgba(tone, 0.6);
+    shape(true, 0.06);
     c.fill("evenodd");
     c.restore();
     // texture: short hairs that grow down the cheeks and toward the chin
@@ -869,6 +873,20 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     }
   }
 
+  // A character's own lips: a little narrower and thinner (his), from the shared shapes.
+  const mine = new Float32Array(MOUTH_KEYS.length);
+  function ownLips(m) {
+    const L = look.lips;
+    mine.set(m);
+    const cy = m[IDX.cy];
+    mine[IDX.hw] = m[IDX.hw] * L.w;
+    mine[IDX.pkx] = m[IDX.pkx] * L.w;
+    mine[IDX.upk] = cy + (m[IDX.upk] - cy) * L.upper;
+    mine[IDX.udip] = cy + (m[IDX.udip] - cy) * L.upper;
+    mine[IDX.lo] = m[IDX.li] + (m[IDX.lo] - m[IDX.li]) * L.lower;
+    return mine;
+  }
+
   function signature(st, m) {
     let s = "";
     const q = (v, n) => Math.round((v || 0) * n);
@@ -890,7 +908,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     drawEye(1, st);
     drawBrow(-1, st);
     drawBrow(1, st);
-    drawMouth(mouth);
+    drawMouth(look.lips ? ownLips(mouth) : mouth);
     return true;
   }
 

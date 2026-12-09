@@ -1,0 +1,631 @@
+{
+  "id": "child-home-safety",
+  "group": "children",
+  "title": {
+    "en": "Keeping children safe at home: falls, burns, poisoning, choking, drowning",
+    "ar": "سلامة الأطفال في البيت: الوقوع والحروق والتسمم والشَّرْقة والغرق"
+  },
+  "summary": {
+    "en": "Most injuries to young children happen at home, and many can be prevented. Watch young children closely, and keep hot drinks, medicines, cleaning products, kerosene, button batteries, small objects and water out of their reach. If a child cannot breathe, will not wake, or has swallowed a poison, a medicine or a button battery, seek emergency care now.",
+    "ar": "معظم إصابات الأطفال الصغار تحدث في البيت، وكثير منها يمكن منعه. انتبهوا للطفل الصغير عن قرب، وأبعدوا عن متناوله المشروبات الساخنة والأدوية ومواد التنظيف والكاز والبطاريات الزرّية والأشياء الصغيرة والماء. وإذا لم يستطع الطفل التنفس، أو لم يصحُ، أو بلع مادة سامة أو دواء أو بطارية زرّية، فاطلبوا الرعاية الطارئة فوراً."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "Why does safety at home matter for young children?",
+        "ar": "ليش سلامة البيت مهمة للأطفال الصغار؟"
+      },
+      "points": [
+        {
+          "en": "Young children explore everything and cannot yet judge danger. The World Health Organization and UNICEF name road traffic injuries, drowning, burns, falls and poisoning as leading causes of accidental injury in children.",
+          "ar": "الطفل الصغير يستكشف كل ما حوله، ولا يعرف بعد كيف يميّز الخطر. وتذكر منظمة الصحة العالمية واليونيسف أن أبرز أسباب الإصابات غير المقصودة عند الأطفال هي حوادث الطرق، والغرق، والحروق، والسقوط، والتسمم.",
+          "src": [
+            "H-WHO-WORLD-REPORT-CHILD-INJURY"
+          ]
+        },
+        {
+          "en": "UNICEF notes that most injuries to children under five happen at home. Close watching and simple changes in each room can prevent many of them.",
+          "ar": "وتلفت اليونيسف إلى أن معظم إصابات الأطفال دون الخامسة تقع داخل البيت. والانتباه القريب للطفل، مع تغييرات بسيطة في كل غرفة، يمنع كثيراً منها.",
+          "src": [
+            "H-UNICEF-BABYPROOF-HOME"
+          ]
+        },
+        {
+          "en": "UNICEF explains that a safe home is not about limiting a child's curiosity. It is about making spaces where the child can explore safely.",
+          "ar": "وتوضح اليونيسف أن البيت الآمن لا يعني أن نحدّ من فضول الطفل، بل أن نجهّز له أماكن يستكشف فيها وهو بأمان.",
+          "src": [
+            "H-UNICEF-BABYPROOF-HOME"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "How can falls and burns be prevented?",
+        "ar": "كيف نحمي الطفل من الوقوع والحروق؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS advises changing a baby's nappy on the floor. UNICEF advises never leaving a baby alone on a changing table, bed or sofa.",
+          "ar": "في المملكة المتحدة، تنصح هيئة الخدمات الصحية الوطنية (NHS) بتغيير حفاض الرضيع على الأرض. وتنصح اليونيسف بألّا يُترك الرضيع وحده أبداً على طاولة تغيير الحفاض أو على السرير أو الكنبة.",
+          "src": [
+            "H-NHS-BABY-TODDLER-SAFETY",
+            "H-UNICEF-BABYPROOF-HOME"
+          ]
+        },
+        {
+          "en": "The NHS advises fitting safety gates to keep babies off the stairs, and closing the gate properly every time someone passes through.",
+          "ar": "وتنصح الـNHS بتركيب بوابة أمان تمنع الرضيع من الوصول إلى الدرج، وبإغلاقها جيداً كل مرة يمرّ منها أحد.",
+          "src": [
+            "H-NHS-BABY-TODDLER-SAFETY"
+          ]
+        },
+        {
+          "en": "UNICEF advises window guards, locks or safety catches, and floors kept clear of clutter. The World Health Organization counts window guards among the measures proven to prevent falls.",
+          "ar": "وتنصح اليونيسف بتركيب حماية أو أقفال على الشبابيك، وبإبقاء الأرض خالية من الأغراض المبعثرة. وتعدّ منظمة الصحة العالمية حماية الشبابيك من الوسائل التي ثبت أنها تمنع الوقوع.",
+          "src": [
+            "H-UNICEF-BABYPROOF-HOME",
+            "H-WHO-WORLD-REPORT-CHILD-INJURY"
+          ]
+        },
+        {
+          "en": "The World Health Organization says children are especially at risk of scalds, meaning burns from hot liquids. UNICEF names hot drinks, the stove and bath water as major dangers at home.",
+          "ar": "تقول منظمة الصحة العالمية إن الأطفال معرّضون أكثر من غيرهم للسَّمط، أي الحرق بالسوائل الساخنة. وتذكر اليونيسف أن أكبر مصادر هذا الخطر في البيت هي المشروبات الساخنة والغاز وماء الحمّام.",
+          "src": [
+            "H-WHO-BURNS",
+            "H-UNICEF-BABYPROOF-HOME"
+          ]
+        },
+        {
+          "en": "UNICEF advises keeping hot drinks and food away from table edges, cooking on the back burners, turning pot handles inwards, and storing matches and lighters out of reach.",
+          "ar": "وتنصح اليونيسف بإبعاد المشروبات والأكل الساخن عن أطراف الطاولة، والطبخ على العيون الخلفية للغاز، وتدوير يد الطنجرة نحو الداخل، ووضع الكبريت والولّاعات بعيداً عن متناول الطفل.",
+          "src": [
+            "H-UNICEF-BURNS-SCALDS-FIRE"
+          ]
+        },
+        {
+          "en": "For the bath, the NHS advises running cold water first, then adding hot, and testing it with your elbow. UNICEF notes that a child's thinner skin can be hurt by water that feels only warm to an adult.",
+          "ar": "وعند تحميم الطفل، تنصح الـNHS بفتح الماء البارد أولاً ثم إضافة الساخن، وفحص حرارته بالكوع. وتنبّه اليونيسف إلى أن جلد الطفل أرقّ، فالماء الذي يحسّه الكبير دافئاً قد يحرق الطفل.",
+          "src": [
+            "H-NHS-BABY-TODDLER-SAFETY",
+            "H-UNICEF-BABYPROOF-HOME"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "How can medicines and chemicals be kept from children?",
+        "ar": "كيف نُبعد الأدوية والمواد الكيماوية عن الأطفال؟"
+      },
+      "points": [
+        {
+          "en": "The World Health Organization names medicines, detergents, insecticides, kerosene and poisonous plants among the main causes of poisoning in children.",
+          "ar": "تذكر منظمة الصحة العالمية أن من أهم أسباب التسمم عند الأطفال الأدوية، ومواد التنظيف، ومبيدات الحشرات، والكاز (الكيروسين)، والنباتات السامة.",
+          "src": [
+            "H-WHO-WORLD-REPORT-CHILD-INJURY"
+          ]
+        },
+        {
+          "en": "UNICEF and the NHS advise keeping medicines, cleaning products and other chemicals locked away or up high, out of a child's reach.",
+          "ar": "وتنصح اليونيسف والـNHS بحفظ الأدوية ومواد التنظيف وغيرها من المواد الكيماوية في خزانة مقفلة أو في مكان عالٍ، بعيداً عن متناول الطفل.",
+          "src": [
+            "H-UNICEF-BABYPROOF-HOME",
+            "H-NHS-BABY-TODDLER-SAFETY"
+          ]
+        },
+        {
+          "en": "UNICEF and the American Academy of Pediatrics advise keeping every product in its original labelled container. UNICEF warns never to put chemicals, such as cleaning liquids, into drink bottles or food containers.",
+          "ar": "وتنصح اليونيسف والأكاديمية الأمريكية لطب الأطفال (AAP) بإبقاء كل منتج في عبوته الأصلية وعليها اسمه. وتحذّر اليونيسف من نقل أي مادة كيماوية، مثل سوائل التنظيف، إلى قناني الشرب أو علب الأكل.",
+          "src": [
+            "H-UNICEF-BABYPROOF-HOME",
+            "H-AAP-POISON-PREVENTION-TIPS"
+          ]
+        },
+        {
+          "en": "In the United States, the American Academy of Pediatrics warns that too often a child finds medicines in someone's handbag or luggage, especially when visiting relatives or friends. Guests' bags belong out of reach too.",
+          "ar": "وفي الولايات المتحدة، تنبّه الأكاديمية الأمريكية لطب الأطفال إلى أن الطفل كثيراً ما يجد الأدوية في شنطة أحدهم أو في أغراض سفره، خاصة عند زيارة الأقارب والأصدقاء. فشنط الضيوف أيضاً مكانها بعيد عن الأطفال.",
+          "src": [
+            "H-AAP-POISON-PREVENTION-TIPS"
+          ]
+        },
+        {
+          "en": "UNICEF advises choosing child-resistant caps where they are available. The World Health Organization counts child-resistant packaging, together with keeping products out of reach, among measures proven to prevent poisoning.",
+          "ar": "وتنصح اليونيسف باختيار العبوات ذات الأغطية التي يصعب على الطفل فتحها متى توفّرت. وتعدّ منظمة الصحة العالمية هذه العبوات، مع إبعاد المواد عن متناول الطفل، من الوسائل التي ثبت أنها تمنع التسمم.",
+          "src": [
+            "H-UNICEF-BABYPROOF-HOME",
+            "H-WHO-WORLD-REPORT-CHILD-INJURY"
+          ]
+        },
+        {
+          "en": "The American Academy of Pediatrics warns that even a very small amount of the liquid nicotine used to refill electronic cigarettes can kill a child. It needs the same careful storage as medicines.",
+          "ar": "وتحذّر الأكاديمية الأمريكية لطب الأطفال من أن كمية صغيرة جداً من سائل النيكوتين الذي تُعبّأ به السجائر الإلكترونية قد تقتل طفلاً. لذلك يُحفظ بالحرص نفسه الذي تُحفظ به الأدوية.",
+          "src": [
+            "H-AAP-POISON-PREVENTION-TIPS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "How can drowning, choking and battery injuries be prevented?",
+        "ar": "كيف نحمي الطفل من الغرق والشَّرْقة وأذى البطاريات؟"
+      },
+      "points": [
+        {
+          "en": "A baby can drown in very shallow water. The NHS advises staying with a young child for the whole bath, and notes that a bath seat is not a safety device.",
+          "ar": "قد يغرق الرضيع في ماء قليل جداً. لذلك تنصح الـNHS بالبقاء مع الطفل الصغير طول وقت الحمّام، وتنبّه إلى أن كرسي الحمّام ليس وسيلة أمان.",
+          "src": [
+            "H-NHS-BABY-TODDLER-SAFETY"
+          ]
+        },
+        {
+          "en": "UNICEF advises emptying buckets and basins straight after use, fencing off pools, ponds and wells, and staying within arm's reach of a young child near water.",
+          "ar": "وتنصح اليونيسف بتفريغ السطول والطشوت فور الانتهاء منها، وبوضع سياج حول البرك والآبار، وبالبقاء على بُعد ذراع من الطفل الصغير كلما كان قريباً من الماء.",
+          "src": [
+            "H-UNICEF-BABYPROOF-HOME",
+            "H-WHO-DROWNING"
+          ]
+        },
+        {
+          "en": "The World Health Organization counts barriers that control children's access to water, day care for pre-school children, and teaching children basic swimming skills among the ways to prevent drowning.",
+          "ar": "وتعدّ منظمة الصحة العالمية من طرق الوقاية من الغرق الحواجزَ التي تمنع وصول الأطفال إلى الماء، ودورَ الرعاية النهارية للأطفال قبل سن المدرسة، وتعليمَ الأطفال مهارات السباحة الأساسية.",
+          "src": [
+            "H-WHO-DROWNING"
+          ]
+        },
+        {
+          "en": "To prevent choking, UNICEF advises not giving young children small hard foods such as nuts, whole grapes and hard sweets, and keeping small toys, coins and batteries out of reach.",
+          "ar": "وللوقاية من الشَّرْقة أو الاختناق (choking)، تنصح اليونيسف بعدم إعطاء الطفل الصغير أطعمة صغيرة وقاسية مثل المكسرات وحبّات العنب الكاملة والسكاكر القاسية، وبإبعاد الألعاب الصغيرة والفراطة والبطاريات عن متناوله.",
+          "src": [
+            "H-UNICEF-BABYPROOF-HOME"
+          ]
+        },
+        {
+          "en": "Button batteries are the small, round, flat batteries found in remote controls, toys and watches. The NHS warns that a swallowed button battery can cause severe burns inside the body.",
+          "ar": "البطاريات الزرّية (button batteries) هي البطاريات الصغيرة المستديرة المسطّحة الموجودة في الريموت والألعاب والساعات. وتحذّر الـNHS من أنها إذا بُلعت قد تسبب حروقاً شديدة داخل الجسم.",
+          "src": [
+            "H-NHS-BABY-TODDLER-SAFETY",
+            "H-AAP-BUTTON-BATTERIES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "When is it an emergency?",
+        "ar": "متى تكون الحالة طارئة؟"
+      },
+      "points": [
+        {
+          "en": "The NHS lists these emergencies: seek emergency care now if a child stops breathing or struggles to breathe, is choking, is unconscious or confused, has a fit, bleeds without stopping, or has swallowed poison or too much medicine.",
+          "ar": "تعدّ الـNHS هذه الحالات طارئة، فاطلبوا الإسعاف أو توجّهوا إلى الطوارئ فوراً إذا توقف الطفل عن التنفس أو صعب عليه التنفس، أو شَرِق، أو فقد وعيه أو بدا مشوّشاً، أو أصابته نوبة تشنج، أو نزف دون توقف، أو بلع مادة سامة أو كمية زائدة من الدواء.",
+          "src": [
+            "H-NHS-CHILD-ACCIDENT"
+          ]
+        },
+        {
+          "en": "A swallowed button battery is an emergency even if the child seems fine. The American Academy of Pediatrics advises going to the emergency department straight away, because serious damage can happen in as little as 2 hours.",
+          "ar": "بلع البطارية الزرّية حالة طارئة حتى لو بدا الطفل بخير. وتنصح الأكاديمية الأمريكية لطب الأطفال بالتوجّه إلى الطوارئ فوراً، لأن ضرراً خطيراً قد يحدث خلال ساعتين فقط.",
+          "src": [
+            "H-AAP-BUTTON-BATTERIES",
+            "H-NHS-BABY-TODDLER-SAFETY"
+          ]
+        },
+        {
+          "en": "After a possible poisoning, NHS guidance for parents advises not trying to make the child sick and not putting a hand in the child's mouth. Take the container or packet with you to hospital.",
+          "ar": "إذا احتمل أن الطفل بلع مادة ضارة، تنصح إرشادات الـNHS للأهل بعدم محاولة جعله يستفرغ، وبعدم إدخال اليد في فمه. وخذوا العبوة أو العلبة معكم إلى المستشفى.",
+          "src": [
+            "H-NHS-HEALTHIER-TOGETHER-POISONING"
+          ]
+        },
+        {
+          "en": "For a burn or scald, cool it under cool running water. The NHS advises 20 to 30 minutes for a child; the World Health Organization says about 20 minutes is commonly advised. Do not use ice, butter, oils or toothpaste.",
+          "ar": "عند الحرق أو السَّمط، يُبرَّد مكانه تحت ماء جارٍ بارد. تنصح الـNHS بذلك مدة 20 إلى 30 دقيقة للطفل، وتقول منظمة الصحة العالمية إن المدة التي يُنصح بها عادة نحو 20 دقيقة. ولا يوضع عليه ثلج ولا زبدة ولا زيت ولا معجون أسنان.",
+          "src": [
+            "H-NHS-CHILD-ACCIDENT",
+            "H-WHO-BURNS"
+          ]
+        },
+        {
+          "en": "While cooling a burn, the World Health Organization advises protecting the rest of the body from cold, especially in babies.",
+          "ar": "وأثناء تبريد الحرق، توصي منظمة الصحة العالمية بحماية باقي الجسم من البرد، خاصة عند الرضّع.",
+          "src": [
+            "H-WHO-BURNS"
+          ]
+        },
+        {
+          "en": "The World Health Organization says a burn needs urgent medical care when it is deep or large, caused by electricity or chemicals, on the face, hands, feet or genitals, or when smoke may have been breathed in.",
+          "ar": "وتقول منظمة الصحة العالمية إن الحرق يحتاج إلى رعاية طبية عاجلة إذا كان عميقاً أو واسعاً، أو سببه الكهرباء أو مادة كيماوية، أو كان في الوجه أو اليدين أو القدمين أو الأعضاء التناسلية، أو إذا احتمل أن الطفل استنشق دخاناً.",
+          "src": [
+            "H-WHO-BURNS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should a doctor or pharmacist be asked?",
+        "ar": "متى نسأل الطبيب أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "If a child may have swallowed something harmful but shows no signs, the American Academy of Pediatrics still advises calling a poison help line. In Jordan, a doctor, health centre or hospital emergency department can assess the child.",
+          "ar": "إذا احتمل أن الطفل بلع شيئاً ضاراً ولم تظهر عليه أي علامة، تنصح الأكاديمية الأمريكية لطب الأطفال مع ذلك بالاتصال بخط مساعدة التسمم. وفي الأردن، يستطيع الطبيب أو المركز الصحي أو طوارئ المستشفى تقييم حالة الطفل.",
+          "src": [
+            "H-AAP-POISON-PREVENTION-TIPS"
+          ]
+        },
+        {
+          "en": "Researchers from the National Poison Information Center at Jordan University Hospital say that when a child is poisoned, urgent referral to a health facility is needed.",
+          "ar": "ويؤكد باحثون من مركز المعلومات الوطني للسموم (National Poison Information Center) في مستشفى الجامعة الأردنية أن الطفل الذي تعرّض للتسمم يحتاج إلى تحويل عاجل إلى مرفق صحي.",
+          "src": [
+            "H-TOXREP-JORDAN-PAEDIATRIC-POISONING"
+          ]
+        },
+        {
+          "en": "The same researchers say parents and caregivers need clear teaching on storing and using medicines safely. A pharmacist can explain how to store each medicine at home.",
+          "ar": "ويرى الباحثون أنفسهم أن الأهل وكل من يرعى الأطفال يحتاجون إلى توعية واضحة بطريقة حفظ الأدوية واستعمالها بأمان. والصيدلاني يقدر يشرح لكم كيف يُحفظ كل دواء في البيت.",
+          "src": [
+            "H-TOXREP-JORDAN-PAEDIATRIC-POISONING"
+          ]
+        },
+        {
+          "en": "A child may look well at first after swallowing a button battery, yet be seriously hurt. Only an examination can tell how serious an injury is, so a doctor confirms what care the child needs.",
+          "ar": "قد يبدو الطفل بخير في البداية بعد بلع بطارية زرّية، مع أن إصابته خطيرة. ولا يكشف خطورة الإصابة إلا الفحص، والطبيب هو من يحدد ما يحتاجه الطفل من رعاية.",
+          "src": [
+            "H-AAP-BUTTON-BATTERIES",
+            "H-NHS-CHILD-ACCIDENT"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS advises calling its 111 advice line when unsure how urgent an injury is. In Jordan, a doctor or a Ministry of Health health centre can advise.",
+          "ar": "في المملكة المتحدة، تنصح الـNHS بالاتصال بخط الاستشارة 111 عند الشك في مدى خطورة الإصابة. وفي الأردن، يمكن أن يرشدكم الطبيب أو المركز الصحي التابع لوزارة الصحة.",
+          "src": [
+            "H-NHS-CHILD-ACCIDENT"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "numbers",
+      "title": {
+        "en": "What do the numbers say?",
+        "ar": "شو بتقول الأرقام؟"
+      },
+      "points": [
+        {
+          "en": "In Jordan, the National Poison Information Center handled 3531 poisoning cases in children aged 0 to 5 years in 2018 and 2019. Of these, 98.7% happened at home and 71.0% involved medicines.",
+          "ar": "في الأردن، تعامل مركز المعلومات الوطني للسموم مع 3531 حالة تسمم عند أطفال أعمارهم من 0 إلى 5 سنوات خلال عامي 2018 و2019. وقع 98.7% منها في البيت، وكانت الأدوية سبب 71.0% منها.",
+          "src": [
+            "H-TOXREP-JORDAN-PAEDIATRIC-POISONING"
+          ]
+        },
+        {
+          "en": "In the same study, 44.9% of these children were aged 2 to 3 years, and 98.6% of the poisonings were unintentional.",
+          "ar": "وفي الدراسة نفسها، كانت أعمار 44.9% من هؤلاء الأطفال بين سنتين و3 سنوات، وكانت 98.6% من حالات التسمم غير مقصودة.",
+          "src": [
+            "H-TOXREP-JORDAN-PAEDIATRIC-POISONING"
+          ]
+        },
+        {
+          "en": "The study found that children aged 0 to 5 years made up approximately 88% of the poisoning cases in Jordan recorded by the centre in 2018 and 2019.",
+          "ar": "وبيّنت الدراسة أن الأطفال من 0 إلى 5 سنوات شكّلوا قرابة 88% من حالات التسمم في الأردن التي سجّلها المركز في عامي 2018 و2019.",
+          "src": [
+            "H-TOXREP-JORDAN-PAEDIATRIC-POISONING"
+          ]
+        },
+        {
+          "en": "Worldwide, the World Health Organization estimates around 300 000 drowning deaths each year, and children under 5 years make up nearly a quarter of them.",
+          "ar": "وعلى مستوى العالم، تقدّر منظمة الصحة العالمية وفيات الغرق بنحو 300 000 وفاة كل عام، والأطفال دون 5 سنوات قرابة ربعها.",
+          "src": [
+            "H-WHO-DROWNING"
+          ]
+        },
+        {
+          "en": "The World Health Organization says drowning is the fourth leading cause of death for children aged 1 to 4 years worldwide.",
+          "ar": "وتقول منظمة الصحة العالمية إن الغرق هو السبب الرابع لوفاة الأطفال من عمر سنة إلى 4 سنوات حول العالم.",
+          "src": [
+            "H-WHO-DROWNING"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "child safety",
+      "home safety",
+      "childproofing",
+      "baby proofing",
+      "child fell",
+      "baby fell off bed",
+      "burn",
+      "scald",
+      "hot tea burn",
+      "poisoning",
+      "child swallowed medicine",
+      "swallowed battery",
+      "button battery",
+      "kerosene",
+      "drowning",
+      "choking",
+      "stair gate",
+      "burn first aid",
+      "child accident",
+      "liquid nicotine"
+    ],
+    "ar": [
+      "سلامة الأطفال",
+      "سلامة الطفل في البيت",
+      "حوادث الأطفال",
+      "ابني وقع عن التخت",
+      "البيبي وقع عن الكنباية",
+      "وقعة الطفل",
+      "حروق الأطفال",
+      "انكب عليه شاي سخن",
+      "انسمط بمي سخنة",
+      "تسمم الأطفال",
+      "ابني بلع دوا",
+      "بلع حبوب",
+      "بلع بطارية",
+      "بطارية ساعة",
+      "شرب كاز",
+      "الغرق",
+      "غرق بالبانيو",
+      "شرق",
+      "انخنق بحبة عنب",
+      "بوابة الدرج"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": [
+      "child-safe-sleep",
+      "child-starting-solids"
+    ]
+  },
+  "sources": [
+    {
+      "id": "H-WHO-WORLD-REPORT-CHILD-INJURY",
+      "title": "World report on child injury prevention",
+      "publisher": "World Health Organization (WHO) and UNICEF",
+      "url": "https://iris.who.int/items/eb1a56c2-5e05-4843-86de-c9fa8e9fcae0",
+      "year": "2008",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-BURNS",
+      "title": "Burns",
+      "publisher": "World Health Organization (WHO) (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/burns",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-DROWNING",
+      "title": "Drowning",
+      "publisher": "World Health Organization (WHO) (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/drowning",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-UNICEF-BABYPROOF-HOME",
+      "title": "How to babyproof your home",
+      "publisher": "UNICEF Parenting",
+      "url": "https://www.unicef.org/parenting/safety/how-to-babyproof-your-home",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-UNICEF-BURNS-SCALDS-FIRE",
+      "title": "Burns, scalds and fire-related injuries",
+      "publisher": "UNICEF Parenting",
+      "url": "https://www.unicef.org/parenting/safety/burns-scalds-fire-safety-tips",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-BABY-TODDLER-SAFETY",
+      "title": "Baby and toddler safety - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-CHILD-ACCIDENT",
+      "title": "What to do if your child has an accident - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/what-to-do-if-your-child-has-an-accident/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-HEALTHIER-TOGETHER-POISONING",
+      "title": "Poisoning / Accidental swallowing",
+      "publisher": "NHS Healthier Together (What 0-18), United Kingdom",
+      "url": "https://www.what0-18.nhs.uk/parentscarers/worried-your-child-unwell/poisoningaccidental-swallowing",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-AAP-BUTTON-BATTERIES",
+      "title": "What Parents Need to Know about Button Batteries and Lithium Coin Batteries - HealthyChildren.org",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/what-parents-need-to-know-about-button-and-lithium-coin-batteries.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAP-POISON-PREVENTION-TIPS",
+      "title": "Poison Prevention & Treatment Tips for Parents - HealthyChildren.org",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/safety-prevention/all-around/Pages/Poison-Prevention.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-TOXREP-JORDAN-PAEDIATRIC-POISONING",
+      "title": "General pattern of paediatric poisoning in Jordan during 2018-2019",
+      "publisher": "Toxicology Reports (ALzayadneh EM and colleagues, the University of Jordan and the Jordan Poison Information Center; PubMed 38572466, doi 10.1016/j.toxrep.2024.03.008)",
+      "url": "https://doi.org/10.1016/j.toxrep.2024.03.008",
+      "year": "2024",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "H-WHO-WORLD-REPORT-CHILD-INJURY",
+        "verdict": "unconfirmed",
+        "note": "Not returned by any of the checker's 6 searches. The five leading causes, the list of poisoning causes (including kerosene), window guards and child-resistant packaging as proven measures rest on the researcher's recorded search result. To be read in the report before sign-off."
+      },
+      {
+        "point": "H-UNICEF-BABYPROOF-HOME",
+        "verdict": "unconfirmed",
+        "note": "Not returned by the checker's searches. Every UNICEF point (most injuries at home, curiosity, falls, burn dangers and thin skin, storage, original containers, child-resistant caps, water, choking foods) rests on the researcher's recorded result, which itself was unsure whether one line came from a UNICEF Uganda page. The claim that almost all injuries can be prevented was softened to 'many of them'."
+      },
+      {
+        "point": "H-UNICEF-BURNS-SCALDS-FIRE",
+        "verdict": "unconfirmed",
+        "note": "Not returned by the checker's searches. The kitchen point (table edges, back burners, pot handles, matches) rests on the researcher's recorded result."
+      },
+      {
+        "point": "H-NHS-HEALTHIER-TOGETHER-POISONING",
+        "verdict": "unconfirmed",
+        "note": "A search for this page returned no NHS Healthier Together result. The point on not making the child sick, not putting a hand in the mouth and taking the packaging rests on the researcher's recorded result."
+      },
+      {
+        "point": "The NHS lists these emergencies",
+        "verdict": "unconfirmed",
+        "note": "The NHS accident page was confirmed in a live result, with 'stops breathing' as the first item of its 999 list and cooling for 20 to 30 minutes. The rest of the list (choking, unconscious or confused, fit, bleeding, swallowed poison or too much medicine) rests on the researcher's recorded result and must be read against the live page."
+      },
+      {
+        "point": "burn needs urgent medical care when it is deep or large",
+        "verdict": "unconfirmed",
+        "note": "The WHO burns fact sheet was confirmed (scald risk in children, cooling about 20 minutes, no ice, oils, butter or toothpaste, protect infants from cold), but the list of burns needing urgent care was not shown in the live result; it rests on the researcher's recorded result."
+      },
+      {
+        "point": "changing a baby's nappy on the floor; medicines locked away or up high (NHS)",
+        "verdict": "unconfirmed",
+        "note": "The NHS baby and toddler safety page was confirmed (stair gates, button batteries, bath cold water first, bath seat not a safety device, stay with the child), but these two NHS statements were not shown in the live result."
+      },
+      {
+        "point": "original labelled container (AAP)",
+        "verdict": "unconfirmed",
+        "note": "The AAP poison prevention page was confirmed for liquid nicotine, visitors' bags and calling for help without symptoms; the original-container advice was not shown in the live result."
+      },
+      {
+        "point": "title and the car section (5 points)",
+        "verdict": "removed",
+        "note": "The draft covered road and car safety (CDC car seats, airbags, hot cars, WHO road traffic deaths, a Jordanian car seat study). The topic assigned is safety at home (falls, burns, poisoning, choking, drowning), and none of the CDC pages was confirmed. Title changed to the assigned one. Sources H-CDC-CHILD-PASSENGER-INJURY, H-CDC-HEAT-INFANTS-CHILDREN, H-WHO-ROAD-TRAFFIC-INJURIES and H-IJICSP-JORDAN-CAR-SEAT-SAFETY dropped (the Jordanian study was confirmed on PubMed 33550929 and suits a future road safety topic)."
+      },
+      {
+        "point": "keep gates until at least 2 years old",
+        "verdict": "adjusted",
+        "note": "The live NHS result says fit gates and close them properly but gives no age; an age of about 24 months appears only on nidirect (Northern Ireland). Age removed."
+      },
+      {
+        "point": "a baby can drown in as little as 5 cm of water",
+        "verdict": "adjusted",
+        "note": "NHS-affiliated pages disagree (5 cm on some, 2 cm on another). Changed to 'very shallow water'. Added from the live NHS result: a bath seat is not a safety device."
+      },
+      {
+        "point": "WHO recommends teaching children aged 6 and older basic swimming",
+        "verdict": "adjusted",
+        "note": "The live WHO drowning result names barriers to water, day care for pre-school children and basic swim skills, without the age of 6. Age removed; the point on risk rising without active supervision was not shown and was removed."
+      },
+      {
+        "point": "WHO EMRO: child injuries an important burden in the region",
+        "verdict": "removed",
+        "note": "The researcher flagged that the page may not carry the statement; not confirmed. Source H-WHO-EMRO-CHILD-INJURIES dropped."
+      },
+      {
+        "point": "proven measures could save at least 1000 children every day",
+        "verdict": "removed",
+        "note": "From the 2008 WHO news release, not confirmed in a live result and not needed. Source H-WHO-PREVENTABLE-INJURIES-2008 dropped."
+      },
+      {
+        "point": "Seek emergency care now after a suspected poisoning if ... pale, mottled or blue",
+        "verdict": "removed",
+        "note": "The NHS Healthier Together red-flag list could not be confirmed; emergency signs must be given exactly as the authority lists them. The NHS accident page list covers poisoning emergencies."
+      },
+      {
+        "point": "the NHS still advises getting medical advice the same day",
+        "verdict": "adjusted",
+        "note": "'The same day' was the researcher's paraphrase of the UK 111 line. Replaced with the confirmed AAP advice to call a poison help line even without signs, plus a separate point that the NHS advises calling 111 when unsure."
+      },
+      {
+        "point": "swallowed button battery",
+        "verdict": "adjusted",
+        "note": "Confirmed on HealthyChildren.org (AAP): go to the emergency room immediately, the child may feel fine at first, serious damage can occur in as little as 2 hours. The 2-hour figure added. Battery address updated to the one in the live result."
+      },
+      {
+        "point": "For a burn, cool the area ... UNICEF advises at least 20 minutes",
+        "verdict": "adjusted",
+        "note": "Now gives the two confirmed recommendations separately: NHS 20 to 30 minutes for a child, WHO about 20 minutes commonly advised; no ice (NHS), butter, oils or toothpaste (WHO). Added the WHO advice to protect the rest of the body from cold, especially in infants."
+      },
+      {
+        "point": "chemicals, such as kerosene or cleaning liquids, in drink bottles",
+        "verdict": "adjusted",
+        "note": "The kerosene example was the writer's own link, not UNICEF's; changed to cleaning liquids."
+      },
+      {
+        "point": "children often find medicines in a visitor's handbag",
+        "verdict": "adjusted",
+        "note": "Reworded to the AAP's live wording: too often a child finds medicines in someone's purse or luggage, especially when visiting relatives or friends."
+      },
+      {
+        "point": "Child-resistant caps help but do not replace safe storage",
+        "verdict": "adjusted",
+        "note": "'Do not replace safe storage' was an inference. Now says WHO counts child-resistant packaging together with keeping products out of reach among proven measures."
+      },
+      {
+        "point": "safe sleep point",
+        "verdict": "removed",
+        "note": "Covered by the child-safe-sleep topic, now linked under related topics."
+      },
+      {
+        "point": "H-NHS-ALDERHEY-SWALLOWED-SOMETHING",
+        "verdict": "removed",
+        "note": "Not confirmed and only repeated the Healthier Together advice; dropped."
+      },
+      {
+        "point": "44.9% aged 2 to 3 years; 98.6% unintentional; approximately 88% of cases",
+        "verdict": "added",
+        "note": "From the PubMed record of ALzayadneh and colleagues, Toxicology Reports 2024 (PMID 38572466): Jordan National Poison Information Center data for 2018 and 2019."
+      },
+      {
+        "point": "drowning is the fourth leading cause of death for children aged 1 to 4",
+        "verdict": "added",
+        "note": "WHO drowning fact sheet, confirmed in a live result. The fact sheet's data year was not shown in the result."
+      },
+      {
+        "point": "3531 cases, 98.7% at home, 71.0% medicines",
+        "verdict": "adjusted",
+        "note": "Confirmed on PubMed 38572466; wording changed from 'calls' to cases handled by the centre, as the abstract says."
+      }
+    ]
+  }
+}

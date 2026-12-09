@@ -58,7 +58,7 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
   root.add(upper);
 
   // ---- head
-  const style = man ? { liner: S.liner, blush: S.blush, brows: "straight", beard: S.beard > 0 } : null;
+  const style = man ? { liner: S.liner, blush: S.blush, brows: "straight", beard: S.beard > 0, lips: { w: 0.95, upper: 0.78, lower: 0.8 } } : null;
   const face = createFacePainter({ size: faceSize || (quality === "low" ? 512 : 1024), palette: facePalette(look), hairline: hairlineFront(S), style });
   const faceTex = canvasTexture(face.canvas);
   await rest();

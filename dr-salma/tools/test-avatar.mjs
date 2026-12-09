@@ -1,4 +1,5 @@
-// Checks of Dr Salma, the character, in a real browser: that her drawn form is there at once,
+// Checks of Dr Salma, the character, in a real browser (and, at the end, of her colleague Dr
+// Omar, who is shown by the same module): that her drawn form is there at once,
 // that she balances her 3D and 2D forms by herself, that she answers the person in front of her,
 // that she lowers her own quality on a slow device, and that she leaves nothing behind.
 //
@@ -763,6 +764,203 @@ check("destroy leaves no listeners, timers, frames or elements", "webgl", async 
   expect(r.children === 0 && r.after.avatars === 0 && r.after.canvases === r.before.canvases && r.after.nodes === r.before.nodes, "elements left: " + JSON.stringify(r.after));
   expect(r.early.left.listeners.length === 0 && r.early.left.timers === 0 && r.early.left.frames === 0 && r.early.children === 0 && r.early.canvases === 0, "left after an early removal: " + JSON.stringify(r.early));
   notes.push(`while alive she held ${r.busy.listeners.length} listeners and ${r.busy.timers} timers; after destroy: none`);
+  await context.close();
+});
+
+// ---------------------------------------------------------------- Dr Omar, her colleague
+// The same module shows Dr Omar (option character: "omar"); his own checks follow. Hers above are
+// unchanged.
+
+// 14. both of his forms are made, from the one module, by the same code path
+check("Dr Omar: both forms mount; the drawn one at once, the 3D one built in turns", "webgl", async (browser) => {
+  const { context, page } = await open(browser);
+  const r = await page.evaluate(async () => {
+    const lab = window.__lab;
+    const t0 = performance.now();
+    const a = await lab.create({ character: "omar", policy: { first: "3d", then: "2d" }, frameProbe: lab.fast });
+    const shownMs = Math.round(performance.now() - t0);
+    const start = { mode: a.mode, character: a.character, attr: document.querySelector(".s-avatar").getAttribute("data-character") };
+    await a.entrance();
+    const f3 = a.form("3d");
+    const out = { shownMs, start, mode: a.mode, three: f3 ? f3.character : "", build: f3 ? f3.build : null, two: !!a.form("2d"), habits: a.habits };
+    // the same measure as hers (how long one picture holds the page on this machine), and the
+    // time between two pictures while he runs freely
+    window.__live.long.length = 0;
+    let ticks = 0;
+    let counting = true;
+    const tick = () => {
+      ticks++;
+      if (counting) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    const tA = performance.now();
+    await lab.sleep(1200);
+    counting = false;
+    out.frameMs = Math.round((performance.now() - tA) / Math.max(1, ticks));
+    const steady = window.__live.long.map((l) => l.ms).sort((x, y) => x - y);
+    out.frameTask = steady.length ? steady[Math.floor(steady.length / 2)] : 0;
+    a.destroy();
+    return out;
+  });
+  expect(r.start.mode === "2d" && r.shownMs <= 100, `his drawn form was not there at once (${r.shownMs} ms, ${r.start.mode})`);
+  expect(r.start.character === "omar" && r.start.attr === "omar", "the figure does not say it is Dr Omar: " + JSON.stringify(r.start));
+  expect(r.mode === "3d" && r.three === "omar", "his entrance did not show his 3D form: " + JSON.stringify([r.mode, r.three]));
+  expect(r.two, "his drawn form is missing");
+  expect(r.build && r.build.turns >= 6 && r.build.longest <= 50, "his 3D figure was not put together in short turns: " + JSON.stringify(r.build));
+  expect(r.habits.includes("tie") && !r.habits.includes("tuck"), "his habits: " + r.habits.join(", "));
+  notes.push(`Dr Omar: drawn form after ${r.shownMs} ms; 3D set-up ${r.build.turns} turns, longest ${r.build.longest} ms; one 3D picture every ${r.frameMs} ms here${r.frameTask > 50 ? `, holding the page for about ${r.frameTask} ms` : " (no picture held the page over 50 ms)"}`);
+  await context.close();
+});
+
+// 15. his badge carries his name in both forms; the screen reader is told his name
+check("Dr Omar: his badge reads «د. عمر» with AI under it in both forms, and his name is announced", "webgl", async (browser) => {
+  const { context, page } = await open(browser);
+  const r = await page.evaluate(async () => {
+    const lab = window.__lab;
+    const a = await lab.create({ character: "omar", mode: "3d", frameProbe: lab.fast, lang: "ar" });
+    const svg = a.form("2d").el.querySelector("svg.s-svg");
+    const out = {
+      name2d: svg.querySelector(".s-badge-name").textContent,
+      tag2d: svg.querySelector(".s-badge-ai").textContent,
+      name3d: a.form("3d").badgeText,
+      label: svg.getAttribute("aria-label"),
+      control: document.querySelector(".s-avatar-tap").getAttribute("aria-label"),
+      salma: document.body.innerHTML.includes("سلمى"),
+    };
+    a.destroy();
+    return out;
+  });
+  expect(r.name2d === "د. عمر" && r.tag2d === "AI", "drawn badge: " + JSON.stringify([r.name2d, r.tag2d]));
+  expect(r.name3d === "د. عمر", "3D badge: " + r.name3d);
+  expect(/عمر/.test(r.label) && /عمر/.test(r.control), "his name is not announced: " + JSON.stringify([r.label, r.control]));
+  expect(!r.salma, "her name appears on his figure");
+  await context.close();
+});
+
+// 16. his mouth shapes change the picture in both forms
+check("Dr Omar: mouth shapes change the picture in both forms", "webgl", async (browser) => {
+  const { context, page } = await open(browser);
+  const r = await page.evaluate(async () => {
+    const lab = window.__lab;
+    const a = await lab.create({ character: "omar", mode: "3d", frameProbe: lab.fast });
+    const f3 = a.form("3d");
+    f3.pause();
+    f3.still(true);
+    const pic3 = (w) => {
+      for (let i = 0; i < 30; i++) {
+        f3.setMouth(w);
+        f3.advance(1 / 60);
+      }
+      return f3.snapshot();
+    };
+    const rest3 = pic3({});
+    const shapes3 = ["aa", "ee", "oo", "fv", "mbp"].map((v) => pic3({ [v]: 1 }));
+    await a.setMode("2d", { animate: false });
+    const fig = a.form("2d").el;
+    const shapes2 = [];
+    for (const v of ["aa", "ee", "oo", "fv", "mbp"]) {
+      a.speak.hold(v);
+      await lab.sleep(260);
+      shapes2.push(fig.getAttribute("data-m"));
+    }
+    a.speak.stop();
+    await lab.sleep(260);
+    const rest2 = fig.getAttribute("data-m");
+    // a drawn mouth shape is visible and has its own drawing
+    const shown = [...fig.querySelectorAll(".s-m")].filter((m) => getComputedStyle(m).display !== "none").map((m) => m.getAttribute("class"));
+    a.destroy();
+    return { same3: shapes3.filter((x) => x === rest3).length, distinct3: new Set(shapes3).size, ok3: !!rest3, shapes2, rest2, shown };
+  });
+  expect(r.ok3 && r.same3 === 0 && r.distinct3 === 5, `3D mouth shapes did not change the picture (same as rest: ${r.same3}, distinct: ${r.distinct3})`);
+  expect(new Set(r.shapes2).size >= 4 && !r.shapes2.includes("rest"), "drawn mouth shapes: " + r.shapes2.join(", "));
+  expect(r.shown.length === 1, "drawn mouths shown at once: " + r.shown.join("; "));
+  await context.close();
+});
+
+// 17. a tap makes him react, in both forms
+check("Dr Omar: a tap makes him react in both forms, never the same way twice running", "webgl", async (browser) => {
+  const { context, page } = await open(browser, { query: "&lang=en" });
+  await page.evaluate(async () => {
+    const lab = window.__lab;
+    lab.a = await lab.create({ character: "omar", mode: "3d", frameProbe: lab.fast });
+  });
+  const control = page.locator(".s-avatar-tap");
+  const box = await control.boundingBox();
+  const tap = async () => {
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.4);
+    await page.waitForTimeout(160);
+  };
+  await tap();
+  const in3d = await page.evaluate(() => ({ gesture: window.__lab.a.form("3d").pose.gesture, mode: window.__lab.a.mode }));
+  await tap();
+  await page.evaluate(() => window.__lab.a.setMode("2d", { animate: false }));
+  // in the drawn form: each reaction that moves him shows as that movement on the drawing
+  const in2d = [];
+  for (let i = 0; i < 4; i++) {
+    await page.waitForTimeout(1500);
+    await tap();
+    in2d.push(
+      await page.evaluate(() => {
+        const names = window.__lab.events.filter((e) => e.kind === "react").map((e) => e.name);
+        return { name: names[names.length - 1], g: document.querySelector(".s-fig").getAttribute("data-g") };
+      })
+    );
+  }
+  const r = await page.evaluate(() => {
+    const names = window.__lab.events.filter((e) => e.kind === "react").map((e) => e.name);
+    window.__lab.a.destroy();
+    return names;
+  });
+  expect(in3d.mode === "3d" && in3d.gesture === "wave", "his 3D form did not wave at the first tap: " + JSON.stringify(in3d));
+  expect(r.length === 6 && r[0] === "wave" && r[1] === "nod", "reactions: " + r.join(" "));
+  for (let i = 1; i < r.length; i++) expect(r[i] !== r[i - 1], "the same reaction twice running: " + r.join(" "));
+  const moving = in2d.filter((x) => x.name !== "blink");
+  expect(moving.length > 0 && moving.every((x) => x.g === x.name), "his drawn form did not show the reactions: " + JSON.stringify(in2d));
+  await context.close();
+});
+
+// 18. the change from 3D to 2D keeps his head where it was
+check("Dr Omar: the cross-fade from 3D to 2D keeps the framing of his head", "webgl", async (browser) => {
+  const { context, page } = await open(browser);
+  const r = await page.evaluate(async () => {
+    const lab = window.__lab;
+    const a = await lab.create({ character: "omar", mode: "3d", frameProbe: lab.fast });
+    await lab.sleep(300);
+    const stage = a.stage.getBoundingClientRect();
+    const h3 = a.headBox();
+    const going = a.setMode("2d", { duration: 2000 });
+    await lab.sleep(90);
+    const rect = a.form("2d").el.querySelector(".s-head").getBoundingClientRect();
+    const h2 = { x: (rect.x - stage.x) / stage.width, y: (rect.y - stage.y) / stage.height, w: rect.width / stage.width, h: rect.height / stage.height };
+    await going;
+    const end = a.mode;
+    a.destroy();
+    return { h3, h2, end };
+  });
+  const c3 = r.h3.x + r.h3.w / 2;
+  const c2 = r.h2.x + r.h2.w / 2;
+  expect(r.end === "2d", "the change did not end in the drawn form");
+  expect(Math.abs(c2 - c3) < 0.03, `the head moved sideways by ${(c2 - c3).toFixed(3)} of the stage`);
+  expect(Math.abs(r.h2.y - r.h3.y) < 0.03, `the top of his head moved by ${(r.h2.y - r.h3.y).toFixed(3)} of the stage`);
+  const k = r.h2.h / r.h3.h;
+  expect(k > 0.88 && k < 1.14, `the head changed size by a factor of ${k.toFixed(2)}`);
+  notes.push(`Dr Omar's cross-fade: head centre moved ${(c2 - c3).toFixed(3)}, top ${(r.h2.y - r.h3.y).toFixed(3)}, size x${k.toFixed(2)}`);
+  await context.close();
+});
+
+// 19. without 3D drawing he is drawn in 2D, with his own badge
+check("Dr Omar: falls back to his drawn form when the browser cannot draw 3D", "nowebgl", async (browser) => {
+  const { context, page } = await open(browser);
+  const r = await page.evaluate(async () => {
+    const lab = window.__lab;
+    const a = await lab.create({ character: "omar", mode: "3d" });
+    const asked = await a.setMode("3d");
+    const out = { mode: a.mode, asked, webgl: a.isWebGL, name: document.querySelector(".s-badge-name").textContent, library: performance.getEntriesByType("resource").some((e) => /vendor\/three\//.test(e.name)) };
+    a.destroy();
+    return out;
+  });
+  expect(r.mode === "2d" && r.asked === "2d" && !r.webgl, "without 3D drawing: " + JSON.stringify(r));
+  expect(r.name === "د. عمر", "his badge without 3D: " + r.name);
   await context.close();
 });
 

@@ -34,8 +34,8 @@ const HAIRLINE = [
   [180, -0.86],
 ];
 
-// Short hair (Dr Omar): a hairline that is a little higher at the temples, short sides that
-// leave the ears free, sideburns in front of the ears down to the beard, and the nape.
+// Short hair (Dr Omar): full on top, close at the sides; it leaves the ears free, comes down in
+// front of them as sideburns that meet the beard, and ends at the nape.
 const HAIRLINE_SHORT = [
   [-180, -0.56],
   [-140, -0.5],

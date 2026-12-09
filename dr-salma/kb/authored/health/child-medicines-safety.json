@@ -1,0 +1,702 @@
+{
+  "id": "child-medicines-safety",
+  "group": "children",
+  "title": {
+    "en": "Giving medicines to children safely",
+    "ar": "إعطاء الدواء للأطفال بأمان"
+  },
+  "summary": {
+    "en": "A child's medicine and its amount depend on the child's age and weight, so the doctor or pharmacist chooses them. Read the label every time, measure with the tool that comes with the medicine, and keep all medicines up and out of sight. If a child may have swallowed a medicine, seek emergency care now, even if the child looks well.",
+    "ar": "دواء الطفل وكميته يتبعان عمره ووزنه، لذلك يختارهما الطبيب أو الصيدلاني. اقرئي الملصق في كل مرة، وقيسي الدواء بالأداة المرفقة به، واحفظي كل الأدوية في مكان عالٍ بعيد عن أنظار الأطفال. وإذا احتمل أن الطفل بلع دواءً، اطلبي الرعاية الطارئة الآن حتى لو بدا بخير."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "Why do children's medicines need extra care?",
+        "ar": "لماذا تحتاج أدوية الأطفال إلى عناية خاصة؟"
+      },
+      "points": [
+        {
+          "en": "Children are not small adults. The United States Food and Drug Administration (FDA) advises never guessing a child's amount of medicine and never working it out from the adult instructions.",
+          "ar": "الطفل ليس شخصًا كبيرًا بحجم صغير. وتنصح إدارة الغذاء والدواء الأمريكية (FDA) بعدم تخمين كمية الدواء للطفل أبدًا، وبعدم حسابها من تعليمات الكبار.",
+          "src": [
+            "H-FDA-READ-THE-LABEL"
+          ]
+        },
+        {
+          "en": "The right amount of many medicines depends on the child's age and weight. This is why the doctor or pharmacist chooses the medicine and the amount for each child.",
+          "ar": "الكمية المناسبة من كثير من الأدوية تتبع عمر الطفل ووزنه. لهذا يختار الطبيب أو الصيدلاني الدواء وكميته لكل طفل على حدة.",
+          "src": [
+            "H-FDA-READ-THE-LABEL"
+          ]
+        },
+        {
+          "en": "The FDA notes that the same medicine can be sold in different strengths for infants, children and adults. Check that the product in your hand is the one meant for the child.",
+          "ar": "وتنبّه FDA إلى أن الدواء نفسه قد يُباع بتركيزات مختلفة للرضّع والأطفال والكبار. لذلك تأكّدي أن العبوة التي بين يديك هي المخصّصة للطفل.",
+          "src": [
+            "H-FDA-READ-THE-LABEL"
+          ]
+        },
+        {
+          "en": "In Jordan, the National Poison Information Center at Jordan University Hospital recorded 3531 poisoning cases in children aged 0 to 5 years in 2018 and 2019. Medicines caused 71.0% of them.",
+          "ar": "في الأردن، سجّل المركز الوطني لمعلومات السموم في مستشفى الجامعة الأردنية 3531 حالة تسمّم عند أطفال من عمر 0 إلى 5 سنوات في عامي 2018 و2019. وكانت الأدوية سبب 71.0% منها.",
+          "src": [
+            "H-TOXREP-JORDAN-PAEDIATRIC-POISONING"
+          ]
+        },
+        {
+          "en": "In that report, published in 2024, 98.7% of the cases happened at home and 98.6% were not intentional. The authors called for teaching parents and other caregivers how to store and use medicines properly.",
+          "ar": "وفي هذه الدراسة المنشورة عام 2024، وقعت 98.7% من الحالات في البيت، وكانت 98.6% منها غير مقصودة. ودعا الباحثون إلى تعريف الأهل وكل من يرعى الأطفال بالطريقة الصحيحة لحفظ الأدوية واستعمالها.",
+          "src": [
+            "H-TOXREP-JORDAN-PAEDIATRIC-POISONING"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "How is a medicine given safely?",
+        "ar": "كيف يُعطى الدواء للطفل بأمان؟"
+      },
+      "points": [
+        {
+          "en": "Read the label every time before giving a medicine. Check what it is for, its active ingredient, meaning the substance that does the work, and the directions for the child's age and weight.",
+          "ar": "اقرئي الملصق في كل مرة قبل إعطاء الدواء. انتبهي لما يُستعمل له، وللمادة الفعّالة (Active ingredient)، أي المادة التي تقوم بالعمل، وللتعليمات الخاصة بعمر الطفل ووزنه.",
+          "src": [
+            "H-FDA-READ-THE-LABEL"
+          ]
+        },
+        {
+          "en": "Measure liquid medicine with the syringe, cup or spoon that comes with it, or one the doctor or pharmacist recommends. Do not use a kitchen spoon or a measuring tool from another product.",
+          "ar": "قيسي الدواء السائل بالسرنجة أو الكوب أو الملعقة المرفقة به، أو بأداة يوصي بها الطبيب أو الصيدلاني. ولا تستعملي ملعقة المطبخ، ولا أداة قياس تخصّ دواءً آخر.",
+          "src": [
+            "H-FDA-READ-THE-LABEL",
+            "H-AAP-LIQUID-MEDICINES"
+          ]
+        },
+        {
+          "en": "The American Academy of Pediatrics (AAP) says an oral syringe, a small syringe without a needle, is usually the most accurate measuring tool. It also advises reading the label before every use.",
+          "ar": "تقول الأكاديمية الأمريكية لطب الأطفال (AAP) إن السرنجة الفموية (Oral syringe)، وهي حقنة صغيرة بلا إبرة، هي في العادة أدقّ أداة للقياس. وتنصح أيضًا بقراءة الملصق قبل كل مرة.",
+          "src": [
+            "H-AAP-LIQUID-MEDICINES"
+          ]
+        },
+        {
+          "en": "The FDA advises never giving a child more than one medicine containing paracetamol, also called acetaminophen, at the same time. Compare the active ingredients on the labels so the child does not get a double amount by mistake.",
+          "ar": "تنصح FDA بألّا يأخذ الطفل في الوقت نفسه أكثر من دواء واحد فيه باراسيتامول (Paracetamol)، ويُسمّى أيضًا أسيتامينوفين (Acetaminophen). قارني المادة الفعّالة على الملصقات، حتى لا يأخذ الطفل كمية مضاعفة دون قصد.",
+          "src": [
+            "H-FDA-READ-THE-LABEL"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "Which medicines need special caution in children?",
+        "ar": "أيّ الأدوية تحتاج إلى حذر خاص عند الأطفال؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS advises not giving aspirin to children under 16 unless a doctor prescribes it. Aspirin has been linked with Reye's syndrome, a rare but dangerous illness.",
+          "ar": "في المملكة المتحدة، تنصح هيئة الخدمات الصحية الوطنية (NHS) بعدم إعطاء الأسبرين (Aspirin) لمن هم دون 16 عامًا إلا بوصفة طبيب. فقد ارتبط الأسبرين بمتلازمة راي (Reye's syndrome)، وهي مرض نادر لكنه خطير.",
+          "src": [
+            "H-NHS-MEDICINES-BABIES-CHILDREN"
+          ]
+        },
+        {
+          "en": "The NHS also says not to give ibuprofen, a medicine for pain and fever, to a child who is dehydrated, meaning short of body fluid, or for chickenpox unless a doctor recommends it.",
+          "ar": "وتقول NHS أيضًا إن الإيبوبروفين (Ibuprofen)، وهو دواء للألم والحرارة، لا يُعطى لطفل عنده جفاف، أي نقص في سوائل الجسم، ولا يُعطى في جدري الماء إلا إذا نصح به الطبيب.",
+          "src": [
+            "H-NHS-MEDICINES-BABIES-CHILDREN"
+          ]
+        },
+        {
+          "en": "In the United States, the FDA does not recommend cough and cold medicines sold without a prescription for children younger than 2, because they can cause serious, possibly life-threatening side effects.",
+          "ar": "في الولايات المتحدة، لا توصي FDA بأدوية الكحّة والرشح التي تُباع دون وصفة للأطفال دون عمر السنتين، لأنها قد تسبّب آثارًا جانبية خطيرة قد تهدّد الحياة.",
+          "src": [
+            "H-FDA-KIDS-COUGH-COLD-TIPS"
+          ]
+        },
+        {
+          "en": "In 2017, the FDA restricted the use of codeine and tramadol in children. These are strong pain medicines of the opioid family, and they can cause serious breathing problems.",
+          "ar": "في عام 2017، قيّدت FDA استعمال الكودايين (Codeine) والترامادول (Tramadol) عند الأطفال. وهما مسكّنان قويّان من عائلة الأفيونيات (Opioids)، وقد يسبّبان مشكلات خطيرة في التنفّس.",
+          "src": [
+            "H-FDA-CODEINE-TRAMADOL-DSC"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "When is an antibiotic the right choice?",
+        "ar": "متى يكون المضاد الحيوي هو العلاج المناسب؟"
+      },
+      "points": [
+        {
+          "en": "Antibiotics are medicines that treat infections caused by bacteria. The CDC in the United States says they do not work on viruses, such as those that cause colds and flu.",
+          "ar": "المضادات الحيوية (Antibiotics) أدوية تعالج الالتهابات التي تسبّبها البكتيريا. وتقول مراكز مكافحة الأمراض والوقاية منها (CDC) في الولايات المتحدة إنها لا تفيد ضد الفيروسات، مثل فيروسات الرشح والإنفلونزا.",
+          "src": [
+            "H-CDC-ANTIBIOTIC-DOS-DONTS"
+          ]
+        },
+        {
+          "en": "When a doctor prescribes an antibiotic, the CDC advises giving it exactly as prescribed. Only an examination can tell whether an illness needs an antibiotic at all, and which one.",
+          "ar": "إذا وصف الطبيب مضادًا حيويًا، تنصح CDC بإعطائه تمامًا كما وُصف. والفحص الطبي وحده يبيّن إن كان المرض يحتاج إلى مضاد حيوي أصلًا، وأيّ نوع منه.",
+          "src": [
+            "H-CDC-ANTIBIOTIC-DOS-DONTS"
+          ]
+        },
+        {
+          "en": "The CDC advises not saving an antibiotic for a later illness and not giving it to someone else. A medicine prescribed for another person may delay the right treatment, make the illness worse or cause side effects.",
+          "ar": "وتنصح CDC بعدم الاحتفاظ بالمضاد الحيوي لمرض قادم، وبعدم إعطائه لشخص آخر. فالدواء الموصوف لغير الطفل قد يؤخّر العلاج الصحيح، أو يزيد المرض سوءًا، أو يسبّب آثارًا جانبية.",
+          "src": [
+            "H-CDC-ANTIBIOTIC-DOS-DONTS"
+          ]
+        },
+        {
+          "en": "In a study of 1301 parents at Jordan University Hospital, published in 2018, nearly half believed antibiotics have no side effects, and 72.4% believed a child with fever should be given an antibiotic.",
+          "ar": "في دراسة شملت 1301 من الأهالي في مستشفى الجامعة الأردنية، ونُشرت عام 2018، اعتقد قرابة نصفهم أن المضادات الحيوية بلا آثار جانبية، واعتقد 72.4% أن الطفل المصاب بالحرارة يجب أن يأخذ مضادًا حيويًا.",
+          "src": [
+            "H-SPJ-JORDAN-PARENTS-ANTIBIOTICS"
+          ]
+        },
+        {
+          "en": "In the same study, one reason parents gave for using antibiotics without medical advice was reusing an antibiotic prescribed before for a similar illness, reported by 27.1%.",
+          "ar": "وفي الدراسة نفسها، كان من أسباب إعطاء المضاد الحيوي دون استشارة طبية إعادةُ استعمال مضاد حيوي وُصف سابقًا لمرض مشابه، وذكر هذا السبب 27.1% من الأهالي.",
+          "src": [
+            "H-SPJ-JORDAN-PARENTS-ANTIBIOTICS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "How should medicines be stored at home?",
+        "ar": "كيف تُحفظ الأدوية في البيت؟"
+      },
+      "points": [
+        {
+          "en": "The CDC advises keeping every medicine up and away, out of young children's reach and sight, for example in a high cupboard.",
+          "ar": "تنصح CDC بحفظ كل الأدوية في مكان عالٍ، بعيدًا عن أيدي الأطفال الصغار وعن أنظارهم، مثل خزانة مرتفعة.",
+          "src": [
+            "H-CDC-UP-AND-AWAY",
+            "H-CDC-PROTECT-INITIATIVE"
+          ]
+        },
+        {
+          "en": "Put the medicine back after every use, even if the next time is due soon. Do not leave it on a table or beside the bed.",
+          "ar": "أعيدي الدواء إلى مكانه بعد كل استعمال، حتى لو اقترب موعد المرة التالية. ولا تتركيه على الطاولة أو بجانب السرير.",
+          "src": [
+            "H-CDC-UP-AND-AWAY",
+            "H-CDC-PROTECT-INITIATIVE"
+          ]
+        },
+        {
+          "en": "Close the safety cap until it clicks each time. The CDC notes that many medicines have safety caps, but some children can still open them.",
+          "ar": "أغلقي غطاء الأمان في كل مرة حتى تسمعي صوت الطقّة. وتنبّه CDC إلى أن كثيرًا من الأدوية لها أغطية أمان، لكن بعض الأطفال يستطيعون فتحها.",
+          "src": [
+            "H-CDC-UP-AND-AWAY",
+            "H-CDC-PROTECT-INITIATIVE"
+          ]
+        },
+        {
+          "en": "Keep medicines in their child-resistant containers. The CDC says pill boxes and small plastic bags often lack these safety features.",
+          "ar": "احفظي الأدوية في عبواتها التي يصعب على الأطفال فتحها. وتقول CDC إن علب توزيع الحبوب والأكياس الصغيرة كثيرًا ما تخلو من ميزات الأمان هذه.",
+          "src": [
+            "H-CDC-UP-AND-AWAY"
+          ]
+        },
+        {
+          "en": "Store vitamins and supplements the same way, including gummy ones. Young children can mistake them for sweets.",
+          "ar": "احفظي الفيتامينات والمكمّلات الغذائية بالطريقة نفسها، ومنها الأنواع الطرية التي تشبه الحلوى (Gummies)، فقد يظنّها الطفل الصغير سكاكر.",
+          "src": [
+            "H-CDC-UP-AND-AWAY",
+            "H-CDC-PROTECT-INITIATIVE"
+          ]
+        },
+        {
+          "en": "Ask visitors to keep handbags, coats and travel bags that hold medicines up and out of sight while they are in your home.",
+          "ar": "اطلبي من الضيوف أن يضعوا الحقائب والمعاطف التي فيها أدوية في مكان عالٍ بعيد عن الأنظار ما داموا في بيتك.",
+          "src": [
+            "H-CDC-UP-AND-AWAY",
+            "H-CDC-PROTECT-INITIATIVE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "myths",
+      "title": {
+        "en": "Common beliefs that are not correct",
+        "ar": "أفكار شائعة غير صحيحة"
+      },
+      "points": [
+        {
+          "en": "\"A kitchen spoon is close enough.\" It is not. The FDA points out that a tablespoon holds three times as much as a teaspoon, so the wrong spoon can triple the amount.",
+          "ar": "«ملعقة المطبخ بتمشّي الحال». هذا غير صحيح. تبيّن FDA أن ملعقة الطعام تتّسع لثلاثة أضعاف ما تتّسع له ملعقة الشاي، فالملعقة الخطأ قد تجعل الكمية ثلاثة أضعاف.",
+          "src": [
+            "H-FDA-READ-THE-LABEL"
+          ]
+        },
+        {
+          "en": "\"More medicine will make the child better faster.\" The FDA says a bigger amount is not right just because the child seems more unwell than last time. Give only the amount on the label or the one advised.",
+          "ar": "«كمية أكبر بتطيّب الولد أسرع». هذا غير صحيح. تقول FDA إن زيادة الكمية ليست صحيحة لمجرد أن الطفل يبدو أشدّ مرضًا من المرة السابقة. أعطيه فقط الكمية المكتوبة على الملصق أو التي نُصحتِ بها.",
+          "src": [
+            "H-FDA-READ-THE-LABEL"
+          ]
+        },
+        {
+          "en": "\"The antibiotic that worked last time will work again.\" The CDC advises against using an old prescription, because it may delay the right treatment. Only an examination can tell what the illness needs.",
+          "ar": "«المضاد الحيوي اللي نفع المرة الماضية رح ينفع هلّق». هذا غير صحيح. تنصح CDC بعدم استعمال وصفة قديمة، لأنها قد تؤخّر العلاج الصحيح. والفحص الطبي وحده يبيّن ما يحتاجه المرض.",
+          "src": [
+            "H-CDC-ANTIBIOTIC-DOS-DONTS"
+          ]
+        },
+        {
+          "en": "\"Homeopathic cough products are gentle for little ones.\" In the United States, the FDA urges parents not to give homeopathic cough and cold products to children younger than 4.",
+          "ar": "«أدوية الكحّة المثلية (Homeopathic) لطيفة على الصغار». في الولايات المتحدة، تحثّ FDA الأهل على عدم إعطاء منتجات الكحّة والرشح المثلية للأطفال دون عمر 4 سنوات.",
+          "src": [
+            "H-FDA-KIDS-COUGH-COLD-TIPS"
+          ]
+        },
+        {
+          "en": "\"The child swallowed something but looks fine, so all is well.\" This is not safe. In the Jordanian report, 89.4% of children had no symptoms when the call was made, yet the authors stress urgent referral.",
+          "ar": "«بلع إشي بس شكله منيح، يعني ما في إشي». هذا غير آمن. في الدراسة الأردنية، لم تظهر أي أعراض على 89.4% من الأطفال وقت الاتصال، ومع ذلك يؤكّد الباحثون ضرورة التحويل العاجل إلى المرافق الصحية.",
+          "src": [
+            "H-TOXREP-JORDAN-PAEDIATRIC-POISONING"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "What if a child swallows a medicine?",
+        "ar": "ماذا أفعل إذا بلع الطفل دواءً؟"
+      },
+      "points": [
+        {
+          "en": "If you think a child has swallowed a medicine or another harmful substance, seek emergency care now, even if you are not sure and the child looks well.",
+          "ar": "إذا ظننتِ أن الطفل بلع دواءً أو مادة ضارة أخرى، اطلبي الرعاية الطبية الطارئة الآن، حتى لو لم تكوني متأكدة، وحتى لو بدا الطفل بخير.",
+          "src": [
+            "H-AAP-POISON-PREVENTION-TIPS",
+            "H-TOXREP-JORDAN-PAEDIATRIC-POISONING"
+          ]
+        },
+        {
+          "en": "The AAP lists these emergency signs: the child is unconscious, drowsy, having a seizure or having trouble breathing. Seek emergency care now and call 911, which is also the emergency number in Jordan.",
+          "ar": "تذكر AAP هذه العلامات الطارئة: أن يكون الطفل فاقدًا للوعي، أو نعسانًا، أو في نوبة تشنّج، أو يجد صعوبة في التنفّس. عندها اطلبي الرعاية الطارئة الآن واتصلي بالرقم 911، وهو رقم الطوارئ في الأردن أيضًا.",
+          "src": [
+            "H-AAP-POISON-PREVENTION-TIPS",
+            "H-PRP-JORDAN-POISON-CALLS-MEDICINES"
+          ]
+        },
+        {
+          "en": "Do not make the child vomit, and do not use syrup of ipecac, a product that causes vomiting. The AAP warns that forcing vomiting may cause more harm.",
+          "ar": "لا تحاولي جعل الطفل يستفرغ، ولا تستعملي شراب عرق الذهب (Syrup of ipecac)، وهو مادة تسبّب الاستفراغ. وتحذّر AAP من أن إجبار الطفل على الاستفراغ قد يزيد الضرر.",
+          "src": [
+            "H-AAP-POISON-PREVENTION-TIPS"
+          ]
+        },
+        {
+          "en": "Take the item away and have the child spit out anything left in the mouth. Keep the pack or bottle, take it with you, and tell the health team what was swallowed, how much and when.",
+          "ar": "أبعدي المادة عن الطفل، واطلبي منه أن يبصق ما بقي في فمه. احتفظي بالعلبة أو العبوة وخذيها معك، وأخبري الفريق الصحي بما بلعه الطفل، وبالكمية، وبالوقت.",
+          "src": [
+            "H-AAP-POISON-PREVENTION-TIPS"
+          ]
+        },
+        {
+          "en": "If a child who has taken codeine or tramadol has slow or shallow breathing, difficult or noisy breathing, confusion or unusual sleepiness, the FDA says to seek emergency care now.",
+          "ar": "إذا ظهر على طفل أخذ الكودايين أو الترامادول تنفّس بطيء أو ضعيف، أو تنفّس صعب أو له صوت، أو تشوّش، أو نعاس غير معتاد، فالـFDA تقول: اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-FDA-CODEINE-TRAMADOL-DSC"
+          ]
+        },
+        {
+          "en": "Jordan has a National Poison Information Center at Jordan University Hospital, and poisoning calls are also made to 911. A phone call should never delay taking the child to emergency care.",
+          "ar": "في الأردن مركز وطني لمعلومات السموم في مستشفى الجامعة الأردنية، وتصل اتصالات التسمّم أيضًا عبر الرقم 911. ولا يجوز أن يؤخّر الاتصال نقل الطفل إلى الطوارئ.",
+          "src": [
+            "H-TOXREP-JORDAN-PAEDIATRIC-POISONING",
+            "H-PRP-JORDAN-POISON-CALLS-MEDICINES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should I ask the doctor or pharmacist?",
+        "ar": "متى أسأل الطبيب أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "Ask before giving any medicine if the label has no directions for the child's age or weight. The pharmacist, or the doctor at the health centre or maternal and child health clinic, can confirm the right amount.",
+          "ar": "اسألي قبل إعطاء أي دواء إذا لم يذكر الملصق تعليمات لعمر الطفل أو وزنه. فالصيدلاني، أو طبيب المركز الصحي أو عيادة الأمومة والطفولة، يؤكّد لك الكمية المناسبة.",
+          "src": [
+            "H-FDA-READ-THE-LABEL"
+          ]
+        },
+        {
+          "en": "If the child has asthma, the NHS advises asking a doctor or pharmacist before giving ibuprofen.",
+          "ar": "إذا كان الطفل مصابًا بالربو (Asthma)، تنصح NHS بسؤال الطبيب أو الصيدلاني قبل إعطائه الإيبوبروفين.",
+          "src": [
+            "H-NHS-MEDICINES-BABIES-CHILDREN"
+          ]
+        },
+        {
+          "en": "Talk to the doctor if you have questions about a prescribed antibiotic or its side effects. Never start or stop a child's prescribed medicine on your own; ask first.",
+          "ar": "تحدّثي مع الطبيب إذا كان عندك سؤال عن مضاد حيوي موصوف أو عن آثاره الجانبية. ولا تبدئي دواءً موصوفًا للطفل ولا توقفيه من تلقاء نفسك، بل اسألي أولًا.",
+          "src": [
+            "H-CDC-ANTIBIOTIC-DOS-DONTS"
+          ]
+        },
+        {
+          "en": "For your own medicines, two rules protect you: tell every doctor and pharmacist if you are pregnant or planning a pregnancy, and never start or stop a medicine on your own.",
+          "ar": "وفي أدويتك أنتِ قاعدتان تحميانك: أخبري كل طبيب وصيدلاني إن كنتِ حاملًا أو تخطّطين للحمل، ولا تبدئي أي دواء ولا توقفيه من تلقاء نفسك.",
+          "src": [
+            "H-CDC-MEDICINE-PREGNANCY"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "child medicine",
+      "giving medicine to baby",
+      "medicine for kids",
+      "medcine for kids",
+      "how much medicine for my child",
+      "syrup spoon",
+      "medicine syringe",
+      "aspirin for children",
+      "ibuprofen for kids",
+      "paracetamol and cold medicine together",
+      "cough syrup for baby",
+      "antibiotic for child",
+      "leftover antibiotic",
+      "antibiotic for cold",
+      "medicine storage",
+      "child swallowed pills",
+      "child swallowed medicine",
+      "poisoning",
+      "poison center Jordan",
+      "codeine for kids"
+    ],
+    "ar": [
+      "دوا للأطفال",
+      "دوا الولد",
+      "دوا البيبي",
+      "أدوية الأطفال",
+      "كم أعطيه دوا",
+      "معلقة الدوا",
+      "سرنجة دوا",
+      "شراب حرارة",
+      "خافض حرارة",
+      "باراسيتامول للاطفال",
+      "اسبرين للأطفال",
+      "ايبوبروفين للاطفال",
+      "مضاد حيوي للطفل",
+      "انتيبيوتك",
+      "مضاد حيوي ضايل",
+      "دوا كحة للبيبي",
+      "ابني بلع حبوب",
+      "بلع دوا",
+      "تسمم الأطفال",
+      "مركز السموم"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": [
+      "dis-fever-child",
+      "child-cough-cold",
+      "med-principles"
+    ]
+  },
+  "sources": [
+    {
+      "id": "H-FDA-READ-THE-LABEL",
+      "title": "Got a Sick Kid? Don’t Guess. Read the Label. Make sure you’re giving your children the right medicine and the right amount",
+      "publisher": "U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/got-sick-kid-dont-guess-read-label-make-sure-youre-giving-your-children-right-medicine-and-right",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-AAP-LIQUID-MEDICINES",
+      "title": "Using Liquid Medicines",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Using-Liquid-Medicines.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-NHS-MEDICINES-BABIES-CHILDREN",
+      "title": "Medicines for babies and children - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/health/medicines-for-babies-and-children/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-FDA-KIDS-COUGH-COLD-TIPS",
+      "title": "Tips from the FDA to safely treat your child’s cough and cold",
+      "publisher": "U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-FDA-CODEINE-TRAMADOL-DSC",
+      "title": "FDA Drug Safety Communication: FDA restricts use of prescription codeine pain and cough medicines and tramadol pain medicines in children; recommends against use in breastfeeding women",
+      "publisher": "United States Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-restricts-use-prescription-codeine-pain-and-cough-medicines-and",
+      "year": "2017",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-CDC-UP-AND-AWAY",
+      "title": "Up and Away Campaign Resources",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/medication-safety/php/toolkit/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-PROTECT-INITIATIVE",
+      "title": "About the PROTECT Initiative",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/medication-safety/protect/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-ANTIBIOTIC-DOS-DONTS",
+      "title": "Healthy Habits: Antibiotic Do's and Don'ts",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-MEDICINE-PREGNANCY",
+      "title": "Medicine and Pregnancy: An Overview",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/medicine-and-pregnancy/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-AAP-POISON-PREVENTION-TIPS",
+      "title": "Poison Prevention & Treatment Tips for Parents - HealthyChildren.org",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/safety-prevention/all-around/Pages/Poison-Prevention.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-TOXREP-JORDAN-PAEDIATRIC-POISONING",
+      "title": "General pattern of paediatric poisoning in Jordan during 2018-2019",
+      "publisher": "Toxicology Reports (ALzayadneh EM et al.), doi:10.1016/j.toxrep.2024.03.008",
+      "url": "https://doi.org/10.1016/j.toxrep.2024.03.008",
+      "year": "2024",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-PRP-JORDAN-POISON-CALLS-MEDICINES",
+      "title": "Retrospective assessment of acute poisoning incidents by pharmaceutical agents in Jordan: Data from Pharmacy One™ Poison Call Center, 2014 to 2018-Part II",
+      "publisher": "Pharmacology Research & Perspectives (Yehya A et al.), doi:10.1002/prp2.583",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164419",
+      "year": "2020",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-SPJ-JORDAN-PARENTS-ANTIBIOTICS",
+      "title": "An exploration of parents' knowledge, attitudes and practices towards the use of antibiotics in childhood upper respiratory tract infections in a tertiary Jordanian Hospital",
+      "publisher": "Saudi Pharmaceutical Journal (Abu Hammour K et al.), doi:10.1016/j.jsps.2018.04.006",
+      "url": "https://doi.org/10.1016/j.jsps.2018.04.006",
+      "year": "2018",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how the check was done",
+        "verdict": "unconfirmed",
+        "note": "Independent check, 2026-12-09: 6 web searches (fda.gov, healthychildren.org, nhs.uk, cdc.gov, who.int) and free PubMed records for the three Jordanian studies. One page fetch was tried and blocked (nhs.uk not reachable from this session). Statements were checked against search result extracts, PubMed abstracts and the researcher's quoted extracts, not full live pages."
+      },
+      {
+        "point": "H-FDA-KIDS-COUGH-COLD-TIPS",
+        "verdict": "unconfirmed",
+        "note": "Not in a search result this session. Kept because the same entry is already used in child-cough-cold.json; the under 2 and homeopathic under 4 statements rest on the researcher's extract. Confirm on the live page before release."
+      },
+      {
+        "point": "H-FDA-CODEINE-TRAMADOL-DSC",
+        "verdict": "unconfirmed",
+        "note": "Not in a search result this session. Kept because the same entry is already used in med-breastfeeding.json and the breathing warning signs are safety-critical; the sign list rests on the researcher's extract. Copy the list from the live FDA page before release."
+      },
+      {
+        "point": "H-CDC-MEDICINE-PREGNANCY",
+        "verdict": "unconfirmed",
+        "note": "Not in a search result this session. Kept for the two protective rules, as the same entry is already used in med-principles.json and med-avoid.json."
+      },
+      {
+        "point": "H-FDA-READ-THE-LABEL statements",
+        "verdict": "unconfirmed",
+        "note": "Page address and title confirmed in a live result, and the dosing-device advice was in the extract. The tablespoon equals three teaspoons fact appeared in the FDA 2004 brochure in the results; 'never more than one paracetamol medicine', 'different strengths' and 'twice as sick' rest on the researcher's extracts."
+      },
+      {
+        "point": "H-NHS-POISONING-TREATMENT",
+        "verdict": "unconfirmed",
+        "note": "Not found in a live result; removed. Poisoning first aid now rests on the AAP Poison Prevention page, which was confirmed. The NHS points 'do not give anything to eat or drink' and 'do not put your hand in the mouth' were dropped (the AAP extract differs on removing material from the mouth)."
+      },
+      {
+        "point": "H-WHO-ANTIBIOTIC-RESISTANCE-INFOGRAPHIC",
+        "verdict": "unconfirmed",
+        "note": "WHO infographic PDF did not appear in a live who.int result; removed. The same advice (use only when prescribed, do not save or share) is supported by the confirmed CDC Antibiotic Do's and Don'ts page."
+      },
+      {
+        "point": "H-AAP-OTC-MEDICINES-GUIDE",
+        "verdict": "unconfirmed",
+        "note": "The AAP parent's guide to over-the-counter medicines did not appear in a live result; removed with its points (salicylates and Reye's syndrome, call before giving paracetamol under 2 years, fever under three months, expired medicines)."
+      },
+      {
+        "point": "H-AAP-MEDICATION-SAFETY-TIPS",
+        "verdict": "unconfirmed",
+        "note": "Not found in a live result; removed with the expiry and mixing-with-food point and the 'never call medicine a sweet' point."
+      },
+      {
+        "point": "H-NHS-HERBAL-MEDICINES and H-AAP-COMPLEMENTARY-THERAPIES-REPORT",
+        "verdict": "unconfirmed",
+        "note": "Neither appeared in a live result and the NHS page could not be fetched; removed with the herbal remedies myth, the heavy metals point and the 'tell the doctor about herbal remedies' point. Worth restoring with a confirmed authority, as herbal drinks for babies are common in Jordan."
+      },
+      {
+        "point": "H-NHS111WALES-CHILDRENS-MEDICINES",
+        "verdict": "unconfirmed",
+        "note": "Not found in a live result; removed. 'Most childhood infections are caused by viruses' was dropped; the point now rests on CDC."
+      },
+      {
+        "point": "The same medicine can be sold in different strengths ... far too strong for a baby",
+        "verdict": "adjusted",
+        "note": "FDA extract says only that strengths differ for infants, children and adults; 'far too strong' was not in the source and was replaced with a check-the-product sentence."
+      },
+      {
+        "point": "Jordanian report: 98.7% at home ...",
+        "verdict": "adjusted",
+        "note": "Added the publication year (2024) and kept the figures exactly as in the PubMed abstract (doi:10.1016/j.toxrep.2024.03.008)."
+      },
+      {
+        "point": "AAP: oral syringe ... misreading a decimal point can mean giving ten times too much",
+        "verdict": "adjusted",
+        "note": "Oral syringe as most accurate tool confirmed in the live AAP 'Using Liquid Medicines' extract; the decimal-point tenfold statement was not seen and was removed. Source title corrected to 'Using Liquid Medicines'."
+      },
+      {
+        "point": "Do not give two products that contain the same active ingredient ...",
+        "verdict": "adjusted",
+        "note": "Now rests on FDA alone (never more than one paracetamol-containing medicine at a time); the AAP guide was removed as unconfirmed."
+      },
+      {
+        "point": "Give only the amount on the label ... seems more unwell",
+        "verdict": "adjusted",
+        "note": "Moved to the myths section as a common belief; FDA wording kept."
+      },
+      {
+        "point": "Check the expiry date, and ask ... before mixing a medicine with food or drink",
+        "verdict": "removed",
+        "note": "Both AAP sources unconfirmed."
+      },
+      {
+        "point": "In the United States, the AAP advises not giving ... salicylates",
+        "verdict": "removed",
+        "note": "AAP guide unconfirmed; the NHS aspirin advice (confirmed live) stays."
+      },
+      {
+        "point": "ibuprofen ... chickenpox or is dehydrated",
+        "verdict": "adjusted",
+        "note": "Live NHS extract: do not give ibuprofen to a dehydrated child, and not for chickenpox unless a doctor recommends it. The asthma advice was moved to the doctor section."
+      },
+      {
+        "point": "The FDA has restricted the use of codeine and tramadol",
+        "verdict": "adjusted",
+        "note": "Year 2017 added from the FDA Drug Safety Communication entry."
+      },
+      {
+        "point": "Antibiotics ... NHS 111 Wales notes that most childhood infections are caused by viruses",
+        "verdict": "adjusted",
+        "note": "Rewritten on CDC alone (antibiotics do not work on viruses such as colds and flu), confirmed live."
+      },
+      {
+        "point": "WHO says: only use antibiotics when a certified health professional prescribes them",
+        "verdict": "removed",
+        "note": "WHO infographic unconfirmed; replaced by a CDC-based point on giving antibiotics exactly as prescribed and only after an examination."
+      },
+      {
+        "point": "CDC advises not skipping amounts, and not stopping early unless the doctor agrees",
+        "verdict": "adjusted",
+        "note": "Live CDC extract supports 'exactly as prescribed'; the skip and stop wording was seen only in a dentist sheet, so it now appears as the general rule 'never start or stop a medicine on your own, ask first'."
+      },
+      {
+        "point": "27.1% reported reusing an antibiotic prescribed earlier",
+        "verdict": "adjusted",
+        "note": "PubMed abstract (doi:10.1016/j.jsps.2018.04.006) gives 27.1% as a reason for giving antibiotics without medical advice, not the share of all parents who reused one; wording corrected and split into two points, adding the 72.4% fever belief from the same abstract."
+      },
+      {
+        "point": "Keep medicines in their child-resistant containers",
+        "verdict": "added",
+        "note": "CDC Up and Away materials (live extract): pill organisers and baggies often lack child safety features."
+      },
+      {
+        "point": "The child swallowed something but looks fine",
+        "verdict": "added",
+        "note": "Jordanian NPIC study abstract: 89.4% were asymptomatic at the time of the call; authors call for urgent referral to health facilities."
+      },
+      {
+        "point": "AAP emergency signs: unconscious, drowsy, seizure, trouble breathing",
+        "verdict": "added",
+        "note": "AAP Poison Prevention & Treatment Tips (live extract): call 911 if the child is unconscious, drowsy, convulsing or having trouble breathing. 911 as Jordan's emergency route from the Pharmacy One poison call centre study (doi:10.1002/prp2.583)."
+      },
+      {
+        "point": "Do not make the child vomit ... The NHS warns ... could choke",
+        "verdict": "adjusted",
+        "note": "Now rests on AAP (do not induce vomiting, no syrup of ipecac, may cause more damage), confirmed live."
+      },
+      {
+        "point": "Take the substance away ... Stay with the child ... tell the health team",
+        "verdict": "adjusted",
+        "note": "Merged into one point based on AAP: take the item away, have the child spit out the rest, keep the material, give the item, time and amount."
+      },
+      {
+        "point": "Tell the doctor and the pharmacist about everything the child takes, including herbal ...",
+        "verdict": "removed",
+        "note": "Both supporting sources unconfirmed."
+      },
+      {
+        "point": "AAP: call before giving paracetamol to a child under 2 years; fever under three months",
+        "verdict": "removed",
+        "note": "AAP OTC guide unconfirmed. See dis-fever-child for fever guidance."
+      }
+    ]
+  }
+}
