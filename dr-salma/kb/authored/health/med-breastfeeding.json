@@ -117,7 +117,7 @@
      "en": "ACOG (2018) adds that people break down opioids at different speeds, so it is prudent to watch the baby for unusual sleepiness when a mother is prescribed one, without leaving her pain untreated or disrupting breastfeeding.",
      "ar": "وتضيف الكلية الأمريكية لأطباء النساء والتوليد (2018) أن الأجسام تختلف في سرعة تكسير هذه المسكّنات، ولذلك يحسن مراقبة الطفل تحسّباً لنعاس غير معتاد إذا وُصف للأم واحد منها، من غير أن تُترك الأم مع ألمها أو تتعطّل الرضاعة.",
      "src": [
-      "H-ACOG-POSTPARTUM-PAIN"
+      "H-ACOG-CO742-POSTPARTUM-PAIN"
      ]
     },
     {
@@ -301,7 +301,7 @@
      "en": "Doctors describe unusual sleepiness as a possible sign that a medicine, especially an opioid, is affecting a breastfed baby. Only an examination can tell the cause, so a very sleepy baby needs to be seen by a doctor without delay.",
      "ar": "يذكر الأطباء أن النعاس غير المعتاد قد يكون علامة على أن دواءً، وخصوصاً المسكّنات الأفيونية، يؤثر في الطفل الذي يرضع. والفحص وحده يبيّن السبب، لذلك يحتاج الطفل الشديد النعاس إلى أن يراه طبيب دون تأخير.",
      "src": [
-      "H-ACOG-POSTPARTUM-PAIN",
+      "H-ACOG-CO742-POSTPARTUM-PAIN",
       "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
      ]
     }
@@ -386,7 +386,7 @@
    "kind": "professional-body"
   },
   {
-   "id": "H-ACOG-POSTPARTUM-PAIN",
+   "id": "H-ACOG-CO742-POSTPARTUM-PAIN",
    "title": "ACOG Committee Opinion No. 742: Postpartum Pain Management",
    "publisher": "American College of Obstetricians and Gynecologists (ACOG); published in Obstetrics and Gynecology (PubMed record)",
    "url": "https://pubmed.ncbi.nlm.nih.gov/29781876/",

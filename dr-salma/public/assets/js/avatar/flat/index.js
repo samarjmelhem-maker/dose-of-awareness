@@ -133,6 +133,7 @@ export function createFlat(container, opts = {}) {
   }
 
   // ------------------------------------------------------------ eyes
+  let pointTo = "up"; // where the answer she points at is: "down" = the card under her
   function showGaze() {
     // the drawing is turned over (see figure.js), so left and right are swapped inside it
     let x = -look2.x * 4.4 + drift.x;
@@ -148,10 +149,17 @@ export function createFlat(container, opts = {}) {
       x += 3.6;
       y += 3;
     }
+    // the answer card is below her: while her finger is raised her eyes and head go down to it
+    const toCard = gestureName === "point" && pointTo === "down";
+    if (toCard) y += 3.2;
     setVar("--s-gx", clamp(x, -5.4, 5.4).toFixed(2));
     setVar("--s-gy", clamp(y, -4, 3.2).toFixed(2));
     setVar("--s-lx", reduced ? 0 : (-look2.x).toFixed(2));
-    setVar("--s-ly", reduced ? 0 : look2.y.toFixed(2));
+    setVar("--s-ly", reduced ? 0 : clamp(look2.y + (toCard ? 0.7 : 0), -1, 1).toFixed(2));
+  }
+  function setPointTo(where) {
+    pointTo = where === "down" ? "down" : "up";
+    showGaze();
   }
   function lookAt(x, y) {
     look2.x = clamp(+x || 0, -1, 1);
@@ -395,6 +403,7 @@ export function createFlat(container, opts = {}) {
     setMouth,
     setEnergy,
     blink: blinkNow,
+    setPointTo,
     entrance,
     resize,
     pause,

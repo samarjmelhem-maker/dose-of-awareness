@@ -2,7 +2,7 @@
   "name": "dr-salma",
   "version": "1.0.0",
   "private": true,
-  "description": "Dr Salma: the 3D bilingual vaccine educator of A Dose of Awareness",
+  "description": "Dr Salma: the bilingual women's and children's health educator of A Dose of Awareness",
   "type": "module",
   "scripts": {
     "kb": "node tools/import-kb.mjs && node tools/build-health.mjs",
@@ -11,6 +11,7 @@
     "serve": "node tools/serve.mjs",
     "test": "node tools/test-kb.mjs && node tools/test-safety.mjs && node tools/test-retrieval.mjs && node tools/test-core.mjs && node --disable-warning=ExperimentalWarning tools/test-api.mjs",
     "test:ui": "node tools/test-ui.mjs",
+    "test:perf": "node tools/test-perf.mjs",
     "sync": "npx cap sync",
     "icons": "node tools/make-icons.mjs",
     "test:health": "node tools/test-health.mjs",

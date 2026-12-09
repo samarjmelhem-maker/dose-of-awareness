@@ -291,6 +291,7 @@ export async function createAvatar(container, options = {}) {
     if (forms["2d"]) return forms["2d"];
     const form = createFlat(layers["2d"], { look, reducedMotion: reduced, lang });
     form.pause();
+    form.setPointTo(pointTo);
     forms["2d"] = form;
     return form;
   }
@@ -608,23 +609,6 @@ export async function createAvatar(container, options = {}) {
     if (!alive || !GESTURES.includes(name)) return;
     lastGestureAt = clock();
     each((form) => form.gesture(name));
-    // while she points at what is under her, the drawn form glances there too
-    if (name === "point" && pointTo === "down" && forms["2d"] && !reduced) glance(0, -0.8, 1500);
-  }
-  // A look somewhere for a moment, then back to where she was looking.
-  let glanceTimer = 0;
-  function glance(x, y, ms) {
-    glanceTimer = cancel(glanceTimer);
-    const keep = { x: now.lookX, y: now.lookY };
-    now.lookX = x;
-    now.lookY = y;
-    each(aim);
-    glanceTimer = later(() => {
-      glanceTimer = 0;
-      now.lookX = keep.x;
-      now.lookY = keep.y;
-      each(aim);
-    }, ms);
   }
   // A face for a moment (a reaction), then the face the page asked for comes back.
   let flashed = "";
@@ -1255,7 +1239,7 @@ export async function createAvatar(container, options = {}) {
     // Where "point" points: "up" (a raised finger) or "down" (toward what is shown under her).
     setPointTo(where) {
       pointTo = where === "down" ? "down" : "up";
-      if (forms["3d"] && forms["3d"].setPointTo) forms["3d"].setPointTo(pointTo);
+      for (const name of ["3d", "2d"]) if (forms[name] && forms[name].setPointTo) forms[name].setPointTo(pointTo);
     },
     lookAt(x, y) {
       if (!alive) return;

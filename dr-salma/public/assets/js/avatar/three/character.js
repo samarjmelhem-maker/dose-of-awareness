@@ -108,6 +108,11 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
     soft: 0.26,
     fill: 0.3,
   });
+  // where hair lies right against the skin it is counted as a hair's breadth further away,
+  // so that it never flickers through the skin
+  hairMat.polygonOffset = true;
+  hairMat.polygonOffsetFactor = 1;
+  hairMat.polygonOffsetUnits = 4;
   const hair = new THREE.Mesh(hairGeo, hairMat);
   hair.frustumCulled = false;
   upper.add(hair);

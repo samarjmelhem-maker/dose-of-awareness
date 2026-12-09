@@ -6,8 +6,8 @@
   "ar": "الرضاعة الطبيعية: البداية والمشكلات الشائعة"
  },
  "summary": {
-  "en": "Health authorities advise breast milk alone for about the first six months, then breastfeeding alongside other foods for two years or beyond, as long as mother and child wish. The first weeks can be hard: sore nipples, very full breasts and worry about milk supply are common, and good positioning and skilled support help. A fever with a painful, red area of the breast needs a doctor's examination.",
-  "ar": "توصي الجهات الصحية بحليب الأم وحده في نحو الأشهر الستة الأولى، ثم بمواصلة الرضاعة مع أطعمة أخرى حتى عمر سنتين أو أكثر، ما دامت الأم وطفلها يرغبان في ذلك. الأسابيع الأولى قد تكون صعبة: ألم الحلمتين وامتلاء الثديين والقلق من قلة الحليب أمور شائعة، وتساعد فيها الوضعية الجيدة والمساندة من شخص مدرَّب. أما الحرارة مع منطقة مؤلمة حمراء في الثدي فتحتاج إلى فحص الطبيب."
+  "en": "Health authorities advise breast milk alone for about the first six months, then breastfeeding alongside other foods for two years or beyond, as long as mother and child wish. The first weeks can be hard: sore nipples, very full breasts and worry about milk supply are common, and good positioning and support help. A fever with a painful, red area of the breast needs a doctor's examination.",
+  "ar": "توصي الجهات الصحية بحليب الأم وحده في نحو الأشهر الستة الأولى، ثم بمواصلة الرضاعة مع أطعمة أخرى حتى عمر سنتين أو أكثر، ما دامت الأم وطفلها يرغبان في ذلك. الأسابيع الأولى قد تكون صعبة: ألم الحلمتين وامتلاء الثديين والقلق من قلة الحليب أمور شائعة، وتساعد فيها الوضعية الجيدة والمساندة. أما الحرارة مع منطقة مؤلمة حمراء في الثدي فتحتاج إلى فحص الطبيب."
  },
  "sections": [
   {
@@ -84,7 +84,7 @@
     },
     {
      "en": "A study funded through WHO followed 99,632 babies in Ghana, India and Tanzania (2016). Babies who began breastfeeding in the first hour of life were more likely to survive the first month than those who began later.",
-     "ar": "وتابعت دراسة مموَّلة عبر منظمة الصحة العالمية (2016) عدد 99,632 مولوداً في غانا والهند وتنزانيا. فكانت فرص النجاة في الشهر الأول أعلى عند المواليد الذين بدأوا الرضاعة في الساعة الأولى من العمر ممن بدأوا بعدها.",
+     "ar": "وتابعت دراسة مموَّلة عبر منظمة الصحة العالمية (2016) 99,632 مولوداً في غانا والهند وتنزانيا. فكانت فرص النجاة في الشهر الأول أعلى عند المواليد الذين بدأوا الرضاعة في الساعة الأولى من العمر ممن بدأوا بعدها.",
      "src": [
       "H-LANCETGH-EARLY-INITIATION"
      ]
@@ -210,15 +210,15 @@
    },
    "points": [
     {
-     "en": "Mastitis is inflammation of the breast. A 2024 review for family doctors in the United States says it affects about 10% of breastfeeding mothers there, usually in the first 3 months after birth.",
-     "ar": "التهاب الثدي (mastitis) حالة تصيب الثدي أثناء الرضاعة. تقول مراجعة موجّهة لأطباء الأسرة في الولايات المتحدة (2024) إنه يصيب نحو 10% من المرضعات هناك، وغالباً في الأشهر الثلاثة الأولى بعد الولادة.",
+     "en": "Mastitis is an inflammation of the breast that can occur during breastfeeding. A 2024 review for family doctors in the United States says it affects about 10% of breastfeeding mothers there, usually in the first 3 months after birth.",
+     "ar": "التهاب الثدي (mastitis) قد يحدث أثناء الرضاعة. تقول مراجعة موجّهة لأطباء الأسرة في الولايات المتحدة (2024) إنه يصيب نحو 10% من المرضعات هناك، وغالباً في الأشهر الثلاثة الأولى بعد الولادة.",
      "src": [
       "H-AFP-MASTITIS-REVIEW"
      ]
     },
     {
      "en": "Doctors describe fever, feeling unwell, a tender area in one breast and redness or darker skin over it. Only an examination can tell the cause, so these signs need a doctor's visit.",
-     "ar": "يصف الأطباء حرارة، وشعوراً بالتعب العام، ومنطقة مؤلمة عند اللمس في أحد الثديين، مع احمرار الجلد فوقها أو اغمقاق لونه. الفحص وحده يحدد السبب، لذلك تحتاج هذه العلامات إلى مراجعة الطبيب.",
+     "ar": "يصف الأطباء حرارة، وشعوراً بالتعب العام، ومنطقة مؤلمة عند اللمس في أحد الثديين، وقد يحمرّ الجلد فوقها أو يصير لونه أغمق. الفحص وحده يحدد السبب، لذلك تحتاج هذه العلامات إلى مراجعة الطبيب.",
      "src": [
       "H-AFP-MASTITIS-REVIEW",
       "H-AFP-MASTITIS-MANAGEMENT"
@@ -290,8 +290,8 @@
      ]
     },
     {
-     "en": "In Jordan's Population and Family Health Survey of 2017, 9.3% of breastfeeding mothers smoked cigarettes and 10.8% smoked waterpipe, up from 5.8% and 8.4% in 2012.",
-     "ar": "في مسح السكان والصحة الأسرية في الأردن لعام 2017، كانت 9.3% من المرضعات يدخنّ السجائر و10.8% يدخنّ الأرجيلة، بعد أن كانت النسبتان 5.8% و8.4% عام 2012.",
+     "en": "In Jordan's Population and Family Health Survey of 2017-18, 9.3% of breastfeeding mothers smoked cigarettes and 10.8% smoked waterpipe, up from 5.8% and 8.4% in 2012.",
+     "ar": "في مسح السكان والصحة الأسرية في الأردن 2017-2018، كانت 9.3% من المرضعات يدخنّ السجائر و10.8% يدخنّ الأرجيلة، بعد أن كانت النسبتان 5.8% و8.4% عام 2012.",
      "src": [
       "H-IBJ-JORDAN-SURVEYS-SMOKING"
      ]
@@ -314,7 +314,7 @@
    "points": [
     {
      "en": "An analysis of Jordan's national surveys of 2012 and 2017-18 covered 6726 breastfed children under 25 months. 46.6% of them had started breastfeeding within one hour of birth.",
-     "ar": "شمل تحليل للمسحين الوطنيين في الأردن لعامي 2012 و2017-2018 عدد 6726 طفلاً رضعوا من أمهاتهم وأعمارهم دون 25 شهراً. وكان 46.6% منهم قد بدأوا الرضاعة خلال الساعة الأولى بعد الولادة.",
+     "ar": "في تحليل للمسحين الوطنيين في الأردن لعامي 2012 و2017-2018، شملت العيّنة 6726 طفلاً رضعوا من أمهاتهم وأعمارهم دون 25 شهراً. وكان 46.6% منهم قد بدأوا الرضاعة خلال الساعة الأولى بعد الولادة.",
      "src": [
       "H-IBJ-JORDAN-SURVEYS-SMOKING"
      ]
@@ -335,14 +335,14 @@
     },
     {
      "en": "In that study, mothers with earlier breastfeeding experience were more likely to breastfeed exclusively. Paid work, caesarean birth and a baby's stay in hospital made it harder.",
-     "ar": "وفي هذه الدراسة كانت الأمهات صاحبات التجربة السابقة في الرضاعة أكثر التزاماً بالرضاعة الحصرية. أما عمل الأم، والولادة القيصرية، ودخول الطفل المستشفى فجعلتها أصعب.",
+     "ar": "وفي هذه الدراسة كانت الأمهات صاحبات التجربة السابقة في الرضاعة أكثر استمراراً في الرضاعة الحصرية. أما عمل الأم، والولادة القيصرية، ودخول الطفل المستشفى فجعلتها أصعب.",
      "src": [
       "H-IBJ-NORTH-JORDAN-BARRIERS"
      ]
     },
     {
-     "en": "Jordan is not alone. ACOG says only 25% of women in the United States breastfeed exclusively at 6 months. The 2016 Lancet analysis found only 37% of babies under 6 months in low- and middle-income countries were exclusively breastfed.",
-     "ar": "الأردن ليس استثناءً. تقول الكلية الأمريكية لأطباء النساء والتوليد إن 25% فقط من النساء في الولايات المتحدة يرضعن رضاعة حصرية عند عمر 6 أشهر. ووجد تحليل «ذا لانسيت» (2016) أن 37% فقط من الأطفال دون 6 أشهر في البلدان المنخفضة والمتوسطة الدخل يرضعون رضاعة حصرية.",
+     "en": "Jordan is not alone. ACOG says only 25% of women in the United States breastfeed exclusively at 6 months. The 2016 Lancet analysis found 37% of babies under 6 months in low- and middle-income countries were exclusively breastfed.",
+     "ar": "الأردن ليس استثناءً. تقول الكلية الأمريكية (ACOG) إن 25% فقط من النساء في الولايات المتحدة يرضعن رضاعة حصرية عند عمر 6 أشهر. ووجد تحليل «ذا لانسيت» (2016) أن النسبة 37% بين الأطفال دون 6 أشهر في البلدان المنخفضة والمتوسطة الدخل.",
      "src": [
       "H-ACOG-BREASTFEEDING-CHALLENGES",
       "H-LANCET-BREASTFEEDING-21ST-CENTURY"
@@ -795,7 +795,7 @@
    {
     "point": "9.3% of breastfeeding mothers smoked cigarettes and 10.8% smoked waterpipe",
     "verdict": "added",
-    "note": "International Breastfeeding Journal 2021, full text read in PubMed Central: 'According to the Jordan Population and Family Health Survey (JPFHS), the respective rates for cigarette smoking and water pipe use in breastfeeding mothers were 5.8 and 8.4% in 2012, increasing to 9.3 and 10.8% in 2017'. The survey report itself (dhsprogram.com) could not be opened. (https://doi.org/10.1186/s13006-021-00387-z)"
+    "note": "International Breastfeeding Journal 2021, full text read in PubMed Central: 'According to the Jordan Population and Family Health Survey (JPFHS), the respective rates for cigarette smoking and water pipe use in breastfeeding mothers were 5.8 and 8.4% in 2012, increasing to 9.3 and 10.8% in 2017'. The paper writes 'in 2017' for the 2017-18 survey. The survey report itself (dhsprogram.com) could not be opened. (https://doi.org/10.1186/s13006-021-00387-z)"
    },
    {
     "point": "mothers who smoked cigarettes were less likely to still be breastfeeding",

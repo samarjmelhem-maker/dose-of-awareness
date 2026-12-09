@@ -381,6 +381,38 @@ html[lang="en"] .talk[data-dock="docked"] .who__name { font-size: 1rem; }
   .composer { bottom: 0; max-width: 640px; width: 100%; padding-inline: 0; padding-bottom: var(--s4); }
 }
 
+/* ───────────────────────── Part 4: a living figure and a fast first screen ───────────────────────── */
+
+/* The stand-by figure shows only when the character part could not be loaded. */
+.stage:not(.no-avatar) .stage__ph { opacity: 0; }
+.stage__avatar { cursor: default; }
+
+/* Her place in the window. The drawing is a bust in a circle; the name plate covers its lower edge. A little room is
+   kept above her hair (also for the lean-in while she listens), and what is lost below sits behind the name plate. */
+.stage__avatar { top: 4%; bottom: 3%; transition: top .55s cubic-bezier(.3, .8, .3, 1), bottom .55s cubic-bezier(.3, .8, .3, 1); }
+.talk[data-dock="mid"] .stage__avatar { top: 5%; bottom: 0; }
+.talk[data-dock="docked"] .stage__avatar { top: 12px; bottom: -14px; }
+/* While the two forms cross-fade the page never adds a second, fully drawn figure of its own. */
+.stage__avatar .s-layer { will-change: opacity; }
+
+/* Question buttons that are still on their way: quiet outlines that keep the row's place. */
+.chip--wait { width: 58%; min-width: 150px; border-color: transparent; background: var(--mist); animation: chip-wait 1.3s ease-in-out infinite alternate; }
+.chip--wait:nth-child(2) { width: 74%; animation-delay: .2s; }
+.chip--wait:nth-child(3) { width: 46%; animation-delay: .4s; }
+@keyframes chip-wait { from { opacity: .45; } to { opacity: 1; } }
+
+/* A screen that waits for the knowledge on a slow connection. */
+.soon--wait { align-items: center; padding-block: var(--s6); }
+.soon--wait p { animation: chip-wait 1.3s ease-in-out infinite alternate; }
+
+/* Her small round window on the other screens: it shows for a reaction (a nod, a shake of the head, a celebration)
+   and leaves again. It cannot be pressed; what is under it stays reachable. */
+.peek { position: fixed; z-index: 45; inset-inline-end: 12px; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 12px); width: 116px; height: 128px; pointer-events: none; opacity: 0; transform: translateY(14px) scale(.9); transform-origin: 50% 100%; transition: opacity .22s ease, transform .26s cubic-bezier(.3, 1.2, .5, 1); filter: drop-shadow(0 8px 14px rgba(22, 38, 79, .28)); }
+.peek.is-on { opacity: 1; transform: none; }
+.peek .stage__avatar { position: absolute; inset: 0; top: 0; bottom: 0; }
+.peek .s-avatar-tap { display: none; }
+@media (min-width: 900px) { .peek { width: 150px; height: 165px; inset-inline-end: 28px; bottom: 28px; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; scroll-behavior: auto !important; }
 }

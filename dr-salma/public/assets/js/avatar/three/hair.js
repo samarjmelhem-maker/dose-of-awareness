@@ -85,9 +85,11 @@ async function buildCap(rest) {
       const groove = gauss(ux + 0.3 - 0.05 * (1 - uz), 0, 0.03, 1) * smooth(-0.45, 0.05, uz) * smooth(0.45, 0.74, uy);
       T -= 0.05 * groove;
       const inHair = smooth(0.0, 0.085, s);
-      const under = smooth(0.0, -0.07, s);
+      const under = smooth(0.0, -0.045, s);
       const len = Math.hypot(p[0], p[1], p[2]) || 1;
-      const k = 1 + (T * inHair) / len - 0.16 * under;
+      // below its edge the cap is drawn well inside the head: close under the skin of the jaw
+      // it would show through as dark specks
+      const k = 1 + (T * inHair) / len - 0.34 * under;
       const q = headToChest([p[0] * k, p[1] * k, p[2] * k]);
       pos[n * 3] = q[0];
       pos[n * 3 + 1] = q[1];

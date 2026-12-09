@@ -1,9 +1,11 @@
 // Takes pictures of Dr Salma from her bench page (public/avatar-lab.html), in both forms, for
-// looking at her face, coat, mouth shapes, gestures and the change between the forms.
+// looking at her face, coat, hands, mouth shapes, gestures, habits, the way she answers the
+// person in front of her, and the way she balances her 3D and 2D forms.
 //
 //   node tools/shot-avatar.mjs                 the main set
-//   node tools/shot-avatar.mjs --all           also every state, gesture and expression in both forms
-//   node tools/shot-avatar.mjs --only 3d,fade  only some groups: 3d, entrance, fade, 2d, pair, phone, fallback, poses
+//   node tools/shot-avatar.mjs --all           also every state, gesture, habit and expression in both forms
+//   node tools/shot-avatar.mjs --only 3d,fade  only some groups: 3d, entrance, fade, 2d, pair, alive, small, policy,
+//                                              phone, fallback, poses
 //
 // Pictures are saved in shots/avatar/ as final-*.png.
 
@@ -43,6 +45,8 @@ const want = (group) => (only ? only.has(group) : group !== "poses" || everythin
 const MOUTHS = ["rest", "mbp", "fv", "aa", "e", "ee", "oo", "uw", "l", "s"];
 // the moment of each gesture that is pictured, in seconds
 const GESTURES = { wave: 1.2, nod: 0.42, shake: 0.4, explain: 1.2, point: 1.1, heart: 1.3, count: 2.3, stop: 1.1, tilt: 0.9, celebrate: 1.1 };
+// her small habits while she waits, and the moment of each that is pictured
+const HABITS = { steth: 1.2, badge: 1.1, shift: 1.6, tuck: 1.2, smile: 1.3 };
 const EXPRESSIONS = ["neutral", "smile", "warm", "serious", "surprised"];
 const STATES = ["listening", "thinking", "speaking", "concerned"];
 const WEBGL = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"];
@@ -57,6 +61,8 @@ async function open(browser, viewport, query = "", scale = 2) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: scale });
   const page = await context.newPage();
   page.on("console", (m) => {
+    // two remarks of the drawing engine about this machine (3D is drawn here without a graphics chip) are not faults
+    if (/KHR_parallel_shader_compile|GPU stall due to ReadPixels/.test(m.text())) return;
     if (m.type() === "error" || m.type() === "warning") problems.push(m.type() + ": " + m.text());
   });
   page.on("pageerror", (e) => problems.push("page error: " + e.message));
@@ -86,10 +92,14 @@ async function open(browser, viewport, query = "", scale = 2) {
   return { context, page };
 }
 
-async function shoot(page, name, { face = false } = {}) {
+async function shoot(page, name, { face = false, part = null } = {}) {
   const file = path.join(out, `final-${name}.png`);
   const target = page.locator("#stages");
-  if (face) {
+  if (part) {
+    // a part of the first stage, as fractions of it: [left, top, width, height]
+    const stage = await page.locator(".lab-stage").first().boundingBox();
+    await page.screenshot({ path: file, clip: { x: stage.x + part[0] * stage.width, y: stage.y + part[1] * stage.height, width: part[2] * stage.width, height: part[3] * stage.height } });
+  } else if (face) {
     const stage = await page.locator(".lab-stage").first().boundingBox();
     const hb = await page.evaluate(() => window.__lab.avatars[0].headBox());
     const mx = hb.w * 0.3;
@@ -185,6 +195,31 @@ async function poses(page, tag) {
       await window.__lab.sleep(3300);
     });
   }
+  for (const h of Object.keys(HABITS)) {
+    await habit(page, h);
+    await shoot(page, `${tag}-habit-${h}`);
+    await after(page);
+  }
+}
+
+// One of her habits in every form on the page, at the moment that is pictured.
+async function habit(page, name) {
+  await page.evaluate(
+    async ([n, at]) => {
+      const lab = window.__lab;
+      lab.all((a) => a.habit(n));
+      lab.step(at);
+      await lab.sleep(Math.min(1300, at * 1000));
+    },
+    [name, HABITS[name]]
+  );
+}
+// Lets a gesture or a habit end.
+async function after(page, seconds = 3.4) {
+  await page.evaluate(async (s) => {
+    window.__lab.step(s);
+    await window.__lab.sleep(s * 1000 - 100);
+  }, seconds);
 }
 
 let browser = await chromium.launch({ args: WEBGL });
@@ -201,6 +236,19 @@ try {
         return url ? url.slice(0, 22) + "… (" + url.length + " characters)" : "none";
       });
       notes.push("3d snapshot: " + snap);
+      // close-ups: her resting hands and cuffs, and a smile that reaches her eyes
+      await shoot(page, "3d-hands", { part: [0.2, 0.7, 0.62, 0.3] });
+      await page.evaluate(() => {
+        window.__lab.all((a) => a.setExpression("smile"));
+        window.__lab.step(1.6);
+      });
+      await shoot(page, "3d-face-smile", { face: true });
+      await page.evaluate(() => {
+        window.__lab.all((a) => a.setExpression("neutral"));
+        window.__lab.step(1.6);
+      });
+      const build = await page.evaluate(() => window.__lab.three()[0].build);
+      notes.push("3d set-up in turns: " + JSON.stringify(build));
     }
     if (want("entrance")) {
       // her first appearance at two moments; the fade of the stage (normally set by the running
@@ -274,6 +322,15 @@ try {
       return url ? url.slice(0, 24) + "… (" + url.length + " characters)" : "none";
     });
     notes.push("2d snapshot: " + snap);
+    await page.evaluate(async () => {
+      window.__lab.all((a) => a.setExpression("smile"));
+      await window.__lab.sleep(600);
+    });
+    await shoot(page, "2d-face-smile", { face: true });
+    await page.evaluate(async () => {
+      window.__lab.all((a) => a.setExpression("neutral"));
+      await window.__lab.sleep(400);
+    });
     if (want("poses")) await poses(page, "2d");
     await context.close();
   }
@@ -330,6 +387,151 @@ try {
         await window.__lab.sleep(3300);
       });
     }
+    await context.close();
+  }
+
+  // ---- alive: both forms side by side while she listens, is tapped, follows the pointer,
+  // points at the answer card below her, and goes through her small habits
+  if (want("alive")) {
+    const { context, page } = await open(browser, { width: 884, height: 620 }, "?pair=1");
+    await page.evaluate(async () => {
+      const lab = window.__lab;
+      lab.all((a) => a.setState("listening"));
+      lab.step(1.6);
+      await lab.sleep(1200);
+    });
+    await shoot(page, "alive-listening");
+    await page.evaluate(async () => {
+      const lab = window.__lab;
+      lab.all((a) => a.acknowledge());
+      lab.step(0.42);
+      await lab.sleep(420);
+    });
+    await shoot(page, "alive-acknowledge");
+    await calm(page);
+    // the pointer, low and to the viewer's left of both stages: her eyes and head go there
+    const stage = await page.locator(".lab-stage").first().boundingBox();
+    await page.mouse.move(stage.x + stage.width * 0.5, stage.y + stage.height * 0.4);
+    await page.mouse.move(stage.x + 6, stage.y + stage.height * 0.78, { steps: 6 });
+    await page.evaluate(async () => {
+      window.__lab.step(1.4);
+      await window.__lab.sleep(500);
+    });
+    const followed = await page.evaluate(() => {
+      const p = window.__lab.three()[0].pose;
+      return { gazeX: +p.gazeX.toFixed(2), gazeY: +p.gazeY.toFixed(2), headTurn: +p.yaw.toFixed(2) };
+    });
+    notes.push("pointer follow (3D): " + JSON.stringify(followed));
+    await shoot(page, "alive-follow");
+    await page.mouse.move(2, 2);
+    await calm(page);
+    // two taps: never the same reaction twice running
+    const taps = [];
+    for (const n of [1, 2]) {
+      taps.push(
+        await page.evaluate(async () => {
+          const lab = window.__lab;
+          const names = lab.all((a) => a.react());
+          lab.step(0.9);
+          await lab.sleep(900);
+          return names.join("/");
+        })
+      );
+      await shoot(page, "alive-tap-" + n);
+      await after(page);
+    }
+    notes.push("reactions to two taps (3D/2D): " + taps.join(", then "));
+    await page.evaluate(async () => {
+      const lab = window.__lab;
+      lab.all((a) => {
+        a.setPointTo("down");
+        a.gesture("point");
+      });
+      lab.step(1.1);
+      await lab.sleep(1100);
+    });
+    await shoot(page, "alive-point-down");
+    await after(page);
+    await page.evaluate(() => window.__lab.all((a) => a.setPointTo("up")));
+    for (const h of Object.keys(HABITS)) {
+      await habit(page, h);
+      await shoot(page, "alive-habit-" + h);
+      await after(page);
+    }
+    await context.close();
+  }
+
+  // ---- the drawn form on small stages (200, 160 and 120 px): her hands must still read
+  if (want("small")) {
+    for (const size of [200, 160, 120]) {
+      const { context, page } = await open(browser, { width: 420, height: 420 }, `?mode=2d&size=s${size}`);
+      await shoot(page, `small-2d-${size}-rest`, { part: [0, 0, 1, 1] });
+      for (const g of ["wave", "count", "point", "heart", "stop"]) {
+        await page.evaluate(
+          async ([n, at]) => {
+            window.__lab.all((a) => a.gesture(n));
+            await window.__lab.sleep(at * 1000);
+          },
+          [g, GESTURES[g]]
+        );
+        await shoot(page, `small-2d-${size}-${g}`, { part: [0, 0, 1, 1] });
+        await page.evaluate(() => window.__lab.sleep(3300));
+      }
+      await context.close();
+    }
+    const { context, page } = await open(browser, { width: 420, height: 420 }, "?mode=3d&size=s200");
+    await shoot(page, "small-3d-200-rest", { part: [0, 0, 1, 1] });
+    await context.close();
+  }
+
+  // ---- her own balance: the drawn form at once, her entrance in 3D, back to the drawn form,
+  // and a short return to 3D for a moment of celebration (in real time)
+  if (want("policy")) {
+    const context = await browser.newContext({ viewport: { width: 664, height: 900 }, deviceScaleFactor: 2 });
+    const page = await context.newPage();
+    page.on("pageerror", (e) => problems.push("page error: " + e.message));
+    await page.goto(server.url + "avatar-lab.html?policy=3d-2d&back=20000");
+    await page.waitForFunction(() => window.__lab && (window.__lab.ready || window.__lab.error), null, { timeout: 90000 });
+    await page.addStyleTag({ content: ".s-fig .s-lid { display: none !important; } .s-fig .s-lash { display: block !important; }" });
+    const first = await page.evaluate(() => ({ mode: window.__lab.avatars[0].mode, capable: window.__lab.avatars[0].capable }));
+    // A picture of the running 3D form: her drawing rests for the length of the picture, so that the
+    // picture is taken at once (on a machine that draws 3D slowly it would otherwise come seconds late).
+    const shoot3d = async (name) => {
+      await page.evaluate(() => window.__lab.avatars[0].form("3d").pause());
+      await shoot(page, name);
+      await page.evaluate(() => {
+        const a = window.__lab.avatars[0];
+        if (a.mode === "3d") a.form("3d").resume();
+      });
+    };
+    await shoot(page, "policy-1-start-2d");
+    await page.evaluate(() => {
+      window.__lab.entering = window.__lab.avatars[0].entrance();
+    });
+    await page.waitForFunction(() => window.__lab.avatars[0].mode === "3d", null, { timeout: 60000 });
+    await page.waitForTimeout(900);
+    await shoot3d("policy-2-entrance-3d");
+    await page.evaluate(() => window.__lab.entering);
+    await page.waitForTimeout(400);
+    await shoot3d("policy-3-greeted-3d");
+    const settled = await page.evaluate(async () => {
+      const a = window.__lab.avatars[0];
+      const got = await a.settle();
+      await new Promise((r) => setTimeout(r, 300));
+      return { mode: got, rendererReleased: a.form("3d").released, rendererPaused: a.form("3d").isPaused };
+    });
+    await shoot(page, "policy-4-settled-2d");
+    const moment = await page.evaluate(async () => {
+      const got = await window.__lab.avatars[0].moment("celebrate");
+      await new Promise((r) => setTimeout(r, 1100));
+      return got;
+    });
+    await shoot3d("policy-5-moment-3d");
+    await page.waitForFunction(() => window.__lab.avatars[0].mode === "2d", null, { timeout: 20000 });
+    await page.waitForTimeout(300);
+    await shoot(page, "policy-6-back-2d");
+    const events = await page.evaluate(() => window.__lab.events.filter((e) => e.kind === "mode").map((e) => e.mode + " (" + e.by + ")"));
+    notes.push("policy 3D first, then 2D: start " + JSON.stringify(first) + ", after settle " + JSON.stringify(settled) + ", moment " + JSON.stringify(moment) + ", changes of form: " + events.join(", "));
     await context.close();
   }
 

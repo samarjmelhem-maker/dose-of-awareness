@@ -9,7 +9,10 @@
 // What it costs: nothing. Everything runs on the device; no page access and no network.
 //
 // Use:
-//   const index = createIndex(kb, health);
+//   const index = createIndex(kb, health);                 // all at once (about a quarter of a second on a laptop)
+//   const index = await createIndexAsync(kb, health);      // the same index, built in short slices in the background
+//   const build = createIndexSteps(kb, health);            // build.index exists at once; build.step(ms) does a slice
+//   A search over an index that is still being built finishes it first, so results never differ.
 //   best(index, "هل مطعوم الإنفلونزا يسبّب الإنفلونزا؟", { lang: "ar" })
 //     -> { type: "card", card, score, coverage, confident } or null
 
@@ -141,7 +144,32 @@ function analyse(index, text, lang, { repair = false } = {}) {
 }
 
 export function terms(index, text, lang) {
+  ready(index);
   return analyse(index, text, lang, { repair: true });
+}
+
+// The ideas named in a sentence: [{ id, role }] with role "topic" | "person" | "weak" | "generic".
+export function concepts(index, text, lang) {
+  const out = [];
+  for (const t of new Set(terms(index, text, lang || detectLang(text)))) {
+    if (!t.startsWith(CONCEPT_PREFIX)) continue;
+    const id = t.slice(CONCEPT_PREFIX.length);
+    out.push({ id, role: index.roleOf.get(id) || "topic" });
+  }
+  return out;
+}
+
+// The words of a sentence that carry its subject: named ideas of the role "topic" and ordinary words the knowledge
+// base knows. Generic words (vaccine, take), people (baby, child) and weak words (safe, age) are left out.
+export function subjectTerms(index, text, lang) {
+  const language = lang || detectLang(text);
+  const out = [];
+  for (const t of new Set(terms(index, text, language))) {
+    if (weightOf(index, t) < 1) continue;
+    if (!t.startsWith(CONCEPT_PREFIX) && !index.idf[language].has(t)) continue;
+    out.push(t);
+  }
+  return out;
 }
 
 function weightOf(index, term) {
@@ -182,8 +210,8 @@ function collectVocabulary(index, text, lang) {
   for (const w of rawTokens(text, lang)) index.vocabulary.add(w);
 }
 
-export function createIndex(kb, health) {
-  const index = {
+function emptyIndex(kb, health) {
+  return {
     kb,
     health: health && Array.isArray(health.topics) ? health : { groups: [], topics: [], sources: {} },
     conceptOf: new Map(),
@@ -199,7 +227,13 @@ export function createIndex(kb, health) {
     topicById: new Map(),
     passages: [],
     passageIdf: new Map(),
+    passageMaxIdf: 1,
   };
+}
+
+// The build, as steps: every `yield` is a place where the work may pause and the page may breathe.
+function* build(index) {
+  const kb = index.kb;
 
   // Ideas: every way of saying a thing points at one id. Longer names win over shorter ones.
   for (const concept of kb.concepts || []) {
@@ -215,6 +249,7 @@ export function createIndex(kb, health) {
     }
   }
   index.roleOf.set("travel", index.roleOf.get("travel") || "topic");
+  yield;
 
   // The words the knowledge base itself uses (for repairing near-misspellings).
   for (const card of kb.cards || []) {
@@ -224,6 +259,7 @@ export function createIndex(kb, health) {
       for (const k of (card.keywords && card.keywords[lang]) || []) collectVocabulary(index, k, lang);
     }
     collectVocabulary(index, card.title, detectLang(card.title, "en"));
+    yield;
   }
   for (const topic of index.health.topics) {
     for (const lang of ["en", "ar"]) {
@@ -233,6 +269,7 @@ export function createIndex(kb, health) {
       for (const s of topic.sections || []) {
         collectVocabulary(index, s.title && s.title[lang], lang);
         for (const p of s.points || []) collectVocabulary(index, p[lang], lang);
+        yield;
       }
     }
   }
@@ -241,6 +278,7 @@ export function createIndex(kb, health) {
     if (!index.byFirst.has(w[0])) index.byFirst.set(w[0], []);
     index.byFirst.get(w[0]).push(w);
   }
+  yield;
 
   // One entry per reviewed answer and language.
   for (const card of kb.cards || []) {
@@ -253,6 +291,7 @@ export function createIndex(kb, health) {
       addField(doc, analyse(index, card[lang], lang), FIELD.text);
       index.docs[lang].push(doc);
       if (card.chip && card.chip[lang]) index.buttons.set(exactKey(card.chip[lang]), card.id);
+      yield;
     }
   }
 
@@ -270,6 +309,7 @@ export function createIndex(kb, health) {
         addField(doc, head, FIELD.summary);
         addField(doc, body, FIELD.text);
         doc.sections.push({ section, head: new Set(head), body: new Set(body) });
+        yield;
       }
       index.docs[lang].push(doc);
     }
@@ -309,6 +349,7 @@ export function createIndex(kb, health) {
         for (const t of item.terms) pdf.set(t, (pdf.get(t) || 0) + 1);
         index.passages.push(item);
       }
+      yield;
     }
   }
   // The draft Arabic of the childhood tables is searchable too, so an Arabic question finds it.
@@ -326,8 +367,78 @@ export function createIndex(kb, health) {
   const total = index.passages.length || 1;
   for (const [t, count] of pdf) index.passageIdf.set(t, Math.log(1 + total / count));
   index.passageMaxIdf = Math.log(1 + total);
+}
+
+const PENDING = Symbol("build");
+const now = () => (typeof performance !== "undefined" && performance.now ? performance.now() : Date.now());
+
+// Finishes an index that is still being built. Every search calls this first.
+function ready(index) {
+  const run = index && index[PENDING];
+  if (!run) return index;
+  while (!run.next().done);
+  index[PENDING] = null;
   return index;
 }
+
+// The index, built in one go.
+export function createIndex(kb, health) {
+  const index = emptyIndex(kb, health);
+  for (const _ of build(index)); // eslint-disable-line no-unused-vars
+  return index;
+}
+
+// The same index, built a slice at a time: { index, step(ms) -> true when finished, finish(), done() }.
+// The index object exists from the start, so it can be handed to whoever will search it later.
+export function createIndexSteps(kb, health) {
+  const index = emptyIndex(kb, health);
+  index[PENDING] = build(index);
+  return {
+    index,
+    done: () => !index[PENDING],
+    // works for about `ms` milliseconds, then returns
+    step(ms = 6) {
+      const run = index[PENDING];
+      if (!run) return true;
+      const until = now() + ms;
+      do {
+        if (run.next().done) {
+          index[PENDING] = null;
+          return true;
+        }
+      } while (now() < until);
+      return false;
+    },
+    finish: () => ready(index)
+  };
+}
+
+// The same index, built in the background in slices of about `slice` milliseconds, with a pause between them
+// (idle time where the browser offers it). Resolves with the finished index.
+export function createIndexAsync(kb, health, { slice = 6, pause } = {}) {
+  const steps = createIndexSteps(kb, health);
+  const rest =
+    typeof pause === "function"
+      ? pause
+      : (fn) => {
+          if (typeof requestIdleCallback === "function") requestIdleCallback(() => fn(), { timeout: 120 });
+          else setTimeout(fn, 0);
+        };
+  return new Promise((done) => {
+    const go = () => {
+      let finished = false;
+      try {
+        finished = steps.step(slice);
+      } catch {
+        finished = true;
+      }
+      if (finished) done(steps.index);
+      else rest(go);
+    };
+    rest(go);
+  });
+}
+
 
 function scoreDoc(index, doc, query, lang) {
   const idf = index.idf[lang];
@@ -390,6 +501,7 @@ function readQuery(index, text, lang) {
 // The answers that fit a question, best first.
 // Each result: { type: "card" | "topic", card?, topic?, section?, score, coverage, hits }.
 export function search(index, text, { lang, limit = 5, module } = {}) {
+  ready(index);
   const language = lang || detectLang(text);
   const query = readQuery(index, text, language);
   const button = index.buttons.get(exactKey(text));
@@ -440,6 +552,41 @@ export function best(index, text, { lang, module } = {}) {
     out.section = top.section;
   }
   return out;
+}
+
+// Two answers that fit a question almost equally well: { first, second } (search results), or null when one
+// answer is clearly ahead or neither fits. The conversation then asks which of the two is meant.
+export function closest(index, text, { lang } = {}) {
+  const results = search(index, text, { lang, limit: 3 });
+  const [first, second] = results;
+  if (!first || !second || first.score >= EXACT_BUTTON) return null;
+  const fits = (r) => r.strong >= 1 && r.coverage >= CONFIDENT_COVERAGE;
+  if (!fits(first) || !fits(second)) return null;
+  if (first.score >= second.score * CONFIDENT_LEAD) return null;
+  const same = (a, b) => (a.card && b.card && a.card.id === b.card.id) || (a.topic && b.topic && a.topic.id === b.topic.id);
+  return same(first, second) ? null : { first, second };
+}
+
+// The childhood visits around an age in months, read from the visit ids of the schedule (birth, m2 … m18, school):
+// { at, last, next }. `at` is the visit given at that age; otherwise `last` is the latest visit already due and
+// `next` the one that follows. School years start at six years.
+const SCHOOL_MONTHS = 72;
+export function visitsForAge(kb, months) {
+  const list = [];
+  for (const v of (kb && kb.schedule && kb.schedule.visits) || []) {
+    const m = /^m(\d+)$/.exec(v.id);
+    const age = v.id === "birth" ? 0 : v.id === "school" ? SCHOOL_MONTHS : m ? Number(m[1]) : null;
+    if (age != null) list.push({ visit: v, age });
+  }
+  list.sort((a, b) => a.age - b.age);
+  if (!list.length || !(months >= 0)) return { at: null, last: null, next: null };
+  const school = list.find((x) => x.visit.id === "school");
+  if (school && months >= SCHOOL_MONTHS - 6) return { at: school.visit, last: null, next: null };
+  const exact = list.find((x) => x.visit.id !== "school" && Math.abs(x.age - months) <= (x.age === 0 ? 0.3 : 0.26));
+  const next = list.find((x) => x.age > months + 0.26) || null;
+  if (exact) return { at: exact.visit, last: null, next: next ? next.visit : null };
+  const before = list.filter((x) => x.age < months);
+  return { at: null, last: before.length ? before[before.length - 1].visit : null, next: next ? next.visit : null };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -572,6 +719,7 @@ export function clarify(text, lang) {
 
 // The paragraphs and table rows that best support an answer to this question.
 export function passages(index, text, { lang, limit = 6 } = {}) {
+  ready(index);
   const language = lang || detectLang(text);
   const query = new Set(analyse(index, text, language, { repair: true }));
   if (!query.size) return [];

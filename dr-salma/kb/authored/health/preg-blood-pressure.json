@@ -1,0 +1,890 @@
+{
+  "id": "preg-blood-pressure",
+  "group": "pregnancy",
+  "title": {
+    "en": "High blood pressure and pre-eclampsia in pregnancy",
+    "ar": "ارتفاع ضغط الدم في الحمل وتسمّم الحمل"
+  },
+  "summary": {
+    "en": "Pre-eclampsia is a pregnancy condition with high blood pressure that rarely starts before the 20th week and can also appear after the birth. It is found by checking blood pressure and urine at antenatal visits, and low-dose aspirin or calcium to prevent it are taken only on a doctor's advice. A headache that will not go away, changes in vision, severe belly pain or extreme swelling of the hands or face need emergency care now.",
+    "ar": "تسمّم الحمل (Pre-eclampsia) حالة تصيب الحامل ويرتفع معها ضغط الدم، وقلّما تبدأ قبل الأسبوع 20، وقد تظهر بعد الولادة أيضًا. تُكتشف بقياس الضغط وفحص البول في زيارات متابعة الحمل، أما الأسبرين بجرعة منخفضة أو الكالسيوم للوقاية منها فلا يؤخذان إلا بنصيحة الطبيب. والصداع الذي لا يزول، وتغيّر النظر، وألم البطن الشديد، والتورّم الشديد في اليدين أو الوجه علامات تحتاج رعاية طارئة الآن."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "What is pre-eclampsia?",
+        "ar": "ما هو تسمّم الحمل؟"
+      },
+      "points": [
+        {
+          "en": "Pre-eclampsia is a pregnancy condition with high blood pressure. In the United Kingdom, the National Health Service (NHS) says it rarely starts before the 20th week of pregnancy.",
+          "ar": "تسمّم الحمل (Pre-eclampsia) حالة تصيب الحامل ويرتفع معها ضغط الدم. في المملكة المتحدة، تقول هيئة الخدمات الصحية الوطنية (NHS) إنه قلّما يبدأ قبل الأسبوع 20 من الحمل.",
+          "src": [
+            "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "The NHS says a rise in blood pressure, or protein in the urine, may be a sign of pre-eclampsia. Protein in the urine is found only by a urine test.",
+          "ar": "تقول NHS إن ارتفاع ضغط الدم، أو ظهور البروتين في البول (الزلال)، قد يكون علامة على تسمّم الحمل. والبروتين في البول لا يُكشف إلا بتحليل البول.",
+          "src": [
+            "H-NHS-ANTENATAL-APPOINTMENTS"
+          ]
+        },
+        {
+          "en": "A 2026 article in the Bulletin of the World Health Organization says high blood pressure conditions of pregnancy, including pre-eclampsia, are estimated to affect up to 10% of pregnancies and are among the leading causes of maternal deaths worldwide.",
+          "ar": "يذكر مقال نُشر عام 2026 في نشرة منظمة الصحة العالمية أن حالات ارتفاع ضغط الدم في الحمل، ومنها تسمّم الحمل، تصيب بحسب التقديرات ما يصل إلى 10% من حالات الحمل، وأنها من أهمّ أسباب وفيات الأمهات في العالم.",
+          "src": [
+            "H-BULLWHO-HYPERTENSIVE-DISORDERS"
+          ]
+        },
+        {
+          "en": "In the United States, the American College of Obstetricians and Gynecologists (ACOG) wrote in 2020 that pre-eclampsia is estimated to complicate 2 to 8% of pregnancies globally. A US task force gave about 4% for that country in 2021.",
+          "ar": "في الولايات المتحدة، كتبت الكلية الأمريكية لأطباء النساء والتوليد (ACOG) عام 2020 أن تسمّم الحمل يصيب بحسب التقديرات 2 إلى 8% من حالات الحمل في العالم. وذكرت فرقة عمل أمريكية عام 2021 أنه يصيب نحو 4% من حالات الحمل هناك.",
+          "src": [
+            "H-ACOG-PB222-PREECLAMPSIA",
+            "H-USPSTF-ASPIRIN-PREECLAMPSIA"
+          ]
+        },
+        {
+          "en": "A 2024 review of studies from the Middle East published between 2003 and 2023 found pre-eclampsia in 0.17 to 5% of pregnancies. It included one study from Jordan and said research in the region is scarce.",
+          "ar": "راجعت دراسة نُشرت عام 2024 أبحاثًا من الشرق الأوسط صدرت بين 2003 و2023، فوجدت تسمّم الحمل في 0.17 إلى 5% من حالات الحمل. وكان بينها بحث واحد من الأردن، وقالت إن الأبحاث في المنطقة قليلة.",
+          "src": [
+            "H-FPH-MIDDLE-EAST-PREECLAMPSIA"
+          ]
+        },
+        {
+          "en": "In Jordan, a national hospital study of 21,928 women who gave birth, published in 2018, found pre-eclampsia in 1.3% of them.",
+          "ar": "وفي الأردن، وجدت دراسة وطنية في المستشفيات نُشرت عام 2018، وشملت 21,928 امرأة ولدن فيها، أن تسمّم الحمل أصاب 1.3% منهن.",
+          "src": [
+            "H-JMFNM-JORDAN-PREECLAMPSIA"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "Who has a higher chance of pre-eclampsia?",
+        "ar": "من هنّ الأكثر عرضة لتسمّم الحمل؟"
+      },
+      "points": [
+        {
+          "en": "A World Health Organization (WHO) recommendation from 2021 lists high risk factors. They include diabetes, high blood pressure before or during pregnancy, kidney disease, an autoimmune disease (the body's defences attacking its own tissues), and pre-eclampsia in an earlier pregnancy.",
+          "ar": "تذكر توصية لمنظمة الصحة العالمية صدرت عام 2021 عوامل تجعل الاحتمال عاليًا. منها السكري، وارتفاع ضغط الدم قبل الحمل أو خلاله، وأمراض الكلى، وأمراض المناعة الذاتية (حين يهاجم جهاز المناعة أنسجة الجسم نفسه)، وتسمّم الحمل في حمل سابق.",
+          "src": [
+            "H-BULLWHO-HYPERTENSIVE-DISORDERS"
+          ]
+        },
+        {
+          "en": "The same WHO list names moderate risk factors. They are a first birth, pre-eclampsia in the family, age over 40 years, and expecting twins or more.",
+          "ar": "وتذكر القائمة نفسها عوامل تجعل الاحتمال متوسطًا، وهي الولادة الأولى، ووجود تسمّم الحمل في العائلة، والعمر فوق 40 سنة، والحمل بتوأم أو أكثر.",
+          "src": [
+            "H-BULLWHO-HYPERTENSIVE-DISORDERS"
+          ]
+        },
+        {
+          "en": "Lists differ a little between authorities. In the United States, ACOG counts twins or more among the high risk factors, and age of 35 or older and obesity (a body mass index above 30) among the moderate ones.",
+          "ar": "تختلف القوائم قليلًا بين جهة وأخرى. ففي الولايات المتحدة، تضع ACOG الحمل بتوأم أو أكثر بين العوامل العالية، وتضع العمر 35 سنة أو أكثر والسمنة (مؤشر كتلة الجسم فوق 30) بين العوامل المتوسطة.",
+          "src": [
+            "H-ACOG-CO743-LOW-DOSE-ASPIRIN"
+          ]
+        },
+        {
+          "en": "A WHO survey analysis from 24 low- and middle-income countries, published in 2014, found that long-term high blood pressure, obesity and severe anaemia (very low haemoglobin in the blood) were the strongest risk factors.",
+          "ar": "وحلّلت دراسة نُشرت عام 2014 بيانات مسح لمنظمة الصحة العالمية في 24 بلدًا من البلدان المنخفضة والمتوسطة الدخل، فوجدت أن أقوى العوامل هي ارتفاع ضغط الدم المزمن، والسمنة، وفقر الدم الشديد (انخفاض كبير في هيموغلوبين الدم).",
+          "src": [
+            "H-PLOSONE-WHO-PREECLAMPSIA-RISK"
+          ]
+        },
+        {
+          "en": "The Jordanian study published in 2018 found pre-eclampsia more often in women with obesity or high blood pressure. It was 2.3 times more likely in a first pregnancy than in later ones.",
+          "ar": "ووجدت الدراسة الأردنية المنشورة عام 2018 أن تسمّم الحمل أكثر حدوثًا عند من لديها سمنة أو ارتفاع في ضغط الدم. وكان احتماله في الحمل الأول يعادل 2.3 مرة احتماله في الحمل الثاني وما بعده.",
+          "src": [
+            "H-JMFNM-JORDAN-PREECLAMPSIA"
+          ]
+        },
+        {
+          "en": "A risk factor is not a diagnosis. The WHO recommendation asks health workers to look for these factors during antenatal care, so the first visit is a good time to mention any of them to the doctor or midwife.",
+          "ar": "وجود عامل من هذه العوامل ليس تشخيصًا. توصية منظمة الصحة العالمية تطلب من العاملين الصحيين أن يبحثوا عنها في أثناء متابعة الحمل، ولذلك فالزيارة الأولى وقت مناسب لذكر أي منها للطبيب أو القابلة.",
+          "src": [
+            "H-BULLWHO-HYPERTENSIVE-DISORDERS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "What signs do doctors describe?",
+        "ar": "ما العلامات التي يصفها الأطباء؟"
+      },
+      "points": [
+        {
+          "en": "Doctors describe several possible signs. In the United Kingdom, the NHS lists severe headaches, vision problems, pain just below the ribs, vomiting, and sudden swelling of the feet, ankles, face and hands.",
+          "ar": "يصف الأطباء عدّة علامات محتملة. في المملكة المتحدة، تذكر NHS الصداع الشديد، ومشكلات النظر، وألمًا تحت الأضلاع مباشرة، والقيء، وتورّمًا مفاجئًا في القدمين والكاحلين والوجه واليدين.",
+          "src": [
+            "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "In the United States, the Centers for Disease Control and Prevention (CDC) describes a headache that will not go away or gets worse over time, stays after medicine and fluids, or starts suddenly with severe pain.",
+          "ar": "في الولايات المتحدة، تصف مراكز السيطرة على الأمراض والوقاية منها (CDC) صداعًا لا يزول أو يشتدّ مع الوقت، أو يبقى بعد الدواء وشرب السوائل، أو يبدأ فجأة بألم شديد.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
+        },
+        {
+          "en": "The CDC describes changes in vision as flashes of light or bright spots, blind spots, blurry vision, seeing double, or not being able to see at all for a short time.",
+          "ar": "وتصف مراكز CDC تغيّر النظر بأنه رؤية ومضات ضوء أو بقع لامعة، أو بقع لا ترين فيها، أو تشوّش الرؤية، أو رؤية الأشياء مزدوجة، أو فقدان الرؤية تمامًا لوقت قصير.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
+        },
+        {
+          "en": "Slight swelling is usual in pregnancy. The CDC describes extreme swelling of the hands or face as swelling that makes it hard to bend your fingers, wear rings or open your eyes fully.",
+          "ar": "التورّم الخفيف معتاد في الحمل. أما التورّم الشديد في اليدين أو الوجه فتصفه مراكز CDC بأنه تورّم يصعب معه ثني الأصابع أو لبس الخواتم أو فتح العينين تمامًا.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
+        },
+        {
+          "en": "These signs do not tell the cause. The CDC says they could point to a serious complication that needs medical attention straight away. Only an examination or a test can tell what it is.",
+          "ar": "هذه العلامات لا تخبرك بالسبب. تقول مراكز CDC إنها قد تدلّ على مضاعفات خطيرة تحتاج رعاية طبية فورًا. والفحص أو التحليل وحده يحدّد السبب.",
+          "src": [
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "Why are blood pressure and urine checked at visits?",
+        "ar": "لماذا يُقاس الضغط ويُفحص البول في الزيارات؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS says blood pressure is measured and the urine is tested for protein at antenatal appointments. These two checks help to find pre-eclampsia.",
+          "ar": "في المملكة المتحدة، تقول NHS إن ضغط الدم يُقاس وإن البول يُفحص بحثًا عن البروتين في زيارات متابعة الحمل. وهذان الفحصان يساعدان على اكتشاف تسمّم الحمل.",
+          "src": [
+            "H-NHS-ANTENATAL-APPOINTMENTS"
+          ]
+        },
+        {
+          "en": "WHO antenatal care guidance from 2016, as reported in the 2026 Bulletin article, describes checking blood pressure and protein in the urine at every antenatal contact as an essential part of good care.",
+          "ar": "وبحسب ما ينقله مقال النشرة المنشور عام 2026، تعدّ إرشادات منظمة الصحة العالمية لمتابعة الحمل الصادرة عام 2016 قياسَ ضغط الدم وفحص البروتين في البول في كل زيارة جزءًا أساسيًا من الرعاية الجيدة.",
+          "src": [
+            "H-BULLWHO-HYPERTENSIVE-DISORDERS"
+          ]
+        },
+        {
+          "en": "In the United States, the US Preventive Services Task Force recommended in 2023 that blood pressure be measured throughout pregnancy to look for high blood pressure conditions of pregnancy.",
+          "ar": "وفي الولايات المتحدة، أوصت فرقة العمل الأمريكية للخدمات الوقائية (USPSTF) عام 2023 بقياس ضغط الدم طوال الحمل للكشف عن حالات ارتفاع ضغط الدم المرتبطة به.",
+          "src": [
+            "H-USPSTF-HYPERTENSION-PREGNANCY-SCREENING"
+          ]
+        },
+        {
+          "en": "In Jordan's 2023 Population and Family Health Survey, among women who had antenatal care for their most recent birth, 98% had their blood pressure measured and 95% gave a urine sample.",
+          "ar": "في مسح السكان والصحة الأسرية في الأردن لعام 2023، قيس ضغط الدم لـ98% من النساء اللواتي تابعن حملهنّ الأخير، وأُخذت عيّنة بول من 95% منهن.",
+          "src": [
+            "H-DOS-JPFHS-2023-SUMMARY"
+          ]
+        },
+        {
+          "en": "In the WHO survey analysis published in 2014, having no antenatal care was linked with a higher chance of pre-eclampsia or eclampsia. Eclampsia means fits that can happen with pre-eclampsia.",
+          "ar": "وفي تحليل مسح منظمة الصحة العالمية المنشور عام 2014، ارتبط غياب متابعة الحمل باحتمال أعلى لتسمّم الحمل أو الارتعاج (Eclampsia). والارتعاج تشنّجات قد تحدث مع تسمّم الحمل.",
+          "src": [
+            "H-PLOSONE-WHO-PREECLAMPSIA-RISK"
+          ]
+        },
+        {
+          "en": "When pre-eclampsia is found, the Bulletin article describes care as treating the high blood pressure, a birth plan with timely referral, and considering induction of labour, which means starting labour with medical help. The doctor decides what suits each woman.",
+          "ar": "إذا اكتُشف تسمّم الحمل، يصف مقال النشرة الرعاية بأنها علاج ارتفاع الضغط، وخطة للولادة تضمن التحويل في الوقت المناسب، والنظر في تحريض الولادة، أي بدء المخاض بمساعدة طبية. والطبيب يقرّر ما يناسب كل امرأة.",
+          "src": [
+            "H-BULLWHO-HYPERTENSIVE-DISORDERS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "What about aspirin, calcium and blood pressure medicines?",
+        "ar": "ماذا عن الأسبرين والكالسيوم وأدوية الضغط؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS says low-dose aspirin is taken in pregnancy only when a doctor or midwife advises it, for example to help prevent pre-eclampsia.",
+          "ar": "في المملكة المتحدة، تقول NHS إن الأسبرين بجرعة منخفضة لا يؤخذ في الحمل إلا إذا نصح به الطبيب أو القابلة، مثلًا للمساعدة على الوقاية من تسمّم الحمل.",
+          "src": [
+            "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY"
+          ]
+        },
+        {
+          "en": "In the United States, ACOG recommends low-dose aspirin for women at high risk of pre-eclampsia, started by the doctor between 12 and 28 weeks. The US Preventive Services Task Force recommends it after 12 weeks for women at high risk.",
+          "ar": "في الولايات المتحدة، توصي ACOG بالأسبرين بجرعة منخفضة لمن يكون احتمال إصابتها بتسمّم الحمل عاليًا، ويبدأ به الطبيب بين الأسبوعين 12 و28. وتوصي به فرقة العمل الأمريكية للخدمات الوقائية بعد الأسبوع 12 لمن يكون احتمالها عاليًا.",
+          "src": [
+            "H-ACOG-CO743-LOW-DOSE-ASPIRIN",
+            "H-ACOG-LOW-DOSE-ASPIRIN",
+            "H-USPSTF-ASPIRIN-PREECLAMPSIA"
+          ]
+        },
+        {
+          "en": "WHO issued a recommendation on low-dose aspirin to prevent pre-eclampsia in 2021. It asks health workers to look for risk factors during antenatal care and to identify the women for whom aspirin is suitable.",
+          "ar": "وأصدرت منظمة الصحة العالمية عام 2021 توصية عن الأسبرين بجرعة منخفضة للوقاية من تسمّم الحمل. وهي تطلب من العاملين الصحيين البحث عن عوامل الخطر في متابعة الحمل، وتحديد النساء اللواتي يناسبهن الأسبرين.",
+          "src": [
+            "H-BULLWHO-HYPERTENSIVE-DISORDERS"
+          ]
+        },
+        {
+          "en": "WHO recommends daily calcium supplements in pregnancy only where people get little calcium from food, to lower the risk of pre-eclampsia. The doctor confirms whether this applies to a woman and advises the amount.",
+          "ar": "لا توصي منظمة الصحة العالمية بمكمّل الكالسيوم يوميًا في الحمل إلا حيث يكون الكالسيوم في طعام الناس قليلًا، وغايتها تخفيف خطر تسمّم الحمل. والطبيب يؤكّد إن كان ذلك ينطبق على المرأة، وينصح بالكمية.",
+          "src": [
+            "H-WHO-CALCIUM-PREGNANCY",
+            "H-BULLWHO-HYPERTENSIVE-DISORDERS"
+          ]
+        },
+        {
+          "en": "ACE inhibitors and angiotensin receptor blockers are two groups of blood pressure medicines. UK information (bumps) says they can lower the fluid around the baby and damage the baby's kidneys. A 2012 review of reported cases describes the same harms.",
+          "ar": "مثبطات الإنزيم المحوّل للأنجيوتنسين (ACE inhibitors) وحاصرات مستقبلات الأنجيوتنسين (ARBs) مجموعتان من أدوية ضغط الدم. تقول الخدمة البريطانية (bumps) إنها قد تُنقص السائل المحيط بالجنين وتؤذي كليتيه. ووصفت مراجعة لحالات موثّقة نُشرت عام 2012 الأضرار نفسها.",
+          "src": [
+            "H-UKTIS-ACE-INHIBITORS",
+            "H-UKTIS-ARBS",
+            "H-HYPERTENSION-ACE-ARB-REVIEW"
+          ]
+        },
+        {
+          "en": "Some women already take blood pressure medicine before pregnancy. In the United States, ACOG tells them not to stop any medicine without talking with their obstetrician (pregnancy doctor).",
+          "ar": "بعض النساء يأخذن دواءً للضغط قبل الحمل. في الولايات المتحدة، تقول لهنّ ACOG: لا توقفي أي دواء قبل أن تتحدثي مع طبيب النساء والتوليد.",
+          "src": [
+            "H-ACOG-HIGH-BLOOD-PRESSURE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "Which signs need emergency care now?",
+        "ar": "أي العلامات تحتاج رعاية طارئة الآن؟"
+      },
+      "points": [
+        {
+          "en": "Seek emergency care now for a headache that will not go away or gets worse over time, or for changes in your vision. The CDC lists both as urgent warning signs in pregnancy and in the year after it.",
+          "ar": "اطلبي الرعاية الطارئة الآن عند صداع لا يزول أو يشتدّ مع الوقت، أو عند تغيّر في النظر. تذكرهما مراكز CDC ضمن علامات الخطر العاجلة في الحمل وخلال السنة التي تليه.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
+        },
+        {
+          "en": "Seek emergency care now for extreme swelling of the hands or face, severe belly pain that does not go away, trouble breathing, or severe nausea and throwing up. The CDC lists all of these as urgent.",
+          "ar": "اطلبي الرعاية الطارئة الآن عند تورّم شديد في اليدين أو الوجه، أو ألم شديد في البطن لا يزول، أو صعوبة في التنفّس، أو غثيان وقيء شديدين. كلها في قائمة CDC للعلامات العاجلة.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
+        },
+        {
+          "en": "A fit (convulsion) is an emergency. The WHO guide for pregnancy care says to go to the hospital or health centre immediately, day or night, without waiting.",
+          "ar": "التشنّجات حالة طارئة. يقول دليل منظمة الصحة العالمية لرعاية الحمل بالتوجّه إلى المستشفى أو المركز الصحي فورًا، ليلًا أو نهارًا، دون انتظار.",
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
+        },
+        {
+          "en": "The WHO guide also lists severe headaches with blurred vision in pregnancy among the signs for going to the hospital or health centre immediately.",
+          "ar": "ويذكر دليل المنظمة أيضًا الصداع الشديد مع تشوّش الرؤية في الحمل ضمن العلامات التي تستدعي التوجّه إلى المستشفى أو المركز الصحي فورًا.",
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
+        },
+        {
+          "en": "Wherever you seek care, the CDC advises telling the person who looks after you that you are pregnant or were pregnant within the last year.",
+          "ar": "وأينما طلبتِ الرعاية، تنصح مراكز CDC بأن تخبري من يعالجك بأنك حامل أو كنتِ حاملًا خلال السنة الماضية.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should I see a doctor, midwife or pharmacist?",
+        "ar": "متى أراجع الطبيب أو القابلة أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "Antenatal visits matter even when a woman feels well, because blood pressure and urine are checked there. Between visits, the CDC advises talking to your health care provider when something does not feel right.",
+          "ar": "زيارات متابعة الحمل مهمّة حتى لو كانت الحامل تشعر بأنها بخير، ففيها يُقاس الضغط ويُفحص البول. وبين الزيارات، تنصح مراكز CDC بالتحدّث إلى من يقدّم لك الرعاية الصحية إذا شعرتِ بأن شيئًا ليس على ما يرام.",
+          "src": [
+            "H-NHS-ANTENATAL-APPOINTMENTS",
+            "H-USPSTF-HYPERTENSION-PREGNANCY-SCREENING",
+            "H-CDC-MATERNAL-WARNING-SIGNS"
+          ]
+        },
+        {
+          "en": "Authorities differ on swelling. The WHO guide puts swelling of fingers, face or legs under as soon as possible. The CDC lists extreme swelling as urgent. In the United Kingdom, the NHS advises immediate medical advice for sudden swelling.",
+          "ar": "تختلف الجهات في أمر التورّم. دليل منظمة الصحة العالمية يضع تورّم الأصابع أو الوجه أو الساقين ضمن المراجعة في أقرب وقت ممكن. ومراكز CDC تعدّ التورّم الشديد علامة عاجلة. وفي المملكة المتحدة، تنصح NHS بطلب المشورة الطبية فورًا عند التورّم المفاجئ.",
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS",
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022",
+            "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "Jordan's Ministry of Health says its health centres give maternal and child health services free of charge, including care during pregnancy and after birth. Your centre confirms what applies to you.",
+          "ar": "تقول وزارة الصحة الأردنية إن مراكزها الصحية تقدّم خدمات الأمومة والطفولة مجانًا، ومنها رعاية الحامل ورعاية ما بعد الولادة. ومركزك الصحي يوضّح لك ما ينطبق عليك.",
+          "src": [
+            "H-MOH-JO-REPRODUCTIVE-HEALTH-NEWS"
+          ]
+        },
+        {
+          "en": "In Jordan, a pharmacist can be the first person to ask before taking any medicine or supplement in pregnancy. This includes aspirin, which the NHS says is taken in pregnancy only on a health professional's advice.",
+          "ar": "في الأردن، يمكن أن يكون الصيدلاني أول من تسألينه قبل أخذ أي دواء أو مكمّل في الحمل. ومن ذلك الأسبرين، الذي تقول NHS إنه لا يؤخذ في الحمل إلا بنصيحة مختصّ صحي.",
+          "src": [
+            "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Two rules protect you. Tell every doctor and pharmacist that you are pregnant or planning a pregnancy. Never start or stop a medicine or supplement on your own, including aspirin and calcium.",
+          "ar": "قاعدتان تحميانكِ. أخبري كل طبيب وصيدلاني بأنكِ حامل أو تخططين للحمل. ولا تبدئي دواءً أو مكمّلًا ولا توقفيه من تلقاء نفسك، ومن ذلك الأسبرين والكالسيوم.",
+          "src": [
+            "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY",
+            "H-ACOG-HIGH-BLOOD-PRESSURE"
+          ]
+        },
+        {
+          "en": "A study of all 76 maternal deaths in Jordan in 2007 and 2008 found a delay in seeking care in 55.3% of them. Women who did not recognise the danger signs were more likely to delay.",
+          "ar": "تناولت دراسة أردنية وفيات الأمهات كلها في عامي 2007 و2008، وعددها 76، فوجدت تأخّرًا في طلب الرعاية في 55.3% منها. وكان التأخّر أكثر عند من لم يعرفن علامات الخطر.",
+          "src": [
+            "H-EMHJ-JORDAN-MATERNAL-DELAYS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "after",
+      "title": {
+        "en": "What happens after the birth?",
+        "ar": "ماذا بعد الولادة؟"
+      },
+      "points": [
+        {
+          "en": "The watchfulness continues after the baby is born. The NHS says pre-eclampsia can, less often, appear for the first time in the first 4 weeks after birth.",
+          "ar": "الانتباه يستمرّ بعد ولادة الطفل. تقول NHS إن تسمّم الحمل قد يظهر لأول مرة في الأسابيع الـ4 الأولى بعد الولادة، وإن كان ذلك أقلّ شيوعًا.",
+          "src": [
+            "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "The CDC's urgent warning signs apply during pregnancy and for the whole year after it ends. After birth, the WHO guide lists fits among the signs for going to the hospital or health centre immediately.",
+          "ar": "علامات الخطر العاجلة في قائمة CDC تنطبق في الحمل وخلال السنة الكاملة التي تلي انتهاءه. وبعد الولادة، يذكر دليل منظمة الصحة العالمية التشنّجات ضمن العلامات التي تستدعي التوجّه إلى المستشفى أو المركز الصحي فورًا.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022",
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
+        },
+        {
+          "en": "Pre-eclampsia is also linked with a higher chance of heart and blood vessel disease later in life. A Jordanian study from 2023 notes that the American Heart Association has counted it as a risk factor since 2011.",
+          "ar": "يرتبط تسمّم الحمل أيضًا باحتمال أعلى للإصابة بأمراض القلب والأوعية الدموية في سنوات لاحقة. وتذكر دراسة أردنية نُشرت عام 2023 أن جمعية القلب الأمريكية تعدّه عامل خطر منذ عام 2011.",
+          "src": [
+            "H-SON-JORDAN-PREECLAMPSIA-HEART"
+          ]
+        },
+        {
+          "en": "In that study of 180 women in two public hospitals in Jordan, 21.1% said they had been told that pre-eclampsia is a risk factor for heart disease. Any woman can ask her doctor what follow-up suits her.",
+          "ar": "وفي تلك الدراسة، التي شملت 180 امرأة في مستشفيين حكوميين في الأردن، قالت 21.1% منهن إن أحدًا أخبرهن بأن تسمّم الحمل عامل خطر لأمراض القلب. ولكل امرأة أن تسأل طبيبها عن المتابعة التي تناسبها.",
+          "src": [
+            "H-SON-JORDAN-PREECLAMPSIA-HEART"
+          ]
+        },
+        {
+          "en": "Pre-eclampsia in one pregnancy is on the WHO and ACOG lists of high risk factors for the next. It is worth telling the doctor or midwife early in a later pregnancy, or when planning one.",
+          "ar": "تسمّم الحمل في حمل سابق مذكور في قائمة منظمة الصحة العالمية وفي قائمة ACOG ضمن العوامل العالية للحمل التالي. ويفيد إخبار الطبيب أو القابلة به في أول الحمل التالي، أو عند التخطيط له.",
+          "src": [
+            "H-BULLWHO-HYPERTENSIVE-DISORDERS",
+            "H-ACOG-CO743-LOW-DOSE-ASPIRIN"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "pre-eclampsia",
+      "preeclampsia",
+      "pre eclampsia",
+      "preclampsia",
+      "high blood pressure in pregnancy",
+      "pregnancy pressure",
+      "pregnancy hypertension",
+      "pregnancy poisoning",
+      "toxaemia of pregnancy",
+      "protein in urine pregnant",
+      "swollen hands and face pregnant",
+      "severe headache pregnant",
+      "blurred vision pregnant",
+      "pain under ribs pregnant",
+      "aspirin in pregnancy",
+      "baby aspirin pregnancy",
+      "calcium in pregnancy",
+      "eclampsia fits",
+      "blood pressure after birth",
+      "blood pressure tablets pregnant"
+    ],
+    "ar": [
+      "تسمم الحمل",
+      "تسمّم الحمل",
+      "تسمم حمل",
+      "ضغط الحمل",
+      "ضغط الحامل",
+      "ارتفاع ضغط الدم في الحمل",
+      "ضغطي عالي وانا حامل",
+      "الضغط العالي عند الحامل",
+      "زلال الحمل",
+      "زلال بالبول للحامل",
+      "بروتين في البول للحامل",
+      "الارتعاج",
+      "تشنجات الحامل",
+      "ورم الايدين والوجه للحامل",
+      "انتفاخ الرجلين بالحمل",
+      "صداع قوي للحامل",
+      "زغللة بالعيون للحامل",
+      "اسبرين الاطفال للحامل",
+      "كالسيوم للحامل",
+      "دوا الضغط للحامل"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": [
+      "preg-warning-signs",
+      "preg-antenatal-visits",
+      "preg-nutrition-supplements",
+      "med-avoid"
+    ]
+  },
+  "sources": [
+    {
+      "id": "H-NHS-PRE-ECLAMPSIA-SYMPTOMS",
+      "title": "Pre-eclampsia - Symptoms - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/conditions/pre-eclampsia/symptoms/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-ANTENATAL-APPOINTMENTS",
+      "title": "Your antenatal appointments",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY",
+      "title": "Pregnancy, breastfeeding and fertility while taking low-dose aspirin - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/medicines/low-dose-aspirin/pregnancy-breastfeeding-and-fertility-while-taking-low-dose-aspirin/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-MATERNAL-WARNING-SIGNS",
+      "title": "Urgent Maternal Warning Signs and Symptoms",
+      "publisher": "Centers for Disease Control and Prevention (CDC), Hear Her campaign",
+      "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-HEAR-HER-CAMPAIGN-2022",
+      "title": "A National Communication Effort Addressing Maternal Mortality in the United States: Implementation of the Hear Her Campaign",
+      "publisher": "Journal of Women's Health (authors from the CDC Division of Reproductive Health)",
+      "url": "https://doi.org/10.1089/jwh.2022.0428",
+      "year": "2022",
+      "jurisdiction": "US",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-WHO-PCPNC-DANGER-SIGNS",
+      "title": "Pregnancy, Childbirth, Postpartum and Newborn Care: A guide for essential practice",
+      "publisher": "World Health Organization",
+      "url": "https://www.afro.who.int/sites/default/files/2017-06/mps%20pcpnc.pdf",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-CALCIUM-PREGNANCY",
+      "title": "Calcium supplementation during pregnancy to reduce the risk of pre-eclampsia",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/tools/elena/interventions/calcium-pregnancy",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-ACOG-HIGH-BLOOD-PRESSURE",
+      "title": "Preeclampsia and High Blood Pressure During Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/womens-health/faqs/Preeclampsia-and-High-Blood-Pressure-During-Pregnancy",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-LOW-DOSE-ASPIRIN",
+      "title": "Low-Dose Aspirin Use for the Prevention of Preeclampsia and Related Morbidity and Mortality",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/clinical/clinical-guidance/practice-advisory/articles/2021/12/low-dose-aspirin-use-for-the-prevention-of-preeclampsia-and-related-morbidity-and-mortality",
+      "year": "2021",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-CO743-LOW-DOSE-ASPIRIN",
+      "title": "ACOG Committee Opinion No. 743: Low-Dose Aspirin Use During Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG), published in Obstetrics and Gynecology",
+      "url": "https://doi.org/10.1097/AOG.0000000000002708",
+      "year": "2018",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-PB222-PREECLAMPSIA",
+      "title": "Gestational Hypertension and Preeclampsia: ACOG Practice Bulletin, Number 222",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG), published in Obstetrics and Gynecology",
+      "url": "https://doi.org/10.1097/AOG.0000000000003891",
+      "year": "2020",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-USPSTF-ASPIRIN-PREECLAMPSIA",
+      "title": "Aspirin Use to Prevent Preeclampsia and Related Morbidity and Mortality: US Preventive Services Task Force Recommendation Statement",
+      "publisher": "US Preventive Services Task Force (USPSTF), published in JAMA",
+      "url": "https://doi.org/10.1001/jama.2021.14781",
+      "year": "2021",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-USPSTF-HYPERTENSION-PREGNANCY-SCREENING",
+      "title": "Screening for Hypertensive Disorders of Pregnancy: US Preventive Services Task Force Final Recommendation Statement",
+      "publisher": "US Preventive Services Task Force (USPSTF), published in JAMA",
+      "url": "https://doi.org/10.1001/jama.2023.16991",
+      "year": "2023",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-UKTIS-ACE-INHIBITORS",
+      "title": "ACE Inhibitors",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/ace-inhibitors/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-UKTIS-ARBS",
+      "title": "Angiotensin II receptor blockers (ARBs)",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/angiotensin-receptor-blockers/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-HYPERTENSION-ACE-ARB-REVIEW",
+      "title": "Pregnancy outcome following exposure to angiotensin-converting enzyme inhibitors or angiotensin receptor antagonists: a systematic review",
+      "publisher": "Hypertension, journal of the American Heart Association (Bullo M et al.)",
+      "url": "https://doi.org/10.1161/HYPERTENSIONAHA.112.196352",
+      "year": "2012",
+      "jurisdiction": "OTHER",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-MOH-JO-REPRODUCTIVE-HEALTH-NEWS",
+      "title": "إطلاق الاستراتيجية الوطنية للصحة الإنجابية 2020- 2030",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://www.moh.gov.jo/Ar/NewsDetails/%D8%A5%D8%B7%D9%84%D8%A7%D9%82_%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9_%D9%84%D9%84%D8%B5%D8%AD%D8%A9_%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%A8%D9%8A%D8%A9_2020_2030",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    },
+    {
+      "id": "H-DOS-JPFHS-2023-SUMMARY",
+      "title": "Jordan Population and Family Health Survey 2023 - Summary Report [SR288]",
+      "publisher": "Department of Statistics, Jordan, and The DHS Program",
+      "url": "https://dhsprogram.com/pubs/pdf/SR288/SR288.pdf",
+      "year": "2024",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-EMHJ-JORDAN-MATERNAL-DELAYS",
+      "title": "Maternal mortality in Jordan: role of substandard care and delays",
+      "publisher": "Eastern Mediterranean Health Journal, WHO Regional Office for the Eastern Mediterranean (Okour AM et al.)",
+      "url": "https://doi.org/10.26719/2012.18.5.426",
+      "year": "2012",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-SON-JORDAN-PREECLAMPSIA-HEART",
+      "title": "Cardiovascular Disease Risk Factors Awareness among Women with a History of Preeclampsia in Jordan",
+      "publisher": "SAGE Open Nursing (Kassab M et al.)",
+      "url": "https://doi.org/10.1177/23779608231207223",
+      "year": "2023",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-JMFNM-JORDAN-PREECLAMPSIA",
+      "title": "Preeclampsia in Jordan: incidence, risk factors, and its associated maternal and neonatal outcomes",
+      "publisher": "The Journal of Maternal-Fetal and Neonatal Medicine (Khader YS et al., Jordan University of Science and Technology)",
+      "url": "https://doi.org/10.1080/14767058.2017.1297411",
+      "year": "2018",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-FPH-MIDDLE-EAST-PREECLAMPSIA",
+      "title": "Prevalence of pre-eclampsia in women in the Middle East: a scoping review",
+      "publisher": "Frontiers in Public Health (Hegazy A et al.)",
+      "url": "https://doi.org/10.3389/fpubh.2024.1384964",
+      "year": "2024",
+      "jurisdiction": "OTHER",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-PLOSONE-WHO-PREECLAMPSIA-RISK",
+      "title": "Risk factors of pre-eclampsia/eclampsia and its adverse outcomes in low- and middle-income countries: a WHO secondary analysis",
+      "publisher": "PLoS One (Bilano VL et al., with the WHO Department of Reproductive Health and Research)",
+      "url": "https://doi.org/10.1371/journal.pone.0091198",
+      "year": "2014",
+      "jurisdiction": "GLOBAL",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-BULLWHO-HYPERTENSIVE-DISORDERS",
+      "title": "WHO recommendations for pregnancy and postpartum care should include hypertensive disorders of pregnancy",
+      "publisher": "Bulletin of the World Health Organization (Miltenburg AS et al.)",
+      "url": "https://doi.org/10.2471/BLT.25.295382",
+      "year": "2026",
+      "jurisdiction": "GLOBAL",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how far the check went",
+        "verdict": "adjusted",
+        "note": "LIMIT. The checker's own web searches could not be run (the session's shared search budget of 200 was already used up; all three attempts were refused) and page fetching is blocked (www.nhs.uk, www.cdc.gov, www.who.int and www.medicinesinpregnancy.org did not resolve; hosts outside the allowed network). No web link could be confirmed in search results. Checked in this session through PubMed and PubMed Central only: ACOG Practice Bulletin 222 (abstract, doi 10.1097/AOG.0000000000003891); ACOG Committee Opinion 743 (abstract, doi 10.1097/AOG.0000000000002708); both US Preventive Services Task Force statements (abstracts, doi 10.1001/jama.2021.14781 and 10.1001/jama.2023.16991); the WHO Bulletin article in full text, including its box of WHO 2021 risk factors (doi 10.2471/BLT.25.295382); every CDC sign used here against the CDC-authored table of 15 urgent maternal warning signs in Behm et al. 2022 (full text, doi 10.1089/jwh.2022.0428); the WHO survey analysis (abstract, doi 10.1371/journal.pone.0091198); the Middle East review (abstract, doi 10.3389/fpubh.2024.1384964); the three Jordanian studies (doi 10.26719/2012.18.5.426, 10.1080/14767058.2017.1297411, and full text of 10.1177/23779608231207223); the review of ACE inhibitor and ARB exposure (abstract, doi 10.1161/HYPERTENSIONAHA.112.196352). NOT re-read on a live page: the three NHS pages, the CDC web page, the WHO guide (PCPNC), the WHO calcium page, the ACOG FAQ and the ACOG 2021 practice advisory, the two bumps leaflets, the Ministry of Health news item and the 2023 survey summary report. For these the researcher of this topic had no search extract of their own: the statements were carried from the search extracts recorded in sibling topics (warning signs, antenatal visits, supplements, pain relief, medicines to avoid) and are worded here as the checked versions of those topics word them. They need a read of the live pages before release."
+      },
+      {
+        "point": "Summary: This is why blood pressure and urine are checked at every visit ... pain just below the ribs or sudden swelling need to be checked immediately",
+        "verdict": "adjusted",
+        "note": "Cut from four sentences to three. The emergency signs are now the ones confirmed on the CDC list (headache that will not go away, changes in vision, severe belly pain, extreme swelling of hands or face) with 'emergency care now'. 'Usually after 20 weeks' became 'rarely starts before the 20th week' (NHS wording as checked in the warning signs topic)."
+      },
+      {
+        "point": "The NHS says it usually starts after 20 weeks of pregnancy",
+        "verdict": "adjusted",
+        "note": "NHS wording is that pre-eclampsia rarely happens before the 20th week; brought into line with the warning signs topic. Not re-read on a live page in this session."
+      },
+      {
+        "point": "A 2026 article in the Bulletin of the World Health Organization says ... affect up to 10% of pregnancies",
+        "verdict": "adjusted",
+        "note": "Confirmed in the full text. 'Are estimated to' added, as the article says; 'deaths of mothers' became 'maternal deaths'."
+      },
+      {
+        "point": "ACOG, the college of pregnancy doctors, wrote in 2020 ... A United States task force gave about 4%",
+        "verdict": "adjusted",
+        "note": "Both figures confirmed in the PubMed abstracts (2 to 8% globally; approximately 4% in the US). ACOG is now given its full name at first mention."
+      },
+      {
+        "point": "In Jordan, a national hospital study of 21,928 women ... found pre-eclampsia in 1.3%",
+        "verdict": "added",
+        "note": "The researcher left the Jordanian figure out because the paper that quoted it gave no year. The original study was found in PubMed (Khader et al., J Matern Fetal Neonatal Med 2018, doi 10.1080/14767058.2017.1297411): national perinatal study, 21,928 women, incidence 1.3%. The abstract gives no data-collection years, so the point says 'published in 2018'."
+      },
+      {
+        "point": "A WHO recommendation from 2021 lists conditions that raise the chance strongly",
+        "verdict": "adjusted",
+        "note": "Confirmed against Box 1 of the WHO Bulletin article (source WHO 2021). Reworded to the list's own terms (high and moderate risk factors) and 'autoimmune disease' explained in a few words. The list is still read second-hand; the WHO 2021 document itself could not be opened."
+      },
+      {
+        "point": "Lists differ a little between authorities. In the United States, ACOG counts twins or more among the high risk factors",
+        "verdict": "added",
+        "note": "ACOG Committee Opinion 743 (abstract read in PubMed) places multifetal pregnancy among high risk factors and age 35 or older and body mass index above 30 among moderate ones; the WHO list has multiple pregnancy as moderate and age over 40. Stated as a named difference, not blended (content rule 2)."
+      },
+      {
+        "point": "The Jordanian study published in 2018 found pre-eclampsia more often in women with obesity or high blood pressure",
+        "verdict": "added",
+        "note": "Jordanian risk findings from the same abstract (obesity OR 2.6, high blood pressure OR 11.9, first pregnancy 2.3 times). Regional fact supported by a source (content rule 9)."
+      },
+      {
+        "point": "women who had no antenatal care had a higher chance of pre-eclampsia or eclampsia (fits) than women who attended",
+        "verdict": "adjusted",
+        "note": "Confirmed in the abstract (absence of antenatal care, adjusted odds ratio 1.41). Reworded as 'was linked with', since the study shows an association, and moved to the section on checks. Eclampsia is explained in its own sentence."
+      },
+      {
+        "point": "so it helps to tell your doctor or midwife about any of them at your first visit",
+        "verdict": "adjusted",
+        "note": "Reworded in general terms (the first visit is a good time to mention them) so that it does not read as personal advice (content rule 4). The WHO sentence behind it is confirmed in the Bulletin article."
+      },
+      {
+        "point": "These signs do not tell the cause. The NHS says such symptoms can come from conditions like pre-eclampsia or an infection",
+        "verdict": "adjusted",
+        "note": "The NHS page it cited ('Pregnancy symptoms you need to get help for') could not be confirmed, here or in the warning signs topic, and was dropped. Rewritten on the CDC-authored paper: the signs could indicate a serious complication needing immediate medical attention. Infection example removed."
+      },
+      {
+        "point": "Source: Pregnancy symptoms you need to get help for - NHS",
+        "verdict": "removed",
+        "note": "Title and link could not be confirmed in this session or by the checker of the warning signs topic, and the link does not follow the usual nhs.uk pregnancy paths. Its two statements were rewritten on the CDC paper and on the NHS pre-eclampsia symptoms page."
+      },
+      {
+        "point": "the NHS says the midwife measures blood pressure and tests the urine for protein at each antenatal appointment",
+        "verdict": "adjusted",
+        "note": "'At each appointment' became 'at antenatal appointments', the wording kept by the checker of the antenatal visits topic. Not re-read on a live page in this session."
+      },
+      {
+        "point": "WHO antenatal care guidance from 2016 describes checking blood pressure and protein in the urine at every antenatal contact",
+        "verdict": "adjusted",
+        "note": "The sentence is confirmed, but only as reported by the 2026 Bulletin article; the point now says so. The WHO 2016 guideline itself could not be opened."
+      },
+      {
+        "point": "the US Preventive Services Task Force recommended in 2023 that blood pressure be measured throughout pregnancy",
+        "verdict": "added",
+        "note": "Added from the PubMed abstract (JAMA 2023, doi 10.1001/jama.2023.16991) so that the reason for repeated blood pressure checks rests on one authority statement read first-hand in this session."
+      },
+      {
+        "point": "planning the birth with timely referral to hospital, and considering starting labour early",
+        "verdict": "adjusted",
+        "note": "Brought to the article's words: adequate management of high blood pressure, a birth plan ensuring timely referral, consideration of induction of labour. 'To hospital' and 'early' are not in the text and were removed; induction is explained. WEAK: this is the summary of the article's authors, not WHO's own wording, and no NHS, NICE or ACOG treatment page could be opened. The owner may wish to replace it after reading such a page."
+      },
+      {
+        "point": "This is a general description. Your own doctor or midwife decides which checks, medicines and place of birth suit your pregnancy",
+        "verdict": "removed",
+        "note": "Not a statement of the source it cited. Kept as a short closing sentence of the management point (the doctor decides what suits each woman)."
+      },
+      {
+        "point": "the NHS says low-dose aspirin ... may be suggested from 12 weeks to help prevent pre-eclampsia",
+        "verdict": "adjusted",
+        "note": "The NHS timing was removed, as in the pain relief topic: it could not be read on the page, and the only timings now given are the two confirmed United States ones. The NHS statement that it is taken only on a doctor's or midwife's advice is kept. Not re-read on a live page in this session."
+      },
+      {
+        "point": "ACOG recommends low-dose aspirin for women at high risk of pre-eclampsia, started by the doctor between 12 and 28 weeks",
+        "verdict": "adjusted",
+        "note": "Wording unchanged. Confirmed in the abstract of ACOG Committee Opinion 743 (initiated between 12 weeks and 28 weeks) and, for the task force, in the 2021 abstract (after 12 weeks, persons at high risk). Committee Opinion 743 added as a source; the 2021 ACOG practice advisory is kept but was not opened. Both abstracts give a daily dose, which is left out (content rule 3)."
+      },
+      {
+        "point": "WHO issued a recommendation on low-dose aspirin to prevent pre-eclampsia in 2021",
+        "verdict": "added",
+        "note": "The draft gave only United Kingdom and United States positions on aspirin. The WHO Bulletin article (full text read) reports the 2021 WHO recommendations on antiplatelet agents: identify risk factors in antenatal care and women eligible for aspirin prophylaxis. Read second-hand; no timing or dose is given."
+      },
+      {
+        "point": "WHO recommends daily calcium supplements in pregnancy only where people get little calcium from food",
+        "verdict": "adjusted",
+        "note": "Wording as in the supplements topic. The setting (low dietary calcium intake) is confirmed second-hand in the WHO Bulletin article, now cited beside the WHO page; the WHO page itself was not opened. 'Applies to you' became 'applies to a woman'."
+      },
+      {
+        "point": "ACE inhibitors and angiotensin receptor blockers, can lower the fluid around the baby and harm the baby's kidneys in later pregnancy. The doctor reviews the medicine when a pregnancy is planned or starts",
+        "verdict": "adjusted",
+        "note": "'In later pregnancy' and the sentence about the doctor's review are not in the leaflet extracts and were removed, as in the medicines to avoid topic. Added a source read in this session: a systematic review of published cases (Bullo et al., Hypertension 2012) reporting kidney failure and low amniotic fluid after exposure before birth. The two bumps leaflets were not opened."
+      },
+      {
+        "point": "Two rules protect you ... including aspirin and calcium",
+        "verdict": "adjusted",
+        "note": "Moved from the medicines section to the doctor section, where the other topics keep it. Wording unchanged. It is the project's own rule (content rule 4) attached to NHS and ACOG pages, not a sentence from those pages."
+      },
+      {
+        "point": "A fit (convulsion) ... / The WHO guide also lists a severe headache with blurred vision",
+        "verdict": "adjusted",
+        "note": "The headache item is now marked as belonging to the guide's pregnancy list. Both rest on the extract recorded in the warning signs topic. Not re-read on a live page in this session."
+      },
+      {
+        "point": "severe nausea and vomiting. The CDC lists all of these as urgent",
+        "verdict": "adjusted",
+        "note": "CDC wording is 'severe nausea and throwing up'; all four signs in the point and the two in the point before it were confirmed word for word in the CDC-authored table."
+      },
+      {
+        "point": "Go to every antenatal visit, even when you feel well ... the NHS advises contacting your midwife or maternity service if something worries you",
+        "verdict": "adjusted",
+        "note": "The NHS sentence about contacting the maternity service could not be tied to the cited page. Replaced by the CDC advice used in the antenatal visits topic (talk to your health care provider when something does not feel right). The opening is no longer an instruction to the reader."
+      },
+      {
+        "point": "Authorities place swelling differently ... The NHS wants sudden swelling checked immediately",
+        "verdict": "adjusted",
+        "note": "Worded as in the warning signs topic: the NHS statement now rests on the NHS pre-eclampsia symptoms page (sudden swelling is a listed symptom; medical advice immediately), the country is named, and the CDC position (extreme swelling is urgent, confirmed) is included."
+      },
+      {
+        "point": "Your nearest centre is a good place to start",
+        "verdict": "adjusted",
+        "note": "Replaced by 'Your centre confirms what applies to you', as in the antenatal visits topic. The Ministry statement is given as the Ministry's own; the news item could not be opened and has no confirmed date."
+      },
+      {
+        "point": "Your pharmacist is a first point of advice about medicines ... mention it if you had pre-eclampsia or high blood pressure before",
+        "verdict": "adjusted",
+        "note": "The second half had no source and read as personal advice; removed. The pharmacist sentence is marked as Jordanian signposting ('In Jordan, a pharmacist can be ...') and has no Jordanian source; the NHS aspirin statement follows it. The Bulletin article is no longer cited for this point."
+      },
+      {
+        "point": "A study of maternal deaths in Jordan in 2007 to 2008 found a delay in seeking care in 55.3%",
+        "verdict": "adjusted",
+        "note": "Confirmed in PubMed: all 76 maternal deaths in 2007 and 2008; delay in seeking care 55.3%; not recognising danger signs, odds ratio 6.32. Number of deaths added and the link replaced by the article's DOI, as in the warning signs topic."
+      },
+      {
+        "point": "After birth, the WHO guide says to go to hospital immediately, day or night, for fits or for a severe headache with blurred vision",
+        "verdict": "adjusted",
+        "note": "The checker of the warning signs topic found that editions of the WHO guide differ on the after-birth list and kept only items in both. Severe headache with blurred vision is therefore not given for the after-birth list here; fits are kept. The headache and vision signs after birth are covered by the CDC list, which was confirmed."
+      },
+      {
+        "point": "The CDC says the risk of pregnancy-related complications continues for one year after the pregnancy ends",
+        "verdict": "adjusted",
+        "note": "Reworded to what the CDC-authored paper states: the urgent warning signs apply during pregnancy and in the year after it. Merged with the WHO after-birth point."
+      },
+      {
+        "point": "A Jordanian study from 2023 notes that American heart specialists have counted it as a risk factor since 2011",
+        "verdict": "adjusted",
+        "note": "Confirmed in the full text: since 2011 the American Heart Association and the American Stroke Association have included pre-eclampsia as a risk factor for cardiovascular disease. The association is now named."
+      },
+      {
+        "point": "21.1% had been told that pre-eclampsia is a risk factor for heart disease. It is reasonable to ask your doctor about follow-up",
+        "verdict": "adjusted",
+        "note": "Confirmed in Table 4 of the full text (38 of 180 women). It is what the women reported, so 'said they had been told'. The closing sentence is now general ('Any woman can ask her doctor ...')."
+      },
+      {
+        "point": "Pre-eclampsia in one pregnancy is on the WHO list of strong risk factors for the next. Tell your doctor or midwife about it early",
+        "verdict": "adjusted",
+        "note": "ACOG's list added (history of pre-eclampsia is a high risk factor in Committee Opinion 743). The closing sentence is reworded in general terms."
+      },
+      {
+        "point": "Sources: one removed, five added, one link replaced",
+        "verdict": "adjusted",
+        "note": "Removed: the unconfirmed NHS page. Added from PubMed with confirmed titles: the CDC-authored Hear Her paper, ACOG Committee Opinion 743, the US Preventive Services Task Force 2023 statement, the Jordanian incidence study, and the review of ACE inhibitor and ARB exposure. The Eastern Mediterranean Health Journal link now uses the DOI. PMID numbers were taken out of the publisher fields. The NHS, CDC, WHO, ACOG FAQ and bumps pages keep an empty year because no review date was seen. The Ministry of Health news item keeps its Arabic title."
+      },
+      {
+        "point": "Not covered",
+        "verdict": "adjusted",
+        "note": "Magnesium sulphate, HELLP syndrome, blood pressure targets and the timing of blood pressure checks after birth are not covered: no authority page on them could be opened (NHS treatment and complications pages, NICE NG133, the WHO pre-eclampsia fact sheet and the WHO 2011 and 2021 documents). Waterpipe smoking is not mentioned because no source linking it to pre-eclampsia was found."
+      }
+    ]
+  }
+}

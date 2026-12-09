@@ -46,13 +46,16 @@ export const config = {
   // Dr Salma herself
   salma: {
     name: { ar: "د. سلمى", en: "Dr Salma" },
-    role: { ar: "مثقِّفتك الصحية الافتراضية (ذكاء اصطناعي)", en: "Your virtual vaccine educator (AI)" },
+    role: { ar: "مثقِّفتك الصحية الافتراضية (ذكاء اصطناعي)", en: "Your virtual health educator (AI)" },
 
     // How she appears. first = when the app opens, then = after her greeting.
     //   first: "3d", then: "2d"   she arrives in 3D, then settles into the drawn form (lighter on phones)
     //   first: "3d", then: "3d"   she stays in 3D
     //   first: "2d", then: "2d"   the drawn form only; the 3D part is never downloaded
-    avatar: { first: "3d", then: "2d" },
+    // backTo2dMs = how long 3D stays without a touch before she returns to the drawn form (20000 = 20 seconds),
+    // which saves battery and data. moments = 3D may come back briefly for a big moment (a finished rumour game,
+    // a completed checklist, her closing wave); false keeps those in the drawn form.
+    avatar: { first: "3d", then: "2d", backTo2dMs: 20000, moments: true },
 
     // Length of a live spoken conversation, in minutes: at "nudge" she offers the summary, at "end" she closes.
     session: { nudge: 5, end: 7 },

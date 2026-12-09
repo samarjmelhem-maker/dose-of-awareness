@@ -3,13 +3,20 @@
 // moves between the screens (plain #hash addresses), finds out what this browser allows (microphone, sharing, frames),
 // and hands every screen one shared toolbox (ctx). The conversation screen stays loaded so that Dr Salma is not
 // rebuilt on every visit to it; the other screens are fetched only when they are opened.
+// Order of work, so that nobody waits: the first screen (header, her drawn figure, her greeting, the question field)
+// is drawn from this file and a few small ones. The knowledge, the search and the conversation part are large, so
+// they are fetched after that first picture; a question asked in the meantime is kept and answered the moment they
+// arrive. The other screens are fetched while the page is idle, so that opening one is immediate.
 // What it costs: nothing. Nothing here contacts another address.
 
 import { config } from "./config.js";
-import { kb } from "../data/kb.js";
 import { store } from "./core/store.js";
 import { translate, loadViewStrings, formatDate } from "./i18n.js";
+import { greeting as greetingLine } from "./core/persona.js";
 import { mount as mountTalk } from "./views/talk.js";
+
+// The reviewed knowledge. Empty until its file has arrived (see loadRest below).
+let kb = { meta: {}, sources: {}, cards: [], chapters: [], schedule: { visits: [], vaccines: [] }, mythfact: [] };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const params = new URLSearchParams(location.search);
@@ -296,16 +303,139 @@ function openSources(ids, focusId) {
 
 /* ───────────── the conversation (built elsewhere; the frame must stand without it) ───────────── */
 
-// A quiet stand-by used only when the conversation part could not be loaded, so that no screen breaks.
-function quietConversation() {
-  const state = { lang, country: "", about: "", sound: false, turns: [], busy: false, engine: "device", voice: "off",
-    can: { ai: false, listen: false, speak: false, liveVoice: false }, consent: { live: null }, visit: { questions: [], steps: [] }, sessionMs: 0 };
-  const nothing = () => {};
-  return { ready: false, state, on: () => nothing, setAvatar: nothing, setLang: nothing, setCountry: nothing, setAbout: nothing, setSound: nothing,
-    greet: nothing, ask: () => Promise.resolve(null), answerClarify: nothing, explain: () => Promise.resolve(null),
-    startListening: nothing, stopListening: nothing, stopSpeaking: nothing, consent: nothing, clear: nothing, destroy: nothing };
+// The conversation part and the knowledge it answers from are fetched after the first screen is drawn. Until they
+// arrive this object holds their place: it shows her greeting, keeps a question that is asked early (she shows that
+// she is thinking) and hands everything over the moment the real conversation is there. Every screen talks to this
+// one object for the whole visit, so nothing has to be wired twice.
+const EVENTS = ["state", "turn", "partial", "heard", "emergency", "clarify", "consent", "suggest", "notice", "review"];
+const ABOUTS = ["self", "pregnant", "child", "elder"];
+function holdConversation() {
+  const listeners = new Map();
+  let real = null;
+  let failed = false;
+  let avatar = null;
+  let unlocked = false;
+  let waiting = [];
+  let seq = 0;
+  const kept = (key, allowed, fallback) => { const value = store.get(key, null); return allowed.includes(value) ? value : fallback; };
+  let own = {
+    lang, country: kept("country", ["JO", "OTHER", ""], config.country || ""), about: kept("about", ABOUTS, ""),
+    sound: false, turns: [], busy: false, engine: "device", voice: "off",
+    can: { ai: false, listen: false, speak: false, liveVoice: false }, consent: { live: null }, visit: { questions: [], steps: [] }, sessionMs: 0
+  };
+  const emit = (event, payload) => {
+    for (const fn of Array.from(listeners.get(event) || [])) { try { fn(payload); } catch (e) { /* one listener must not stop the others */ } }
+  };
+  const change = (patch) => { own = Object.assign({}, own, patch); emit("state", own); };
+  const newTurn = (fields) => Object.assign({ id: "w" + (++seq), role: "salma", text: "", lead: "", lang: own.lang, at: Date.now(), via: "text", kind: null,
+    engine: null, cardIds: [], topicIds: [], sources: [], pending: false, done: true, followUps: [], nextStep: null }, fields);
+  const onlyGreeting = () => own.turns.length > 0 && own.turns.every((turn) => turn.kind === "greeting");
+  const pass = (name, args) => { if (real && typeof real[name] === "function") return real[name](...args); return undefined; };
+
+  // A question or a passage asked for before the conversation has arrived: it is shown at once and kept.
+  function keep(kind, args) {
+    return new Promise((resolve) => {
+      waiting.push({ kind, args, resolve });
+      if (kind === "ask") {
+        const asked = newTurn({ role: "user", text: String(args[0] || ""), via: (args[1] && args[1].via) || "text" });
+        change({ turns: own.turns.concat(asked), busy: true });
+        emit("turn", asked);
+      } else change({ busy: true });
+      try { if (avatar) avatar.setState("thinking"); } catch (e) { /* she waits as she is */ }
+    });
+  }
+  function drop() {
+    const left = waiting;
+    waiting = [];
+    for (const item of left) item.resolve(null);
+  }
+
+  const api = {
+    get ready() { return !failed; },
+    get loaded() { return !!real; },
+    get state() { return real ? real.state : own; },
+    get server() { return real ? real.server || null : null; },
+    on(event, fn) {
+      if (typeof fn !== "function") return () => {};
+      if (!listeners.has(event)) listeners.set(event, new Set());
+      listeners.get(event).add(fn);
+      return () => { const set = listeners.get(event); if (set) set.delete(fn); };
+    },
+    setAvatar(next) { avatar = next || null; pass("setAvatar", [avatar]); },
+    setLang(next) {
+      if (real) { real.setLang(next); return; }
+      const to = next === "en" ? "en" : "ar";
+      if (to === own.lang) return;
+      const again = onlyGreeting();
+      change(again ? { lang: to, turns: [] } : { lang: to });
+      if (again) api.greet();
+    },
+    setCountry(code) { if (real) real.setCountry(code); else change({ country: code === "JO" || code === "OTHER" ? code : "" }); },
+    setAbout(who) { if (real) pass("setAbout", [who]); else change({ about: ABOUTS.includes(who) ? who : "" }); },
+    setSound(on) { pass("setSound", [on]); },
+    greet() {
+      if (real) return real.greet();
+      const had = own.turns.find((turn) => turn.kind === "greeting");
+      if (had) return had;
+      const review = config.review && config.review.vaccines === "reviewed" ? "reviewed" : "pending";
+      const hello = newTurn({ text: greetingLine(own.lang, own.about, review), kind: "greeting", engine: "device" });
+      change({ turns: own.turns.concat(hello) });
+      emit("turn", hello);
+      return hello;
+    },
+    ask(text, how) { return real ? real.ask(text, how) : failed ? Promise.resolve(null) : keep("ask", [text, how]); },
+    explain(passage) { return real ? real.explain(passage) : failed ? Promise.resolve(null) : keep("explain", [passage]); },
+    answerClarify(value) { pass("answerClarify", [value]); },
+    // (called straight from a tap, with nothing awaited first: the real conversation needs it that way)
+    startListening() { pass("startListening", []); },
+    stopListening() { pass("stopListening", []); },
+    stopSpeaking() { pass("stopSpeaking", []); },
+    consent(kind, granted) { pass("consent", [kind, granted]); },
+    clear() {
+      if (real) { real.clear(); return; }
+      drop();
+      change({ turns: [], busy: false });
+    },
+    destroy() { drop(); pass("destroy", []); listeners.clear(); },
+    unlock() { unlocked = true; pass("unlock", []); },
+    suggestions() { const list = pass("suggestions", []); return Array.isArray(list) ? list : null; },
+    signedOff() { return pass("signedOff", []) || {}; },
+
+    // The real conversation has arrived: it takes over, with what the person did in the meantime.
+    attach(made) {
+      if (real || !made) return;
+      const before = own;
+      const queued = waiting;
+      waiting = [];
+      real = made;
+      try { real.setLang(lang); } catch (e) { /* the default language stays */ }
+      try { if (before.country !== real.state.country) real.setCountry(before.country); } catch (e) { /* stays as kept */ }
+      try { if (before.about !== (real.state.about || "") && typeof real.setAbout === "function") real.setAbout(before.about); } catch (e) { /* stays as kept */ }
+      for (const event of EVENTS) { try { real.on(event, (payload) => emit(event, payload)); } catch (e) { /* that event is not offered */ } }
+      try { if (avatar) real.setAvatar(avatar); } catch (e) { /* she still shows */ }
+      try { if (unlocked && typeof real.unlock === "function") real.unlock(); } catch (e) { /* sound stays as it is */ }
+      emit("state", real.state);
+      if (!queued.length) {
+        if (before.turns.some((turn) => turn.kind === "greeting")) { try { real.greet(); } catch (e) { /* typing still works */ } }
+        return;
+      }
+      for (const item of queued) {
+        Promise.resolve()
+          .then(() => (item.kind === "ask" ? real.ask(item.args[0], item.args[1]) : real.explain(item.args[0])))
+          .then(item.resolve, () => item.resolve(null));
+      }
+    },
+    // The conversation part could not be fetched: the page says so calmly and no question is left hanging.
+    fail() {
+      if (real || failed) return;
+      failed = true;
+      drop();
+      change({ busy: false });
+    }
+  };
+  return api;
 }
-let convo = quietConversation();
+const convo = holdConversation();
 
 // The campaign server, when there is one: anonymous counts (the app was opened; a screen was opened) and the
 // "did this help?" replies. Nothing is sent when no server answers, and never a name, an address or anything that
@@ -364,6 +494,11 @@ let talk = null;
 let page = { key: "", view: null };
 let routeSeq = 0;
 
+// A calm line while a screen waits for the knowledge on a slow connection.
+function waitingNote(root) {
+  root.replaceChildren(el("section", { class: "soon soon--wait", role: "status" }, el("p", { text: t("page.loading") })));
+}
+
 function placeholder(root) {
   root.replaceChildren(el("section", { class: "soon" },
     el("h1", { text: t("page.soon") }),
@@ -393,10 +528,17 @@ async function showRoute(opts) {
       page = { key: route.hash, view: null };
       pageRoot.replaceChildren();
       pageRoot.dataset.view = route.name;
-      await loadViewStrings();
+      // A screen needs the knowledge, its own words and its own styles. They are usually there already (fetched while
+      // the page was idle); on a slow connection a short note shows while they arrive.
+      const note = window.setTimeout(() => { if (seq === routeSeq && !pageRoot.childElementCount) waitingNote(pageRoot); }, 220);
       let mod = null;
-      try { mod = await import("./views/" + route.name + ".js"); } catch (e) { mod = null; }
+      try {
+        await Promise.all([restReady, viewStyles(), loadViewStrings()]);
+        mod = await viewModule(route.name);
+      } catch (e) { mod = null; }
+      window.clearTimeout(note);
       if (seq !== routeSeq) return;
+      pageRoot.replaceChildren();
       if (mod && typeof mod.mount === "function") {
         try { page.view = mod.mount(pageRoot, ctx) || {}; } catch (e) { page.view = null; placeholder(pageRoot); }
       } else {
@@ -583,10 +725,10 @@ function explain(passage) {
 /* ───────────── the shared toolbox handed to every screen ───────────── */
 
 const ctx = {
-  kb,
+  get kb() { return kb; },
   get health() { return health; },
   config,
-  get convo() { return convo; },
+  convo,
   store,
   env,
   lang: () => lang,
@@ -603,7 +745,12 @@ const ctx = {
   findSource,
   isSignedOff,
   awaitingReview,
+  // Her reactions and big moments, also from another screen (she then shows in a small window for a moment).
   avatarGesture: (name) => { if (talk) talk.gesture(name); },
+  avatarMoment: (name) => { if (talk && typeof talk.moment === "function") talk.moment(name); },
+  // true once the knowledge and the conversation part have arrived; whenLoaded() resolves at that moment
+  loaded: () => loaded,
+  whenLoaded: () => restReady,
   announce,
   toast,
   sheet,
@@ -618,6 +765,117 @@ const ctx = {
   formatDate: (iso) => formatDate(iso, lang)
 };
 
+/* ───────────── what is fetched after the first screen ───────────── */
+
+let loaded = false;
+let restDone = () => {};
+const restReady = new Promise((resolve) => { restDone = resolve; });
+
+// Resolves after the next picture of the page (or shortly, where a hidden page gets no pictures).
+function painted() {
+  return new Promise((resolve) => {
+    let done = false;
+    const go = () => { if (!done) { done = true; resolve(); } };
+    if (typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(() => window.setTimeout(go, 0));
+    window.setTimeout(go, 300);
+  });
+}
+// Resolves when the page has a quiet moment.
+function idle(limit) {
+  return new Promise((resolve) => {
+    if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(() => resolve(), { timeout: limit || 800 });
+    else window.setTimeout(resolve, 50);
+  });
+}
+// Asks the browser to fetch program files side by side, before the part that needs them asks one after another.
+function fetchAhead(files) {
+  for (const file of files) {
+    try {
+      const link = document.createElement("link");
+      link.rel = "modulepreload";
+      link.href = new URL(file, import.meta.url).href;
+      document.head.appendChild(link);
+    } catch (e) { /* the file is then fetched when it is needed */ }
+  }
+}
+
+// The styles of the other screens are not needed for the conversation screen: they are put in force after it is drawn.
+let stylesReady = null;
+function viewStyles() {
+  if (stylesReady) return stylesReady;
+  const link = document.querySelector("link[data-late]");
+  if (!link || link.media !== "print") return (stylesReady = Promise.resolve());
+  stylesReady = new Promise((resolve) => {
+    const timer = window.setTimeout(resolve, 5000);
+    const done = () => { window.clearTimeout(timer); resolve(); };
+    const check = () => { if (link.sheet) done(); else { link.addEventListener("load", done, { once: true }); link.addEventListener("error", done, { once: true }); } };
+    link.media = "all";
+    check();
+  });
+  return stylesReady;
+}
+
+const VIEW_FILES = ["learn", "topic", "journey", "myths", "visit", "sources", "about"];
+const viewModules = new Map();
+function viewModule(name) {
+  if (!viewModules.has(name)) viewModules.set(name, import("./views/" + name + ".js").catch((error) => { viewModules.delete(name); throw error; }));
+  return viewModules.get(name);
+}
+// While the page is idle the other screens are fetched one by one, so that opening one does not wait for the network.
+async function fetchViews() {
+  try {
+    await idle(1500);
+    await loadViewStrings();
+    for (const name of VIEW_FILES) {
+      await idle(1500);
+      await viewModule(name).catch(() => null);
+    }
+  } catch (e) { /* a screen is then fetched when it is opened */ }
+}
+
+// The knowledge, the search and the conversation part. Fetched side by side; the search index is then built while
+// the page is idle, and the conversation takes over from its stand-in.
+async function loadRest() {
+  fetchAhead(["./core/conversation.js", "./core/safety.js", "./core/retrieval.js", "./core/grounding.js", "./core/engine-device.js",
+    "./core/engine-server.js", "./core/engine-live.js", "./core/engine-artifact.js", "./server-flag.js"]);
+  const [data, lib, core, safe] = await Promise.all([
+    import("../data/kb.js").catch(() => null),
+    import("../data/health.js").catch(() => null),
+    import("./core/conversation.js").catch(() => null),
+    import("./core/safety.js").catch(() => null)
+  ]);
+  if (data && data.kb && Array.isArray(data.kb.cards)) kb = data.kb;
+  if (lib && lib.health && Array.isArray(lib.health.topics)) health = lib.health;
+  if (safe && safe.SAFETY_SOURCES && typeof safe.SAFETY_SOURCES === "object") safetySources = safe.SAFETY_SOURCES;
+
+  let made = null;
+  if (data && data.kb && core && typeof core.createConversation === "function") {
+    await idle(600);
+    try {
+      // The search index is the heavy part. Where the conversation part offers to build it in short turns, that way
+      // is used, so that the page stays responsive while it is prepared.
+      if (typeof core.prepareConversation === "function") made = await core.prepareConversation({ kb, health, config, env: { inFrame: env.inFrame } });
+      else made = core.createConversation({ kb, health, config, env: { inFrame: env.inFrame } });
+    } catch (e) { made = null; }
+  }
+  if (made) convo.attach(made);
+  else convo.fail();
+  loaded = true;
+  document.documentElement.dataset.data = made ? "1" : "0";
+  restDone();
+
+  // The campaign server, when there is one: counts and the "did this help?" control.
+  const server = convo.server;
+  if (server && typeof server.probe === "function") {
+    Promise.resolve().then(() => server.probe()).then((found) => {
+      serverOn = !!(found && found.ok);
+      if (!serverOn) return;
+      count("open", readRoute().hash); // once for each start of the app
+      if (talk && typeof talk.refresh === "function") talk.refresh(); // the quiet "did this help?" control may now show
+    }).catch(() => {});
+  }
+}
+
 /* ───────────── start ───────────── */
 
 async function start() {
@@ -626,65 +884,45 @@ async function start() {
   document.body.classList.toggle("is-framed", env.inFrame);
   paintFrame();
 
-  const [core, lib, safe] = await Promise.all([
-    import("./core/conversation.js").catch(() => null),
-    import("../data/health.js").catch(() => null),
-    import("./core/safety.js").catch(() => null)
-  ]);
-  if (lib && lib.health && Array.isArray(lib.health.topics)) health = lib.health;
-  if (safe && safe.SAFETY_SOURCES && typeof safe.SAFETY_SOURCES === "object") safetySources = safe.SAFETY_SOURCES;
-  if (core && typeof core.createConversation === "function") {
-    try {
-      convo = core.createConversation({ kb, health, config, env: { inFrame: env.inFrame } }) || convo;
-    } catch (e) {
-      convo = quietConversation();
-    }
-  }
-  // The conversation part restores the place of care, "who is this about" and sound by itself; the frame sets the language.
-  try { convo.setLang(lang); } catch (e) { /* the default language stays */ }
-  try {
-    convo.on("notice", (note) => {
-      if (!note || hush > 0 || note.code === "country") return;
-      const known = t("notice." + note.code);
-      const text = note.text || (known !== "notice." + note.code ? known : "");
-      if (text) toast(text);
-    });
-  } catch (e) { /* no notices */ }
-
+  // These reach the real conversation through its stand-in, whenever it arrives.
+  convo.on("notice", (note) => {
+    if (!note || hush > 0 || note.code === "country") return;
+    const known = t("notice." + note.code);
+    const text = note.text || (known !== "notice." + note.code ? known : "");
+    if (text) toast(text);
+  });
   // The sign-off list arrives a moment after the start: the screen that is open is drawn again without its stamps.
-  try {
-    convo.on("review", (table) => {
-      signedOff = table && typeof table === "object" ? table : {};
-      if (!Object.keys(signedOff).length) return;
-      if (page.key) remountPage();
-      if (talk && typeof talk.refresh === "function") talk.refresh();
-    });
-  } catch (e) { /* the stamps simply follow config.js */ }
-
-  if (convo.server && typeof convo.server.probe === "function") {
-    Promise.resolve().then(() => convo.server.probe()).then((found) => {
-      serverOn = !!(found && found.ok);
-      if (!serverOn) return;
-      count("open", readRoute().hash); // once for each start of the app
-      if (talk && typeof talk.refresh === "function") talk.refresh(); // the quiet "did this help?" control may now show
-    }).catch(() => {});
-  }
+  convo.on("review", (table) => {
+    signedOff = table && typeof table === "object" ? table : {};
+    if (!Object.keys(signedOff).length) return;
+    if (page.key) remountPage();
+    if (talk && typeof talk.refresh === "function") talk.refresh();
+  });
 
   // The first tap or key press lets sound play on phones that need it.
   const firstTouch = () => {
     window.removeEventListener("pointerdown", firstTouch, true);
     window.removeEventListener("keydown", firstTouch, true);
-    try { if (typeof convo.unlock === "function") convo.unlock(); } catch (e) { /* sound stays as it is */ }
+    try { convo.unlock(); } catch (e) { /* sound stays as it is */ }
   };
   window.addEventListener("pointerdown", firstTouch, true);
   window.addEventListener("keydown", firstTouch, true);
 
+  // The first screen: drawn now, from what is already here.
   talk = mountTalk(talkRoot, ctx);
   window.addEventListener("hashchange", () => showRoute());
   window.addEventListener("online", () => { env.online = true; });
   window.addEventListener("offline", () => { env.online = false; toast(t("notice.offline")); });
-  await showRoute({ quiet: true });
+  const shown = showRoute({ quiet: true });
+  document.documentElement.dataset.first = "1";
+
+  // Everything else comes after that first picture.
+  await painted();
+  viewStyles();
+  await loadRest().catch(() => { convo.fail(); loaded = true; restDone(); });
+  await shown.catch(() => {});
   document.documentElement.dataset.ready = "1";
+  fetchViews();
 
   if (env.canServiceWorker) {
     const register = () => { navigator.serviceWorker.register("sw.js").catch(() => {}); };

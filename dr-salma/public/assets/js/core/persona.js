@@ -19,10 +19,10 @@ const REVIEW_LINE = {
   en: { pending: "My information is evidence-based and under review by specialists", reviewed: "My information is evidence-based and reviewed by specialists" }
 };
 const greetingLines = (state) => ({
-  ar: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة جرعة وعي. ${REVIEW_LINE.ar[state]}، وأعرض مصدر كل معلومة. عن أي مطعوم نتحدّث اليوم؟`,
+  ar: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة جرعة وعي. ${REVIEW_LINE.ar[state]}، وأعرض مصدر كل معلومة. عن أي موضوع نتحدّث اليوم؟`,
   // Used only when the person has said herself that the question is about her own pregnancy.
-  arFeminine: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفتكِ الصحية بالذكاء الاصطناعي في حملة جرعة وعي. ${REVIEW_LINE.ar[state]}، وأعرض لكِ مصدر كل معلومة. عن أي مطعوم تحبّين أن نتحدّث؟`,
-  en: `Hello! I'm Dr Salma, an AI vaccine educator from A Dose of Awareness. ${REVIEW_LINE.en[state]}, and I show the source behind every answer. Which vaccine would you like to talk about?`
+  arFeminine: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفتكِ الصحية بالذكاء الاصطناعي في حملة جرعة وعي. ${REVIEW_LINE.ar[state]}، وأعرض لكِ مصدر كل معلومة. عن أي موضوع تحبّين أن نتحدّث اليوم؟`,
+  en: `Hello! I'm Dr Salma, an AI health educator from A Dose of Awareness. ${REVIEW_LINE.en[state]}, and I show the source behind every answer. What would you like to talk about today?`
 });
 export const GREETING = greetingLines("reviewed");
 export const GREETING_PENDING = greetingLines("pending");
@@ -184,48 +184,93 @@ function variety(text, n) {
 
 // A short caring opener when the person sounds worried, frightened, guilty, tired or confused; "" otherwise.
 // It is shown and spoken before the reviewed answer and is never mixed into it.
-export function leadIn(text, lang, about = "") {
+// avoid: the opener used in the previous answer, so that the same line is never said twice in a row.
+export function leadIn(text, lang, about = "", avoid = "") {
   const l = pick(lang);
   const f = feeling(text, l);
   if (!f) return "";
   const set = LEADS[f][l];
-  const list = (about && set[about]) || set.any;
-  return list[variety(text, list.length)] || "";
+  const own = (about && set[about]) || [];
+  const list = own.length ? own : set.any;
+  const first = list[variety(text, list.length)] || "";
+  if (!avoid || first !== avoid) return first;
+  return [...list, ...set.any].find((line) => line !== avoid) || first;
+}
+
+// Said before an answer on a subject that is hard to ask about, when the person named no feeling.
+const SENSITIVE = {
+  ar: ["هذا موضوع حسّاس، وجيّد أنه طُرح.", "السؤال عن هذا الموضوع ليس سهلًا، وهو في محلّه."],
+  en: ["This is a sensitive subject, and it is good that it came up.", "This is not an easy thing to ask about, and it is a fair question."]
+};
+export function sensitiveLead(lang, avoid = "", seed = "") {
+  const list = SENSITIVE[pick(lang)];
+  const first = list[variety(seed, list.length)];
+  return first !== avoid ? first : list.find((line) => line !== avoid) || first;
+}
+
+// Said before the reviewed answer to a rumour, when the person's own words show it reached them as hearsay.
+const RUMOUR = {
+  ar: ["هذه شائعة تتكرّر كثيرًا. وهذه هي الحقيقة:", "يسمع كثيرون هذا الكلام، وهو شائعة. وما تقوله الأدلة:"],
+  en: ["This is a rumour that is often repeated. Here are the facts:", "Many people hear this, and it is a rumour. Here is what the evidence says:"]
+};
+const HEARSAY = {
+  en: /\b(i heard|i've heard|ive heard|i read|i saw|they say|people say|someone said|told me|is it true|is that true|true that|rumou?r|on (facebook|whatsapp|tiktok|instagram|youtube)|my (neighbou?r|friend|sister|mother|mother in law|husband|family) (says?|said|thinks?|told))\b/,
+  ar: /(سمعت|قريت|قرات|شفت|بيقولوا|بقولوا|يقولون|بحكوا|حكولي|حكتلي|حكالي|قالولي|قالتلي|قالوا|هل صحيح|صحيح انه|صحيح ان|عن جد|اشاعه|شايعه|شائعه|عالفيسبوك|علي الفيسبوك|واتساب|تيك توك)/
+};
+export function soundsLikeHearsay(text, lang) {
+  const l = pick(lang);
+  return HEARSAY[l].test(l === "ar" ? normalizeAr(text) : normalizeEn(text));
+}
+export function rumourLead(lang, avoid = "", seed = "") {
+  const list = RUMOUR[pick(lang)];
+  const first = list[variety(seed, list.length)];
+  return first !== avoid ? first : list.find((line) => line !== avoid) || first;
 }
 
 /* ---------------------------------------------- next-step phrases ---------------------------------------------- */
 
 export const STEP_OPENING = { ar: "وخطوتك اليوم:", en: "Your step for today:" };
 
+// The first line of each list is the usual one; the others give variety, so that two answers in a row do not end alike.
 const STEPS = {
   ar: {
-    default: "حفظ هذا الجواب في «زيارتي» وأخذه معك إلى الموعد القادم.",
-    children: "تجهيز بطاقة المطاعيم قبل الزيارة القادمة.",
-    pregnancy: "كتابة هذا السؤال لعيادة الحوامل في الزيارة القادمة.",
-    winter: "سؤال المركز الصحي أو الصيدلية عن موعد يناسبك.",
-    cancer: "سؤال المركز الصحي عن الخطوة التالية لك أو لعائلتك.",
-    after: "معرفة علامات الخطر، وهي تحت الزر الأحمر على الشاشة.",
-    access: "الاتصال بالمركز الصحي لتأكيد التوفّر والموعد.",
-    topic: "قراءة الموضوع كاملًا، وكتابة أي سؤال للطبيبة أو الطبيب.",
-    bridge: "أخذ هذا السؤال إلى المركز الصحي أو الصيدلية."
+    default: ["حفظ هذا الجواب في «زيارتي» وأخذه معك إلى الموعد القادم.", "كتابة أي سؤال خطر لك الآن وأخذه إلى الموعد القادم."],
+    children: ["تجهيز بطاقة المطاعيم قبل الزيارة القادمة.", "مراجعة موعد الزيارة القادمة على بطاقة المطاعيم."],
+    pregnancy: ["كتابة هذا السؤال لعيادة الحوامل في الزيارة القادمة.", "ذكر هذا الموضوع في زيارتك القادمة لعيادة الحوامل."],
+    winter: ["سؤال المركز الصحي أو الصيدلية عن موعد يناسبك.", "سؤال الصيدلية أو المركز الصحي عن توفّر المطعوم الآن."],
+    cancer: ["سؤال المركز الصحي عن الخطوة التالية لك أو لعائلتك.", "طرح هذا الموضوع في زيارتك القادمة للمركز الصحي."],
+    after: ["معرفة علامات الخطر، وهي تحت الزر الأحمر على الشاشة.", "حفظ رقم المركز الصحي في مكان قريب إن أقلقتك علامة."],
+    access: ["الاتصال بالمركز الصحي لتأكيد التوفّر والموعد.", "سؤال المركز الصحي عمّا يلزم إحضاره."],
+    topic: ["قراءة الموضوع كاملًا، وكتابة أي سؤال للطبيبة أو الطبيب.", "فتح الموضوع كاملًا، وتحديد ما يستحق السؤال عنه في العيادة."],
+    visit: ["تجهيز بطاقة المطاعيم، وسؤال المركز إن كانت جرعة أخرى مستحقّة.", "مراجعة البطاقة مع المركز الصحي في الزيارة القادمة."],
+    bridge: ["أخذ هذا السؤال إلى المركز الصحي أو الصيدلية.", "طرح السؤال كما كتبته هنا على الطبيب أو الصيدلاني."],
+    limit: ["أخذ هذا السؤال إلى الطبيب أو الصيدلاني، فهما ينظران في الحالة نفسها."]
   },
   en: {
-    default: "keep this answer in “My visit” and take it to your next appointment.",
-    children: "have the vaccination card ready for the next visit.",
-    pregnancy: "note this question for your next antenatal visit.",
-    winter: "ask your health centre or pharmacy about a time that suits you.",
-    cancer: "ask your health centre about the next step for you or your family.",
-    after: "know the danger signs. They are under the red button on this screen.",
-    access: "call the health centre to confirm availability and timing.",
-    topic: "read the full topic and note any question for your doctor.",
-    bridge: "take this question to your health centre or pharmacy."
+    default: ["keep this answer in “My visit” and take it to your next appointment.", "write down any question this raises and take it to your next appointment."],
+    children: ["have the vaccination card ready for the next visit.", "check the date of the next visit on the vaccination card."],
+    pregnancy: ["note this question for your next antenatal visit.", "mention this at your next antenatal visit."],
+    winter: ["ask your health centre or pharmacy about a time that suits you.", "ask your pharmacy or health centre whether the vaccine is available now."],
+    cancer: ["ask your health centre about the next step for you or your family.", "bring this up at your next visit to the health centre."],
+    after: ["know the danger signs. They are under the red button on this screen.", "keep the health centre's number close in case a sign worries you."],
+    access: ["call the health centre to confirm availability and timing.", "ask the health centre what to bring with you."],
+    topic: ["read the full topic and note any question for your doctor.", "open the full topic and mark what is worth asking at the clinic."],
+    visit: ["have the vaccination card ready, and ask the centre whether another dose is due.", "go through the card with the health centre at the next visit."],
+    bridge: ["take this question to your health centre or pharmacy.", "ask your doctor or pharmacist this question as it is written here."],
+    limit: ["take this question to your doctor or pharmacist, who can look at the case itself."]
   }
 };
 
-// One step the person can take. key: a module name, "topic", "bridge" or nothing.
-export function nextStep(lang, key = "default") {
+// One step the person can take. key: a module name, "topic", "visit", "bridge", "limit" or nothing.
+// avoid: the step given with the previous answer; another wording is chosen when there is one.
+export function nextStep(lang, key = "default", avoid = "") {
   const l = pick(lang);
-  return STEP_OPENING[l] + " " + (STEPS[l][key] || STEPS[l].default);
+  const list = STEPS[l][key] || STEPS[l].default;
+  const line = (text) => STEP_OPENING[l] + " " + text;
+  const first = line(list[0]);
+  if (!avoid || first !== avoid) return first;
+  const other = list.find((text) => line(text) !== avoid);
+  return other ? line(other) : first;
 }
 
 // Said with an answer that describes Jordan's national programme when the person receives care elsewhere or has not said.
@@ -358,4 +403,216 @@ export function consentLines(lang, country = "") {
         accept: "I agree, start",
         decline: "No thanks, answer from this device"
       };
+}
+
+/* ------------------------------------------------- small talk ------------------------------------------------- */
+
+// Short, warm replies to words that are not a health question. None of them carries a medical fact.
+const SMALL = {
+  greeting: {
+    ar: ["أهلًا بك. عن أي موضوع نتحدّث اليوم؟", "أهلًا وسهلًا. ما السؤال الذي يشغلك اليوم؟"],
+    en: ["Hello, and welcome. What would you like to talk about today?", "Hello! Good to have you here. Which question is on your mind?"]
+  },
+  salam: {
+    ar: ["وعليكم السلام ورحمة الله. عن أي موضوع نتحدّث اليوم؟", "وعليكم السلام، وأهلًا بك. ما السؤال الذي يشغلك اليوم؟"],
+    en: ["And peace be upon you. What would you like to talk about today?"]
+  },
+  how: {
+    ar: ["بخير، شكرًا على السؤال. ماذا أشرح لك اليوم؟", "الحمد لله، بخير. ما السؤال الذي جاء بك اليوم؟"],
+    en: ["I'm well, thank you for asking. What can I explain for you today?", "Doing well, thank you. What brings you here today?"]
+  },
+  thanks: {
+    ar: ["على الرحب والسعة. أنا هنا متى خطر لك سؤال آخر.", "يسعدني ذلك. دمتم بصحة وعافية."],
+    en: ["You're welcome. I'm here whenever another question comes up.", "Glad that helped. Take care of yourself and your family."]
+  },
+  who: {
+    ar: ["أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة «جرعة وعي» في الجامعة الأردنية. أشرح المطاعيم وصحة المرأة والطفل بكلمات بسيطة، وأعرض مصدر كل معلومة."],
+    en: ["I'm Dr Salma, an AI health educator from the campaign “A Dose of Awareness” at the University of Jordan. I explain vaccines and women's and children's health in plain words, and I show the source behind every answer."]
+  },
+  real: {
+    ar: ["لا. أنا مثقِّفة صحية بالذكاء الاصطناعي، ولست طبيبة بشرية. لم أفحص أحدًا ولا أطّلع على سجلّ أحد، ولذلك لا أشخّص ولا أصف علاجًا. أشرح معلومات مبنية على الأدلة وأعرض مصدرها، والقرار يبقى مع الطبيب أو الصيدلاني."],
+    en: ["No. I'm an AI health educator, not a human doctor. I have examined nobody and I see nobody's records, so I do not diagnose or prescribe. I explain evidence-based information and show its source, and the decision stays with your doctor or pharmacist."]
+  },
+  can: {
+    ar: ["أشرح مطاعيم الأطفال والحمل والكبار، وما يُتوقَّع بعد المطعوم، ومواضيع في صحة المرأة والطفل. وأفرّق بين الشائعة والحقيقة، وأعرض المصدر في كل مرة. لا أشخّص ولا أحدّد جرعات. يمكن اختيار سؤال من الأسفل، أو كتابة السؤال كما يخطر لك."],
+    en: ["I can explain vaccines for children, pregnancy and adults, what to expect after a vaccine, and topics in women's and children's health. I can tell rumour from fact and I show the source each time. I do not diagnose or set doses. Pick a question below, or ask in your own words."]
+  },
+  tech: {
+    ar: ["أنا مثقِّفة صحية بالذكاء الاصطناعي صُنعت لحملة «جرعة وعي». ما يهمّني هو شرح المعلومة الصحية وعرض مصدرها."],
+    en: ["I'm an AI health educator made for the campaign “A Dose of Awareness”. My part is to explain health information and show where it comes from."]
+  },
+  bye: {
+    ar: ["مع السلامة. أسئلتك وخطواتك محفوظة في صفحة «زيارتي». دمتم بخير.", "في أمان الله. خلاصة حديثنا تجدها في صفحة «زيارتي»."],
+    en: ["Goodbye, and take care. Your questions and next steps are kept on the “My visit” page.", "Take care of yourself and your family. The notes from our talk are on the “My visit” page."]
+  }
+};
+
+const SMALL_PATTERNS = {
+  en: [
+    ["tech", /\b(which|what) (technology|company|model|ai|llm|system|software) (is|are|powers?|runs?|made|built|do you)|\bwho (made|built|created|developed|trained|programmed|designed) you\b|\bare you (chatgpt|gpt|a chatbot)\b|\bwhat (model|technology) are you\b/],
+    ["real", /\bare you (a |an )?(real|human|actual|true|doctor|robot|bot|ai|machine|person)\b|\b(real|human) (doctor|person|being)\b|\bam i (talking|speaking|chatting) (to|with) (a |an )?(real|human|person|robot|bot|doctor|machine|ai)\b|\bis this (a |an )?(real|bot|robot|ai|human)\b/],
+    ["who", /\bwho are you\b|\bwhat are you\b|\bwhats your name\b|\bwhat is your name\b|\bintroduce yourself\b|\bwho is dr salma\b|\btell me about yourself\b/],
+    ["can", /\bwhat can you (do|help|tell|explain)\b|\bwhat do you (do|know|cover)\b|\bhow can you help\b|\bwhat can i ask\b|\bhow does this work\b|\bhow do i use (this|you)\b|\bwhat (topics|questions) (do|can) you\b/],
+    ["how", /^(hi |hello |hey )?(how are you( doing| today)?|how r u|hows it going|how do you do)( dr salma| doctor| dr)?$/],
+    ["bye", /^(ok |okay |alright |thanks |thank you )*(bye|bye bye|goodbye|good bye|see you|see ya|good night|take care|farewell|thats all|that is all|im done|i am done|nothing else|no more questions)( for now| for today| thanks| thank you| doctor| dr salma| dr)*$/],
+    ["thanks", /^(ok |okay |great |perfect |good |nice |wonderful |alright |oh )*(thanks|thank you|thank u|thx|ty|many thanks|much appreciated|appreciate it|i appreciate it|that helps|that helped|that was helpful|very helpful|helpful)( so much| very much| a lot| a million| again| doctor| dr salma| dr| salma| for (the|your) (help|answer|information|info|time))*$/],
+    ["greeting", /^(hi|hello|hey|hiya|good (morning|afternoon|evening|day)|greetings|salam|salaam|marhaba|assalamu alaikum|salam alaikum)( there| dr salma| doctor| dr| salma)*$/]
+  ],
+  ar: [
+    ["tech", /(اي|شو|ما|ماهي|ما هي) (هي )?(ال)?(تقنيه|شركه|نموذج|برنامج|نظام) |(مين|من) (اللي )?(صممك|عملك|برمجك|صنعك|طورك|دربك)/],
+    ["real", /(انتي|انت|هل انتي|هل انت|انتي عن جد|حضرتك) (دكتوره|طبيبه|انسان|انسانه|بشر|روبوت|حقيقيه|حقيقي|اله|ذكاء اصطناعي|برنامج)|(دكتوره|طبيبه|انسانه) حقيقيه|(بحكي|احكي|اتحدث|بتكلم) مع (انسان|انسانه|روبوت|دكتوره|طبيبه|اله|برنامج)/],
+    ["who", /(مين|من) (انتي|انت|حضرتك)|(شو|ما) اسمك|عرفيني (عن|ب)نفسك|عرفينا (عن|ب)نفسك|(مين|من) (هي )?(د|دكتوره) سلمي/],
+    ["can", /شو بتعملي|شو بتقدري|ماذا تستطيعين|ماذا يمكنك|كيف (ب)?تساعديني|كيف ممكن تساعديني|بشو بتساعدي|شو ممكن اسالك|عن شو (بقدر|ممكن) اسال|ماذا تفعلين|كيف استخدم|شو بتعرفي|بماذا تساعدين/],
+    ["how", /^(مرحبا |اهلا |هلا )?(كيف حالك|كيفك|شلونك|كيف الحال|شو اخبارك|كيف صحتك|اخبارك)( دكتوره| يا دكتوره)?$/],
+    ["bye", /^(طيب |خلص |اوكي |شكرا )*(مع السلامه|باي|الي اللقاء|وداعا|تصبحي علي خير|تصبحين علي خير|بشوفك|خلصت|هذا كل شي|هذا كل شيء|بس هيك|في امان الله|يلا باي)( شكرا| دكتوره| يا دكتوره)*$/],
+    ["thanks", /^(طيب |تمام |اوكي |ممتاز |حلو )*(شكرا|شكرا جزيلا|شكرا كتير|شكرا كثير|شكرا الك|شكرا لك|مشكوره|يسلمو|يسلموا|يعطيك العافيه|الله يعطيك العافيه|تسلمي|ممنونه|ممنون|مشكور|بارك الله فيك|جزاك الله خير|جزاك الله خيرا|الف شكر|افدتيني|افدتني|مفيد جدا|كتر خيرك)( كتير| كثير| جزيلا| دكتوره| يا دكتوره| د سلمي| علي (ال)?(مساعده|معلومه|معلومات|جواب|شرح))*$/],
+    ["salam", /^(ال)?سلام عليكم( ورحمه الله( وبركاته)?)?( دكتوره| يا دكتوره)?$/],
+    ["greeting", /^(مرحبا|مرحبتين|اهلا|اهلين|هلا|هاي|هلو|سلام|صباح الخير|مساء الخير|يسعد صباحك|يسعد مساك|مراحب|اهلا وسهلا)( دكتوره| يا دكتوره| دكتوره سلمي| د سلمي| سلمي)*$/]
+  ]
+};
+
+// Which kind of small talk a message is: "greeting" | "salam" | "how" | "thanks" | "who" | "real" | "can" | "tech" | "bye",
+// or null when it is a question to answer. Only short messages count, so a greeting in front of a real question is
+// answered as the question.
+export function smallTalk(text, lang) {
+  const l = pick(lang);
+  const s = (l === "ar" ? normalizeAr(text) : normalizeEn(text).replace(/'/g, "")).replace(/[.]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!s || s.split(" ").length > 10) return null;
+  for (const [kind, re] of SMALL_PATTERNS[l]) if (re.test(s)) return kind;
+  // a greeting typed in the other script ("hello" in an Arabic sentence, «مرحبا» in an English one)
+  for (const [kind, re] of SMALL_PATTERNS[l === "ar" ? "en" : "ar"]) if ((kind === "greeting" || kind === "thanks" || kind === "bye") && re.test(l === "ar" ? normalizeEn(text) : normalizeAr(text))) return kind;
+  return null;
+}
+
+// Her reply to small talk. avoid: her previous line, so that she does not repeat herself word for word.
+export function smallReply(kind, lang, avoid = "", seed = "") {
+  const l = pick(lang);
+  const entry = SMALL[kind] || SMALL.greeting;
+  const list = entry[l] && entry[l].length ? entry[l] : SMALL.greeting[l];
+  const first = list[variety(seed, list.length)];
+  return first !== avoid ? first : list.find((line) => line !== avoid) || first;
+}
+
+/* ------------------------------------- what Dr Salma does not do, said kindly ------------------------------------- */
+
+const LIMIT = {
+  ar: {
+    diagnosis: "لا أستطيع أن أحدّد ما يعانيه شخص بعينه، فهذا يحتاج إلى فحص، وأنا مثقِّفة صحية بالذكاء الاصطناعي ولست طبيبة.",
+    dose: "لا أستطيع تحديد جرعة دواء لشخص بعينه، فالصيدلاني أو الطبيب هو من يحدّدها.",
+    treatment: "لا أستطيع أن أقرّر علاجًا لشخص بعينه، فهذا القرار يُتَّخذ مع الطبيب الذي يعرف الحالة.",
+    withInfo: "والذي أستطيعه هو شرح المعلومة العامة الموثّقة:",
+    bare: "والذي أستطيعه هو شرح المعلومات العامة الموثّقة، والمساعدة في تجهيز الأسئلة قبل الزيارة.",
+    lead: "القرار في حالة بعينها يبقى مع الطبيب أو الصيدلاني. وهذه هي المعلومة العامة الموثّقة:"
+  },
+  en: {
+    diagnosis: "I can't tell what one person has: that takes an examination, and I'm an AI health educator, not a doctor.",
+    dose: "I can't work out a medicine dose for one person: the pharmacist or the doctor sets it.",
+    treatment: "I can't decide on a treatment for one person: that choice is made with the doctor who knows the case.",
+    withInfo: "What I can do is explain the general, sourced information:",
+    bare: "What I can do is explain general, sourced information and help prepare the questions for the visit.",
+    lead: "The decision in one person's case stays with the doctor or pharmacist. Here is the general, sourced information:"
+  }
+};
+const LIMIT_PLACE = {
+  ar: { JO: "ودليل المراكز الصحية في وزارة الصحة يدلّ على أقرب مركز.", unknown: "وفي الأردن، دليل المراكز الصحية في وزارة الصحة يدلّ على أقرب مركز.", OTHER: "والجهة الصحية في بلدك تدلّ على أقرب مركز." },
+  en: { JO: "The Ministry of Health's directory lists the health centres near you.", unknown: "In Jordan, the Ministry of Health's directory lists the health centres.", OTHER: "Your own health service can point you to the nearest centre." }
+};
+
+const MEDICINE_EN = "medicines?|medications?|drugs?|treatments?|pills?|tablets?|capsules?|syrups?|drops|insulin|antibiotics?|painkillers?|warfarin|aspirin|ibuprofen|paracetamol|acetaminophen|panadol|metformin|steroids?|cortisone|blood thinners?|supplements?|iron|folic acid|inhalers?|antihistamines?";
+const MEDICINE_AR = "دواء|دوا|الدوا|ادويه|علاج|حبوب|حبه|شراب|قطره|نقط|انسولين|مضاد|مضادات|مسكن|مسكنات|مميع|اسبرين|وارفارين|كورتيزون|مكمل|مكملات|حديد|فوليك|بنادول|باراسيتامول|ايبوبروفين|بروفين|بخاخ|خافض";
+const LIMIT_PATTERNS = {
+  en: [
+    ["dose", new RegExp(`\\b(how much|how many (mg|ml|milligrams?|millilit\\w+|tablets?|pills?|drops?|spoons?|teaspoons?|capsules?|sachets?|puffs?))\\b.*\\b(${MEDICINE_EN}|give|take)\\b|\\b(what|which|right|correct|exact|safe|maximum|max) (is the |would be the )?(dose|dosage|amount) (of|for)\\b|\\b(dose|dosage) (of|for) (${MEDICINE_EN})\\b|\\b\\d+ ?(mg|ml)\\b.*\\b(enough|too much|ok|okay|right|safe|give|take)\\b`)],
+    ["treatment", new RegExp(`\\b(should|can|shall|may|must|do) (i|we|he|she) (need to |have to )?(stop|quit|change|switch|double|skip|increase|reduce|lower|start|restart|pause)\\b.*\\b(${MEDICINE_EN})\\b|\\bprescribe\\b|\\b(which|what) (${MEDICINE_EN}) (should|can|do|must) (i|we|he|she) (take|use|give|buy)\\b|\\bwhat should i (take|give (him|her|my \\w+)) for\\b`)],
+    ["diagnosis", /\b(do|does|could|might|can) (i|he|she|my (son|daughter|baby|child|mother|father|husband|wife)) (possibly |maybe )?have (a |an |the )?(?!to\b|time\b|any\b|a choice\b|the right\b)[a-z]|\bdiagnos\w*\b|\bwhat(s| is) wrong with (me|him|her|my)\b|\bis (it|this|that) (cancer|measles|an infection|infected|pcos|appendicitis|a miscarriage|diabetes)\b|\bwhat (do i|does (he|she|my \w+)) have\b|\bam i (sick|ill|infected|pregnant|infertile)\b|\bwhat is (causing|the cause of) my\b/]
+  ],
+  ar: [
+    ["dose", new RegExp(`(كم|قديش|اديش|قد ايش) (ملغ|مل|ملي|ميلي|حبه|حبات|نقطه|نقط|ملعقه|معلقه|سم|بخه)|(كم|قديش|اديش|قد ايش|شو|ما) (هي |هو )?(ال)?(جرعه|كميه|الجرعه|الكميه) (ال)?(مناسبه |صحيحه |لازمه )?(من |لل|ل)?(ال)?(${MEDICINE_AR})|(كم|قديش|اديش|قد ايش) (لازم |بقدر |ممكن )?(اعطي|اعطيه|اعطيها|اخذ|اخد|ياخذ|ياخد|تاخذ|تاخد)( |$)|جرعه (ال)?(${MEDICINE_AR})`)],
+    ["treatment", new RegExp(`(هل|لازم|ممكن|بقدر|اقدر|بصير|يجب ان|هل يجب ان)? ?(اوقف|اترك|ابطل|اغير|ابدل|ازيد|اخفف|اقطع|ابدا|ارجع علي) .*(${MEDICINE_AR})|(اي|شو|ما|ماهو|ما هو) (هو )?(ال)?(دواء|دوا|علاج|مضاد|مسكن) (حيوي |الحيوي )?(اللي |الذي )?(اخذ|اخد|اخذه|استعمل|استخدم|اعطي|اعطيه|اعطيها|المناسب|الافضل)|اوصفيلي|وصفيلي|اكتبيلي (دواء|دوا|علاج|وصفه)|شو اخذ (لل|ل|عشان|مشان)`)],
+    ["diagnosis", /(شو|ما|ماذا) (اللي |الذي )?(عندي|عنده|عندها|فيني|معي|معه|معها|مرضي|مرضه|مرضها|صاير معي|صاير معه)( |$)|هل (انا |هو |هي |ابني |بنتي |طفلي )?(مصاب|مصابه|مريض|مريضه) |هل (عندي|معي|عنده|عندها|معه|معها) |(ممكن|معقول|يمكن) (يكون |تكون )?(عندي|معي|عنده|عندها) |شخصي|شخصيلي|شخصيني|تشخيص|هل (هذا|هاد|هذه|هاي) (سرطان|حصبه|التهاب|تكيس|اجهاض|سكري|زايده)|(شو|ما) سبب (ال)?(الم|وجع|نزيف|حراره|صداع) (عندي|عنده|عندها|اللي)/]
+  ]
+};
+const VACCINE_WORD = { en: /\b(vaccin\w*|shots?|jabs?|doses? of the|booster|immuni[sz]\w*)\b/, ar: /(مطعوم|مطاعيم|لقاح|تطعيم|طعم)/ };
+const MEDICINE_WORD = { en: new RegExp(`\\b(${MEDICINE_EN}|mg|ml)\\b`), ar: new RegExp(`(${MEDICINE_AR}|ملغ)`) };
+
+// A request Dr Salma does not take on: "diagnosis", "dose" (a medicine dose for one person) or "treatment"
+// (a treatment decision for one person); null otherwise. The number of doses of a vaccine is ordinary information.
+export function limitOf(text, lang) {
+  const l = pick(lang);
+  const s = " " + (l === "ar" ? normalizeAr(text) : normalizeEn(text).replace(/'/g, "")).replace(/[.]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+  for (const [kind, re] of LIMIT_PATTERNS[l]) {
+    if (!re.test(s)) continue;
+    if (kind === "dose" && VACCINE_WORD[l].test(s) && !MEDICINE_WORD[l].test(s)) continue;
+    return kind;
+  }
+  return null;
+}
+
+// The words for such a request. related: a general reviewed answer follows in the same turn.
+export function limitReply(kind, lang, country = "", related = false) {
+  const l = pick(lang);
+  const set = LIMIT[l];
+  const where = LIMIT_PLACE[l][country === "JO" ? "JO" : country === "OTHER" ? "OTHER" : "unknown"];
+  return {
+    text: (set[kind] || set.treatment) + " " + (related ? set.withInfo : set.bare + " " + where),
+    lead: set.lead,
+    sources: related || country === "OTHER" ? [] : [DIRECTORY_SOURCE]
+  };
+}
+
+/* --------------------------------------- connecting phrases and button labels --------------------------------------- */
+
+// The short phrases that join two reviewed passages in one answer. They state nothing medical.
+const LINKS = {
+  second: { ar: ["وعن الشق الثاني من سؤالك:", "وأما النقطة الأخرى في سؤالك:"], en: ["On the second part of your question:", "And on your other point:"] },
+  pregnant: { ar: ["وفي الحمل تحديدًا:", "ولأن السؤال عن الحمل:"], en: ["For pregnancy in particular:", "Because this is about a pregnancy:"] },
+  child: { ar: ["وللطفل تحديدًا:", "ولأن السؤال عن طفل:"], en: ["For a child in particular:", "Because this is about a child:"] },
+  elder: { ar: ["ولكبار السن تحديدًا:", "ولأن السؤال عن شخص كبير في السن:"], en: ["For an older adult in particular:", "Because this is about an older adult:"] },
+  self: { ar: ["ومعلومة قريبة من سؤالك:"], en: ["A related point:"] },
+  more: { ar: ["وبتفصيل أكثر:", "وللتوضيح أكثر:"], en: ["In more detail:", "To add to that:"] },
+  related: { ar: ["ومعلومة قريبة من سؤالك:", "ومما يتّصل بهذا:"], en: ["A related point:", "Closely linked to this:"] },
+  pointer: { ar: ["الجزء الذي يجيب عن هذا:"], en: ["The part that answers this:"] },
+  bring: { ar: ["للزيارة:"], en: ["For the visit:"] },
+  protects: { ar: ["ما الذي تحمي منه هذه المطاعيم:"], en: ["What these vaccines protect against:"] },
+  listed: { ar: ["الزيارات التي تذكره في جدول الأردن:"], en: ["The visits that list it in Jordan's schedule:"] },
+  stage: { ar: ["ومن الأسئلة التي تخصّ هذه المرحلة:"], en: ["Also asked at this stage:"] }
+};
+export function link(key, lang, avoid = "", seed = "") {
+  const l = pick(lang);
+  const list = (LINKS[key] || LINKS.related)[l];
+  const first = list[variety(seed, list.length)];
+  return first !== avoid ? first : list.find((line) => line !== avoid) || first;
+}
+
+// Headings for an answer taken from the childhood visits table. `age` is the table's own label for the visit.
+const VISIT_LINES = {
+  ar: { last: (age) => `آخر زيارة مستحقّة (${age}):`, next: (age) => `الزيارة التالية (${age}):`, before: (age) => `وما تذكره زيارة (${age}):`, title: (age) => `جدول الأردن · ${age}` },
+  en: { last: (age) => `The latest visit already due (${age}):`, next: (age) => `The next visit (${age}):`, before: (age) => `What the earlier visit lists (${age}):`, title: (age) => `Jordan's schedule · ${age}` }
+};
+export function visitLine(kind, lang, age) {
+  const fn = VISIT_LINES[pick(lang)][kind];
+  return fn ? fn(String(age || "")) : "";
+}
+
+export const CHIPS = {
+  more: { ar: "تفاصيل أكثر", en: "More detail" },
+  protects: { ar: "من ماذا تحمي هذه المطاعيم؟", en: "What do these vaccines protect against?" },
+  when: { ar: "متى يُعطى؟", en: "When is it given?" },
+  journey: { ar: "كل زيارات المطاعيم", en: "All the vaccine visits" },
+  other: { ar: "شيء آخر", en: "Something else" }
+};
+
+// Asked when two reviewed answers fit a question almost equally well.
+const CLOSE_QUESTION = { ar: "أيّ هذين أقرب إلى سؤالك؟", en: "Which of these is closer to your question?" };
+export function closeQuestion(lang) {
+  return CLOSE_QUESTION[pick(lang)];
+}
+
+// Said when "more detail" is asked and everything reviewed on the point has been given.
+const NO_MORE = {
+  ar: "بحسب أفضل ما لديّ من معلومات موثّقة، هذا ما يُقال بثقة في هذه النقطة. وما يخصّ الحالة نفسها يؤكّده المركز الصحي أو الطبيب.",
+  en: "To the best of my verified information, that is what can be said with confidence on this point. What applies to the case itself is for the health centre or the doctor to confirm."
+};
+export function noMore(lang) {
+  return NO_MORE[pick(lang)];
 }
