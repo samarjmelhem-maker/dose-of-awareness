@@ -91,10 +91,13 @@ const HEARSAY_AR = [
   new RegExp(`[،,؛.]?\\s*(?:هل\\s+)?(?:هذا|هاد|هاي|هذه|الكلام)?\\s*(?:صحيح|صح|مزبوط|مظبوط|حقيقي)\\s*[؟?]+\\s*$`, "g"),
 ];
 
+// A full stop that ends a sentence is not part of the word before it (the point inside 38.5 stays).
+const endStops = (text) => String(text || "").replace(/\.+(?=\s|$)/g, " ");
+
 // The sentence without the hearsay opening, and whether one was found. A sentence that is nothing but the
 // opening is returned as it came.
 function withoutHearsay(text, lang) {
-  const raw = String(text || "");
+  const raw = endStops(text);
   let s = raw;
   if (lang === "ar") {
     s = s.replace(TASHKEEL, "").replace(/[أإآٱ]/g, "ا");
@@ -374,10 +377,10 @@ function* build(index) {
   }
   for (const item of index.rumours) {
     for (const lang of ["en", "ar"]) {
-      collectVocabulary(index, item.statement && item.statement[lang], lang);
-      if (!item.fromCard) collectVocabulary(index, item.fact && item.fact[lang], lang);
-      collectVocabulary(index, item.why && item.why[lang], lang);
-      for (const k of (item.keywords && item.keywords[lang]) || []) collectVocabulary(index, k, lang);
+      collectVocabulary(index, endStops(item.statement && item.statement[lang]), lang);
+      if (!item.fromCard) collectVocabulary(index, endStops(item.fact && item.fact[lang]), lang);
+      collectVocabulary(index, endStops(item.why && item.why[lang]), lang);
+      for (const k of (item.keywords && item.keywords[lang]) || []) collectVocabulary(index, endStops(k), lang);
     }
     yield;
   }
@@ -436,12 +439,12 @@ function* build(index) {
   for (const item of index.rumours) {
     index.rumourById.set(item.id, item);
     for (const lang of ["en", "ar"]) {
-      const statement = (item.statement && item.statement[lang]) || "";
+      const statement = endStops(item.statement && item.statement[lang]).trim();
       if (!statement) continue;
       const doc = makeDoc(index, { type: "rumour", id: item.id, rumour: item, lang, module: item.group });
-      addPhrases(index, doc, [statement, ...((item.keywords && item.keywords[lang]) || [])], lang);
-      addField(doc, analyse(index, item.fact && item.fact[lang], lang), item.fromCard ? FIELD.text : FIELD.summary);
-      addField(doc, analyse(index, item.why && item.why[lang], lang), FIELD.text);
+      addPhrases(index, doc, [statement, ...((item.keywords && item.keywords[lang]) || []).map(endStops)], lang);
+      addField(doc, analyse(index, endStops(item.fact && item.fact[lang]), lang), item.fromCard ? FIELD.text : FIELD.summary);
+      addField(doc, analyse(index, endStops(item.why && item.why[lang]), lang), FIELD.text);
       // the words that make the claim: the question must state most of them
       doc.claim = [...new Set(analyse(index, statement, lang))].filter((t) => weightOf(index, t) >= 0.4);
       index.rumourDocs[lang].push(doc);
@@ -925,6 +928,52 @@ export function clarify(text, lang) {
   if (!kind) return null;
   const entry = CLARIFY[kind][language];
   return { kind, question: entry.question, options: entry.options.map((o) => ({ ...o })) };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Vaccine subjects that belong to the campaign's other doctor
+// ---------------------------------------------------------------------------------------------
+
+// Dr Salma's field is the health of women and children. A vaccine question outside mother and child goes, with
+// a short line, to her colleague Dr Omar: travel, Hajj and Umrah, vaccines for adults and students, and the
+// campaign's own seasons, games and films. A small list of words in both languages; nothing leaves the device.
+const SCOPE = {
+  en: {
+    vaccine: /\b(vaccin\w*|shots?|jabs?|immuni[sz]\w*|boosters?|doses?)\b/,
+    own: /\b(pregnan\w*|breast ?feed\w*|nursing|bab(y|ies)|infants?|newborns?|toddlers?|child(ren)?|kids?|my (son|daughter|little (one|boy|girl)))\b/,
+    omar: /\b(dr|doctor) omar\b/,
+    hajj: /\b(hajj|haj|hadj|umrah|umra|omra|pilgrim\w*|mecca|makkah)\b/,
+    travel: /\b(travel\w*|trips?|abroad|overseas|flights?|flying)\b/,
+    travelOnly: /\b(yellow fever|travel (vaccin\w*|clinic|health))\b/,
+    adults: /\b(adults?|grown ?ups?|men|husbands?|students?|university|college|employees?|workers?|staff)\b/,
+    campaign: /\b(seasons?|games?|quiz(zes)?|competitions?|films?|movies?)\b.*\b(campaign|dose of awareness)\b|\b(campaign|dose of awareness)\b.*\b(seasons?|games?|quiz(zes)?|competitions?|films?|movies?)\b|\b(four|4) seasons\b|\b(eight|8) vaccines\b|\bvaccine of the (season|month)\b/,
+  },
+  ar: {
+    vaccine: /(مطعوم|مطاعيم|لقاح|لقاحات|تطعيم|تطعيمات|طعم|طعوم|جرعه|جرعات|ابره)/,
+    own: /(حامل|حملي|الحمل|رضاعه|مرضع|برضع|ارضع|طفل|طفلي|طفلتي|اطفال|ابني|بنتي|ابنتي|ولدي|اولادي|رضيع|مولود|البيبي)/,
+    omar: /(^| )(د|دكتور|الدكتور|للدكتور|طبيب|الطبيب) عمر( |$)/,
+    hajj: /(^| )(zztravel|(و|لل|بال|ال)?حج|(ال|لل)?حجاج|(ال|لل)?حاج|مكه|(ال|لل)?مناسك)( |$)/,
+    travel: /(^| )((ال|لل|بال|و)?سفر|(ال)?مسافر(ه|ين)?|اسافر|بسافر|نسافر|بنسافر|مسافرين|للخارج|خارج البلد)( |$)/,
+    travelOnly: /(الحمي الصفراء|مطاعيم السفر|مطعوم السفر|عياده السفر)/,
+    adults: /(^| )((لل|ال)?بالغين|(لل|ال)كبار(?! (في )?(ال)?(سن|عمر))|(لل|ال)?رجال|زوجي|جوزي|(لل|ال)?طلاب|(لل|ال)?طلبه|(ال|لل)?جامعه|جامعي|جامعيه|(ال|لل)?موظفين|(ال|لل)?عاملين)( |$)/,
+    campaign: /(مواسم|موسم|فصول|لعبه|العاب|مسابقه|مسابقات|فيلم|افلام).*(الحمله|حمله|جرعه وعي)|(الحمله|حمله|جرعه وعي).*(مواسم|موسم|فصول|لعبه|العاب|مسابقه|مسابقات|فيلم|افلام)|الفصول الاربعه|المطاعيم الثمانيه|مطعوم (الموسم|الشهر)/,
+  },
+};
+
+// Which of Dr Omar's subjects a question is about: "omar" (he is asked for by name), "hajj", "travel", "adults"
+// or "campaign"; null when the question stays with Dr Salma.
+export function outsideScope(text, lang) {
+  const language = lang || detectLang(text);
+  const rules = SCOPE[language === "ar" ? "ar" : "en"];
+  const s = language === "ar" ? normalizeAr(markUmrah(endStops(text))) : normalizeEn(endStops(text)).replace(/'/g, "");
+  if (!s) return null;
+  if (rules.omar.test(s)) return "omar";
+  if (rules.hajj.test(s)) return "hajj";
+  if (rules.travelOnly.test(s) || (rules.travel.test(s) && rules.vaccine.test(s))) return "travel";
+  if (rules.campaign.test(s)) return "campaign";
+  // a vaccine for an adult or a student, when the question is not about a pregnancy or a child
+  if (rules.adults.test(s) && rules.vaccine.test(s) && !rules.own.test(s)) return "adults";
+  return null;
 }
 
 // ---------------------------------------------------------------------------------------------

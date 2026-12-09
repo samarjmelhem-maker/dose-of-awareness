@@ -1,6 +1,9 @@
 // What it does: holds Dr Salma's own words, the ones that are not medical facts: her greeting, the caring line she
 //   opens with when a person sounds worried, the sentence she uses when a fact still needs confirming, her next-step
-//   phrases, her goodbye and the small messages of the page.
+//   phrases, the words that frame the correction of a rumour, the line that points to her colleague Dr Omar,
+//   her goodbye and the small messages of the page.
+// Who she is: Dr Salma cares for the health of women and children, and above all helps mothers and other
+//   caregivers look after their children. The greeting, the role line and "who are you" all say so.
 // What it costs: nothing. No network, no page access.
 // Use: every line here is part of the reviewed material. Change a line here, have it checked, then publish.
 // Rules kept in this file: no medical claim; in Arabic she speaks of herself in the feminine and addresses the person
@@ -18,11 +21,23 @@ const REVIEW_LINE = {
   ar: { pending: "معلوماتي مبنية على الأدلة العلمية ويراجعها مختصون", reviewed: "معلوماتي مبنية على الأدلة العلمية وراجعها مختصون" },
   en: { pending: "My information is evidence-based and under review by specialists", reviewed: "My information is evidence-based and reviewed by specialists" }
 };
+// What she cares for, said once in the greeting. The Arabic line assumes neither a man nor a woman; the second
+// form is used only when the person has said herself that the question is about her own pregnancy.
+export const CARE_LINE = {
+  ar: "أهتمّ بصحة المرأة والطفل، وأساعد في رعاية الأطفال",
+  arFeminine: "أهتمّ بصحة المرأة والطفل، وأساعدكِ في رعاية صغارك",
+  en: "I care for the health of women and children, and I help mothers and caregivers look after their little ones"
+};
+// The short line under her name.
+export const ROLE = {
+  ar: "مثقِّفة صحية بالذكاء الاصطناعي · صحة المرأة والطفل ورعاية الأطفال",
+  en: "AI health educator · women's and children's health, and caring for children"
+};
 const greetingLines = (state) => ({
-  ar: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة جرعة وعي. ${REVIEW_LINE.ar[state]}، وأعرض مصدر كل معلومة. عن أي موضوع نتحدّث اليوم؟`,
+  ar: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة جرعة وعي. ${CARE_LINE.ar}. ${REVIEW_LINE.ar[state]}، وأعرض مصدر كل معلومة. عن أي موضوع نتحدّث اليوم؟`,
   // Used only when the person has said herself that the question is about her own pregnancy.
-  arFeminine: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفتكِ الصحية بالذكاء الاصطناعي في حملة جرعة وعي. ${REVIEW_LINE.ar[state]}، وأعرض لكِ مصدر كل معلومة. عن أي موضوع تحبّين أن نتحدّث اليوم؟`,
-  en: `Hello! I'm Dr Salma, an AI health educator from A Dose of Awareness. ${REVIEW_LINE.en[state]}, and I show the source behind every answer. What would you like to talk about today?`
+  arFeminine: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفتكِ الصحية بالذكاء الاصطناعي في حملة جرعة وعي. ${CARE_LINE.arFeminine}. ${REVIEW_LINE.ar[state]}، وأعرض لكِ مصدر كل معلومة. عن أي موضوع تحبّين أن نتحدّث اليوم؟`,
+  en: `Hello! I'm Dr Salma, an AI health educator from A Dose of Awareness. ${CARE_LINE.en}. ${REVIEW_LINE.en[state]}, and I show the source behind every answer. What would you like to talk about today?`
 });
 export const GREETING = greetingLines("reviewed");
 export const GREETING_PENDING = greetingLines("pending");
@@ -45,14 +60,14 @@ export const BRIDGE_OPENING = {
 const BRIDGE = {
   ar: {
     close: "بحسب أفضل ما لديّ من معلومات موثّقة، أقرب ما يفيدك هو الأسئلة التالية. والذي يحتاج تأكيدًا هو ما يناسب حالتك بالذات، وهذا يؤكّده المركز الصحي أو عيادة الحوامل أو الصيدلية.",
-    bare: "بحسب أفضل ما لديّ من معلومات موثّقة، الذي أشرحه بثقة هو المطاعيم وصحة المرأة والطفل. ولهذا السؤال، المركز الصحي أو الصيدلية هما الجهة التي تؤكّد لك. وممكن نجرّب السؤال بكلمات ثانية.",
+    bare: "بحسب أفضل ما لديّ من معلومات موثّقة، الذي أشرحه بثقة هو رعاية الأطفال وصحة المرأة ومطاعيم الأم والطفل. ولهذا السؤال، المركز الصحي أو الصيدلية هما الجهة التي تؤكّد لك. وممكن نجرّب السؤال بكلمات ثانية.",
     JO: "ودليل المراكز الصحية في وزارة الصحة يدلّك على أقرب مركز.",
     unknown: "وفي الأردن، دليل المراكز الصحية في وزارة الصحة يدلّك على أقرب مركز.",
     OTHER: "والجهة الصحية في بلدك تدلّك على أقرب مركز."
   },
   en: {
     close: "To the best of my verified information, the closest answers to your question are the ones below. What still needs confirming is how this applies to your own situation, and your health centre, antenatal clinic or pharmacist can confirm that.",
-    bare: "To the best of my verified information, what I can explain with confidence is vaccines and women's and children's health. For this question, your health centre or pharmacist is the right place to confirm. We can also try the question in other words.",
+    bare: "To the best of my verified information, what I can explain with confidence is caring for children, women's health, and the vaccines for mother and child. For this question, your health centre or pharmacist is the right place to confirm. We can also try the question in other words.",
     JO: "The Ministry of Health's directory lists the health centres near you.",
     unknown: "In Jordan, the Ministry of Health's directory lists the health centres.",
     OTHER: "Your own health service can point you to the nearest centre."
@@ -225,6 +240,81 @@ export function rumourLead(lang, avoid = "", seed = "") {
   const list = RUMOUR[pick(lang)];
   const first = list[variety(seed, list.length)];
   return first !== avoid ? first : list.find((line) => line !== avoid) || first;
+}
+
+/* ------------------------------------------ the correction of a rumour ------------------------------------------ */
+
+// The campaign's rule for every correction: the fact first; then the rumour, labelled as a rumour; then why it is
+// wrong; then the fact again in a few words; then one step. A rumour sentence never appears without its fact.
+// The phrases below only frame the reviewed sentences; they state nothing medical themselves.
+const CORRECTION = {
+  ar: {
+    open: "«",
+    close: "»",
+    rumour: "شائعة متداولة تقول:",
+    again: "والخلاصة:",
+    fact: "هذه حقيقة:",
+    partly: "يتردّد هذا الكلام:",
+    partlyNote: "وفيه جزء صحيح فقط.",
+    // an older vaccine statement has no short fact of its own: the reviewed answer above it is the correction
+    above: "هذه شائعة، وما سبق هو ما تقوله الأدلة.",
+    chip: "شائعة أم حقيقة؟"
+  },
+  en: {
+    open: "“",
+    close: "”",
+    rumour: "A common rumour says:",
+    again: "So, to be clear:",
+    fact: "This is a fact:",
+    partly: "You may hear this:",
+    partlyNote: "Only part of it is true.",
+    above: "That is a rumour. What the evidence says is given above.",
+    chip: "Rumour or fact?"
+  }
+};
+
+// The words of a correction, in the order they are shown and spoken.
+//   verdict "rumour": the fact · "A common rumour says: …" · why · "So, to be clear: …" (the fact in a few words)
+//   verdict "fact":   "This is a fact: …" · the fact · why
+//   verdict "partly": the fact (what is true) · "You may hear this: … Only part of it is true." · why · the fact again
+// brief: the fact in a few words (its first sentence); empty for an older statement, whose reviewed answer stands whole.
+export function correction(verdict, lang, { statement = "", fact = "", why = "", brief = "" } = {}) {
+  const l = pick(lang);
+  const c = CORRECTION[l];
+  const quoted = c.open + String(statement).trim() + c.close;
+  const lines = [];
+  if (verdict === "fact") {
+    lines.push(`${c.fact} ${quoted}`, fact, why);
+  } else if (verdict === "partly") {
+    lines.push(fact, `${c.partly} ${quoted} ${c.partlyNote}`, why);
+    if (brief) lines.push(`${c.again} ${brief}`);
+  } else {
+    lines.push(fact, `${c.rumour} ${quoted}`, why);
+    lines.push(brief ? `${c.again} ${brief}` : c.above);
+  }
+  return lines.map((line) => String(line || "").trim()).filter(Boolean).join("\n");
+}
+
+// The label of a button that opens one correction. The claim is put as a question, never as a statement.
+export function rumourChip(lang, statement) {
+  const l = pick(lang);
+  const c = CORRECTION[l];
+  return `${c.chip} ${c.open}${String(statement || "").trim()}${c.close}`;
+}
+
+/* -------------------------------------------- her colleague, Dr Omar -------------------------------------------- */
+
+// Said with an answer when the question is a vaccine subject outside mother and child (travel, Hajj and Umrah,
+// adult and student vaccines, the campaign's seasons, games and films). The page shows a button beside it.
+const HANDOVER = {
+  omar: {
+    ar: "هذا من اختصاص زميلي د. عمر، طبيب المطاعيم في جرعة وعي.",
+    en: "This is my colleague Dr Omar's field: he is the vaccine doctor of A Dose of Awareness."
+  }
+};
+export function handover(to, lang) {
+  const line = HANDOVER[to];
+  return line ? { to, line: line[pick(lang)] } : null;
 }
 
 /* ---------------------------------------------- next-step phrases ---------------------------------------------- */
@@ -426,16 +516,16 @@ const SMALL = {
     en: ["You're welcome. I'm here whenever another question comes up.", "Glad that helped. Take care of yourself and your family."]
   },
   who: {
-    ar: ["أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة «جرعة وعي» في الجامعة الأردنية. أشرح المطاعيم وصحة المرأة والطفل بكلمات بسيطة، وأعرض مصدر كل معلومة."],
-    en: ["I'm Dr Salma, an AI health educator from the campaign “A Dose of Awareness” at the University of Jordan. I explain vaccines and women's and children's health in plain words, and I show the source behind every answer."]
+    ar: ["أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة «جرعة وعي» في الجامعة الأردنية. أهتمّ بصحة المرأة والطفل، وأساعد الأمهات وكل من يرعى طفلًا في العناية بالصغار. أشرح بكلمات بسيطة، وأعرض مصدر كل معلومة."],
+    en: ["I'm Dr Salma, an AI health educator from the campaign “A Dose of Awareness” at the University of Jordan. I care for the health of women and children, and I help mothers and caregivers look after their little ones. I explain in plain words, and I show the source behind every answer."]
   },
   real: {
     ar: ["لا. أنا مثقِّفة صحية بالذكاء الاصطناعي، ولست طبيبة بشرية. لم أفحص أحدًا ولا أطّلع على سجلّ أحد، ولذلك لا أشخّص ولا أصف علاجًا. أشرح معلومات مبنية على الأدلة وأعرض مصدرها، والقرار يبقى مع الطبيب أو الصيدلاني."],
     en: ["No. I'm an AI health educator, not a human doctor. I have examined nobody and I see nobody's records, so I do not diagnose or prescribe. I explain evidence-based information and show its source, and the decision stays with your doctor or pharmacist."]
   },
   can: {
-    ar: ["أشرح مطاعيم الأطفال والحمل والكبار، وما يُتوقَّع بعد المطعوم، ومواضيع في صحة المرأة والطفل. وأفرّق بين الشائعة والحقيقة، وأعرض المصدر في كل مرة. لا أشخّص ولا أحدّد جرعات. يمكن اختيار سؤال من الأسفل، أو كتابة السؤال كما يخطر لك."],
-    en: ["I can explain vaccines for children, pregnancy and adults, what to expect after a vaccine, and topics in women's and children's health. I can tell rumour from fact and I show the source each time. I do not diagnose or set doses. Pick a question below, or ask in your own words."]
+    ar: ["أشرح رعاية الأطفال اليومية، ورعاية الحمل، والأدوية في الحمل والرضاعة، وصحة المرأة، ومطاعيم الأم والطفل. وأفرّق بين الشائعة والحقيقة، وأعرض المصدر في كل مرة. لا أشخّص ولا أحدّد جرعات. يمكن اختيار سؤال من الأسفل، أو كتابة السؤال كما يخطر لك."],
+    en: ["I can explain everyday care for children, pregnancy care, medicines in pregnancy and breastfeeding, women's health, and the vaccines for mother and child. I can tell rumour from fact and I show the source each time. I do not diagnose or set doses. Pick a question below, or ask in your own words."]
   },
   tech: {
     ar: ["أنا مثقِّفة صحية بالذكاء الاصطناعي صُنعت لحملة «جرعة وعي». ما يهمّني هو شرح المعلومة الصحية وعرض مصدرها."],
@@ -598,6 +688,8 @@ export const CHIPS = {
   protects: { ar: "من ماذا تحمي هذه المطاعيم؟", en: "What do these vaccines protect against?" },
   when: { ar: "متى يُعطى؟", en: "When is it given?" },
   journey: { ar: "كل زيارات المطاعيم", en: "All the vaccine visits" },
+  // a related reviewed film; the second Arabic form only when the person said the question is about her own pregnancy
+  video: { ar: "مشاهدة فيلم قصير عن هذا", arFeminine: "شاهدي فيلمًا قصيرًا عن هذا", en: "Watch a short film about this" },
   other: { ar: "شيء آخر", en: "Something else" }
 };
 

@@ -1,0 +1,803 @@
+{
+  "id": "child-starting-solids",
+  "group": "children",
+  "title": {
+    "en": "Starting solid foods: feeding your baby from six months",
+    "ar": "إدخال الطعام الصلب: إطعام طفلك من عمر 6 أشهر"
+  },
+  "summary": {
+    "en": "Health authorities advise starting solid foods at around 6 months, while breastfeeding or formula milk continues. The start is small amounts of soft food, building up to a varied diet with iron-rich foods. They advise no honey before 12 months, no added salt or sugar, no whole nuts, and an adult watching the baby at every meal.",
+    "ar": "تنصح الجهات الصحية ببدء الطعام الصلب عند عمر 6 أشهر تقريباً، مع الاستمرار في الرضاعة الطبيعية أو الحليب الصناعي. تكون البداية بكميات صغيرة من طعام طريّ، ثم يتنوّع الطعام شيئاً فشيئاً ويشمل أطعمة غنية بالحديد. وتنصح بألّا يُعطى الطفل العسل قبل عمر 12 شهراً، وألّا يُضاف إلى طعامه ملح أو سكر، وألّا يُعطى مكسرات كاملة، وأن يبقى شخص بالغ يراقبه في كل وجبة."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "When is a baby ready for solid foods?",
+        "ar": "متى يصير الرضيع جاهزاً للطعام الصلب؟"
+      },
+      "points": [
+        {
+          "en": "Starting solids, which doctors call complementary feeding, means giving a baby soft foods alongside milk. The World Health Organization (WHO) advises starting at 6 months (180 days) while breastfeeding continues.",
+          "ar": "إدخال الطعام الصلب، ويسمّيه الأطباء التغذية التكميلية (complementary feeding)، هو أن يبدأ الرضيع بأكل أطعمة طريّة إلى جانب الحليب. تنصح منظمة الصحة العالمية (WHO) بالبدء عند عمر 6 أشهر (180 يوماً) مع الاستمرار في الرضاعة الطبيعية.",
+          "src": [
+            "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE",
+            "H-WHO-IYCF-FACT-SHEET"
+          ]
+        },
+        {
+          "en": "WHO and UNICEF advise that breastfeeding goes on after solids begin, up to two years of age or beyond. Solid foods add to milk. They do not replace it.",
+          "ar": "تنصح منظمة الصحة العالمية ومنظمة اليونيسف (UNICEF) بأن تستمر الرضاعة الطبيعية بعد بدء الطعام، حتى عمر سنتين أو أكثر. فالطعام يُضاف إلى الحليب ولا يأخذ مكانه.",
+          "src": [
+            "H-WHO-IYCF-FACT-SHEET",
+            "H-UNICEF-FEEDING-6-12-MONTHS"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS describes three signs that appear together from around 6 months: the baby sits with the head steady, picks up food and brings it to the mouth, and swallows food instead of pushing it out.",
+          "ar": "في المملكة المتحدة، تصف هيئة الخدمات الصحية البريطانية (NHS) ثلاث علامات تظهر معاً عند عمر 6 أشهر تقريباً: يجلس الرضيع ورأسه ثابت، ويمسك الطعام ويوصله إلى فمه، ويبلع الطعام بدل أن يُخرجه من فمه.",
+          "src": [
+            "H-NHS-FIRST-SOLID-FOODS"
+          ]
+        },
+        {
+          "en": "In the United States, the Centers for Disease Control and Prevention (CDC) advises starting at about 6 months, when the baby shows signs of being ready. It advises against starting before 4 months.",
+          "ar": "في الولايات المتحدة، تنصح المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC) بالبدء عند عمر 6 أشهر تقريباً، حين تظهر على الرضيع علامات الاستعداد. ولا تنصح بالبدء قبل عمر 4 أشهر.",
+          "src": [
+            "H-CDC-INTRODUCE-SOLID-FOODS"
+          ]
+        },
+        {
+          "en": "Authorities differ a little on timing. WHO says 6 months. In Europe, the paediatric nutrition society ESPGHAN says not before 4 months and not later than 6 months. WHO notes that some babies may benefit from an earlier start.",
+          "ar": "تختلف الجهات الصحية قليلاً في التوقيت. منظمة الصحة العالمية تقول 6 أشهر. وفي أوروبا تقول الجمعية الأوروبية لتغذية الأطفال وأمراض جهازهم الهضمي (ESPGHAN): ليس قبل عمر 4 أشهر، ولا يؤخَّر بعد 6 أشهر. وتذكر المنظمة أن بعض الرضّع قد يفيدهم البدء أبكر.",
+          "src": [
+            "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE",
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING"
+          ]
+        },
+        {
+          "en": "In Jordan's 2023 Population and Family Health Survey, 42% of the youngest children aged 6 to 23 months had eaten from enough food groups the day before, and 60% were fed often enough.",
+          "ar": "في مسح السكان والصحة الأسرية في الأردن لعام 2023، كان 42% من أصغر الأطفال في أسرهم، ممن أعمارهم بين 6 أشهر و23 شهراً، قد أكلوا في اليوم السابق من عدد كافٍ من مجموعات الطعام، و60% أكلوا عدداً كافياً من الوجبات.",
+          "src": [
+            "H-DOS-JPFHS-2023-SUMMARY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "feeding",
+      "title": {
+        "en": "What should I feed my baby, and how often?",
+        "ar": "ماذا أُطعم طفلي؟ وكم مرة في اليوم؟"
+      },
+      "points": [
+        {
+          "en": "UNICEF suggests starting at 6 months with two to three spoonfuls of soft food, such as porridge or mashed fruit or vegetables, twice a day. The amount then grows little by little.",
+          "ar": "تقترح اليونيسف أن تكون البداية عند عمر 6 أشهر بملعقتين إلى ثلاث ملاعق من طعام طريّ، مثل الحبوب المطبوخة الطريّة أو الفواكه أو الخضار المهروسة، مرتين في اليوم. ثم تزيد الكمية شيئاً فشيئاً.",
+          "src": [
+            "H-UNICEF-FEEDING-6-12-MONTHS"
+          ]
+        },
+        {
+          "en": "WHO advises a varied diet: meat, fish or eggs every day, and fruit and vegetables every day. Beans, lentils, nuts and seeds are eaten often, above all when those foods are limited, in a form that cannot cause choking.",
+          "ar": "تنصح منظمة الصحة العالمية بطعام متنوّع: لحم أو سمك أو بيض كل يوم، وفواكه وخضار كل يوم. أما البقوليات كالفاصولياء والعدس، والمكسرات والبذور، فتؤكل كثيراً، خصوصاً إذا كانت تلك الأطعمة قليلة، وتُحضَّر بشكل لا يسبّب الاختناق.",
+          "src": [
+            "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE"
+          ]
+        },
+        {
+          "en": "Iron is a mineral the body needs to make healthy blood. In Europe, ESPGHAN advises that all babies receive iron-rich foods, such as meat or foods with added iron.",
+          "ar": "الحديد معدن يحتاجه الجسم ليصنع دماً سليماً. وفي أوروبا تنصح الجمعية الأوروبية (ESPGHAN) بأن يحصل كل الرضّع على أطعمة غنية بالحديد، مثل اللحوم أو الأطعمة المضاف إليها الحديد.",
+          "src": [
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING"
+          ]
+        },
+        {
+          "en": "Textures change with time. Both the NHS and the CDC describe starting with smooth or mashed food, then moving to lumpier, chopped and soft finger foods as the baby learns to chew.",
+          "ar": "قوام الطعام يتغيّر مع الوقت. تصف الهيئة البريطانية (NHS) والمراكز الأمريكية (CDC) البدء بطعام ناعم أو مهروس، ثم الانتقال إلى طعام فيه قطع صغيرة، فالمفروم، فالقطع الطريّة التي يمسكها الطفل بيده، كلما تعلّم المضغ.",
+          "src": [
+            "H-NHS-FIRST-SOLID-FOODS",
+            "H-CDC-INTRODUCE-SOLID-FOODS"
+          ]
+        },
+        {
+          "en": "For how often, the WHO fact sheet suggests 2 to 3 meals a day at 6 to 8 months and 3 to 4 meals a day from 9 to 23 months, with 1 to 2 extra snacks as required.",
+          "ar": "أما عدد الوجبات، فتذكر منظمة الصحة العالمية وجبتين إلى 3 وجبات في اليوم بين عمر 6 و8 أشهر، و3 إلى 4 وجبات في اليوم بين عمر 9 أشهر و23 شهراً، مع وجبة خفيفة أو وجبتين إضافيتين عند الحاجة.",
+          "src": [
+            "H-WHO-IYCF-FACT-SHEET",
+            "H-WHO-COMPLEMENTARY-FEEDING-TOPIC"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS advises offering sips of water from an open cup with meals from around 6 months. Breast milk or infant formula stays the main drink in the first year.",
+          "ar": "في المملكة المتحدة، تنصح الهيئة البريطانية (NHS) بتقديم رشفات من الماء في كوب مفتوح مع الوجبات من عمر 6 أشهر تقريباً. ويبقى حليب الأم أو الحليب الصناعي للرضّع المشروب الأساسي في السنة الأولى.",
+          "src": [
+            "H-NHS-DRINKS-CUPS-BABIES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "How do I feed my baby kindly and safely?",
+        "ar": "كيف أُطعم طفلي بلطف وأمان؟"
+      },
+      "points": [
+        {
+          "en": "WHO recommends responsive feeding. This means watching for the baby's signs of hunger and fullness, helping the baby to eat, and never forcing food.",
+          "ar": "توصي منظمة الصحة العالمية بالتغذية المتجاوبة (responsive feeding). ومعناها الانتباه لعلامات الجوع والشبع عند الطفل، ومساعدته على الأكل، وعدم إجباره على الطعام أبداً.",
+          "src": [
+            "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE",
+            "H-WHO-IYCF-FACT-SHEET"
+          ]
+        },
+        {
+          "en": "In Europe, ESPGHAN advises parents to follow the baby's signs of hunger and fullness, and not to use food to comfort a baby or as a reward.",
+          "ar": "وفي أوروبا تنصح الجمعية الأوروبية (ESPGHAN) الأهل بالاستجابة لعلامات الجوع والشبع عند الرضيع، وبألّا يُستعمل الطعام لتهدئته أو مكافأةً له.",
+          "src": [
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING"
+          ]
+        },
+        {
+          "en": "WHO lists good hygiene and safe handling of food among its guiding principles for feeding babies and young children.",
+          "ar": "تذكر منظمة الصحة العالمية النظافة الجيدة والتعامل السليم مع الطعام ضمن مبادئها لتغذية الرضّع وصغار الأطفال.",
+          "src": [
+            "H-WHO-IYCF-FACT-SHEET"
+          ]
+        },
+        {
+          "en": "When a baby is ill, WHO advises giving more fluids, including more frequent breastfeeds.",
+          "ar": "وحين يمرض الطفل، تنصح المنظمة بزيادة السوائل، ومنها الإكثار من الرضعات.",
+          "src": [
+            "H-WHO-IYCF-FACT-SHEET"
+          ]
+        },
+        {
+          "en": "To lower the risk of choking, the CDC advises that the child sits upright to eat, is always watched by an adult, and is given soft food in small pieces, with round foods cut up and bones and seeds removed.",
+          "ar": "لتقليل خطر الاختناق بالطعام، أي الشَّرْقة، تنصح المراكز الأمريكية (CDC) بأن يأكل الطفل وهو جالس وظهره مستقيم، وأن يراقبه شخص بالغ طوال الوقت، وأن يكون طعامه طرياً ومقطّعاً قطعاً صغيرة، مع تقطيع الأطعمة المدوّرة ونزع العظام والبذور.",
+          "src": [
+            "H-CDC-CHOKING-HAZARDS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "What about foods that can cause allergy?",
+        "ar": "ماذا عن الأطعمة التي قد تسبّب الحساسية؟"
+      },
+      "points": [
+        {
+          "en": "The NHS lists foods that can trigger an allergic reaction. They include eggs, peanuts and other nuts, cows' milk, foods with gluten such as wheat, soya, fish, shellfish and seeds.",
+          "ar": "تذكر الهيئة البريطانية (NHS) أطعمة قد تثير تفاعل الحساسية. منها البيض، والفول السوداني والمكسرات الأخرى، وحليب البقر، والأطعمة التي فيها غلوتين (gluten) مثل القمح، والصويا، والسمك، والقشريات والمحار، والبذور.",
+          "src": [
+            "H-NHS-FOOD-ALLERGIES-BABIES"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS advises giving these foods from around 6 months, one at a time and in very small amounts, so that any reaction can be noticed.",
+          "ar": "في المملكة المتحدة، تنصح الهيئة البريطانية (NHS) بتقديم هذه الأطعمة من عمر 6 أشهر تقريباً، صنفاً واحداً في كل مرة وبكميات صغيرة جداً، حتى يُلاحَظ أي تفاعل.",
+          "src": [
+            "H-NHS-FOOD-ALLERGIES-BABIES",
+            "H-NHS-FIRST-SOLID-FOODS"
+          ]
+        },
+        {
+          "en": "In the United States, the CDC says foods that often cause allergy can be given along with other first foods. It suggests one new single-ingredient food at a time, with 3 to 5 days between each new food.",
+          "ar": "في الولايات المتحدة، تقول المراكز الأمريكية (CDC) إن الأطعمة التي تسبّب الحساسية كثيراً يمكن تقديمها مع أطعمة الطفل الأولى الأخرى. وتقترح طعاماً جديداً واحداً من مكوّن واحد في كل مرة، وبين كل طعام جديد وآخر 3 إلى 5 أيام.",
+          "src": [
+            "H-CDC-INTRODUCE-SOLID-FOODS"
+          ]
+        },
+        {
+          "en": "If a baby already has eczema or a known food allergy, or close family members have food allergy, eczema, asthma or hay fever, the NHS advises talking to a doctor or nurse before giving these foods for the first time.",
+          "ar": "إذا كان عند الرضيع إكزيما (eczema) أو حساسية طعام معروفة، أو كان في أسرته القريبة من عنده حساسية طعام أو إكزيما أو ربو أو حساسية الأنف الموسمية، تنصح الهيئة البريطانية (NHS) بالحديث مع الطبيب أو الممرضة قبل تقديم هذه الأطعمة أول مرة.",
+          "src": [
+            "H-NHS-FOOD-ALLERGIES-BABIES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "Which foods and drinks should wait?",
+        "ar": "أي الأطعمة والمشروبات يجب تأجيلها؟"
+      },
+      "points": [
+        {
+          "en": "Honey is not given before 12 months, not even on a dummy or in water. In the United States, the CDC explains that honey can cause botulism in babies, a severe type of food poisoning.",
+          "ar": "لا يُعطى العسل قبل عمر 12 شهراً، ولا حتى على اللهّاية أو في الماء. وتوضح المراكز الأمريكية (CDC) أن العسل قد يسبّب للرضّع التسمّم الوشيقي (botulism)، وهو نوع شديد من التسمّم الغذائي.",
+          "src": [
+            "H-CDC-FOODS-DRINKS-AVOID"
+          ]
+        },
+        {
+          "en": "WHO advises that babies and young children avoid foods high in sugar or salt, sugary drinks and sugar-free sweeteners. In Europe, ESPGHAN advises adding no sugar or salt to a baby's food.",
+          "ar": "تنصح منظمة الصحة العالمية بأن يتجنّب الرضّع وصغار الأطفال الأطعمة الكثيرة السكر أو الملح، والمشروبات المحلّاة بالسكر، والمحلّيات البديلة للسكر. وتنصح الجمعية الأوروبية (ESPGHAN) بعدم إضافة سكر أو ملح إلى طعام الرضيع.",
+          "src": [
+            "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE",
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING"
+          ]
+        },
+        {
+          "en": "On fruit juice, the CDC in the United States says children under 12 months should not have any, even 100% juice. In Europe, ESPGHAN also advises avoiding fruit juices and sugary drinks for babies.",
+          "ar": "أما عصير الفواكه، فتقول المراكز الأمريكية (CDC) إنه لا يُعطى للأطفال دون 12 شهراً، حتى لو كان عصيراً 100%. وتنصح الجمعية الأوروبية (ESPGHAN) كذلك بتجنّب عصائر الفواكه والمشروبات المحلّاة بالسكر للرضّع.",
+          "src": [
+            "H-CDC-FOODS-DRINKS-AVOID",
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING"
+          ]
+        },
+        {
+          "en": "The NHS, the CDC and ESPGHAN advise that cows' milk is not given as a main drink before 12 months. The NHS says it can be used in cooking or mixed with food from around 6 months.",
+          "ar": "تنصح الهيئة البريطانية (NHS) والمراكز الأمريكية (CDC) والجمعية الأوروبية (ESPGHAN) بألّا يكون حليب البقر مشروباً أساسياً قبل عمر 12 شهراً. وتقول الهيئة البريطانية إنه يمكن استعماله في الطبخ أو خلطه بالطعام من عمر 6 أشهر تقريباً.",
+          "src": [
+            "H-NHS-DRINKS-CUPS-BABIES",
+            "H-CDC-FOODS-DRINKS-AVOID",
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING"
+          ]
+        },
+        {
+          "en": "WHO's 2023 guideline differs here. It says babies aged 6 to 11 months who are fed milk other than breast milk may be given either infant formula or animal milk. A doctor can advise which milk suits a baby.",
+          "ar": "أما إرشادات منظمة الصحة العالمية لعام 2023 فتختلف في هذه النقطة. تقول إن الرضّع بين عمر 6 أشهر و11 شهراً الذين يشربون حليباً غير حليب الأم يمكن أن يُعطَوا الحليب الصناعي أو حليب الحيوانات. والطبيب هو من يبيّن أي حليب يناسب الطفل.",
+          "src": [
+            "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE"
+          ]
+        },
+        {
+          "en": "Whole nuts are a choking risk for young children. The NHS advises giving nuts and peanuts only crushed or ground. The CDC also lists whole grapes, popcorn, raw carrot and hard sweets as choking risks.",
+          "ar": "المكسرات الكاملة قد تسبّب الاختناق عند صغار الأطفال. تنصح الهيئة البريطانية (NHS) بتقديم المكسرات والفول السوداني مجروشة أو مطحونة فقط. وتذكر المراكز الأمريكية (CDC) كذلك حبات العنب الكاملة والبوشار والجزر النيء والحلوى القاسية ضمن ما قد يسبّب الاختناق.",
+          "src": [
+            "H-NHS-FOOD-ALLERGIES-BABIES",
+            "H-NHS-FIRST-SOLID-FOODS",
+            "H-CDC-CHOKING-HAZARDS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "myths",
+      "title": {
+        "en": "Common beliefs about starting solids, and what authorities say",
+        "ar": "معتقدات شائعة عن أكل الرضيع، وماذا تقول الجهات الصحية؟"
+      },
+      "points": [
+        {
+          "en": "Belief: a baby who wakes at night, chews the fists or wants more milk must need solid food. The NHS says these are normal baby behaviours and are not, on their own, signs of being ready.",
+          "ar": "المعتقد: الرضيع الذي يصحو في الليل أو يمضغ قبضة يده أو يطلب حليباً أكثر صار محتاجاً إلى الطعام. والحقيقة: تقول الهيئة البريطانية (NHS) إن هذه تصرفات طبيعية عند الرضّع، وليست وحدها علامة على أنه جاهز.",
+          "src": [
+            "H-NHS-FIRST-SOLID-FOODS"
+          ]
+        },
+        {
+          "en": "Belief: keeping egg and peanut away from a baby for a long time protects against allergy. The NHS says that delaying these foods beyond 6 to 12 months may raise the risk of allergy to them.",
+          "ar": "المعتقد: إبعاد البيض والفول السوداني عن الرضيع مدة طويلة يحميه من الحساسية. والحقيقة: تقول الهيئة البريطانية (NHS) إن تأخير هذين الطعامين إلى ما بعد عمر 6 إلى 12 شهراً قد يزيد خطر الحساسية منهما.",
+          "src": [
+            "H-NHS-FOOD-ALLERGIES-BABIES"
+          ]
+        },
+        {
+          "en": "Belief: a little honey is a natural way to soothe a baby. In the United States, the CDC advises no honey at all before 12 months, because of the risk of botulism.",
+          "ar": "المعتقد: قليل من العسل طريقة طبيعية لتهدئة الرضيع. والحقيقة: تنصح المراكز الأمريكية (CDC) بعدم إعطاء العسل أبداً قبل عمر 12 شهراً، بسبب خطر التسمّم الوشيقي.",
+          "src": [
+            "H-CDC-FOODS-DRINKS-AVOID"
+          ]
+        },
+        {
+          "en": "Belief: breastfeeding should stop once the baby eats. WHO advises continuing to breastfeed alongside other foods up to two years of age or beyond.",
+          "ar": "المعتقد: الرضاعة الطبيعية تتوقف حين يبدأ الطفل بالأكل. والحقيقة: تنصح منظمة الصحة العالمية بالاستمرار في الرضاعة الطبيعية مع الأطعمة الأخرى حتى عمر سنتين أو أكثر.",
+          "src": [
+            "H-WHO-IYCF-FACT-SHEET"
+          ]
+        },
+        {
+          "en": "Belief: a baby's food needs salt or sugar to taste good. WHO advises avoiding foods high in salt or sugar for young children, and ESPGHAN in Europe advises adding none to a baby's food.",
+          "ar": "المعتقد: طعام الرضيع يحتاج إلى ملح أو سكر ليصير طعمه طيباً. والحقيقة: تنصح منظمة الصحة العالمية بتجنّب الأطعمة الكثيرة الملح أو السكر لصغار الأطفال، وتنصح الجمعية الأوروبية (ESPGHAN) بعدم إضافتهما إلى طعام الرضيع.",
+          "src": [
+            "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE",
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING"
+          ]
+        },
+        {
+          "en": "Belief: a baby can start solid food in the first three months. The CDC in the United States and ESPGHAN in Europe advise against solid food before 4 months, and WHO advises starting at 6 months.",
+          "ar": "المعتقد: الرضيع يستطيع أن يبدأ الطعام الصلب في أشهره الثلاثة الأولى. والحقيقة: المراكز الأمريكية (CDC) والجمعية الأوروبية (ESPGHAN) لا تنصحان بالطعام الصلب قبل عمر 4 أشهر، ومنظمة الصحة العالمية تنصح بالبدء عند عمر 6 أشهر.",
+          "src": [
+            "H-CDC-INTRODUCE-SOLID-FOODS",
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING",
+            "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should I ask a doctor, nurse or pharmacist?",
+        "ar": "متى أسأل الطبيب أو الممرضة أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "A doctor is the person to ask before starting solids earlier than 6 months. WHO notes that an earlier start may suit some babies. Authorities in the United States and Europe advise against solids before 4 months.",
+          "ar": "الطبيب هو من يُسأل قبل بدء الطعام الصلب في عمر أقل من 6 أشهر. تذكر منظمة الصحة العالمية أن البدء الأبكر قد يناسب بعض الرضّع. والجهات الصحية في الولايات المتحدة وأوروبا لا تنصح بالطعام الصلب قبل عمر 4 أشهر.",
+          "src": [
+            "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE",
+            "H-CDC-INTRODUCE-SOLID-FOODS",
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING"
+          ]
+        },
+        {
+          "en": "For babies with severe eczema, egg allergy or both, ESPGHAN in Europe advises introducing peanut between 4 and 11 months, but only after a trained specialist has assessed the baby.",
+          "ar": "للرضّع الذين عندهم إكزيما شديدة أو حساسية من البيض أو الاثنتان معاً، تنصح الجمعية الأوروبية (ESPGHAN) بتقديم الفول السوداني بين عمر 4 أشهر و11 شهراً، لكن بعد أن يقيّم حالة الرضيع طبيب مختص مدرَّب.",
+          "src": [
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING"
+          ]
+        },
+        {
+          "en": "If a family follows a diet without any animal foods, ESPGHAN advises that the baby's diet is supervised by a doctor or a dietitian, a specialist in food and health.",
+          "ar": "إذا كانت الأسرة تتبع نظاماً غذائياً يخلو من كل الأطعمة الحيوانية، تنصح الجمعية الأوروبية (ESPGHAN) بأن يكون غذاء الرضيع تحت إشراف طبيب أو اختصاصي تغذية.",
+          "src": [
+            "H-ESPGHAN-COMPLEMENTARY-FEEDING"
+          ]
+        },
+        {
+          "en": "A baby's iron or vitamin supplement is given only in the amount the doctor or pharmacist advises. In Jordan's 2023 survey, 16% of children aged 6 to 59 months had been given an iron-containing supplement in the year before.",
+          "ar": "مكمّلات الحديد أو الفيتامينات للطفل تُعطى فقط بالكمية التي ينصح بها الطبيب أو الصيدلاني. وفي مسح الأردن لعام 2023، كان 16% من الأطفال بين عمر 6 أشهر و59 شهراً قد أُعطوا مكمّلاً فيه حديد خلال السنة التي سبقت المسح.",
+          "src": [
+            "H-DOS-JPFHS-2023-SUMMARY"
+          ]
+        },
+        {
+          "en": "Jordan's National Nutrition Strategy reports that in 2019 only 23% of children aged 6 to 23 months had a minimum acceptable diet. Ministry of Health centres and maternal and child health clinics can advise on a baby's meals.",
+          "ar": "تذكر الاستراتيجية الوطنية للتغذية في الأردن أن 23% فقط من الأطفال بين عمر 6 أشهر و23 شهراً حصلوا عام 2019 على الحد الأدنى المقبول من الغذاء. ويمكن السؤال عن وجبات الطفل في مراكز وزارة الصحة وعيادات الأمومة والطفولة.",
+          "src": [
+            "H-MOH-JO-NUTRITION-STRATEGY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "What if my baby chokes or has a severe reaction?",
+        "ar": "ماذا لو اختنق طفلي بالطعام أو ظهر عليه تفاعل شديد؟"
+      },
+      "points": [
+        {
+          "en": "For a choking baby under 1 year who is awake but not coughing well, the NHS describes laying the baby face down along the thigh, head low, and giving up to 5 sharp back blows between the shoulder blades.",
+          "ar": "للرضيع دون السنة الذي اختنق بالطعام وما زال واعياً لكنه لا يسعل جيداً، تصف الهيئة البريطانية (NHS) وضعه على بطنه فوق الفخذ ورأسه منخفض، ثم إعطاءه حتى 5 ضربات قوية على الظهر بين لوحَي الكتف.",
+          "src": [
+            "H-NHS-CHILD-CHOKING"
+          ]
+        },
+        {
+          "en": "If the object is still stuck, the NHS describes turning the baby face up along the thighs and giving up to 5 sharp chest thrusts with 2 fingers in the middle of the chest, just below the nipple line.",
+          "ar": "إذا بقي الشيء عالقاً، تصف الهيئة البريطانية (NHS) قلب الرضيع على ظهره فوق الفخذين، ثم إعطاءه حتى 5 ضغطات قوية على الصدر بإصبعين في منتصف الصدر، تحت خط الحلمتين بقليل.",
+          "src": [
+            "H-NHS-CHILD-CHOKING"
+          ]
+        },
+        {
+          "en": "If the object does not come out, the NHS advises calling the emergency services and repeating the back blows and chest thrusts until help arrives. Even if it comes out, the baby needs a medical check. Seek emergency care now.",
+          "ar": "إذا لم يخرج الشيء العالق، تنصح الهيئة البريطانية (NHS) بالاتصال بالإسعاف وتكرار ضربات الظهر وضغطات الصدر إلى أن تصل المساعدة. وحتى لو خرج، يحتاج الرضيع إلى فحص طبي. اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-NHS-CHILD-CHOKING"
+          ]
+        },
+        {
+          "en": "If the baby stops responding, the NHS advises laying the baby on a firm, flat surface, calling the emergency services with the phone on loudspeaker, and starting CPR, which means chest compressions and rescue breaths.",
+          "ar": "إذا فقد الرضيع وعيه، تنصح الهيئة البريطانية (NHS) بوضعه على سطح متماسك ومستوٍ، والاتصال بالإسعاف مع تشغيل مكبّر الصوت في الهاتف، وبدء الإنعاش القلبي الرئوي (CPR)، أي الضغط على الصدر وإعطاء أنفاس الإنقاذ.",
+          "src": [
+            "H-NHS-CHILD-CHOKING"
+          ]
+        },
+        {
+          "en": "A severe allergic reaction is also an emergency. The NHS lists these reasons to call an ambulance for a child: the lips, mouth, throat or tongue suddenly swell, or the child breathes very fast or struggles to breathe.",
+          "ar": "تفاعل الحساسية الشديد حالة طارئة أيضاً. تذكر الهيئة البريطانية (NHS) من أسباب طلب الإسعاف للطفل: أن تتورّم فجأة شفتاه أو فمه أو حلقه أو لسانه، أو أن يتنفّس بسرعة شديدة أو بصعوبة.",
+          "src": [
+            "H-NHS-RASHES-BABIES-CHILDREN"
+          ]
+        },
+        {
+          "en": "Another reason on the NHS list is skin, lips or tongue turning pale, blue or grey. The NHS says these can be signs of a serious allergic reaction that may need hospital treatment straight away. Seek emergency care now.",
+          "ar": "ومن الأسباب في قائمة الهيئة البريطانية (NHS) كذلك أن يصير لون الجلد أو الشفتين أو اللسان شاحباً أو أزرق أو رمادياً. وتقول الهيئة إن هذه قد تكون علامات تفاعل حساسية خطير قد يحتاج علاجاً فورياً في المستشفى. اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-NHS-RASHES-BABIES-CHILDREN"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "starting solids",
+      "solid foods",
+      "weaning",
+      "first foods for baby",
+      "complementary feeding",
+      "baby food 6 months",
+      "when can baby eat",
+      "baby 4 months food",
+      "finger foods",
+      "baby led weaning",
+      "iron rich foods for baby",
+      "honey for baby",
+      "baby choking",
+      "egg for baby",
+      "peanut allergy baby",
+      "water for baby",
+      "juice for baby",
+      "salt in baby food",
+      "how many meals baby",
+      "cow's milk for baby"
+    ],
+    "ar": [
+      "إدخال الطعام الصلب",
+      "أكل الرضيع",
+      "اكل البيبي",
+      "بداية الأكل للرضيع",
+      "ايمتى ابدأ اطعمي ابني",
+      "متى يبدأ الطفل يأكل",
+      "اكل طفل 6 شهور",
+      "اكل البيبي عمر 4 شهور",
+      "اول اكلة للبيبي",
+      "التغذية التكميلية",
+      "الفطام",
+      "خضار مهروسة للرضيع",
+      "العسل للرضيع",
+      "عسل للبيبي",
+      "البيض للرضيع",
+      "حساسية الفول السوداني",
+      "شرقة البيبي",
+      "ابني شرق بالاكل",
+      "مي للبيبي",
+      "عصير للرضيع"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": [
+      "preg-breastfeeding",
+      "child-newborn-care"
+    ]
+  },
+  "sources": [
+    {
+      "id": "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE",
+      "title": "WHO Guideline for complementary feeding of infants and young children 6–23 months of age",
+      "publisher": "World Health Organization",
+      "url": "https://iris.who.int/server/api/core/bitstreams/5abca011-4db2-4cf1-b959-45b756f7b600/content",
+      "year": "2023",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-IYCF-FACT-SHEET",
+      "title": "Infant and young child feeding",
+      "publisher": "World Health Organization (WHO), fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-COMPLEMENTARY-FEEDING-TOPIC",
+      "title": "Complementary feeding",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/health-topics/complementary-feeding",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-UNICEF-FEEDING-6-12-MONTHS",
+      "title": "Feeding your baby: 6–12 months",
+      "publisher": "UNICEF",
+      "url": "https://www.unicef.org/parenting/food-nutrition/feeding-your-baby-6-12-months",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-FIRST-SOLID-FOODS",
+      "title": "Your baby's first solid foods - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-FOOD-ALLERGIES-BABIES",
+      "title": "Food allergies in babies and young children - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-DRINKS-CUPS-BABIES",
+      "title": "Drinks and cups for babies and young children - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/drinks-and-cups-for-babies-and-young-children/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-CHILD-CHOKING",
+      "title": "How to stop a child from choking - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-RASHES-BABIES-CHILDREN",
+      "title": "Rashes in babies and children - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/symptoms/rashes-babies-and-children/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-INTRODUCE-SOLID-FOODS",
+      "title": "When, What, and How to Introduce Solid Foods",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-CHOKING-HAZARDS",
+      "title": "Choking Hazards",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-FOODS-DRINKS-AVOID",
+      "title": "Foods and Drinks to Avoid or Limit",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-ESPGHAN-COMPLEMENTARY-FEEDING",
+      "title": "Complementary Feeding: A Position Paper by the European Society for Paediatric Gastroenterology, Hepatology, and Nutrition (ESPGHAN) Committee on Nutrition",
+      "publisher": "ESPGHAN Committee on Nutrition; Journal of Pediatric Gastroenterology and Nutrition (doi 10.1097/MPG.0000000000001454)",
+      "url": "https://doi.org/10.1097/MPG.0000000000001454",
+      "year": "2017",
+      "jurisdiction": "EU",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-DOS-JPFHS-2023-SUMMARY",
+      "title": "Jordan Population and Family Health Survey 2023 - Summary Report [SR288]",
+      "publisher": "Department of Statistics, Jordan, and The DHS Program",
+      "url": "https://dhsprogram.com/pubs/pdf/SR288/SR288.pdf",
+      "year": "2024",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-MOH-JO-NUTRITION-STRATEGY",
+      "title": "National Nutrition Strategy 2023-2030",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://moh.gov.jo/ebv4.0/root_storage/en/eb_list_page/nutriotion_english_final.pdf",
+      "year": "2023",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "H-DOS-JPFHS-2023-SUMMARY: 42%, 60% and 16%",
+        "verdict": "unconfirmed",
+        "note": "The checker's search (2026-12-09) returned the DHS Program addresses of the 2023 survey's key indicators report and final report, but none of the three figures. They rest on the researcher's recorded search result, read in the copy of the summary report on the Department of Statistics site (dosweb.dos.gov.jo). To be read against the report's table on infant and young child feeding before sign-off."
+      },
+      {
+        "point": "H-MOH-JO-NUTRITION-STRATEGY: 23% minimum acceptable diet in 2019",
+        "verdict": "unconfirmed",
+        "note": "Not searched again by the checker (6 searches allowed). The address and title were confirmed by the checker of preg-nutrition-supplements; the 23% figure rests on the researcher's recorded search result."
+      },
+      {
+        "point": "H-UNICEF-FEEDING-6-12-MONTHS",
+        "verdict": "unconfirmed",
+        "note": "Not searched again by the checker. The address, the title and the passage (two to three spoonfuls of soft food twice a day at 6 months) rest on the researcher's recorded search result."
+      },
+      {
+        "point": "H-NHS-FIRST-SOLID-FOODS and H-NHS-DRINKS-CUPS-BABIES",
+        "verdict": "unconfirmed",
+        "note": "Not searched again by the checker. The three signs of readiness, the normal behaviours mistaken for readiness, the change of textures, sips of water from an open cup and cows' milk in cooking from around 6 months rest on the researcher's recorded search results."
+      },
+      {
+        "point": "H-CDC-INTRODUCE-SOLID-FOODS",
+        "verdict": "unconfirmed",
+        "note": "Address and title seen in the checker's CDC search result, but the passages were not shown: about 6 months, not before 4 months, allergy foods together with other foods, one single-ingredient food at a time with 3 to 5 days between. They rest on the researcher's recorded result."
+      },
+      {
+        "point": "H-CDC-FOODS-DRINKS-AVOID: juice and cows' milk before 12 months",
+        "verdict": "unconfirmed",
+        "note": "The checker's CDC search confirmed honey on this page (not before 12 months, not in food, water, formula or on a dummy; botulism). No juice, including 100% juice, and no cows' milk before 12 months were shown in a CDC tip sheet for early care providers, not in this page's own text; the page wording rests on the researcher's recorded result."
+      },
+      {
+        "point": "H-CDC-CHOKING-HAZARDS: raw carrot, hard sweets, cutting round foods, removing bones and seeds",
+        "verdict": "unconfirmed",
+        "note": "Seen in the checker's CDC search: whole or chopped nuts and seeds, uncut grapes, sitting up while eating, an adult within arm's reach of a baby. Popcorn was shown in a CDC tip sheet. The other items rest on the researcher's recorded result."
+      },
+      {
+        "point": "H-WHO-IYCF-FACT-SHEET: hygiene, and more fluids and breastfeeds during illness",
+        "verdict": "unconfirmed",
+        "note": "The checker's WHO search confirmed the fact sheet's meal numbers but did not show these two guiding principles. They rest on the researcher's recorded result, which itself said the full list was not returned."
+      },
+      {
+        "point": "H-WHO-COMPLEMENTARY-FEEDING-GUIDELINE: 'in a form that cannot cause choking'",
+        "verdict": "unconfirmed",
+        "note": "The checker's WHO search showed the daily animal-source foods, daily fruit and vegetables and frequent pulses, nuts and seeds, but not the remark on choking. It rests on the researcher's recorded result."
+      },
+      {
+        "point": "H-NHS-RASHES-BABIES-CHILDREN: emergency signs",
+        "verdict": "unconfirmed",
+        "note": "The three signs are given as the checker's NHS search result showed them. The live page's list for calling an ambulance may hold more signs; it should be read in full before sign-off."
+      },
+      {
+        "point": "Emergency number in Jordan",
+        "verdict": "unconfirmed",
+        "note": "No source for the number was found in this session, so the text says 'the emergency services'."
+      },
+      {
+        "point": "Gagging compared with choking",
+        "verdict": "unconfirmed",
+        "note": "Not covered: no authority text on it was returned to the researcher or the checker."
+      },
+      {
+        "point": "Publication years of the WHO, UNICEF, NHS and CDC web pages",
+        "verdict": "unconfirmed",
+        "note": "The search results gave no review dates, so the years are left empty."
+      },
+      {
+        "point": "Summary: 'Start with small amounts of soft food'",
+        "verdict": "adjusted",
+        "note": "Reworded from an instruction to the reader into what the authorities advise (WHO, UNICEF, NHS, CDC, ESPGHAN), since the app gives education and not personal advice."
+      },
+      {
+        "point": "A European children's nutrition society",
+        "verdict": "adjusted",
+        "note": "The society is now named with its region each time ('In Europe, ESPGHAN'), as the rule on differing authorities asks. Title and recommendations confirmed on its PubMed record (PMID 28027215, doi 10.1097/MPG.0000000000001454)."
+      },
+      {
+        "point": "WHO notes some babies may benefit from an earlier start, which a doctor decides",
+        "verdict": "adjusted",
+        "note": "'which a doctor decides' removed: it is not in the WHO guideline text seen. Whom to ask is said in the doctor section."
+      },
+      {
+        "point": "Beans, lentils, nuts and seeds often",
+        "verdict": "adjusted",
+        "note": "Added WHO's qualifier as seen in the 2023 guideline: frequently, particularly when meat, fish, eggs and vegetables are limited."
+      },
+      {
+        "point": "with 1 to 2 extra snacks if needed",
+        "verdict": "adjusted",
+        "note": "Now 'as required', the WHO fact sheet's wording as seen: 2-3 meals a day at 6-8 months, 3-4 meals a day at 9-23 months, with 1-2 additional snacks as required."
+      },
+      {
+        "point": "To lower the risk of choking, the CDC advises",
+        "verdict": "adjusted",
+        "note": "Text unchanged; moved from the prevent section to the care section so that the prevent section stays within six points."
+      },
+      {
+        "point": "NHS list: celery and mustard",
+        "verdict": "adjusted",
+        "note": "Removed. The checker's NHS search showed eggs, nuts and peanuts, cows' milk, foods with gluten, soya, fish, shellfish and seeds; celery and mustard were not shown."
+      },
+      {
+        "point": "such as egg, nut butters and wheat",
+        "verdict": "adjusted",
+        "note": "Examples removed: the CDC examples were not shown in any result. 'One new food' is now 'one new single-ingredient food', as the researcher's recorded CDC result has it."
+      },
+      {
+        "point": "a rare but severe food poisoning",
+        "verdict": "adjusted",
+        "note": "Now 'a severe type of food poisoning', the CDC wording; 'rare' is not in the CDC text seen. UNICEF removed from this point's sources because its honey passage was not seen."
+      },
+      {
+        "point": "The NHS in the United Kingdom says it is best avoided before 12 months",
+        "verdict": "adjusted",
+        "note": "Replaced by ESPGHAN's recommendation, confirmed on PubMed: fruit juices and sugar-sweetened beverages should be avoided. The NHS wording on juice could not be confirmed and may differ from 'best avoided'."
+      },
+      {
+        "point": "The NHS and the CDC advise that cows' milk is not given as a main drink before 12 months",
+        "verdict": "adjusted",
+        "note": "ESPGHAN added: its position paper says whole cows' milk should not be used as the main drink before 12 months (PubMed record)."
+      },
+      {
+        "point": "WHO's 2023 guideline differs here",
+        "verdict": "added",
+        "note": "The WHO 2023 guideline, seen in the checker's WHO search, says infants aged 6-11 months fed milks other than breast milk may be given either milk formula or animal milk. This differs from the NHS, CDC and ESPGHAN, so both positions are stated separately. The owner should decide whether to keep this point."
+      },
+      {
+        "point": "Authorities advise no honey at all before 12 months",
+        "verdict": "adjusted",
+        "note": "Now attributed to the CDC only. The NHS source H-NHS-WEANING-FOODS-TO-AVOID was dropped: its title and its honey wording could not be confirmed on a live result."
+      },
+      {
+        "point": "H-NHS-WEANING-FOODS-TO-AVOID",
+        "verdict": "removed",
+        "note": "Source dropped as unconfirmed (see the honey belief). The checker's NHS search showed a different NHS page, 'Foods to avoid giving babies and young children', without its text."
+      },
+      {
+        "point": "Belief: a baby's food needs salt or sugar",
+        "verdict": "adjusted",
+        "note": "ESPGHAN's recommendation (no sugar or salt added to complementary foods) added beside WHO's."
+      },
+      {
+        "point": "Belief: a baby can start solid food in the first three months",
+        "verdict": "added",
+        "note": "A sixth belief, answered with positions already confirmed: CDC and ESPGHAN advise against solids before 4 months; WHO advises 6 months."
+      },
+      {
+        "point": "Before starting solids earlier than 6 months, it is wise to ask a doctor",
+        "verdict": "adjusted",
+        "note": "Reworded as a who-to-ask line; ESPGHAN added beside the CDC for 'not before 4 months'."
+      },
+      {
+        "point": "If a baby has eczema, a known allergy, or allergy in the close family, a doctor can advise",
+        "verdict": "removed",
+        "note": "It repeated the fourth point of the allergy section. Replaced by the ESPGHAN point below."
+      },
+      {
+        "point": "For babies with severe eczema, egg allergy or both",
+        "verdict": "added",
+        "note": "ESPGHAN position paper (PubMed record): infants at high risk of peanut allergy (severe eczema, egg allergy, or both) should have peanut introduced between 4 and 11 months, following evaluation by an appropriately trained specialist."
+      },
+      {
+        "point": "A doctor or nurse at a health centre can advise on a baby's meals",
+        "verdict": "adjusted",
+        "note": "Now names Ministry of Health centres and maternal and child health clinics as the places to ask. This sentence is a who-to-ask line and is not taken from the strategy document."
+      },
+      {
+        "point": "The NHS lists choking among the reasons to call an ambulance for a child",
+        "verdict": "removed",
+        "note": "Not on the cited page as seen. The first urgent point now gives the NHS description for a baby under 1 year: face down along the thigh, head supported and lower than the body, up to 5 sharp back blows between the shoulder blades."
+      },
+      {
+        "point": "then chest thrusts with two fingers in the middle of the chest",
+        "verdict": "adjusted",
+        "note": "Completed from the NHS page as seen: baby face up along the thighs, up to 5 sharp chest thrusts with 2 fingers in the middle of the chest just below the nipple line."
+      },
+      {
+        "point": "If the object does not come out ... Even if the object comes out",
+        "verdict": "adjusted",
+        "note": "Two draft points joined into one; the firm, flat surface added to the point on a baby who stops responding. All as seen on the NHS choking page."
+      },
+      {
+        "point": "A severe allergic reaction is also an emergency",
+        "verdict": "added",
+        "note": "Fills the safety gap the researcher reported. The NHS page 'Rashes in babies and children', seen in the checker's NHS search, lists as reasons to call an ambulance: sudden swelling of the lips, mouth, throat or tongue; very fast or difficult breathing; skin, lips or tongue turning pale, blue or grey; and says these can be signs of a serious allergic reaction that may need immediate treatment in hospital. Given in two points."
+      },
+      {
+        "point": "H-DOS-JO-JPFHS-2023-SUMMARY",
+        "verdict": "adjusted",
+        "note": "Replaced by the folder's existing entry for the same report, H-DOS-JPFHS-2023-SUMMARY (DHS Program address, SR288), which the checkers of preg-antenatal-visits and preg-breastfeeding confirmed, so that one report has one id."
+      },
+      {
+        "point": "Keyword 'baby refuses food'",
+        "verdict": "removed",
+        "note": "The topic has no content on food refusal; replaced by \"cow's milk for baby\"."
+      }
+    ]
+  }
+}

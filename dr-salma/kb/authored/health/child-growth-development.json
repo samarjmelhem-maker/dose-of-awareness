@@ -1,0 +1,758 @@
+{
+  "id": "child-growth-development",
+  "group": "children",
+  "title": {
+    "en": "Growth and development: what to expect and what helps",
+    "ar": "نموّ الطفل وتطوّره: ما المتوقَّع وما الذي يساعده؟"
+  },
+  "summary": {
+    "en": "Health staff follow a child's growth on a chart, and milestone lists show what most children can do by each age. Talking, playing, reading and loving, responsive care help a child develop, whether they come from the mother, the father or another caregiver. If a child loses a skill, does not respond to sounds, or something worries you, health authorities advise asking the doctor or health centre early instead of waiting.",
+    "ar": "يتابع الكادر الصحي نموّ الطفل على مخطط خاص، وتبيّن قوائم محطّات التطوّر ما يقدر عليه معظم الأطفال في كل عمر. الحديث مع الطفل واللعب معه والقراءة له ورعايته بحنان وتجاوب، كلها تساعده على التطوّر، سواء جاءت من الأم أو الأب أو أي شخص آخر يرعاه. وإذا فقد الطفل مهارة كان يتقنها، أو لم يستجب للأصوات، أو أقلقكِ شيء، فالجهات الصحية تنصح بسؤال الطبيب أو المركز الصحي مبكراً لا بالانتظار."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "How is my child's growth followed?",
+        "ar": "كيف يُتابَع نموّ طفلي؟"
+      },
+      "points": [
+        {
+          "en": "Growth is followed by measuring weight, length or height, and head size, then marking each on a growth chart. The WHO Child Growth Standards include charts for each of these measurements.",
+          "ar": "يُتابَع النموّ بقياس الوزن والطول ومحيط الرأس، ثم تُسجَّل كل قراءة على مخطط النمو (Growth chart). ومعايير نموّ الطفل لدى منظمة الصحة العالمية (WHO) فيها مخطط لكل واحد من هذه القياسات.",
+          "src": [
+            "H-WHO-CHILD-GROWTH-STANDARDS"
+          ]
+        },
+        {
+          "en": "The WHO study behind these charts followed 8,440 children in Brazil, Ghana, India, Norway, Oman and the United States, breastfed and raised in conditions that support growth. Their growth in length and height was strikingly similar across the six countries.",
+          "ar": "الدراسة التي بنت عليها المنظمة هذه المخططات تابعت 8440 طفلاً في البرازيل وغانا والهند والنرويج وسلطنة عُمان والولايات المتحدة، رضعوا من أمهاتهم ونشأوا في ظروف تدعم النموّ. وجاء نموّهم في الطول متشابهاً إلى حدّ لافت في البلدان الستة.",
+          "src": [
+            "H-WHO-MGRS-LINEAR-GROWTH-2006",
+            "H-WHO-CHILD-GROWTH-STANDARDS"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS records a baby's weight and height on centile charts in the child's own health record, known as the red book. The centile lines show the pattern of growth expected at each age.",
+          "ar": "في المملكة المتحدة، تسجّل هيئة الخدمات الصحية البريطانية (NHS) وزن الطفل وطوله على مخططات فيها خطوط مئوية (centile lines)، في سجلّ صحي خاص بكل طفل يُعرف بالكتاب الأحمر. وهذه الخطوط تبيّن مسار النموّ المتوقَّع في كل عمر.",
+          "src": [
+            "H-NHS-BABY-WEIGHT-HEIGHT"
+          ]
+        },
+        {
+          "en": "In Jordan, child growth monitoring has been one of the country's nutrition activities since 1999, as the WHO regional office for the Eastern Mediterranean records in its nutrition profile of Jordan.",
+          "ar": "في الأردن، متابعة نموّ الأطفال واحدة من أنشطة التغذية الوطنية منذ عام 1999، كما يذكر المكتب الإقليمي لمنظمة الصحة العالمية لشرق المتوسط في ملفّ التغذية الخاص بالأردن.",
+          "src": [
+            "H-WHO-EMRO-JORDAN-NUTRITION-PROFILE"
+          ]
+        },
+        {
+          "en": "Stunting means a child is much shorter than expected for age. A national survey in Jordan in 2019 found stunting in 6.3% of preschool children. Lowering stunting further is among the aims of Jordan's National Nutrition Strategy 2023-2030.",
+          "ar": "التقزّم (Stunting) هو أن يكون الطفل أقصر بكثير من المتوقَّع لعمره. وقد وجد مسح وطني في الأردن عام 2019 التقزّم عند 6.3% من الأطفال في سنّ ما قبل المدرسة. وخفض هذه النسبة أكثر هو من أهداف الاستراتيجية الوطنية للتغذية في الأردن 2023-2030.",
+          "src": [
+            "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024",
+            "H-MOH-JO-NUTRITION-STRATEGY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "What do most babies do in the first year?",
+        "ar": "ماذا يفعل معظم الأطفال في سنتهم الأولى؟"
+      },
+      "points": [
+        {
+          "en": "Milestones are skills that most children can do by a certain age. In the United States, CDC's lists, revised with experts from the American Academy of Pediatrics, show what 75% or more of children can do by each age.",
+          "ar": "محطّات التطوّر (Milestones) مهارات يتقنها معظم الأطفال عند بلوغ عمر معيّن. وفي الولايات المتحدة، تبيّن قوائم المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC)، وقد روجعت مع خبراء من الأكاديمية الأمريكية لطب الأطفال (AAP)، ما يفعله 75% أو أكثر من الأطفال في كل عمر.",
+          "src": [
+            "H-PEDIATRICS-CDC-MILESTONES-2022",
+            "H-CDC-DEVELOPMENTAL-MILESTONES",
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "By 2 months, most babies calm down when spoken to or picked up, look at your face, smile when you talk to or smile at them, and hold their head up when lying on their tummy.",
+          "ar": "عند بلوغ الشهرين، يهدأ معظم الرضّع حين يكلّمهم أحد أو يحملهم، وينظرون إلى وجه من يحملهم، ويبتسمون لمن يكلّمهم أو يبتسم لهم، ويرفعون رؤوسهم وهم مستلقون على بطونهم.",
+          "src": [
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "By 4 months, most babies smile on their own to get your attention, chuckle when you try to make them laugh, hold their head steady without support when held, and bring their hands to their mouth.",
+          "ar": "عند بلوغ 4 أشهر، يبتسم معظم الرضّع من تلقاء أنفسهم ليلفتوا انتباه من حولهم، ويضحكون ضحكة خفيفة لمن يحاول إضحاكهم، ويثبّتون رؤوسهم دون سند وهم محمولون، ويوصلون أيديهم إلى أفواههم.",
+          "src": [
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "By 6 months, most babies know familiar people, laugh, roll from tummy to back, and lean on their hands to support themselves when sitting.",
+          "ar": "عند بلوغ 6 أشهر، يعرف معظم الرضّع الوجوه المألوفة لهم، ويضحكون، وينقلبون من البطن إلى الظهر، ويستندون على أيديهم وهم جالسون.",
+          "src": [
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "By 9 months, most babies react when you leave by looking, reaching or crying, smile or laugh at peek-a-boo, sit without support, and move things from one hand to the other.",
+          "ar": "عند بلوغ 9 أشهر، يتفاعل معظم الرضّع حين يبتعد عنهم من يرعاهم، فينظرون إليه أو يمدّون أيديهم نحوه أو يبكون. ويبتسمون أو يضحكون في لعبة تغطية الوجه ثم كشفه (peek-a-boo)، ويجلسون دون سند، وينقلون الأشياء من يد إلى أخرى.",
+          "src": [
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "By 12 months, most babies wave bye-bye, call a parent 'mama' or 'dada' or another special name, pull up to stand, and pick up small things between thumb and pointing finger.",
+          "ar": "عند بلوغ 12 شهراً، يلوّح معظم الأطفال بأيديهم مودّعين «باي باي»، وينادون الأم أو الأب بـ«ماما» أو «بابا» أو باسم خاص، ويشدّون أنفسهم ليقفوا، ويلتقطون الأشياء الصغيرة بين الإبهام والسبّابة.",
+          "src": [
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "after",
+      "title": {
+        "en": "What comes between 18 months and 5 years?",
+        "ar": "وماذا بعد، من عمر 18 شهراً إلى 5 سنوات؟"
+      },
+      "points": [
+        {
+          "en": "By 18 months, most children walk without holding on to anyone or anything, scribble, and try to use a spoon.",
+          "ar": "عند بلوغ 18 شهراً، يمشي معظم الأطفال دون أن يمسكوا بأحد أو بشيء، ويخربشون بالقلم، ويحاولون استعمال الملعقة.",
+          "src": [
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "By 2 years, most children say at least two words together, point to at least two body parts when asked, kick a ball, and eat with a spoon.",
+          "ar": "عند بلوغ السنتين، يجمع معظم الأطفال كلمتين على الأقل في كلامهم، ويشيرون إلى جزأين على الأقل من أجسامهم إذا طُلب منهم، ويركلون الكرة، ويأكلون بالملعقة.",
+          "src": [
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "By 3 years, most children talk with you in a short conversation, with at least two turns each way, and draw a circle when you show them how.",
+          "ar": "عند بلوغ 3 سنوات، يتبادل معظم الأطفال الحديث مع من يكلّمهم، فيتكلّم كل منهما مرتين على الأقل، ويرسمون دائرة إذا رأوا أمامهم كيف تُرسَم.",
+          "src": [
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "By 4 years, most children name a few colours. By 5 years, most keep a conversation going for more than three turns, count to 10, and hop on one foot.",
+          "ar": "عند بلوغ 4 سنوات، يسمّي معظم الأطفال بضعة ألوان. وعند بلوغ 5 سنوات، يواصل معظمهم الحديث أخذاً وردّاً أكثر من ثلاث مرات، ويعدّون حتى 10، ويقفزون على قدم واحدة.",
+          "src": [
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "For a baby born more than 3 weeks early, CDC advises using the corrected age when looking at milestones, and telling the doctor about the early birth. Corrected age is counted from the expected date of birth.",
+          "ar": "للطفل الذي وُلد قبل موعده بأكثر من 3 أسابيع، تنصح المراكز الأمريكية (CDC) بالنظر إلى المحطّات بحسب العمر المصحَّح (Corrected age)، وبإخبار الطبيب بأنه وُلد مبكراً. والعمر المصحَّح يُحسب من الموعد الذي كان متوقَّعاً لولادته.",
+          "src": [
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS offers development reviews at 9 to 12 months and at 2 to 2 and a half years. Before each, parents are sent a questionnaire to fill in, called ASQ-3, about what the child does.",
+          "ar": "في المملكة المتحدة، تقدّم الهيئة (NHS) مراجعة لتطوّر الطفل بين 9 أشهر و12 شهراً، وأخرى بين سنتين وسنتين ونصف. ويصل إلى الأهل قبل كل مراجعة استبيان اسمه ASQ-3 عمّا يفعله الطفل، ليملؤوه.",
+          "src": [
+            "H-NHS-BABY-REVIEWS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "What helps my child develop?",
+        "ar": "ما الذي يساعد طفلي على التطوّر؟"
+      },
+      "points": [
+        {
+          "en": "WHO, UNICEF and the World Bank launched the Nurturing Care Framework in 2018. It names five needs of every young child: good health, adequate nutrition, safety and security, responsive caregiving, and opportunities for early learning.",
+          "ar": "أطلقت منظمة الصحة العالمية واليونيسف (UNICEF) والبنك الدولي عام 2018 إطار الرعاية التنشئية (Nurturing Care Framework). ويحدّد الإطار خمس حاجات لكل طفل صغير: الصحة الجيدة، والتغذية الكافية، والأمن والأمان، والرعاية التي تتجاوب معه، وفرص التعلّم المبكر.",
+          "src": [
+            "H-WHO-PMNCH-NURTURING-CARE-LAUNCH"
+          ]
+        },
+        {
+          "en": "Responsive caregiving means noticing a baby's signals and answering them. UNICEF suggests answering cries, coos and babbles with a hug, eye contact or words. It says this builds brain connections that support communication and social skills.",
+          "ar": "الرعاية المتجاوبة (Responsive caregiving) أن ينتبه من يرعى الطفل لإشاراته ويردّ عليها. تقترح اليونيسف الردّ على بكاء الرضيع وأصواته ومناغاته بحضن أو نظرة في عينيه أو كلمات. وتقول إن ذلك يبني في دماغه وصلات تدعم التواصل والمهارات الاجتماعية.",
+          "src": [
+            "H-UNICEF-PARENT-CHILD-ATTACHMENT"
+          ]
+        },
+        {
+          "en": "Treat your baby's sounds as the start of a conversation. UNICEF suggests facing your baby, making eye contact, smiling and talking when the baby makes sounds, then pausing to give the baby time to respond. You take turns.",
+          "ar": "اعتبري أصوات طفلك بداية حديث بينكما. تقترح اليونيسف أن تواجهيه وتنظري في عينيه وتبتسمي وتكلّميه كلما أصدر صوتاً، ثم تسكتي قليلاً ليجد وقتاً يردّ فيه. هكذا يأخذ كل منكما دوره.",
+          "src": [
+            "H-UNICEF-21-LEARNING-ACTIVITIES"
+          ]
+        },
+        {
+          "en": "Books and songs help from the early months. UNICEF suggests looking at baby books together, pointing to the pictures and naming them. It also suggests singing to your baby, which it describes as great for developing listening skills.",
+          "ar": "الكتب والأغاني تنفع منذ الأشهر الأولى. تقترح اليونيسف أن تتصفّحي مع طفلك كتب الصغار، وتشيري إلى الصور وتسمّيها له. وتقترح أن تغنّي له، وتقول إن الغناء ممتاز لتنمية مهارة الإصغاء.",
+          "src": [
+            "H-UNICEF-21-LEARNING-ACTIVITIES"
+          ]
+        },
+        {
+          "en": "UNICEF describes play as the way young children explore their surroundings, practise new skills and bond with the people who care for them.",
+          "ar": "تصف اليونيسف اللعب بأنه طريقة الصغار في استكشاف ما حولهم، والتمرّن على مهارات جديدة، والتعلّق بمن يرعونهم.",
+          "src": [
+            "H-UNICEF-21-LEARNING-ACTIVITIES"
+          ]
+        },
+        {
+          "en": "WHO advises that babies are active several times a day, mainly through shared play on the floor. For a baby not yet moving around, this includes at least 30 minutes of tummy time while awake, spread through the day.",
+          "ar": "تنصح منظمة الصحة العالمية بأن يتحرّك الرضيع عدة مرات في اليوم، وخصوصاً باللعب معه على الأرض. وللرضيع الذي لم يبدأ التنقّل بعد، يشمل ذلك 30 دقيقة على الأقل يقضيها مستلقياً على بطنه وهو مستيقظ (Tummy time)، موزّعة على اليوم.",
+          "src": [
+            "H-WHO-UNDER5-ACTIVITY-SLEEP-2019"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "What does WHO advise on screens, movement and sleep?",
+        "ar": "بماذا تنصح منظمة الصحة العالمية في الشاشات والحركة والنوم؟"
+      },
+      "points": [
+        {
+          "en": "WHO's 2019 guidelines for children under 5 do not recommend screen time for babies under 1 year. For children aged 1 year, sedentary screen time, such as watching television or videos or playing computer games, is not recommended either.",
+          "ar": "إرشادات منظمة الصحة العالمية لعام 2019 للأطفال دون 5 سنوات لا توصي بأي وقت أمام الشاشات للرضّع دون السنة. وللطفل في عمر سنة، لا توصي كذلك بالجلوس أمام الشاشة، كمشاهدة التلفزيون أو الفيديو أو اللعب بألعاب الكمبيوتر.",
+          "src": [
+            "H-WHO-UNDER5-ACTIVITY-SLEEP-2019"
+          ]
+        },
+        {
+          "en": "For children aged 2 years, and for those aged 3 and 4, WHO advises no more than 1 hour of sedentary screen time in a day, and says less is better.",
+          "ar": "وللطفل في عمر سنتين، وكذلك في عمر 3 و4 سنوات، تنصح المنظمة بألّا يزيد الجلوس أمام الشاشة على ساعة واحدة في اليوم، وتقول: كلما قلّ كان أفضل.",
+          "src": [
+            "H-WHO-UNDER5-ACTIVITY-SLEEP-2019"
+          ]
+        },
+        {
+          "en": "WHO advises at least 180 minutes of physical activity of any kind, spread through the day, for children aged 1 to 4. At ages 3 and 4, at least 60 of those minutes should be moderate to vigorous, meaning energetic.",
+          "ar": "تنصح المنظمة بـ180 دقيقة على الأقل من الحركة بأنواعها، موزّعة على اليوم، للطفل بين سنة و4 سنوات. وفي عمر 3 و4 سنوات، تكون 60 دقيقة منها على الأقل نشاطاً متوسط الشدّة إلى شديدها، أي حركة فيها جهد ونشاط.",
+          "src": [
+            "H-WHO-UNDER5-ACTIVITY-SLEEP-2019"
+          ]
+        },
+        {
+          "en": "WHO advises that babies and young children are not kept restrained, for example in a pram, stroller or high chair, or strapped on a caregiver's back, for more than 1 hour at a time.",
+          "ar": "تنصح المنظمة بألّا يبقى الرضيع أو الطفل الصغير مقيَّد الحركة أكثر من ساعة واحدة متواصلة، كأن يكون في عربة الأطفال أو في كرسي الطعام العالي أو مربوطاً على ظهر من يحمله.",
+          "src": [
+            "H-WHO-UNDER5-ACTIVITY-SLEEP-2019"
+          ]
+        },
+        {
+          "en": "Sleep matters too. For babies, WHO advises 14 to 17 hours of good quality sleep, naps included, from birth to 3 months, and 12 to 16 hours from 4 to 11 months.",
+          "ar": "النوم مهمّ أيضاً. للرضّع، تنصح المنظمة بنوم جيد مدته 14 إلى 17 ساعة، مع القيلولات، من الولادة إلى عمر 3 أشهر، و12 إلى 16 ساعة من عمر 4 أشهر إلى 11 شهراً.",
+          "src": [
+            "H-WHO-UNDER5-ACTIVITY-SLEEP-2019"
+          ]
+        },
+        {
+          "en": "For ages 1 to 2, WHO advises 11 to 14 hours of good quality sleep, naps included, and for ages 3 to 4, 10 to 13 hours, with regular sleep and wake-up times.",
+          "ar": "وبين سنة وسنتين، تنصح المنظمة بنوم جيد مدته 11 إلى 14 ساعة، مع القيلولات. وفي عمر 3 و4 سنوات، 10 إلى 13 ساعة. وتنصح بمواعيد منتظمة للنوم والاستيقاظ.",
+          "src": [
+            "H-WHO-UNDER5-ACTIVITY-SLEEP-2019"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "myths",
+      "title": {
+        "en": "Common beliefs about growth and development",
+        "ar": "معتقدات شائعة عن النموّ والتطوّر، وماذا تقول الأدلّة؟"
+      },
+      "points": [
+        {
+          "en": "Belief: a milestone list is a test that a child passes or fails. Fact: CDC says its lists are not a substitute for a standard developmental screening tool. They help parents notice changes and talk with the doctor.",
+          "ar": "المعتقد: قائمة المحطّات امتحان ينجح فيه الطفل أو يرسب. والحقيقة: تقول المراكز الأمريكية (CDC) إن قوائمها لا تغني عن أداة معتمدة لفحص التطوّر (Developmental screening). هي تساعد الأهل على ملاحظة التغيّرات وعلى الحديث مع الطبيب.",
+          "src": [
+            "H-CDC-DEVELOPMENTAL-MILESTONES",
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "Belief: it is better to wait and see. Fact: CDC advises against waiting. If a child misses milestones or loses skills, it advises talking with the doctor and asking about developmental screening. Its lists were revised to discourage waiting.",
+          "ar": "المعتقد: الأفضل أن ننتظر ونرى. والحقيقة: تنصح المراكز الأمريكية (CDC) بعدم الانتظار. فإذا لم يبلغ الطفل محطّات عمره أو فقد مهارات، تنصح بالحديث مع الطبيب وسؤاله عن فحص التطوّر. وقد روجعت قوائمها حتى لا تشجّع على الانتظار.",
+          "src": [
+            "H-CDC-CONCERNED-DEVELOPMENT",
+            "H-CDC-MILESTONE-CHECKLISTS",
+            "H-PEDIATRICS-CDC-MILESTONES-2022"
+          ]
+        },
+        {
+          "en": "Belief: a child who ignores sounds is only not paying attention. Fact: CDC notes that such behaviour is sometimes mistaken for not paying attention or ignoring, but could be the result of partial or complete hearing loss.",
+          "ar": "المعتقد: الطفل الذي لا يلتفت للأصوات قليل الانتباه لا أكثر. والحقيقة: تذكر المراكز الأمريكية (CDC) أن هذا التصرّف يُحسب أحياناً قلّة انتباه أو تجاهلاً، وقد يكون سببه فقدان السمع، جزئياً أو كاملاً.",
+          "src": [
+            "H-CDC-HEARING-LOSS-CHILDREN"
+          ]
+        },
+        {
+          "en": "Belief: a baby must stay on one line of the growth chart. Fact: the NHS (United Kingdom) says measurements may go up or down by one centile line. Crossing two is less common and worth raising with the health team.",
+          "ar": "المعتقد: يجب أن يبقى الطفل على الخط نفسه في مخطط النمو. والحقيقة: تقول الهيئة (NHS) في المملكة المتحدة إن قياساته قد تصعد أو تنزل خطاً مئوياً واحداً. أما عبور خطّين فأقلّ شيوعاً، ويستدعي سؤال الكادر الصحي.",
+          "src": [
+            "H-NHS-BABY-WEIGHT-HEIGHT"
+          ]
+        },
+        {
+          "en": "Belief: videos are needed for a baby to learn to talk. Fact: WHO does not recommend screen time before age 2. UNICEF lists talking with your baby, taking turns and naming pictures in books among its learning activities.",
+          "ar": "المعتقد: الطفل يحتاج إلى الفيديوهات ليتعلّم الكلام. والحقيقة: لا توصي منظمة الصحة العالمية بالشاشات قبل عمر سنتين. وتذكر اليونيسف الحديث مع الطفل وتبادل الأدوار معه وتسمية الصور في الكتب ضمن أنشطة التعلّم.",
+          "src": [
+            "H-WHO-UNDER5-ACTIVITY-SLEEP-2019",
+            "H-UNICEF-21-LEARNING-ACTIVITIES"
+          ]
+        },
+        {
+          "en": "Belief: growth charts made abroad do not fit our children. Fact: the WHO charts come from children in six countries, Oman among them. Breastfed and raised in conditions that support growth, they grew strikingly alike in length and height.",
+          "ar": "المعتقد: مخططات النمو وُضعت لأطفال بلاد أخرى ولا تناسب أطفالنا. والحقيقة: مخططات منظمة الصحة العالمية مبنيّة على أطفال من ستة بلدان، منها سلطنة عُمان. رضعوا من أمهاتهم ونشأوا في ظروف تدعم النموّ، فجاء نموّهم في الطول متشابهاً إلى حدّ لافت.",
+          "src": [
+            "H-WHO-MGRS-LINEAR-GROWTH-2006"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should I ask a doctor or health centre?",
+        "ar": "متى أسأل الطبيب أو المركز الصحي؟"
+      },
+      "points": [
+        {
+          "en": "CDC advises talking with the child's doctor if a child is not meeting one or more milestones for the age, has lost a skill once had, or if you have any other worry. Its advice is not to wait.",
+          "ar": "تنصح المراكز الأمريكية (CDC) بالحديث مع طبيب الطفل إذا لم يبلغ محطّة أو أكثر من محطّات عمره، أو فقد مهارة كان يتقنها، أو كان لديكِ أي قلق آخر. ونصيحتها: لا تنتظري.",
+          "src": [
+            "H-CDC-CONCERNED-DEVELOPMENT",
+            "H-CDC-MILESTONE-CHECKLISTS",
+            "H-CDC-DEVELOPMENTAL-MILESTONES"
+          ]
+        },
+        {
+          "en": "CDC lists these signs of possible hearing loss in a baby: not startling at loud noises, not turning towards a sound after 6 months of age, and not saying single words such as 'mama' or 'dada' by 1 year.",
+          "ar": "تذكر المراكز الأمريكية (CDC) هذه العلامات على احتمال ضعف السمع عند الرضيع: لا يجفل من الأصوات العالية، ولا يلتفت نحو مصدر الصوت بعد عمر 6 أشهر، ولا ينطق كلمات مفردة مثل «ماما» أو «بابا» عند بلوغه السنة.",
+          "src": [
+            "H-CDC-HEARING-LOSS-CHILDREN"
+          ]
+        },
+        {
+          "en": "In an older child, CDC lists delayed or unclear speech and not following directions. CDC (United States) advises hearing screening for every baby by age 1 month, and a hearing test as soon as possible if hearing loss is suspected.",
+          "ar": "وعند الطفل الأكبر، تذكر تأخّر الكلام أو عدم وضوحه، وعدم اتّباع التعليمات. وفي الولايات المتحدة، تنصح المراكز (CDC) بفحص السمع لكل المواليد قبل أن يتمّوا شهرهم الأول، وبفحص للسمع في أقرب وقت كلما كان هناك شكّ في ضعفه.",
+          "src": [
+            "H-CDC-HEARING-LOSS-CHILDREN"
+          ]
+        },
+        {
+          "en": "These signs do not tell the cause. Only an examination, a hearing test or a developmental screening by trained staff can do that, which is why CDC advises asking early.",
+          "ar": "هذه العلامات لا تكشف السبب. لا يكشفه إلا فحص سريري أو فحص للسمع أو فحص للتطوّر يجريه كادر مدرَّب، ولهذا تنصح المراكز الأمريكية (CDC) بالسؤال مبكراً.",
+          "src": [
+            "H-CDC-CONCERNED-DEVELOPMENT",
+            "H-CDC-HEARING-LOSS-CHILDREN"
+          ]
+        },
+        {
+          "en": "It helps to note what the child can do. CDC suggests sharing a completed milestone list with the doctor, and asking for a referral to a specialist if you or the doctor are still concerned.",
+          "ar": "يفيد أن تدوّني ما يقدر عليه طفلك. تقترح المراكز الأمريكية (CDC) أن تُري الطبيب قائمة المحطّات بعد تعبئتها، وأن تطلبي تحويلاً إلى اختصاصي إذا بقي القلق لديكِ أو لدى الطبيب.",
+          "src": [
+            "H-CDC-CONCERNED-DEVELOPMENT",
+            "H-CDC-MILESTONE-CHECKLISTS"
+          ]
+        },
+        {
+          "en": "In Jordan, you can raise any worry about growth or development at a Ministry of Health centre or a maternal and child health clinic. A pharmacist is a good first person to ask where to go.",
+          "ar": "في الأردن، يمكنكِ أن تطرحي أي قلق على نموّ طفلك أو تطوّره في مركز صحي تابع لوزارة الصحة أو في عيادة الأمومة والطفولة. والصيدلاني خير من تبدئين بسؤاله عن الجهة التي تقصدينها.",
+          "src": [
+            "H-WHO-EMRO-JORDAN-NUTRITION-PROFILE"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "child growth",
+      "growth chart",
+      "weight and height",
+      "head size",
+      "baby milestones",
+      "developmental milestones",
+      "late walking",
+      "late talking",
+      "speech delay",
+      "when do babies sit",
+      "when do babies walk",
+      "screen time",
+      "tv and babies",
+      "play with baby",
+      "baby not responding to sounds",
+      "hearing test baby",
+      "lost skills",
+      "child development",
+      "is my baby growing well",
+      "devlopment delay"
+    ],
+    "ar": [
+      "نمو الطفل",
+      "مخطط النمو",
+      "وزن وطول الطفل",
+      "وزن البيبي",
+      "محيط الراس",
+      "تطور الطفل",
+      "مراحل تطور الطفل",
+      "مراحل نمو البيبي",
+      "تأخر المشي",
+      "ابني ما بمشي",
+      "تأخر الكلام",
+      "تاخر النطق",
+      "ابني ما بحكي",
+      "متى بقعد البيبي",
+      "متى بمشي الطفل",
+      "الشاشات والاطفال",
+      "التلفزيون والموبايل للبيبي",
+      "اللعب مع البيبي",
+      "ابني ما برد على الصوت",
+      "فحص السمع للاطفال"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": []
+  },
+  "sources": [
+    {
+      "id": "H-WHO-CHILD-GROWTH-STANDARDS",
+      "title": "The WHO Child Growth Standards",
+      "publisher": "World Health Organization (WHO)",
+      "url": "https://www.who.int/tools/child-growth-standards/standards",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-MGRS-LINEAR-GROWTH-2006",
+      "title": "Assessment of differences in linear growth among populations in the WHO Multicentre Growth Reference Study",
+      "publisher": "Acta Paediatrica Supplement (WHO Multicentre Growth Reference Study Group; PubMed record, doi 10.1111/j.1651-2227.2006.tb02376.x)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16817679/",
+      "year": "2006",
+      "jurisdiction": "GLOBAL",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-NHS-BABY-WEIGHT-HEIGHT",
+      "title": "Your baby's weight and height - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/babys-development/height-weight-and-reviews/baby-height-and-weight/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-BABY-REVIEWS",
+      "title": "Your baby's health and development reviews - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/babys-development/height-weight-and-reviews/baby-reviews/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-MILESTONE-CHECKLISTS",
+      "title": "Milestone Checklists",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/act-early/media/pdfs/2025/10/cdc-milestone-checklists-ltsae-english-508.pdf",
+      "year": "2025",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-DEVELOPMENTAL-MILESTONES",
+      "title": "CDC's Developmental Milestones",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/act-early/milestones/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-PEDIATRICS-CDC-MILESTONES-2022",
+      "title": "Evidence-Informed Milestones for Developmental Surveillance Tools",
+      "publisher": "Pediatrics (Zubler JM and colleagues; authors from the CDC and the American Academy of Pediatrics working group; PubMed record, doi 10.1542/peds.2021-052138)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35132439/",
+      "year": "2022",
+      "jurisdiction": "US",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-CDC-CONCERNED-DEVELOPMENT",
+      "title": "Concerned About Your Child's Development?",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/act-early/families/concerned.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-HEARING-LOSS-CHILDREN",
+      "title": "About Hearing Loss in Children",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/hearing-loss-children/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-UNDER5-ACTIVITY-SLEEP-2019",
+      "title": "Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age",
+      "publisher": "World Health Organization (WHO)",
+      "url": "https://www.who.int/publications/i/item/9789241550536",
+      "year": "2019",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-PMNCH-NURTURING-CARE-LAUNCH",
+      "title": "Nurturing Care Framework for Early Childhood Development launched at the World Health Assembly",
+      "publisher": "Partnership for Maternal, Newborn and Child Health (PMNCH), hosted by the World Health Organization",
+      "url": "https://pmnch.who.int/news-and-events/news/item/23-04-2018-nurturing-care-framework-for-early-childhood-development-launched-at-the-world-health-assembly",
+      "year": "2018",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-UNICEF-PARENT-CHILD-ATTACHMENT",
+      "title": "What you need to know about parent-child attachment",
+      "publisher": "UNICEF Parenting",
+      "url": "https://www.unicef.org/parenting/child-care/what-you-need-know-about-parent-child-attachment",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-UNICEF-21-LEARNING-ACTIVITIES",
+      "title": "21 learning activities for babies and toddlers",
+      "publisher": "UNICEF Parenting",
+      "url": "https://www.unicef.org/parenting/child-care/21-learning-activities-babies-and-toddlers",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-EMRO-JORDAN-NUTRITION-PROFILE",
+      "title": "Nutrition country profile Jordan",
+      "publisher": "World Health Organization Regional Office for the Eastern Mediterranean (WHO EMRO)",
+      "url": "https://applications.emro.who.int/docs/WHOEMNUT296E-eng.pdf",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024",
+      "title": "Evaluation of micronutrient and nutritional status among preschool children in Jordan: results from a Nationwide survey",
+      "publisher": "Frontiers in Nutrition (Barham R and colleagues; Ministry of Health, Jordan, with WFP, UNICEF and WHO authors)",
+      "url": "https://doi.org/10.3389/fnut.2024.1423904",
+      "year": "2024",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-MOH-JO-NUTRITION-STRATEGY",
+      "title": "National Nutrition Strategy 2023-2030",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://moh.gov.jo/ebv4.0/root_storage/en/eb_list_page/nutriotion_english_final.pdf",
+      "year": "2023",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "CDC milestone items for each age (2 months to 5 years)",
+        "verdict": "unconfirmed",
+        "note": "The checker's search of cdc.gov returned the address and title of the 'Milestone Checklists' PDF (2025) and showed that it gives what most children do by each age and is not a replacement for a validated developmental screening tool. The individual items for each age were not shown in that result. They rest on the researcher's recorded search results and are to be read line by line against the PDF before sign-off."
+      },
+      {
+        "point": "For a baby born more than 3 weeks early, CDC advises using the corrected age",
+        "verdict": "unconfirmed",
+        "note": "The corrected-age wording was not shown in the checker's search of cdc.gov. That search reported only that the checklist PDF asks parents to tell the doctor if the child was born prematurely, which was added to the point. The sentence that corrected age is counted from the expected date of birth is plain explanation, not a quotation."
+      },
+      {
+        "point": "H-CDC-CONCERNED-DEVELOPMENT",
+        "verdict": "unconfirmed",
+        "note": "This address did not come back in either of the checker's two searches of cdc.gov. Its advice (do not wait, talk with the doctor, ask about developmental screening, share the completed list, ask for a referral to a specialist) rests on the researcher's recorded result. The checklist PDF, whose address was confirmed, is now cited beside it; the CDC hearing loss page seen by the checker also says 'Don't wait'."
+      },
+      {
+        "point": "H-CDC-DEVELOPMENTAL-MILESTONES",
+        "verdict": "unconfirmed",
+        "note": "This address did not come back in the checker's searches; the neighbouring CDC pages 'Milestone Checklists by Age' and 'Milestone Checklists with Tips in All Available Languages' did. The figure of 75% or more is confirmed separately by the PubMed record of the paper that describes the revision (doi 10.1542/peds.2021-052138)."
+      },
+      {
+        "point": "H-UNICEF-PARENT-CHILD-ATTACHMENT",
+        "verdict": "unconfirmed",
+        "note": "The page did not come back in the checker's search of unicef.org. The point on answering cries, coos and babbles with a hug, eye contact or words, and on brain connections, rests on the researcher's recorded result. Address and title to be opened before sign-off."
+      },
+      {
+        "point": "UNICEF describes play as the way young children explore their surroundings",
+        "verdict": "unconfirmed",
+        "note": "The address and title of '21 learning activities for babies and toddlers' were confirmed, with the activities on singing, taking turns with babbles and naming pictures. The sentence describing play was not shown in the checker's result and rests on the researcher's record."
+      },
+      {
+        "point": "H-WHO-PMNCH-NURTURING-CARE-LAUNCH",
+        "verdict": "unconfirmed",
+        "note": "The page did not come back in the checker's search. Its address carries the date 23-04-2018 while the researcher's result gave the launch as 23 May 2018, so the point says only 2018. The components (health and nutrition, responsive caregiving, opportunities for early learning, security and safety) match the description of the framework in a PubMed record (doi 10.3389/fpubh.2022.1016156). The launch by WHO, UNICEF and the World Bank rests on the researcher's record."
+      },
+      {
+        "point": "H-MOH-JO-NUTRITION-STRATEGY",
+        "verdict": "unconfirmed",
+        "note": "The address came back in the checker's search, and the search reported that lowering stunting among children under 5 is among the strategy's objectives (by 20%, reported from coverage of the launch, so the figure is not used). The sentence itself was not read in the strategy document. The existing source entry is reused unchanged."
+      },
+      {
+        "point": "H-WHO-EMRO-JORDAN-NUTRITION-PROFILE",
+        "verdict": "unconfirmed",
+        "note": "The address came back in the checker's search and the result showed 'Child growth monitoring: Since 1999'. The search listed the document only by its file name, so the title 'Nutrition country profile Jordan' and the year were not confirmed. The '?ua=1' ending of the address was dropped to match the result. The result did not say the activity is run by the Ministry of Health."
+      },
+      {
+        "point": "H-WHO-CHILD-GROWTH-STANDARDS: head size chart",
+        "verdict": "unconfirmed",
+        "note": "The WHO page was not searched again. PubMed records of the WHO Multicentre Growth Reference Study confirm charts for weight-for-age, length or height-for-age, weight-for-length or height and body mass index-for-age (doi 10.1111/j.1651-2227.2006.tb02378.x). The head circumference chart rests on the researcher's recorded result."
+      },
+      {
+        "point": "NHS: centile lines show the pattern of growth expected; WHO: regular sleep and wake-up times; examples of screen time at age 1",
+        "verdict": "unconfirmed",
+        "note": "These three details were not shown in the checker's results for the NHS weight and height page and the WHO guideline, whose addresses, titles and main figures were confirmed. They rest on the researcher's recorded results."
+      },
+      {
+        "point": "In Jordan, you can raise any worry about growth or development at a Ministry of Health centre",
+        "verdict": "unconfirmed",
+        "note": "Signposting to Jordanian services, not a statement from a source. No Ministry of Health page describing growth-monitoring or development visits was found by the researcher or the checker. The WHO EMRO profile is cited only for growth monitoring being a national activity."
+      },
+      {
+        "point": "Whole topic: independent check",
+        "verdict": "confirmed",
+        "note": "Check on 2026-12-09 by a checker who did not write the points. Method: 6 web searches (WHO guideline for children under 5; CDC milestone checklists; CDC hearing loss in children; NHS weight, height and reviews pages; Jordan nutrition strategy and WHO EMRO profile; UNICEF Parenting pages) and PubMed records (doi 10.1542/peds.2021-052138, doi 10.1111/j.1651-2227.2006.tb02376.x, doi 10.1111/j.1651-2227.2006.tb02378.x, doi 10.3389/fnut.2024.1423904, doi 10.3389/fpubh.2022.1016156). Page fetching is blocked, so pages were seen as search results. Confirmed in full: the WHO figures on screens, activity, restraint and sleep; the CDC hearing signs, screening by 1 month and 'Don't wait'; the NHS red book, one and two centile lines, review ages and ASQ-3; the UNICEF activities. The Arabic was written directly in Arabic by the checker."
+      },
+      {
+        "point": "Jordan's National Nutrition Strategy reports that stunting in children under 5 fell from 20% in 1990 to 7.4% in 2019",
+        "verdict": "removed",
+        "note": "Not confirmed. The checker's search found no source for 7.4% or for 20% in 1990. It found a 20% reduction target in the strategy, about 7% quoted at the launch, 11.0% to 7.3% over two decades in the WHO profile, and 6.3% in the paper on the 2019 national survey. Rule 6: no number without its source."
+      },
+      {
+        "point": "A national survey in Jordan in 2019 found stunting in 6.3% of preschool children",
+        "verdict": "added",
+        "note": "From the PubMed record of the paper on the Jordan National Micronutrient and Nutrition Survey 2019, written by authors from the Ministry of Health with WFP, UNICEF and WHO (doi 10.3389/fnut.2024.1423904). Existing source H-BARHAM-JORDAN-JNMNS-CHILDREN-2024 reused unchanged. The strategy is now cited only for stunting being among its aims."
+      },
+      {
+        "point": "WHO describes its charts as an international standard built from healthy children of different backgrounds",
+        "verdict": "adjusted",
+        "note": "Replaced by what the PubMed record of the WHO Multicentre Growth Reference Study states (doi 10.1111/j.1651-2227.2006.tb02376.x): 8,440 children in Brazil, Ghana, India, Norway, Oman and the United States, with breastfeeding and conditions supporting growth among the entry criteria, and strikingly similar growth in length and height across the six sites. New source H-WHO-MGRS-LINEAR-GROWTH-2006."
+      },
+      {
+        "point": "Belief: growth charts made abroad do not fit our children",
+        "verdict": "added",
+        "note": "New point in the myths section, from the same PubMed record of the WHO study, which included Oman."
+      },
+      {
+        "point": "In Jordan, child growth monitoring has been a Ministry of Health activity since 1999",
+        "verdict": "adjusted",
+        "note": "The WHO EMRO profile seen in the search lists child growth monitoring since 1999 but the result did not name the Ministry. Reworded to 'one of the country's nutrition activities'."
+      },
+      {
+        "point": "In the United States, CDC's lists show what 75% or more of children can do by each age",
+        "verdict": "adjusted",
+        "note": "Added that the lists were revised with experts from the American Academy of Pediatrics, and added the PubMed record of that revision as a source (doi 10.1542/peds.2021-052138), which gives the 75% criterion."
+      },
+      {
+        "point": "Milestone wording at 2, 4, 9, 12, 18 months and 2 years",
+        "verdict": "adjusted",
+        "note": "Small wording changes to stay closer to the CDC list as the researcher recorded it (for example 'smile or laugh at peek-a-boo' in place of 'enjoy peek-a-boo', 'at least two words together', 'without holding on to anyone or anything'). No item was added."
+      },
+      {
+        "point": "Parents fill in a questionnaire about what the child does, then discuss it with the health team",
+        "verdict": "adjusted",
+        "note": "The NHS page seen in the search says an ASQ-3 questionnaire is sent to parents to fill in before the review at 9 to 12 months and before the review at 2 to 2 and a half years. Reworded to that and the questionnaire named."
+      },
+      {
+        "point": "UNICEF suggests talking back, then pausing ... Bath time and errands are good moments to talk",
+        "verdict": "adjusted",
+        "note": "The checker's search showed the UNICEF 'Chit chat' activity: face the baby, make eye contact, smile and talk when the baby makes sounds, take turns and pause to give time to respond. The point now gives that, cited to the page where it was seen. The bath time and errands sentence was not found on either UNICEF page and was removed."
+      },
+      {
+        "point": "UNICEF suggests pointing to pictures and naming them, which supports bonding and language",
+        "verdict": "adjusted",
+        "note": "The search showed 'Read and look at baby books together. Point to the objects, animals or plants on the pages and name them' and that singing 'is great for developing listening skills'. The claim about bonding and language was not shown and was dropped."
+      },
+      {
+        "point": "The framework treats the five needs as linked",
+        "verdict": "removed",
+        "note": "It repeated the point before it and rested on a page the checker could not confirm. Its place in the section is taken by the WHO advice on floor play and tummy time."
+      },
+      {
+        "point": "WHO advises that babies be active several times a day, mainly through play on the floor",
+        "verdict": "adjusted",
+        "note": "Moved to the 'care' section and completed from the WHO guideline seen in the search: for babies not yet mobile, at least 30 minutes of tummy time spread through the day while awake."
+      },
+      {
+        "point": "WHO's 2019 guidelines do not recommend sedentary screen time for children aged 1 year",
+        "verdict": "adjusted",
+        "note": "The WHO guideline seen in the search also says screen time is not recommended for infants under 1 year. Added, as the researcher asked the checker to verify."
+      },
+      {
+        "point": "Children aged 1 to 4 need at least 180 minutes of physical activity spread through the day",
+        "verdict": "adjusted",
+        "note": "Completed from the WHO guideline: at ages 3 to 4, at least 60 of the 180 minutes are moderate to vigorous activity; at any age the 180 minutes are of any intensity."
+      },
+      {
+        "point": "WHO advises that young children are not kept restrained, for example in a pram or stroller",
+        "verdict": "adjusted",
+        "note": "The WHO guideline seen in the search gives the examples prams or strollers, high chairs, or strapped on a caregiver's back, and applies the 1 hour limit to infants too. Examples added."
+      },
+      {
+        "point": "WHO advises 11 to 14 hours of good quality sleep at ages 1 to 2, and 10 to 13 hours at ages 3 to 4",
+        "verdict": "adjusted",
+        "note": "Split into two points and the babies' figures added from the WHO guideline seen in the search: 14 to 17 hours from birth to 3 months and 12 to 16 hours from 4 to 11 months, naps included."
+      },
+      {
+        "point": "For children aged 2 years, and for those aged 3 and 4, WHO advises no more than 1 hour of sedentary screen time",
+        "verdict": "adjusted",
+        "note": "'In a day' added: the WHO recommendations are framed for a 24-hour period."
+      },
+      {
+        "point": "Belief: it is better to wait and see",
+        "verdict": "adjusted",
+        "note": "Added that the CDC lists were revised to discourage a wait-and-see approach, as the PubMed record of the revision states (doi 10.1542/peds.2021-052138). Sources now include the checklist PDF and that record."
+      },
+      {
+        "point": "The NHS in the United Kingdom says it is normal to move up or down by one centile line",
+        "verdict": "adjusted",
+        "note": "The NHS wording seen in the search is that measurements 'may go up or down by 1 centile line, but it's less common for them to cross 2 centile lines', and that the health visitor is then consulted. 'It is normal' replaced by 'may', and the advice to ask the health team added."
+      },
+      {
+        "point": "Belief: videos are needed for a baby to learn to talk",
+        "verdict": "adjusted",
+        "note": "WHO part widened to 'before age 2' (not recommended under 1 year and at 1 year). UNICEF part limited to the activities seen in the search; the claim that they 'support language' and the unconfirmed attachment page were dropped from this point."
+      },
+      {
+        "point": "Talk with your child's doctor if your child is not meeting one or more milestones",
+        "verdict": "adjusted",
+        "note": "Reworded as what CDC advises in general, not an instruction to this reader (rule 4). The same change was made to 'Take a note of what your child can do'."
+      },
+      {
+        "point": "Doctors describe these as signs to check hearing in a baby",
+        "verdict": "adjusted",
+        "note": "CDC lists them as signs of hearing loss in babies; reworded to 'CDC lists these signs of possible hearing loss'. The three signs, the signs in older children, screening no later than 1 month and a hearing test as soon as possible were all seen on the CDC page. 'In the United States' added to the screening advice."
+      },
+      {
+        "point": "Children grow and learn at their own pace (summary)",
+        "verdict": "adjusted",
+        "note": "Removed from the summary: no authority seen says it, and it sits badly beside the CDC advice not to wait. The summary now names the mother, the father and other caregivers, and gives the advice to ask early as what health authorities advise."
+      }
+    ]
+  }
+}

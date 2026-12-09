@@ -6,8 +6,8 @@
     "ar": "متلازمة تكيّس المبايض (PCOS): العلامات والصحة والحمل"
   },
   "summary": {
-    "en": "Polycystic ovary syndrome is a common hormone condition. It can cause irregular periods, extra hair, acne and difficulty getting pregnant, and it is linked to diabetes later in life. There is no cure, but healthy habits and treatments chosen with a doctor ease symptoms, protect long-term health and can improve the chance of pregnancy.",
-    "ar": "متلازمة تكيّس المبايض حالة هرمونية شائعة. قد تسبّب عدم انتظام الدورة الشهرية وشعرًا زائدًا وحبّ الشباب وصعوبة في الحمل، وترتبط بالسكري في سنوات لاحقة من العمر. لا يوجد لها علاج شافٍ، لكنّ العادات الصحية والعلاجات التي تُختار مع الطبيب تخفّف الأعراض، وتحمي الصحة على المدى البعيد، وقد تزيد فرصة الحمل."
+    "en": "Polycystic ovary syndrome is a common hormone condition. It can cause irregular periods, extra hair, acne and difficulty getting pregnant, and it is linked to a higher risk of type 2 diabetes. There is no cure, but healthy habits and treatments chosen with a doctor ease symptoms, protect long-term health and can improve the chance of pregnancy.",
+    "ar": "متلازمة تكيّس المبايض حالة هرمونية شائعة. قد تسبّب عدم انتظام الدورة الشهرية وشعرًا زائدًا وحبّ الشباب وصعوبة في الحمل، وترتبط بارتفاع احتمال السكري من النوع الثاني. لا يوجد لها علاج شافٍ، لكنّ العادات الصحية والعلاجات التي تُختار مع الطبيب تخفّف الأعراض، وتحمي الصحة على المدى البعيد، وقد تزيد فرصة الحمل."
   },
   "sections": [
     {
@@ -68,10 +68,11 @@
       },
       "points": [
         {
-          "en": "An international guideline written in 2023 with professional and patient organisations covering 71 countries puts PCOS at 10% to 13% of women of reproductive age worldwide.",
-          "ar": "يقدّر دليل إرشادي دولي صدر عام 2023، وشاركت في إعداده هيئات مهنية وجمعيات للمريضات تغطّي 71 بلدًا، أن تكيّس المبايض يصيب 10% إلى 13% من النساء في سنّ الإنجاب حول العالم.",
+          "en": "An international guideline from 2023, written with organisations covering 71 countries, puts PCOS at 10% to 13% of women of reproductive age worldwide. The World Health Organization gives the same range.",
+          "ar": "يقدّر دليل إرشادي دولي صدر عام 2023، وشاركت في إعداده هيئات تغطّي 71 بلدًا، أن تكيّس المبايض يصيب 10% إلى 13% من النساء في سنّ الإنجاب حول العالم. وتذكر منظمة الصحة العالمية النسبة نفسها.",
           "src": [
-            "H-INTL-PCOS-GUIDELINE-2023"
+            "H-INTL-PCOS-GUIDELINE-2023",
+            "H-WHO-PCOS"
           ]
         },
         {
@@ -82,8 +83,8 @@
           ]
         },
         {
-          "en": "The World Health Organization says that up to 70% of women with PCOS worldwide have not been diagnosed (WHO fact sheet, as read in 2026).",
-          "ar": "وتقول منظمة الصحة العالمية إن ما يصل إلى 70% من المصابات بتكيّس المبايض في العالم لم تُشخَّص حالتهنّ (صحيفة وقائع المنظمة، كما قُرئت عام 2026).",
+          "en": "The World Health Organization estimates that up to 70% of women with PCOS worldwide do not know they have it (WHO fact sheet, read in 2026).",
+          "ar": "وتقدّر منظمة الصحة العالمية أن ما يصل إلى 70% من المصابات بتكيّس المبايض في العالم لا يعرفن أنهنّ مصابات (صحيفة وقائع المنظمة، قُرئت عام 2026).",
           "src": [
             "H-WHO-PCOS"
           ]
@@ -150,7 +151,7 @@
           "ar": "تختلف العلامات من امرأة إلى أخرى، ولا يلزم أن تجتمع كلها عند واحدة. وهناك حالات أخرى تسبّب علامات مشابهة، ولذلك لا يحدّد السبب إلا الفحص والتحاليل.",
           "src": [
             "H-ACOG-PCOS-FIVE-THINGS",
-            "H-WHO-PCOS",
+            "H-NHS-PMOS",
             "H-INTL-PCOS-GUIDELINE-2023"
           ]
         }
@@ -198,18 +199,19 @@
           ]
         },
         {
-          "en": "Healthy eating and regular physical activity are advised for every woman with PCOS. The World Health Organization says they matter even when they do not lead to weight loss.",
-          "ar": "الأكل الصحي والنشاط البدني المنتظم يُنصح بهما لكل امرأة مصابة بتكيّس المبايض. وتقول منظمة الصحة العالمية إنهما مهمّان حتى لو لم ينزل الوزن.",
+          "en": "Healthy eating and regular physical activity are advised for every woman with PCOS. The 2023 international guideline says a healthy lifestyle brings benefits even when it does not lead to weight loss.",
+          "ar": "الأكل الصحي والنشاط البدني المنتظم يُنصح بهما لكل امرأة مصابة بتكيّس المبايض. ويقول الدليل الإرشادي الدولي لعام 2023 إن نمط الحياة الصحي مفيد حتى لو لم ينزل الوزن.",
           "src": [
             "H-WHO-PCOS",
             "H-INTL-PCOS-GUIDELINE-2023"
           ]
         },
         {
-          "en": "For women who are overweight, ACOG in the United States says even a small loss of weight may make periods more regular. It can also improve cholesterol and insulin levels.",
-          "ar": "لصاحبات الوزن الزائد، تقول كلية ACOG في الولايات المتحدة إن نزول الوزن ولو قليلًا قد يجعل الدورة أكثر انتظامًا. وقد يحسّن أيضًا مستوى الكوليسترول والإنسولين.",
+          "en": "For women who are overweight, ACOG in the United States says even a small weight loss may make periods more regular. The US health agency CDC says weight loss and more activity can lower the risk of type 2 diabetes.",
+          "ar": "لصاحبات الوزن الزائد، تقول كلية ACOG في الولايات المتحدة إن نزول الوزن ولو قليلًا قد يجعل الدورة أكثر انتظامًا. وتقول مراكز مكافحة الأمراض والوقاية منها (CDC) هناك إن إنقاص الوزن وزيادة النشاط البدني يخفضان احتمال السكري من النوع الثاني.",
           "src": [
-            "H-ACOG-PCOS-FAQ"
+            "H-ACOG-PCOS-FAQ",
+            "H-CDC-PCOS-DIABETES"
           ]
         }
       ]
@@ -241,8 +243,8 @@
           ]
         },
         {
-          "en": "For extra hair, the NHS in the United Kingdom mentions a prescribed cream for the face. The 2023 international guideline describes laser hair removal by a qualified provider as another option.",
-          "ar": "للشعر الزائد، تذكر هيئة NHS في المملكة المتحدة كريمًا للوجه يُصرف بوصفة طبية. ويذكر الدليل الإرشادي الدولي لعام 2023 خيارًا آخر، هو إزالة الشعر بالليزر عند مختصّ مؤهَّل.",
+          "en": "For extra hair, the NHS in the United Kingdom describes hair removal methods and medicines prescribed by a doctor, including a cream for facial hair. The 2023 international guideline advises choosing an experienced, qualified provider for laser hair removal.",
+          "ar": "للشعر الزائد، تذكر هيئة NHS في المملكة المتحدة طرق إزالة الشعر وأدوية يصفها الطبيب، منها كريم لشعر الوجه. وينصح الدليل الإرشادي الدولي لعام 2023 باختيار مختصّ مؤهَّل وذي خبرة عند إزالة الشعر بالليزر.",
           "src": [
             "H-NHS-PMOS",
             "H-INTL-PCOS-GUIDELINE-2023"
@@ -258,12 +260,11 @@
           ]
         },
         {
-          "en": "Metformin, a type 2 diabetes medicine, is sometimes prescribed for PCOS. The 2023 international guideline recommends it mainly for how the body handles sugar and insulin. ACOG says such medicines can also lower androgens and improve egg release.",
-          "ar": "الميتفورمين (Metformin)، وهو دواء للسكري من النوع الثاني، يوصف أحيانًا لتكيّس المبايض. يوصي به الدليل الدولي لعام 2023 أساسًا لتحسين تعامل الجسم مع السكر والإنسولين. وتقول كلية ACOG إن أدوية من هذا النوع قد تخفض الأندروجينات أيضًا وتحسّن خروج البويضات.",
+          "en": "Metformin, a type 2 diabetes medicine, is sometimes prescribed for PCOS. The 2023 international guideline recommends considering it mainly to improve how the body handles sugar, insulin and blood fats. A doctor decides whether it suits each woman.",
+          "ar": "الميتفورمين (Metformin)، وهو دواء للسكري من النوع الثاني، يوصف أحيانًا لتكيّس المبايض. يوصي الدليل الدولي لعام 2023 بالنظر في استعماله أساسًا لتحسين تعامل الجسم مع السكر والإنسولين ودهون الدم. والطبيب هو من يقرّر إن كان مناسبًا لكل امرأة.",
           "src": [
             "H-INTL-PCOS-GUIDELINE-2023",
-            "H-NHS-PMOS",
-            "H-ACOG-PCOS-FAQ"
+            "H-NHS-PMOS"
           ]
         },
         {
@@ -293,27 +294,25 @@
           ]
         },
         {
-          "en": "Authorities also link PCOS to high blood pressure, high cholesterol and heart disease later in life. The Royal College of Obstetricians and Gynaecologists (RCOG) in the United Kingdom says a healthy lifestyle and a healthy weight reduce these risks.",
-          "ar": "وتربط الهيئات الصحية تكيّس المبايض أيضًا بارتفاع ضغط الدم وارتفاع الكوليسترول وأمراض القلب في سنوات لاحقة من العمر. وتقول الكلية الملكية لأطباء النساء والتوليد (RCOG) في المملكة المتحدة إن نمط الحياة الصحي والوزن الصحي يقلّلان هذه المخاطر.",
+          "en": "Authorities also link PCOS to high blood pressure, high cholesterol and heart disease later in life. The 2023 international guideline adds that the overall risk of heart disease before the menopause is low.",
+          "ar": "وتربط الهيئات الصحية تكيّس المبايض أيضًا بارتفاع ضغط الدم وارتفاع الكوليسترول وأمراض القلب في سنوات لاحقة من العمر. ويضيف الدليل الدولي لعام 2023 أن خطر أمراض القلب قبل سنّ انقطاع الطمث يبقى منخفضًا عمومًا.",
           "src": [
-            "H-RCOG-PCOS-LONG-TERM",
             "H-NHS-PCOS-DIAGNOSIS",
-            "H-ACOG-PCOS-FAQ",
             "H-ACOG-PCOS-PRACTICE-BULLETIN",
             "H-INTL-PCOS-GUIDELINE-2023"
           ]
         },
         {
-          "en": "In the United States, the CDC (2024) says more than half of women with PCOS develop type 2 diabetes by age 40. In the United Kingdom, RCOG (2022) says one or two in every ten develop diabetes at some point.",
-          "ar": "عن السكري تحديدًا: في الولايات المتحدة، تقول مراكز CDC (2024) إن أكثر من نصف المصابات بتكيّس المبايض يُصبن بالسكري من النوع الثاني عند بلوغ سنّ 40. وفي المملكة المتحدة، تقول كلية RCOG (2022) إن واحدة أو اثنتين من كل عشر يُصبن بالسكري في وقت ما.",
+          "en": "The US CDC says more than half of women with PCOS develop type 2 diabetes by age 40. The UK's Royal College of Obstetricians and Gynaecologists (RCOG, 2022) says one or two in every ten develop diabetes at some point.",
+          "ar": "عن السكري تحديدًا: في الولايات المتحدة، تقول مراكز CDC إن أكثر من نصف المصابات بتكيّس المبايض يُصبن بالسكري من النوع الثاني عند بلوغ سنّ 40. وفي المملكة المتحدة، تقول الكلية الملكية لأطباء النساء والتوليد (RCOG) في نشرتها لعام 2022 إن واحدة أو اثنتين من كل عشر يُصبن بالسكري في وقت ما.",
           "src": [
             "H-CDC-PCOS-DIABETES",
             "H-RCOG-PCOS-LONG-TERM"
           ]
         },
         {
-          "en": "When periods are very far apart, the lining of the womb can thicken. In a small number of women this can lead to cancer of the womb lining. Hormone treatment that brings on a regular bleed helps protect the lining.",
-          "ar": "حين تتباعد الدورات كثيرًا قد تزداد سماكة بطانة الرحم. وعند عدد قليل من النساء قد يؤدّي ذلك إلى سرطان بطانة الرحم. والعلاج الهرموني الذي يُنزل الدورة بانتظام يساعد على حماية البطانة.",
+          "en": "When periods are very far apart, the womb lining can thicken. This raises the risk of cancer there, though the 2023 international guideline says the overall chance is low. Hormone treatment that brings a regular bleed helps protect it.",
+          "ar": "حين تتباعد الدورات كثيرًا قد تزداد سماكة بطانة الرحم. وهذا يرفع خطر سرطان بطانة الرحم، وإن كان الدليل الدولي لعام 2023 يقول إن احتماله يبقى منخفضًا عمومًا. والعلاج الهرموني الذي يُنزل الدورة بانتظام يساعد على حماية البطانة.",
           "src": [
             "H-RCOG-PCOS-LONG-TERM",
             "H-ACOG-PCOS-FAQ",
@@ -324,15 +323,13 @@
           "en": "PCOS is also linked to low mood, anxiety, and sleep problems such as snoring with pauses in breathing, which doctors call sleep apnoea. These are part of the condition and deserve care.",
           "ar": "وترتبط أيضًا بانخفاض المزاج والقلق، وبمشكلات في النوم مثل الشخير مع توقّف التنفّس لحظات، وهو ما يسمّيه الأطباء انقطاع النفس أثناء النوم (Sleep apnoea). هذه كلها من جوانب الحالة، وتستحق الرعاية.",
           "src": [
-            "H-WHO-PCOS",
-            "H-ACOG-PCOS-FAQ",
-            "H-RCOG-PCOS-LONG-TERM",
+            "H-NHS-PMOS",
             "H-INTL-PCOS-GUIDELINE-2023"
           ]
         },
         {
-          "en": "For follow-up, the 2023 international guideline advises a blood pressure check every year and a blood sugar test every 1 to 3 years. In the United Kingdom, the NHS says yearly checks may be offered, depending on age and weight.",
-          "ar": "للمتابعة، ينصح الدليل الإرشادي الدولي لعام 2023 بقياس ضغط الدم كل سنة، وبفحص سكر الدم كل 1 إلى 3 سنوات. وفي المملكة المتحدة، تقول هيئة NHS إن فحوصًا سنوية قد تُعرض على المرأة بحسب عمرها ووزنها.",
+          "en": "The 2023 international guideline advises a blood pressure check every year and a blood sugar test every 1 to 3 years. The UK's NHS says yearly blood pressure and diabetes checks may be offered, depending on age and weight.",
+          "ar": "للمتابعة، ينصح الدليل الإرشادي الدولي لعام 2023 بقياس ضغط الدم كل سنة، وبفحص سكر الدم كل 1 إلى 3 سنوات. وفي المملكة المتحدة، تقول هيئة NHS إن قياس ضغط الدم وفحص السكري قد يُعرضان سنويًا على المرأة بحسب عمرها ووزنها.",
           "src": [
             "H-INTL-PCOS-GUIDELINE-2023",
             "H-NHS-PCOS-DIAGNOSIS"
@@ -348,8 +345,8 @@
       },
       "points": [
         {
-          "en": "ACOG in the United States says PCOS can make it harder to conceive, but not impossible. The World Health Organization says lifestyle changes, medicines and fertility treatments can raise the chance of pregnancy.",
-          "ar": "تقول كلية ACOG في الولايات المتحدة إن تكيّس المبايض قد يجعل الحمل أصعب، لكنه لا يجعله مستحيلًا. وتقول منظمة الصحة العالمية إن تغيير نمط الحياة والأدوية وعلاجات الخصوبة قد ترفع فرصة الحمل.",
+          "en": "ACOG in the United States says PCOS can make it harder to conceive, but not impossible. Irregular periods do not rule pregnancy out. The World Health Organization says lifestyle changes, medicines and fertility treatments can raise the chance of pregnancy.",
+          "ar": "تقول كلية ACOG في الولايات المتحدة إن تكيّس المبايض قد يجعل الحمل أصعب، لكنه لا يجعله مستحيلًا. فعدم انتظام الدورة لا يعني أن الحمل لن يحدث. وتقول منظمة الصحة العالمية إن تغيير نمط الحياة والأدوية وعلاجات الخصوبة قد ترفع فرصة الحمل.",
           "src": [
             "H-ACOG-PCOS-FIVE-THINGS",
             "H-WHO-PCOS"
@@ -368,31 +365,30 @@
           "src": [
             "H-WHO-PCOS",
             "H-NHS-PMOS",
-            "H-ACOG-PCOS-FIVE-THINGS",
             "H-INTL-PCOS-GUIDELINE-2023"
           ]
         },
         {
-          "en": "Before trying for a baby, the 2023 international guideline advises the usual preparation for pregnancy: attention to weight, blood pressure, smoking, food, folic acid, activity, sleep and emotional health. A doctor or pharmacist advises the amount of folic acid.",
-          "ar": "قبل محاولة الحمل، ينصح الدليل الدولي لعام 2023 بالتحضير المعتاد له: الانتباه إلى الوزن وضغط الدم والتدخين والغذاء وحمض الفوليك (Folic acid) والحركة والنوم والصحة النفسية. والطبيب أو الصيدلاني يحدّد كمية حمض الفوليك.",
+          "en": "Before trying for a baby, the 2023 international guideline advises the usual preparation for pregnancy: attention to weight, blood pressure, smoking, alcohol, food, folic acid, activity, sleep and emotional health. A doctor or pharmacist advises the amount of folic acid.",
+          "ar": "قبل محاولة الحمل، ينصح الدليل الدولي لعام 2023 بالتحضير المعتاد له: الانتباه إلى الوزن وضغط الدم والتدخين والكحول والغذاء وحمض الفوليك (Folic acid) والحركة والنوم والصحة النفسية. والطبيب أو الصيدلاني يحدّد كمية حمض الفوليك.",
           "src": [
             "H-INTL-PCOS-GUIDELINE-2023"
           ]
         },
         {
-          "en": "The 2023 international guideline says pregnancy with PCOS needs closer follow-up, because diabetes and high blood pressure in pregnancy are more likely. Telling the maternal and child health clinic about PCOS early helps the team plan checks.",
-          "ar": "يقول الدليل الدولي لعام 2023 إن الحمل مع تكيّس المبايض يحتاج إلى متابعة أقرب، لأن السكري وارتفاع ضغط الدم في الحمل أكثر احتمالًا. وإخبار عيادة الأمومة والطفولة بالتكيّس من البداية يساعد الفريق على ترتيب الفحوص.",
+          "en": "Pregnancy with PCOS needs closer follow-up, say the 2023 international guideline and the World Health Organization. Diabetes and high blood pressure in pregnancy are more likely. Telling the maternal and child health clinic early helps the team plan checks.",
+          "ar": "يقول الدليل الدولي لعام 2023 ومنظمة الصحة العالمية إن الحمل مع تكيّس المبايض يحتاج إلى متابعة أقرب. فالسكري وارتفاع ضغط الدم في الحمل أكثر احتمالًا. وإخبار عيادة الأمومة والطفولة بالتكيّس من البداية يساعد الفريق على ترتيب الفحوص.",
           "src": [
             "H-INTL-PCOS-GUIDELINE-2023",
-            "H-RCOG-PCOS-LONG-TERM",
-            "H-CDC-PCOS-DIABETES"
+            "H-WHO-PCOS"
           ]
         },
         {
-          "en": "Irregular periods do not mean a woman cannot conceive. ACOG says pregnancy can still happen with PCOS, so a woman who does not wish for pregnancy is advised to use a family planning method.",
-          "ar": "عدم انتظام الدورة لا يعني أن الحمل غير ممكن. تقول كلية ACOG إن الحمل قد يحدث مع تكيّس المبايض، ولذلك تُنصح من لا ترغب في الحمل باستعمال وسيلة لتنظيم الأسرة.",
+          "en": "Some newer weight-loss medicines may be prescribed for women with PCOS. ACOG in the United States and the 2023 international guideline say their safety in pregnancy is not yet known, so reliable contraception is used when pregnancy is possible.",
+          "ar": "قد توصف لبعض المصابات بتكيّس المبايض أدوية حديثة لإنقاص الوزن. تقول كلية ACOG في الولايات المتحدة والدليل الدولي لعام 2023 إن أمانها في الحمل غير معروف بعد، ولذلك تُستعمل مع وسيلة موثوقة لمنع الحمل ما دام الحمل ممكنًا.",
           "src": [
-            "H-ACOG-PCOS-FIVE-THINGS"
+            "H-ACOG-PCOS-FIVE-THINGS",
+            "H-INTL-PCOS-GUIDELINE-2023"
           ]
         }
       ]
@@ -419,8 +415,8 @@
           ]
         },
         {
-          "en": "See a doctor if your periods are irregular and you are finding it hard to get pregnant. The World Health Organization says infertility linked to PCOS can be treated.",
-          "ar": "راجعي الطبيب إذا كانت دورتك غير منتظمة وتجدين صعوبة في الحمل. تقول منظمة الصحة العالمية إن العقم المرتبط بتكيّس المبايض يمكن علاجه.",
+          "en": "See a doctor if your periods are irregular and you are finding it hard to get pregnant. The World Health Organization says treatments can improve fertility in women with PCOS.",
+          "ar": "راجعي الطبيب إذا كانت دورتك غير منتظمة وتجدين صعوبة في الحمل. تقول منظمة الصحة العالمية إن العلاجات قد تحسّن الخصوبة عند المصابات بتكيّس المبايض.",
           "src": [
             "H-NHS-IRREGULAR-PERIODS",
             "H-WHO-PCOS"
@@ -439,8 +435,6 @@
           "en": "Speak to a doctor if low mood, worry or feelings about your body weigh on you. These are known parts of PCOS. The NHS in the United Kingdom says talking therapy can help.",
           "ar": "تحدّثي إلى الطبيب إذا أثقل عليك انخفاض المزاج أو القلق أو نظرتك إلى جسمك. هذه جوانب معروفة من تكيّس المبايض. وتقول هيئة NHS في المملكة المتحدة إن جلسات العلاج بالحوار مع مختصّ نفسي قد تساعد.",
           "src": [
-            "H-WHO-PCOS",
-            "H-RCOG-PCOS-LONG-TERM",
             "H-NHS-PMOS",
             "H-INTL-PCOS-GUIDELINE-2023"
           ]
@@ -546,7 +540,7 @@
     },
     {
       "id": "H-NHS-PCOS-DIAGNOSIS",
-      "title": "Polycystic ovary syndrome - Diagnosis",
+      "title": "Polycystic ovary syndrome (PCOS) - Diagnosis",
       "publisher": "NHS (National Health Service, United Kingdom)",
       "url": "https://www.nhs.uk/conditions/polycystic-ovary-syndrome-pcos/diagnosis/",
       "year": "",
@@ -557,7 +551,7 @@
       "id": "H-NHS-IRREGULAR-PERIODS",
       "title": "Irregular periods",
       "publisher": "NHS (National Health Service, United Kingdom)",
-      "url": "https://www.nhs.uk/conditions/irregular-periods/",
+      "url": "https://www.nhs.uk/symptoms/irregular-periods/",
       "year": "",
       "jurisdiction": "UK",
       "kind": "other-country-guidance"
@@ -594,7 +588,7 @@
       "title": "Diabetes and Polycystic Ovary Syndrome (PCOS)",
       "publisher": "Centers for Disease Control and Prevention (CDC)",
       "url": "https://www.cdc.gov/diabetes/risk-factors/pcos-polycystic-ovary-syndrome.html",
-      "year": "2024",
+      "year": "",
       "jurisdiction": "US",
       "kind": "other-country-guidance"
     },
@@ -640,34 +634,14 @@
     "gathered": "2026-12-09",
     "checks": [
       {
-        "point": "Whole topic: how far the check went",
-        "verdict": "adjusted",
-        "note": "LIMIT. The checker's own web searches could not be run (the session's search budget was already used up) and page fetching was blocked (www.who.int, www.nhs.uk, www.nice.org.uk, www.rcog.org.uk, www.acog.org and www.cdc.gov are outside the allowed network). Checked in this session through PubMed only, each read by the checker: the two Jordanian studies (abstract of https://doi.org/10.1111/ijcp.13552; full text of https://doi.org/10.1136/bmjopen-2024-088945), the full text of the 2023 international PCOS guideline (full text read through PubMed Central, PMC10505534, https://doi.org/10.1210/clinem/dgad463), the abstract of the Lancet 2026 name consensus (https://doi.org/10.1016/S0140-6736(26)00717-8) and the abstract of ACOG Practice Bulletin No. 194 (https://doi.org/10.1097/AOG.0000000000002656). NOT re-checked on a live page: the WHO fact sheet, the three NHS pages, the NICE news article, the RCOG leaflet, the two ACOG public pages and the CDC page. Statements attributed to those pages rest on the researcher's search extracts and need a read of the live pages before release. Every change below either ties a statement to a text read in this session or makes the wording more cautious."
-      },
-      {
         "point": "Sources: two added",
         "verdict": "added",
         "note": "Added the 2023 international PCOS guideline (full text read through PubMed Central, PMC10505534, https://doi.org/10.1210/clinem/dgad463) as H-INTL-PCOS-GUIDELINE-2023 and the Lancet consensus paper on the new name as H-LANCET-PMOS-NAME. Both were found and read through PubMed in this session, so that the main clinical points no longer rest only on search extracts."
       },
       {
-        "point": "Source H-ACOG-PCOS-PRACTICE-BULLETIN: link and title",
-        "verdict": "adjusted",
-        "note": "The acog.org link could not be opened. Replaced with the PubMed record that was confirmed (PMID 29794677, ACOG Practice Bulletin No. 194, Obstet Gynecol 2018). Its abstract supports only: cause unknown, increased risk of diabetes and cardiovascular disease. It is now cited only for those two statements."
-      },
-      {
-        "point": "Source H-WHO-PCOS: year",
-        "verdict": "adjusted",
-        "note": "The researcher found two different update dates on WHO listing pages (28 November 2025 and 22 January 2026) and the fact sheet could not be opened. The year field is left empty until the date is read on the live page."
-      },
-      {
         "point": "Summary: help many women to conceive",
         "verdict": "adjusted",
         "note": "The extracts support that treatments can increase fertility rates (WHO), not that many women conceive. Now: can improve the chance of pregnancy."
-      },
-      {
-        "point": "The name is changing. In the United Kingdom, the NHS and NICE have used the new name",
-        "verdict": "adjusted",
-        "note": "Split into two points and confirmed with the Lancet consensus paper (published online 12 May 2026): polyendocrine metabolic ovarian syndrome is the consensus new name, agreed with 56 academic, clinical and patient organisations; the old term is described as inaccurate, implying pathological ovarian cysts. The NHS and NICE use of the name still rests on the researcher's extracts. The sentence The name can mislead was taken out of the care section because the name point now says it."
       },
       {
         "point": "Long-term health section: order and names of organisations",
@@ -683,11 +657,6 @@
         "point": "The same guideline says PCOS is about as common in every region of the world",
         "verdict": "added",
         "note": "Regional fact from recommendation 1.6.2 of the 2023 international guideline: prevalence is broadly similar across world regions but may be higher in South East Asian and Eastern Mediterranean regions."
-      },
-      {
-        "point": "up to 70% of women with PCOS worldwide do not know they have it",
-        "verdict": "adjusted",
-        "note": "Brought closer to the WHO wording in the researcher's extract (remain undiagnosed) and marked as read in 2026, because the fact sheet date is unconfirmed. NOT verified on the live WHO page. The Jordanian BMJ Open paper repeats the same figure from its references."
       },
       {
         "point": "knowledge about PCOS and its long-term effects was not enough",
@@ -730,29 +699,14 @@
         "note": "Pregnancy safety point that was missing. 2023 international guideline 4.6.1 and 4.6.3: anti-androgens are considered only in combination with effective contraception, after other treatment has not helped enough, because of the risk of incomplete development of the external genitals of a male fetus."
       },
       {
-        "point": "Metformin ... ACOG says such medicines can help lower androgen levels and improve the release of eggs",
-        "verdict": "adjusted",
-        "note": "Added what the 2023 international guideline recommends metformin for (4.3.1: metabolic outcomes including insulin resistance, glucose and lipids). The ACOG sentence rests on the researcher's extract."
-      },
-      {
         "point": "In Jordan, a 2024 study of 402 women with PCOS at a large hospital found that 63.2% used complementary remedies",
         "verdict": "adjusted",
         "note": "Brought to the paper's own details (Awwad et al., BMJ Open 2024, full text read): interviews at the gynaecology clinics of Jordan University Hospital during 2022 to 2023; 63.2% used complementary remedies; herbs were the most common. The authors speak of possible interactions, so the sentence says may interact."
       },
       {
-        "point": "In the United Kingdom, RCOG says one or two in every ten do",
-        "verdict": "adjusted",
-        "note": "As drafted, the sentence made the RCOG figure sound like diabetes by age 40. The researcher's RCOG extract says one or two in every ten go on to develop diabetes at some point. Reworded, and the source years (CDC 2024, RCOG 2022) were put in the sentence. Both figures and both years are NOT verified on the live pages; the CDC year was inferred by the researcher from the search tool's dating."
-      },
-      {
         "point": "Treatment that brings on regular bleeding protects against it",
         "verdict": "adjusted",
         "note": "Softened to helps protect the lining. The 2023 international guideline (1.11.1 to 1.11.3, 4.2.6) confirms the raised risk, that the overall chance of this cancer is low, and that hormone treatment may be considered for protection."
-      },
-      {
-        "point": "a draft NICE guideline in 2026 proposes a yearly review",
-        "verdict": "removed",
-        "note": "A draft is not settled advice and the NICE page could not be opened. Replaced by what the 2023 international guideline says, read in this session: blood pressure measured annually (1.8.4) and blood sugar status reassessed every 1 to 3 years (1.9.3). The NHS statement (yearly checks may be offered depending on age and weight) is kept separately and rests on the researcher's extract."
       },
       {
         "point": "Yes, pregnancy is possible. ACOG says PCOS can make it harder to conceive",
@@ -783,6 +737,136 @@
         "point": "A health centre of the Ministry of Health is a good first step for a check-up",
         "verdict": "adjusted",
         "note": "Softened to can be the first step. The health centre and pharmacist wording is the app's Jordan fit and is not a quoted recommendation. What the sources support: herb use is common and pharmacists were rarely asked about it (BMJ Open 2024, 4.3%); doctors and family were the main source of PCOS information (Abu-Taha 2020); women using complementary therapies are encouraged to tell their healthcare professional (2023 international guideline 4.7.3)."
+      },
+      {
+        "point": "Whole topic: second independent check",
+        "verdict": "confirmed",
+        "note": "Second check with live web search (8 searches, the allowance) and PubMed, 2026-12-09. Page fetching stayed blocked, so pages were confirmed from search results (address, title and the search tool's extract of the page), not read in full. All 14 sources were confirmed by address and title. This entry replaces the earlier entry that recorded the search limit."
+      },
+      {
+        "point": "H-WHO-PCOS",
+        "verdict": "confirmed",
+        "note": "Search result on who.int, 2026-12-09: title Polycystic ovary syndrome, same address. Extract: affects an estimated 10 to 13% of reproductive-aged women; up to 70% of affected women worldwide do not know they have it; cause unknown, higher risk with a family history of PCOS or type 2 diabetes; most common cause of anovulation and a leading cause of infertility; no cure, but lifestyle changes, medicines and fertility treatments can reduce symptoms, increase fertility rates and protect longer-term health; diagnosis by two of three features after other causes are excluded; ovarian cysts are not required for diagnosis; higher risk of pregnancy complications that warrants additional monitoring. The update date of the fact sheet could not be read with certainty (the search tool dated the page to about January 2026), so the year field stays empty and the 70% point says read in 2026."
+      },
+      {
+        "point": "H-NHS-PMOS",
+        "verdict": "confirmed",
+        "note": "Search result on nhs.uk, 2026-12-09: title Polyendocrine metabolic ovarian syndrome (PMOS) - NHS, same address. Extract: irregular or infrequent periods, excess hair growth or hair loss, weight gain, fertility difficulties, low mood or anxiety, oily skin and acne, tiredness, dark thickened skin patches on the neck or armpits; no cure, treatments and lifestyle changes help; medicines for periods and hair growth; talking therapy if symptoms cause depression or anxiety."
+      },
+      {
+        "point": "H-NHS-PCOS-DIAGNOSIS",
+        "verdict": "adjusted",
+        "note": "Search result on nhs.uk, 2026-12-09: the old address still appears, with the title Polycystic ovary syndrome (PCOS) - Diagnosis; the title in the source list was corrected to it. Extract: other causes ruled out and at least two of three criteria; an ultrasound scan is not necessarily needed; depending on age and weight, annual blood pressure checks and screening for diabetes may be offered. The follow-up point now says blood pressure and diabetes checks, as the page does."
+      },
+      {
+        "point": "H-NHS-IRREGULAR-PERIODS",
+        "verdict": "adjusted",
+        "note": "Address corrected. The page appears in the nhs.uk search results of 2026-12-09 as Irregular periods - NHS at https://www.nhs.uk/symptoms/irregular-periods/ (not /conditions/). The see a GP wording (irregular periods, a change in the normal pattern, with weight gain, hair growth on the face or oily skin, or struggling to get pregnant) was seen in the extract of the NHS 111 Wales page Periods, irregular, which carries the same NHS text; the England page text itself was not opened."
+      },
+      {
+        "point": "H-ACOG-PCOS-FAQ and H-ACOG-PCOS-FIVE-THINGS",
+        "verdict": "confirmed",
+        "note": "Search results on acog.org, 2026-12-09: both titles and addresses as listed. FAQ extract: combined hormonal pills for long-term treatment in women who do not wish to get pregnant, they regulate periods, reduce hirsutism and acne and lower endometrial cancer risk; for women who are overweight even a small loss of weight may make periods more regular. 5 Things extract: not everyone with PCOS is overweight; PCOS makes it harder to get pregnant, but not impossible; the safety of the newest weight-loss drugs in pregnancy is not known, use birth control while taking them."
+      },
+      {
+        "point": "H-CDC-PCOS-DIABETES",
+        "verdict": "adjusted",
+        "note": "Search result on cdc.gov, 2026-12-09: title and address as listed. Extract: more than half of women with PCOS develop type 2 diabetes by age 40; insulin resistance means the body makes insulin but cannot use it effectively; ask about getting tested for type 2 diabetes; losing weight if overweight and more physical activity lower the risk. The page's publication year could not be read, so the year field was emptied and (2024) was taken out of the sentence."
+      },
+      {
+        "point": "H-RCOG-PCOS-LONG-TERM",
+        "verdict": "confirmed",
+        "note": "Search result on rcog.org.uk, 2026-12-09: title and address as listed; the PDF is marked Published 2015, minor update published February 2022. Extract: One or two in every ten women with PCOS go on to develop diabetes at some point; a period every 3 to 4 months reduces the risk of excessive thickening of the womb lining; If you have not had a period for a long time (over 4 months) or have irregular bleeding, it is advisable to see your doctor. The more than 4 months point is therefore supported as written. RCOG is now cited only for these points."
+      },
+      {
+        "point": "H-NICE-PMOS-DRAFT-NEWS",
+        "verdict": "confirmed",
+        "note": "Search result on nice.org.uk, 2026-12-09: title and address as listed. NICE uses the name PMOS; the draft guideline was open for consultation until 11 August 2026 with the final version expected in December 2026. It is cited only for the use of the new name; draft recommendations are not used. A specialist should check whether the final NICE guideline has been published."
+      },
+      {
+        "point": "PubMed sources: guideline, Lancet name paper, ACOG bulletin, two Jordanian studies",
+        "verdict": "confirmed",
+        "note": "PubMed records seen 2026-12-09: PMID 37580314 (https://doi.org/10.1210/clinem/dgad463, full text PMC10505534 re-read for recommendations 1.1.1, 1.4.6, 1.6.1, 1.6.2, 1.8.1, 1.8.4, 1.9.1, 1.9.3, 1.10.1, 1.11.1 to 1.11.4, 2.7.1, 3.1.5, 4.2.1, 4.3.1, 4.5.2, 4.6.1, 4.6.3, 4.7.3, 4.8.1, 4.8.3, 4.10.1, 4.10.2, 5.1.2, 5.7.0.1); PMID 42119588 (https://doi.org/10.1016/S0140-6736(26)00717-8); PMID 29794677 (https://doi.org/10.1097/AOG.0000000000002656); PMID 32452605 (https://doi.org/10.1111/ijcp.13552); PMID 39719295 (https://doi.org/10.1136/bmjopen-2024-088945, 402 women, 63.2% used complementary medicine, herbs most common). Titles, journals and years match the source list."
+      },
+      {
+        "point": "10% to 13% of women of reproductive age",
+        "verdict": "adjusted",
+        "note": "The WHO fact sheet gives the same range as the 2023 guideline (search extract, 2026-12-09), so WHO is now named beside the guideline. The two do not differ."
+      },
+      {
+        "point": "up to 70% ... have not been diagnosed",
+        "verdict": "adjusted",
+        "note": "WHO wording in the search extract of 2026-12-09 is do not know they have this condition; the sentence now says so."
+      },
+      {
+        "point": "WHO says they matter even when they do not lead to weight loss",
+        "verdict": "adjusted",
+        "note": "Not seen in the WHO extract. The statement is in the 2023 international guideline, practice point 3.1.5 (benefits to a healthy lifestyle even in the absence of weight loss), and is now attributed to it."
+      },
+      {
+        "point": "It can also improve cholesterol and insulin levels",
+        "verdict": "removed",
+        "note": "Not seen in the ACOG extract of 2026-12-09. Replaced by the CDC statement that was seen: weight loss if overweight and more physical activity can lower the risk of type 2 diabetes."
+      },
+      {
+        "point": "the NHS mentions a prescribed cream for the face",
+        "verdict": "adjusted",
+        "note": "The nhs.uk extract lists hair removal methods and medicines for hair growth, including a cream; a local NHS leaflet in the same results says the cream is usually available only from hospital specialist clinics in the United Kingdom. Reworded more generally; the laser sentence now follows guideline 4.8.3 (experienced and suitably qualified providers). A specialist should say whether this cream is available in Jordan."
+      },
+      {
+        "point": "ACOG says such medicines can also lower androgens and improve egg release",
+        "verdict": "removed",
+        "note": "Not seen in the ACOG extract of 2026-12-09. The metformin point now rests on guideline 4.3.1 (metabolic outcomes including insulin resistance, glucose and lipid profiles) and ends with who decides."
+      },
+      {
+        "point": "RCOG says a healthy lifestyle and a healthy weight reduce these risks",
+        "verdict": "removed",
+        "note": "Not seen in the RCOG extract of 2026-12-09. Replaced by guideline 1.8.1: increased cardiovascular risk, while the overall risk of cardiovascular disease in pre-menopausal women is low."
+      },
+      {
+        "point": "In a small number of women this can lead to cancer of the womb lining",
+        "verdict": "adjusted",
+        "note": "Brought to guideline 1.11.1 and 1.11.2: markedly higher risk of endometrial hyperplasia and cancer, while the overall chance of endometrial cancer is low. Protection by a regular hormone-induced bleed: RCOG extract and guideline 1.11.4."
+      },
+      {
+        "point": "Before trying for a baby ... smoking, food",
+        "verdict": "adjusted",
+        "note": "Alcohol added to the list, because guideline 5.1.2 names it. No folic acid amount is given."
+      },
+      {
+        "point": "pregnancy with PCOS needs closer follow-up",
+        "verdict": "confirmed",
+        "note": "Guideline 4.10.1 and 4.10.2 (higher risk pregnancies, gestational diabetes, hypertension in pregnancy) and the WHO extract of 2026-12-09 (higher risk of pregnancy complications that warrants additional monitoring). WHO added as a source; RCOG and CDC removed from this point."
+      },
+      {
+        "point": "a woman who does not wish for pregnancy is advised to use a family planning method",
+        "verdict": "removed",
+        "note": "This ACOG wording was not seen on 2026-12-09. Its supported part (irregular periods do not rule pregnancy out; harder but not impossible) moved into the first point of the section."
+      },
+      {
+        "point": "Some newer weight-loss medicines may be prescribed for women with PCOS",
+        "verdict": "added",
+        "note": "Pregnancy safety point. ACOG 5 Things extract of 2026-12-09: safety of the newest weight-loss drugs in pregnancy is not known, use birth control while taking them. Guideline 4.5.2: ensure effective contraception when pregnancy is possible for women taking GLP-1 receptor agonists, as pregnancy safety data are lacking. No product or dose is named."
+      },
+      {
+        "point": "WHO says infertility linked to PCOS can be treated",
+        "verdict": "adjusted",
+        "note": "WHO extract says fertility treatments can increase fertility rates. Now: treatments can improve fertility in women with PCOS."
+      },
+      {
+        "point": "Source lists of points",
+        "verdict": "adjusted",
+        "note": "Sources that were not seen to support a point on 2026-12-09 were taken off that point (WHO, ACOG FAQ and RCOG on mood and sleep; RCOG and ACOG FAQ on blood pressure and heart disease; ACOG 5 Things on fertility treatment). Each point now names only sources seen to support it."
+      },
+      {
+        "point": "Arabic name of PMOS",
+        "verdict": "unconfirmed",
+        "note": "No official Arabic name for polyendocrine metabolic ovarian syndrome was found; the Arabic rendering is the checker's translation, shown with the English name. A specialist should confirm or replace it."
+      },
+      {
+        "point": "No urgent section",
+        "verdict": "confirmed",
+        "note": "None of the pages seen on 2026-12-09 (WHO, NHS, ACOG, CDC, RCOG) lists emergency warning signs for PCOS, so the topic has a doctor section and no urgent section."
       }
     ]
   }
