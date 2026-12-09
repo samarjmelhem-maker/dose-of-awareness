@@ -763,14 +763,22 @@ export function mount(root, ctx) {
     settle();
     try { window.scrollTo({ top: 0, behavior: env.reducedMotion ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, 0); }
   }
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  function send() {
     const text = input.value.trim();
     if (!text) return;
     input.value = "";
     sendBtn.disabled = true;
     beforeAsk();
     Promise.resolve().then(() => convo.ask(text, { via: "text" })).catch(() => {});
+  }
+  // Sending never depends on the form's own submit: a page shown inside a restricted frame (a preview, some app shells)
+  // is not allowed to submit forms, and there the submit event never arrives. The key and the button send directly.
+  form.addEventListener("submit", (event) => { event.preventDefault(); send(); });
+  sendBtn.addEventListener("click", (event) => { event.preventDefault(); send(); });
+  input.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    send();
   });
   input.addEventListener("input", () => { sendBtn.disabled = !input.value.trim(); });
   micBtn.addEventListener("click", () => {

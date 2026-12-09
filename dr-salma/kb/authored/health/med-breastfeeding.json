@@ -1,0 +1,623 @@
+{
+ "id": "med-breastfeeding",
+ "group": "medicines",
+ "title": {
+  "en": "Medicines while breastfeeding",
+  "ar": "الأدوية أثناء الرضاعة الطبيعية"
+ },
+ "summary": {
+  "en": "Most commonly used medicines are relatively safe during breastfeeding, because the amount that reaches the baby through milk is generally small. A few medicines are not suitable, so the choice is made with a doctor or pharmacist who knows you are breastfeeding and your baby's age. Two rules protect you: tell every doctor and pharmacist about a pregnancy or a planned pregnancy, and never start or stop a medicine on your own.",
+  "ar": "معظم الأدوية الشائعة آمنة نسبياً أثناء الرضاعة الطبيعية، لأن ما يصل منها إلى الطفل عبر الحليب قليل في العادة. وهناك أدوية قليلة لا تناسب المرضع، لذلك يُختار الدواء مع طبيب أو صيدلاني يعرف أنكِ ترضعين ويعرف عمر طفلك. وقاعدتان تحميانكِ: أخبري كل طبيب وصيدلاني بأي حمل أو تخطيط للحمل، ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك."
+ },
+ "sections": [
+  {
+   "key": "what",
+   "title": {
+    "en": "Do medicines pass into breast milk?",
+    "ar": "هل تنتقل الأدوية إلى حليب الأم؟"
+   },
+   "points": [
+    {
+     "en": "An Australian review (2015) says most commonly used medicines are relatively safe for breastfed babies. The amount a baby receives through milk is generally small, much less than the known safe amounts of the same medicine given directly to babies.",
+     "ar": "تقول مراجعة علمية أسترالية (2015) إن معظم الأدوية الشائعة آمنة نسبياً للطفل الذي يرضع من أمه. فما يصله من الدواء عبر الحليب قليل في العادة، وأقل بكثير من الكميات المعروف أنها آمنة حين يُعطى الدواء نفسه للرضيع مباشرة.",
+     "src": [
+      "H-AUSTPRESCR-DRUGS-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "In the United States, the American Academy of Pediatrics (AAP) says only a small proportion of medicines are unsuitable for breastfeeding mothers or linked to unwanted effects in their babies.",
+     "ar": "في الولايات المتحدة، تقول الأكاديمية الأمريكية لطب الأطفال (AAP) إن نسبة صغيرة فقط من الأدوية لا تناسب الأم المرضع أو ترتبط بآثار غير مرغوبة عند طفلها.",
+     "src": [
+      "H-AAP-DRUGS-BREAST-MILK"
+     ]
+    },
+    {
+     "en": "How much of a medicine enters the milk differs from one medicine to another. A review for family doctors in the United States (2022) says it depends on the level in the mother's blood and on the medicine's own properties.",
+     "ar": "تختلف الكمية التي تدخل الحليب من دواء إلى آخر. توضّح مراجعة موجّهة لأطباء الأسرة في الولايات المتحدة (2022) أنها تتوقف على مستوى الدواء في دم الأم وعلى خصائص الدواء نفسه.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "The baby's age matters. A review of published reports (2016) found that serious reactions to medicines in breast milk appear to be uncommon, and that babies under 2 months, especially under 1 month, appear most susceptible.",
+     "ar": "عمر الطفل مهم. وجدت مراجعة للتقارير المنشورة (2016) أن الآثار الخطيرة للأدوية التي تصل عبر حليب الأم تبدو غير شائعة، وأن الأطفال دون الشهرين، وخصوصاً دون الشهر الواحد، يبدون الأكثر تأثراً.",
+     "src": [
+      "H-CLINPEDIATR-INFANT-REACTIONS"
+     ]
+    },
+    {
+     "en": "The same review found only a few studies of long-term effects on breastfed babies. Their results were mostly reassuring.",
+     "ar": "ووجدت المراجعة نفسها دراسات قليلة فقط عن الآثار البعيدة المدى في الأطفال الذين يرضعون. ونتائجها مطمئنة في معظمها.",
+     "src": [
+      "H-CLINPEDIATR-INFANT-REACTIONS"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "myths",
+   "title": {
+    "en": "Must breastfeeding stop when a mother needs medicine?",
+    "ar": "هل يجب إيقاف الرضاعة حين تحتاج الأم إلى دواء؟"
+   },
+   "points": [
+    {
+     "en": "In many cases, no. The AAP says many mothers are wrongly advised to stop breastfeeding, or to avoid a medicine they need, out of fear for the baby, and that this caution may be unnecessary in many cases.",
+     "ar": "في كثير من الحالات، لا. تقول الأكاديمية الأمريكية لطب الأطفال إن أمهات كثيرات يُنصحن خطأً بإيقاف الرضاعة أو بترك دواء يحتجن إليه خوفاً على الطفل، وإن هذا الحذر قد لا يكون ضرورياً في حالات كثيرة.",
+     "src": [
+      "H-AAP-DRUGS-BREAST-MILK"
+     ]
+    },
+    {
+     "en": "The American College of Obstetricians and Gynecologists (ACOG) notes that worry about medicines leads some women not to start breastfeeding, to stop sooner than they intended, or to leave a prescribed treatment unfinished.",
+     "ar": "وتلاحظ الكلية الأمريكية لأطباء النساء والتوليد (ACOG) أن القلق من الأدوية يجعل بعض النساء لا يبدأن الرضاعة، أو يوقفنها أبكر مما نوين، أو لا يكملن علاجاً وُصف لهن.",
+     "src": [
+      "H-ACOG-BREASTFEEDING-CHALLENGES"
+     ]
+    },
+    {
+     "en": "Medical reasons not to breastfeed are rare, says the AAP. It recommends breast milk alone for about 6 months after birth, then continued breastfeeding alongside other foods, in line with the World Health Organization.",
+     "ar": "تقول الأكاديمية الأمريكية لطب الأطفال إن الأسباب الطبية التي تمنع الرضاعة نادرة. وهي توصي بحليب الأم وحده نحو 6 أشهر بعد الولادة، ثم بمواصلة الرضاعة مع الأطعمة الأخرى، وهذا يوافق توصيات منظمة الصحة العالمية.",
+     "src": [
+      "H-AAP-BREASTFEEDING-POLICY"
+     ]
+    },
+    {
+     "en": "A medicine leaflet can sound alarming. The Australian review notes that negative wording in product information, or poorly informed advice from others, can cause confusion and worry, and that talking it through with a health professional helps.",
+     "ar": "قد تبدو نشرة الدواء مخيفة. تشير المراجعة الأسترالية إلى أن العبارات التحذيرية في النشرة، أو نصائح الآخرين غير المبنية على معرفة، قد تسبّب الحيرة والقلق، وأن الحديث عنها مع مختص صحي يخفّف ذلك.",
+     "src": [
+      "H-AUSTPRESCR-DRUGS-BREASTFEEDING"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "medicines",
+   "title": {
+    "en": "What is known about everyday medicines?",
+    "ar": "ماذا نعرف عن الأدوية اليومية الشائعة؟"
+   },
+   "points": [
+    {
+     "en": "Pain relief: a 2022 review for family doctors in the United States names paracetamol (also called acetaminophen) and ibuprofen as the preferred pain relievers during breastfeeding. The pharmacist confirms the choice and the amount for you.",
+     "ar": "تسكين الألم: تذكر مراجعة موجّهة لأطباء الأسرة في الولايات المتحدة (2022) أن الباراسيتامول (paracetamol)، ويُسمّى أيضاً أسيتامينوفين، والإيبوبروفين (ibuprofen) هما المسكّنان المفضّلان أثناء الرضاعة. والصيدلاني يؤكد لكِ الاختيار والكمية المناسبة.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "Opioid pain medicines, such as codeine and tramadol, can make a breastfed baby drowsy. In the United States, the Food and Drug Administration (FDA) warned in 2017 against the use of these two medicines by breastfeeding women.",
+     "ar": "المسكّنات الأفيونية (opioids)، مثل الكودايين (codeine) والترامادول (tramadol)، قد تجعل الطفل الذي يرضع كثير النعاس. وفي الولايات المتحدة، حذّرت إدارة الغذاء والدواء (FDA) عام 2017 من استعمال هذين الدواءين عند المرضعات.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING",
+      "H-MEDLETTER-FDA-CODEINE-TRAMADOL"
+     ]
+    },
+    {
+     "en": "ACOG (2018) adds that people break down opioids at different speeds, so it is prudent to watch the baby for unusual sleepiness when a mother is prescribed one, without leaving her pain untreated or disrupting breastfeeding.",
+     "ar": "وتضيف الكلية الأمريكية لأطباء النساء والتوليد (2018) أن الأجسام تختلف في سرعة تكسير هذه المسكّنات، ولذلك يحسن مراقبة الطفل تحسّباً لنعاس غير معتاد إذا وُصف للأم واحد منها، من غير أن تُترك الأم مع ألمها أو تتعطّل الرضاعة.",
+     "src": [
+      "H-ACOG-POSTPARTUM-PAIN"
+     ]
+    },
+    {
+     "en": "Asthma and nasal allergy: the 2022 review says treatments that are inhaled or used in the nose are unlikely to affect a breastfed baby.",
+     "ar": "الربو وحساسية الأنف: تقول مراجعة 2022 إن العلاجات التي تؤخذ بالاستنشاق أو عن طريق الأنف يُستبعد أن تؤثر في الطفل الذي يرضع.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "Family planning: the 2022 review says methods without hormones, and methods that contain progestin only, are preferred over the combined pill during breastfeeding. The doctor or midwife helps with the choice.",
+     "ar": "تنظيم الأسرة: تقول مراجعة 2022 إن الوسائل الخالية من الهرمونات، والوسائل التي تحتوي على هرمون البروجستين (progestin) وحده، مفضّلة على حبوب منع الحمل المركّبة أثناء الرضاعة. والطبيبة أو القابلة تساعدكِ في الاختيار.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "Herbal products are not safe simply because they are natural. The 2022 review raises concern about impurities in them, and about the lack of studies of their effects on breastfed babies.",
+     "ar": "المنتجات العشبية ليست مأمونة لمجرد أنها طبيعية. تنبّه مراجعة 2022 إلى احتمال وجود شوائب فيها، وإلى غياب الدراسات عن أثرها في الطفل الذي يرضع.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "care",
+   "title": {
+    "en": "What about medicines for long-term conditions?",
+    "ar": "وماذا عن أدوية الأمراض المزمنة؟"
+   },
+   "points": [
+    {
+     "en": "Diabetes: the 2022 review says insulin, metformin and an older group of tablets called second-generation sulfonylureas are generally preferred during breastfeeding. Newer diabetes medicines call for caution, because they have not been studied in breastfeeding.",
+     "ar": "السكري: تقول مراجعة 2022 إن الإنسولين والميتفورمين (metformin) ومجموعة أقدم من الحبوب تُسمّى السلفونيل يوريا من الجيل الثاني (sulfonylureas) هي المفضّلة عموماً أثناء الرضاعة. أما أدوية السكري الأحدث فتحتاج إلى حذر، لأنها لم تُدرس عند المرضعات.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "Mental health: the 2022 review says the priority is to treat the mother effectively, often with a medicine that worked for her during pregnancy. It adds that most antidepressants are compatible with breastfeeding.",
+     "ar": "الصحة النفسية: تقول مراجعة 2022 إن الأولوية هي علاج الأم علاجاً فعّالاً، وغالباً بدواء أفادها في الحمل. وتضيف أن معظم مضادات الاكتئاب تتوافق مع الرضاعة.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "To keep the baby's exposure low, the review advises prescribers to choose the medicine with the lowest risk to the baby, and to time it before the baby's longest sleep. Your doctor or pharmacist sets the timing for you.",
+     "ar": "ولتقليل ما يصل إلى الطفل، تنصح المراجعة الأطباء باختيار الدواء الأقل خطراً عليه، وبأن يؤخذ قبل أطول فترة ينامها الطفل. وطبيبك أو الصيدلاني يحدّد لكِ التوقيت.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "Professionals check up-to-date references. ACOG and the AAP point them to LactMed, a free online database on medicines and breastfeeding supported by the United States government.",
+     "ar": "يرجع المختصون إلى مراجع محدَّثة. وتحيلهم الكلية الأمريكية لأطباء النساء والتوليد والأكاديمية الأمريكية لطب الأطفال إلى «LactMed»، وهي قاعدة بيانات مجانية على الإنترنت عن الأدوية والرضاعة، تدعمها الحكومة الأمريكية.",
+     "src": [
+      "H-ACOG-BREASTFEEDING-CHALLENGES",
+      "H-AAP-DRUGS-BREAST-MILK",
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "risk",
+   "title": {
+    "en": "Which medicines need special care?",
+    "ar": "ما الأدوية التي تحتاج إلى حذر خاص؟"
+   },
+   "points": [
+    {
+     "en": "A few medicines are not used during breastfeeding. The Australian review's examples include anticancer medicines, lithium (for a mood condition), retinoids taken by mouth (for severe skin conditions), iodine, amiodarone (for heart rhythm) and gold salts (an older arthritis treatment).",
+     "ar": "أدوية قليلة لا تُستعمل أثناء الرضاعة. تذكر المراجعة الأسترالية منها أدوية السرطان، والليثيوم (lithium) لاضطراب في المزاج، والريتينويدات (retinoids) التي تؤخذ بالفم لأمراض جلدية شديدة، واليود، والأميودارون (amiodarone) لاضطراب نبض القلب، وأملاح الذهب، وهي علاج قديم لالتهاب المفاصل.",
+     "src": [
+      "H-AUSTPRESCR-DRUGS-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "Radioactive medicines, used in some scans and treatments, are a special case. The AAP says they call for a temporary pause in breastfeeding. The 2022 review explains that radioactive iodine can build up in the breast.",
+     "ar": "الأدوية المشعّة، التي تُستعمل في بعض الفحوص والعلاجات، حالة خاصة. تقول الأكاديمية الأمريكية لطب الأطفال إنها تستدعي إيقاف الرضاعة مؤقتاً. وتوضّح مراجعة 2022 أن اليود المشعّ قد يتجمّع في الثدي.",
+     "src": [
+      "H-AAP-DRUGS-BREAST-MILK",
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "Ordinary scans are different. The 2022 review says the contrast dye given for a CT or MRI scan is not a concern during breastfeeding.",
+     "ar": "أما صور الأشعة المعتادة فأمرها مختلف. تقول مراجعة 2022 إن الصبغة التي تُعطى للتصوير الطبقي (CT) أو للرنين المغناطيسي (MRI) لا تدعو إلى القلق أثناء الرضاعة.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    },
+    {
+     "en": "A 2016 review of reported reactions in breastfed babies named three areas of concern: iodine, opioid pain medicines, and several medicines that act on the brain taken at the same time.",
+     "ar": "ومراجعة عام 2016، التي درست الحالات المسجّلة عند أطفال يرضعون، حدّدت ثلاثة أمور تستدعي الانتباه: اليود، والمسكّنات الأفيونية، وأخذ عدة أدوية تؤثر في الدماغ في الوقت نفسه.",
+     "src": [
+      "H-CLINPEDIATR-INFANT-REACTIONS"
+     ]
+    },
+    {
+     "en": "Some medicines may reduce the amount of milk. The 2022 review mentions stimulant medicines, a group that increases alertness.",
+     "ar": "بعض الأدوية قد يقلّل كمية الحليب. تذكر مراجعة 2022 منها الأدوية المنبّهة (stimulants)، وهي مجموعة تزيد اليقظة.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "numbers",
+   "title": {
+    "en": "What do studies from Jordan show?",
+    "ar": "ماذا تقول الدراسات في الأردن؟"
+   },
+   "points": [
+    {
+     "en": "A national study in 2015 asked 903 breastfeeding women in hospitals and maternal and child care centres in the north, middle and south of Jordan. 33% took prescribed medicines and 17% took medicines bought without a prescription.",
+     "ar": "شملت دراسة وطنية عام 2015 في الأردن 903 مرضعات، في مستشفيات ومراكز لرعاية الأمومة والطفولة في الشمال والوسط والجنوب. كانت 33% منهن يأخذن أدوية بوصفة طبية، و17% يأخذن أدوية تُشترى بلا وصفة.",
+     "src": [
+      "H-BFM-JORDAN-MEDICATION-USE"
+     ]
+    },
+    {
+     "en": "Pain relievers, followed by antibiotics, were the medicines these women used most.",
+     "ar": "وكانت المسكّنات، ثم المضادات الحيوية، أكثر ما استعملته هؤلاء الأمهات من أدوية.",
+     "src": [
+      "H-BFM-JORDAN-MEDICATION-USE"
+     ]
+    },
+    {
+     "en": "Most of them asked their doctor or pharmacist before starting or changing a medicine. The leaflet inside the pack was the source they used most to check a medicine's safety during breastfeeding.",
+     "ar": "معظمهن سألن الطبيب أو الصيدلاني قبل بدء دواء أو تغييره. وكانت النشرة المرفقة بالدواء أكثر مصدر رجعن إليه ليعرفن إن كان الدواء مأموناً أثناء الرضاعة.",
+     "src": [
+      "H-BFM-JORDAN-MEDICATION-USE"
+     ]
+    },
+    {
+     "en": "In a survey of 381 community pharmacists in Jordan, published in 2024, 33.6% said they are asked about medicines and breastfeeding every day. Pharmacists are used to this question.",
+     "ar": "وفي استطلاع شمل 381 صيدلانياً وصيدلانية في صيدليات الأردن، نُشر عام 2024، قال 33.6% منهم إنهم يُسألون كل يوم عن الأدوية أثناء الرضاعة. فهذا سؤال اعتاده الصيادلة.",
+     "src": [
+      "H-KJFM-JORDAN-PHARMACISTS"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "doctor",
+   "title": {
+    "en": "When should I ask a doctor or pharmacist?",
+    "ar": "متى أسأل الطبيب أو الصيدلاني؟"
+   },
+   "points": [
+    {
+     "en": "Before taking any medicine, whether prescribed, bought without a prescription or herbal, tell the doctor or pharmacist that you are breastfeeding and how old your baby is. The pharmacist is a good first person to ask.",
+     "ar": "قبل أخذ أي دواء، سواء كان بوصفة أو بلا وصفة أو من الأعشاب، أخبري الطبيب أو الصيدلاني بأنكِ ترضعين وبعمر طفلك. والصيدلاني أول من يمكنكِ سؤاله.",
+     "src": [
+      "H-BFM-JORDAN-MEDICATION-USE",
+      "H-KJFM-JORDAN-PHARMACISTS",
+      "H-CLINPEDIATR-INFANT-REACTIONS"
+     ]
+    },
+    {
+     "en": "Two rules protect you and your baby: tell every doctor and pharmacist about a pregnancy or a planned pregnancy, and never start or stop a medicine on your own.",
+     "ar": "قاعدتان تحميانكِ وتحميان طفلك: أخبري كل طبيب وصيدلاني بأي حمل أو تخطيط للحمل، ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك.",
+     "src": [
+      "H-BFM-JORDAN-MEDICATION-USE",
+      "H-AAP-DRUGS-BREAST-MILK"
+     ]
+    },
+    {
+     "en": "If you take a regular medicine for a long-term condition, ask for it to be reviewed instead of stopping it. Health centres of the Ministry of Health and maternal and child health clinics are places to ask.",
+     "ar": "إذا كنتِ تأخذين دواءً دائماً لمرض مزمن، فاطلبي مراجعته بدل إيقافه. ويمكنكِ السؤال في المراكز الصحية التابعة لوزارة الصحة وفي عيادات الأمومة والطفولة.",
+     "src": [
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING",
+      "H-AAP-DRUGS-BREAST-MILK",
+      "H-BFM-JORDAN-MEDICATION-USE"
+     ]
+    },
+    {
+     "en": "Doctors describe unusual sleepiness as a possible sign that a medicine, especially an opioid, is affecting a breastfed baby. Only an examination can tell the cause, so a very sleepy baby needs to be seen by a doctor without delay.",
+     "ar": "يذكر الأطباء أن النعاس غير المعتاد قد يكون علامة على أن دواءً، وخصوصاً المسكّنات الأفيونية، يؤثر في الطفل الذي يرضع. والفحص وحده يبيّن السبب، لذلك يحتاج الطفل الشديد النعاس إلى أن يراه طبيب دون تأخير.",
+     "src": [
+      "H-ACOG-POSTPARTUM-PAIN",
+      "H-AFP-MEDICATION-SAFETY-BREASTFEEDING"
+     ]
+    }
+   ]
+  }
+ ],
+ "keywords": {
+  "en": [
+   "medicines while breastfeeding",
+   "breastfeeding and medication",
+   "is it safe to take medicine while breastfeeding",
+   "does medicine pass into breast milk",
+   "painkillers while breastfeeding",
+   "paracetamol breastfeeding",
+   "ibuprofen breastfeeding",
+   "codeine breastfeeding",
+   "antibiotics while breastfeeding",
+   "antidepressants breastfeeding",
+   "diabetes medicine breastfeeding",
+   "contraceptive pill breastfeeding",
+   "herbal remedies breastfeeding",
+   "stop breastfeeding to take medicine",
+   "nursing mother medicine",
+   "medicine and breast milk",
+   "scan while breastfeeding",
+   "brestfeeding medicine",
+   "breast feeding tablets"
+  ],
+  "ar": [
+   "أدوية الرضاعة",
+   "الأدوية والرضاعة الطبيعية",
+   "الادويه والرضاعه",
+   "أدوية مسموحة للمرضع",
+   "ادوية ممنوعة للمرضع",
+   "دوا للمرضع",
+   "دوا وانا برضع",
+   "هل الدوا بينزل بالحليب",
+   "الدوا وحليب الام",
+   "مسكن للمرضع",
+   "مسكن وانا برضع",
+   "باراسيتامول للمرضع",
+   "ايبوبروفين للمرضع",
+   "مضاد حيوي للمرضع",
+   "حبوب منع الحمل للمرضع",
+   "دوا الاكتئاب والرضاعة",
+   "دوا السكري للمرضع",
+   "اعشاب للمرضع",
+   "بوقف الرضاعة عشان الدوا",
+   "صورة صبغة للمرضع"
+  ]
+ },
+ "related": {
+  "cards": [],
+  "topics": []
+ },
+ "sources": [
+  {
+   "id": "H-AAP-DRUGS-BREAST-MILK",
+   "title": "The transfer of drugs and therapeutics into human breast milk: an update on selected topics",
+   "publisher": "American Academy of Pediatrics, Committee on Drugs; published in Pediatrics (PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23979084/",
+   "year": "2013",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-AAP-BREASTFEEDING-POLICY",
+   "title": "Policy Statement: Breastfeeding and the Use of Human Milk",
+   "publisher": "American Academy of Pediatrics, Section on Breastfeeding; published in Pediatrics (PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35921640/",
+   "year": "2022",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-ACOG-BREASTFEEDING-CHALLENGES",
+   "title": "Breastfeeding Challenges: ACOG Committee Opinion, Number 820",
+   "publisher": "American College of Obstetricians and Gynecologists (ACOG); published in Obstetrics and Gynecology (PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33481531/",
+   "year": "2021",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-ACOG-POSTPARTUM-PAIN",
+   "title": "ACOG Committee Opinion No. 742: Postpartum Pain Management",
+   "publisher": "American College of Obstetricians and Gynecologists (ACOG); published in Obstetrics and Gynecology (PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29781876/",
+   "year": "2018",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-AUSTPRESCR-DRUGS-BREASTFEEDING",
+   "title": "Drugs in breastfeeding",
+   "publisher": "Australian Prescriber (Hotham N, Hotham E; PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26648652/",
+   "year": "2015",
+   "jurisdiction": "OTHER",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-AFP-MEDICATION-SAFETY-BREASTFEEDING",
+   "title": "Medication Safety in Breastfeeding",
+   "publisher": "American Family Physician (Spencer JP and colleagues; PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36521462/",
+   "year": "2022",
+   "jurisdiction": "US",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-CLINPEDIATR-INFANT-REACTIONS",
+   "title": "A Review of Adverse Reactions in Infants From Medications in Breastmilk",
+   "publisher": "Clinical Pediatrics (Anderson PO, Manoguerra AS, Valdés V; PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26170275/",
+   "year": "2016",
+   "jurisdiction": "US",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-MEDLETTER-FDA-CODEINE-TRAMADOL",
+   "title": "FDA warns against use of codeine and tramadol in children and breastfeeding women",
+   "publisher": "The Medical Letter on Drugs and Therapeutics (PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28520700/",
+   "year": "2017",
+   "jurisdiction": "US",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-BFM-JORDAN-MEDICATION-USE",
+   "title": "Medication Use in Breastfeeding Women: A National Study",
+   "publisher": "Breastfeeding Medicine (Al-Sawalha NA and colleagues, Jordan University of Science and Technology; PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27548275/",
+   "year": "2016",
+   "jurisdiction": "JO",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-KJFM-JORDAN-PHARMACISTS",
+   "title": "Community Pharmacists' Identifying and Counseling of Breastfeeding Women: A Study from Jordan",
+   "publisher": "Korean Journal of Family Medicine (Harahsheh MM and colleagues, Jordan University of Science and Technology; PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38644643/",
+   "year": "2024",
+   "jurisdiction": "JO",
+   "kind": "clinical-evidence"
+  }
+ ],
+ "review": {
+  "status": "pending",
+  "gathered": "2026-12-09",
+  "checks": [
+   {
+    "point": "Whole topic: how it was built and how far the check went",
+    "verdict": "added",
+    "note": "LIMIT. No English draft existed: the researcher wrote none because web search was unavailable. The checker's own web search was refused as well (the session's shared search budget was used up) and page fetching is blocked (www.nhs.uk did not resolve). So no page of the Jordanian Ministry of Health, WHO, the NHS, the CDC, the FDA, the UK medicines-in-pregnancy service or MotherToBaby was opened, and the LactMed records themselves could not be read (the PubMed tool does not return book records). Every point in this file was written by the checker from PubMed records found and read in this session, each cited by its PubMed link. Only the abstracts were read; PubMed Central returned no full text for any of them. Nine sources rest on their abstracts and one (The Medical Letter, 2017) on its title alone, because it has no abstract. Before release the owner should (1) read the live pages of WHO, the NHS, the CDC and the FDA on medicines and breastfeeding and add or correct points, (2) add anything published by the Jordanian Ministry of Health, and (3) decide whether to add an 'urgent' section from the FDA's own list of warning signs in a breastfed baby whose mother takes codeine or tramadol, which could not be read here. No vaccine section was written for the same reason."
+   },
+   {
+    "point": "most commonly used medicines are relatively safe for breastfed babies",
+    "verdict": "added",
+    "note": "Australian Prescriber 2015 abstract (https://doi.org/10.18773/austprescr.2015.056): 'Most commonly used drugs are relatively safe for breastfed babies. The dose received via milk is generally small and much less than the known safe doses of the same drug given directly to neonates and infants.'"
+   },
+   {
+    "point": "only a small proportion of medicines are unsuitable for breastfeeding mothers",
+    "verdict": "added",
+    "note": "AAP clinical report 2013 abstract (https://doi.org/10.1542/peds.2013-1985): 'only a small proportion of medications are contraindicated in breastfeeding mothers or associated with adverse effects on their infants'."
+   },
+   {
+    "point": "How much of a medicine enters the milk differs from one medicine to another",
+    "verdict": "added",
+    "note": "American Family Physician 2022 abstract (PubMed 36521462, no DOI on the record): the amount entering milk 'varies based on the maternal serum concentration and the pharmacologic properties of the medication'."
+   },
+   {
+    "point": "babies under 2 months, especially under 1 month, appear most susceptible",
+    "verdict": "added",
+    "note": "Clinical Pediatrics 2016 abstract (https://doi.org/10.1177/0009922815594586): serious acute reactions 'appear to be uncommon'; 'Infants under 2 months of age, and especially those under 1 month, appear to be most susceptible'. The figures are the source's own."
+   },
+   {
+    "point": "only a few studies of long-term effects ... mostly reassuring",
+    "verdict": "added",
+    "note": "Same abstract: 'A few narrowly focused studies are now available on long-term effects ... and they are mostly reassuring.'"
+   },
+   {
+    "point": "many mothers are wrongly advised to stop breastfeeding",
+    "verdict": "added",
+    "note": "AAP 2013 abstract: 'Many mothers are inappropriately advised to discontinue breastfeeding or avoid taking essential medications ... This cautious approach may be unnecessary in many cases'. Worded as 'in many cases', not 'in most cases', to stay with the source."
+   },
+   {
+    "point": "worry about medicines leads some women not to start breastfeeding",
+    "verdict": "added",
+    "note": "ACOG Committee Opinion 820, 2021, abstract (https://doi.org/10.1097/AOG.0000000000004253)."
+   },
+   {
+    "point": "Medical reasons not to breastfeed are rare",
+    "verdict": "added",
+    "note": "AAP policy statement 2022 abstract (https://doi.org/10.1542/peds.2022-057988): 'Medical contraindications to breastfeeding are rare'; exclusive breastfeeding for approximately 6 months, then continued breastfeeding with complementary foods, 'consistent with those of the World Health Organization'. The WHO page itself was not read."
+   },
+   {
+    "point": "A medicine leaflet can sound alarming",
+    "verdict": "added",
+    "note": "Australian Prescriber 2015 abstract: discussion with the mother about 'negative product information or ill-informed advice from others will reduce the confusion and anxiety'."
+   },
+   {
+    "point": "paracetamol (also called acetaminophen) and ibuprofen as the preferred pain relievers",
+    "verdict": "added",
+    "note": "American Family Physician 2022 abstract: 'Acetaminophen and ibuprofen are preferred analgesics during lactation.' General names only, no amounts (content rule 3)."
+   },
+   {
+    "point": "the Food and Drug Administration (FDA) warned in 2017",
+    "verdict": "added",
+    "note": "Rests on the title of The Medical Letter record, 22 May 2017 (PubMed 28520700, no abstract, no DOI): 'FDA warns against use of codeine and tramadol in children and breastfeeding women'. The FDA communication itself could not be opened; the owner should read it and confirm the wording. The drowsiness sentence is from the American Family Physician abstract: 'Maternal opioid use can cause infant sedation.'"
+   },
+   {
+    "point": "ACOG (2018) adds that people break down opioids at different speeds",
+    "verdict": "added",
+    "note": "ACOG Committee Opinion 742, 2018, abstract (https://doi.org/10.1097/AOG.0000000000002683): 'monitoring for excessive sedation and other adverse effects in infants is prudent for women who are prescribed opiates', and the FDA guidance should not 'interfere with pain control or disrupt breastfeeding'. Given beside the FDA warning, not blended with it (content rule 2). Note: ACOG issued a later document on postpartum pain in 2021 (Clinical Consensus No. 1, https://doi.org/10.1097/AOG.0000000000004517); its abstract does not address this point and its full text could not be read."
+   },
+   {
+    "point": "Asthma and nasal allergy",
+    "verdict": "added",
+    "note": "American Family Physician 2022 abstract: 'Inhaled and nasal treatments for asthma and allergic rhinitis are unlikely to affect breastfed infants.'"
+   },
+   {
+    "point": "Family planning: ... preferred over the combined pill",
+    "verdict": "added",
+    "note": "American Family Physician 2022 abstract: 'Nonhormonal and progestin-only contraceptives are preferred over combination oral contraceptives.' WHO and CDC contraception criteria were not read."
+   },
+   {
+    "point": "Herbal products are not safe simply because they are natural",
+    "verdict": "added",
+    "note": "American Family Physician 2022 abstract: 'Herbal supplements are concerning for risk of impurities and lack of study of effects on breastfed infants.' The opening sentence is the plain-language reading of that concern."
+   },
+   {
+    "point": "Diabetes: ... insulin, metformin and ... second-generation sulfonylureas",
+    "verdict": "added",
+    "note": "American Family Physician 2022 abstract, same wording; 'newer agents require caution because they have not been studied in lactation'."
+   },
+   {
+    "point": "Mental health: ... most antidepressants are compatible with breastfeeding",
+    "verdict": "added",
+    "note": "American Family Physician 2022 abstract: 'priority should be given to effectively treating the mother, often with medications that were effective during pregnancy. Most antidepressants are compatible with breastfeeding.'"
+   },
+   {
+    "point": "choose the medicine with the lowest risk to the baby, and to time it before the baby's longest sleep",
+    "verdict": "added",
+    "note": "American Family Physician 2022 abstract. Given as what prescribers are advised to do, with the timing left to her own doctor or pharmacist (content rules 3 and 4)."
+   },
+   {
+    "point": "LactMed, a free online database",
+    "verdict": "added",
+    "note": "Named as the reference for professionals in three abstracts read: ACOG 820, AAP 2013 and American Family Physician 2022 ('government-sponsored, authoritative resource ... available free online'). The database itself could not be opened in this session."
+   },
+   {
+    "point": "anticancer medicines, lithium ... retinoids taken by mouth ... iodine, amiodarone ... gold salts",
+    "verdict": "added",
+    "note": "Australian Prescriber 2015 abstract: 'Drugs contraindicated during breastfeeding include anticancer drugs, lithium, oral retinoids, iodine, amiodarone and gold salts.' The few words explaining what each is used for are the checker's plain-language glosses. This is an Australian list; other authorities (for example on lithium) may word it differently and were not read."
+   },
+   {
+    "point": "Radioactive medicines ... a temporary pause in breastfeeding",
+    "verdict": "added",
+    "note": "AAP 2013 abstract: 'radioactive compounds requiring temporary cessation of breastfeeding'. American Family Physician 2022 abstract: 'radiopharmaceuticals, such as iodine 131, can accumulate in the lactating breast and increase risk to the infant'."
+   },
+   {
+    "point": "the contrast dye given for a CT or MRI scan is not a concern",
+    "verdict": "added",
+    "note": "American Family Physician 2022 abstract: 'Contrast for computed tomography or magnetic resonance imaging is not concerning during lactation'."
+   },
+   {
+    "point": "three areas of concern: iodine, opioid pain medicines, and several medicines that act on the brain",
+    "verdict": "added",
+    "note": "Clinical Pediatrics 2016 abstract: 'free iodine, opioids, and the use of multiple central nervous system drugs simultaneously were identified as drugs of concern'."
+   },
+   {
+    "point": "stimulant medicines, a group that increases alertness",
+    "verdict": "added",
+    "note": "American Family Physician 2022 abstract: 'Stimulant medications may decrease milk supply.' The gloss is the checker's."
+   },
+   {
+    "point": "903 breastfeeding women ... 33% took prescribed medicines and 17% took medicines bought without a prescription",
+    "verdict": "added",
+    "note": "Jordanian national study, abstract (https://doi.org/10.1089/bfm.2016.0044): data collected February to November 2015 in hospitals and maternal and children care centres in north, middle and south Jordan; 903 participants; 17% over-the-counter, 33% prescribed. Figures as in the source, with year and place (content rule 6)."
+   },
+   {
+    "point": "Pain relievers, followed by antibiotics",
+    "verdict": "added",
+    "note": "Same abstract: 'Analgesics followed by antibiotics were the most commonly used medications'."
+   },
+   {
+    "point": "Most of them asked their doctor or pharmacist ... The leaflet inside the pack",
+    "verdict": "added",
+    "note": "Same abstract: 'The majority ... consulted with their physician or pharmacist before initiating or changing any medication. Product Information was the most commonly used drug information resource'."
+   },
+   {
+    "point": "381 community pharmacists in Jordan ... 33.6%",
+    "verdict": "added",
+    "note": "Abstract of the Jordanian pharmacists' survey (https://doi.org/10.4082/kjfm.23.0103): n=381; 128 (33.6%) reported queries on medicines in breastfeeding daily. The abstract gives no survey year, so the publication year 2024 is stated instead."
+   },
+   {
+    "point": "tell the doctor or pharmacist that you are breastfeeding and how old your baby is",
+    "verdict": "added",
+    "note": "General guidance on who confirms (content rules 4 and 9). Support: the Jordanian study's conclusion on consulting before starting or changing a medicine, the pharmacists' survey, and the finding that the youngest babies are most susceptible (Clinical Pediatrics 2016)."
+   },
+   {
+    "point": "Two rules protect you and your baby",
+    "verdict": "added",
+    "note": "The two standing rules required for every medicine topic (content rule 4). Support: the Jordanian study's conclusion and the AAP 2013 statement against stopping needed medicines out of fear."
+   },
+   {
+    "point": "Health centres of the Ministry of Health and maternal and child health clinics are places to ask",
+    "verdict": "added",
+    "note": "Jordan fit (content rule 9). No Ministry of Health page could be read in this session; the Jordanian study confirms only that maternal and child care centres serve breastfeeding women across the country."
+   },
+   {
+    "point": "a very sleepy baby needs to be seen by a doctor without delay",
+    "verdict": "added",
+    "note": "ACOG 742 names 'excessive sedation' as what to watch for and American Family Physician 2022 says maternal opioid use can cause infant sedation. The advice to have the baby seen is the checker's safe-direction wording, not a quoted emergency list; no authority's list of emergency signs could be read, so there is no 'urgent' section."
+   }
+  ]
+ }
+}

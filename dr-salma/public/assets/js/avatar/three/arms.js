@@ -72,8 +72,8 @@ export const HAND_SHAPES = {
   two: { curl: [0.0, 0.0, 1, 1], thumb: 0.9, spread: 1 },
   three: { curl: [0.0, 0.0, 0.02, 1], thumb: 0.95, spread: 0.9 },
   // the hand that lies on top at rest, and the one under it
-  rest: { curl: [0.12, 0.16, 0.2, 0.26], thumb: 0.3, spread: 0.25 },
-  under: { curl: [0.3, 0.34, 0.38, 0.42], thumb: 0.5, spread: 0.2 },
+  rest: { curl: [0.2, 0.25, 0.3, 0.36], thumb: 0.45, spread: 0 },
+  under: { curl: [0.46, 0.5, 0.55, 0.6], thumb: 0.6, spread: 0 },
   // finger and thumb closed lightly on something thin
   pinch: { curl: [0.5, 0.55, 0.62, 0.7], thumb: 0.6, spread: 0.3 },
 };

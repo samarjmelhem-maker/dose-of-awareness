@@ -255,6 +255,8 @@ export function mount(root, ctx) {
       loadFinder();
       paintResults();
     });
+    // Enter is handled on the field itself: inside a restricted frame a form is not allowed to submit at all.
+    input.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); paintResults(); } });
     const form = el("form", { class: "vsearch", role: "search", onSubmit: (event) => { event.preventDefault(); paintResults(); } },
       el("label", { class: "vsearch__label", for: "learn-q", text: t("learn.searchLabel") }),
       el("div", { class: "vsearch__box" }, input, clearBtn));

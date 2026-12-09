@@ -166,6 +166,7 @@ export function mount(root, ctx) {
         for (const button of filter.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.place === place));
         paintList();
       } }, (code === "ALL" ? t("sources.all") : placeLabel(code)) + " " + counts[code])));
+    input.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.isComposing) event.preventDefault(); });
     countBox = el("p", { class: "label sources__count", role: "status" });
     listBox = el("div", { class: "sources__list" });
     root.replaceChildren(el("section", { class: "vpage sources" },

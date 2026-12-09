@@ -130,7 +130,8 @@ void main() {
   col *= mix(0.9, 1.0, smoothstep(-1.0, -0.1, N.y));
   // warm glow where light turns to shade (skin)
   col += uGlow * uSss * lit * (1.0 - lit) * 4.0;
-  float nv = max(dot(N, V), 0.0);
+  // kept inside 0..1: a hair above 1 would make the powers below undefined (dark specks)
+  float nv = clamp(dot(N, V), 0.0, 1.0);
   // forms turn a little darker toward their outline: a soft, rounded look
   col = mix(col, dark, uEdge * pow(1.0 - nv, 1.7) * (1.0 - 0.6 * smoothstep(-0.2, 0.6, dot(N, uBack))));
   float fres = pow(1.0 - nv, uRimPow);

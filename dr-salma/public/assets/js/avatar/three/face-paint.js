@@ -285,8 +285,6 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       blob(c, s * 0.9, noseY + 0.02, 0.22, 0.8, sh, s > 0 ? 0.34 : 0.2);
       // the line of the jaw, from under the ear to the chin
       blob(c, s * 0.66, mouthY - 0.2, 0.3, 0.13, sh, s > 0 ? 0.3 : 0.2, s * 0.62);
-      // the fold from the wing of the nose toward the corner of the mouth, barely there
-      blob(c, s * 0.2, mouthY + 0.13, 0.03, 0.1, sh, 0.1, s * -0.35);
     }
     // under the chin, and the dip between the lower lip and the chin
     blob(c, 0.02, mouthY - 0.47, 0.6, 0.16, sh, 0.42);
@@ -296,18 +294,18 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     // nose: soft shades down the sides of the bridge, a light on the ridge and the tip
     c.save();
     c.lineCap = "round";
-    c.shadowBlur = 0.03 * k;
+    c.shadowBlur = 0.06 * k;
     for (const s of [-1, 1]) {
-      c.shadowColor = rgba(sh, s > 0 ? 0.7 : 0.34);
-      c.strokeStyle = rgba(sh, s > 0 ? 0.22 : 0.08);
-      c.lineWidth = 0.034;
+      c.shadowColor = rgba(sh, s > 0 ? 0.6 : 0.26);
+      c.strokeStyle = rgba(sh, s > 0 ? 0.1 : 0.03);
+      c.lineWidth = 0.04;
       c.beginPath();
-      c.moveTo(s * 0.1, eyeY + 0.14);
-      c.bezierCurveTo(s * 0.05, eyeY - 0.02, s * 0.052, noseY + 0.22, s * 0.07, noseY + 0.09);
+      c.moveTo(s * 0.13, eyeY + 0.1);
+      c.bezierCurveTo(s * 0.07, eyeY - 0.02, s * 0.066, noseY + 0.22, s * 0.085, noseY + 0.09);
       c.stroke();
     }
     c.restore();
-    blob(c, -0.006, noseY + 0.2, 0.022, 0.2, light, 0.46);
+    blob(c, -0.006, noseY + 0.2, 0.026, 0.2, light, 0.36);
     blob(c, -0.012, noseY + 0.02, 0.04, 0.034, "#fff6ec", 0.44);
     // under the tip, the wings and the nostrils
     blob(c, 0, noseY - 0.09, 0.08, 0.024, sh, 0.36);
@@ -349,7 +347,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     const smile = clamp(st.smile || 0);
     const up = 0.136 * (1 + 0.2 * wide) + gy * 0.012 - squint * 0.012;
     // a real smile lifts the cheek and with it the lower lid
-    const lo = 0.075 * (1 - 0.45 * squint - 0.22 * smile) * (1 + 0.1 * wide);
+    const lo = 0.075 * (1 - 0.45 * squint - 0.3 * smile) * (1 + 0.1 * wide);
     const X = (lx, ly) => [ex + side * lx, eyeY + ly];
     const I = X(-0.5 * w, -0.012);
     const O = X(0.5 * w, 0.04);
@@ -519,11 +517,11 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       const a = bez(O, L1, L2, I, 0.0);
       const d = bez(O, L1, L2, I, 0.62);
       const lid = ctx.createLinearGradient(O[0], 0, I[0], 0);
-      lid.addColorStop(0, rgba("#7a4636", 0.75 * open));
-      lid.addColorStop(0.6, rgba("#9a5f4c", 0.5 * open));
-      lid.addColorStop(1, rgba("#b07a66", 0.2 * open));
+      lid.addColorStop(0, rgba("#6e3c2e", 0.85 * open));
+      lid.addColorStop(0.6, rgba("#8c5140", 0.7 * open));
+      lid.addColorStop(1, rgba("#a66f5c", 0.4 * open));
       ctx.strokeStyle = lid;
-      ctx.lineWidth = 0.0065;
+      ctx.lineWidth = 0.0085;
       ctx.beginPath();
       ctx.moveTo(O[0], O[1]);
       ctx.bezierCurveTo(L1[0], L1[1], L2[0], L2[1], I[0], I[1]);
@@ -541,17 +539,8 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       // the soft fullness under the lid; a smile lifts it into a small crease
       const mid = bez(O, L1, L2, I, 0.5);
       blob(ctx, mid[0], mid[1] - 0.04, 0.17, 0.026, "#fff2e4", 0.16 + 0.14 * smile);
-      if (smile > 0.03) {
-        ctx.save();
-        ctx.lineCap = "round";
-        ctx.strokeStyle = rgba("#a2604f", 0.42 * smile);
-        ctx.lineWidth = 0.008;
-        ctx.beginPath();
-        ctx.moveTo(mid[0] - side * 0.15, mid[1] - 0.05);
-        ctx.quadraticCurveTo(mid[0], mid[1] - 0.085, mid[0] + side * 0.16, mid[1] - 0.04);
-        ctx.stroke();
-        ctx.restore();
-      }
+      // the lifted cheek leaves a soft shade right under the lid, fullest toward the outer corner
+      if (smile > 0.03) blob(ctx, mid[0] + side * 0.05, mid[1] - 0.022, 0.15, 0.016, "#a2604f", 0.3 * smile, side * 0.08);
     }
     // a smile rounds the cheeks: more colour and a light on them
     if (smile > 0.03) {
