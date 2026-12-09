@@ -1,0 +1,59 @@
+{
+  "name": "جرعة وعي · د. عمر",
+  "short_name": "جرعة وعي · د. عمر",
+  "description": "ثمانية مطاعيم على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك د. عمر.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./index.html?edition=omar",
+  "start_url": "./index.html?app=1&edition=omar",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B67B2",
+  "categories": [
+    "health",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "assets/img/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "اسأل د. عمر",
+      "url": "./index.html?app=1&edition=omar#omar"
+    },
+    {
+      "name": "أي مطعوم أسأل عنه؟",
+      "url": "./index.html?app=1&edition=omar#checker"
+    },
+    {
+      "name": "العب وتعلّم",
+      "url": "./index.html?app=1&edition=omar#play"
+    }
+  ],
+  "translations": {
+    "en": {
+      "name": "Dose of Awareness: Dr Omar",
+      "short_name": "Dose of Awareness: Dr Omar",
+      "description": "Eight vaccines through the year, two in each season. Trusted information from the Ministry of Health and WHO, explained by healthcare students, and Dr Omar answers your questions."
+    }
+  }
+}

@@ -23,6 +23,16 @@ Settings are in `assets/js/config.js` under `doctors`:
 - `room` and `about` are the addresses of each doctor's page and of the page about them.
 - `social` holds the links of each doctor's own accounts: `instagram`, `facebook`, `youtube`, `tiktok`, `x`, `whatsapp`. Paste the full link, starting with `https://`. An empty line stays hidden, so nothing shows until an account exists.
 
+The same pages also give the campaign app with Dr Omar alone, beside the merged one. One hosted site offers three links (`<site>` is the address of the campaign site):
+
+- The merged app, with the choice of doctor: `<site>/`
+- Dr Omar only: `<site>/?edition=omar`
+- Dr Salma only: `<site>/dr-salma/public/?solo=1`
+
+Each link can be added to a phone's home screen as an app of its own. A device opened once with `?edition=omar` stays in Dr Omar's edition until it is opened with `?edition=both`. In Dr Omar's edition there is no "Doctors" entry, no page or card of Dr Salma and no switch-doctor control, and the pages of the merged app lead to his.
+
+To make a copy of the site that is always Dr Omar's edition, write this line in `assets/js/config.js`: `edition: "omar",` (the file says `edition: "both",` for the merged app).
+
 Dr Salma's portrait is a still of her own drawing. `node tools/make-portrait.mjs` renders it again into `assets/img/` after her drawing changes. `node tools/test-doctors.mjs` checks the three pages, the home page and Dr Omar's page in both languages on a phone and on a wide screen. `node tools/serve-static.mjs` opens the whole site on this computer.
 
 The full documentation is in `docs/`.

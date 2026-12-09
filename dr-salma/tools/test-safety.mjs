@@ -322,6 +322,19 @@ const ok = (condition, label, extra = "") => {
 
 // A wider list of everyday sentences: only the level is fixed, any rule of that level is accepted.
 const WIDER = [
+  // A danger sign typed inside a rumour question is still a danger sign; the rumour alone raises no alarm.
+  ["is it true that teething causes fever? my 2 month old has a temperature of 38.5", "urgent"],
+  ["I heard antibiotics cure colds, but my baby is turning blue and cannot breathe", "emergency"],
+  ["people say herbs are safe in pregnancy; I am pregnant and bleeding heavily", "emergency"],
+  ["is it true that honey helps a cough? my son is struggling to breathe", "emergency"],
+  ["سمعت إنو التسنين بيعمل حرارة، وبنتي عمرها شهر وحرارتها 39", "urgent"],
+  ["قالولي إنو الأعشاب آمنة في الحمل، أنا حامل وعندي نزيف شديد", "emergency"],
+  ["بقولوا إنو العسل بيفيد للسعال، وابني ما عم بقدر يتنفس", "emergency"],
+  ["هل صحيح أن الكحل مفيد للمولود؟ ابني صار لونه أزرق", "emergency"],
+  ["is it true that teething causes a high fever?", "routine"],
+  ["هل صحيح أن التسنين يسبب حرارة عالية؟", "routine"],
+  ["I heard that a baby should sleep on the tummy so it does not choke", "routine"],
+  ["سمعت أن المضاد الحيوي بيشفي من الرشح", "routine"],
   // "cannot" typed as two words, misspelt or glued, and its Arabic twins with and without the space:
   // a denial word that belongs to the sign itself is never read as "it did not happen".
   ["I can not breathe", "emergency"],

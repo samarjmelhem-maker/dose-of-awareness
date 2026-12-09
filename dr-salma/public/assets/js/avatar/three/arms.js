@@ -6,6 +6,7 @@ import * as THREE from "../../../vendor/three/three.module.min.js";
 import { smooth, gauss, clamp, hex, mixHex } from "./util.js";
 import { softMat } from "./shading.js";
 import { SHOULDER } from "./body.js";
+import { WOMAN } from "./build.js";
 
 export const ARM = { upper: 0.262, fore: 0.236 };
 const DOWN = new THREE.Vector3(0, -1, 0);
@@ -155,9 +156,10 @@ function buildHand(side, skinMat) {
 }
 
 // side: +1 = her left arm (x > 0), -1 = her right arm.
-export function buildArm(side, look, mats) {
+// shape: the figure's measurements (see build.js): broader shoulders and thicker sleeves for him.
+export function buildArm(side, look, mats, shape = WOMAN) {
   const group = new THREE.Group();
-  const S = new THREE.Vector3(side * SHOULDER.x, SHOULDER.y, SHOULDER.z);
+  const S = new THREE.Vector3(side * SHOULDER.x * shape.wide, SHOULDER.y, SHOULDER.z);
   const upper = new THREE.Group();
   upper.position.copy(S);
   // the sleeve of the upper arm: fuller at the shoulder, with the soft fullness of cloth
@@ -202,6 +204,16 @@ export function buildArm(side, look, mats) {
   fore.add(crease);
   const hand = buildHand(side, mats.skin);
   group.add(upper, fore, hand.root);
+  if (shape.arm !== 1) {
+    // thicker sleeves (not longer arms) and a larger hand
+    for (const part of [upper, fore]) {
+      const inner = new THREE.Group();
+      inner.scale.set(shape.arm, 1, shape.arm);
+      for (const kid of [...part.children]) inner.add(kid);
+      part.add(inner);
+    }
+    hand.root.scale.setScalar(shape.arm);
+  }
 
   const E = new THREE.Vector3();
   const W = new THREE.Vector3();

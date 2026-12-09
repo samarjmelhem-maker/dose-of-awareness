@@ -6,8 +6,9 @@
 //   node tools/shot-avatar.mjs --all           also every state, gesture, habit and expression in both forms
 //   node tools/shot-avatar.mjs --only 3d,fade  only some groups: 3d, entrance, fade, 2d, pair, alive, small, policy,
 //                                              phone, fallback, poses
+//   node tools/shot-avatar.mjs --character omar   the same pictures of Dr Omar
 //
-// Pictures are saved in shots/avatar/ as final-*.png.
+// Pictures are saved in shots/avatar/ as final-*.png (Dr Salma) or omar-*.png (Dr Omar).
 
 import { mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -40,13 +41,16 @@ const args = process.argv.slice(2);
 const onlyAt = args.indexOf("--only");
 const only = onlyAt >= 0 && args[onlyAt + 1] ? new Set(args[onlyAt + 1].split(",")) : null;
 const everything = args.includes("--all");
+const whoAt = args.indexOf("--character");
+const who = whoAt >= 0 && args[whoAt + 1] === "omar" ? "omar" : "salma";
+const prefix = who === "omar" ? "omar" : "final";
 const want = (group) => (only ? only.has(group) : group !== "poses" || everything);
 
 const MOUTHS = ["rest", "mbp", "fv", "aa", "e", "ee", "oo", "uw", "l", "s"];
 // the moment of each gesture that is pictured, in seconds
 const GESTURES = { wave: 1.2, nod: 0.42, shake: 0.4, explain: 1.2, point: 1.1, heart: 1.3, count: 2.3, stop: 1.1, tilt: 0.9, celebrate: 1.1 };
 // her small habits while she waits, and the moment of each that is pictured
-const HABITS = { steth: 1.2, badge: 1.1, shift: 1.6, tuck: 1.2, smile: 1.3 };
+const HABITS = who === "omar" ? { steth: 1.2, badge: 1.1, shift: 1.6, tie: 1.3, smile: 1.3 } : { steth: 1.2, badge: 1.1, shift: 1.6, tuck: 1.2, smile: 1.3 };
 const EXPRESSIONS = ["neutral", "smile", "warm", "serious", "surprised"];
 const STATES = ["listening", "thinking", "speaking", "concerned"];
 const WEBGL = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"];
@@ -67,6 +71,8 @@ async function open(browser, viewport, query = "", scale = 2) {
   });
   page.on("pageerror", (e) => problems.push("page error: " + e.message));
   page.on("requestfailed", (r) => problems.push("request failed: " + r.url()));
+  // the character on the bench (Dr Salma when none is named)
+  if (who !== "salma") query = (query ? query + "&" : "?") + "character=" + who;
   await page.goto(server.url + "avatar-lab.html" + query);
   await page.waitForFunction(() => window.__lab && (window.__lab.ready || window.__lab.error), null, { timeout: 90000 });
   const error = await page.evaluate(() => window.__lab.error);
@@ -93,7 +99,7 @@ async function open(browser, viewport, query = "", scale = 2) {
 }
 
 async function shoot(page, name, { face = false, part = null } = {}) {
-  const file = path.join(out, `final-${name}.png`);
+  const file = path.join(out, `${prefix}-${name}.png`);
   const target = page.locator("#stages");
   if (part) {
     // a part of the first stage, as fractions of it: [left, top, width, height]

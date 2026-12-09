@@ -111,6 +111,11 @@ function withoutHearsay(text, lang) {
   return { text: s, found: true };
 }
 
+// The sentence with the accusative ending of «ولدًا» or «شهرًا» taken off, the way most people type the word.
+function withoutTanween(text) {
+  return String(text || "").replace(/([ء-ي])(?:ًا|اً)(?=$|[\s،؛.!؟"»)])/g, "$1");
+}
+
 // True when a sentence is put as something the person was told or read.
 export function hearsay(text, lang) {
   return withoutHearsay(text, lang || detectLang(text)).found;
@@ -442,11 +447,14 @@ function* build(index) {
       const statement = endStops(item.statement && item.statement[lang]).trim();
       if (!statement) continue;
       const doc = makeDoc(index, { type: "rumour", id: item.id, rumour: item, lang, module: item.group });
-      addPhrases(index, doc, [statement, ...((item.keywords && item.keywords[lang]) || []).map(endStops)], lang);
+      // a claim written with the accusative ending («ولدًا») is also read as people type it («ولد»)
+      const spoken = lang === "ar" ? withoutTanween(statement) : statement;
+      addPhrases(index, doc, [statement, ...(spoken !== statement ? [spoken] : []), ...((item.keywords && item.keywords[lang]) || []).map(endStops)], lang);
       addField(doc, analyse(index, endStops(item.fact && item.fact[lang]), lang), item.fromCard ? FIELD.text : FIELD.summary);
       addField(doc, analyse(index, endStops(item.why && item.why[lang]), lang), FIELD.text);
       // the words that make the claim: the question must state most of them
       doc.claim = [...new Set(analyse(index, statement, lang))].filter((t) => weightOf(index, t) >= 0.4);
+      doc.claims = spoken !== statement ? [doc.claim, [...new Set(analyse(index, spoken, lang))].filter((t) => weightOf(index, t) >= 0.4)] : [doc.claim];
       index.rumourDocs[lang].push(doc);
     }
     yield;
@@ -650,14 +658,17 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
     if (module && doc.module !== module) continue;
     const found = scoreDoc(index, doc, query, lang, idf);
     if (!found) continue;
-    let all = 0;
-    let said = 0;
-    for (const t of doc.claim) {
-      const w = weightOf(index, t) * (idf.get(t) || 1);
-      all += w;
-      if (query.set.has(t)) said += w;
+    let claim = 0;
+    for (const words of doc.claims || [doc.claim]) {
+      let all = 0;
+      let said = 0;
+      for (const t of words) {
+        const w = weightOf(index, t) * (idf.get(t) || 1);
+        all += w;
+        if (query.set.has(t)) said += w;
+      }
+      claim = Math.max(claim, all ? said / all : 0);
     }
-    const claim = all ? said / all : 0;
     const worded = doc.wordings.has(query.signature);
     if (!every && claim < CLAIM_SHARE && !worded) continue;
     out.push({
@@ -968,7 +979,8 @@ export function outsideScope(text, lang) {
   const s = language === "ar" ? normalizeAr(markUmrah(endStops(text))) : normalizeEn(endStops(text)).replace(/'/g, "");
   if (!s) return null;
   if (rules.omar.test(s)) return "omar";
-  if (rules.hajj.test(s)) return "hajj";
+  // Hajj and Umrah are his, unless the question is about a pregnancy or a child and asks nothing about a vaccine
+  if (rules.hajj.test(s) && (rules.vaccine.test(s) || !rules.own.test(s))) return "hajj";
   if (rules.travelOnly.test(s) || (rules.travel.test(s) && rules.vaccine.test(s))) return "travel";
   if (rules.campaign.test(s)) return "campaign";
   // a vaccine for an adult or a student, when the question is not about a pregnancy or a child

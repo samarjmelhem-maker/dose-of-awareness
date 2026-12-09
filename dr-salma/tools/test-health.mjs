@@ -116,7 +116,38 @@ async function main() {
     }
   }
   console.log(`${files.length - bad} of ${files.length} topics pass.`);
+  if (!arg) bad += await rumourBuild();
   if (bad) process.exit(1);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+// How the build tool adds the rumour-or-fact sets: zero sets, the test-only sample sets, a clash of source addresses,
+// a set that fails its check, and a link to a topic that does not exist.
+async function rumourBuild() {
+  const { buildRumours } = await import("./build-health.mjs");
+  const { sets } = await import("./fixtures/rumours-fixture.js");
+  const failed = [];
+  const expect = (cond, label) => { if (!cond) failed.push(label); };
+  const named = (list) => list.map((set) => ({ name: `${set.group}.json`, set }));
+  const none = buildRumours([], { sources: {} });
+  expect(none.rumours.length === 0 && none.problems.length === 0, "zero sets give an empty list and no problem");
+  const sources = {};
+  const built = buildRumours(named(sets), { sources, topicIds: new Set(["dis-fever-child", "child-safe-sleep", "child-newborn-care", "child-starting-solids", "preg-nutrition-supplements", "preg-common-discomforts", "med-breastfeeding", "med-avoid", "med-principles", "gyn-period-pain"]) });
+  expect(built.problems.length === 0 && built.rumours.length === 18, "the sample sets build: " + built.problems.join("; "));
+  expect(built.rumours.every((r) => r.pending === true && r.src.every((id) => sources[id]) && ["rumour", "fact", "partly"].includes(r.verdict)), "every item is marked pending, with sources merged into the library");
+  expect(built.rumours[0].group === "children" && built.rumours[built.rumours.length - 1].group === "medicines", "items keep the order of the groups");
+  const clashSources = { [sets[0].sources[0].id]: { ...sets[0].sources[0], url: "https://example.org/another-address" } };
+  const clash = buildRumours(named([sets[0]]), { sources: clashSources });
+  expect(clash.problems.some((p) => p.includes(sets[0].sources[0].id) && p.includes("one id must keep one address")), "a source id with a second address is refused with a clear message");
+  const short = buildRumours(named([{ ...sets[1], items: sets[1].items.slice(0, 3) }]), { sources: {} });
+  expect(short.problems.length > 0 && short.rumours.length === 0, "a set that fails its check is left out with its problems");
+  const twice = buildRumours([{ name: "a.json", set: sets[2] }, { name: "b.json", set: sets[2] }], { sources: {} });
+  expect(twice.problems.some((p) => p.includes("already given")), "a group given twice is refused");
+  const lost = buildRumours(named([sets[0]]), { sources: {}, topicIds: new Set() });
+  expect(lost.notes.length > 0 && lost.rumours.every((r) => r.topicId === ""), "a link to a missing topic is left out with a note");
+  for (const f of failed) console.log(`FAIL rumour build: ${f}`);
+  console.log(failed.length ? `Rumour build: ${failed.length} check(s) failed.` : "Rumour build: 8 checks pass.");
+  return failed.length ? 1 : 0;
+}
+
+// Not awaited at the top: the build tool imports this file, and main() imports the build tool in turn.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((e) => { console.log(`FAIL ${e && e.message ? e.message : e}`); process.exit(1); });

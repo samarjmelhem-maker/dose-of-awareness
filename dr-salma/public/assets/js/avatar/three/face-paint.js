@@ -180,8 +180,11 @@ const PART_X = -0.2; // where her hair parts, in face units
 // hairline: optional list of [x, y] points (face units, from her right to her left) below
 // which there is skin and above which there is hair; it is painted on the forehead so that
 // the edge of the hair is soft.
-export function createFacePainter({ size = 1024, palette = {}, hairline = null } = {}) {
+// style: the parts that belong to a character (see build.js): liner (a lash line with a wing and
+// separate lashes), blush, brows ("arched" or "straight") and beard (a short groomed beard).
+export function createFacePainter({ size = 1024, palette = {}, hairline = null, style = null } = {}) {
   const pal = { ...PALETTE, ...palette };
+  const look = Object.assign({ liner: true, blush: true, brows: "arched", beard: false }, style || {});
   const canvas = document.createElement("canvas");
   const base = document.createElement("canvas");
   let ctx = null;
@@ -200,6 +203,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     c.fillRect(0, 0, base.width, base.height);
     toFace(c);
     paintModelling(c);
+    if (look.beard) paintBeard(c);
     if (hairline) paintHairline(c);
   }
 
@@ -276,8 +280,10 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       // under-eye softness
       blob(c, s * (eyeX - 0.02), eyeY - 0.12, 0.22, 0.05, sh, 0.08);
       // blush and the light on the cheekbone
-      blob(c, s * 0.49, noseY + 0.05, 0.27, 0.17, pal.blush, 0.36, s * 0.25);
-      blob(c, s * 0.45, noseY + 0.07, 0.14, 0.09, "#f28a86", 0.15);
+      if (look.blush) {
+        blob(c, s * 0.49, noseY + 0.05, 0.27, 0.17, pal.blush, 0.36, s * 0.25);
+        blob(c, s * 0.45, noseY + 0.07, 0.14, 0.09, "#f28a86", 0.15);
+      }
       blob(c, s * 0.5, noseY + 0.2, 0.17, 0.05, light, 0.3, s * 0.2);
       // the soft shade under the cheekbone toward the jaw
       blob(c, s * 0.6, mouthY + 0.02, 0.15, 0.22, sh, s > 0 ? 0.22 : 0.15, s * -0.3);
@@ -323,6 +329,93 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     }
     // philtrum
     blob(c, 0, mouthY + 0.115, 0.018, 0.04, sh, 0.12);
+  }
+
+  // A short groomed beard joined to a moustache (Dr Omar). It is painted once with the skin, so
+  // that it moves with the jaw; the lips are painted over it every time, so every mouth shape
+  // stays readable. Its edge on the cheeks is soft.
+  function paintBeard(c) {
+    const { noseY, mouthY } = FACE;
+    const tone = mixHex(pal.hairMid || pal.hair, pal.hairLight, 0.32);
+    const deep = mixHex(tone, pal.hair, 0.4);
+    // in: how far inside the edge (for the texture, which keeps clear of the soft edge)
+    const shape = (hole, i = 0) => {
+      c.beginPath();
+      c.moveTo(-0.98, noseY + 0.2 - i);
+      // from the sideburn down a soft line on the cheek to the corner of the moustache
+      c.lineTo(-0.84, noseY + 0.2 - i);
+      c.bezierCurveTo(-0.8, noseY - 0.02 - i, -0.7, noseY - 0.12 - i, -0.56, mouthY + 0.13 - i);
+      c.bezierCurveTo(-0.46, mouthY + 0.09 - i, -0.36, mouthY + 0.06 - i * 0.5, -0.29, mouthY + 0.03);
+      // over the upper lip: the moustache
+      c.bezierCurveTo(-0.24, mouthY + 0.12 - i, -0.12, noseY - 0.11 - i, 0, noseY - 0.1 - i);
+      c.bezierCurveTo(0.12, noseY - 0.11 - i, 0.24, mouthY + 0.12 - i, 0.29, mouthY + 0.03);
+      c.bezierCurveTo(0.36, mouthY + 0.06 - i * 0.5, 0.46, mouthY + 0.09 - i, 0.56, mouthY + 0.13 - i);
+      c.bezierCurveTo(0.7, noseY - 0.12 - i, 0.8, noseY - 0.02 - i, 0.84, noseY + 0.2 - i);
+      c.lineTo(0.98, noseY + 0.2 - i);
+      c.lineTo(0.98, FACE.y0 - 0.1);
+      c.lineTo(-0.98, FACE.y0 - 0.1);
+      c.closePath();
+      if (hole) {
+        // a clearing under the lower lip, so that the lips read inside the beard
+        c.moveTo(-0.25, mouthY + 0.012);
+        c.bezierCurveTo(-0.22, mouthY - 0.1, -0.12, mouthY - 0.15, 0, mouthY - 0.15);
+        c.bezierCurveTo(0.12, mouthY - 0.15, 0.22, mouthY - 0.1, 0.25, mouthY + 0.012);
+        c.closePath();
+      }
+    };
+    c.save();
+    // the soft edge: stubble that thins into the skin
+    c.shadowColor = rgba(tone, 0.6);
+    c.shadowBlur = 0.07 * k;
+    c.fillStyle = rgba(tone, 0.32);
+    shape(true);
+    c.fill("evenodd");
+    c.shadowBlur = 0.03 * k;
+    c.shadowColor = rgba(tone, 0.6);
+    c.fillStyle = rgba(tone, 0.78);
+    shape(true);
+    c.fill("evenodd");
+    c.restore();
+    // texture: short hairs that grow down the cheeks and toward the chin
+    c.save();
+    shape(true, 0.06);
+    c.clip("evenodd");
+    let seed = 11;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    c.lineCap = "round";
+    for (let i = 0; i < 900; i++) {
+      const x = (rnd() * 2 - 1) * 0.9;
+      const y = noseY + 0.15 - rnd() * 0.8;
+      const toward = clamp(-x / 0.7, -1, 1);
+      const len = 0.018 + rnd() * 0.022;
+      const r = rnd();
+      c.strokeStyle = r < 0.5 ? rgba(deep, 0.22 + rnd() * 0.2) : rgba(pal.hairLight, 0.12 + rnd() * 0.16);
+      c.lineWidth = 0.004 + rnd() * 0.004;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(x + toward * len * 0.5, y - len);
+      c.stroke();
+    }
+    // depth under the jaw and on the side away from the light, a soft light on the chin
+    blob(c, 0, mouthY - 0.36, 0.7, 0.14, deep, 0.35);
+    blob(c, 0.7, mouthY - 0.05, 0.2, 0.4, deep, 0.25);
+    blob(c, -0.12, mouthY - 0.24, 0.16, 0.06, pal.hairLight, 0.2);
+    c.restore();
+    // the moustache: a little denser, parted softly under the nose
+    c.save();
+    c.beginPath();
+    c.moveTo(-0.3, mouthY + 0.03);
+    c.bezierCurveTo(-0.24, mouthY + 0.12, -0.12, noseY - 0.11, 0, noseY - 0.1);
+    c.bezierCurveTo(0.12, noseY - 0.11, 0.24, mouthY + 0.12, 0.3, mouthY + 0.03);
+    c.bezierCurveTo(0.2, mouthY + 0.07, 0.1, mouthY + 0.085, 0, mouthY + 0.08);
+    c.bezierCurveTo(-0.1, mouthY + 0.085, -0.2, mouthY + 0.07, -0.3, mouthY + 0.03);
+    c.closePath();
+    c.shadowColor = rgba(deep, 0.6);
+    c.shadowBlur = 0.012 * k;
+    c.fillStyle = rgba(deep, 0.5);
+    c.fill();
+    c.restore();
+    blob(c, 0, noseY - 0.115, 0.018, 0.03, pal.skin, 0.5);
   }
 
   function resize(n) {
@@ -478,6 +571,11 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     ctx.stroke();
     ctx.restore();
 
+    if (!look.liner) {
+      plainLashLine(side, I, U1, U2, O, open);
+      afterLashes(side, I, O, L1, L2, open, lowK, smile);
+      return;
+    }
     // upper lash line with a small wing
     const tIn = 0.012;
     const tOut = 0.03 + 0.006 * open;
@@ -510,6 +608,29 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       ctx.closePath();
       ctx.fill();
     }
+    afterLashes(side, I, O, L1, L2, open, lowK, smile);
+  }
+
+  // A plain line of lashes along the upper lid, without a wing (Dr Omar).
+  function plainLashLine(side, I, U1, U2, O, open) {
+    const t = 0.018 + 0.006 * open;
+    ctx.save();
+    ctx.fillStyle = pal.lash;
+    ctx.shadowColor = rgba(pal.lash, 0.4);
+    ctx.shadowBlur = 0.008 * k;
+    ctx.beginPath();
+    ctx.moveTo(I[0] - side * 0.004, I[1] - 0.002);
+    ctx.bezierCurveTo(U1[0], U1[1], U2[0], U2[1], O[0], O[1]);
+    ctx.quadraticCurveTo(O[0] + side * 0.012, O[1] - 0.004, O[0] - side * 0.004, O[1] - 0.012);
+    ctx.bezierCurveTo(U2[0] + side * 0.01, U2[1] + t * 0.9 - 0.002, U1[0], U1[1] + t * 0.6, I[0] - side * 0.004, I[1] + 0.004);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // The lower lid and the cheek below the eye (the same for every character).
+  function afterLashes(side, I, O, L1, L2, open, lowK, smile) {
+    const blush = look.blush;
     // lower lid: its edge all the way to the inner corner, darker lashes at the outer end
     if (open > 0.3) {
       ctx.save();
@@ -544,7 +665,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     }
     // a smile rounds the cheeks: more colour and a light on them
     if (smile > 0.03) {
-      blob(ctx, side * 0.47, FACE.noseY + 0.07, 0.24, 0.15, pal.blush, 0.2 * smile, side * 0.25);
+      if (blush) blob(ctx, side * 0.47, FACE.noseY + 0.07, 0.24, 0.15, pal.blush, 0.2 * smile, side * 0.25);
       blob(ctx, side * 0.44, FACE.noseY + 0.16, 0.13, 0.06, "#fff4e6", 0.3 * smile, side * 0.2);
     }
   }
@@ -554,11 +675,13 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     const { eyeY } = FACE;
     const raise = (side < 0 ? st.browL : st.browR) || 0;
     const inner = st.browInner || 0;
-    const by = eyeY + 0.262 + raise * 0.055;
-    const P0 = [side * 0.162, by - 0.016 + inner * 0.055];
-    const C1 = [side * 0.3, by + 0.056 + inner * 0.024 + raise * 0.01];
-    const C2 = [side * 0.51, by + 0.112 + raise * 0.016];
-    const P3 = [side * 0.645, by + 0.02 - inner * 0.014];
+    const straight = look.brows === "straight";
+    const by = eyeY + (straight ? 0.25 : 0.262) + raise * 0.055;
+    // his brows: straighter, thicker and a little longer
+    const P0 = straight ? [side * 0.15, by - 0.006 + inner * 0.055] : [side * 0.162, by - 0.016 + inner * 0.055];
+    const C1 = straight ? [side * 0.3, by + 0.034 + inner * 0.024 + raise * 0.01] : [side * 0.3, by + 0.056 + inner * 0.024 + raise * 0.01];
+    const C2 = straight ? [side * 0.51, by + 0.062 + raise * 0.016] : [side * 0.51, by + 0.112 + raise * 0.016];
+    const P3 = straight ? [side * 0.665, by + 0.008 - inner * 0.014] : [side * 0.645, by + 0.02 - inner * 0.014];
     const N = 18;
     const topPts = [];
     const botPts = [];
@@ -568,7 +691,9 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       const tg = bezTan(P0, C1, C2, P3, t);
       const nx = -tg[1] * side;
       const ny = tg[0] * side;
-      const body = lerp(0.078, 0.054, t) * (1 - Math.pow(clamp((t - 0.52) / 0.48), 1.5) * 0.9);
+      const body = straight
+        ? lerp(0.1, 0.074, t) * (1 - Math.pow(clamp((t - 0.6) / 0.4), 1.5) * 0.75)
+        : lerp(0.078, 0.054, t) * (1 - Math.pow(clamp((t - 0.52) / 0.48), 1.5) * 0.9);
       const start = 0.55 + 0.45 * Math.sin(clamp(t / 0.16) * Math.PI * 0.5);
       const th = body * start;
       topPts.push([p[0] + nx * th * 0.5, p[1] + ny * th * 0.5]);

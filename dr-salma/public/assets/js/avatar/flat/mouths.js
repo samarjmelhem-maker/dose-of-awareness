@@ -36,7 +36,9 @@ export const MOUTH_SHAPES = Object.keys(DRAWN);
 
 function drawMouth(name, m0, look, uid, lips) {
   // lips: optional proportions of a character's lips (width, thickness of each lip, sheen)
-  const m = lips ? Object.assign({}, m0, { hw: m0.hw * lips.hw, ut: m0.ut * lips.ut, lt: m0.lt * lips.lt }) : m0;
+  // (and, for some shapes, the character's own measurements in place of the shared ones)
+  const own = lips && lips.shapes && lips.shapes[name] ? Object.assign({}, m0, lips.shapes[name]) : m0;
+  const m = lips ? Object.assign({}, own, { hw: own.hw * lips.hw, ut: own.ut * lips.ut, lt: own.lt * lips.lt }) : m0;
   const sheen = lips ? lips.sheen : 1;
   const g = G("s-m s-m-" + name);
   const hw = m.hw;
@@ -44,7 +46,7 @@ function drawMouth(name, m0, look, uid, lips) {
   const top = m.top || 0;
   const bot = m.bot || 0;
   const open = top + bot > 0.6;
-  const upperFill = mix(look.lip, look.lipDark, 0.34);
+  const upperFill = mix(look.lip, look.lipDark, lips && lips.upper != null ? lips.upper : 0.34);
   const lowerFill = look.lip;
   const yc = CY - lift; // height of the corners
   const xl = CX - hw;

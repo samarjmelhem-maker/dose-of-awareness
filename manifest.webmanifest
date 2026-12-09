@@ -5,7 +5,7 @@
   "lang": "ar",
   "dir": "rtl",
   "id": "./",
-  "start_url": "./index.html?app=1",
+  "start_url": "./index.html?app=1&edition=both",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -38,7 +38,7 @@
   "shortcuts": [
     {
       "name": "اسأل د. عمر",
-      "url": "./index.html?app=1#omar"
+      "url": "./index.html?app=1&edition=both#omar"
     },
     {
       "name": "اسأل د. سلمى",
@@ -46,11 +46,11 @@
     },
     {
       "name": "أي مطعوم أسأل عنه؟",
-      "url": "./index.html?app=1#checker"
+      "url": "./index.html?app=1&edition=both#checker"
     },
     {
       "name": "العب وتعلّم",
-      "url": "./index.html?app=1#play"
+      "url": "./index.html?app=1&edition=both#play"
     }
   ]
 }

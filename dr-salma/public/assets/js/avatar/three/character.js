@@ -1,5 +1,7 @@
-// Puts Dr Salma together: head with the painted face, ears and pearls, hair, neck, the body in
-// its coat and the two arms. Returns the handles that the motion code moves every frame.
+// Puts a character together (Dr Salma, Dr Omar): head with the painted face, ears (and her
+// pearls), hair, neck, the body in its coat and the two arms. One code path for both: the
+// character's measurements come from build.js. Returns the handles that the motion code moves
+// every frame.
 
 import * as THREE from "../../../vendor/three/three.module.min.js";
 import { mixHex } from "./util.js";
@@ -9,6 +11,7 @@ import { HEAD, buildHeadGeometry, buildEarGeometry, buildNeckGeometry } from "./
 import { buildHairGeometry, paintHairTexture, hairlineFront } from "./hair.js";
 import { buildBody } from "./body.js";
 import { buildArm, armMaterials, skinMaterial } from "./arms.js";
+import { shapeOf } from "./build.js";
 
 function facePalette(look) {
   return {
@@ -16,6 +19,7 @@ function facePalette(look) {
     skinShade: look.skinShade,
     skinLight: look.skinLight,
     hair: look.hair,
+    hairMid: look.hairMid,
     hairLight: look.hairLight,
     lip: look.lip,
     lipDark: look.lipDark,
@@ -36,7 +40,10 @@ function facePalette(look) {
 
 // opts.rest is an optional pacer (see util.js makePacer): with it the figure is put together in
 // short turns, so that the page stays responsive while she is prepared in the background.
-export async function buildCharacter(look, { quality = "high", faceSize = 0, lang = "ar", alive = () => true, rest: pace = null } = {}) {
+// opts.character: "salma" (default), "omar" or a description (see characters/).
+export async function buildCharacter(look, { quality = "high", faceSize = 0, lang = "ar", alive = () => true, rest: pace = null, character = "salma" } = {}) {
+  const S = shapeOf(character);
+  const man = S.figure === "man";
   const shared = makeShared();
   useShared(shared);
   // after every pause the materials that follow belong to this figure again (another figure
@@ -51,7 +58,8 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
   root.add(upper);
 
   // ---- head
-  const face = createFacePainter({ size: faceSize || (quality === "low" ? 512 : 1024), palette: facePalette(look), hairline: hairlineFront() });
+  const style = man ? { liner: S.liner, blush: S.blush, brows: "straight", beard: S.beard > 0 } : null;
+  const face = createFacePainter({ size: faceSize || (quality === "low" ? 512 : 1024), palette: facePalette(look), hairline: hairlineFront(S), style });
   const faceTex = canvasTexture(face.canvas);
   await rest();
   const headPivot = new THREE.Group();
@@ -60,7 +68,7 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
   skull.position.set(HEAD.centre[0] - HEAD.pivot[0], HEAD.centre[1] - HEAD.pivot[1], HEAD.centre[2] - HEAD.pivot[2]);
   skull.scale.setScalar(HEAD.scale);
   headPivot.add(skull);
-  const headGeo = await buildHeadGeometry(rest);
+  const headGeo = await buildHeadGeometry(rest, S);
   await rest();
   const headMat = skinMaterial(look, { color: "#ffffff", map: faceTex, jaw: true });
   skull.add(new THREE.Mesh(headGeo, headMat));
@@ -73,9 +81,14 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
     ear.position.set(s * 0.8, -0.2, -0.1);
     ear.scale.x = s;
     ear.rotation.y = s * 0.28;
+    if (man) {
+      // both of his ears show under the short hair: a little larger, set a touch further out
+      ear.scale.set(s * 1.12, 1.1, 1.08);
+      ear.position.set(s * 0.81, -0.22, -0.11);
+    }
     skull.add(ear);
     // the pearl shows on the side where the hair is tucked behind the ear; the other is under the hair
-    if (s < 0) {
+    if (s < 0 && S.earrings === "pearl") {
       const pearl = new THREE.Mesh(pearlGeo, pearlMat);
       pearl.position.set(s * 0.818, -0.4, -0.075);
       skull.add(pearl);
@@ -86,10 +99,13 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
 
   // ---- hair and neck follow the head through soft skinning
   const hairTex = canvasTexture(
-    paintHairTexture({ base: look.hair, dark: mixHex(look.hair, "#0c0504", 0.55), mid: look.hairMid, light: look.hairLight })
+    man
+      ? // his short hair: a touch lighter at the base, so that the swept streaks and the quiff read
+        paintHairTexture({ base: mixHex(look.hair, look.hairMid, 0.6), dark: mixHex(look.hair, "#0c0504", 0.5), mid: mixHex(look.hairMid, look.hairLight, 0.4), light: mixHex(look.hairLight, "#a87850", 0.3) })
+      : paintHairTexture({ base: look.hair, dark: mixHex(look.hair, "#0c0504", 0.55), mid: look.hairMid, light: look.hairLight })
   );
   hairTex.wrapS = THREE.RepeatWrapping;
-  const hairGeo = await buildHairGeometry(rest);
+  const hairGeo = await buildHairGeometry(rest, S);
   await rest();
   const hairMat = softMat({
     color: "#ffffff",
@@ -98,7 +114,7 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
     hair: true,
     softSkin: true,
     double: true,
-    spec: 0.24,
+    spec: man ? 0.32 : 0.24,
     gloss: 40,
     glow: mixHex(look.hairLight, "#ffd9b0", 0.35),
     rim: mixHex(look.hairLight, "#ffcf9e", 0.4),
@@ -116,19 +132,19 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
   const hair = new THREE.Mesh(hairGeo, hairMat);
   hair.frustumCulled = false;
   upper.add(hair);
-  const neck = new THREE.Mesh(buildNeckGeometry(), skinMaterial(look, { softSkin: true }));
+  const neck = new THREE.Mesh(buildNeckGeometry(S), skinMaterial(look, { softSkin: true }));
   neck.frustumCulled = false;
   upper.add(neck);
   await rest();
 
   // ---- body and arms
-  const body = await buildBody(look, { lang, alive, rest });
+  const body = await buildBody(look, { lang, alive, rest, shape: S });
   upper.add(body.group);
   await rest();
   const mats = armMaterials(look);
-  const armL = buildArm(1, look, mats);
+  const armL = buildArm(1, look, mats, S);
   await rest();
-  const armR = buildArm(-1, look, mats);
+  const armR = buildArm(-1, look, mats, S);
   upper.add(armL.group, armR.group);
   await rest();
 
@@ -160,6 +176,8 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
     torso: body.torso,
     bodyGroup: body.group,
     stethPiece: body.stethPiece,
+    tie: body.tie,
+    shape: S,
     armL,
     armR,
     setHead,

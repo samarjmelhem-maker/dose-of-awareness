@@ -4,6 +4,7 @@
 import * as THREE from "../../../vendor/three/three.module.min.js";
 import { smooth, gauss, densityMap, clamp } from "./util.js";
 import { FACE } from "./face-paint.js";
+import { WOMAN } from "./build.js";
 
 // Size and place of the head inside the upper body (metres, chest space).
 export const HEAD = {
@@ -13,33 +14,41 @@ export const HEAD = {
 };
 
 // Painted and sculpted features share these positions (face units).
-function relief(x, y) {
+function relief(x, y, S) {
   const { eyeX, eyeY, noseY, mouthY } = FACE;
   let d = 0;
   // nose: a slim soft bridge rising to a small rounded tip
   const along = clamp((eyeY + 0.1 - y) / (eyeY + 0.1 - noseY));
   const ridge = Math.pow(along, 1.6) * (1 - smooth(noseY + 0.01, noseY - 0.1, y) * 0.97);
   const widthN = 0.04 + 0.03 * along;
-  d += 0.1 * ridge * Math.exp(-(x * x) / (2 * widthN * widthN)) * smooth(eyeY + 0.14, eyeY + 0.0, y);
-  d += 0.085 * gauss(x, y - (noseY - 0.002), 0.05, 0.052);
-  d += 0.03 * (gauss(x - 0.072, y - (noseY - 0.034), 0.034, 0.04) + gauss(x + 0.072, y - (noseY - 0.034), 0.034, 0.04));
+  d += 0.1 * S.nose * ridge * Math.exp(-(x * x) / (2 * widthN * widthN)) * smooth(eyeY + 0.14, eyeY + 0.0, y);
+  d += 0.085 * S.nose * gauss(x, y - (noseY - 0.002), 0.05, 0.052);
+  d += 0.03 * S.nose * (gauss(x - 0.072, y - (noseY - 0.034), 0.034, 0.04) + gauss(x + 0.072, y - (noseY - 0.034), 0.034, 0.04));
   // the muzzle and the lips
   d += 0.045 * gauss(x, y - (mouthY + 0.01), 0.22, 0.14);
   d += 0.022 * gauss(x, y - (mouthY + 0.04), 0.15, 0.035);
   d += 0.026 * gauss(x, y - (mouthY - 0.055), 0.13, 0.04);
   d -= 0.018 * gauss(x, y - (mouthY - 0.145), 0.13, 0.035);
   // chin
-  d += 0.06 * gauss(x, y - (mouthY - 0.25), 0.16, 0.1);
+  d += S.chin * gauss(x, y - (mouthY - 0.25), S.chinW, 0.1);
   // cheeks, eye sockets, brow
   d += 0.04 * (gauss(x - 0.43, y - (noseY + 0.1), 0.2, 0.19) + gauss(x + 0.43, y - (noseY + 0.1), 0.2, 0.19));
   d -= 0.03 * (gauss(x - eyeX, y - (eyeY + 0.01), 0.18, 0.1) + gauss(x + eyeX, y - (eyeY + 0.01), 0.18, 0.1));
-  d += 0.012 * (gauss(x - 0.36, y - (eyeY + 0.25), 0.25, 0.06) + gauss(x + 0.36, y - (eyeY + 0.25), 0.25, 0.06));
+  d += S.browRidge * (gauss(x - 0.36, y - (eyeY + 0.25), 0.25, 0.06) + gauss(x + 0.36, y - (eyeY + 0.25), 0.25, 0.06));
+  // a short beard: a little volume on the cheeks low down, round the jaw and on the chin,
+  // thinner on the upper lip (the moustache) and none on the lips themselves
+  if (S.beard) {
+    const low = smooth(noseY - 0.13, noseY - 0.36, y);
+    const lips = gauss(x, y - (mouthY - 0.02), 0.2, 0.07);
+    d += S.beard * (0.028 * low * (1 - 0.85 * lips) + 0.03 * gauss(x, y - (mouthY - 0.3), 0.26, 0.14));
+    d += S.beard * 0.012 * gauss(x, y - (mouthY + 0.085), 0.17, 0.03);
+  }
   return d;
 }
 
 // Unit direction -> point on the head (face units). With features = false the nose, lips
 // and other small forms are left out (used for the hair, which follows the bare skull).
-export function skullPoint(ux, uy, uz, features = true) {
+export function skullPoint(ux, uy, uz, features = true, S = WOMAN) {
   // below the eyes the outline is fuller than a ball: a soft oval that keeps its cheeks
   const side = Math.hypot(ux, uz) || 1e-6;
   const full = Math.pow(side, -0.17 * smooth(0.0, -0.45, uy));
@@ -52,11 +61,11 @@ export function skullPoint(ux, uy, uz, features = true) {
   y -= 0.18 * low * low * front;
   z += 0.27 * Math.pow(low, 1.5) * front;
   // jaw taper: a soft oval, narrower toward the chin
-  x *= 1 - 0.42 * smooth(-0.5, -1.0, uy) * smooth(-0.7, 0.15, uz);
+  x *= 1 - S.jawTaper * smooth(-0.5, -1.0, uy) * smooth(-0.7, 0.15, uz);
   // gentle cheekbone width and a slightly narrower temple
   x *= 1 + 0.04 * gauss(0, uy + 0.3, 1, 0.22) * front - 0.03 * gauss(0, uy - 0.35, 1, 0.25) * front;
   // full cheeks and a rounded chin
-  x *= 1 + 0.055 * gauss(0, uy + 0.55, 1, 0.18) * front + 0.07 * smooth(-0.75, -0.96, uy) * front;
+  x *= 1 + S.cheekFull * gauss(0, uy + 0.55, 1, 0.18) * front + S.chinRound * smooth(-0.75, -0.96, uy) * front;
   // behind the jaw the head is narrower, so that the outline of the face stays clean
   x *= 1 - 0.14 * smooth(0.1, -0.35, uz) * smooth(0.0, -0.6, uy);
   // the back of the skull is a touch fuller, the nape tucks in toward the neck
@@ -66,12 +75,18 @@ export function skullPoint(ux, uy, uz, features = true) {
     z *= 1 - 0.35 * nape;
     x *= 1 - 0.25 * nape;
   }
-  if (features) z += relief(x, y) * smooth(0.12, 0.6, uz);
+  if (features) z += relief(x, y, S) * smooth(0.12, 0.6, uz);
+  // a beard also thickens the outline of the jaw a little
+  if (S.beard) {
+    const jaw = smooth(-0.3, -0.75, uy) * smooth(-0.35, 0.3, uz);
+    x *= 1 + 0.035 * S.beard * jaw;
+    y -= 0.03 * S.beard * smooth(-0.6, -1.0, uy) * front;
+  }
   return [x, y, z];
 }
 
 // rest: an optional pacer (see util.js makePacer); the grid is then built a few rows at a time.
-export async function buildHeadGeometry(rest) {
+export async function buildHeadGeometry(rest, S = WOMAN) {
   const NU = 150;
   const NV = 124;
   // more vertices where the face is: front centre, and from the brows to the chin
@@ -91,7 +106,7 @@ export async function buildHeadGeometry(rest) {
       const ux = Math.sin(phi) * Math.sin(psi);
       const uy = Math.cos(phi);
       const uz = Math.sin(phi) * Math.cos(psi);
-      const p = skullPoint(ux, uy, uz, true);
+      const p = skullPoint(ux, uy, uz, true, S);
       pos[n * 3] = p[0];
       pos[n * 3 + 1] = p[1];
       pos[n * 3 + 2] = p[2];
@@ -176,7 +191,7 @@ export function buildEarGeometry() {
 
 // The neck, in chest space (metres): slender, widening softly into the shoulders.
 // It bends with the head through soft skinning.
-export function buildNeckGeometry() {
+export function buildNeckGeometry(S = WOMAN) {
   const rows = 22;
   const seg = 28;
   const y0 = 1.4;
@@ -189,7 +204,7 @@ export function buildNeckGeometry() {
     const t = j / rows;
     const y = y0 + (y1 - y0) * t;
     const flare = smooth(1.49, 1.4, y);
-    const r = 0.0395 + 0.032 * flare * flare + 0.005 * smooth(1.52, 1.6, y);
+    const r = (0.0395 + 0.032 * flare * flare + 0.005 * smooth(1.52, 1.6, y)) * S.neck;
     const cz = -0.03 + 0.03 * smooth(1.4, 1.58, y);
     for (let i = 0; i <= seg; i++) {
       const a = (i / seg) * Math.PI * 2 + Math.PI; // the seam is at the back

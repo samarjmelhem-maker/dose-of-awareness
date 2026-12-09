@@ -3,27 +3,63 @@
 // under the coat. They are drawn on the same 400 x 440 drawing, with the same line weights
 // and shading as the parts of Dr Salma, and are put between the shared layers by figure.js.
 
-import { S, G, P, L, mix, mirror, linear } from "./svg.js";
+import { S, G, P, L, d, mix, mirror, linear } from "./svg.js";
 
 // A wider jaw and a squarer chin than hers.
 export const MAN_FACE = "M141 160C139 118 163 94 200 94C237 94 261 118 259 160C259 188 256 211 248 228C241 245 222 259 200 259C178 259 159 245 152 228C144 211 141 188 141 160Z";
 
-// Short hair brushed up and back: close at the sides, fuller on top, sideburns down to the beard.
+// Short hair brushed up and back into a soft quiff. The top is full; the sides are cropped close
+// (see manHair), so that the temples and the ears show.
 export const MAN_HAIR =
-  "M141.5 178C139 162 138.5 142 139.5 124C139.5 92 157 68 192 65.6C210 63.4 231 64 244 71C256 78 260.5 98 260.5 124C261.5 142 261 162 258.5 178L254.5 177C255.4 165 255.4 152 254 140C252.6 126 249 113 241 108C228 102.6 214 105 200 104.6C186 104.2 172 102.6 159 108C151 113 147.4 126 146 140C144.6 152 144.6 165 145.5 177Z";
+  "M144.6 136C139.6 116 140.6 95 151.6 80.6C163 65 183 56.4 206 55.6C229 55 248 63.4 255.6 79.6C261.6 93 260.6 115 255.4 136L251.4 135C250.8 125 247.6 116.4 240.6 111.6C229.6 106.6 214.6 107.4 200.6 108C186.6 108.4 171 106.4 159.6 111.6C152.4 116.4 149.4 125 148.6 135Z";
 
 // Straighter and thicker than hers, and a little closer to the eye.
 export const MAN_BROW = "M190.6 151.6C183 148.4 172 146.4 163.4 146.6C157.4 146.8 152 148.8 148 152.6L148.6 155C153 152.6 158 151.4 163.8 151.4C172 151.6 182 153.4 190.2 156.4Z";
 
-// The beard: from the sideburns along a soft cheek line to the moustache, round the jaw and
-// the chin, with a clearing round the mouth so that every mouth shape reads inside it. It is
-// drawn inside the outline of the face.
-const BEARD_EDGE = "M145.5 176C147 195 152 210 161 217C167 221 172.4 222 177 220C181.6 215.4 190 212.4 200 214.6C210 212.4 218.4 215.4 223 220C227.6 222 233 221 239 217C248 210 253 195 254.5 176";
-const BEARD_OUT = BEARD_EDGE + "L264 176L264 264L136 264L136 176Z";
-const BEARD_MOUTH = "M181 226.4C186 224.6 193 224.8 200 226.4C207 224.8 214 224.6 219 226.4C216 233.4 209 236.8 200 236.8C191 236.8 184 233.4 181 226.4Z";
+// The beard: short and groomed. It starts at the sideburns, follows a soft line low on the
+// cheeks to the moustache, wraps the jaw and the chin, and leaves a clearing round the mouth so
+// that every mouth shape reads inside it. It is drawn inside the outline of the face.
+const BEARD_EDGE = "M143.4 189C146 202 151.6 212.4 160 218.4C166 222.4 171.6 223.4 176.4 222C180.6 215.6 189.4 212.6 200 214.4C210.6 212.6 219.4 215.6 223.6 222C228.4 223.4 234 222.4 240 218.4C248.4 212.4 254 202 256.6 189";
+const BEARD_OUT = BEARD_EDGE + "L264 189L264 264L136 264L136 189Z";
+const BEARD_MOUTH = "M181 226.4C187 223.6 194 224 200 225.6C206 224 213 223.6 219 226.4C216.4 232.6 209.6 236.2 200 236.2C190.4 236.2 183.6 232.6 181 226.4Z";
+// the stubble round the edge: a little wider than the beard and fainter
+const STUBBLE_EDGE = "M142.6 183C145 198 150.4 209.6 158.6 215.6C164.6 219.8 170.6 220.6 175 219.4C179.6 212.4 189 209.6 200 211.4C211 209.6 220.4 212.4 225 219.4C229.4 220.6 235.4 219.8 241.4 215.6C249.6 209.6 255 198 257.4 183";
+const STUBBLE_MOUTH = "M183 227.4C188 225.6 194 226 200 227.2C206 226 212 225.6 217 227.4C214.6 231.6 208.6 234 200 234C191.4 234 185.4 231.6 183 227.4Z";
 const BEARD_JAW = "M151 227C159 245.6 177.6 259.8 200 259.8C222.4 259.8 241 245.6 249 227Z";
 
-export const beardTone = (K) => mix(K.hair, K.hairMid, 0.8);
+// the beard is a little lighter and warmer than the hair of the head, so that it reads as short
+export const beardTone = (K) => mix(K.hairMid, K.hairLight, 0.22);
+
+// A small number generator that gives the same strokes every time (the pictures are compared).
+function seeded(n) {
+  let x = n >>> 0;
+  return () => {
+    x = (x * 1664525 + 1013904223) >>> 0;
+    return x / 4294967296;
+  };
+}
+
+// Short strokes that give the beard its soft texture, laid along the way the hair grows: down
+// the cheeks and round the chin towards the middle.
+function beardStrokes(K) {
+  const rnd = seeded(7);
+  let dark = "";
+  let lit = "";
+  for (let i = 0; i < 170; i++) {
+    const x = 146 + rnd() * 108;
+    const y = 196 + rnd() * 62;
+    // leave the clearing round the mouth alone
+    if (Math.abs(x - 200) < 22 && y > 218 && y < 238) continue;
+    const toward = (200 - x) / 54; // -1 .. 1
+    const len = 2 + rnd() * 2;
+    const dx = toward * len * 0.55;
+    const dy = len * (1 - Math.abs(toward) * 0.35);
+    const seg = d`M${x} ${y}L${x + dx} ${y + dy}`;
+    if (rnd() < 0.55) dark += seg;
+    else lit += seg;
+  }
+  return { dark, lit };
+}
 
 // Both ears show under the short hair (they are drawn before the face).
 export function manEars(H, K) {
@@ -40,41 +76,65 @@ export function manBeardJaw(K) {
   return P(BEARD_JAW, beardTone(K), { cls: "s-jaw s-beard-jaw" });
 }
 
-// clip: the paint server address of the outline of the face
-export function manBeard(H, K, clip) {
+// clip: the paint server address of the outline of the face; defs and id: for its own clip
+export function manBeard(H, K, clip, defs, id) {
   const tone = beardTone(K);
   const g = S("g", { cls: "s-beard", "clip-path": clip });
-  // a soft edge on the skin: the cheek line once more, wider and faint
-  g.appendChild(L(BEARD_EDGE, tone, 6, { opacity: 0.14 }));
-  g.appendChild(L(BEARD_EDGE, tone, 3, { opacity: 0.3 }));
-  g.appendChild(S("path", { d: BEARD_OUT + BEARD_MOUTH, fill: tone, "fill-rule": "evenodd" }));
-  // depth along the jaw, light on the side that faces the light
-  g.appendChild(L("M151 222C159 243 178 256 200 257", K.hair, 6, { opacity: 0.3 }));
-  g.appendChild(L(mirror("M159 221C166 238 181 249 198 251"), K.hairLight, 3.2, { opacity: 0.3 }));
-  g.appendChild(L(mirror("M166 225C172 237 183 245 196 247"), K.hairLight, 2, { opacity: 0.2 }));
-  g.appendChild(L("M188 246.4C195 248.6 205 248.6 212 246.4", K.hairLight, 2, { opacity: 0.2 }));
-  // the moustache: its two halves and the edge over the lip
-  g.appendChild(L("M200 215.6L200 222", K.hair, 1.5, { opacity: 0.55 }));
-  g.appendChild(L("M181 226C186 223.6 193 223.6 200 225.2C207 223.6 214 223.6 219 226", K.hair, 1.6, { opacity: 0.5 }));
-  g.appendChild(L(mirror("M176 219C181 216.4 189 214.6 196.6 215.8"), K.hairLight, 1.8, { opacity: 0.24 }));
+  // stubble: the soft edge on the skin
+  g.appendChild(S("path", { d: STUBBLE_EDGE + "L264 183L264 264L136 264L136 183Z" + STUBBLE_MOUTH, fill: tone, "fill-rule": "evenodd", opacity: 0.22 }));
+  // the beard itself, with the skin's warmth showing faintly through
+  const shape = BEARD_OUT + BEARD_MOUTH;
+  g.appendChild(S("path", { d: shape, fill: tone, "fill-rule": "evenodd", opacity: 0.82 }));
+  defs.appendChild(S("clipPath", { id: id("bd") }, S("path", { d: shape, "clip-rule": "evenodd" })));
+  const tex = S("g", { "clip-path": `url(#${id("bd")})` });
+  const { dark, lit } = beardStrokes(K);
+  tex.appendChild(L(dark, K.hair, 0.9, { opacity: 0.2 }));
+  tex.appendChild(L(lit, K.hairLight, 0.9, { opacity: 0.22 }));
+  // depth under the jaw and light on the side that faces the light
+  tex.appendChild(L("M151 224C159 244 178 257 200 258", K.hair, 7, { opacity: 0.32 }));
+  tex.appendChild(L(mirror("M160 222C167 238 182 248 198 250"), K.hairLight, 4, { opacity: 0.22 }));
+  tex.appendChild(L("M189 248C195 250 205 250 211 248", K.hairLight, 2.2, { opacity: 0.24 }));
+  g.appendChild(tex);
+  // the moustache: two halves that part under the nose, a little darker than the beard
+  const MOUSTACHE = "M177.2 223.4C180.6 216 189.4 212.8 200 214.8C210.6 212.8 219.4 216 222.8 223.4C217 220.6 209 220 200 222C191 220 183 220.6 177.2 223.4Z";
+  g.appendChild(P(MOUSTACHE, tone, { opacity: 0.9 }));
+  g.appendChild(L("M200 215.6L200 221.2", mix(K.skin, tone, 0.45), 1.3, { opacity: 0.7 }));
+  // its hairs fan out from the middle; the lowest edge catches a little light
+  const fan = [];
+  for (let i = 0; i < 7; i++) {
+    const x = 182 + i * 2.6;
+    fan.push(d`M${x + 1.4} ${216.6 + i * 0.1}L${x - 0.8} ${221.6 - Math.abs(i - 3) * 0.3}`);
+  }
+  const fanL = fan.join("");
+  g.appendChild(L(fanL, K.hairLight, 0.9, { opacity: 0.3 }));
+  g.appendChild(L(mirror(fanL), K.hairLight, 0.9, { opacity: 0.24 }));
+  g.appendChild(L("M178.6 222.6C185 220.4 192 220 200 221.8C208 220 215 220.4 221.4 222.6", K.hair, 1.1, { opacity: 0.35 }));
   H.appendChild(g);
 }
 
-export function manHair(H, K, url) {
+export function manHair(H, K, url, defs, id) {
+  // the sides, cropped close: from the temple down in front of the ear into a sideburn that
+  // thins as it meets the beard; the skin shows a little through them
+  const sides = G("s-sides");
+  const SIDE = "M149.4 128C144.6 128.4 141.4 130 140.4 136C139.4 150 139.8 164 141.2 176C141.8 182 142.4 187 143 192L146.8 191C146.2 183 145.8 174 146 164C146.2 152 147.2 140 150.4 132Z";
+  defs.appendChild(linear(id("sd"), 0, 0, 0, 1, [[0, mix(K.hair, K.hairMid, 0.4)], [0.22, mix(K.hairMid, K.skinShade, 0.2), 0.8], [0.55, mix(K.hairMid, K.skinShade, 0.4), 0.55], [1, mix(K.hairMid, K.hairLight, 0.22), 0.8]]));
+  sides.appendChild(P(SIDE, url("sd"), { opacity: 0.92 }));
+  sides.appendChild(P(mirror(SIDE), url("sd"), { opacity: 0.92 }));
+  H.appendChild(sides);
+
   const cap = G("s-cap");
   cap.appendChild(P(MAN_HAIR, url("hr")));
-  // the short sides are darker; the top catches the light as it sweeps back
-  const SIDE = "M141.5 178C139 162 138.5 142 139.5 124C139.5 109 143 95 151 85C147 106 144.6 142 145.5 177Z";
-  cap.appendChild(P(SIDE, K.hair, { opacity: 0.5 }));
-  cap.appendChild(P(mirror(SIDE), K.hair, { opacity: 0.28 }));
-  cap.appendChild(P("M154 116C161 96 190 79 234 74C211 81 188 93 174 106C168 110 161 112 154 118Z", K.hairLight, { opacity: 0.18 }));
-  cap.appendChild(L("M161 108C171 93 194 82 228 77", K.hairLight, 3.4, { opacity: 0.44 }));
-  cap.appendChild(L("M180 105C192 93 211 86 240 86", K.hairLight, 2.8, { opacity: 0.36 }));
-  cap.appendChild(L("M202 104.6C215 96 232 92 250 97", K.hairLight, 2.4, { opacity: 0.3 }));
-  cap.appendChild(L("M225 105C236 100.6 246 102.6 254 110", K.hairLight, 2, { opacity: 0.24 }));
-  cap.appendChild(L("M152 126C152 108 166 90 192 77", K.hairLight, 2.4, { opacity: 0.26 }));
-  // the roots along the forehead
-  cap.appendChild(L("M146 140C147.4 126 151 113 159 108C172 102.6 186 104.2 200 104.6C214 105 228 102.6 241 108C249 113 252.6 126 254 140", K.hair, 2.4, { opacity: 0.5 }));
+  // the top catches the light as it sweeps up and back; a little darker over the ears
+  cap.appendChild(P("M144.6 136C139.6 116 140.6 95 151.6 80.6C147.6 100 147.4 118 148.6 135Z", K.hair, { opacity: 0.45 }));
+  cap.appendChild(P(mirror("M144.6 136C139.6 116 140.6 95 151.6 80.6C147.6 100 147.4 118 148.6 135Z"), K.hair, { opacity: 0.3 }));
+  cap.appendChild(P("M156 112C163 90 190 72 236 68C212 76 190 88 176 104C169 108 162 110 156 114Z", K.hairLight, { opacity: 0.18 }));
+  cap.appendChild(L("M163 106C173 88 196 75 230 71", K.hairLight, 3.4, { opacity: 0.46 }));
+  cap.appendChild(L("M182 104C194 90 213 81 242 81", K.hairLight, 2.8, { opacity: 0.38 }));
+  cap.appendChild(L("M204 106C217 94 234 89 251 94", K.hairLight, 2.4, { opacity: 0.32 }));
+  cap.appendChild(L("M226 106C237 100 246 101 253 108", K.hairLight, 2, { opacity: 0.26 }));
+  cap.appendChild(L("M153 124C153 104 166 84 194 70", K.hairLight, 2.4, { opacity: 0.26 }));
+  // the roots along the forehead: a soft, slightly uneven hairline
+  cap.appendChild(L("M149 134C149.6 125 152.6 116.4 159.6 111.6C171 106.4 186.6 108.4 200.6 108C214.6 107.4 229.6 106.6 240.6 111.6C247.6 116.4 250.8 125 251.4 134", K.hair, 2.2, { opacity: 0.45 }));
   H.appendChild(cap);
 }
 

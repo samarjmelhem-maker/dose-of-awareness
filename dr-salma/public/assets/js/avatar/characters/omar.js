@@ -19,7 +19,7 @@ export const OMAR = {
     hair: "#1E1512", hairMid: "#33231C", hairLight: "#5E4131",
     brow: "#281B15", lash: "#1A0F0B",
     iris: "#4E2D1A", irisLight: "#7E4E2C", pupil: "#140C0A", eyeWhite: "#FBF8F4",
-    lip: "#B4725F", lipDark: "#8C5145", lipLight: "#C98F7C",
+    lip: "#AE6E5C", lipDark: "#874E42", lipLight: "#C48C79",
     mouthInside: "#4E1B1F", teeth: "#FFFFFF", tongue: "#C76A70",
     coat: "#FFFFFF", coatShade: "#E4EBF4", coatLine: "#C3D0E3",
     // his shirt takes the place of her top (the cuff that shows at the sleeve follows it)

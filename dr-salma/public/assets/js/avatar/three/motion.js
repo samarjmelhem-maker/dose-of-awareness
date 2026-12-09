@@ -125,6 +125,15 @@ const GESTURES = {
     gaze: (t, k) => ({ x: 0.15 * k, y: -0.15 * k }),
     expr: { smile: 0.25, squint: 0.1 },
   },
+  // his hand goes up to the knot of his tie and straightens it, with a glance down
+  tie: {
+    dur: 2.7,
+    rise: 0.6,
+    R: (t) => ({ p: [-0.056, 1.352 + 0.007 * Math.sin(t * 4.6), 0.142], f: [0.45, 0.88, -0.18], n: [-0.15, 0.2, -1], e: [-0.75, -0.8, -0.1], shape: "pinch" }),
+    head: (t, k) => ({ pitch: 0.1 * k, yaw: -0.03 * k }),
+    gaze: (t, k) => ({ x: -0.05 * k, y: -0.65 * k }),
+    expr: { smile: 0.1 },
+  },
   // a small smile for the viewer
   smile: { dur: 2.8, rise: 0.6, head: (t, k) => ({ roll: 0.04 * k, pitch: 0.015 * k }), expr: { smile: 0.45, grin: 0.25, squint: 0.3, brow: 0.12 } },
   // she shifts her weight to the other foot (the shift stays; see "weight" below)

@@ -305,16 +305,23 @@ export function rumourChip(lang, statement) {
 /* -------------------------------------------- her colleague, Dr Omar -------------------------------------------- */
 
 // Said with an answer when the question is a vaccine subject outside mother and child (travel, Hajj and Umrah,
-// adult and student vaccines, the campaign's seasons, games and films). The page shows a button beside it.
+// adult and student vaccines, the campaign's seasons, games and films). Both lines are whole sentences that read
+// well with or without a button after them.
+//   line:  inside the app of both doctors, where the page may show a button to Dr Omar beside it
+//   alone: in Dr Salma's own app, where nothing about Dr Omar is shown: the subject is outside her field
 const HANDOVER = {
   omar: {
     ar: "هذا من اختصاص زميلي د. عمر، طبيب المطاعيم في جرعة وعي.",
-    en: "This is my colleague Dr Omar's field: he is the vaccine doctor of A Dose of Awareness."
+    en: "This is my colleague Dr Omar's field: he is the vaccine doctor of A Dose of Awareness.",
+    aloneAr: "هذا الموضوع خارج اختصاصي، فأنا أهتمّ بصحة المرأة والطفل. ويستطيع المركز الصحي أو الصيدلاني أن يكمل معك.",
+    aloneEn: "This subject is outside my field: I look after the health of women and children. The health centre or the pharmacist can help you with the rest."
   }
 };
 export function handover(to, lang) {
   const line = HANDOVER[to];
-  return line ? { to, line: line[pick(lang)] } : null;
+  if (!line) return null;
+  const l = pick(lang);
+  return { to, line: line[l], alone: l === "en" ? line.aloneEn : line.aloneAr };
 }
 
 /* ---------------------------------------------- next-step phrases ---------------------------------------------- */

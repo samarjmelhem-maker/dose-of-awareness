@@ -16,6 +16,9 @@
   var VIDS = DW.vaccines.map(function (v) { return v.id; });
   var PAGES = ["home"].concat(VIDS).concat(["doctors", "about-omar", "about-salma", "omar", "record", "year", "feedback", "checker", "myths", "games", "videos", "students", "impact", "today", "play", "teams", "workshop", "certificate", "about"]);
   var fixed = document.body.getAttribute("data-page") || "home";
+  /* The Dr Omar edition (edition.js): the site as it was before the second doctor joined. Pages of the merged app lead to his. */
+  var solo = !!(DW.edition && DW.edition() === "omar"), ALIAS = solo ? { doctors: "omar", "about-salma": "about-omar" } : {};
+  var carry = DW.edition && DW.edition.href ? DW.edition.href : function (u) { return u; };
   var embed = /[?&]embed=1/.test(location.search);
   var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
   /* The full view: every season open, for presenting the whole site. It is entered through the page dr-samar-melhem/ and lasts for the browser tab. */
@@ -27,8 +30,8 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function vac(id) { return DW.vaccines.filter(function (v) { return v.id === id; })[0]; }
   function homeId() { return isApp ? "today" : "home"; }
-  function route() { var h = (location.hash || "").replace("#", "").split("?")[0]; return PAGES.indexOf(h) >= 0 ? h : (fixed === "home" ? homeId() : fixed); }
-  function link(p, q) { q = typeof q === "string" ? q : ""; return embed ? 'index.html#' + p + q + '" target="_blank" rel="noopener' : "#" + p + q; }
+  function route() { var h = (location.hash || "").replace("#", "").split("?")[0], r = PAGES.indexOf(h) >= 0 ? h : (fixed === "home" ? homeId() : fixed); return ALIAS[r] || r; }
+  function link(p, q) { q = typeof q === "string" ? q : ""; return embed ? carry("index.html") + "#" + p + q + '" target="_blank" rel="noopener' : "#" + p + q; }
   function fmtDate(d) { try { return new Intl.DateTimeFormat(lang === "ar" ? "ar-JO-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e) { return d.toISOString().slice(0, 10); } }
   function parseDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
@@ -186,7 +189,12 @@
   };
   function icon(k) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + "</svg>"; }
   function sections() {
-    return [[homeId(), L("الرئيسية", "Home")], ["doctors", L("الطبيبان", "Doctors")], ["omar", L("اسأل د. عمر", "Ask Dr Omar"), "omar"], ["salma", L("اسأل د. سلمى", "Ask Dr Salma"), "salma"], ["year", L("مواسم الحملة", "The seasons")], ["videos", L("الأفلام", "Films")], ["myths", L("إشاعات وحقائق", "Rumours and facts")], ["play", L("العب وتعلّم", "Play and learn")],
+    if (solo) return [[homeId(), L("الرئيسية", "Home")], ["omar", L("اسأل د. عمر", "Ask Dr Omar")]].concat(sections2());
+    return [[homeId(), L("الرئيسية", "Home")], ["doctors", L("الطبيبان", "Doctors")], ["omar", L("اسأل د. عمر", "Ask Dr Omar"), "omar"], ["salma", L("اسأل د. سلمى", "Ask Dr Salma"), "salma"]].concat(sections2());
+  }
+  /* the sections after the doctors, the same in both editions */
+  function sections2() {
+    return [["year", L("مواسم الحملة", "The seasons")], ["videos", L("الأفلام", "Films")], ["myths", L("إشاعات وحقائق", "Rumours and facts")], ["play", L("العب وتعلّم", "Play and learn")],
       ["checker", L("أي مطعوم أسأل عنه؟", "Which vaccine?")], ["feedback", L("رأيك وخلاصتك", "Your feedback and summary")], ["teams", L("فرق الطلبة وخطة الأفلام", "Student teams and reels plan")],
       ["workshop", L("ورشة المهني الصحي على وسائل التواصل", "Health professional on social media workshop")], ["students", L("ملتقى الطلبة", "Student hub")], ["impact", L("أثر الحملة", "Campaign impact")], ["about", L("عن الحملة والمصادر", "About and sources")]].concat(isApp ? [["home", L("صفحة الحملة", "Campaign page")]] : [["today", L("جرعة اليوم", "Today's dose")]]);
   }
@@ -219,9 +227,10 @@
       '<details class="menu"><summary aria-label="' + L("القائمة", "Menu") + '">' + icon("menu") + '</summary><div class="sheet">' + s.map(function (i) { return navA(i, p); }).join("") + "</div></details></div></div>";
   }
   function tabsHTML(p) {
-    var t = [[homeId(), L("الرئيسية", "Home"), "home"], ["year", L("المواسم", "Seasons"), "year"], ["doctors", L("الطبيبان", "Doctors"), "doctors"], ["videos", L("الأفلام", "Films"), "films"], ["play", L("العب", "Play"), "play"]];
+    var mid = solo ? "omar" : "doctors";
+    var t = [[homeId(), L("الرئيسية", "Home"), "home"], ["year", L("المواسم", "Seasons"), "year"], solo ? ["omar", L("د. عمر", "Dr Omar"), "omar"] : ["doctors", L("الطبيبان", "Doctors"), "doctors"], ["videos", L("الأفلام", "Films"), "films"], ["play", L("العب", "Play"), "play"]];
     var on = function (id) { return id === p || (id === "play" && p === "games") || (id === "year" && (VIDS.indexOf(p) >= 0 || p === "checker")) || (id === "doctors" && DOCS.indexOf(p) >= 0); };
-    return t.map(function (i) { return '<a class="' + (i[0] === "doctors" ? "mid" : "") + '" href="' + link(i[0]) + '"' + (on(i[0]) ? ' aria-current="page"' : "") + ">" + icon(i[2]) + "<span>" + i[1] + "</span></a>"; }).join("");
+    return t.map(function (i) { return '<a class="' + (i[0] === mid ? "mid" : "") + '" href="' + link(i[0]) + '"' + (on(i[0]) ? ' aria-current="page"' : "") + ">" + icon(i[2]) + "<span>" + i[1] + "</span></a>"; }).join("");
   }
   function footerHTML() {
     var soc = C.social || {}, links = [["instagram", "Instagram"], ["facebook", "Facebook"], ["youtube", "YouTube"], ["tiktok", "TikTok"]].filter(function (s) { return soc[s[0]]; });
@@ -232,7 +241,7 @@
       L("آخر مراجعة علمية: ", "Last scientific review: ") + fmtDate(parseDate(C.reviewed) || today()) + "</span></div>" +
       '<div class="stack"><b>' + L("تابع وشارك", "Follow and share") + "</b>" +
       (links.length ? '<div class="row">' + links.map(function (s) { return '<a href="' + soc[s[0]] + '" target="_blank" rel="noopener">' + s[1] + "</a>"; }).join("") + "</div>" : "<span>" + L("قنوات الحملة تُعلن عند الانطلاق.", "Campaign channels will be announced at launch.") + "</span>") +
-      "<span>" + T(C.hashtag) + "</span>" + (DW.doctors ? '<span class="fdocs">' + L("الطبيبان الافتراضيان (ذكاء اصطناعي): ", "The two virtual doctors (AI): ") + '<a href="' + link("omar") + '"' + DW.doctors.open("omar") + ">" + DW.doctors.name("omar") + "</a>" + L(" و", " and ") + '<a href="' + DW.doctors.room("salma") + '"' + DW.doctors.open("salma") + ">" + DW.doctors.name("salma") + '</a>. <a href="' + link("doctors") + '">' + L("اختر طبيبك", "Choose your doctor") + "</a></span>" : "") + '<a href="' + link("feedback") + '">' + L("قل لنا رأيك وخذ خلاصتك", "Give your feedback and take your summary") + '</a><a href="' + link("impact") + '">' + L("أثر الحملة وطريقة قياسه", "Campaign impact and how it is measured") + "</a><span>" +
+      "<span>" + T(C.hashtag) + "</span>" + (DW.doctors && !solo ? '<span class="fdocs">' + L("الطبيبان الافتراضيان (ذكاء اصطناعي): ", "The two virtual doctors (AI): ") + '<a href="' + link("omar") + '"' + DW.doctors.open("omar") + ">" + DW.doctors.name("omar") + "</a>" + L(" و", " and ") + '<a href="' + DW.doctors.room("salma") + '"' + DW.doctors.open("salma") + ">" + DW.doctors.name("salma") + '</a>. <a href="' + link("doctors") + '">' + L("اختر طبيبك", "Choose your doctor") + "</a></span>" : "") + '<a href="' + link("feedback") + '">' + L("قل لنا رأيك وخذ خلاصتك", "Give your feedback and take your summary") + '</a><a href="' + link("impact") + '">' + L("أثر الحملة وطريقة قياسه", "Campaign impact and how it is measured") + "</a><span>" +
       L("لا يجمع الموقع بيانات شخصية عن الزوار ولا يستخدم ملفات تتبع.", "The site collects no personal data about visitors and uses no tracking cookies.") + "</span>" + (C.contactEmail ? "<span>" + esc(C.contactEmail) + "</span>" : "") + "</div></div>" +
       '<div class="wrap credits">' + ppl + '<div class="cr legal"><span>' + T(C.copyright) + '</span><a href="' + link("about") + '">' + L("عن الحملة والمصادر والخصوصية", "About, sources and privacy") + "</a></div></div>";
   }
@@ -538,7 +547,7 @@
   document.addEventListener("input", function (e) { var el = e.target.closest ? e.target.closest("[data-input]") : null; if (el && DW.acts[el.getAttribute("data-input")]) DW.acts[el.getAttribute("data-input")](el, e); });
   window.addEventListener("hashchange", function () { render(false); });
 
-  DW.app = { L: L, T: T, esc: esc, qs: qs, qsa: qsa, vac: vac, link: link, refs: refs, wmHTML: wmHTML, wmFix: wmFix, refNames: refNames, refText: refText, srcName: srcName, srcList: srcList, srcOf: srcOf, short: short, nameHTML: nameHTML, plainHTML: plainHTML, pict: pict, store: store, send: send, api: api, apiGet: apiGet, apiPost: apiPost, hasApi: hasApi, apiRoot: apiRoot, out: out, shuffle: shuffle, filmHTML: filmHTML, mythHTML: mythHTML, cardHTML: cardHTML, stamps: stamps, fmtDate: fmtDate, parseDate: parseDate, today: today, framed: framed, embed: embed, isApp: isApp, route: route, homeId: homeId, render: render, lang: function () { return lang; }, VIDS: VIDS, icon: icon, addMonths: addMonths, addDays: addDays, shareRow: shareRow,
+  DW.app = { solo: solo, L: L, T: T, esc: esc, qs: qs, qsa: qsa, vac: vac, link: link, refs: refs, wmHTML: wmHTML, wmFix: wmFix, refNames: refNames, refText: refText, srcName: srcName, srcList: srcList, srcOf: srcOf, short: short, nameHTML: nameHTML, plainHTML: plainHTML, pict: pict, store: store, send: send, api: api, apiGet: apiGet, apiPost: apiPost, hasApi: hasApi, apiRoot: apiRoot, out: out, shuffle: shuffle, filmHTML: filmHTML, mythHTML: mythHTML, cardHTML: cardHTML, stamps: stamps, fmtDate: fmtDate, parseDate: parseDate, today: today, framed: framed, embed: embed, isApp: isApp, route: route, homeId: homeId, render: render, lang: function () { return lang; }, VIDS: VIDS, icon: icon, addMonths: addMonths, addDays: addDays, shareRow: shareRow,
     QS: QS, seasonOf: seasonOf, seasonOpen: seasonOpen, isOpen: isOpen, openVids: openVids, currentSeason: currentSeason, nextSeason: nextSeason, clock: clock, daysTo: daysTo, fmtDay: fmtDay, fmtMonths: fmtMonths, lockNote: lockNote, lc: lc, launch: launch, pre: pre, previewOn: previewOn, full: full, review: review };
   DW.start = function () {
     var rb = qs('meta[name="robots"]'); if (rb && !previewOn) rb.setAttribute("content", "index, follow");

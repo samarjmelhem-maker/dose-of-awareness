@@ -57,6 +57,13 @@ DW.config = {
   // Reviewers see every campaign before it opens by adding ?review=THIS-CODE to the address. Change the code as you like.
   reviewCode: "jo2027",
 
+  // THE EDITION of this copy of the app.
+  //   "both"  the app with two virtual doctors: the page "Choose your doctor", Dr Omar and Dr Salma
+  //   "omar"  the campaign app with Dr Omar alone: nothing about Dr Salma or the choice of doctor is shown
+  // With "both", one device can still be put in the Dr Omar edition by opening the site once with ?edition=omar at the
+  // end of the address (and back with ?edition=both). With "omar", this setting wins and the address cannot change it.
+  edition: "both",
+
   // ONE APP, TWO DOCTORS. The page "Choose your doctor" (doctors.html) shows a card for each doctor, and each doctor
   // has a page of their own (about-omar.html, about-salma.html).
   //   room    the page where the conversation with the doctor takes place

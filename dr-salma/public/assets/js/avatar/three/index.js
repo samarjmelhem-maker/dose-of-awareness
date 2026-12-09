@@ -29,7 +29,7 @@ function canDraw3d() {
   }
 }
 
-export async function createThree(container, { look, quality = "auto", reducedMotion = false, lang = "ar", modelUrl, onFrame = null, onLost: tellLost = null, sliceMs = 8 } = {}) {
+export async function createThree(container, { look, character = "salma", quality = "auto", reducedMotion = false, lang = "ar", modelUrl, onFrame = null, onLost: tellLost = null, sliceMs = 8 } = {}) {
   void modelUrl; // the built-in character is always used
   if (!container || !canDraw3d()) throw new Error("3D drawing is not available");
   const colours = mergeLook(look);
@@ -67,7 +67,7 @@ export async function createThree(container, { look, quality = "auto", reducedMo
   // stage does not pay for detail nobody can see.
   const stagePx = Math.max(container.clientWidth || 0, container.clientHeight || 0) * Math.min(window.devicePixelRatio || 1, maxRatio);
   const faceSize = q === "low" ? 512 : stagePx > 1100 ? 1024 : 768;
-  const ch = await buildCharacter(colours, { quality: q, faceSize, lang, alive: () => alive, rest });
+  const ch = await buildCharacter(colours, { quality: q, faceSize, lang, alive: () => alive, rest, character });
   scene.add(ch.root);
   const motion = createMotion(ch, { reducedMotion });
   container.appendChild(el);

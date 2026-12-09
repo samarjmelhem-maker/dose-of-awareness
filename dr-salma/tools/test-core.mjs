@@ -131,7 +131,7 @@ const liveOn = { on: true, reviewCode: "code", voice: "voice-id", chat: "chat-id
 const made = [];
 
 // One conversation over the stand-ins. sandbox: the frame's helper is present. live: the live library is present.
-async function make({ config = {}, env = {}, sandbox = false, live = false, kb = fakeKb, health = fakeHealth, doubles = true } = {}) {
+async function make({ config = {}, env = {}, sandbox = false, live = false, kb = fakeKb, health = fakeHealth, videos = null, doubles = true } = {}) {
   MOCK.sandbox.reset();
   MOCK.sandbox.offer = { sample: true, tts: true, dictation: true };
   MOCK.sandbox.stream = true;
@@ -141,7 +141,7 @@ async function make({ config = {}, env = {}, sandbox = false, live = false, kb =
   const tabStore = memoryStore();
   const cfg = { ...baseConfig, ...config, live: { ...baseConfig.live, ...(live ? liveOn : {}), ...(config.live || {}) } };
   const e = { store, tabStore, online: true, inFrame: false, speech: null, clips: {}, ...(doubles ? { server: null } : {}), ...(doubles ? { safety: fakeSafety, retrieval: fakeRetrieval } : {}), ...(sandbox ? MOCK.sandbox.env : { ...Object.fromEntries(Object.keys(MOCK.sandbox.env).map((k) => [k, null])) }), ...(live ? { voiceLib: MOCK.live.lib, microphone: true } : {}), ...env };
-  const convo = createConversation({ kb, health, config: cfg, env: e });
+  const convo = createConversation({ kb, health, videos, config: cfg, env: e });
   const events = [];
   for (const name of ["turn", "partial", "heard", "emergency", "clarify", "consent", "suggest", "notice"]) convo.on(name, (p) => events.push([name, p]));
   const avatar = fakeAvatar();
@@ -1703,6 +1703,265 @@ if (kb) {
     }
     ok(answers >= 70 && bridges >= 4, `answers ${answers}, bridges ${bridges}`);
     console.log(`      (${said.length} scripted turns: ${answers} answers, ${bridges} bridges)`);
+  });
+
+  /* --------------------- rumour corrections, related films, hand-over and who she is (CARE round) --------------------- */
+
+  const { buildRumours } = await import("./build-health.mjs");
+  const rumourFixture = await import("./fixtures/rumours-fixture.js");
+  const videosFile = new URL("../../data/videos.js", core);
+  const films = existsSync(videosFile) ? (await import(videosFile)).videos : null;
+  const fxHealth = rumourFixture.withRumours(health || { groups: [], topics: [], sources: {} }, buildRumours);
+  const fxIndex = retrievalModule.createIndex(kb, fxHealth);
+  const fxReady = { ...retrievalModule, createIndex: () => fxIndex, createIndexSteps: () => ({ index: fxIndex, done: () => true, step: () => true, finish: () => fxIndex }) };
+  const withFixture = (extra = {}) => real({ health: fxHealth, videos: films, ...extra, env: { retrieval: fxReady, server: null, ...(extra.env || {}) } });
+  const itemOf = (id) => fxHealth.rumours.find((r) => r.id === id);
+  const CORR = {
+    en: { rumour: "A common rumour says:", again: "So, to be clear:", fact: "This is a fact:", partly: "Only part of it is true." },
+    ar: { rumour: "شائعة متداولة تقول:", again: "والخلاصة:", fact: "هذه حقيقة:", partly: "وفيه جزء صحيح فقط." }
+  };
+  const careTimes = []; // every typed question below: [ms, question]
+  async function timed(t, q, opts) {
+    const s = performance.now();
+    const turn = await say(t, q, opts);
+    if (!opts || (!opts.rumourId && !opts.cardId && !opts.topicId)) careTimes.push([performance.now() - s, q]);
+    return turn;
+  }
+
+  // The campaign's order: the fact; the rumour, labelled; why; the fact again in a few words; one step; the sources.
+  function correctionShape(turn, id, lang) {
+    const item = itemOf(id);
+    const c = CORR[lang];
+    ok(turn.kind === "answer" && turn.rumour, `${id}: a correction turn (got ${turn.kind}, rumour ${turn.rumour && turn.rumour.id})`);
+    eq(turn.rumour.id, id, "the rumour found");
+    const lines = turn.text.split("\n");
+    eq(lines[0], item.fact[lang], `${id}: the fact comes first`);
+    ok(lines[1].startsWith(c.rumour) && lines[1].includes(item.statement[lang]), `${id}: then the rumour, labelled as a rumour: ${lines[1]}`);
+    eq(lines[2], item.why[lang], `${id}: then why it is wrong`);
+    ok(lines[3].startsWith(c.again) && item.fact[lang].startsWith(lines[3].slice(c.again.length).trim()), `${id}: then the fact again in a few words: ${lines[3]}`);
+    eq(lines.length, 4, `${id}: nothing else in the text`);
+    ok(turn.nextStep && turn.nextStep.endsWith(item.step[lang]), `${id}: one step: ${turn.nextStep}`);
+    eq(turn.sources, item.src, `${id}: its sources`);
+    ok(turn.sources.every((s) => fxHealth.sources[s]), `${id}: the sources resolve`);
+    ok(turn.pending === true, `${id}: a set awaiting review is marked so`);
+    eq([turn.rumour.statement, turn.rumour.fact, turn.rumour.why, turn.rumour.step, turn.rumour.verdict, turn.rumour.group], [item.statement[lang], item.fact[lang], item.why[lang], item.step[lang], item.verdict, item.group], `${id}: the rumour's texts in the turn's language`);
+    ok(!FILES_WORDS.test(turn.text), `${id}: no mention of files`);
+  }
+
+  test("rumours: twelve typed rumours, both languages, colloquial openings, answered with the fact first, then the rumour labelled", async () => {
+    ok(fxHealth.rumours.length === 18, "the fixture gives 18 items");
+    const cases = [
+      ["is it true that teething causes a high fever in babies?", "rm-children-01"],
+      ["I heard that a baby should sleep on the tummy so it does not choke", "rm-children-02"],
+      ["my mother in law says a newborn needs to drink water in hot weather", "rm-children-03"],
+      ["Is it true that a pregnant woman must eat for two?", "rm-pregnancy-01"],
+      ["people say heartburn in pregnancy means the baby will have a lot of hair", "rm-pregnancy-02"],
+      ["I heard antibiotics cure the common cold", "rm-medicines-01"],
+      ["هل صحيح أن التسنين يسبب حرارة عالية عند الرضع؟", "rm-children-01"],
+      ["سمعت أن الكحل في عيني المولود يكبّرهما ويقوّيهما", "rm-children-04"],
+      ["بقولوا إنو شكل البطن بيكشف إذا الجنين ولد أو بنت", "rm-pregnancy-03"],
+      ["قالولي إنو حبوب الحديد تضر الجنين ولا يجوز أن تأخذها الحامل", "rm-pregnancy-04"],
+      ["سمعت إنو الأعشاب آمنة دائمًا في الحمل لأنها طبيعية", "rm-medicines-03"],
+      ["هل صحيح أنه يمكن استعمال الدواء المتبقي من مرض قديم لمرض جديد؟", "rm-medicines-04"]
+    ];
+    for (const [q, id] of cases) {
+      const t = await withFixture();
+      const lang = langOf(q);
+      t.convo.setLang(lang);
+      const turn = await timed(t, q);
+      correctionShape(turn, id, lang);
+      // the rumour sentence never travels alone: no button repeats it as a statement
+      ok(turn.followUps.every((f) => !f.rumourId || f.label.startsWith(lang === "en" ? "Rumour or fact?" : "شائعة أم حقيقة؟")), "a rumour button is put as a question");
+      ok(!turn.handover, "no hand-over for her own subjects");
+    }
+  });
+
+  test("rumours: statements that are true or partly true are confirmed plainly or split into what holds and what does not", async () => {
+    const cases = [
+      ["Is it true that babies can start solid food at around six months?", "rm-children-05", "fact"],
+      ["سمعت أن بعض الأدوية تنتقل إلى حليب الأم", "rm-medicines-05", "fact"],
+      ["is it true that honey is good for a baby's cough?", "rm-children-06", "partly"],
+      ["بقولوا إنو القهوة ممنوعة تمامًا في الحمل", "rm-pregnancy-06", "partly"]
+    ];
+    for (const [q, id, verdict] of cases) {
+      const t = await withFixture();
+      const lang = langOf(q);
+      t.convo.setLang(lang);
+      const turn = await timed(t, q);
+      const item = itemOf(id);
+      const c = CORR[lang];
+      ok(turn.rumour && turn.rumour.id === id && turn.rumour.verdict === verdict, `${q}: ${turn.rumour && turn.rumour.id}`);
+      const lines = turn.text.split("\n");
+      if (verdict === "fact") {
+        eq(lines, [`${c.fact} ${lang === "en" ? "“" : "«"}${item.statement[lang]}${lang === "en" ? "”" : "»"}`, item.fact[lang], item.why[lang]], "a fact is confirmed plainly");
+        ok(!turn.text.includes(c.rumour), "a fact is never called a rumour");
+      } else {
+        eq(lines[0], item.fact[lang], "what is true comes first");
+        ok(lines[1].includes(item.statement[lang]) && lines[1].endsWith(c.partly), "then the claim, with what does not hold");
+        eq(lines[2], item.why[lang]);
+        ok(lines[3].startsWith(c.again));
+      }
+      ok(turn.nextStep.endsWith(item.step[lang]) && knownSources(turn) === false && turn.sources.every((s) => fxHealth.sources[s]));
+    }
+  });
+
+  test("rumours: the older vaccine statements answer with the reviewed answer first; ask(x, { rumourId }) gives one correction", async () => {
+    const t = await withFixture();
+    for (const [q, id, card, lang] of [["is it true that vaccination causes autism?", "mf12", "A13", "en"], ["سمعت أن مطعوم الورم الحليمي يسبب العقم", "mf10", "A02", "ar"]]) {
+      t.convo.setLang(lang);
+      const turn = await timed(t, q);
+      ok(turn.rumour && turn.rumour.id === id && turn.cardIds[0] === card, `${q}: ${turn.rumour && turn.rumour.id}`);
+      ok(turn.text.startsWith(cardOf(card)[lang]), "the reviewed answer, word for word, comes first");
+      ok(turn.text.indexOf(CORR[lang].rumour) > cardOf(card)[lang].length, "the rumour is labelled after it");
+      ok(knownSources(turn));
+    }
+    t.convo.setLang("en");
+    const tapped = await say(t, "", { via: "chip", rumourId: "rm-pregnancy-04" });
+    correctionShape(tapped, "rm-pregnancy-04", "en");
+    ok(salma(t.convo).length && t.convo.state.turns.filter((x) => x.role === "user").pop().text.startsWith("Rumour or fact?"), "the question shown is put as a question");
+    t.convo.setLang("ar");
+    const labelled = await say(t, "شائعة أم حقيقة؟", { via: "chip", rumourId: "rm-children-02" });
+    correctionShape(labelled, "rm-children-02", "ar");
+    const older = await say(t, "", { via: "chip", rumourId: "mf01" });
+    ok(older.text.startsWith(cardOf("R01").ar) && older.rumour.id === "mf01", "an older statement by its id");
+    eq(await t.convo.ask("", { rumourId: "rm-none-99" }), null, "an unknown rumour with no words asks nothing");
+  });
+
+  test("rumours: a reviewed vaccine answer still wins at equal confidence; a danger sign inside a rumour question comes first", async () => {
+    const t = await withFixture();
+    for (const lang of ["en", "ar"]) {
+      t.convo.setLang(lang);
+      for (const c of kb.cards) {
+        const turn = await say(t, c.chip[lang]);
+        ok(turn.cardIds[0] === c.id && !turn.rumour, `${c.id} ${lang}: the question button's own words find its reviewed answer (got ${turn.cardIds[0]}, rumour ${turn.rumour && turn.rumour.id})`);
+      }
+    }
+    for (const q of ["is it true that teething causes a high fever? my 2 month old baby has a fever of 38.5", "I heard antibiotics cure colds, my baby is turning blue and cannot breathe", "سمعت إنو التسنين بيعمل حرارة، وبنتي عمرها شهر وحرارتها 39", "قالولي إنو الأعشاب آمنة في الحمل، أنا حامل وعندي نزيف شديد"]) {
+      const d = await withFixture();
+      d.convo.setLang(langOf(q));
+      const turn = await timed(d, q);
+      ok(turn.kind === "emergency" || turn.kind === "urgent", `${q}: ${turn.kind}`);
+      ok(!turn.rumour && !turn.handover && turn.followUps.length === 0, "nothing else on an emergency turn");
+      ok(d.of("emergency").length === 1 && salma(d.convo).length === 1 && salma(d.convo)[0].id === turn.id, "the notice is the only answer");
+    }
+  });
+
+  test("follow-ups: one related reviewed film when there is one, related rumours under a topic, nothing invented", async () => {
+    ok(films && films.items.length >= 1, "the list of films is on disk");
+    const t = await withFixture();
+    const flu = await timed(t, "can the flu shot give me the flu?");
+    const film = flu.followUps.filter((f) => f.videoId);
+    eq(film.length, 1, "one film");
+    const v = films.items.find((x) => x.id === film[0].videoId);
+    ok(v && v.reviewed && (v.cards.some((id) => flu.cardIds.includes(id)) || v.topics.some((id) => (flu.topicIds || []).includes(id) || flu.followUps.some((f) => f.topicId === id))), "the film is related to the answer");
+    eq(film[0].label, persona.CHIPS.video.en);
+    ok(flu.followUps.length <= 4 && flu.followUps[0].label === persona.CHIPS.more.en, "at most four buttons, more detail first");
+    t.convo.setLang("ar");
+    const fluAr = await timed(t, "هل مطعوم الإنفلونزا بالحقن بيعطي إنفلونزا؟");
+    ok(fluAr.followUps.some((f) => f.videoId && f.label === persona.CHIPS.video.ar), "the Arabic label, in the neutral form");
+    // no film for an answer that has none
+    t.convo.setLang("en");
+    const none = await timed(t, "what helps with period pain?");
+    ok(!none.followUps.some((f) => f.videoId), "no film where none is related: " + JSON.stringify(none.followUps));
+    // films may arrive later
+    const late = await withFixture({ videos: null });
+    const before = await timed(late, "can the flu shot give me the flu?");
+    ok(!before.followUps.some((f) => f.videoId), "no film before the list has loaded");
+    late.convo.setVideos(films);
+    const after = await timed(late, "does the flu jab give you flu?");
+    ok(after.followUps.some((f) => f.videoId === "v-film-flu"), "the film once the list has loaded: " + JSON.stringify(after.followUps));
+    late.convo.setVideos({ items: films.items.map((x) => ({ ...x, reviewed: false })) });
+    const hidden = await timed(late, "can the flu shot give me the flu?");
+    ok(!hidden.followUps.some((f) => f.videoId), "a film that is not reviewed is never offered");
+    // related rumours under a topic answer
+    const topic = await withFixture();
+    const sleep = await timed(topic, "how do I lower the risk of sudden infant death?");
+    ok(sleep.topicIds.includes("child-safe-sleep"), "the safe-sleep topic: " + sleep.topicIds);
+    const chip = sleep.followUps.find((f) => f.rumourId);
+    ok(chip && chip.rumourId === "rm-children-02" && chip.label.startsWith("Rumour or fact?"), "its related rumour, put as a question: " + JSON.stringify(sleep.followUps));
+    const opened = await say(topic, chip.label, { via: "chip", rumourId: chip.rumourId });
+    correctionShape(opened, "rm-children-02", "en");
+    // with zero rumour sets nothing of the kind appears
+    const plainSleep = await talk();
+    ok(!(await timed(plainSleep, "how do I lower the risk of sudden infant death?")).followUps.some((f) => f.rumourId));
+  });
+
+  test("hand-over: a vaccine subject of Dr Omar's gets her answer and one line about him, in both languages; never on an emergency", async () => {
+    const yes = ["which vaccines do I need before Umrah?", "do I need a vaccine before travelling abroad?", "which vaccines do university students need?", "شو المطاعيم المطلوبة للعمرة؟", "ما المطاعيم المطلوبة لطلاب الجامعة؟", "هل يحتاج زوجي مطعوم الإنفلونزا؟", "what about the yellow fever vaccine?"];
+    const no = ["is the flu vaccine safe in pregnancy?", "which vaccines does my baby need at 2 months?", "can I go to Hajj while pregnant?", "هل مطعوم الإنفلونزا آمن للحامل؟", "عمره سنتين وما أخذ مطعوم الحصبة", "هل يمكن السفر أثناء الحمل؟", "Can I travel with my newborn?"];
+    for (const q of yes) {
+      const t = await withFixture();
+      const lang = langOf(q);
+      t.convo.setLang(lang);
+      const turn = await timed(t, q);
+      const h = persona.handover("omar", lang);
+      ok(turn.handover && turn.handover.to === "omar" && turn.handover.line === h.line && turn.handover.alone === h.alone, `${q}: ${JSON.stringify(turn.handover)}`);
+      ok(turn.text && (turn.kind === "answer" || turn.kind === "bridge") && turn.sources.length > 0, "her own answer is still given");
+      ok(/[.!؟.]$/.test(h.line) && /[.!؟.]$/.test(h.alone), "each line is a whole sentence, with or without a button");
+      ok(!/عمر|Omar/.test(h.alone), "the line for her own app does not name him");
+    }
+    for (const q of no) {
+      const t = await withFixture();
+      t.convo.setLang(langOf(q));
+      const turn = await timed(t, q);
+      ok(!turn.handover, `${q}: no hand-over (${JSON.stringify(turn.handover)})`);
+    }
+    for (const q of ["my wife collapsed during Umrah and is not breathing", "أنا مسافرة للعمرة وابني عمره شهرين وحرارته 39"]) {
+      const t = await withFixture();
+      t.convo.setLang(langOf(q));
+      const turn = await timed(t, q);
+      ok((turn.kind === "emergency" || turn.kind === "urgent") && !turn.handover, `${q}: ${turn.kind}, ${JSON.stringify(turn.handover)}`);
+    }
+    // the app's own buttons never hand over
+    const b = await withFixture();
+    ok(!(await say(b, "", { via: "chip", cardId: kb.cards[0].id })).handover);
+  });
+
+  test("who she is: women's and children's health, caring for children first; 'my child' leans the starters to child care", async () => {
+    for (const lang of ["en", "ar"]) {
+      const t = await withFixture();
+      t.convo.setLang(lang);
+      const g = t.convo.greet();
+      ok(g.text.includes(persona.CARE_LINE[lang]), "the greeting says what she cares for: " + g.text);
+      const who = await say(t, lang === "en" ? "who are you?" : "مين انتِ؟");
+      ok(lang === "en" ? /women and children/.test(who.text) && /look after their little ones/.test(who.text) : /صحة المرأة والطفل/.test(who.text) && /رعاية|العناية بالصغار/.test(who.text), "who are you: " + who.text);
+      const can = await say(t, lang === "en" ? "what can you do?" : "شو بتقدري تعملي؟");
+      ok(lang === "en" ? /^I can explain everyday care for children/.test(can.text) : /^أشرح رعاية الأطفال/.test(can.text), "what she can do starts with children: " + can.text);
+      ok(persona.ROLE[lang].length > 0 && (lang === "en" ? /children/.test(persona.ROLE.en) : /الطفل/.test(persona.ROLE.ar)));
+      t.convo.setAbout("child");
+      const starters = t.convo.suggestions();
+      const children = fxHealth.topics.filter((x) => x.group === "children").map((x) => x.id);
+      ok(children.length === 0 || (starters[0].topicId && children.includes(starters[0].topicId)), "a child-care topic comes first: " + JSON.stringify(starters[0]));
+      ok(starters.filter((s) => s.topicId && children.includes(s.topicId)).length >= Math.min(2, children.length), "child-care topics lead the starters");
+      const suggest = t.of("suggest").pop();
+      eq(JSON.stringify(suggest), JSON.stringify(starters), "setAbout sends the new starters");
+      t.convo.setAbout("");
+      ok(!t.convo.suggestions()[0].topicId || !children.includes(t.convo.suggestions()[0].topicId) || children.length === 0, "the lean goes with the choice");
+    }
+  });
+
+  test("zero rumour sets: the older statements still correct, a claim of a missing set gets no correction, and nothing breaks", async () => {
+    const t = await talk();
+    const older = await timed(t, "is it true that vaccination causes autism?");
+    ok(older.rumour && older.rumour.id === "mf12", "the older statement is still found");
+    const missing = await timed(t, "is it true that teething causes a high fever in babies?");
+    ok(!missing.rumour && missing.text && !FILES_WORDS.test(missing.text), "no correction without its set: " + missing.kind);
+    eq(await t.convo.ask("", { rumourId: "rm-children-01" }), null, "an id from a missing set with no words asks nothing");
+    // without any health library at all
+    const bare = await real({ health: null });
+    const turn = await timed(bare, "I heard that the HPV vaccine causes infertility");
+    ok(turn.rumour && turn.rumour.id === "mf10" && turn.cardIds[0] === "A02", "the older statements need only the vaccine answers");
+    // and the shipped data, whatever it holds, has the shape the app reads
+    ok(Array.isArray(health.rumours), "health.rumours is a list");
+    for (const r of health.rumours) ok(r.id && r.group && ["rumour", "fact", "partly"].includes(r.verdict) && r.statement.en && r.statement.ar && r.fact.en && r.fact.ar && r.src.every((s) => health.sources[s]) && typeof r.pending === "boolean", "shipped rumour " + r.id);
+  });
+
+  test("speed: every typed question of the CARE checks is answered within 150 ms", async () => {
+    ok(careTimes.length >= 30, "timed " + careTimes.length);
+    const slow = careTimes.reduce((a, b) => (b[0] > a[0] ? b : a), [0, ""]);
+    const mean = careTimes.reduce((n, x) => n + x[0], 0) / careTimes.length;
+    console.log(`      (${careTimes.length} typed questions with rumours and films: mean ${mean.toFixed(1)} ms, slowest ${slow[0].toFixed(1)} ms: ${slow[1]})`);
+    ok(slow[0] <= 150, "a typed question took " + slow[0].toFixed(1) + " ms");
   });
 
   test("speed on the device: a tapped question within 100 ms, a typed one within 150 ms; the index is built in short slices", async () => {

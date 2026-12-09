@@ -8,6 +8,7 @@ import { keyed } from "../math.js";
 import { smooth, gauss, rgba, mixHex, clamp } from "./util.js";
 import { loftSpine } from "./loft.js";
 import { softMat, canvasTexture } from "./shading.js";
+import { WOMAN } from "./build.js";
 
 // ---------------------------------------------------------------- torso shape
 const CZ = -0.012;
@@ -237,7 +238,7 @@ function buildStethoscope(look) {
 }
 
 // ---------------------------------------------------------------- painted coat front
-function paintTorso(look) {
+function paintTorso(look, shape = WOMAN) {
   const c = document.createElement("canvas");
   c.width = 768;
   c.height = 1024;
@@ -272,7 +273,7 @@ function paintTorso(look) {
   blob(-0.085, 1.1, 0.03, 0.16, look.coatShade, 0.5);
   blob(0.09, 1.08, 0.03, 0.17, look.coatShade, 0.5);
   blob(0, 1.0, 0.16, 0.05, look.coatShade, 0.35);
-  // the opening: teal top
+  // the opening: her teal top, or his shirt and tie
   const open = () => {
     x.beginPath();
     x.moveTo(-V_TOP[0] - 0.03, 1.5);
@@ -282,6 +283,8 @@ function paintTorso(look) {
     x.lineTo(V_TOP[0] + 0.03, 1.5);
     x.closePath();
   };
+  if (shape.chest === "tie") paintShirt(x, k, look, blob, open);
+  else {
   x.save();
   open();
   x.clip();
@@ -357,6 +360,7 @@ function paintTorso(look) {
   x.stroke();
   x.restore();
   x.restore();
+  }
   // a soft shadow under each lapel, so the lapels read on the white coat
   for (const s of [-1, 1]) {
     x.save();
@@ -402,8 +406,138 @@ function paintTorso(look) {
   return c;
 }
 
+// ---------------------------------------------------------------- his shirt and tie
+// The shirt and the tie as painted in the opening of the coat (the knot and the collar band are
+// raised geometry, see buildShirtAndTie).
+const TIE_TOP = 1.452;
+function paintShirt(x, k, look, blob, open) {
+  x.save();
+  open();
+  x.clip();
+  const sg = x.createLinearGradient(0, 1.5, 0, 1.19);
+  sg.addColorStop(0, look.shirtLight);
+  sg.addColorStop(0.35, look.shirt);
+  sg.addColorStop(1, look.shirtShade);
+  x.fillStyle = sg;
+  x.fillRect(-0.2, 1.1, 0.4, 0.4);
+  // shade from the lapels on the shirt
+  for (const s of [-1, 1]) {
+    x.save();
+    x.strokeStyle = rgba(mixHex(look.shirtShade, "#2b4a78", 0.45), 0.4);
+    x.lineWidth = 0.024;
+    x.shadowColor = rgba(mixHex(look.shirtShade, "#2b4a78", 0.5), 0.6);
+    x.shadowBlur = 0.012 * k;
+    x.beginPath();
+    x.moveTo(s * V_TOP[0], V_TOP[1]);
+    x.lineTo(V_POINT[0], V_POINT[1]);
+    x.stroke();
+    x.restore();
+  }
+  // the collar leaves, closed at the knot, with the shade they cast
+  for (const s of [-1, 1]) {
+    const leaf = (dy) => {
+      x.beginPath();
+      x.moveTo(s * 0.062, 1.5 + dy);
+      x.lineTo(s * 0.05, 1.47 + dy);
+      x.quadraticCurveTo(s * 0.044, 1.436 + dy, s * 0.032, 1.404 + dy);
+      x.lineTo(s * 0.004, TIE_TOP - 0.006 + dy);
+      x.lineTo(s * 0.012, 1.5 + dy);
+      x.closePath();
+    };
+    x.save();
+    x.shadowColor = rgba(mixHex(look.shirtShade, "#2b4a78", 0.5), 0.75);
+    x.shadowBlur = 0.01 * k;
+    x.shadowOffsetY = -0.004 * k;
+    leaf(0);
+    const lg = x.createLinearGradient(s * 0.05, 1.49, s * 0.02, 1.41);
+    lg.addColorStop(0, s < 0 ? look.shirtLight : mixHex(look.shirtLight, look.shirt, 0.5));
+    lg.addColorStop(1, s < 0 ? mixHex(look.shirtLight, look.shirt, 0.4) : look.shirt);
+    x.fillStyle = lg;
+    x.fill();
+    x.restore();
+    x.save();
+    leaf(0);
+    x.strokeStyle = rgba(mixHex(look.shirtShade, look.coatLine, 0.4), 0.9);
+    x.lineWidth = 0.0022;
+    x.lineJoin = "round";
+    x.stroke();
+    x.restore();
+  }
+  // the tie: a blade that widens downward to a point, under the knot
+  const blade = () => {
+    x.beginPath();
+    x.moveTo(-0.0085, TIE_TOP - 0.02);
+    x.lineTo(0.0085, TIE_TOP - 0.02);
+    x.lineTo(0.025, 1.215);
+    x.lineTo(0, 1.19);
+    x.lineTo(-0.025, 1.215);
+    x.closePath();
+  };
+  x.save();
+  x.shadowColor = rgba("#0b1530", 0.55);
+  x.shadowBlur = 0.01 * k;
+  x.shadowOffsetX = 0.003 * k;
+  blade();
+  const tg = x.createLinearGradient(-0.025, 0, 0.025, 0);
+  tg.addColorStop(0, look.tieLight);
+  tg.addColorStop(0.42, look.tie);
+  tg.addColorStop(1, look.tieShade);
+  x.fillStyle = tg;
+  x.fill();
+  x.restore();
+  x.save();
+  blade();
+  x.clip();
+  // a soft fold down the middle and a faint sheen on the silk
+  x.strokeStyle = rgba(look.tieShade, 0.6);
+  x.lineWidth = 0.003;
+  x.beginPath();
+  x.moveTo(0.001, TIE_TOP - 0.03);
+  x.lineTo(0.003, 1.2);
+  x.stroke();
+  blob(-0.009, 1.36, 0.008, 0.07, look.tieLight, 0.45);
+  blob(0, TIE_TOP - 0.024, 0.02, 0.01, "#0b1530", 0.5);
+  x.restore();
+  // the shade under the chin on the collar
+  blob(0, 1.5, 0.05, 0.018, mixHex(look.shirtShade, "#2b4a78", 0.4), 0.3);
+  x.restore();
+}
+
+// The raised parts of his shirt and tie: the collar band round the neck and the knot.
+function buildShirtAndTie(look, shape) {
+  const group = new THREE.Group();
+  const shirtMat = softMat({ color: look.shirt, shade: "#7fa3cc", rim: "#ffffff", rimAmt: 0.25, band: 0.46, soft: 0.36, fill: 0.5, edge: 0.35 });
+  const pts = [];
+  const N = 14;
+  const r = 0.046 * shape.neck;
+  for (let i = 0; i <= N; i++) {
+    const al = (-158 + (316 * i) / N) * (Math.PI / 180);
+    const f = Math.abs(al) / (158 * (Math.PI / 180));
+    const x = (r + 0.004 * f) * Math.sin(al);
+    const z = -0.018 - r * 1.02 * Math.cos(al);
+    const y = 1.493 - 0.026 * f * f;
+    pts.push({ p: [x, y, z], w: 0.0125 + 0.002 * f, h: 0.0028, out: [Math.sin(al), 0.45, -Math.cos(al)] });
+  }
+  group.add(new THREE.Mesh(loftSpine(pts, { rings: 40, seg: 8, capStart: 0.02, capEnd: 0.02, power: 0.7 }), shirtMat));
+  // the knot: a soft, slightly tapered block
+  const knotGeo = new THREE.SphereGeometry(1, 18, 14);
+  const p = knotGeo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const vy = p.getY(i);
+    const taper = 0.62 + 0.38 * smooth(-1, 0.8, vy);
+    const vx = p.getX(i);
+    p.setXYZ(i, Math.sign(vx) * Math.pow(Math.abs(vx), 0.7) * 0.0128 * taper, Math.sign(vy) * Math.pow(Math.abs(vy), 0.8) * 0.012, p.getZ(i) * 0.0055);
+  }
+  knotGeo.computeVertexNormals();
+  const knot = new THREE.Mesh(knotGeo, softMat({ color: look.tie, shade: "#3c4f7a", spec: 0.25, gloss: 26, rim: look.tieLight, rimAmt: 0.3, band: 0.44, soft: 0.3 }));
+  knot.position.set(0, TIE_TOP - 0.008, torsoFront(0, TIE_TOP - 0.008) + 0.004);
+  knot.rotation.x = -0.25;
+  group.add(knot);
+  return group;
+}
+
 // ---------------------------------------------------------------- badge
-function paintBadge(look, lang) {
+function paintBadge(look, lang, name = "د. سلمى") {
   const c = document.createElement("canvas");
   c.width = 320;
   c.height = 208;
@@ -429,7 +563,7 @@ function paintBadge(look, lang) {
     x.textBaseline = "middle";
     x.direction = "rtl";
     x.font = `700 70px ${family}`;
-    x.fillText("د. سلمى", c.width / 2, 66);
+    x.fillText(name, c.width / 2, 66);
     pill(c.width / 2 - 66, 118, 132, 64);
     x.direction = "ltr";
     x.fillStyle = look.badge;
@@ -461,12 +595,12 @@ function loadBadgeFont(badge, texture, alive) {
 }
 
 // ---------------------------------------------------------------- assembly
-export async function buildBody(look, { lang = "ar", alive = () => true, rest = null } = {}) {
+export async function buildBody(look, { lang = "ar", alive = () => true, rest = null, shape = WOMAN } = {}) {
   const turn = async () => {
     if (rest) await rest();
   };
   const group = new THREE.Group();
-  const torsoTex = canvasTexture(paintTorso(look));
+  const torsoTex = canvasTexture(paintTorso(look, shape));
   await turn();
   const coatOpts = { color: look.coat, shade: "#c6d0e4", rim: "#ffffff", rimAmt: 0.25, band: 0.46, soft: 0.36, fill: 0.5, edge: 0.35 };
   const torsoGeo = buildTorsoGeometry();
@@ -491,7 +625,7 @@ export async function buildBody(look, { lang = "ar", alive = () => true, rest = 
   group.add(steth);
   await turn();
   // badge on the breast pocket
-  const badge = paintBadge(look, lang);
+  const badge = paintBadge(look, lang, shape.badge ? shape.badge.name : undefined);
   const badgeTex = canvasTexture(badge.canvas);
   const bx = -0.087;
   const by = 1.236;
@@ -510,5 +644,15 @@ export async function buildBody(look, { lang = "ar", alive = () => true, rest = 
   card.add(clip);
   group.add(card);
   loadBadgeFont(badge, badgeTex, alive);
-  return { group, torso, steth, stethPiece: steth.userData.piece, card };
+  let tie = null;
+  if (shape.chest === "tie") {
+    tie = buildShirtAndTie(look, shape);
+    group.add(tie);
+  }
+  // broader shoulders and chest: the whole coat is a little wider; the badge keeps its shape
+  if (shape.wide !== 1) {
+    group.scale.x = shape.wide;
+    card.scale.x = 1 / shape.wide;
+  }
+  return { group, torso, steth, stethPiece: steth.userData.piece, card, tie };
 }

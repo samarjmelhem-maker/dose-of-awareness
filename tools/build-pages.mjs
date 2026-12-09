@@ -14,13 +14,18 @@ const ctx = { window: {} }; ctx.window.DW = {}; ctx.DW = ctx.window.DW; vm.creat
 for (const f of ["config.js", "data-vaccines.js", "data-myths.js", "data-campaign.js"]) vm.runInContext(read("assets/js/" + f), ctx);
 const DW = ctx.DW, C = DW.config;
 
-const SCRIPTS = ["config", "data-vaccines", "data-myths", "data-campaign", "data-omar", "qrcode", "site", "site-more", "app-doctors", "app-plus", "pwa", "app-live", "app-omar", "app-year", "app-team", "app-cert"];
+// config and edition run in the head of every page, before anything is drawn (edition.js decides which edition this is).
+const HEAD = ["config", "edition"];
+const SCRIPTS = ["data-vaccines", "data-myths", "data-campaign", "data-omar", "qrcode", "site", "site-more", "app-doctors", "app-plus", "pwa", "app-live", "app-omar", "app-year", "app-team", "app-cert"];
 const name = C.campaign.ar, count = DW.vaccines.length;
 const words = ["", "مطعوم واحد", "مطعومان", "ثلاثة مطاعيم", "أربعة مطاعيم", "خمسة مطاعيم", "ستة مطاعيم", "سبعة مطاعيم", "ثمانية مطاعيم", "تسعة مطاعيم", "عشرة مطاعيم"];
 const lead = `${words[count] || count + " مطعوماً"} على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك طبيبان افتراضيان بالذكاء الاصطناعي: د. عمر عن المطاعيم، ود. سلمى عن صحة المرأة والطفل.`;
+// The Dr Omar edition (config.js, edition): the same pages with Dr Omar alone. Its own description where the page names both doctors.
+const leadOmar = `${words[count] || count + " مطعوماً"} على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك د. عمر.`;
+const nameOmar = "جرعة وعي · د. عمر";
 const first = t => (t.match(/^[^.]*\./) || [t])[0];
 const PAGES = [
-  ["index", "home", "", lead],
+  ["index", "home", "", lead, leadOmar],
   ...DW.vaccines.map(v => [v.id, v.id, v.vac.ar, first(v.intro.ar)]),
   ["doctors", "doctors", "اختر طبيبك", "تطبيق واحد وطبيبان افتراضيان يعملان بالذكاء الاصطناعي: د. عمر للمطاعيم للجميع، ود. سلمى لصحة المرأة والطفل."],
   ["about-omar", "about-omar", "من هو د. عمر؟", "د. عمر شخصية افتراضية يشغّلها الذكاء الاصطناعي. يجيب عن أسئلة المطاعيم لكل الأعمار من محتوى الحملة الذي يراجعه المختصون، ويذكر مصدر كل معلومة."],
@@ -47,41 +52,45 @@ const today = new Date(), launch = new Date(C.launch + "T00:00:00");
 const hidden = C.preview === true || (C.preview === "auto" && today < launch);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const person = (C.people || []).find(p => p.orcid) || {};
-const shell = (page, title, desc) => `<!DOCTYPE html>
+// In the Dr Omar edition, doctors.html and about-salma.html lead to these pages (edition.js); this is the link for a browser without scripts.
+const FORWARD = { doctors: ["omar.html", "اسأل د. عمر", "Ask Dr Omar"], "about-salma": ["about-omar.html", "من هو د. عمر؟", "About Dr Omar"] };
+const omarAttr = v => v ? ` data-omar="${esc(v)}"` : "";
+const shell = (page, title, desc, descOmar) => `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title ? title + " - " + name : name)}</title>
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(desc)}"${omarAttr(descOmar)}>
 <meta name="author" content="${esc("Dr. " + (person.name ? person.name.en.replace(/^Dr\s+/, "") : ""))}">
 <meta name="copyright" content="${esc(C.copyright.en)}">
 ${hidden ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<meta name="theme-color" content="#0B67B2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title ? title + " - " + name : name)}">
-<meta property="og:description" content="${esc(desc)}">
+<meta property="og:description" content="${esc(desc)}"${omarAttr(descOmar)}>
 <meta property="og:image" content="assets/img/share.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/img/icons/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="${esc(name)}">
+<meta name="apple-mobile-web-app-title" content="${esc(name)}" data-omar="${esc(nameOmar)}">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+${HEAD.map(s => `<script src="assets/js/${s}.js"></script>`).join("\n")}
 </head>
 <body data-page="${page}">
 <a class="skip" href="#app">تخطَّ إلى المحتوى</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header id="top"></header>
-<main id="app" tabindex="-1"><noscript><p style="padding:24px">يحتاج هذا الموقع إلى تفعيل جافاسكربت في المتصفح. This site needs JavaScript enabled in the browser.</p></noscript></main>
+<main id="app" tabindex="-1"><noscript><p style="padding:24px">يحتاج هذا الموقع إلى تفعيل جافاسكربت في المتصفح. This site needs JavaScript enabled in the browser.</p>${FORWARD[page] ? `<p style="padding:0 24px"><a href="${FORWARD[page][0]}">${FORWARD[page][1]}</a> · <a href="${FORWARD[page][0]}?lang=en" lang="en" dir="ltr">${FORWARD[page][2]}</a></p>` : ""}</noscript></main>
 <footer id="foot" class="foot"></footer>
 ${SCRIPTS.map(s => `<script src="assets/js/${s}.js"></script>`).join("\n")}
 </body>
 </html>
 `;
-for (const [file, page, title, desc] of PAGES) fs.writeFileSync(path.join(root, file + ".html"), shell(page, title, desc));
+for (const [file, page, title, desc, descOmar] of PAGES) fs.writeFileSync(path.join(root, file + ".html"), shell(page, title, desc, descOmar));
 
 // The full view: one address that opens every season, for presenting the whole site. Search engines are always asked not to list it.
 const who = person.name ? person.name.en.replace(/^Dr\s+/, "Dr ") : "the campaign lead";
@@ -129,23 +138,41 @@ fs.writeFileSync(path.join(fullDir, "open.js"), `/* A Dose of Awareness: opens t
 `);
 
 // manifest
+// Each edition installs as an app of its own, and its address says which edition it is, so that two apps installed on one
+// phone never take each other's edition (the choice is remembered on the device, see assets/js/edition.js).
 const mf = JSON.parse(read("manifest.webmanifest"));
 mf.description = lead;
+mf.start_url = "./index.html?app=1&edition=both";
 // One app, two doctors: a shortcut for each. Dr Salma's page lives in its own folder (config.js, doctors.salma.room).
 const salmaRoom = ((C.doctors || {}).salma || {}).room || "dr-salma/public/index.html";
 mf.shortcuts = [
-  { name: "اسأل د. عمر", url: "./index.html?app=1#omar" },
+  { name: "اسأل د. عمر", url: "./index.html?app=1&edition=both#omar" },
   { name: "اسأل د. سلمى", url: "./" + salmaRoom + "?app=1" },
-  { name: "أي مطعوم أسأل عنه؟", url: "./index.html?app=1#checker" },
-  { name: "العب وتعلّم", url: "./index.html?app=1#play" }
+  { name: "أي مطعوم أسأل عنه؟", url: "./index.html?app=1&edition=both#checker" },
+  { name: "العب وتعلّم", url: "./index.html?app=1&edition=both#play" }
 ];
 fs.writeFileSync(path.join(root, "manifest.webmanifest"), JSON.stringify(mf, null, 2) + "\n");
+
+// The Dr Omar edition's manifest: its own name and address, the same icons and colours.
+const mo = {
+  name: nameOmar, short_name: nameOmar, description: leadOmar, lang: "ar", dir: "rtl",
+  id: "./index.html?edition=omar", start_url: "./index.html?app=1&edition=omar", scope: "./",
+  display: mf.display, orientation: mf.orientation, background_color: mf.background_color, theme_color: mf.theme_color,
+  categories: mf.categories, icons: mf.icons,
+  shortcuts: [
+    { name: "اسأل د. عمر", url: "./index.html?app=1&edition=omar#omar" },
+    { name: "أي مطعوم أسأل عنه؟", url: "./index.html?app=1&edition=omar#checker" },
+    { name: "العب وتعلّم", url: "./index.html?app=1&edition=omar#play" }
+  ],
+  translations: { en: { name: "Dose of Awareness: Dr Omar", short_name: "Dose of Awareness: Dr Omar", description: `${(["", "One vaccine", "Two vaccines", "Three vaccines", "Four vaccines", "Five vaccines", "Six vaccines", "Seven vaccines", "Eight vaccines", "Nine vaccines", "Ten vaccines"][count] || count + " vaccines")} through the year, two in each season. Trusted information from the Ministry of Health and WHO, explained by healthcare students, and Dr Omar answers your questions.` } }
+};
+fs.writeFileSync(path.join(root, "manifest-omar.webmanifest"), JSON.stringify(mo, null, 2) + "\n");
 
 // offline list: every page, style, script, font and picture the app needs without a connection. Films and recorded voice stay online.
 // Nothing under dr-salma/ is listed or saved here: Dr Salma's page keeps its own offline copy.
 const core = [
-  ...PAGES.map(p => p[0] + ".html"), "manifest.webmanifest", "assets/css/site.css",
-  ...SCRIPTS.map(s => `assets/js/${s}.js`),
+  ...PAGES.map(p => p[0] + ".html"), "manifest.webmanifest", "manifest-omar.webmanifest", "assets/css/site.css",
+  ...HEAD.concat(SCRIPTS).map(s => `assets/js/${s}.js`),
   ...fs.readdirSync(path.join(root, "assets/fonts")).filter(f => f.endsWith(".woff2")).sort().map(f => "assets/fonts/" + f),
   "assets/img/seal.svg", "assets/img/seal-light.svg", "assets/img/icons/icon-192.png", "assets/img/icons/icon.svg",
   ...["assets/img/dr-omar.png", "assets/img/dr-salma.webp", "assets/img/dr-salma@2x.webp"].filter(f => fs.existsSync(path.join(root, f))),

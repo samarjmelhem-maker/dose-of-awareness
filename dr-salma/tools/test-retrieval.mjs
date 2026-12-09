@@ -4,7 +4,9 @@
 // everyday paraphrases (including Levantine wording and misspellings) must find the right
 // answer; the known text pitfalls must hold; questions outside the knowledge must not be
 // answered with confidence; a health topic is found by its own words but never placed
-// ahead of a vaccine answer that fits equally well.
+// ahead of a vaccine answer that fits equally well; a rumour typed with or without an everyday
+// opening ("is it true that", «سمعت أن», «بقولوا إنو») finds its correction, again never ahead of
+// a vaccine answer that fits equally well; a vaccine subject of Dr Omar's is told apart.
 //
 // What it costs: nothing.
 //
@@ -305,6 +307,75 @@ check("the ideas named in a sentence", concepts(index, "is the flu vaccine safe 
 check("the subject leaves out generic and weak words", JSON.stringify(subjectTerms(index, "which vaccines does my baby need?", "en")) === "[]" && subjectTerms(index, "ابني عمره شهرين، هل مطعوم الروتا آمن؟", "ar").join() === "zzrota");
 const near = closest(index, "flu vaccine", { lang: "en" });
 check("two close answers are told apart from one clear answer", !!near && idOf(near.first) !== idOf(near.second) && closest(index, "Can the flu shot give me the flu?", { lang: "en" }) === null && closest(index, "how do I renew my passport?", { lang: "en" }) === null);
+
+// ---- 9. Rumour-or-fact items, the hearsay openings and the subjects of Dr Omar ----------------------
+{
+  const { rumours, hearsay, outsideScope } = await import("../public/assets/js/core/retrieval.js");
+  const { buildRumours } = await import("./build-health.mjs");
+  const { withRumours, sets } = await import("./fixtures/rumours-fixture.js");
+  const healthFile = join(ROOT, "public", "assets", "data", "health.js");
+  const shippedHealth = existsSync(healthFile) ? (await import(pathToFileURL(healthFile).href)).health : { groups: [], topics: [], sources: {}, rumours: [] };
+  const fx = withRumours(shippedHealth, buildRumours);
+  const rx = createIndex(kb, fx);
+  const older = (kb.mythfact || []).length;
+  const all = rumours(kb, fx);
+  check("every rumour-or-fact item in one list, the newer sets first", all.length === fx.rumours.length + older && all[0].id === fx.rumours[0].id && all.slice(fx.rumours.length).every((r) => r.fromCard && r.group === "vaccines"), `${all.length}`);
+  check("zero sets: the older statements alone", rumours(kb, { ...fx, rumours: [] }).length === older && rumours(kb, null).length === older && rumours(null, null).length === 0);
+  check("an older statement's fact is its reviewed answer, word for word", all.filter((r) => r.fromCard).every((r) => { const c = kb.cards.find((x) => x.id === r.cardId); return r.fact.en === c.en && r.fact.ar === c.ar && r.src.length > 0; }));
+  const rumourOf = (r) => (r && r.type === "rumour" ? r.rumour.id : null);
+  const OPEN = { en: ["", "is it true that ", "I heard that ", "they say ", "my neighbour said "], ar: ["", "هل صحيح أن ", "سمعت أن ", "بقولوا إنو ", "قالولي إنو "] };
+  const plainClaim = (text) => String(text).replace(/[.؟?]+$/, "");
+  for (const item of fx.rumours) {
+    for (const lang of ["en", "ar"]) {
+      for (const opener of OPEN[lang]) {
+        const q = opener + (opener && lang === "en" ? plainClaim(item.statement.en).replace(/^./, (c) => c.toLowerCase()) : plainClaim(item.statement[lang]));
+        const b = best(rx, q, { lang, rumours: true });
+        check(`the claim finds its correction: ${q}`, rumourOf(b) === item.id && b.confident, `got ${rumourOf(b) || idOf(b)}${b ? (b.confident ? "" : " (not sure)") : ""}`);
+      }
+    }
+  }
+  for (const r of all.filter((x) => x.fromCard)) {
+    for (const lang of ["en", "ar"]) {
+      const q = (lang === "en" ? "is it true that " : "هل صحيح أن ") + plainClaim(r.statement[lang]);
+      const b = best(rx, q, { lang, rumours: true });
+      check(`an older statement is found, or its reviewed answer: ${q}`, rumourOf(b) === r.id || idOf(b) === r.cardId, rumourOf(b) || idOf(b));
+    }
+  }
+  for (const [q, lang] of [["is it true that the flu shot is safe", "en"], ["I heard that babies cry", "en"], ["people say iron is good", "en"], ["هل صحيح أن الحامل تتعب", "ar"], ["سمعت أن المطعوم مفيد", "ar"], ["بقولوا إنو الرضاعة منيحة", "ar"], ["قالولي إنو لازم نروح عالمركز", "ar"]]) check(`hearsay is heard: ${q}`, hearsay(q, lang));
+  for (const [q, lang] of [["is the flu vaccine safe in pregnancy?", "en"], ["which vaccines at 2 months?", "en"], ["هل مطعوم الإنفلونزا آمن للحامل؟", "ar"], ["ابني عمره شهرين", "ar"]]) check(`a plain question is not hearsay: ${q}`, !hearsay(q, lang));
+  for (const lang of ["en", "ar"]) {
+    for (const card of kb.cards) {
+      const b = best(rx, card.chip[lang], { lang, rumours: true });
+      check(`button ${card.id} (${lang}) still finds its reviewed answer beside the rumours`, idOf(b) === card.id, `got ${rumourOf(b) || idOf(b)}`);
+    }
+  }
+  // a reviewed vaccine answer keeps its place against a rumour that fits it just as well
+  const twin = { id: "rm-vaccines-99", group: "vaccines", verdict: "rumour", statement: { en: kb.cards[0].chip.en, ar: kb.cards[0].chip.ar }, fact: { en: "Stand-in fact.", ar: "حقيقة تجريبية." }, why: { en: "Stand-in reason.", ar: "سبب تجريبي." }, step: { en: "Stand-in step.", ar: "خطوة تجريبية." }, topicId: "", cardId: "", src: ["H-TEST-RUMOUR-CHILD"], pending: true };
+  const tx = createIndex(kb, { ...fx, rumours: [twin, ...fx.rumours] });
+  for (const lang of ["en", "ar"]) {
+    const q = plainClaim(kb.cards[0].chip[lang]) + (lang === "en" ? " please" : " لو سمحتِ");
+    const list = search(tx, q, { lang, rumours: true, limit: 6 });
+    const c = list.findIndex((r) => r.card && r.card.id === kb.cards[0].id);
+    const r = list.findIndex((x) => rumourOf(x) === twin.id);
+    check(`at equal fit the reviewed vaccine answer comes first (${lang})`, c >= 0 && (r < 0 || c < r), `card ${c}, rumour ${r}`);
+  }
+  // callers that did not ask for rumours never get them (the server's answer path is one of them)
+  check("rumours stay out unless asked for", ["is it true that teething causes a high fever", "سمعت أن المضاد الحيوي يشفي من الرشح", "vaccination causes autism"].every((q) => search(rx, q, { limit: 10 }).every((r) => r.type !== "rumour") && (best(rx, q) || {}).type !== "rumour"));
+  const box = search(rx, "teething", { lang: "en", type: "rumour", limit: 5 });
+  check("a search box finds rumours by one word", box.length >= 1 && box.every((r) => r.type === "rumour") && rumourOf(box[0]) === "rm-children-01", box.map(rumourOf).join(","));
+  check("a search box in Arabic", rumourOf(search(rx, "الكحل", { lang: "ar", type: "rumour" })[0]) === "rm-children-04");
+  check("the fixture sets pass the rumour check", sets.length === 3 && sets.every((s) => s.items.length >= 6));
+  // an index with no health library at all still holds the older statements
+  const bare = createIndex(kb);
+  check("with no health library the older statements are searchable", rumourOf(best(bare, "is it true that vaccination causes autism?", { lang: "en", rumours: true })) === "mf12" || idOf(best(bare, "is it true that vaccination causes autism?", { lang: "en", rumours: true })) === "A13");
+
+  const yes = [["which vaccines do I need before Umrah?", "en", "hajj"], ["do I need a vaccine before travelling abroad?", "en", "travel"], ["which vaccines do adults need?", "en", "adults"], ["what vaccines do university students need?", "en", "adults"], ["what is the campaign vaccine of the season?", "en", "campaign"], ["can I talk to Dr Omar?", "en", "omar"], ["what about the yellow fever vaccine?", "en", "travel"],
+    ["شو المطاعيم المطلوبة للعمرة؟", "ar", "hajj"], ["بدي أسافر برا البلد، شو المطاعيم اللي بحتاجها للسفر؟", "ar", "travel"], ["هل يحتاج زوجي مطعوم الإنفلونزا؟", "ar", "adults"], ["ما المطاعيم المطلوبة لطلاب الجامعة؟", "ar", "adults"], ["بدي أحكي مع الدكتور عمر", "ar", "omar"], ["مطعوم الحمى الصفراء", "ar", "travel"], ["مطعوم الحج للحامل", "ar", "hajj"]];
+  const no = [["is the flu vaccine safe in pregnancy?", "en"], ["which vaccines does my baby need at 2 months?", "en"], ["can I take paracetamol while breastfeeding?", "en"], ["my baby has a fever after his vaccine", "en"], ["can I go to Hajj while pregnant?", "en"], ["is it safe to fly while pregnant?", "en"], ["Can I travel with my newborn?", "en"],
+    ["شو عمره ابني لما ياخذ مطعوم الحصبة؟", "ar"], ["هل مطعوم الإنفلونزا آمن للحامل؟", "ar"], ["عمره سنتين وما أخذ مطعوم الحصبة", "ar"], ["ألم الدورة الشهرية", "ar"], ["هل يمكن السفر أثناء الحمل؟", "ar"], ["كم عمره ابني لما ياخذ أول مطعوم؟", "ar"], ["", "en"]];
+  for (const [q, lang, want] of yes) check(`Dr Omar's subject: ${q}`, outsideScope(q, lang) === want, String(outsideScope(q, lang)));
+  for (const [q, lang] of no) check(`Dr Salma's own subject: ${q}`, outsideScope(q, lang) === null, String(outsideScope(q, lang)));
+}
 
 console.log(`Search: ${passed} checks passed, ${failures.length} failed.`);
 if (failures.length) {

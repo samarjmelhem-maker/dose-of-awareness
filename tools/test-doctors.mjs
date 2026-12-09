@@ -6,10 +6,16 @@
 //   more, measured), the buttons open the right doctor, the last doctor is remembered and marked, Dr Omar points the right
 //   questions to Dr Salma and keeps vaccine questions, a danger sign still gets the emergency answer first, the settings
 //   for social links work, and the offline copy never keeps anything of Dr Salma's page.
+//   Then the same walk in Dr Omar's edition, reached once by ?edition=omar and once by a copy of the site whose config.js says
+//   edition: "omar" (made in a temporary folder and removed at the end): nothing names Dr Salma or the choice of doctor, her
+//   pages lead to his, the edition's own manifest is linked, and a danger sign still gets the emergency answer first.
+//   Last, Dr Omar's danger signs in both languages: a sign told as happening now always gets the emergency answer, and
+//   ordinary questions do not.
 // What it costs: nothing. It needs Node and Playwright with Chromium on the computer that runs it.
 // Use:  node tools/test-doctors.mjs                 all checks
 //       node tools/test-doctors.mjs --shots folder  also saves pictures of the three new pages into that folder
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
 import { createRequire } from "node:module";
@@ -83,8 +89,8 @@ const server = await serve(root);
 const browser = await chromium.launch();
 const base = server.url;
 
-async function open(ctx, address, label) {
-  const page = await ctx.newPage(), errors = [], missing = [];
+async function open(ctx, address, label, at) {
+  const base = at || server.url, page = await ctx.newPage(), errors = [], missing = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
   const own = u => u.startsWith(base) && !OPTIONAL.some(re => re.test(new URL(u).pathname));
@@ -96,6 +102,19 @@ async function open(ctx, address, label) {
   await page.waitForTimeout(250);
   page.report = () => { ok(!errors.length, label + ": no script errors", errors.join(" | ")); ok(!missing.length, label + ": no missing files", missing.join(" | ")); };
   return page;
+}
+/* A typed question to Dr Omar, answered on the device. Returns the first reply after it and whether a hand-over line followed. */
+async function ask(page, q) {
+  const before = await page.locator("#o-log > *").count();
+  await page.fill("#o-q", q); await page.press("#o-q", "Enter");
+  /* the notice before the live service: the check answers "from this device", so nothing is sent anywhere */
+  const notice = page.locator("#o-consent:not([hidden]) [data-act='o-decline']");
+  await page.waitForTimeout(60);
+  if (await notice.count()) await notice.click();
+  await page.waitForFunction(n => document.querySelectorAll("#o-log > *").length >= n + 2 && !document.querySelector("#o-log .obub.busy"), before, { timeout: 8000 });
+  await page.waitForTimeout(140);
+  return page.evaluate(() => { const kids = Array.from(document.querySelectorAll("#o-log > *")); let i = kids.length - 1; while (i >= 0 && !kids[i].classList.contains("me")) i--; const after = kids.slice(i + 1);
+    return { q: kids[i] ? kids[i].textContent : "", first: after[0] ? after[0].className : "", text: after[0] ? after[0].textContent : "", hand: after.some(k => k.classList.contains("ohand")), handAt: after.findIndex(k => k.classList.contains("ohand")), btn: (after.map(k => k.querySelector && k.matches(".ohand") ? k.querySelector("a.btn") : null).filter(Boolean)[0] || { getAttribute: () => "" }).getAttribute("href") }; });
 }
 async function basics(page, label, lang) {
   page.report();
@@ -283,18 +302,7 @@ try {
   for (const lang of LANGS) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await open(ctx, "omar.html?lang=" + lang, "Dr Omar's page " + lang);
-    const askHim = async q => {
-      const before = await page.locator("#o-log > *").count();
-      await page.fill("#o-q", q); await page.press("#o-q", "Enter");
-      /* the notice before the live service: the check answers "from this device", so nothing is sent anywhere */
-      const notice = page.locator("#o-consent:not([hidden]) [data-act='o-decline']");
-      await page.waitForTimeout(60);
-      if (await notice.count()) await notice.click();
-      await page.waitForFunction(n => document.querySelectorAll("#o-log > *").length >= n + 2 && !document.querySelector("#o-log .obub.busy"), before, { timeout: 8000 });
-      await page.waitForTimeout(140);
-      return page.evaluate(() => { const kids = Array.from(document.querySelectorAll("#o-log > *")); let i = kids.length - 1; while (i >= 0 && !kids[i].classList.contains("me")) i--; const after = kids.slice(i + 1);
-        return { q: kids[i] ? kids[i].textContent : "", first: after[0] ? after[0].className : "", text: after[0] ? after[0].textContent : "", hand: after.some(k => k.classList.contains("ohand")), handAt: after.findIndex(k => k.classList.contains("ohand")), btn: (after.map(k => k.querySelector && k.matches(".ohand") ? k.querySelector("a.btn") : null).filter(Boolean)[0] || { getAttribute: () => "" }).getAttribute("href") }; });
-    };
+    const askHim = q => ask(page, q);
     let n = 0;
     for (const q of HERS[lang]) { const r = await askHim(q); const good = r.hand && r.handAt === 1 && /obub him/.test(r.first) && String(r.btn).startsWith(SALMA + "?lang=" + lang); if (good) n++; else console.log("    no hand-over: " + q + "  " + JSON.stringify(r).slice(0, 160)); }
     ok(n === HERS[lang].length && n >= 6, "Dr Omar's page " + lang + ": his answer is followed by the line and the button to Dr Salma for " + n + " of " + HERS[lang].length + " questions in her field");
@@ -325,8 +333,9 @@ try {
   ok(/د\. عمر/.test(mf.description) && /د\. سلمى/.test(mf.description), "manifest: the description mentions both doctors");
   ok(mf.shortcuts.some(s => /#omar$/.test(s.url)) && mf.shortcuts.some(s => s.url.includes(SALMA)), "manifest: a shortcut for each doctor", mf.shortcuts.map(s => s.url).join(" "));
   ok(mf.shortcuts.every(s => fs.existsSync(path.join(root, s.url.replace(/^\.\//, "").split(/[?#]/)[0]))), "manifest: every shortcut leads to a file that exists");
+  ok(mf.start_url === "./index.html?app=1&edition=both" && mf.shortcuts.filter(s => s.url.startsWith("./index.html")).every(s => /edition=both/.test(s.url)), "manifest: the merged app starts in its own edition, so that it stays apart from Dr Omar's app on one phone", mf.start_url);
   const core = JSON.parse(/const CORE = (\[.*?\]);/.exec(sw)[1]);
-  ok(["doctors.html", "about-omar.html", "about-salma.html", "assets/js/app-doctors.js", "assets/img/dr-omar.png", "assets/img/dr-salma.webp"].every(f => core.includes(f)), "offline list: the new pages, their script and the portraits are included");
+  ok(["doctors.html", "about-omar.html", "about-salma.html", "assets/js/app-doctors.js", "assets/img/dr-omar.png", "assets/img/dr-salma.webp", "assets/js/edition.js", "manifest-omar.webmanifest"].every(f => core.includes(f)), "offline list: the new pages, their script and the portraits are included");
   ok(core.every(f => fs.existsSync(path.join(root, f))), "offline list: every file exists");
   ok(!core.some(f => f.includes("dr-salma/")) && /pathname\.includes\("\/dr-salma\/"\)/.test(sw), "offline list: nothing under dr-salma/ is listed, and requests under it are left alone");
   {
@@ -343,6 +352,154 @@ try {
       ok(await page.locator(".docs-grid .doc").count() === 2, "offline copy: the choice of doctor opens without a connection");
       await ctx.setOffline(false);
     }
+    await page.close(); await ctx.close();
+  }
+
+  /* ---------- 7. Dr Omar's edition: by the address (?edition=omar) and by a copy whose settings say "omar" ---------- */
+  console.log("Dr Omar's edition");
+  /* everything that would name Dr Salma, the choice of doctor or her folder: text, labels, links, pictures and the head */
+  const leaks = () => {
+    const bad = /د\.\s?سلمى|Dr\.?\s?Salma|اختر طبيبك|Choose your doctor|الطبيبان|طبيبان|two doctors|two virtual doctors|بدّل الطبيب|Switch doctor|One app, two doctors|تطبيق واحد، طبيبان/i;
+    const way = /dr-salma|doctors\.html|about-salma|#doctors(?![a-z-])/;
+    const out = [], m = bad.exec(document.body.textContent); if (m) out.push("text: " + m[0]);
+    document.querySelectorAll("[href], [src], [srcset]").forEach(e => { const h = [e.getAttribute("href"), e.getAttribute("src"), e.getAttribute("srcset")].filter(Boolean).join(" "); if (way.test(h)) out.push("link: " + h.slice(0, 60)); });
+    document.querySelectorAll("[aria-label], [alt], [title]").forEach(e => { const t = [e.getAttribute("aria-label"), e.getAttribute("alt"), e.getAttribute("title")].filter(Boolean).join(" "); if (bad.test(t)) out.push("label: " + t.slice(0, 60)); });
+    const head = [document.title].concat(Array.from(document.querySelectorAll("meta[content]")).map(x => x.getAttribute("content"))).join(" | ");
+    if (bad.test(head)) out.push("head: " + bad.exec(head)[0]);
+    return out;
+  };
+  const copyDir = fs.mkdtempSync(path.join(os.tmpdir(), "dose-omar-"));
+  const SKIP = new Set([".git", "dr-salma", "docs", "apps", "node_modules", "dist"]);
+  fs.cpSync(root, copyDir, { recursive: true, filter: src => !SKIP.has(path.relative(root, src).split(path.sep)[0]) });
+  const cfgCopy = path.join(copyDir, "assets/js/config.js"), cfgText = fs.readFileSync(cfgCopy, "utf8");
+  ok(/^\s*edition: "both",/m.test(cfgText), 'copy: config.js holds the line edition: "both",');
+  fs.writeFileSync(cfgCopy, cfgText.replace(/^(\s*)edition: "both",/m, '$1edition: "omar",'));
+  const copyServer = await serve(copyDir);
+  const WAYS = [["by address", server.url, "&edition=omar"], ["by settings", copyServer.url, ""]];
+  try {
+    for (const [how, at, ed] of WAYS) {
+      const tag0 = "omar edition " + how;
+      for (const lang of LANGS) {
+        for (const [w, extra, tag] of [[390, "", "phone"], [1280, "", "wide"], [390, "&app=1", "app view"], [390, "&embed=1", "embedded"]]) {
+          const ctx = await browser.newContext({ viewport: { width: w, height: 844 }, deviceScaleFactor: w < 500 ? 2 : 1 });
+          for (const pg of ["index", "omar", "about-omar", "doctors", "about-salma", "flu"]) {
+            const label = tag0 + ": " + pg + ".html " + lang + " " + tag;
+            const page = await open(ctx, pg + ".html?lang=" + lang + extra + ed, label, at);
+            if (pg === "doctors" || pg === "about-salma") {
+              const want = pg === "doctors" ? "/omar.html" : "/about-omar.html";
+              ok(new URL(page.url()).pathname.endsWith(want) && /[?&]lang=/.test(page.url()) && (!extra || page.url().includes(extra.slice(1))), label + ": leads at once to " + want.slice(1) + ", keeping the language and the view", page.url());
+            }
+            await basics(page, label, lang);
+            const l = await page.evaluate(leaks);
+            ok(!l.length, label + ": nothing names Dr Salma or the choice of doctor", l.slice(0, 4).join(" | "));
+            const h = await page.evaluate(() => ({ mf: (document.querySelector('link[rel="manifest"]') || {}).getAttribute("href"), title: document.querySelector('meta[name="apple-mobile-web-app-title"]').getAttribute("content"), ed: window.DW.edition(),
+              tabs: Array.from(document.querySelectorAll("#tabs a")).map(a => a.getAttribute("href")), mid: (document.querySelector("#tabs a.mid") || { getAttribute: () => "" }).getAttribute("href"),
+              pages: Array.from(document.querySelectorAll("a[href]")).map(a => a.getAttribute("href")).filter(x => /\.html/.test(x) && !/^https?:/.test(x)) }));
+            ok(h.ed === "omar" && h.mf === "manifest-omar.webmanifest" && h.title === "جرعة وعي · د. عمر", label + ": the edition's manifest and name are linked", h.ed + " " + h.mf + " " + h.title);
+            if (tag === "app view") ok(h.mid.endsWith("#omar") && h.tabs.length === 5, label + ": the middle tab is Dr Omar", h.mid);
+            if (ed) ok(h.pages.every(x => /[?&]edition=omar/.test(x)), label + ": every link to another page carries the edition", h.pages.filter(x => !/edition=omar/.test(x)).slice(0, 3).join(" "));
+            if (tag === "embedded") ok(await page.evaluate(() => Array.from(document.querySelectorAll('a[target="_blank"]')).filter(a => /index\.html|omar\.html/.test(a.getAttribute("href"))).length > 0), label + ": inside another page, the site opens in a tab of its own");
+            if (pg === "index" && !extra) {
+              const n = await page.evaluate(() => ({ hero: (document.querySelector(".hero .row a.btn") || { getAttribute: () => "" }).getAttribute("href"), nav: Array.from(document.querySelectorAll(".nav a")).map(a => a.getAttribute("href")), go: (document.querySelector(".go8 a") || { getAttribute: () => "" }).getAttribute("href"), card: !!document.querySelector('.hero a.ocard[href="#omar"]'), desc: document.querySelector('meta[name="description"]').getAttribute("content"), title: document.title }));
+              ok(n.hero === "#omar" && n.nav[1] === "#omar" && n.nav.length === 6 && n.go === "#omar" && n.card, label + ": Ask Dr Omar is the main call to action, as before the merge", JSON.stringify(n).slice(0, 160));
+              ok(/د\. عمر/.test(n.desc) && !/طبيبان|سلمى/.test(n.desc + n.title), label + ": the title and description of the home page name Dr Omar alone", n.desc.slice(-40));
+              if (shots && w === 390 && lang === "ar") await page.screenshot({ path: path.join(shots, "omar-edition-" + how.replace(/ /g, "-") + "-home-ar-390.png"), fullPage: false });
+              if (shots && w === 1280) await page.screenshot({ path: path.join(shots, "omar-edition-" + how.replace(/ /g, "-") + "-home-" + lang + "-1280.png"), fullPage: false });
+            }
+            if (pg === "index" && extra === "&app=1") ok(await page.evaluate(() => (document.querySelector(".quick a") || { getAttribute: () => "" }).getAttribute("href") === "#omar"), label + ": the first shortcut of the app opens Dr Omar");
+            if (pg === "omar" && !extra) {
+              ok(await page.evaluate(() => !document.querySelector(".oswitch .chip, .oalso, .ohand")), label + ": no switch-doctor control in his room");
+              if (shots && (w === 390 || lang === "en")) await page.screenshot({ path: path.join(shots, "omar-edition-" + how.replace(/ /g, "-") + "-room-" + lang + "-" + w + ".png"), fullPage: false });
+            }
+            await page.close();
+          }
+          await ctx.close();
+        }
+        /* his room: a question in Dr Salma's field gets his usual answer, a danger sign the emergency answer first */
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+        const page = await open(ctx, "omar.html?lang=" + lang + ed, tag0 + ": Dr Omar's room " + lang, at);
+        const hers = lang === "ar" ? ["كيف أزيد حليب الرضاعة؟", "كيف أخفف ألم الدورة الشهرية؟", "طفلي لا ينام في الليل"] : ["How can I increase my breast milk?", "How do I ease period pain?", "My baby is not sleeping at night"];
+        let kept = 0;
+        for (const q of hers) { const r = await ask(page, q); if (!r.hand && /obub him/.test(r.first) && r.text.trim().length > 20) kept++; }
+        ok(kept === hers.length, tag0 + ": Dr Omar's room " + lang + ": a question in Dr Salma's field gets his own answer, with no hand-over", kept + " of " + hers.length);
+        const d = await ask(page, lang === "ar" ? "طفلي عنده صعوبة في التنفس بعد المطعوم" : "My baby has difficulty breathing after the vaccine");
+        ok(/urgent/.test(d.first) && /911/.test(d.text) && !d.hand, tag0 + ": Dr Omar's room " + lang + ": a danger sign gets the emergency answer first", d.first);
+        const l = await page.evaluate(leaks);
+        ok(!l.length, tag0 + ": Dr Omar's room " + lang + ": nothing said or shown names Dr Salma", l.join(" | "));
+        page.report();
+        await page.close(); await ctx.close();
+      }
+      /* the manifest of the edition */
+      const mo = await (await fetch(at + "manifest-omar.webmanifest")).json();
+      ok(mo.name === "جرعة وعي · د. عمر" && mo.translations && mo.translations.en.name === "Dose of Awareness: Dr Omar" && mo.start_url === "./index.html?app=1&edition=omar", tag0 + ": manifest-omar.webmanifest names the Dr Omar edition and starts in it", mo.name + " " + mo.start_url);
+      ok(mo.shortcuts.some(x => x.name === "اسأل د. عمر") && !/سلمى|Salma|dr-salma|doctors/.test(JSON.stringify(mo)) && mo.shortcuts.every(x => /edition=omar/.test(x.url)), tag0 + ": its shortcuts stay in the edition and none names Dr Salma");
+      ok(JSON.stringify(mo.icons) === JSON.stringify(JSON.parse(read("manifest.webmanifest")).icons), tag0 + ": the same icons as the merged app");
+    }
+
+    /* remembered on the device: a page opened later without the address part stays in the edition, until ?edition=both */
+    {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      let page = await open(ctx, "index.html?edition=omar", "remembered edition");
+      ok(await page.evaluate(() => localStorage.getItem("dw.edition")) === "omar", 'remembered edition: "dw.edition" is written as omar');
+      await page.close();
+      page = await open(ctx, "about.html", "remembered edition, next visit");
+      ok(await page.evaluate(() => window.DW.edition() === "omar" && !document.querySelector('a[href="#doctors"]')), "remembered edition: the next visit without ?edition stays in Dr Omar's edition");
+      await page.click('.nav a[href="#omar"]'); await page.waitForSelector("#o-stage");
+      ok(await page.evaluate(() => !document.querySelector(".oswitch .chip")), "remembered edition: a link clicked inside it never lands in the merged app");
+      await page.close();
+      page = await open(ctx, "index.html?edition=both", "back to the merged app");
+      ok(await page.evaluate(() => window.DW.edition() === "both" && !!document.querySelector('.hero a.btn[href="#doctors"]')), "?edition=both returns the device to the merged app");
+      await page.close(); await ctx.close();
+      /* a device that keeps nothing: the address alone carries the edition from page to page */
+      const pctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await pctx.addInitScript(() => { for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(window, k, { get() { throw new Error("blocked"); } }); });
+      page = await open(pctx, "doctors.html?lang=en&embed=1&edition=omar", "no storage");
+      ok(new URL(page.url()).pathname.endsWith("/omar.html") && /edition=omar/.test(page.url()), "no storage: the chooser leads to Dr Omar's room and the address keeps the edition", page.url());
+      const hrefs = await page.evaluate(() => Array.from(document.querySelectorAll('a[target="_blank"]')).map(a => a.getAttribute("href")).filter(h => /\.html/.test(h) && !/^https?:/.test(h)));
+      ok(hrefs.length > 0 && hrefs.every(h => /edition=omar/.test(h)), "no storage: the links that open a new tab carry the edition", hrefs.slice(0, 3).join(" "));
+      page.report();
+      await page.close(); await pctx.close();
+    }
+    /* the settings win over the address */
+    {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await open(ctx, "index.html?edition=both", "settings win", copyServer.url);
+      ok(await page.evaluate(() => window.DW.edition() === "omar" && !document.querySelector('a[href="#doctors"]')), 'settings win: with edition: "omar" in config.js, ?edition=both changes nothing');
+      await page.close(); await ctx.close();
+    }
+  } finally {
+    await copyServer.close();
+    fs.rmSync(copyDir, { recursive: true, force: true });
+  }
+
+  /* ---------- 8. Dr Omar's danger signs: told as happening now, they always come first ---------- */
+  console.log("Danger signs");
+  const NOW_SIGNS = {
+    en: ["My baby has difficulty breathing after the vaccine", "he has trouble breathing after the vaccine", "My son can't breathe properly since the flu vaccine", "She is having a seizure after the vaccine",
+      "My daughter fainted after the HPV vaccine", "His face is swelling after the measles vaccine", "My baby has swollen lips after the vaccine", "My father passed out right after the pneumococcal vaccine",
+      "My child is struggling to breathe after the shot", "I have difficulty breathing after the vaccine, what should I do?", "What should I do if my baby has trouble breathing after the vaccine?",
+      "My son is unconscious after the jab", "She is short of breath since the vaccine this morning", "My baby is not breathing well after the vaccine", "My baby cannot breathe"],
+    ar: ["طفلي عنده صعوبة في التنفس بعد المطعوم", "ابني صار عنده تشنج بعد المطعوم", "طفلي مش قادر يتنفس", "بنتي أغمي عليها بعد مطعوم الورم الحليمي", "وجه ابني تورم بعد المطعوم وعنده ضيق نفس",
+      "عندي ضيق تنفس بعد الإبرة", "أمي فقدت الوعي بعد مطعوم الإنفلونزا", "الرضيع عم يتشنج هلق", "تورم الشفايف عند بنتي بعد المطعوم", "ابني عنده صعوبه بالتنفس بعد مطعوم الحصبة",
+      "زوجي مش قادر يتنفس من بعد المطعوم", "طفلتي بتتشنج بعد الحرارة", "شو أعمل إذا طفلي صار عنده ضيق نفس بعد المطعوم؟", "ابني ما بيقدر يتنفس منيح"]
+  };
+  const ORDINARY = {
+    en: ["Can the vaccine cause breathing problems?", "Is the flu vaccine safe for people with asthma?", "What are the side effects of the measles vaccine?", "Is it normal to feel tired after the vaccine?",
+      "My arm is sore after the vaccine", "Who needs the pneumococcal vaccine?", "My baby has a mild fever after the vaccine", "Can a vaccine make you faint?", "Is fainting after a vaccine normal?"],
+    ar: ["هل المطعوم بيسبب مشاكل بالتنفس؟", "هل مطعوم الإنفلونزا آمن لمرضى الربو؟", "شو الأعراض الجانبية لمطعوم الحصبة؟", "هل التعب بعد المطعوم طبيعي؟",
+      "إيدي بتوجعني بعد المطعوم", "مين لازم ياخذ مطعوم المكورات الرئوية؟", "طفلي عنده حرارة خفيفة بعد المطعوم", "هل الإغماء بعد المطعوم طبيعي؟"]
+  };
+  for (const lang of LANGS) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await open(ctx, "omar.html?lang=" + lang, "danger signs " + lang);
+    const run = list => page.evaluate(l => l.map(q => { const a = window.DW.omarAsk(q, {}); return { q, urgent: !!(a && a.urgent), intent: a ? a.intent : "" }; }), list);
+    const now = await run(NOW_SIGNS[lang]), plain = await run(ORDINARY[lang]);
+    ok(now.length >= 12 && now.every(r => r.urgent), "danger signs " + lang + ": all " + now.length + " signs told as happening now get the emergency answer", now.filter(r => !r.urgent).map(r => r.q + " > " + r.intent).join(" | "));
+    ok(plain.length >= 8 && plain.every(r => !r.urgent), "danger signs " + lang + ": none of " + plain.length + " ordinary questions gets it", plain.filter(r => r.urgent).map(r => r.q).join(" | "));
+    /* the same through the page, as a visitor types it */
+    const r = await ask(page, NOW_SIGNS[lang][1]);
+    ok(/urgent/.test(r.first) && /911/.test(r.text) && !r.hand, "danger signs " + lang + ": typed on the page, the emergency answer comes first and alone", r.first);
+    page.report();
     await page.close(); await ctx.close();
   }
 } catch (e) {

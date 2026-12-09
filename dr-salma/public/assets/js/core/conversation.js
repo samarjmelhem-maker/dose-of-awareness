@@ -8,7 +8,11 @@
 //   "and at 9 months?") are read against it, and "clear conversation" starts a new one.
 // What it costs: nothing on the device. An AI answer or a newly spoken sentence may cost on the server or in the live
 //   conversation (see "api", "live" and "ai" in config.js); question buttons and danger signs never use either.
-// Use: const convo = createConversation({ kb, health, config, env }); convo.on("turn", fn); convo.ask("…", { via: "text" }).
+// Use: const convo = createConversation({ kb, health, videos, config, env }); convo.on("turn", fn); convo.ask("…", { via: "text" }).
+//   convo.ask(label, { rumourId }) answers one rumour-or-fact item as a correction; convo.setVideos(videos) hands over
+//   the list of films when it has loaded (a related reviewed film is then offered under an answer).
+//   A question in Dr Omar's field (travel, Hajj and Umrah, adult and student vaccines, the campaign's seasons) still
+//   gets her answer, and its turn carries handover: { to: "omar", line, alone } (never on an emergency or urgent turn).
 //   The page only listens to the events and calls the functions below; this file owns Dr Salma's movements while she talks.
 
 import * as realSafety from "./safety.js";
@@ -27,7 +31,7 @@ const fail = (kind) => Object.assign(new Error(kind), { kind });
 const ECHO_MS = 20000; // a typed line sent into a call comes back from the service: it is not shown twice
 const ABOUTS = ["self", "pregnant", "child", "elder", ""];
 
-export function createConversation({ kb, health = null, config = {}, env = {} } = {}) {
+export function createConversation({ kb, health = null, videos = null, config = {}, env = {} } = {}) {
   /* ---------------------------------------------- what this device offers ---------------------------------------------- */
 
   const root = typeof window !== "undefined" ? window : null;
@@ -91,6 +95,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
   }
 
   const device = createDeviceEngine({ kb, health, index, retrieval, config, env: E });
+  if (videos) safe(() => device.setVideos(videos));
   const live = createLiveEngine({ config, env: E, tools: { onSources: toolSources, onUrgency: toolUrgency } });
   const artifact = createArtifactEngine({ kb, health, index, retrieval, config, env: E, onChange: () => refresh() });
   // The campaign's own server, when the app is served by one. Asked once whether it is there and what it offers.
@@ -465,8 +470,11 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
   /* ------------------------------------------------------ answering ------------------------------------------------------ */
 
   // Completes Dr Salma's turn: text, sources, next step, buttons, movement and speech.
-  function deliver(turnId, ans, { engine, lang, via, lead = "", speak = true, clipId = null }) {
+  function deliver(turnId, ans, { engine, lang, via, lead = "", speak = true, clipId = null, handover = null }) {
     const sources = uniq(ans.sources).filter(knownSource);
+    // the buttons under the answer: its own, then a related rumour correction and a related reviewed film
+    const about = thread.about || S.about;
+    const followUps = (device.smart && safe(() => device.followUps(ans, lang, thread, about))) || ans.followUps || [];
     const patch = {
       text: ans.text,
       lead,
@@ -481,8 +489,10 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
       // the vaccine answers: under review until the specialists sign (review.vaccines), or until this card is signed off on the server
       awaiting: reviewOf("vaccines") !== "reviewed" && uniq(ans.cardIds).length > 0 && !approved(uniq(ans.cardIds)),
       done: true,
-      followUps: ans.followUps || [],
+      followUps,
       nextStep: ans.nextStep || null,
+      ...(ans.rumour ? { rumour: { ...ans.rumour } } : {}),
+      ...(handover ? { handover: { ...handover } } : {}),
       ...(ans.title ? { title: String(ans.title) } : {}),
       ...(ans.arDraft ? { arDraft: true } : {}),
       ...(ans.small ? { small: ans.small } : {})
@@ -512,7 +522,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
   function supersede() {
     for (const [id, o] of [...open]) {
       safe(() => o.stop());
-      deliver(id, o.prepared, { engine: "device", lang: o.lang, via: o.via, lead: o.lead, speak: false });
+      deliver(id, o.prepared, { engine: "device", lang: o.lang, via: o.via, lead: o.lead, speak: false, handover: o.handover });
     }
     open.clear();
   }
@@ -615,16 +625,24 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     }
   }
 
+  // The line about Dr Omar for a question in his field, or null. A small rule on the device, in both languages.
+  function handoverFor(q, lang) {
+    const scope = typeof retrieval.outsideScope === "function" ? safe(() => retrieval.outsideScope(q, lang)) : null;
+    return scope ? safe(() => persona.handover("omar", lang)) || null : null;
+  }
+
   // The whole path for one question: safety → clarify → reviewed answer → AI → closest verified information.
   async function ask(text, opts = {}) {
     if (dead) return null;
     const via = ["text", "chip", "voice"].includes(opts.via) ? opts.via : "text";
     const card = opts.cardId ? device.card(opts.cardId) : null;
     const topic = !card && opts.topicId ? device.topic(opts.topicId) : null;
-    const button = !!(card || topic); // one of the app's own question buttons
+    const rumour = !card && !topic && opts.rumourId ? safe(() => device.rumour(opts.rumourId)) || null : null;
+    const button = !!(card || topic || rumour); // one of the app's own question buttons
     let q = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
     if (!q && card) q = card.chip?.[S.lang] || card.title || "";
     if (!q && topic) q = topic.title?.[S.lang] || "";
+    if (!q && rumour) q = persona.rumourChip(S.lang, rumour.statement?.[S.lang] || "");
     if (!q) return null;
     if (via !== "voice") touch();
     const lang = button ? S.lang : detectLang(q, S.lang);
@@ -677,7 +695,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     let follow = { elliptical: false, query: q };
     if (smart) {
       const canAsk = !button && aiRoutes().length > 0;
-      composed = safe(() => device.compose({ text: q, lang, country, about, thread, cardId: card?.id, topicId: topic?.id, sectionKey: opts.sectionKey, canAsk, noClose: !!opts.noClose }));
+      composed = safe(() => device.compose({ text: q, lang, country, about, thread, cardId: card?.id, topicId: topic?.id, rumourId: rumour?.id, sectionKey: opts.sectionKey, canAsk, noClose: !!opts.noClose }));
       if (composed) follow = { elliptical: ["follow", "small", "exact"].includes(composed.through), query: composed.through === "follow" ? `${device.subject(thread, lang)} ${q}`.trim() : q };
     }
     if (!composed && !button) {
@@ -706,15 +724,18 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
       }
       if (c && c.question && Array.isArray(c.options) && c.options.length) return askBack(c);
     }
+    // A vaccine subject of Dr Omar's: her answer is still given, with one line about him (danger signs never get here).
+    const handover = button ? null : handoverFor(q, lang);
     // The age decides the childhood visit, and two reviewed answers may fit almost equally well: one short question
-    // settles either. (With an AI route open, two close answers go to the AI instead.)
-    if (composed && composed.clarify && !opts.clarified && (composed.through === "ask-age" || !aiRoutes().length)) {
+    // settles either. (With an AI route open, two close answers go to the AI instead. A question in Dr Omar's field is
+    // not asked back: her closest information and the line about him serve it better.)
+    if (composed && composed.clarify && !opts.clarified && (composed.through === "ask-age" || (!aiRoutes().length && !handover))) {
       if (composed.through === "ask-age") thread.awaiting = "age";
       return askBack(composed.clarify);
     }
 
     // 3. The reviewed answer from the device is always prepared; it is also what takes the AI's place if the AI fails.
-    let prepared = composed || device.answer({ text: query, lang, country, cardId: card?.id, topicId: topic?.id, sectionKey: opts.sectionKey });
+    let prepared = composed || device.answer({ text: query, lang, country, cardId: card?.id, topicId: topic?.id, rumourId: rumour?.id, sectionKey: opts.sectionKey });
     // A short question that reads like a follow-up but has its own reviewed answer ("Do I need these vaccines?")
     // is answered as it was asked, when joining it to the earlier question finds nothing sure.
     if (!composed && follow.elliptical && !prepared.confident) {
@@ -725,7 +746,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     const mode = aiMode();
     const wantAI = !button && (mode === "always" || !prepared.confident) && !(composed && composed.through === "small");
     const fromDevice = () => {
-      const t = deliver(null, prepared, { engine: "device", lang, via, lead, clipId: prepared.clipId });
+      const t = deliver(null, prepared, { engine: "device", lang, via, lead, clipId: prepared.clipId, handover });
       if (live.inCall() && t) live.tell(`The page has just shown this reviewed answer in writing, for the question "${q}": ${prepared.text.slice(0, 600)} Do not repeat it in full; offer to explain any part of it.`);
       return t;
     };
@@ -736,11 +757,11 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     av.state("thinking");
     // The answer has its place on the screen from now on; a newer question closes it with the reviewed device answer.
     const holder = addTurn({ text: "", lang, via, kind: "answer", engine: null, done: false });
-    const slot = { prepared, lang, via, lead, stop: () => {} };
+    const slot = { prepared, lang, via, lead, handover, stop: () => {} };
     open.set(holder.id, slot);
     const current = () => S.turns.find((t) => t.id === holder.id) || null;
     const onDevice = () => {
-      const t = deliver(holder.id, prepared, { engine: "device", lang, via, lead, clipId: prepared.clipId });
+      const t = deliver(holder.id, prepared, { engine: "device", lang, via, lead, clipId: prepared.clipId, handover });
       if (live.inCall() && t) live.tell(`The page has just shown this reviewed answer in writing, for the question "${q}": ${prepared.text.slice(0, 600)}`);
       return t;
     };
@@ -781,7 +802,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
             const first = ans.cardIds?.length ? device.card(ans.cardIds[0]) : null;
             ans = { ...ans, followUps: first ? device.related(first, lang, 2) : [] };
           }
-          return deliver(holder.id, { nextStep: null, ...ans }, { engine: route, lang: detectLang(ans.text, lang), via, lead: route === "server" ? ans.lead || "" : "" });
+          return deliver(holder.id, { nextStep: null, ...ans }, { engine: route, lang: detectLang(ans.text, lang), via, lead: route === "server" ? ans.lead || "" : "", handover });
         } catch (e) {
           if (mine !== gen || dead) return current();
           lastKind = e?.kind || "failed";
@@ -1220,6 +1241,11 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     live.tell(contextNote());
   }
 
+  // The list of films, when the page has loaded it (the module of videos.js or its items).
+  function setVideos(list) {
+    safe(() => device.setVideos(list));
+  }
+
   function setSound(on) {
     const v = !!on;
     if (v) touch();
@@ -1325,6 +1351,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     setLang,
     setCountry,
     setAbout,
+    setVideos,
     setSound,
     greet,
     ask,

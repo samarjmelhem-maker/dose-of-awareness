@@ -6,6 +6,7 @@ import * as THREE from "../../../vendor/three/three.module.min.js";
 import { smooth, gauss, clamp, makeRng, mixHex, spline } from "./util.js";
 import { skullPoint, headToChest } from "./head.js";
 import { loftSpine, mergeGeometries } from "./loft.js";
+import { WOMAN } from "./build.js";
 
 const DEG = Math.PI / 180;
 
@@ -33,8 +34,37 @@ const HAIRLINE = [
   [180, -0.86],
 ];
 
-function hairline(psiDeg) {
-  const H = HAIRLINE;
+// Short hair (Dr Omar): a hairline that is a little higher at the temples, short sides that
+// leave the ears free, sideburns in front of the ears down to the beard, and the nape.
+const HAIRLINE_SHORT = [
+  [-180, -0.56],
+  [-140, -0.5],
+  [-114, -0.16],
+  [-102, 0.04],
+  [-94, 0.0],
+  [-88, -0.3],
+  [-82, -0.32],
+  [-77, 0.06],
+  [-68, 0.32],
+  [-52, 0.47],
+  [-32, 0.55],
+  [-10, 0.585],
+  [0, 0.59],
+  [10, 0.585],
+  [32, 0.55],
+  [52, 0.47],
+  [68, 0.32],
+  [77, 0.06],
+  [82, -0.32],
+  [88, -0.3],
+  [94, 0.0],
+  [102, 0.04],
+  [114, -0.16],
+  [140, -0.5],
+  [180, -0.56],
+];
+
+function hairline(psiDeg, H = HAIRLINE) {
   let i = 0;
   while (i < H.length - 2 && psiDeg > H[i + 1][0]) i++;
   const a = H[i];
@@ -51,7 +81,35 @@ function hairline(psiDeg) {
   return val;
 }
 
-async function buildCap(rest) {
+// One point of the short cap (see buildCap): close at the sides and the nape, fuller on top,
+// with a soft quiff that rises at the front and sweeps back.
+function shortCapPoint(S, ux, uy, uz, s, n, pos, uv, grad) {
+  const p = skullPoint(ux, uy, uz, false, S);
+  const side = smooth(0.45, 0.84, Math.abs(ux)) * smooth(0.78, 0.36, uy);
+  let T = 0.035 + 0.13 * smooth(0.15, 0.75, uy) * (1 - 0.7 * side);
+  // the quiff: fuller over the front of the crown, a little to one side, lifting off the forehead
+  T += 0.15 * gauss(ux + 0.1, uy - 0.7, 0.5, 0.26) * smooth(-0.2, 0.55, uz);
+  T += 0.07 * gauss(ux + 0.05, uz - 0.8, 0.5, 0.2) * smooth(0.42, 0.6, uy);
+  // close at the nape and the sideburns
+  T *= 1 - 0.55 * smooth(0.0, -0.5, uy);
+  const inHair = smooth(0.0, 0.06, s);
+  const under = smooth(0.0, -0.04, s);
+  const len = Math.hypot(p[0], p[1], p[2]) || 1;
+  const k = 1 + (T * inHair) / len - 0.34 * under;
+  const q = headToChest([p[0] * k, p[1] * k, p[2] * k]);
+  pos[n * 3] = q[0];
+  pos[n * 3 + 1] = q[1];
+  pos[n * 3 + 2] = q[2];
+  // the streaks run back over the top and back along the sides
+  uv[n * 2] = (p[0] * (1 - side) + p[1] * side) * 1.6 + 0.55 * p[2] * (1 - side) + 0.5;
+  uv[n * 2 + 1] = 0.5 + 0.4 * uz;
+  grad[n * 3] = 1 - side;
+  grad[n * 3 + 1] = side;
+}
+
+async function buildCap(rest, S = WOMAN) {
+  const short = S.hair === "short";
+  const H = short ? HAIRLINE_SHORT : HAIRLINE;
   const NU = 132;
   const NV = 84;
   const count = (NU + 1) * (NV + 1);
@@ -72,9 +130,14 @@ async function buildCap(rest) {
       const uz = Math.sin(phi) * Math.cos(psi);
       const p = skullPoint(ux, uy, uz, false);
       const pd = psi / DEG;
-      const hb = hairline(pd);
-      const slope = ((hairline(pd + 1) - hairline(pd - 1)) / 2 / DEG) / Math.max(0.35, Math.sin(phi));
+      const hb = hairline(pd, H);
+      const slope = ((hairline(pd + 1, H) - hairline(pd - 1, H)) / 2 / DEG) / Math.max(0.35, Math.sin(phi));
       const s = (uy - hb) / Math.sqrt(1 + slope * slope);
+      if (short) {
+        shortCapPoint(S, ux, uy, uz, s, n, pos, uv, grad);
+        n++;
+        continue;
+      }
       // thickness: volume on top and on the swept side, sleek where it is tucked back
       const sideBig = smooth(-0.34, -0.12, ux);
       let T = 0.08 + 0.06 * smooth(0.1, 0.8, uy);
@@ -138,6 +201,22 @@ async function buildCap(rest) {
   }
   // strand direction = along the streaks, lying on the surface
   for (let i = 0; i < count; i++) {
+    if (short) {
+      // the streaks of short hair run from the front to the back
+      const nx = nrm.getX(i);
+      const ny = nrm.getY(i);
+      const nz = nrm.getZ(i);
+      const gx = grad[i * 3];
+      const gy = grad[i * 3 + 1];
+      let tx = ny * 0 - nz * gy;
+      let ty = nz * gx;
+      let tz = nx * gy - ny * gx;
+      const l = Math.hypot(tx, ty, tz) || 1;
+      tan[i * 3] = tx / l;
+      tan[i * 3 + 1] = ty / l;
+      tan[i * 3 + 2] = tz / l;
+      continue;
+    }
     const nx = nrm.getX(i);
     const ny = nrm.getY(i);
     const nz = nrm.getZ(i);
@@ -158,13 +237,15 @@ async function buildCap(rest) {
 }
 
 // The edge of the hair as it appears from the front (face units), for the painted face.
-export function hairlineFront() {
+export function hairlineFront(S = WOMAN) {
   const pts = [];
+  const short = S.hair === "short";
+  const H = short ? HAIRLINE_SHORT : HAIRLINE;
   // past about 78 degrees on the fuller side the hair is behind the outline of the face
-  for (let d = -90; d <= 78; d += 2) {
-    const uy = clamp(hairline(d) - 0.03, -0.98, 0.98);
+  for (let d = -90; d <= (short ? 90 : 78); d += 2) {
+    const uy = clamp(hairline(d, H) - 0.03, -0.98, 0.98);
     const sn = Math.sqrt(1 - uy * uy);
-    const p = skullPoint(sn * Math.sin(d * DEG), uy, sn * Math.cos(d * DEG), true);
+    const p = skullPoint(sn * Math.sin(d * DEG), uy, sn * Math.cos(d * DEG), true, S);
     pts.push([p[0], p[1]]);
   }
   return pts;
@@ -390,7 +471,8 @@ export function hairColors(base = "#3b2317") {
 }
 
 // rest: an optional pacer (see util.js makePacer); the hair is then built in short turns.
-export async function buildHairGeometry(rest) {
+export async function buildHairGeometry(rest, S = WOMAN) {
+  if (S.hair === "short") return buildCap(rest, S);
   const cap = await buildCap(rest);
   const locks = await buildLocks(rest);
   if (rest) await rest();

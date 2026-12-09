@@ -111,20 +111,45 @@
     }
     return { list: found, liver: liver && !found.some(function (v) { return v === "hepa" || v === "hepb"; }) };
   }
+  /* A danger sign told as happening now wins over every other intent, in both languages: "my baby has difficulty breathing
+     after the vaccine" is an emergency, whatever else the sentence holds. A sign that is denied ("no difficulty breathing"),
+     asked about in general ("can the vaccine cause difficulty breathing?") or told as past history is scored with the other
+     intents, as it always was, so that it still gets the emergency answer whenever that scores best. */
+  var NOT = /^(?:no|not|without|never|isn't|aren't|wasn't|weren't|doesn't|don't|didn't|hasn't|haven't|hadn't|nor|neither|ما|مش|مو|لا|ليس|ليست|لم|لن|بدون|دون|بلا|ولا|مافي|مفيش)$/;
+  var NOW = /\b(?:i|i'm|im|he|he's|she|she's|they|they're|we|it|it's|my|our|his|her|their|baby|child|son|daughter)\b(?: \S+){0,3}? (?:has|have|having|is|are|am|was|were|got|gets|getting|keeps|kept|started|starts|began|suddenly|just|now|cannot|can't|couldn't|seems)\b|\b(?:right now|at the moment|currently|now|suddenly|just)\b|(?:^| )(?:عنده|عندها|عندي|عندهم|عندنا|معه|معها|معي|صار|صارت|صاير|صايره|صارله|صارلها|بيصير|بتصير|عم|هلق|هلا|هلء|الان|حاليا|هسا|هسه|فجاه|طفلي|طفلتي|ابني|بنتي|ابنتي|رضيعي|ولدي|امي|ابوي|زوجي|زوجتي|انا|هو|هي)(?= |$)/;
+  var NOW_SURE = /\b(?:right now|at the moment|currently|now|suddenly|just)\b|(?:^| )(?:هلق|هلا|هلء|الان|حاليا|هسا|هسه|فجاه)(?= |$)/;
+  var PAST = /\b(?:ago|last (?:year|month|week|time)|as a (?:baby|child)|years? before|in the past|history of|once had|used to)\b|(?:^| )(?:من سنه|من سنتين|من سنين|من شهر|من شهرين|السنه الماضيه|السنه اللي فاتت|المره الماضيه|المره الماضي|زمان|لما كان صغير|لما كانت صغيره|وهو صغير|وهي صغيره|سابقا)(?= |$)/;
+  var GENERAL = /\b(?:if|whether|in case|could|might|may|would|risk|risks|chance|side effects?|cause|causes|caused|causing|lead to|leads to|normal|common|rare|possible|likely|happen|happens|signs? of|symptoms? of|how do i know|how can i tell|can (?:the|a|an|vaccines?|it|this|that|they|you|he|she|someone|people|children|babies|kids))\b|(?:^| )(?:هل|ممكن|يمكن|بيسبب|يسبب|تسبب|بتسبب|سبب|اسباب|اذا|لو|حال|طبيعي|عادي|جانبيه|مضاعفات|احتمال|نادر|كيف اعرف|كيف بعرف)(?= |$)/;
+  function dangerNow(text, signs) {
+    var words = text.split(" ");
+    /* where each sign stands, and whether one of the three words before it denies it */
+    var said = signs.some(function (k) {
+      var at = -1, i;
+      if (k.indexOf(" ") < 0) { for (i = 0; i < words.length && at < 0; i++) if (tokset(words[i], true)[k]) at = i; }
+      else { i = (" " + text + " ").indexOf(" " + k + " "); if (i < 0) i = (" " + text + " ").indexOf(" و" + k + " "); if (i >= 0) at = (" " + text).slice(0, i + 1).split(" ").length - 2; }
+      if (at < 0) return true;
+      return !words.slice(Math.max(0, at - 3), at).some(function (w) { return NOT.test(w); });
+    });
+    if (!said) return false;
+    if (NOW.test(text)) return !PAST.test(text) || NOW_SURE.test(text);
+    return !GENERAL.test(text) && !PAST.test(text);
+  }
   function findIntent(text, toks) {
-    var ix = index(), best = null, n = 0, what = 0, base = tokset(text);
+    var ix = index(), best = null, n = 0, what = 0, base = tokset(text), signs = [];
     /* a few short words must be the word itself: "الم" (pain) is not "المي" (water) */
     var has = function (k) { return (O.exact || []).indexOf(k) >= 0 ? !!base[k] : hit(text, toks, k); };
     ix.intents.forEach(function (i) {
       /* two forms of one word (خايف، خايفة) count once */
       var c = 0, seen = {}; i[1].forEach(function (k) {
         if (!has(k)) return;
+        if (i[0] === "emergency") signs.push(k);
         if (k.indexOf(" ") < 0) { var s = k.replace(/^(.{3,}?)(ها|هم|كم|نا|ين|ات|ه|ي|ك)$/, "$1"); if (seen[s]) return; seen[s] = 1; }
         c += k.split(" ").length;
       });
       if (i[0] === "what") { what = c; return; }
       if (c > n) { n = c; best = i[0]; }
     });
+    if (signs.length && dangerNow(text, signs)) return "emergency";
     return best || (what ? "what" : null);
   }
   function findRumour(text, base, wide, v, hearsay) {
@@ -1142,10 +1167,10 @@
     });
   }
 
-  /* Inside a frame the microphone is closed, so the button there opens Dr Omar at the site's public address. */
+  /* Inside a frame the microphone is closed, so the button there opens Dr Omar at the site's public address, in the same edition. */
   function ownPage() {
     var home = String(C.siteUrl || (C.live && C.live.page) || "").replace(/\/+$/, "");
-    return (home ? home + "/" : "") + "omar.html?lang=" + A.lang();
+    return (home ? home + "/" : "") + "omar.html?lang=" + A.lang() + (DW.edition && DW.edition() === "omar" ? "&edition=omar" : "");
   }
 
   DW.pages.omar = function () {

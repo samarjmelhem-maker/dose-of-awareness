@@ -46,7 +46,18 @@ const FIGURES = {
     brow: MAN_BROW,
     eye: 1,
     nose: 1.12,
-    lips: { hw: 0.98, ut: 0.6, lt: 0.68, sheen: 0.4 },
+    lips: {
+      hw: 1.04,
+      ut: 0.74,
+      lt: 0.82,
+      sheen: 0.55,
+      upper: 0.16,
+      // his resting mouth is a closed smile with thinner lips; his smile opens on his teeth
+      shapes: {
+        rest: { hw: 20.6, lift: 5.2, ut: 3.6, lt: 5.4, dip: 1.6 },
+        smile: { hw: 21, lift: 5.4, ut: 4.4, lt: 5.8, top: 1.2, bot: 4.8, teeth: 4.4 },
+      },
+    },
     hand: 1.06,
     coat: "M22 440C24 362 74 318 148 302C153 300.6 158 299 162 296L238 296C242 299 247 300.6 252 302C326 318 376 362 378 440Z",
     coatL: "M162 296L170 372L190 440L22 440C24 362 74 318 148 302C153 300.6 158 299 162 296Z",
@@ -343,11 +354,11 @@ export function buildFigure({ look, label, character }) {
 
   // mouth shapes
   const mouth = G("s-mouth");
-  if (B.beard) manBeard(H, K, url("fc"));
+  if (B.beard) manBeard(H, K, url("fc"), defs, id);
   buildMouths(mouth, K, uid, F.lips);
   H.appendChild(mouth);
 
-  if (B.hair === "short") manHair(H, K, url);
+  if (B.hair === "short") manHair(H, K, url, defs, id);
   else {
     // the strand that falls along her right cheek
     H.appendChild(P("M142 138C133 160 129 184 131 206C133 222 140 236 148 245C152 236 152.4 224 151 212C148.6 200 147 186 148 172C148 160 146 150 142 138Z", url("hr")));
