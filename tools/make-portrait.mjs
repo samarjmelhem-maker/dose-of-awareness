@@ -1,10 +1,13 @@
-// A Dose of Awareness: the still picture of Dr Salma used on the "Choose your doctor" page and on her About page.
-// What it does: opens her own drawn figure (dr-salma/public/assets/js/avatar/) in a hidden browser and saves it as
-//               assets/img/dr-salma.png (512 px) and assets/img/dr-salma@2x.png (1024 px), on a clear background,
-//               with a lighter copy of each (.webp) that phones download instead where they can.
-//               Nothing is redrawn by hand: when her figure changes, run this again and the pictures follow.
+// A Dose of Awareness: the still pictures of the two doctors, used on the "Choose your doctor" page, on their About
+// pages, on the home page and beside Dr Omar's subtitles.
+// What it does: opens the shared drawn figure (dr-salma/public/assets/js/avatar/) in a hidden browser and saves each
+//               doctor as assets/img/dr-<id>.png (512 px) and assets/img/dr-<id>@2x.png (1024 px), on a clear
+//               background, with a lighter copy of each (.webp) that phones download instead where they can. Both are
+//               drawn in the same box, so their two cards match.
+//               Nothing is redrawn by hand: when a figure changes, run this again and the pictures follow.
 // What it costs: nothing. It needs Node and Playwright with Chromium on the computer that runs it.
-// Use:  node tools/make-portrait.mjs
+// Use:  node tools/make-portrait.mjs              both doctors
+//       node tools/make-portrait.mjs omar         Dr Omar only (or: salma)
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -22,20 +25,24 @@ const PAGE = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-
 <body><div id="box"></div>
 <script type="module">
 import { createFlat } from "./assets/js/avatar/flat/index.js";
-const form = createFlat(document.getElementById("box"), { reducedMotion: true, lang: "ar" });
+const who = new URLSearchParams(location.search).get("character") || "salma";
+const form = createFlat(document.getElementById("box"), { character: who, reducedMotion: true, lang: "ar" });
 form.setExpression("smile");
 await (document.fonts && document.fonts.ready);
 window.portraitReady = true;
 </script></body></html>`;
 
+const asked = process.argv.slice(2).filter(a => a === "salma" || a === "omar");
+const WHO = asked.length ? asked : ["salma", "omar"];
+
 const { chromium } = require("playwright");
 const server = await serve(root);
 const browser = await chromium.launch();
 try {
-  for (const [scale, file] of [[1, "dr-salma.png"], [2, "dr-salma@2x.png"]]) {
+  for (const who of WHO) for (const [scale, file] of [[1, "dr-" + who + ".png"], [2, "dr-" + who + "@2x.png"]]) {
     const page = await browser.newPage({ viewport: { width: 600, height: 600 }, deviceScaleFactor: scale, reducedMotion: "reduce" });
-    await page.route("**/" + room + "portrait-still.html", r => r.fulfill({ contentType: "text/html; charset=utf-8", body: PAGE }));
-    await page.goto(server.url + room + "portrait-still.html");
+    await page.route(u => u.pathname.endsWith("/" + room + "portrait-still.html"), r => r.fulfill({ contentType: "text/html; charset=utf-8", body: PAGE }));
+    await page.goto(server.url + room + "portrait-still.html?character=" + who);
     await page.waitForFunction("window.portraitReady === true");
     await page.waitForTimeout(700);
     const png = await page.locator("#box").screenshot({ omitBackground: true });

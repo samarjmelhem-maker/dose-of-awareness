@@ -6,6 +6,8 @@
 // What it costs: nothing.
 
 import { chipsFor } from "./sources.js";
+import { topicRumours } from "./myths.js";
+import { relatedVideos } from "./videos.js";
 
 const CAUTION_KEYS = ["urgent", "doctor"];
 // Sections whose points are plainly not a reason to seek care; only these are used as the "no" lines of the check.
@@ -121,6 +123,22 @@ export function mount(root, ctx) {
       el("ol", { class: "check__list" }, items));
   }
 
+  // The related films arrive with their list; the box keeps its place meanwhile and stays empty when there is none.
+  const filmsBox = el("div", { class: "topic__films" });
+  let filmsFor = "";
+  function paintFilms(topic) {
+    if (!topic || filmsFor === topic.id + "|" + ctx.lang()) return;
+    filmsFor = topic.id + "|" + ctx.lang();
+    const cardIds = [];
+    for (const s of topic.sections || []) for (const p of s.points || []) for (const id of p.cards || []) cardIds.push(id);
+    relatedVideos(ctx, { topicId: topic.id, cardIds }).then((section) => { if (alive) filmsBox.replaceChildren(...(section ? [section] : [])); });
+  }
+  function shareTopic(topic, sources) {
+    let who = "";
+    for (const id of sources) { const found = typeof ctx.findSource === "function" ? ctx.findSource(id) : null; if (found && found.who) { who = found.who; break; } }
+    ctx.share({ kind: "topic", id: topic.id, title: L(topic.title), text: L(topic.title) + "\n" + L(topic.summary), brief: false, source: who });
+  }
+
   function render() {
     const topic = find();
     if (!topic) {
@@ -163,12 +181,16 @@ export function mount(root, ctx) {
         el("h2", { id: "topic-src-h", text: t("topic.sources") }),
         chipsFor(ctx, allSources),
         el("p", { class: "label", text: [gathered ? t("topic.gathered", { d: gathered }) : "", isPending ? t("topic.pendingNote") : ""].filter(Boolean).join(" ") })),
+      topicRumours(ctx, topic.id),
+      filmsBox,
       el("div", { class: "row topic__foot" },
         el("button", { class: "btn btn--primary", type: "button", dataset: { act: "ask-topic-2" }, onClick: () => ctx.ask({ topicId: topic.id }) }, ctx.icon ? ctx.icon("talk") : null, t("topic.ask")),
+        typeof ctx.share === "function" ? el("button", { class: "btn", type: "button", dataset: { act: "share-topic" }, onClick: () => shareTopic(topic, allSources) }, ctx.icon("share"), t("topic.share")) : null,
         el("a", { class: "btn btn--ghost", href: "#learn" }, t("topic.back"))));
     page.style.setProperty("--tab", "var(--g-" + topic.group + ")");
     head.style.setProperty("--tab", "var(--g-" + topic.group + ")");
     root.replaceChildren(page);
+    paintFilms(topic);
   }
 
   render();

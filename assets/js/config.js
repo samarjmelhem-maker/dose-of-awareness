@@ -105,7 +105,13 @@ DW.config = {
     role: { ar: "مقدّم رعايتك الصحية الافتراضي", en: "Your virtual healthcare provider" },
     // A conversation is short on purpose. After `nudge` minutes Dr Omar offers the summary, after `end` minutes he closes with it. Set both to 0 for no limit.
     session: { nudge: 5, end: 7 },
-    // Optional real picture or looping videos. Save the files under these names and they replace the drawing.
+    // His figure on his page, the same one Dr Salma has (drawn by the shared files in dr-salma/public/assets/js/avatar/).
+    //   first  how he appears the first time on a device: "3d" (on a phone or computer that can draw it) or "2d"
+    //   then   the form he keeps afterwards: "2d" (light, the usual choice) or "3d"
+    //   backTo2dMs  how long 3D stays without a touch before he returns to the drawn form (20000 = 20 seconds)
+    // With "2d" for both, the 3D files are never downloaded. Without Dr Salma's folder, his older drawing simply stays.
+    avatar: { first: "3d", then: "2d", backTo2dMs: 20000 },
+    // Optional real picture or looping videos. Save the files under these names and they replace the figure.
     photo: "assets/omar/dr-omar.jpg",
     videoIdle: "",   // for example "assets/omar/idle.mp4"
     videoTalk: "",   // for example "assets/omar/talk.mp4"

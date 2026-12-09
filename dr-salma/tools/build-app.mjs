@@ -8,7 +8,8 @@
 //   2. While the pre-launch preview is on, asks search engines not to list the app; after launch, removes
 //      that request. It reads "preview" and "launch" in public/assets/js/config.js and changes one marked
 //      line of public/index.html, nothing else.
-//   3. Writes public/sw.js, the small file that lets the app open without a connection.
+//   3. Writes the share pages in public/s/ (one small page per film, rumour, topic and answer, in each language),
+//      then public/sw.js, the small file that lets the app open without a connection.
 //   4. Checks that every program file the first screen needs is announced in public/index.html (so the browser
 //      fetches them side by side) and is among the files saved first.
 //   5. Prints every published file with its size.
@@ -19,7 +20,7 @@
 //   --root=some/folder   work on a copy of the project in that folder
 
 import { createHash } from "node:crypto";
-import { readFile, writeFile, readdir, stat } from "node:fs/promises";
+import { readFile, writeFile, readdir, stat, mkdir, unlink } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
@@ -466,6 +467,152 @@ self.addEventListener("fetch", (event) => {
 `;
 }
 
+// ---------------------------------------------------------------------------------------------------------
+// 3b. Share pages
+//
+// A shared link points at a small page in public/s/ (for example s/rumour-rm-vaccines-01.html, and -en.html for
+// English). Each page has its own title, description and picture for the preview that chat and social apps draw,
+// then sends the reader on to the right screen of the app with a refresh line and a plain link. No program runs
+// in these pages. The text comes from the knowledge files as it stands: a rumour page carries the fact only.
+
+function sentencesOf(text, max = 200) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  const parts = clean.match(/[^.!؟?]+[.!؟?]+["»”')]*\s*|[^.!؟?]+$/g) || [clean];
+  let out = "";
+  for (const part of parts) {
+    if (out && (out + part).length > max) break;
+    out += part;
+  }
+  out = out.trim();
+  if (out.length > max + 60) out = out.slice(0, max).replace(/\s+\S*$/, "") + "…";
+  return out || clean.slice(0, max);
+}
+
+// A title: the first sentence, without its full stop.
+const headline = (text) => sentencesOf(text, 110).replace(/[.。]+$/, "");
+
+const SHARE_WORDS = {
+  ar: { open: "افتح في التطبيق", going: "ننقلك الآن إلى التطبيق. إن لم يحدث ذلك، اضغط الرابط.", fact: "الحقيقة", journey: "رحلة المطاعيم", journeyText: "مواعيد مطاعيم الطفل خطوة بخطوة، مع مصدر كل معلومة.", appText: "نصائح تعليمية عن المطاعيم وصحة المرأة والطفل، مع مصدر كل معلومة." },
+  en: { open: "Open in the app", going: "Taking you to the app now. If nothing happens, follow the link.", fact: "The fact", journey: "Vaccine journey", journeyText: "A child's vaccine visits step by step, with the source of every fact.", appText: "Educational advice on vaccines and on women's and children's health, with the source of every fact." },
+};
+
+async function writeSharePages() {
+  const settings = path.join(pub, "assets", "js", "config.js");
+  const healthFile = path.join(pub, "assets", "data", "health.js");
+  const kbFile = path.join(pub, "assets", "data", "kb.js");
+  const videosFile = path.join(pub, "assets", "data", "videos.js");
+  if (!(await exists(settings)) || !(await exists(kbFile))) {
+    notes.push("Share pages skipped: config.js or the knowledge file is not there yet.");
+    return;
+  }
+  const load = async (file) => ((await exists(file)) ? import(pathToFileURL(file).href + "?t=" + Date.now()) : {});
+  let config, kb, health, films;
+  try {
+    ({ config } = await load(settings));
+    ({ kb } = await load(kbFile));
+    ({ health } = await load(healthFile));
+    ({ videos: films } = await load(videosFile));
+  } catch (error) {
+    problems.push("Share pages: a data file could not be read: " + error.message);
+    return;
+  }
+  health = health || {};
+  const who = (config.salma && config.salma.name) || { ar: "د. سلمى", en: "Dr Salma" };
+  const site = typeof config.siteUrl === "string" && /^https:\/\//i.test(config.siteUrl.trim()) ? config.siteUrl.trim().replace(/\/+$/, "") : "";
+  const esc = (text) => String(text == null ? "" : text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const pick = (value, lang) => (value && typeof value === "object" ? value[lang] || value.en || value.ar || "" : String(value || ""));
+  const safeId = (id) => String(id || "").replace(/[^A-Za-z0-9_-]/g, "");
+  const localFile = (value) => typeof value === "string" && value && !/^([a-z][a-z0-9+.-]*:|\/)/i.test(value) && !value.includes("..");
+
+  const items = [];
+  for (const item of (films && films.items) || []) {
+    if (!item || !item.id || item.reviewed === false) continue;
+    const poster = item.source && localFile(item.source.poster) ? item.source.poster : "";
+    items.push({ kind: "video", id: item.id, route: "video-" + item.id, image: poster, title: (lang) => pick(item.title, lang), text: (lang) => sentencesOf(pick(item.summary, lang)) });
+  }
+  const cards = new Map(((kb && kb.cards) || []).map((card) => [card.id, card]));
+  for (const item of health.rumours || []) {
+    if (!item || !item.id || !item.fact) continue;
+    items.push({ kind: "rumour", id: item.id, route: "rumour-" + item.id, title: (lang) => SHARE_WORDS[lang].fact + ": " + headline(pick(item.fact, lang)), text: (lang) => sentencesOf(pick(item.fact, lang)) });
+  }
+  for (const item of (kb && kb.mythfact) || []) {
+    const card = cards.get(item.cardId);
+    if (!item || !item.id || !card) continue;
+    items.push({ kind: "rumour", id: item.id, route: "rumour-" + item.id, title: (lang) => SHARE_WORDS[lang].fact + ": " + headline(card[lang] || card.en), text: (lang) => sentencesOf(card[lang] || card.en) });
+  }
+  for (const topic of health.topics || []) {
+    if (!topic || !topic.id) continue;
+    items.push({ kind: "topic", id: topic.id, route: "topic-" + topic.id, title: (lang) => pick(topic.title, lang), text: (lang) => sentencesOf(pick(topic.summary, lang)) });
+  }
+  for (const card of cards.values()) {
+    if (!card.id || !card.en || !card.ar) continue;
+    items.push({ kind: "card", id: card.id, route: "card-" + card.id, title: (lang) => pick(card.chip, lang) || pick(who, lang), text: (lang) => sentencesOf(card[lang]) });
+  }
+  items.push({ kind: "journey", id: "", route: "journey", title: (lang) => SHARE_WORDS[lang].journey, text: (lang) => SHARE_WORDS[lang].journeyText });
+  items.push({ kind: "app", id: "", route: "talk", title: (lang) => pick(who, lang), text: (lang) => SHARE_WORDS[lang].appText });
+
+  const folder = path.join(pub, "s");
+  await mkdir(folder, { recursive: true });
+  const written = new Set();
+  let changed = 0;
+  for (const item of items) {
+    for (const lang of ["ar", "en"]) {
+      const base = item.kind === "journey" || item.kind === "app" ? item.kind : item.kind + "-" + safeId(item.id);
+      const name = base + (lang === "en" ? "-en" : "") + ".html";
+      if (written.has(name)) continue;
+      const words = SHARE_WORDS[lang];
+      const title = item.kind === "app" ? item.title(lang) : item.title(lang) + " · " + pick(who, lang);
+      const text = item.text(lang);
+      const target = "../index.html" + (lang === "en" ? "?lang=en" : "") + "#" + item.route;
+      const picture = item.image || "assets/img/share.png";
+      const pictureUrl = site ? site + "/" + picture : "../" + picture;
+      const page = [
+        "<!DOCTYPE html>",
+        `<html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">`,
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        `<title>${esc(title)}</title>`,
+        `<meta name="description" content="${esc(text)}">`,
+        '<meta name="robots" content="noindex, follow">',
+        '<meta property="og:type" content="website">',
+        `<meta property="og:site_name" content="${esc(pick(who, lang))}">`,
+        `<meta property="og:title" content="${esc(title)}">`,
+        `<meta property="og:description" content="${esc(text)}">`,
+        `<meta property="og:image" content="${esc(pictureUrl)}">`,
+        `<meta property="og:locale" content="${lang === "ar" ? "ar_JO" : "en_GB"}">`,
+        site ? `<meta property="og:url" content="${esc(site + "/s/" + name)}">` : "",
+        `<meta name="twitter:card" content="${item.image ? "summary" : "summary_large_image"}">`,
+        `<meta http-equiv="refresh" content="0; url=${esc(target)}">`,
+        '<style>body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#FFFDF9;color:#16264F;line-height:1.7}a{color:#0B67B2;font-weight:700}</style>',
+        "</head>",
+        "<body>",
+        `<h1>${esc(item.title(lang))}</h1>`,
+        `<p>${esc(text)}</p>`,
+        `<p>${esc(words.going)}</p>`,
+        `<p><a href="${esc(target)}">${esc(words.open)}</a></p>`,
+        "</body>",
+        "</html>",
+        "",
+      ].filter((line) => line !== "").join("\n");
+      written.add(name);
+      const file = path.join(folder, name);
+      if ((await readFile(file, "utf8").catch(() => "")) !== page) {
+        await writeFile(file, page);
+        changed += 1;
+      }
+    }
+  }
+  let removed = 0;
+  for (const entry of await readdir(folder).catch(() => [])) {
+    if (entry.endsWith(".html") && !written.has(entry)) {
+      await unlink(path.join(folder, entry));
+      removed += 1;
+    }
+  }
+  notes.push(`Share pages in public/s/: ${written.size} (${changed} written, ${removed} removed). Links ${site ? "use " + site : "use the page's own address, as siteUrl in config.js is empty"}.`);
+}
+
 async function writeOfflineFile() {
   const files = (await walk(pub)).filter((file) => file.rel !== "sw.js");
   const hash = createHash("sha256");
@@ -558,14 +705,18 @@ async function checkFirstScreen() {
 
 async function report(savedSet) {
   const files = await walk(pub);
-  const wide = Math.max(4, ...files.map((file) => file.rel.length));
+  const wide = Math.max(4, ...files.filter((file) => !file.rel.startsWith("s/")).map((file) => file.rel.length));
   console.log(`${"File".padEnd(wide)}  ${"Size".padStart(10)}  Offline`);
   console.log(`${"-".repeat(wide)}  ${"-".repeat(10)}  -------`);
   let total = 0;
+  let shared = 0;
+  let sharedBytes = 0;
   for (const file of files) {
     total += file.size;
+    if (file.rel.startsWith("s/")) { shared += 1; sharedBytes += file.size; continue; }
     console.log(`${file.rel.padEnd(wide)}  ${kilobytes(file.size).padStart(10)}  ${savedSet.has(file.rel) ? "saved" : ""}`);
   }
+  if (shared) console.log(`${`s/ (${shared} share pages)`.padEnd(wide)}  ${kilobytes(sharedBytes).padStart(10)}`);
   console.log(`${"-".repeat(wide)}  ${"-".repeat(10)}  -------`);
   console.log(`${`Total: ${files.length} files`.padEnd(wide)}  ${kilobytes(total).padStart(10)}`);
 }
@@ -573,6 +724,7 @@ async function report(savedSet) {
 await writeAppName();
 await checkManifest();
 await previewLine();
+await writeSharePages();
 const savedSet = await writeOfflineFile();
 await checkFirstScreen();
 await checkGreeting();

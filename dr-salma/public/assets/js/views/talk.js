@@ -105,8 +105,11 @@ export function mount(root, ctx) {
   const lead = el("p", { class: "answer__lead", dir: "auto", hidden: true });
   const heading = el("h2", { class: "answer__title", dir: "auto", hidden: true });
   const words = el("p", { class: "answer__text", dir: "auto" });
+  // A rumour correction is laid out in the campaign's order: the fact first and large, then the rumour with a warning
+  // mark, why, the fact again in a few words; the step, the sources and the review stamp follow in the foot.
+  const correction = el("div", { class: "rcard", hidden: true });
   const foot = el("div", { class: "answer__foot" });
-  const answer = el("article", { class: "answer tabcard no-tab", hidden: true }, tabBtn, el("div", { class: "answer__words" }, heading, lead, words), foot);
+  const answer = el("article", { class: "answer tabcard no-tab", hidden: true }, tabBtn, el("div", { class: "answer__words" }, heading, lead, words, correction), foot);
 
   const clarifyBox = el("div", { class: "clarify", hidden: true });
   const followBox = el("div", { class: "chips chips--follow", hidden: true });
@@ -631,6 +634,7 @@ export function mount(root, ctx) {
     heading.lang = turnLang;
     if (heading.textContent !== titleText) heading.textContent = titleText;
     if (words.textContent !== text) words.textContent = text || "";
+    paintCorrection(done && turn && turn.rumour ? turn : null, turnLang);
 
     if (first) { first = false; paintAnswerRest(); return; }
     if (restDue) return;
@@ -638,6 +642,71 @@ export function mount(root, ctx) {
     afterPaint(() => { restDue = false; if (!gone) paintAnswerRest(); });
   }
   let first = true; // the screen's very first picture is painted whole
+
+  // The first sentence of a text (the "fact again, in a few words").
+  function firstSentence(text) {
+    const clean = String(text || "").replace(/\s+/g, " ").trim();
+    const match = /^.+?[.!؟?](?=\s|$)/.exec(clean);
+    return match ? match[0] : clean;
+  }
+  let correctionFor = "";
+  function paintCorrection(turn, turnLang) {
+    const item = turn && turn.rumour && String(turn.rumour.fact || "").trim() ? turn.rumour : null;
+    answer.classList.toggle("answer--rumour", !!item);
+    words.hidden = !!item;
+    correction.hidden = !item;
+    if (!item) { correction.replaceChildren(); correctionFor = ""; return; }
+    const key = turn.id + "|" + turnLang;
+    if (correctionFor === key) return;
+    correctionFor = key;
+    const verdict = ["rumour", "partly", "fact"].includes(item.verdict) ? item.verdict : "rumour";
+    correction.dataset.verdict = verdict;
+    correction.lang = turnLang;
+    const again = verdict !== "fact" ? firstSentence(item.fact) : "";
+    correction.replaceChildren(
+      el("p", { class: "rcard__label" }, icon("check"), el("span", { text: t("talk.rumour.fact") })),
+      el("p", { class: "rcard__fact", dir: "auto", text: item.fact }),
+      item.statement ? el("div", { class: "rcard__said", dataset: { verdict } },
+        el("p", { class: "rcard__saidLabel" }, icon(verdict === "fact" ? "check" : "alert"), el("span", { text: t("talk.rumour.said." + verdict) })),
+        el("p", { class: "rcard__statement", dir: "auto", text: item.statement })) : null,
+      item.why ? el("h3", { class: "rcard__whyH", text: t("talk.rumour.why." + verdict) }) : null,
+      item.why ? el("p", { class: "rcard__why", dir: "auto", text: item.why }) : null,
+      again && again !== item.fact.trim() && item.why ? el("p", { class: "rcard__again", dir: "auto" }, el("b", { text: t("talk.rumour.again") }), " ", again) : null
+    );
+  }
+
+  // The name of the first source of an answer, for the text that is shared.
+  function sourceName(ids) {
+    for (const id of ids || []) {
+      const found = typeof ctx.findSource === "function" ? ctx.findSource(id) : null;
+      if (found && (found.who || found.title)) return found.who || found.title;
+    }
+    return "";
+  }
+  function shareTurn(turn) {
+    if (typeof ctx.share !== "function" || !turn) return;
+    const source = sourceName(turn.sources);
+    if (turn.rumour) {
+      ctx.share({ kind: "rumour", id: turn.rumour.id, title: t("talk.rumour.fact"), rumour: turn.rumour, source });
+      return;
+    }
+    const cardId = (turn.cardIds || [])[0] || "";
+    const topicId = !cardId ? (turn.topicIds || [])[0] || "" : "";
+    ctx.share({ kind: cardId ? "card" : topicId ? "topic" : "app", id: cardId || topicId, title: L(config.salma.name), text: turn.text || "", brief: true, source });
+  }
+  // Her colleague's field: a short line, and inside the merged app a button to his room. On her own she gives the line
+  // that the subject is outside her field, with no button.
+  function handoverRow(turn) {
+    const given = turn && turn.handover;
+    if (!given || turn.kind === "emergency" || turn.kind === "urgent") return null;
+    const links = typeof ctx.appLinks === "function" ? ctx.appLinks() : null;
+    const withButton = !!(links && links.omar && given.to === "omar");
+    const line = withButton ? given.line : (given.alone || "");
+    if (!String(line || "").trim()) return null;
+    return el("div", { class: "handover", dataset: { to: given.to || "", button: String(withButton) } },
+      el("p", { class: "handover__line", dir: "auto", text: line }),
+      withButton ? el("a", { class: "btn handover__go", href: links.omar, dataset: { act: "handover" } }, icon("swap"), t("talk.handover.go")) : null);
+  }
   function paintAnswerRest() {
     const turn = latest;
     const live = partial && (!turn || partial.id === turn.id || !turn.done);
@@ -655,12 +724,27 @@ export function mount(root, ctx) {
 
     const parts = [];
     const notes = done ? notesFor(turn) : null;
-    if (notes) parts.push(notes);
-    if (count && turn.inferred) parts.push(el("p", { class: "answer__hint", text: t("talk.inferred") }));
-    if (count) parts.push(chips);
-    if (done && turn.nextStep) parts.push(el("p", { class: "answer__step", dir: "auto" }, el("b", { text: t("talk.nextStep") }), stepParts(turn.nextStep)));
+    const step = done && turn.nextStep ? el("p", { class: "answer__step", dir: "auto" }, el("b", { text: t("talk.nextStep") }), stepParts(turn.nextStep)) : null;
+    if (done && turn.rumour) {
+      // a correction: one step, then the sources, then the review stamp
+      if (step) parts.push(step);
+      if (count) parts.push(chips);
+      if (notes) parts.push(notes);
+    } else {
+      if (notes) parts.push(notes);
+      if (count && turn.inferred) parts.push(el("p", { class: "answer__hint", text: t("talk.inferred") }));
+      if (count) parts.push(chips);
+      if (step) parts.push(step);
+    }
+    const hand = done ? handoverRow(turn) : null;
+    if (hand) parts.push(hand);
     const helped = done ? helpfulRow(turn) : null;
     if (helped) parts.push(helped);
+    // her answers can be shared (the first sentences and the name of the source); a correction leads with its fact
+    if (done && turn && ["answer", "bridge"].includes(turn.kind) && (count || turn.rumour) && typeof ctx.share === "function") {
+      parts.push(el("div", { class: "answer__share" },
+        el("button", { class: "linkbtn answer__shareBtn", type: "button", dataset: { act: "share-answer" }, "aria-label": t("talk.shareAnswer"), onClick: () => shareTurn(turn) }, icon("share"), el("span", { text: t("talk.share") }))));
+    }
     foot.replaceChildren(...parts);
 
     paintFollow(done ? turn : null);
@@ -700,9 +784,14 @@ export function mount(root, ctx) {
   function chipFor(item, where) {
     const label = String((item && item.label) || (item && item.text) || "").trim();
     if (!label) return null;
-    return el("button", { class: "chip", type: "button", dir: "auto", dataset: { from: where }, onClick: () => pick(item, where) }, label);
+    const kind = item.videoId ? "video" : item.rumourId ? "rumour" : item.route ? "route" : "";
+    return el("button", { class: "chip", type: "button", dir: "auto", dataset: { from: where, kind }, onClick: () => pick(item, where) },
+      kind === "video" ? icon("play") : null, label);
   }
   function pick(item, where) {
+    // a related film opens its own screen; a related rumour is answered as a correction
+    if (item.videoId && typeof ctx.openVideo === "function") { ctx.openVideo(item.videoId); return; }
+    if (item.rumourId) { ctx.ask({ rumourId: item.rumourId, text: item.label || item.text }); return; }
     if (item.route) { ctx.go(item.route); return; }
     if (item.topicId && where === "follow" && !item.text) { ctx.go("topic-" + item.topicId); return; }
     if (item.cardId) { ctx.ask({ cardId: item.cardId, text: item.text || item.label }); return; }
@@ -710,7 +799,7 @@ export function mount(root, ctx) {
     ctx.ask(item.text || item.label);
   }
 
-  const keyOf = (item) => String((item && (item.cardId || item.topicId || item.route || item.label || item.text)) || "");
+  const keyOf = (item) => String((item && (item.cardId || item.topicId || item.videoId || item.rumourId || item.route || item.label || item.text)) || "");
   function followList(turn) {
     // Her greeting offers the same starter questions that the question row already shows, so they are not shown twice.
     if (!turn || !turn.done || !Array.isArray(turn.followUps) || turn.kind === "greeting" || (clarify && turn.kind === "clarify")) return [];

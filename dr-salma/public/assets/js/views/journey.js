@@ -7,6 +7,21 @@
 // What it costs: nothing.
 
 import { chipsFor, cardStamp } from "./sources.js";
+import { journeyTabs } from "./parts.js";
+
+// The child-care topics of the library that belong with each visit of the vaccine journey (newborn care at birth,
+// starting solids at the 6 to 9 month visits, and so on). A topic shows only when the library holds it.
+const CARE_AT = {
+  birth: ["child-newborn-care", "child-safe-sleep"],
+  m2: ["child-safe-sleep", "child-growth-development"],
+  m3: ["child-growth-development", "child-cough-cold"],
+  m4: ["child-growth-development", "child-safe-sleep"],
+  m6: ["child-starting-solids", "child-teeth"],
+  m9: ["child-starting-solids", "child-nutrition-anaemia", "child-home-safety"],
+  m12: ["child-nutrition-anaemia", "child-teeth", "child-home-safety"],
+  m18: ["child-growth-development", "child-teeth", "child-home-safety"],
+  school: ["child-teeth", "child-medicines-safety", "child-nutrition-anaemia"]
+};
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -120,10 +135,17 @@ export function mount(root, ctx) {
         el("div", { class: "stop__panel", id: pid, role: "region", "aria-labelledby": pid + "-b", hidden: !isOpen }, isOpen ? body() : null)));
   }
 
+  // The child-care topics for this visit (only those of the "children" shelf that exist).
+  function careTopics(visit) {
+    const topics = ((ctx.health && ctx.health.topics) || []).filter((topic) => topic.group === "children");
+    return (CARE_AT[visit.id] || []).map((id) => topics.find((topic) => topic.id === id)).filter(Boolean);
+  }
+
   function visitBody(visit) {
     const lang = ctx.lang();
     const text = (visit.text && visit.text[lang]) || "";
     const related = (visit.cardIds || []).map(cardById).filter(Boolean);
+    const care = careTopics(visit);
     return [
       draft(visit.arDraft),
       el("p", { class: "stop__text", text }),
@@ -131,7 +153,11 @@ export function mount(root, ctx) {
       el("button", { class: "btn btn--primary", type: "button", dataset: { act: "explain" }, onClick: () => ctx.explain({ title: L(visit.age), text, sources: visit.sources }) },
         ctx.icon ? ctx.icon("talk") : null, t("journey.explain")),
       related.length ? el("p", { class: "label", text: t("journey.related") }) : null,
-      related.length ? el("div", { class: "stop__chips" }, related.map((card) => el("button", { class: "chip", type: "button", dataset: { card: card.id }, onClick: () => ctx.ask({ cardId: card.id }) }, (card.chip && card.chip[lang]) || card.title))) : null
+      related.length ? el("div", { class: "stop__chips" }, related.map((card) => el("button", { class: "chip", type: "button", dataset: { card: card.id }, onClick: () => ctx.ask({ cardId: card.id }) }, (card.chip && card.chip[lang]) || card.title))) : null,
+      care.length ? el("div", { class: "stop__care" },
+        el("p", { class: "label", text: t("journey.care") }),
+        care.map((topic) => el("a", { class: "topiclink topiclink--care", href: "#topic-" + topic.id, dataset: { topic: topic.id } },
+          el("span", { class: "topiclink__title", text: L(topic.title) })))) : null
     ];
   }
 
@@ -207,11 +233,14 @@ export function mount(root, ctx) {
         if (again) again.focus({ preventScroll: true });
       } }, label)));
     root.replaceChildren(el("section", { class: "vpage journey", dataset: { track } },
+      journeyTabs(ctx, "journey"),
       el("header", { class: "vhead" },
         el("h1", { class: "vhead__title", text: t("journey.title") }),
         el("p", { class: "vhead__lead", text: t("journey.lead") })),
       seg,
-      el("div", { class: "journey__sheet" }, track === "child" ? childTrack() : lifeTrack())));
+      el("div", { class: "journey__sheet" }, track === "child" ? childTrack() : lifeTrack()),
+      typeof ctx.share === "function" ? el("div", { class: "row journey__share" },
+        el("button", { class: "btn btn--ghost", type: "button", dataset: { act: "share-journey" }, onClick: () => ctx.share({ kind: "journey", id: "", title: t("journey.title"), text: t("journey.shareText") }) }, ctx.icon("share"), t("journey.share"))) : null));
   }
 
   render();

@@ -12,12 +12,47 @@
   var SVG = '<svg class="omar-svg" viewBox="0 0 400 440" role="img" aria-label="__LABEL__"><defs><linearGradient id="obg__U__" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9E2FB"/><stop offset="1" stop-color="#52A5E5"/></linearGradient><linearGradient id="osk__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8BB96"/><stop offset=".5" stop-color="#DFAC86"/><stop offset="1" stop-color="#CE956E"/></linearGradient><linearGradient id="oct__U__" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7EEF7"/></linearGradient><linearGradient id="ohr__U__" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B302C"/><stop offset="1" stop-color="#1C1716"/></linearGradient><clipPath id="odc__U__"><circle cx="200" cy="220" r="200"/></clipPath><clipPath id="oel__U__"><path d="M152 168C159 160.5 179 160 186 168C179 174 159 174.5 152 168Z"/></clipPath><clipPath id="oer__U__"><path d="M214 168C221 160 241 160.5 248 168C241 174.5 221 174 214 168Z"/></clipPath><clipPath id="om1__U__"><path d="M182 222C192 227 208 227 218 222C213 235 187 235 182 222Z"/></clipPath><clipPath id="om2__U__"><path d="M184 220.500C193 224 207 224 216 220.500C217 241 183 241 184 220.500Z"/></clipPath></defs><circle cx="200" cy="220" r="200" fill="url(#obg__U__)"/><g clip-path="url(#odc__U__)"><g class="o-body"><path d="M18 440C22 356 74 322 146 304L254 304C326 322 378 356 382 440Z" fill="url(#oct__U__)"/><path d="M158 304L200 384L242 304Z" fill="#B7D6F4"/><path d="M191 340L200 330L209 340L205 356L195 356Z" fill="#16264F"/><path d="M195 356L205 356L211 440L189 440Z" fill="#1C3266"/><path d="M146 304L124 360L164 378L186 440L52 440C56 392 80 338 146 304Z" fill="#FFFFFF"/><path d="M254 304L276 360L236 378L214 440L348 440C344 392 320 338 254 304Z" fill="#EEF3F9"/><path d="M146 304L124 360L164 378L186 440M254 304L276 360L236 378L214 440" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M156 300L176 284L200 332L174 346Z" fill="#DCEBFB"/><path d="M244 300L224 284L200 332L226 346Z" fill="#CBE2F8"/><rect x="238" y="374" width="50" height="28" rx="5" fill="#0B67B2"/><path d="M250 380c4.4 5.2 6.2 8 6.2 11.200a6.2 6.2 0 0 1-12.4 0c0-3.2 1.8-6 6.2-11.200z" fill="#fff"/><rect x="262" y="383" width="20" height="3.6" rx="1.8" fill="#fff"/><rect x="262" y="391" width="13" height="3.6" rx="1.8" fill="#9CCBF0"/><path d="M168 244L168 298C180 322 220 322 232 298L232 244Z" fill="#CE956E"/><path d="M168 262C186 288 214 288 232 262L232 244L168 244Z" fill="#B27650"/></g></g><g class="o-head"><path d="M135 178C124 132 132 86 160 66C196 44 250 52 266 96C274 120 270 152 265 178C266 152 262 130 252 116L148 116C138 130 134 152 135 178Z" fill="#1C1716"/><path d="M138 166C126 162 122 176 126 188C129 198 136 202 141 198Z" fill="#D9A27C"/><path d="M262 166C274 162 278 176 274 188C271 198 264 202 259 198Z" fill="#C0855E"/><path d="M132 174C129 180 130 188 135 192" fill="none" stroke="#B27650" stroke-width="2" stroke-linecap="round"/><path d="M268 174C271 180 270 188 265 192" fill="none" stroke="#A66C48" stroke-width="2" stroke-linecap="round"/><path d="M137 166C135 120 160 92 200 92C240 92 265 120 263 166C263 202 255 230 238 247C226 259 212 265 200 265C188 265 174 259 162 247C145 230 137 202 137 166Z" fill="url(#osk__U__)"/><ellipse cx="186" cy="130" rx="32" ry="10" fill="#F4D2B3" opacity=".4"/><path fill-rule="evenodd" fill="#2A2321" opacity=".88" d="M138 186C141 214 150 237 165 251C177 262 190 266 200 266C210 266 223 262 235 251C250 237 259 214 262 186C260 204 254 220 244 228C238 216 224 207 200 209C176 207 162 216 156 228C146 220 140 204 138 186ZM178 222C185 213 215 213 222 222C219 243 181 243 178 222Z"/><path d="M167 216C178 205 192 205.5 200 209.500C208 205.5 222 205 233 216C222 213.5 210 214 200 217C190 214 178 213.5 167 216Z" fill="#231C1B"/><path d="M137 164C132 136 132 108 146 86C158 62 190 46 224 52C252 58 268 82 268 116C268 134 266 150 263 164C262 150 259 138 254 128C251 118 247 108 240 100C226 104 206 103 190 108C172 113 158 123 150 137C144 147 140 156 137 164Z" fill="url(#ohr__U__)"/><path d="M232 96C208 80 176 84 152 106" fill="none" stroke="#5A4A43" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M240 86C214 64 178 66 154 88" fill="none" stroke="#5A4A43" stroke-width="3.5" stroke-linecap="round" opacity=".4"/><path d="M252 104C248 84 234 70 216 64" fill="none" stroke="#5A4A43" stroke-width="3" stroke-linecap="round" opacity=".35"/><g class="o-brows"><path d="M149 153C159 144 176 143 188 149L187 155.500C176 151 162 151 151 158.500Z" fill="#221C1B"/><path d="M251 153C241 144 224 143 212 149L213 155.500C224 151 238 151 249 158.500Z" fill="#221C1B"/></g><g clip-path="url(#oel__U__)"><rect x="148" y="152" width="42" height="28" fill="#FCFCFC"/><g class="o-iris"><circle cx="169.5" cy="167" r="8.6" fill="#6B4426"/><circle cx="169.5" cy="167" r="3.8" fill="#1B1210"/><circle cx="172.2" cy="164.4" r="1.8" fill="#fff"/></g></g><g clip-path="url(#oer__U__)"><rect x="210" y="152" width="42" height="28" fill="#FCFCFC"/><g class="o-iris"><circle cx="230.5" cy="167" r="8.6" fill="#6B4426"/><circle cx="230.5" cy="167" r="3.8" fill="#1B1210"/><circle cx="233.2" cy="164.4" r="1.8" fill="#fff"/></g></g><g class="o-lids"><path d="M150 168C158 157 180 156.5 188 168C180 176 158 176.5 150 168Z" fill="#DDAA84"/><path d="M212 168C220 156.5 242 157 250 168C242 176.5 220 176 212 168Z" fill="#D29B74"/><path d="M152 169.500C160 173 178 173 186 169.500M214 169.500C222 173 240 173 248 169.5" fill="none" stroke="#221C1B" stroke-width="2.6" stroke-linecap="round"/></g><path d="M150.5 168.500C158 159 179 158.5 187.5 168M212.5 168C221 158.5 242 159 249.5 168.5" fill="none" stroke="#221C1B" stroke-width="3.2" stroke-linecap="round"/><path d="M157 176.500C165 179.5 176 179.5 183 176.500M217 176.500C224 179.5 235 179.5 243 176.5" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M204 172C206 185 211 192 209 198C206 203 196 203 191 199" fill="none" stroke="#B27650" stroke-width="3" stroke-linecap="round"/><g class="o-m o-m1"><path d="M182 222C192 227 208 227 218 222C213 235 187 235 182 222Z" fill="#5A211C"/><g clip-path="url(#om1__U__)"><path d="M180 219L220 219L220 227.500C208 231 192 231 180 227.500Z" fill="#fff"/></g><path d="M180 221.500C192 227 208 227 220 221.5" fill="none" stroke="#7A3B2E" stroke-width="2.4" stroke-linecap="round"/><path d="M190 234C196 236.5 204 236.5 210 234" fill="none" stroke="#C17A66" stroke-width="2.2" stroke-linecap="round"/></g><g class="o-m o-m0"><path d="M183 224C192 229.5 208 229.5 217 224" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/><path d="M191 233C197 235 203 235 209 233" fill="none" stroke="#C17A66" stroke-width="2" stroke-linecap="round"/></g><g class="o-m o-m2"><path d="M184 220.500C193 224 207 224 216 220.500C217 241 183 241 184 220.500Z" fill="#4A1815"/><g clip-path="url(#om2__U__)"><path d="M182 218L218 218L218 225.500C207 228.5 193 228.5 182 225.500Z" fill="#fff"/><ellipse cx="200" cy="239" rx="11" ry="6" fill="#C2665A"/></g><path d="M184 220.500C193 224 207 224 216 220.5" fill="none" stroke="#7A3B2E" stroke-width="2.2" stroke-linecap="round"/></g><g class="o-m o-m3"><ellipse cx="200" cy="227" rx="9.5" ry="8.5" fill="#4A1815"/><path d="M193 222.500C197 224.5 203 224.5 207 222.500L206 220.500C202 219.5 198 219.5 194 220.500Z" fill="#fff"/><ellipse cx="200" cy="227" rx="9.5" ry="8.5" fill="none" stroke="#7A3B2E" stroke-width="2.2"/></g></g><g clip-path="url(#odc__U__)" class="o-hands"><g class="o-hand o-hand-e"><g transform="translate(84 348) rotate(-30)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-w"><g transform="translate(326 336) rotate(9)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-19 -15L-38 -43" stroke="#DDAA84" stroke-width="13.5" stroke-linecap="round" fill="none"/><path d="M-25 -2Q-29 -30 -24.5 -55L24 -55Q28.5 -30 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-98" width="11.4" height="52" rx="5.7" fill="#E4B48F"/><rect x="-11.8" y="-108" width="11.4" height="62" rx="5.7" fill="#E1B08A"/><rect x="0.9" y="-102" width="11.4" height="56" rx="5.7" fill="#DCA983"/><rect x="13.6" y="-88" width="10.6" height="42" rx="5.3" fill="#D6A17A"/><path d="M-15 -24Q0 -15 17 -27" fill="none" stroke="#B27650" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><path d="M-12 -38Q0 -31 13 -39" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".35"/><path d="M-20 -18Q-14 -26 -12 -40" fill="none" stroke="#B27650" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></g></g><g class="o-hand o-hand-p"><g transform="translate(326 340) rotate(5)"><path d="M-33 170L-25 4Q0 -5 25 4L33 170Z" fill="url(#oct__U__)" stroke="#C3D0E3" stroke-width="2.5" stroke-linejoin="round"/><path d="M-25.5 16Q0 7 25.5 16" fill="none" stroke="#C3D0E3" stroke-width="2.5" stroke-linecap="round"/><path d="M-17 4Q0 -3 17 4L17 -6L-17 -6Z" fill="#B7D6F4"/><path d="M-25 -2Q-29 -28 -24.5 -50L24 -50Q28.5 -28 25 -2Q0 7 -25 -2Z" fill="url(#osk__U__)"/><rect x="-24.5" y="-112" width="12" height="70" rx="6" fill="#E4B48F"/><rect x="-11.5" y="-62" width="36.5" height="24" rx="10" fill="#D9A27C"/><path d="M0.5 -60L0.5 -42M12.5 -60L12.5 -42" stroke="#B27650" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><rect x="-20" y="-41" width="34" height="13" rx="6.5" transform="rotate(-10 -3 -34)" fill="#E1B08A" stroke="#C99670" stroke-width="1"/></g></g></g></svg>';
   DW.omarSVG = function (uid) { return SVG.split("__U__").join(uid).replace("__LABEL__", esc(T(CO.name) + L("، ", ", ") + T(CO.role))); };
   /* A real photograph or two looping videos replace the drawing when their files exist (see config.js). */
+  /* His stage (uid "p") keeps the drawing as the instant placeholder until his figure takes its place (see HIS FIGURE below).
+     The small places (beside the subtitles, on the home page) show a still picture of the figure, made by tools/make-portrait.mjs. */
+  DW.omarStill = function (sizes) {
+    var alt = esc(T(CO.name) + L("، ", ", ") + T(CO.role));
+    return '<picture class="ostill"><source type="image/webp" srcset="assets/img/dr-omar.webp 512w, assets/img/dr-omar@2x.webp 1024w" sizes="' + sizes + '"><img src="assets/img/dr-omar.png" srcset="assets/img/dr-omar.png 512w, assets/img/dr-omar@2x.png 1024w" sizes="' + sizes + '" width="512" height="512" alt="' + alt + '" decoding="async"></picture>';
+  };
   DW.omarFigure = function (uid) {
-    var h = '<div class="ofig" id="ofig-' + uid + '">' + DW.omarSVG(uid);
+    var h = '<div class="ofig' + (uid === "p" ? "" : " ofig-still") + '" id="ofig-' + uid + '">' + (uid === "p" ? DW.omarSVG(uid) : DW.omarStill(uid === "c" ? "58px" : "min(210px, 56vw)"));
     if (CO.videoIdle) h += '<video class="ovid idle" src="' + esc(CO.videoIdle) + '" muted loop playsinline autoplay></video>' + (CO.videoTalk ? '<video class="ovid talk" src="' + esc(CO.videoTalk) + '" muted loop playsinline preload="auto"></video>' : "");
     else if (CO.photo) h += '<img class="ophoto" data-opt src="' + esc(CO.photo) + '" alt="">';
     return h + "</div>";
   };
+
+  /* =============================== HIS FIGURE =============================== */
+  /* Once the page has been painted, his figure from the shared avatar module (assets/js/omar-figure.js, character "omar")
+     fades in over the drawing on his stage, in the same box: 3D when he first appears on a device that can draw it, then 2D,
+     as config.omar.avatar says. A real photograph or looping videos set in config.js win over it. When the module cannot be
+     loaded, or takes longer than a few seconds, the drawing simply stays; a browser without modules never asks for it. */
+  var FIG_WAIT = 5000, figLoad = "", figUntil = 0;
+  function fig(name, x, y) { var f = DW.omarFig; if (f && f.on && typeof f[name] === "function") { try { f[name](x, y); } catch (e) {} } }
+  function figLabel() { return T(CO.name) + L("، ", ", ") + T(CO.role) + L(". اضغط عليه ليتفاعل معك.", ". Press him and he responds."); }
+  function figure() {
+    var slot = qs("#ofig-p"), photo = slot && qs("img.ophoto", slot);
+    if (!slot || CO.videoIdle || figLoad === "failed") return;
+    /* the photograph is shown when its file exists: the figure comes only once it is known to be missing */
+    if (photo) { if (!photo.complete) { photo.addEventListener("error", function () { setTimeout(figure, 0); }); return; } if (photo.naturalWidth) return; }
+    var go = function () {
+      var at = qs("#ofig-p"); if (!at || !DW.omarFig || A.route() !== "omar") return;
+      DW.omarFig.mount(at, { lang: A.lang(), label: figLabel(), state: state, quiet: asked > 0, until: figUntil });
+    };
+    if (DW.omarFig) { go(); return; }
+    if (figLoad) return;
+    figLoad = "loading"; figUntil = Date.now() + FIG_WAIT;
+    var s = document.createElement("script");
+    s.type = "module"; s.src = "assets/js/omar-figure.js";
+    s.onload = function () { if (Date.now() > figUntil) { figLoad = "failed"; return; } figLoad = "ready"; go(); };
+    s.onerror = function () { figLoad = "failed"; };
+    document.head.appendChild(s);
+  }
+  /* not before the page's first picture, and never in the way of the first questions */
+  function figureLater() { var run = function () { setTimeout(figure, 0); }; if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.requestAnimationFrame(run); }); else run(); }
 
   /* =============================== UNDERSTANDING =============================== */
   function norm(s) {
@@ -775,10 +810,12 @@
     /* with no measure of the voice's loudness, the mouth moves by itself */
     if (s === "speaking" && !(call.on && call.heard)) { var seq = [2, 1, 3, 2, 0, 1, 2, 3, 1, 0, 2, 1], k = 0; mouth = setInterval(function () { k = (k + 1 + (Math.random() < 0.25 ? 1 : 0)) % seq.length; figs().forEach(function (f) { f.setAttribute("data-m", seq[k]); }); }, 130); }
     if (s !== "speaking" && held) { qsa(".ofig").forEach(function (f) { f.classList.remove(held); }); held = ""; }
+    fig("state", s);
   }
   /* In a live conversation the mouth opens with the loudness of his voice: closed, half open, open, round. */
   function mouthLevel(v) {
     if (!call.on || state !== "speaking") return;
+    fig("voice", v);
     if (v > 0.012 && !call.heard) { call.heard = true; clearInterval(mouth); mouth = null; }
     if (!call.heard) return;
     peak = Math.max(v, peak * 0.985, 0.04);
@@ -787,6 +824,7 @@
   }
   /* A movement of the hands or the head. ms: how long it lasts. hold: until the speaking stops. */
   function gesture(name, ms, hold) {
+    fig("gesture", name);
     var list = figs(); if (!list.length) return;
     clearTimeout(gtimer);
     list.forEach(function (f) { f.classList.remove("wave", "point", "nod", "explain"); void f.offsetWidth; f.classList.add(name); });
@@ -799,6 +837,9 @@
     if (a.urgent || a.parts.some(function (p) { return p.k === "pre"; }) || a.id === "personal" || a.id === "which.personal") gesture("point", 3200, speaking);
     else if (a.intent === "greet" || a.intent === "thanks" || a.intent === "bye" || a.intent === "close") gesture("wave", 2300);
     else if (a.ok) gesture(speaking ? "nod" : "explain", speaking ? 900 : 2600);
+    /* his figure: a raised open hand for a danger sign; an answer given in writing only is mouthed without sound */
+    if (a.urgent) fig("urgent");
+    if (!speaking && !call.on && !call.starting) fig("say", speech(a).map(function (x) { return x.text; }).join(" "));
   }
   function status(t) { var el = qs("#o-status"); if (el) el.textContent = t || ""; }
   function voices(lang) { try { return synth.getVoices().filter(function (v) { return v.lang.replace("_", "-").toLowerCase().indexOf(lang) === 0; }); } catch (e) { return []; } }
@@ -842,7 +883,7 @@
     if (list) {
       player = player || new Audio(); player.preload = "auto";
       var next = function () { if (k >= list.length) { done(); return; } try { player.src = list[k++]; var pr = player.play(); if (pr && pr.catch) pr.catch(done); } catch (e) { done(); } };
-      player.onplay = function () { if (state !== "speaking") { setState("speaking"); gestureFor(a, true); } }; player.onended = next; player.onerror = done;
+      player.onplay = function () { if (state !== "speaking") { setState("speaking"); gestureFor(a, true); } var p = player; fig("line", (lines[k - 1] || {}).text, function () { return p.currentTime * 1000; }); }; player.onended = next; player.onerror = done;
       next(); return;
     }
     if (!wanted || !CO.deviceVoice || !synth || typeof window.SpeechSynthesisUtterance !== "function") { gestureFor(a, false); return; }
@@ -852,7 +893,7 @@
       var u = new SpeechSynthesisUtterance(p.text);
       u.lang = pv.voice ? pv.voice.lang : ((CO.speak || {})[lang] || (lang === "ar" ? "ar-JO" : "en-US")); if (pv.voice) u.voice = pv.voice;
       u.rate = 1; u.pitch = pv.own ? 1 : 0.9;
-      u.onstart = function () { if (state !== "speaking") { setState("speaking"); gestureFor(a, true); } };
+      u.onstart = function () { if (state !== "speaking") { setState("speaking"); gestureFor(a, true); } fig("line", p.text); };
       u.onend = u.onerror = function () { fin++; if (fin >= n) { clearInterval(watch); watch = null; done(); } };
       try { synth.speak(u); } catch (e) {}
     });
@@ -866,7 +907,7 @@
     clips = {}; fetch(CO.clips, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { j = j || {}; clips = j.omar ? j : { omar: j }; if (clipSet() && A.route() === "omar") paint(false); }).catch(function () { clips = {}; });
   }
   /* Leaving the page hangs up: the microphone closes and nothing more is sent. What was said stays on the page for the visitor's return. */
-  DW.leave = function (p) { if (p !== "omar") { if (rec && listening) { try { rec.abort(); } catch (e) {} } listening = false; liveOff(); Live.stopChat(); stopSpeak(); clearInterval(ticker); ticker = null; } };
+  DW.leave = function (p) { if (p !== "omar") { fig("leave"); if (rec && listening) { try { rec.abort(); } catch (e) {} } listening = false; liveOff(); Live.stopChat(); stopSpeak(); clearInterval(ticker); ticker = null; } };
 
   /* =============================== THE CONVERSATION ===============================
      A conversation is short on purpose: after some minutes he offers the summary, and a little later he closes with it. */
@@ -908,7 +949,7 @@
     var d = sess.ids.length ? recData(sess.ids, A.clock()) : null, code = d && d.n ? pack(sess.ids, A.clock()) : "";
     sess.rec = code ? { d: d, code: code } : null; keep(code);
     var a = ans({ id: code ? "close" : "close.empty", intent: "close", ok: true, parts: [sp(code ? "close" : "closeEmpty")], rec: sess.rec });
-    talk.push({ a: a }); paint(true); speak(a); drawQR(code);
+    talk.push({ a: a }); paint(true); speak(a); drawQR(code); fig("moment", "farewell");
     A.send("omar-session", { n: asked, m: Math.round(elapsed() / 60000), k: why, r: d ? d.n : 0 });
   }
   function newTalk() {
@@ -1213,6 +1254,7 @@
     var f = qs("#o-form"); if (f) f.addEventListener("submit", function (e) { e.preventDefault(); unlock(); submit(qs("#o-q").value); });
     headRoom(); if (call.on) { caption(""); setState(state); }
     qsa(".ofig img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
+    figureLater();
     if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () {};
     clearInterval(ticker); ticker = setInterval(tick, 1000);
     if (asked < 1 && !sess.ended) setTimeout(function () { if (A.route() === "omar" && state === "idle") gesture("wave", 2300); }, 500);

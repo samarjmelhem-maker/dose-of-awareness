@@ -45,7 +45,7 @@
   --m-winter: #0B67B2; --m-pregnancy: #A3386C; --m-children: #0A7F63;
   --m-cancer: #6B4BA3; --m-after: #B4470F; --m-access: #3A4A75;
   /* health library groups (all AA with white text) */
-  --g-pregnancy: #8E2F5F; --g-medicines: #0A5F67; --g-gyn: #7A3E9D; --g-diseases: #9A4A12;
+  --g-children: #B5432E; --g-pregnancy: #8E2F5F; --g-medicines: #0A5F67; --g-gyn: #7A3E9D; --g-diseases: #9A4A12;
 
   --top-h: 54px;
   --tabbar-h: 62px;
@@ -171,6 +171,7 @@ html[lang="en"] .brand__name { font-family: var(--font); font-size: 1.05rem; fon
 .tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .tabbar a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: var(--tabbar-h); padding: 7px 2px 6px; color: var(--muted); font-size: .7rem; font-weight: 600; line-height: 1.4; text-decoration: none; }
 .tabbar a .icon { width: 25px; height: 25px; }
+.tabbar a span { max-width: 100%; white-space: nowrap; }
 .tabbar a[aria-current="page"] { color: var(--teal-deep); font-weight: 700; }
 .tabbar a[aria-current="page"]::before { content: ""; position: absolute; top: -1px; inset-inline: 22%; height: 3px; border-radius: 0 0 3px 3px; background: var(--teal-deep); }
 .tabbar a:focus-visible { outline-offset: -4px; box-shadow: none; }
@@ -418,6 +419,68 @@ html[lang="en"] .talk[data-dock="docked"] .who__name { font-size: 1rem; }
 .peek .stage__avatar { position: absolute; inset: 0; top: 0; bottom: 0; }
 .peek .s-avatar-tap { display: none; }
 @media (min-width: 900px) { .peek { width: 150px; height: 165px; inset-inline-end: 28px; bottom: 28px; } }
+
+/* ───────────────────────── corrections, hand-over and sharing ───────────────────────── */
+
+/* A correction: the fact first and large, then what people say under a warning mark, then why. Used in her answers
+   and on the rumours screen. */
+.rcard { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.rcard__label { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 1px 12px 1px 10px; border-radius: 999px; background: #E7F4EF; color: var(--green); font-size: var(--t-xs); font-weight: 800; letter-spacing: .02em; }
+.rcard__label .icon { width: 16px; height: 16px; stroke-width: 2.6; }
+.rcard__fact { font-size: 1.14rem; font-weight: 700; line-height: 1.8; color: var(--ink); overflow-wrap: anywhere; text-wrap: pretty; }
+html[lang="en"] .rcard__fact { line-height: 1.45; }
+.rcard__said { display: flex; flex-direction: column; gap: 2px; padding: var(--s2) var(--s3); border-inline-start: 4px solid var(--red); border-radius: 4px var(--radius-s) var(--radius-s) 4px; background: var(--red-wash); }
+[dir="rtl"] .rcard__said { border-radius: var(--radius-s) 4px 4px var(--radius-s); }
+.rcard__said[data-verdict="partly"] { border-inline-start-color: var(--amber-ink); background: var(--amber-wash); }
+.rcard__said[data-verdict="fact"] { border-inline-start-color: var(--green); background: #F1FAF6; }
+.rcard__saidLabel { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-xs); font-weight: 800; color: var(--red-deep); }
+.rcard__said[data-verdict="partly"] .rcard__saidLabel { color: var(--amber-ink); }
+.rcard__said[data-verdict="fact"] .rcard__saidLabel { color: #08664F; }
+.rcard__saidLabel .icon { width: 17px; height: 17px; stroke-width: 2.4; }
+.rcard__statement { font-size: var(--t-s); color: var(--ink); overflow-wrap: anywhere; }
+.rcard__said[data-verdict="rumour"] .rcard__statement { text-decoration: line-through; text-decoration-color: rgba(160, 31, 42, .55); text-decoration-thickness: 1.5px; }
+.rcard__whyH { margin-top: var(--s1); font-size: var(--t-s); color: var(--teal-deep); }
+.rcard__why { font-size: var(--t-m); overflow-wrap: anywhere; }
+.rcard__again { padding: var(--s2) var(--s3); border-radius: var(--radius-s); background: var(--mist); font-size: var(--t-s); font-weight: 600; }
+.rcard__again b { color: var(--teal-deep); }
+.rcard--compact { gap: 6px; }
+.rcard--compact .rcard__fact { font-size: 1.02rem; line-height: 1.7; }
+html[lang="en"] .rcard--compact .rcard__fact { line-height: 1.45; }
+.rcard--compact .rcard__said { padding: 4px 10px 6px; }
+.answer--rumour { --tab: var(--green); }
+.answer .rcard { margin-bottom: var(--s1); }
+
+/* Hand-over to the other doctor, under the answer that asks for it */
+.handover { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: var(--s3); border: 1.5px dashed var(--teal-deep); border-radius: var(--radius-s); background: #F3FAFA; }
+.handover__line { flex: 1 1 220px; font-size: var(--t-s); font-weight: 600; }
+.handover__go { min-height: 44px; border-color: var(--teal-deep); color: var(--teal-deep); background: #fff; }
+.handover__go:hover { background: #E8F4F5; }
+.answer__share { display: flex; justify-content: flex-end; }
+.answer__shareBtn { min-height: 40px; }
+.menu-item--app { border-color: var(--teal-deep); color: var(--teal-deep); }
+
+/* The app's own share sheet: the channels as large buttons, a copy box and the picture of a correction */
+.share__preview { padding: var(--s3); border-radius: var(--radius-s); background: var(--sand); font-size: var(--t-s); white-space: pre-line; overflow-wrap: anywhere; max-height: 9.5em; overflow: auto; }
+.share__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr)); gap: var(--s2); }
+.share__btn { display: flex; align-items: center; gap: var(--s2); min-height: 56px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font-weight: 600; font-size: var(--t-s); line-height: 1.4; text-decoration: none; text-align: start; }
+.share__btn:hover { border-color: var(--ink); }
+.share__logo { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #fff; font-family: var(--font); font-size: 1rem; font-weight: 800; line-height: 1; }
+.share__logo .icon { width: 20px; height: 20px; }
+.share__logo[data-channel="whatsapp"] { background: #075E54; }
+.share__logo[data-channel="facebook"] { background: #1459C4; }
+.share__logo[data-channel="x"], .share__logo[data-channel="tiktok"] { background: #0F1419; }
+.share__logo[data-channel="telegram"] { background: #1B6FA0; }
+.share__logo[data-channel="instagram"] { background: #A8327A; }
+.share__logo[data-channel="youtube"] { background: #B8111A; }
+.share__logo[data-channel="copy"] { background: var(--teal-deep); }
+.share__copybox { display: flex; flex-direction: column; gap: 6px; }
+.share__field { width: 100%; min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--ink); border-radius: var(--radius-s); background: #fff; font-size: var(--t-s); }
+.share__status { font-size: var(--t-s); font-weight: 700; color: var(--green); }
+.share__status:empty { display: none; }
+.share__pic { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; gap: var(--s3); padding: var(--s3); border: 1px solid var(--line); border-radius: var(--radius-s); background: #fff; }
+.share__pic img { display: block; width: 108px; height: auto; aspect-ratio: 4 / 5; border-radius: 8px; box-shadow: 0 2px 10px rgba(22, 38, 79, .18); }
+.share__note { margin-top: var(--s1); }
+@media (max-width: 359px) { .share__pic { grid-template-columns: minmax(0, 1fr); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; scroll-behavior: auto !important; }

@@ -6,6 +6,7 @@
 // What it costs: nothing.
 
 import { chipsFor } from "./sources.js";
+import { journeyTabs } from "./parts.js";
 
 export function mount(root, ctx) {
   const { el, t, L, kb, store } = ctx;
@@ -125,6 +126,7 @@ export function mount(root, ctx) {
     const empty = !questions.length && !steps.length;
     copyHelp = el("div", { class: "visit__copyhelp", hidden: true });
     root.replaceChildren(el("section", { class: "vpage visit" },
+      journeyTabs(ctx, "visit"),
       el("header", { class: "vhead" },
         el("h1", { class: "vhead__title", text: t("visit.title") }),
         el("p", { class: "vhead__lead", text: t("visit.lead") })),

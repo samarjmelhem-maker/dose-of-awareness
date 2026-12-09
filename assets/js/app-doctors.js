@@ -46,7 +46,7 @@
   function face(id, cls) {
     var alt = esc(id === "omar" ? L("د. عمر، شخصية مرسومة", "Dr Omar, a drawn character") : L("د. سلمى، شخصية مرسومة", "Dr Salma, a drawn character"));
     return '<span class="doc-face' + (cls ? " " + cls : "") + '">' + (id === "omar"
-      ? '<img src="assets/img/dr-omar.png" width="512" height="512" alt="' + alt + '" decoding="async">'
+      ? '<picture><source type="image/webp" srcset="assets/img/dr-omar.webp 1x, assets/img/dr-omar@2x.webp 2x"><img src="assets/img/dr-omar.png" srcset="assets/img/dr-omar.png 1x, assets/img/dr-omar@2x.png 2x" width="512" height="512" alt="' + alt + '" decoding="async"></picture>'
       : '<picture><source type="image/webp" srcset="assets/img/dr-salma.webp 1x, assets/img/dr-salma@2x.webp 2x"><img src="assets/img/dr-salma.png" srcset="assets/img/dr-salma.png 1x, assets/img/dr-salma@2x.png 2x" width="512" height="512" alt="' + alt + '" decoding="async"></picture>') + "</span>";
   }
   /* Three questions to try. Dr Omar's first two follow the open season, and his page starts on that vaccine. */

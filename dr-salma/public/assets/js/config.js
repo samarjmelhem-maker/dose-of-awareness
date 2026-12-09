@@ -49,6 +49,30 @@ export const config = {
   // Address of the campaign site
   campaignUrl: "https://samarjmelhem-maker.github.io/dose-of-awareness/",
 
+  // Her room inside the merged app (the campaign site with both doctors). These addresses lead from her room back to
+  // the app's home, to "Choose your doctor" and to Dr Omar's room. They are used only when the page's own address
+  // holds "/dr-salma/", it is not inside another site's frame, and it was not opened as her own app (?solo=1).
+  // Empty values ("") hide the links: she is then her own app (Mamadose) and nothing about Dr Omar is shown.
+  app: { home: "../../index.html", doctors: "../../doctors.html", omar: "../../omar.html" },
+
+  // Her own pages on social media. Paste the full address of a page once it exists; an empty value hides it.
+  // They are shown on her About page and added to the texts she shares.
+  doctors: {
+    salma: { social: { instagram: "", facebook: "", youtube: "", tiktok: "", x: "", whatsapp: "" } }
+  },
+
+  // Films.
+  //   embed      false = a film on a video site opens on that site (a plain link). true = after a tap, the site's own
+  //              player (its privacy mode) opens inside the page, for the sites that allow it. Never inside another
+  //              site's frame.
+  //   submitUrl  the address of a form or an e-mail link where doctors send a film for review. "" hides the button
+  //              "Send a film". Example: "mailto:vaccines@ju.edu.jo?subject=Film for Dr Salma"
+  //   hosts      extra video sites allowed for links, besides the usual ones (for example "videos.ju.edu.jo")
+  videos: { embed: false, submitUrl: "", hosts: [] },
+
+  // Sharing. hashtag is added to the texts that are shared (without the # sign). "" adds none.
+  share: { hashtag: "" },
+
   // Dr Salma herself
   salma: {
     name: { ar: "د. سلمى", en: "Dr Salma" },

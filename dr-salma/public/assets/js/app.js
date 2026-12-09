@@ -59,6 +59,26 @@ function isAlone() {
 }
 env.alone = isAlone();
 
+/* Inside the merged app: the addresses of its home, of "Choose your doctor" and of Dr Omar's room (config.js, app),
+   or null when she is on her own. They are offered only when the settings fill them, the page is not inside another
+   site's frame, its address holds "/dr-salma/" and it was not opened as her own app (?solo=1). */
+function appLinks() {
+  if (env.alone || env.inFrame || env.embed) return null;
+  const given = config.app && typeof config.app === "object" ? config.app : {};
+  const ok = (value) => (typeof value === "string" && value.trim() && !/^\s*(javascript|data):/i.test(value) ? value.trim() : "");
+  const links = { home: ok(given.home), doctors: ok(given.doctors), omar: ok(given.omar) };
+  return links.home || links.doctors || links.omar ? links : null;
+}
+// The merged app has one name on a phone's home screen: inside it, this room offers no installation of its own, and
+// the chooser of the merged app remembers that Dr Salma was the last doctor visited.
+if (appLinks()) {
+  try { const card = document.querySelector('link[rel="manifest"]'); if (card) card.remove(); } catch (e) { /* the card stays */ }
+  window.addEventListener("beforeinstallprompt", (event) => { event.preventDefault(); });
+}
+if (!env.alone && /\/dr-salma\//.test(location.pathname)) {
+  try { window.localStorage.setItem("dw.doctor", "salma"); } catch (e) { /* storage refused: the chooser simply does not mark her */ }
+}
+
 /* ───────────── small DOM helpers (data always goes in as text) ───────────── */
 
 export function el(tag, attrs, ...children) {
@@ -109,7 +129,15 @@ const ICONS = {
   globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.8 3 2.8 15 0 18 M12 3c-2.8 3-2.8 15 0 18",
   list: "M8.5 7H19 M8.5 12H19 M8.5 17H19 M5 7h.01 M5 12h.01 M5 17h.01",
   pin: "M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
-  arrow: "M5 12h14 M13 6l6 6-6 6"
+  arrow: "M5 12h14 M13 6l6 6-6 6",
+  videos: "M7 3.5h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z M10.2 9v6l5-3z",
+  play: "M8 5.5v13l10.5-6.5z",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  share: "M12 3.5v11 M8 7.5l4-4 4 4 M6 11.5H5v9h14v-9h-1",
+  link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+  download: "M12 4v11 M7.5 10.5 12 15l4.5-4.5 M5 19.5h14",
+  home: "M4 11 12 4.5 20 11 M6.5 9.5V19.5h11V9.5",
+  swap: "M7 7.5h11 M14.5 4 18 7.5 14.5 11 M17 16.5H6 M9.5 13 6 16.5 9.5 20"
 };
 export function icon(name) {
   const svg = document.createElementNS(SVG_NS, "svg");
@@ -332,6 +360,7 @@ function holdConversation() {
   let failed = false;
   let avatar = null;
   let unlocked = false;
+  let films = null;
   let waiting = [];
   let seq = 0;
   const kept = (key, allowed, fallback) => { const value = store.get(key, null); return allowed.includes(value) ? value : fallback; };
@@ -390,6 +419,8 @@ function holdConversation() {
     setCountry(code) { if (real) real.setCountry(code); else change({ country: code === "JO" || code === "OTHER" ? code : "" }); },
     setAbout(who) { if (real) pass("setAbout", [who]); else change({ about: ABOUTS.includes(who) ? who : "" }); },
     setSound(on) { pass("setSound", [on]); },
+    // The list of films, once it has arrived: the answers can then offer a related film.
+    setVideos(list) { films = list || null; pass("setVideos", [films]); },
     greet() {
       if (real) return real.greet();
       const had = own.turns.find((turn) => turn.kind === "greeting");
@@ -434,6 +465,7 @@ function holdConversation() {
       for (const event of EVENTS) { try { real.on(event, (payload) => emit(event, payload)); } catch (e) { /* that event is not offered */ } }
       try { if (avatar) real.setAvatar(avatar); } catch (e) { /* she still shows */ }
       try { if (unlocked && typeof real.unlock === "function") real.unlock(); } catch (e) { /* sound stays as it is */ }
+      try { if (films && typeof real.setVideos === "function") real.setVideos(films); } catch (e) { /* answers offer no film */ }
       emit("state", real.state);
       if (!queued.length) {
         if (before.turns.some((turn) => turn.kind === "greeting")) { try { real.greet(); } catch (e) { /* typing still works */ } }
@@ -486,21 +518,30 @@ function awaitingReview(kind, id) {
 
 /* ───────────── moving between screens ───────────── */
 
+// The bottom bar: Talk · Library · Videos · Rumours · Journey. "My visit" is the second part of the Journey tab.
 const TABS = [
   { id: "talk", icon: "talk" },
   { id: "learn", icon: "learn" },
-  { id: "journey", icon: "journey" },
+  { id: "videos", icon: "videos" },
   { id: "myths", icon: "myths" },
-  { id: "visit", icon: "visit" }
+  { id: "journey", icon: "journey" }
 ];
-const PAGES = { talk: "talk", learn: "learn", topics: "learn", journey: "journey", myths: "myths", visit: "visit", sources: "sources", about: "about" };
+const PAGES = { talk: "talk", learn: "learn", topics: "learn", journey: "journey", myths: "myths", rumours: "myths", visit: "visit", videos: "videos", sources: "sources", about: "about" };
+const TAB_OF = { visit: "journey", sources: "", about: "" };
+// Addresses that name one item: #topic-<id>, #video-<id>, #rumour-<id>, and #card-<id> (one of her answers, asked
+// in the conversation).
+const ONE = [["topic-", "topic", "learn"], ["video-", "videos", "videos"], ["rumour-", "myths", "myths"], ["card-", "talk", "talk"]];
 
 function readRoute() {
-  const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-  if (raw.startsWith("topic-") && raw.length > 6) return { name: "topic", id: raw.slice(6), hash: raw, tab: "learn" };
+  let raw = "";
+  try { raw = decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (e) { raw = ""; }
+  for (const [prefix, name, tab] of ONE) {
+    if (raw.startsWith(prefix) && raw.length > prefix.length) return { name, id: raw.slice(prefix.length), hash: raw, tab };
+  }
   const name = PAGES[raw] || "talk";
-  return { name, id: "", hash: raw || "talk", tab: name === "sources" || name === "about" ? "" : name };
+  return { name, id: "", hash: raw || "talk", tab: name in TAB_OF ? TAB_OF[name] : name };
 }
+const isAppRoute = (raw) => !!(PAGES[raw] || ONE.some(([prefix]) => raw.startsWith(prefix) && raw.length > prefix.length));
 // A change of screen is drawn at the tap itself. The browser's own notice of the new address arrives a few pictures
 // later; "drawnFor" remembers the address the screen was last drawn for, so that it is not drawn a second time.
 let drawnFor = null;
@@ -520,7 +561,7 @@ document.addEventListener("click", (event) => {
   if (!link || link.target === "_blank") return;
   let raw = "";
   try { raw = decodeURIComponent(link.getAttribute("href").slice(1)); } catch (e) { return; }
-  if (!(PAGES[raw] || (raw.startsWith("topic-") && raw.length > 6))) return;
+  if (!isAppRoute(raw)) return;
   event.preventDefault();
   go(link.getAttribute("href"));
 });
@@ -550,6 +591,13 @@ async function showRoute(opts) {
   const seq = ++routeSeq;
   const quiet = opts && opts.quiet;
   paintTabs(route);
+  // #card-<id>: one of her answers, shared as a link. It is asked in the conversation, and the address becomes #talk.
+  if (route.name === "talk" && route.id && route.hash.startsWith("card-")) {
+    const cardId = route.id;
+    try { history.replaceState(null, "", "#talk"); } catch (e) { /* the address keeps the card */ }
+    drawnFor = location.hash;
+    Promise.resolve(restReady).then(() => { if ((kb.cards || []).some((card) => card.id === cardId)) askSalma({ cardId }); });
+  }
   if (route.name === "talk") {
     if (page.view && page.view.unmount) { try { page.view.unmount(); } catch (e) { /* the screen is leaving anyway */ } }
     page = { key: "", view: null };
@@ -645,12 +693,19 @@ function openMore() {
   let opened = null;
   const state = convo.state || {};
   const close = () => opened && opened.close();
-  const items = [
+  const links = appLinks();
+  const items = [];
+  // Inside the merged app: back to "Choose your doctor" and to the app's home.
+  if (links && links.doctors) items.push(el("a", { class: "menu-item menu-item--app", href: links.doctors, dataset: { act: "switch-doctor" } }, icon("swap"), el("span", { text: t("more.switch") })));
+  if (links && links.home) items.push(el("a", { class: "menu-item menu-item--app", href: links.home, dataset: { act: "app-home" } }, icon("home"), el("span", { text: t("more.home") })));
+  items.push(
+    el("a", { class: "menu-item", href: "#visit", onClick: close }, icon("visit"), el("span", { text: t("nav.visit") })),
     el("a", { class: "menu-item", href: "#sources", onClick: close }, icon("source"), el("span", { text: t("nav.sources") })),
     el("a", { class: "menu-item", href: "#about", onClick: close }, icon("info"), el("span", { text: t("nav.about") })),
     el("button", { class: "menu-item", type: "button", lang: lang === "ar" ? "en" : "ar", dataset: { act: "lang" }, onClick: () => { close(); setLang(lang === "ar" ? "en" : "ar"); } },
-      icon("globe"), el("span", null, t("more.lang"), el("small", { lang, text: t("more.langHint") })))
-  ];
+      icon("globe"), el("span", null, t("more.lang"), el("small", { lang, text: t("more.langHint") }))),
+    el("button", { class: "menu-item", type: "button", dataset: { act: "share-app" }, onClick: () => { close(); shareApp(); } }, icon("share"), el("span", { text: t("share.app") }))
+  );
   if (state.can && state.can.speak) {
     items.push(el("button", { class: "menu-item", type: "button", "aria-pressed": String(!!state.sound), dataset: { act: "sound" }, onClick: () => { close(); setSound(!state.sound); } },
       icon(state.sound ? "sound" : "mute"), el("span", { text: t(state.sound ? "more.soundOn" : "more.soundOff") })));
@@ -732,7 +787,7 @@ function quietly(step) {
   try { return step(); } finally { hush--; }
 }
 
-// Goes to the conversation and asks. x is a question, or { cardId }, or { topicId, sectionKey }.
+// Goes to the conversation and asks. x is a question, or { cardId }, or { topicId, sectionKey }, or { rumourId }.
 function askSalma(x, opts) {
   go("talk");
   let text = "";
@@ -742,6 +797,10 @@ function askSalma(x, opts) {
     const card = (kb.cards || []).find((item) => item.id === x.cardId);
     how.cardId = x.cardId;
     text = x.text || (card && ((card.chip && card.chip[lang]) || card.title)) || x.cardId;
+  } else if (x && x.rumourId) {
+    // one rumour-or-fact item, answered as a correction (the fact first)
+    how.rumourId = x.rumourId;
+    text = x.text || x.label || x.rumourId;
   } else if (x && x.topicId) {
     const topic = (health.topics || []).find((item) => item.id === x.topicId);
     how.topicId = x.topicId;
@@ -760,11 +819,71 @@ function explain(passage) {
   return Promise.resolve().then(() => convo.explain(given)).catch(() => null);
 }
 
+/* ───────────── sharing and films (fetched only when they are first needed) ───────────── */
+
+let shareMod = null;
+function loadShare() {
+  if (!shareMod) shareMod = import("./share.js").catch((error) => { shareMod = null; throw error; });
+  return shareMod;
+}
+function shareKit() {
+  return { el, icon, t, L, lang, config, env, alone: env.alone, sheet, toast, announce };
+}
+function share(payload) {
+  return loadShare().then((mod) => mod.share(payload, shareKit())).catch(() => { toast(t("share.failed")); return ""; });
+}
+function shareApp() {
+  const app = config.appName && env.alone ? L(config.appName) : L(config.salma.name);
+  return share({ kind: "app", id: "", title: app, text: t("share.appText", { name: L(config.salma.name) }) });
+}
+
+// The films (assets/data/videos.js), checked once: reviewed ones only (unreviewed ones too during the preview, with
+// their stamp), files inside the app, and links only to https addresses on the allowed video sites.
+let videos = null;
+let videosLoad = null;
+function cleanVideos(mod) {
+  const data = mod && mod.videos && Array.isArray(mod.videos.items) ? mod.videos : { items: [], hosts: [], embeddable: [] };
+  const extra = (config.videos && Array.isArray(config.videos.hosts) ? config.videos.hosts : []).map((host) => String(host || "").toLowerCase().trim()).filter(Boolean);
+  const hosts = new Set((data.hosts || []).map((host) => String(host).toLowerCase()).concat(extra));
+  const preview = previewOn();
+  const items = [];
+  for (const item of data.items) {
+    if (!item || !item.id || !item.source || !item.title) continue;
+    if (item.reviewed !== true && !preview) continue;
+    const source = item.source;
+    if (source.kind === "file") {
+      if (typeof source.file !== "string" || /^[a-z][a-z0-9+.-]*:|^\/|\.\./i.test(source.file)) continue;
+    } else if (source.kind === "link") {
+      let url = null;
+      try { url = new URL(source.url); } catch (e) { url = null; }
+      if (!url || url.protocol !== "https:" || !hosts.has(url.hostname.toLowerCase())) continue;
+    } else continue;
+    items.push(item);
+  }
+  return { items, hosts: Array.from(hosts), embeddable: (data.embeddable || []).map((host) => String(host).toLowerCase()) };
+}
+function loadVideos() {
+  if (!videosLoad) {
+    videosLoad = import("../data/videos.js")
+      .then((mod) => { videos = cleanVideos(mod); try { convo.setVideos(videos); } catch (e) { /* answers offer no film */ } return videos; })
+      .catch(() => { videosLoad = null; videos = null; return null; });
+  }
+  return videosLoad;
+}
+
 /* ───────────── the shared toolbox handed to every screen ───────────── */
 
 const ctx = {
   get kb() { return kb; },
   get health() { return health; },
+  // the films: null until their list has arrived (loadVideos() fetches it)
+  get videos() { return videos; },
+  loadVideos,
+  openVideo: (id) => go("video-" + id),
+  share,
+  shareApp,
+  appLinks,
+  previewOn,
   config,
   convo,
   store,
@@ -854,7 +973,7 @@ function viewStyles() {
   return stylesReady;
 }
 
-const VIEW_FILES = ["learn", "topic", "journey", "myths", "visit", "sources", "about"];
+const VIEW_FILES = ["learn", "topic", "videos", "myths", "journey", "visit", "sources", "about"];
 const viewModules = new Map();
 function viewModule(name) {
   if (!viewModules.has(name)) viewModules.set(name, import("./views/" + name + ".js").catch((error) => { viewModules.delete(name); throw error; }));
@@ -865,6 +984,8 @@ async function fetchViews() {
   try {
     await idle(1500);
     await loadViewStrings();
+    await idle(1500);
+    await loadVideos();
     for (const name of VIEW_FILES) {
       await idle(1500);
       await viewModule(name).catch(() => null);

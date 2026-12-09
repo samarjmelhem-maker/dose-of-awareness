@@ -44,7 +44,8 @@ export function mount(root, ctx) {
   let finder = null;        // { search(text, lang) } once the full search is loaded
   let finderAsked = false;
   let query = "";
-  let tab = store.get("learnTab", VACCINES);
+  // The first shelf is "Caring for your child" when the library holds it.
+  let tab = store.get("learnTab", (ctx.health && (ctx.health.topics || []).some((topic) => topic.group === "children")) ? "children" : VACCINES);
   const opened = new Set(); // modules showing every question
 
   function groups() {
@@ -55,7 +56,9 @@ export function mount(root, ctx) {
       if (!topics.length) continue;
       const shortKey = "learn.g." + group.id;
       const short = t(shortKey);
-      list.push({ id: group.id, label: short === shortKey ? L(group.title) : short, title: L(group.title), blurb: L(group.blurb), colour: "var(--g-" + group.id + ")", topics });
+      const shelf = { id: group.id, label: short === shortKey ? L(group.title) : short, title: L(group.title), blurb: L(group.blurb), colour: "var(--g-" + group.id + ")", topics };
+      // caring for children comes first of all, before the vaccine questions
+      if (group.id === "children") list.unshift(shelf); else list.push(shelf);
     }
     return list;
   }

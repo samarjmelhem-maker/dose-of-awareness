@@ -105,6 +105,19 @@ function markUmrah(text) {
   return s;
 }
 
+// A woman who gives her own age as between 40 and 55 ("I'm 47", "pregnant at 46", «عمري 46», «بعمر خمسة وأربعين») is
+// near the menopause: the idea is added beside the words, so that her question meets the claims about that time of
+// life rather than those about girls. Read on the folded spelling; a number followed by a unit (weeks, degrees) is not
+// an age.
+const MIDLIFE = {
+  en: /\b((?:i'?m|i am|aged?|turned|turning|she'?s|she is|woman of|(?:pregnant|pregnancy|conceived?|conceive|baby|babies|period|periods|child|children) at)\s+(?:4\d|5[0-5]))(?:\s+years?(?:\s+old)?)?\b(?!\.\d|\s*(?:weeks?|wks?|days?|months?|kg|kilos?|degrees?|c\b|cm|mm|ml|mg|minutes?|hours?|%))/g,
+  ar: /(^|\s)((?:و|ب)?(?:عمري|عمرها|بعمر|سني|سنها)\s+(?:4\d|5[0-5]|(?:\S+\s+)?و?(?:اربعين|خمسين)))(?=\s|$)(?!\s*(?:اسبوع|اسابيع|يوم|ايام|شهر|اشهر|درجه))/g,
+};
+
+function markMidlife(text, lang) {
+  return lang === "ar" ? text.replace(MIDLIFE.ar, `$1$2 ${CONCEPT_PREFIX}menopause `) : text.replace(MIDLIFE.en, `$1 ${CONCEPT_PREFIX}menopause `);
+}
+
 // The ways people bring up something they were told ("is it true that", "I heard that", «هل صحيح أن», «سمعت أن»,
 // «بقولوا إنو», «قالولي»). They say nothing about the subject, so the search reads the sentence without them.
 const SITES_EN = "facebook|whatsapp|tiktok|tik tok|instagram|youtube|telegram|twitter|social media|the internet|the news|the web|a group|google";
@@ -218,7 +231,7 @@ function rawTokens(text, lang) {
   const language = lang || detectLang(text);
   const out = [];
   if (language === "ar") {
-    for (const word of normalizeAr(markUmrah(text)).split(" ")) {
+    for (const word of markMidlife(normalizeAr(markUmrah(text)), "ar").split(" ")) {
       if (!word) continue;
       if (word.startsWith(CONCEPT_PREFIX) && /^[a-z]+$/.test(word)) out.push(word);
       else if (/[a-z]/.test(word)) out.push(...tokens(word, "en"));
@@ -227,7 +240,10 @@ function rawTokens(text, lang) {
     }
     return out;
   }
-  for (const word of normalizeEn(text).split(" ")) if (word) out.push(...tokens(word, "en"));
+  for (const word of markMidlife(normalizeEn(text), "en").split(" ")) {
+    if (word.startsWith(CONCEPT_PREFIX) && /^[a-z]+$/.test(word)) out.push(word);
+    else if (word) out.push(...tokens(word, "en"));
+  }
   return out;
 }
 
@@ -341,7 +357,7 @@ function weightOf(index, term) {
 // with the phrasings of an item, so that two sentences are never near through them alone.
 const NEAR_FILLER = {
   en: "much many more most less one two day days each every all some any only just very really always never ever also still even give gives gave given giving make makes made making get gets got getting need needs needed want wants wanted thing things way ok okay put take lot lots little bit fine while whilst during because since though although whether as right true i'm im i've ive i'd i'll it's he's she's that's there's don't dont doesn't doesnt didn't can't cant won't isn't aren't up",
-  ar: "بقدر بتقدر بيقدر يقدر اقدر نقدر اعطي اعطيه اعطيها بعطي بيعطي يعطي عطي كتير كثير كثيرا يوم ايام عادي عاديه شي اشي شيء منيح مليح زي مثل متل دايما دائما ابدا نفس هيك هاد هاي واحد واحده يعني فعلا اكيد طيب بصير يصير صار بيصير خلي بخلي يخلي تخلي حط احط حطي حطيه حطه شويه شوي بدو بده بدها بدهم وانا وانتي انتي احنا كلنا",
+  ar: "بقدر بتقدر بيقدر يقدر اقدر نقدر اعطي اعطيه اعطيها بعطي بيعطي يعطي عطي كتير كثير كثيرا يوم ايام عادي عاديه شي اشي شيء منيح مليح زي مثل متل دايما دائما ابدا نفس هيك هاد هاي واحد واحده يعني فعلا اكيد طيب بصير يصير صار بيصير خلي بخلي يخلي تخلي حط احط حطي حطيه حطه شويه شوي بدو بده بدها بدهم وانا وانتي انتي احنا كلنا بعمل بيعمل يعمل تعمل بتعمل بيعملوا عملت ولا كله كلها",
 };
 
 // What a sentence brings to the comparison with the phrasings: its words (ideas folded, the generic and everyday ones
@@ -956,7 +972,8 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
   const keys = near ? near.keys : null;
   // put plainly, a question that names something no item speaks of, though the answers and topics do ("cow's milk"),
   // asks about that, and is never read as a rumour
-  const elsewhere = !!keys && !heard && [...keys.known].some((k) => !index.subjectDf[lang].has(k));
+  const titled = index.near[lang] ? index.near[lang].titled : null;
+  const elsewhere = !!keys && !heard && [...keys.known].some((k) => !index.subjectDf[lang].has(k) && (process.env.EW === "0" || (titled && titled.has(k))));
   const out = [];
   const candidates = [];
   for (const doc of index.rumourDocs[lang]) {
@@ -980,7 +997,9 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
     const subject = fit ? ofSubject(index, doc, keys, lang) : null;
     // and the question names enough of the item's own claim; put plainly, every idea nearly all its phrasings name
     const named = fit ? claimNamed(index, doc, keys, lang) : 0;
-    const whole = !!fit && (heard || doc.core.every((k) => keys.has(k)));
+    const coreNamed = fit ? doc.core.filter((k) => keys.has(k)).length : 0;
+    const stray = fit && heard && coreNamed < doc.core.length && process.env.ST !== "0" ? strayIdea(index, doc, keys) : false;
+    const whole = !!fit && (heard ? !stray : coreNamed === doc.core.length);
     const enough = whole && subject.ok && named >= CLAIM_NAMED[heard ? "heard" : "plain"] && (fit.best >= NEAR || (heard && fit.best >= NEAR_HEARD && fit.held >= NEAR_HELD[lang] && subject.share >= SUBJECT_SHARE));
     const close = enough && (heard || fit.best >= near.nearestOther || nearerInSubject(index, near, fit.best, subject.share, keys, lang));
     const worded = doc.wordings.has(query.signature);
@@ -997,7 +1016,7 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
       close,
       lift: RUMOUR_LIFT * (heard ? HEARSAY_LIFT : 1),
       share: subject ? subject.share : 0,
-      rank: fit ? fit.fit + SUBJECT_RANK * subject.share : 0,
+      rank: fit ? fit.fit + SUBJECT_RANK * subject.share + Number(process.env.NR ?? 0.2) * named : 0,
     };
     if (enough) candidates.push(entry);
     entry.stated = claim >= CLAIM_SHARE || worded;
@@ -1020,6 +1039,19 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
     lead.cardShare = (id) => (subjects.has(id) ? ofSubject(index, subjects.get(id), keys, lang).share : 0);
   }
   return lead ? [lead, ...rest] : rest;
+}
+
+// Does the question name an idea (of the role "topic") that no phrasing of the item names? Put as hearsay and without
+// all of the item's core ideas, such a question is about something else: "any medicine harms the baby" is not
+// "any vaccine harms the baby", though the two share every other word.
+function strayIdea(index, doc, keys) {
+  const named = new Set();
+  for (const words of doc.claimKeys || []) for (const k of words) named.add(k);
+  for (const k of keys) {
+    if (!k.startsWith(CONCEPT_PREFIX) || named.has(k)) continue;
+    if (index.roleOf.get(k.slice(CONCEPT_PREFIX.length)) === "topic") return true;
+  }
+  return false;
 }
 
 // How much of the subject of the item's own claim the question names: the most, over its statement and phrasings,
@@ -1065,6 +1097,7 @@ function rumourFirst(r, other) {
     if (other.type !== "card") return true;
     const there = (r.others && r.others.get(other.card.id)) || 0;
     if (r.nearest > there * (1 + TIE)) return true;
+    if (process.env.TIED !== "0" && other.card.id === r.rumour.cardId && r.nearest >= there * (1 - SUBJECT_WINDOW)) return true;
     return r.nearest >= there * (1 - SUBJECT_WINDOW) && !!r.cardShare && r.share >= r.cardShare(other.card.id) + SUBJECT_EDGE;
   }
   // a reviewed vaccine answer that fits equally well keeps its place

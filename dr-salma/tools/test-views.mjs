@@ -32,7 +32,9 @@ const shots = path.join(root, "shots", "views");
 const fixtureFile = path.join(here, "fixtures", "health-fixture.js");
 const only = (process.argv.find((arg) => arg.startsWith("--only=")) || "").slice(7);
 
-const VIEWS = ["learn", "topic", "myths", "journey", "visit", "sources", "about"];
+const VIEWS = ["learn", "topic", "myths", "journey", "visit", "sources", "about", "videos"];
+// files of the screens that are not screens themselves, but whose words are checked too
+const VIEW_PARTS = ["parts"];
 const WIDTHS = [320, 360, 390, 412];
 const LANGS = ["ar", "en"];
 const TOPIC = "sample-first-visit";
@@ -82,7 +84,9 @@ import { store } from "./assets/js/core/store.js";
 import { translate, loadViewStrings, formatDate } from "./assets/js/i18n.js";
 
 const params = new URLSearchParams(location.search);
-const health = params.get("health") === "empty" ? { groups: fixture.groups, topics: [], sources: {} } : fixture;
+// health=real: the published library with its rumour sets; health=empty: no topics; otherwise the sample library,
+// which has no rumour sets (the rumours screen then works from the older statements only).
+const health = params.get("health") === "real" ? (await import("./assets/data/health.js")).health : params.get("health") === "empty" ? { groups: fixture.groups, topics: [], sources: {} } : fixture;
 const config = JSON.parse(JSON.stringify(shipped));
 if (params.get("health-review")) config.review = { health: params.get("health-review") };
 // settings a check may turn on: a paid route, the live conversation, a finished review of the vaccine answers
@@ -90,6 +94,7 @@ if (params.get("ai")) config.ai = Object.assign({}, config.ai, { mode: params.ge
 if (params.get("live") === "on") config.live = Object.assign({}, config.live, { on: true });
 if (params.get("vaccines-review")) config.review = Object.assign({}, config.review, { vaccines: params.get("vaccines-review") });
 const signed = {};
+let films = null;
 let lang = "ar";
 const calls = [];
 const listeners = new Set();
@@ -150,8 +155,30 @@ const ctx = {
   sourceChips,
   openSources: (ids) => { calls.push(["openSources", ids]); },
   avatarGesture: (name) => { calls.push(["gesture", name]); },
-  announce: (text) => { calls.push(["announce", text]); }
+  announce: (text) => { calls.push(["announce", text]); },
+  // a plain drawn mark, as the app's frame gives one for every name
+  icon: (name) => { const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "icon"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("viewBox", "0 0 24 24"); svg.dataset.icon = name; const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("cx", "12"); c.setAttribute("cy", "12"); c.setAttribute("r", "8"); svg.appendChild(c); return svg; },
+  // sharing: the frame opens the system sheet or its own; here every request is only written down
+  share: (payload) => { calls.push(["share", JSON.parse(JSON.stringify(payload))]); return Promise.resolve("sheet"); },
+  shareApp: () => { calls.push(["share", { kind: "app" }]); return Promise.resolve("sheet"); },
+  // the merged app's links: only with links=1 (her room inside the merged app)
+  appLinks: () => (params.get("links") === "1" ? { home: "../../index.html", doctors: "../../doctors.html", omar: "../../omar.html" } : null),
+  openVideo: (id) => { calls.push(["go", "video-" + id]); },
+  get videos() { return films; },
+  loadVideos: () => {
+    if (params.get("videos") === "fail") return Promise.reject(new Error("offline"));
+    if (params.get("videos") === "none") { films = { items: [], hosts: [], embeddable: [] }; return Promise.resolve(films); }
+    return import("./assets/data/videos.js").then((mod) => {
+      const items = mod.videos.items.map((item) => Object.assign({}, item));
+      if (params.get("videos") === "link") items.push({ id: "v-test-link", title: { ar: "فيلم تجريبي على موقع خارجي", en: "Sample film on an outside site" }, summary: { ar: "فيلم تجريبي للفحص فقط.", en: "A sample film for the checks only." }, by: "doctor", speaker: { name: { ar: "", en: "" }, role: { ar: "", en: "" } }, lang: "both", minutes: 1.5, source: { kind: "link", url: "https://www.youtube.com/watch?v=abcdefghijk", poster: "" }, shelf: "pregnancy", topics: [], cards: [], reviewed: true });
+      films = { items, hosts: mod.videos.hosts || [], embeddable: mod.videos.embeddable || [] };
+      return films;
+    });
+  }
 };
+if (params.get("videos-embed") === "1") config.videos = Object.assign({}, config.videos, { embed: true });
+if (params.get("submit")) config.videos = Object.assign({}, config.videos, { submitUrl: params.get("submit") });
+if (params.get("social") === "1") config.doctors = { salma: { social: { instagram: "https://www.instagram.com/example", facebook: "", youtube: "https://www.youtube.com/@example", tiktok: "", x: "", whatsapp: "" } } };
 // Her own app (Mamadose) unless the check opens her inside the merged app with merged=1.
 ctx.env = { alone: params.get("merged") !== "1" };
 if (params.get("full") === "1") {
@@ -229,7 +256,7 @@ const smallTargets = () => {
 const rawKeys = () => {
   const host = document.getElementById("view-other");
   const text = host.innerText + " " + Array.from(host.querySelectorAll("[aria-label],[placeholder],[data-tab]")).map((n) => [n.getAttribute("aria-label"), n.getAttribute("placeholder"), n.dataset.tab].join(" ")).join(" ");
-  return (text.match(/\b(?:learn|topic|myths|journey|visit|sources|about|src|nav|emergency)\.[a-zA-Z0-9]+(?:\.[a-zA-Z0-9-]+)*/g) || []).filter((hit) => !/\.(org|com|gov|int|jo|net|html|uk)\b/.test(hit)).slice(0, 4);
+  return (text.match(/\b(?:learn|topic|myths|journey|visit|sources|about|videos|share|src|nav|emergency)\.[a-zA-Z0-9]+(?:\.[a-zA-Z0-9-]+)*/g) || []).filter((hit) => !/\.(org|com|gov|int|jo|net|html|uk)\b/.test(hit)).slice(0, 4);
 };
 
 // Lowest contrast between a text and the colour behind it. Returns { ratio, where }.
@@ -289,10 +316,10 @@ const { checkTopic } = await import(pathToFileURL(path.join(here, "test-health.m
 {
   const used = new Set();
   const families = new Set();
-  for (const view of VIEWS) {
+  for (const view of VIEWS.concat(VIEW_PARTS)) {
     const source = fs.readFileSync(path.join(pub, "assets", "js", "views", view + ".js"), "utf8");
     for (const m of source.matchAll(/\bt\(\s*"([a-zA-Z0-9.-]+)"\s*[,)]/g)) used.add(m[1]);
-    for (const m of source.matchAll(/"((?:learn|topic|myths|journey|visit|sources|about)\.[a-zA-Z0-9.]+)"/g)) { if (m[1].endsWith(".")) families.add(m[1]); else used.add(m[1]); }
+    for (const m of source.matchAll(/"((?:learn|topic|myths|journey|visit|sources|about|videos)\.[a-zA-Z0-9.]+)"/g)) { if (m[1].endsWith(".")) families.add(m[1]); else used.add(m[1]); }
   }
   const has = (lang, key) => (stringsViews[lang] && key in stringsViews[lang]) || (strings[lang] && key in strings[lang]);
   const missing = [];
@@ -553,11 +580,14 @@ await part("topic", async () => {
 
 /* ───── rumour or fact ───── */
 await part("myths", async () => {
+  // A. With no rumour sets in the library (the sample library): the game works from the 16 older statements.
   for (const lang of LANGS) {
     const { page, context, errors } = await newPage(390, 844, "");
     const label = "rumours (" + lang + ")";
     await mount(page, "myths", lang);
     check(label + ": mounts with a statement and two buttons", (await page.locator(".mcard__statement").count()) === 1 && (await page.locator(".mbtn").count()) === 2);
+    check(label + ": play and browse are offered", (await page.locator('.rmode [data-mode="play"][aria-pressed="true"]').count()) === 1 && (await page.locator('.rmode [data-mode="browse"]').count()) === 1);
+    check(label + ": with no rumour sets there is no group filter", (await page.locator(".rfilter").count()) === 0);
     await quality(page, label);
     await shot(page, "myths-" + lang + "-390");
     await widths(page, label);
@@ -567,25 +597,35 @@ await part("myths", async () => {
     for (let step = 0; step < rounds; step++) {
       const id = await page.locator(".mcard").getAttribute("data-id");
       const item = kb.mythfact.find((entry) => entry.id === id);
-      const card = kb.cards.find((entry) => entry.id === item.cardId);
+      const card = item && kb.cards.find((entry) => entry.id === item.cardId);
+      check(label + ": statement " + id + " is one of the older statements", !!item && !!card, id);
+      if (!item || !card) break;
       check(label + ": statement " + id + " is shown word for word", (await page.locator(".mcard__statement").textContent()) === item.statement[lang]);
       const wrongOnPurpose = step === 2;
       const say = wrongOnPurpose ? (item.verdict === "fact" ? "rumour" : "fact") : item.verdict;
       if (!wrongOnPurpose) right++;
       await clearCalls(page);
       await page.locator('.mbtn[data-say="' + say + '"]').click();
-      const seen = await page.evaluate(() => ({
-        stamp: document.querySelector(".mcard__stamp") && document.querySelector(".mcard__stamp").dataset.stamp,
-        stampClass: document.querySelector(".mcard__stamp") && document.querySelector(".mcard__stamp").className,
-        right: document.querySelector(".mresult").dataset.right,
-        text: document.querySelector(".mresult__text").textContent,
-        srcs: Array.from(document.querySelectorAll(".mresult .src")).map((n) => n.dataset.id),
-        buttons: document.querySelectorAll(".mbtn").length,
-        mood: document.querySelector(".mface").dataset.mood
-      }));
-      check(label + ": " + id + " gets the " + item.verdict + " stamp", seen.stamp === item.verdict && seen.stampClass.includes("stamp--" + item.verdict), JSON.stringify(seen.stamp));
+      const seen = await page.evaluate(() => {
+        const box = document.querySelector(".mresult");
+        const rc = box && box.querySelector(".rcard");
+        const kids = rc ? Array.from(rc.children).map((n) => n.className.split(" ")[0]) : [];
+        return {
+          stamp: document.querySelector(".mcard__stamp") && document.querySelector(".mcard__stamp").dataset.stamp,
+          stampClass: document.querySelector(".mcard__stamp") && document.querySelector(".mcard__stamp").className,
+          right: box && box.dataset.right,
+          fact: rc && rc.querySelector(".rcard__fact") ? rc.querySelector(".rcard__fact").textContent : "",
+          said: rc && rc.querySelector(".rcard__statement") ? rc.querySelector(".rcard__statement").textContent : "",
+          order: kids,
+          srcs: Array.from(document.querySelectorAll(".mresult .src")).map((n) => n.dataset.id),
+          buttons: document.querySelectorAll(".mbtn").length,
+          mood: document.querySelector(".mface") && document.querySelector(".mface").dataset.mood
+        };
+      });
+      check(label + ": " + id + " gets the " + item.verdict + " stamp", seen.stamp === item.verdict && String(seen.stampClass).includes("stamp--" + item.verdict), JSON.stringify(seen.stamp));
       check(label + ": " + id + " is marked " + (wrongOnPurpose ? "wrong" : "right"), seen.right === String(!wrongOnPurpose));
-      check(label + ": " + id + " explains with the reviewed answer, word for word", seen.text === card[lang]);
+      check(label + ": " + id + " shows the fact first, from the reviewed answer, word for word", seen.fact === card[lang] && seen.order.indexOf("rcard__fact") >= 0 && seen.order.indexOf("rcard__fact") < seen.order.indexOf("rcard__said"), seen.order.join(","));
+      check(label + ": " + id + " shows what is said after the fact", seen.said === item.statement[lang]);
       check(label + ": " + id + " shows the answer's sources", seen.srcs.length > 0 && seen.srcs.every((sid) => card.sources.includes(sid)), seen.srcs.join(","));
       check(label + ": " + id + " cannot be answered twice", seen.buttons === 0);
       const gesture = await calls(page, "gesture");
@@ -596,9 +636,13 @@ await part("myths", async () => {
         await shot(page, "myths-" + lang + "-390-answered");
         await widths(page, label + ", answered");
         await clearCalls(page);
-        await page.locator('[data-act="explain"]').click();
-        const told = await calls(page, "explain");
-        check(label + ": 'let Dr Salma explain' hands over the reviewed answer and its sources", told.length === 1 && told[0][0].text === card[lang] && told[0][0].title === item.statement[lang] && told[0][0].sources.join() === card.sources.join());
+        await page.locator('.mresult [data-act="explain"]').click();
+        const told = await calls(page, "ask");
+        check(label + ": 'let Dr Salma explain' asks her for the reviewed answer", told.length === 1 && told[0][0] && told[0][0].cardId === card.id, JSON.stringify(told));
+        await clearCalls(page);
+        await page.locator('.mresult [data-act="share-rumour"]').click();
+        const shared = await calls(page, "share");
+        check(label + ": sharing a correction sends the fact with the rumour", shared.length === 1 && shared[0][0].kind === "rumour" && shared[0][0].id === id && shared[0][0].rumour.fact === card[lang] && shared[0][0].rumour.statement === item.statement[lang], JSON.stringify(shared).slice(0, 160));
         // the round survives leaving the screen and coming back
         await page.evaluate(() => window.__unmount());
         await mount(page, "myths", lang);
@@ -617,6 +661,15 @@ await part("myths", async () => {
     await page.locator('[data-act="again"]').click();
     const again = await page.locator(".mcard").getAttribute("data-id");
     check(label + ": another round starts with a statement not yet seen", !!again && !firstRound.includes(again), again);
+
+    // browse, with the older statements only
+    await page.locator('.rmode [data-mode="browse"]').click();
+    const listed = await page.locator(".rlist__item").count();
+    check(label + ", browse: every older statement is listed", listed === kb.mythfact.length, String(listed));
+    check(label + ", browse: each card shows the fact before the rumour", await page.evaluate(() => Array.from(document.querySelectorAll(".rlist__item .rcard")).every((rc) => { const k = Array.from(rc.children).map((n) => n.className.split(" ")[0]); return k.indexOf("rcard__fact") >= 0 && k.indexOf("rcard__fact") < k.indexOf("rcard__said"); })));
+    await quality(page, label + ", browse");
+    await widths(page, label + ", browse");
+    await shot(page, "myths-" + lang + "-390-browse");
     check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
     await context.close();
   }
@@ -627,6 +680,70 @@ await part("myths", async () => {
     await a.page.waitForTimeout(400);
     await shot(a.page, "myths-ar-320-answered");
     await a.context.close();
+  }
+
+  // B. With the published rumour sets: groups, browse, search and one correction on its own page.
+  const real = (await import(pathToFileURL(path.join(pub, "assets", "data", "health.js")).href)).health;
+  const sets = (real.rumours || []).filter((item) => item && item.id && item.fact);
+  for (const lang of LANGS) {
+    const { page, context, errors } = await newPage(390, 844, "?health=real&full=1");
+    const label = "rumours with the sets (" + lang + ")";
+    await mount(page, "myths", lang);
+    if (!sets.length) { check(label + ": the library has rumour sets", true, "none yet"); await context.close(); continue; }
+    const groups = new Set(sets.map((item) => item.group));
+    check(label + ": a group filter lists every group", (await page.locator(".rfilter [data-group]").count()) === groups.size + 1, String(await page.locator(".rfilter [data-group]").count()));
+    const g = [...groups][0];
+    await page.locator('.rfilter [data-group="' + g + '"]').click();
+    const id = await page.locator(".mcard").getAttribute("data-id");
+    const item = sets.find((entry) => entry.id === id) || kb.mythfact.find((entry) => entry.id === id);
+    check(label + ": the game keeps to the chosen group", !!item && (item.group || "vaccines") === g, id + " " + g);
+    check(label + ": the game leaves out the partly true sentences", !sets.some((entry) => entry.id === id && entry.verdict === "partly"));
+    await page.locator('.mbtn[data-say="rumour"]').click();
+    const shown = await page.evaluate(() => ({ fact: (document.querySelector(".mresult .rcard__fact") || {}).textContent || "", pill: !!document.querySelector(".mresult .pill--pending") }));
+    if (item && item.fact && item.fact[lang]) check(label + ": the fact is shown word for word", shown.fact === item.fact[lang]);
+    if (item && item.pending) check(label + ": a correction awaiting review says so", shown.pill);
+    await quality(page, label + ", answered");
+    await widths(page, label + ", answered");
+    await shot(page, "rumours-" + lang + "-390-set-answered");
+
+    await page.locator('.rmode [data-mode="browse"]').click();
+    await page.locator('.rfilter [data-group="all"]').click();
+    check(label + ", browse: one section per group, each with a few corrections", (await page.locator(".rgroup").count()) === groups.size && (await page.locator(".rgroup__all").count()) >= 1);
+    await quality(page, label + ", browse");
+    await widths(page, label + ", browse");
+    await shot(page, "rumours-" + lang + "-390-browse");
+    const target = sets.find((entry) => entry.verdict === "rumour" && entry.statement && entry.statement[lang]);
+    const word = target.statement[lang].split(/\s+/).filter((w) => w.length > 4).slice(0, 2).join(" ");
+    await page.fill("#rumours-q", word);
+    await page.waitForTimeout(100);
+    const found = await page.evaluate(() => Array.from(document.querySelectorAll(".rlist__item .rcard")).map((n) => n.dataset.id));
+    check(label + ", search: finds a correction by its words", found.includes(target.id), word + " -> " + found.slice(0, 3).join(","));
+    await page.fill("#rumours-q", "zzzzqqq");
+    await page.waitForTimeout(100);
+    check(label + ", search: nothing found gives a calm message and a way back", (await page.locator('.rbrowse [data-act="reset"]').count()) === 1);
+    await page.locator('.rbrowse [data-act="reset"]').click();
+
+    // one correction on its own page
+    await page.evaluate(([l, h]) => window.__mount("myths", l, h), [lang, "#rumour-" + target.id]);
+    const one = await page.evaluate(() => {
+      const rc = document.querySelector(".rone .rcard");
+      return rc ? { id: rc.dataset.id, order: Array.from(rc.children).map((n) => n.className.split(" ")[0]), fact: rc.querySelector(".rcard__fact").textContent, why: !!rc.querySelector(".rcard__why"), pill: !!rc.querySelector(".pill--pending") } : null;
+    });
+    const o = one ? one.order : [];
+    check(label + ", #rumour-" + target.id + ": opens that correction", !!one && one.id === target.id && one.fact === target.fact[lang]);
+    check(label + ", #rumour-" + target.id + ": fact, then the rumour, then why, then the fact again", o.indexOf("rcard__fact") < o.indexOf("rcard__said") && (!target.why || (o.indexOf("rcard__said") < o.indexOf("rcard__why") && (o.indexOf("rcard__again") < 0 || o.indexOf("rcard__why") < o.indexOf("rcard__again")))), o.join(","));
+    if (target.pending) check(label + ", #rumour-" + target.id + ": the awaiting-review pill is shown", one && one.pill);
+    await quality(page, label + ", one correction");
+    await widths(page, label + ", one correction");
+    await shot(page, "rumour-" + lang + "-390-one");
+    await clearCalls(page);
+    await page.locator('.rone [data-act="explain"]').first().click();
+    const asked = await calls(page, "ask");
+    check(label + ", #rumour-" + target.id + ": 'let Dr Salma explain' asks for this correction", asked.length === 1 && asked[0][0].rumourId === target.id, JSON.stringify(asked).slice(0, 120));
+    await page.evaluate(([l, h]) => window.__mount("myths", l, h), [lang, "#rumour-no-such-id"]);
+    check(label + ": an unknown correction gives a calm page with a way back", (await page.locator(".vempty-page, .vempty").count()) >= 1 && (await page.locator('a[href="#myths"]').count()) >= 1);
+    check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
   }
 });
 

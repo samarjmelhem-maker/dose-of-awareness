@@ -59,6 +59,18 @@ export function mount(root, ctx) {
     return lines;
   }
 
+  // Her own pages on social media (config.js, doctors.salma.social). Empty addresses are not shown.
+  const SOCIAL = ["instagram", "facebook", "youtube", "tiktok", "x", "whatsapp"];
+  const NAMES = { instagram: "Instagram", facebook: "Facebook", youtube: "YouTube", tiktok: "TikTok", x: "X", whatsapp: "WhatsApp" };
+  function socialLinks() {
+    const given = (config.doctors && config.doctors.salma && config.doctors.salma.social) || {};
+    const list = SOCIAL.filter((key) => typeof given[key] === "string" && /^https:\/\//i.test(given[key].trim()));
+    if (!list.length) return null;
+    return el("ul", { class: "social" }, list.map((key) => el("li", null,
+      el("a", { class: "social__link", href: given[key].trim(), target: "_blank", rel: "noopener noreferrer", dataset: { social: key } },
+        el("span", { class: "share__logo", dataset: { channel: key }, "aria-hidden": "true", text: NAMES[key].slice(0, 1) }), el("span", { text: NAMES[key] })))));
+  }
+
   function section(id, title, ...children) {
     return el("section", { class: "about__sec", "aria-labelledby": "about-" + id },
       el("h2", { id: "about-" + id, text: title }), children);
@@ -68,6 +80,7 @@ export function mount(root, ctx) {
     const inJordan = ((ctx.convo && ctx.convo.state && ctx.convo.state.country) || config.country || "") === "JO";
     const meta = kb.meta || {};
     const reviewedAll = !!(config.review && config.review.vaccines === "reviewed");
+    const links = typeof ctx.appLinks === "function" ? ctx.appLinks() : null;
 
     const badge = el("div", { class: "tabcard idcard", dataset: { tab: L(config.campaign) } },
       el("img", { class: "idcard__mark", src: "assets/img/icons/icon.svg", alt: "", width: "72", height: "72" }),
@@ -87,7 +100,11 @@ export function mount(root, ctx) {
         el("p", { text: t("about.what2") }),
         el("p", { dataset: { review: reviewedAll ? "reviewed" : "pending" }, text: t(reviewedAll ? "about.evidence.reviewed" : "about.evidence.pending") }),
         el("p", { class: "note", text: t("about.what3") }),
-        (config.appName && ctx.env && ctx.env.alone) ? el("p", { class: "about__app", text: t("about.app", { app: L(config.appName), campaign: L(config.campaign) }) }) : null),
+        (config.appName && ctx.env && ctx.env.alone) ? el("p", { class: "about__app", text: t("about.app", { app: L(config.appName), campaign: L(config.campaign) }) }) : null,
+        el("div", { class: "row about__share" },
+          typeof ctx.shareApp === "function" ? el("button", { class: "btn btn--primary", type: "button", dataset: { act: "share-app" }, onClick: () => ctx.shareApp() }, ctx.icon ? ctx.icon("share") : null, t("about.share")) : null,
+          links && links.doctors ? el("a", { class: "btn btn--ghost", href: links.doctors, dataset: { act: "switch-doctor" } }, ctx.icon ? ctx.icon("swap") : null, t("about.switch")) : null),
+        socialLinks() ? el("div", { class: "about__social" }, el("h3", { text: t("about.social") }), socialLinks()) : null),
       section("how", t("about.how"),
         el("ol", { class: "about__steps" },
           ["about.how1", "about.how2", "about.how3", "about.how4"].map((key) => el("li", null, el("strong", { text: t(key + "t") }), " ", el("span", { text: t(key) }))))),

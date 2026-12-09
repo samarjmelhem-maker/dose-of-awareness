@@ -569,6 +569,16 @@ body.embed .top, body.embed .foot, body.embed .ribbon { display: none; }
 .ofig.thinking .o-iris { transform: translate(2px, -3px); }
 .ofig.listening .o-brows { transform: translateY(-2.5px); }
 .o-iris, .o-brows { transition: transform 0.2s; }
+/* His figure from the shared avatar module (assets/js/omar-figure.js): laid over the drawing in the same box, then faded in */
+.ofig .ofig-av { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0; transition: opacity 0.5s ease; }
+.ofig.has-fig .ofig-av { opacity: 1; }
+.ofig .omar-svg { transition: opacity 0.5s ease; }
+.ofig.has-fig .omar-svg { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+.ofig.fig-now .ofig-av, .ofig.fig-now .omar-svg { transition: none; }
+/* a still picture of the figure in small places, filling the circle that the drawing filled */
+.ofig-still .ostill { position: absolute; left: 0; top: 4.5%; width: 100%; height: 91%; display: block; border-radius: 50%; overflow: hidden; }
+.ofig-still .ostill img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.11); }
+.ocapface .ofig-still .ostill img { transform: scale(1.7); transform-origin: 50% 27%; }
 
 /* Ask Dr Omar page */
 .opage { padding-block: clamp(16px, 3vw, 32px) 28px; }
