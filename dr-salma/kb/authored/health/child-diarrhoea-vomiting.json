@@ -1,0 +1,612 @@
+{
+  "id": "child-diarrhoea-vomiting",
+  "group": "children",
+  "title": {
+    "en": "Diarrhoea and vomiting in children: fluids, feeding and danger signs",
+    "ar": "الإسهال والاستفراغ عند الأطفال: السوائل والتغذية وعلامات الخطر"
+  },
+  "summary": {
+    "en": "Most diarrhoea and vomiting in children comes from a gut infection and gets better at home. The main danger is dehydration, so fluids, oral rehydration solution and carrying on with breastfeeding and food matter most. A child who is very sleepy, cannot drink, has sunken eyes, blood in the stool or passes little urine needs medical care quickly.",
+    "ar": "معظم الإسهال والاستفراغ عند الأطفال سببه التهاب في الأمعاء، ويتحسّن الطفل في البيت. الخطر الأكبر هو الجفاف، لذلك أهمّ شيء السوائل ومحلول الإرواء الفموي، والاستمرار في الرضاعة والأكل. والطفل النعسان كثيرًا، أو الذي لا يقدر أن يشرب، أو غارت عيناه، أو في برازه دم، أو قلّ بوله، يحتاج رعاية طبية بسرعة."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "What causes diarrhoea and vomiting in children?",
+        "ar": "ما سبب الإسهال والاستفراغ عند الأطفال؟"
+      },
+      "points": [
+        {
+          "en": "Diarrhoea is usually a sign of a gut infection. The World Health Organization (WHO) says it can come from bacteria, viruses or parasites. Only an examination, and sometimes a test, can tell the cause in one child.",
+          "ar": "الإسهال في الغالب علامة على التهاب في الأمعاء. وتقول منظمة الصحة العالمية (WHO) إن سببه قد يكون بكتيريا أو فيروسات أو طفيليات. ولا يُعرف السبب عند طفل بعينه إلا بفحص الطبيب، وأحيانًا بتحليل.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE",
+            "H-NICE-CG84-RECOMMENDATIONS"
+          ]
+        },
+        {
+          "en": "Rotavirus is one well-known cause in babies and young children. In the United States, the CDC describes watery diarrhoea and vomiting, often with fever and tummy pain.",
+          "ar": "فيروس الروتا (Rotavirus) من الأسباب المعروفة عند الرضّع وصغار الأطفال. وتصف مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) ما يسبّبه: إسهال مائي واستفراغ، وكثيرًا ما تصاحبهما حرارة وألم في البطن.",
+          "src": [
+            "H-CDC-ABOUT-ROTAVIRUS"
+          ]
+        },
+        {
+          "en": "In Jordan, a study of 195 children in a hospital in the north, in the winters of 2022 to 2024, found viruses were the main cause. Norovirus was found in 27.2% and rotavirus in 24.1%.",
+          "ar": "وفي الأردن، فحصت دراسة 195 طفلًا أُدخلوا مستشفى في الشمال خلال شتاء الأعوام 2022 إلى 2024، فوجدت أن الفيروسات هي السبب الأول. ظهر فيروس نورو (Norovirus) عند 27.2% منهم، وفيروس الروتا عند 24.1%.",
+          "src": [
+            "H-KHASAWNEH-JORDAN-GASTROENTERITIS-PATHOGENS-2025"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, NICE says vomiting usually lasts 1 to 2 days and stops within 3 days in most children. Diarrhoea usually lasts 5 to 7 days and stops within 2 weeks in most.",
+          "ar": "في المملكة المتحدة، يقول المعهد الوطني البريطاني للصحة وجودة الرعاية (NICE) إن الاستفراغ يستمر عادةً يومًا أو يومين، ويتوقف خلال 3 أيام عند معظم الأطفال. أما الإسهال فيستمر عادةً من 5 إلى 7 أيام، ويتوقف خلال أسبوعين عند معظمهم.",
+          "src": [
+            "H-NICE-CG84-RECOMMENDATIONS"
+          ]
+        },
+        {
+          "en": "The real danger is dehydration, which means the body has lost too much water and salts. This is why replacing fluids matters more than stopping the diarrhoea.",
+          "ar": "الخطر الحقيقي هو الجفاف (Dehydration)، أي أن الجسم فقد كمية كبيرة من الماء والأملاح. ولهذا فإن تعويض السوائل أهمّ من إيقاف الإسهال.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE",
+            "H-CDC-ABOUT-ROTAVIRUS"
+          ]
+        },
+        {
+          "en": "Diarrhoea is still a serious illness worldwide. WHO's fact sheet says it kills about 443 832 children under 5 every year.",
+          "ar": "وما زال الإسهال مرضًا خطيرًا في العالم. فبحسب صحيفة الوقائع الصادرة عن منظمة الصحة العالمية، يتسبّب كل عام في وفاة نحو 443832 طفلًا دون سن 5 سنوات.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "What are the signs of dehydration?",
+        "ar": "ما علامات الجفاف؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS lists these signs in a baby: a sunken soft spot on top of the head, sunken eyes, few or no tears when crying, fewer wet nappies than usual, and being drowsy or irritable.",
+          "ar": "في المملكة المتحدة، تذكر هيئة الخدمات الصحية البريطانية (NHS) هذه العلامات عند الرضيع: انخفاض اليافوخ، وهو المنطقة الليّنة في أعلى الرأس، وغور العينين، وقلّة الدموع أو غيابها عند البكاء، وقلّة الحفاضات المبلولة عن المعتاد، والنعاس أو كثرة النكد.",
+          "src": [
+            "H-NHS-DEHYDRATION"
+          ]
+        },
+        {
+          "en": "In the United States, the CDC lists passing less urine, a dry mouth and throat, dizziness when standing up, crying with few or no tears, and unusual sleepiness or fussiness.",
+          "ar": "وفي الولايات المتحدة، تذكر CDC قلّة البول، وجفاف الفم والحلق، والدوخة عند الوقوف، والبكاء بدموع قليلة أو بلا دموع، والنعاس أو النكد على غير العادة.",
+          "src": [
+            "H-CDC-ABOUT-ROTAVIRUS"
+          ]
+        },
+        {
+          "en": "WHO describes some dehydration as a child who is restless or irritable, has sunken eyes, or is thirsty and drinks eagerly. Health workers look for two or more of these signs.",
+          "ar": "وتصف منظمة الصحة العالمية الجفاف المتوسط بأن يكون الطفل قلقًا أو متضايقًا، أو غائر العينين، أو عطشانًا يشرب بلهفة. ويبحث العاملون الصحيون عن علامتين أو أكثر من هذه العلامات.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE"
+          ]
+        },
+        {
+          "en": "These signs help you notice a problem early. Only a doctor or nurse who examines the child can say how dehydrated the child is.",
+          "ar": "هذه العلامات تساعد على ملاحظة المشكلة مبكرًا. لكن تقدير درجة الجفاف لا يكون إلا بفحص الطفل عند الطبيب أو الممرض.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE",
+            "H-NICE-CG84-RECOMMENDATIONS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "Fluids, rehydration solution and feeding",
+        "ar": "السوائل ومحلول الإرواء والتغذية"
+      },
+      "points": [
+        {
+          "en": "WHO names oral rehydration solution, often called ORS, as a main treatment. It is a mix of clean water, salt and sugar that replaces what the body loses.",
+          "ar": "تعدّ منظمة الصحة العالمية محلول الإرواء الفموي (ORS)، الذي يسمّيه كثيرون محلول الجفاف، علاجًا أساسيًا. وهو خليط من ماء نظيف وملح وسكر، يعوّض ما يفقده الجسم.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE"
+          ]
+        },
+        {
+          "en": "NICE in the United Kingdom advises giving ORS often and in small amounts. A pharmacist or health centre can explain how to prepare it and how much suits the child.",
+          "ar": "وينصح NICE في المملكة المتحدة بإعطاء المحلول مرّات كثيرة وبكميات صغيرة. والصيدلاني أو المركز الصحي يشرح طريقة تحضيره والكمية المناسبة للطفل.",
+          "src": [
+            "H-NICE-CG84-RECOMMENDATIONS",
+            "H-NHS-DIARRHOEA-VOMITING"
+          ]
+        },
+        {
+          "en": "NICE advises against fruit juices and fizzy drinks for a child with diarrhoea, especially a child at higher risk of dehydration.",
+          "ar": "وينصح NICE بالابتعاد عن العصائر والمشروبات الغازية عند الطفل المصاب بالإسهال، خصوصًا إذا كان أكثر عرضة للجفاف.",
+          "src": [
+            "H-NICE-CG84-RECOMMENDATIONS"
+          ]
+        },
+        {
+          "en": "WHO and the NHS both advise carrying on with breastfeeding and food during the illness. The NHS suggests smaller feeds more often if a baby is being sick.",
+          "ar": "تنصح منظمة الصحة العالمية وNHS كلتاهما بالاستمرار في الرضاعة والأكل أثناء المرض. وتقترح NHS رضعات أصغر وأكثر تكرارًا إذا كان الرضيع يستفرغ.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE",
+            "H-NHS-DIARRHOEA-VOMITING"
+          ]
+        },
+        {
+          "en": "WHO says zinc supplements shorten an episode of diarrhoea by 25% and are linked to 30% less stool. The doctor or pharmacist advises whether a child needs zinc and how much.",
+          "ar": "وتقول منظمة الصحة العالمية إن مكمّلات الزنك (Zinc) تقصّر نوبة الإسهال بنسبة 25%، وترتبط بنقص كمية البراز بنسبة 30%. والطبيب أو الصيدلاني هو من يحدّد إن كان الطفل يحتاج الزنك وبأي كمية.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE"
+          ]
+        },
+        {
+          "en": "In Jordan, a 2022 national consensus endorsed by the Jordanian Paediatric Society says almost half of children do not get the best care. It supports ORS, continued feeding and no routine antibiotics.",
+          "ar": "وفي الأردن، يذكر إجماع وطني صدر عام 2022 وأقرّته الجمعية الأردنية لطب الأطفال أن قرابة نصف الأطفال لا يحصلون على أفضل علاج. ويدعو إلى محلول الإرواء، والاستمرار في الأكل، وعدم إعطاء المضادات الحيوية بشكل روتيني.",
+          "src": [
+            "H-JPS-PAEDIATRIC-GASTROENTERITIS-CONSENSUS-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "What about medicines?",
+        "ar": "وماذا عن الأدوية؟"
+      },
+      "points": [
+        {
+          "en": "The NHS says medicines that stop diarrhoea, such as loperamide, are not suitable for children under 12.",
+          "ar": "تقول NHS إن الأدوية التي توقف الإسهال، مثل اللوبيراميد (Loperamide)، لا تناسب الأطفال دون 12 سنة.",
+          "src": [
+            "H-NHS-DIARRHOEA-VOMITING"
+          ]
+        },
+        {
+          "en": "NICE says antibiotics are not given routinely to children with gastroenteritis, which means a gut infection. Doctors keep them for particular cases, such as an infection that has spread beyond the gut.",
+          "ar": "ويقول NICE إن المضادات الحيوية لا تُعطى بشكل روتيني للأطفال المصابين بالتهاب المعدة والأمعاء (Gastroenteritis)، أي النزلة المعوية. ويحتفظ بها الأطباء لحالات معيّنة، مثل عدوى انتشرت خارج الأمعاء.",
+          "src": [
+            "H-NICE-CG84-RECOMMENDATIONS"
+          ]
+        },
+        {
+          "en": "Only a doctor can decide whether a child needs an antibiotic or any other medicine for diarrhoea or vomiting. A child's medicine is never started or stopped without asking the doctor or pharmacist.",
+          "ar": "الطبيب وحده يقرّر إن كان الطفل يحتاج مضادًا حيويًا أو أي دواء آخر للإسهال أو الاستفراغ. ولا يُبدأ دواء للطفل ولا يُوقف إلا بعد سؤال الطبيب أو الصيدلاني.",
+          "src": [
+            "H-NICE-CG84-RECOMMENDATIONS",
+            "H-NHS-DIARRHOEA-VOMITING"
+          ]
+        },
+        {
+          "en": "The pharmacist is a good first point of advice. The NHS notes that a pharmacist can suggest oral rehydration sachets and explain how to use them.",
+          "ar": "والصيدلاني مكان جيد لأول استشارة. فتذكر NHS أن الصيدلاني يستطيع أن يقترح أكياس أملاح الإرواء ويشرح طريقة استعمالها.",
+          "src": [
+            "H-NHS-DIARRHOEA-VOMITING"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "How can it be prevented?",
+        "ar": "كيف نقي أطفالنا منه؟"
+      },
+      "points": [
+        {
+          "en": "WHO lists safe drinking water, good sanitation, hand washing with soap, breastfeeding only for the first 6 months, and rotavirus vaccination as key ways to prevent diarrhoea.",
+          "ar": "تذكر منظمة الصحة العالمية أهمّ طرق الوقاية من الإسهال: ماء شرب آمن، وصرف صحي جيد، وغسل اليدين بالماء والصابون، والرضاعة الطبيعية وحدها في أول 6 أشهر، ومطعوم الروتا.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE"
+          ]
+        },
+        {
+          "en": "The CDC calls vaccination the best way to protect a child against rotavirus. It says hand washing and cleanliness are important but not enough, and vaccinated children are less likely to get sick.",
+          "ar": "وتعدّ CDC المطعوم أفضل طريقة لحماية الطفل من فيروس الروتا. وتقول إن غسل اليدين والنظافة مهمّان لكنهما لا يكفيان، وإن الأطفال الذين أخذوا المطعوم أقلّ عرضة للمرض.",
+          "src": [
+            "H-CDC-ABOUT-ROTAVIRUS"
+          ]
+        },
+        {
+          "en": "In Jordan, WHO reports that the national immunization programme includes rotavirus vaccine and serves all children, whatever their citizenship, through some 700 health centres. The health centre confirms the timing for each baby.",
+          "ar": "وفي الأردن، يذكر مكتب منظمة الصحة العالمية أن البرنامج الوطني للتطعيم يشمل مطعوم الروتا، ويخدم جميع الأطفال أيًّا كانت جنسيتهم، عبر نحو 700 مركز صحي. والمركز الصحي يحدّد موعد المطعوم لكل طفل.",
+          "src": [
+            "H-WHO-EMRO-JORDAN-IMMUNIZATION"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, NICE advises keeping a child away from school or childcare until at least 48 hours after the last diarrhoea or vomiting, and out of swimming pools for 2 weeks after the last diarrhoea.",
+          "ar": "وفي المملكة المتحدة، ينصح NICE بإبقاء الطفل بعيدًا عن المدرسة أو الحضانة حتى تمرّ 48 ساعة على الأقل بعد آخر إسهال أو استفراغ، وبعدم السباحة في المسابح مدة أسبوعين بعد آخر إسهال.",
+          "src": [
+            "H-NICE-CG84-RECOMMENDATIONS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "myths",
+      "title": {
+        "en": "Common beliefs that are not true",
+        "ar": "معتقدات شائعة غير صحيحة"
+      },
+      "points": [
+        {
+          "en": "Some people believe a child with diarrhoea should stop milk and food to rest the tummy. WHO, the NHS and NICE all advise carrying on with breastfeeding and feeding.",
+          "ar": "يعتقد بعض الناس أن الطفل المصاب بالإسهال يجب أن يتوقف عن الحليب والأكل حتى ترتاح معدته. لكن منظمة الصحة العالمية وNHS وNICE كلها تنصح بالاستمرار في الرضاعة والأكل.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE",
+            "H-NHS-DIARRHOEA-VOMITING",
+            "H-NICE-CG84-RECOMMENDATIONS"
+          ]
+        },
+        {
+          "en": "Some people believe every diarrhoea needs an antibiotic. NICE says antibiotics are not given routinely to children with a gut infection, and the Jordanian consensus also advises against routine use.",
+          "ar": "ويعتقد بعضهم أن كل إسهال يحتاج مضادًا حيويًا. لكن NICE يقول إن المضادات الحيوية لا تُعطى بشكل روتيني للأطفال المصابين بالتهاب الأمعاء، والإجماع الأردني ينصح كذلك بعدم استعمالها روتينيًا.",
+          "src": [
+            "H-NICE-CG84-RECOMMENDATIONS",
+            "H-JPS-PAEDIATRIC-GASTROENTERITIS-CONSENSUS-2022"
+          ]
+        },
+        {
+          "en": "Some people believe a medicine that stops diarrhoea helps a child recover. The NHS says these medicines are not suitable for children under 12. Replacing fluids is what protects the child.",
+          "ar": "ويعتقد بعضهم أن دواء إيقاف الإسهال يساعد الطفل على الشفاء. لكن NHS تقول إن هذه الأدوية لا تناسب الأطفال دون 12 سنة. فالذي يحمي الطفل هو تعويض السوائل.",
+          "src": [
+            "H-NHS-DIARRHOEA-VOMITING",
+            "H-WHO-DIARRHOEAL-DISEASE"
+          ]
+        },
+        {
+          "en": "Some people believe fizzy drinks or fruit juice are good for a child with diarrhoea. NICE advises against them and recommends oral rehydration solution for children at higher risk of dehydration.",
+          "ar": "ويعتقد بعضهم أن المشروبات الغازية أو العصير مفيدة للطفل المصاب بالإسهال. لكن NICE ينصح بالابتعاد عنها، ويوصي بمحلول الإرواء الفموي للأطفال الأكثر عرضة للجفاف.",
+          "src": [
+            "H-NICE-CG84-RECOMMENDATIONS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should I see a doctor or pharmacist?",
+        "ar": "متى أراجع الطبيب أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "The NHS advises urgent medical advice if a child under 5 has signs of dehydration, keeps being sick and cannot keep fluids down, or has bloody diarrhoea or bleeding from the bottom.",
+          "ar": "تنصح NHS بطلب مشورة طبية عاجلة إذا ظهرت علامات الجفاف على طفل دون 5 سنوات، أو ظلّ يستفرغ ولا يحتفظ بالسوائل، أو كان في إسهاله دم، أو نزف من فتحة الشرج.",
+          "src": [
+            "H-NHS-DIARRHOEA-VOMITING"
+          ]
+        },
+        {
+          "en": "NICE advises parents to seek advice if the child refuses oral rehydration solution or keeps vomiting, seems to be getting more unwell, becomes irritable or unusually sleepy, or passes less urine.",
+          "ar": "وينصح NICE الأهل بطلب المشورة إذا رفض الطفل محلول الإرواء أو استمرّ في الاستفراغ، أو بدا أن حاله تسوء، أو صار متضايقًا أو نعسانًا على غير العادة، أو قلّ بوله.",
+          "src": [
+            "H-NICE-CG84-RECOMMENDATIONS"
+          ]
+        },
+        {
+          "en": "The NHS dehydration page advises an urgent appointment if a child seems tired or drowsy, has dark urine or is peeing less.",
+          "ar": "وتنصح صفحة الجفاف في NHS بموعد عاجل عند الطبيب إذا بدا الطفل متعبًا أو نعسانًا، أو كان بوله داكنًا، أو قلّ تبوّله.",
+          "src": [
+            "H-NHS-DEHYDRATION"
+          ]
+        },
+        {
+          "en": "In Jordan, WHO reports that some 700 Ministry of Health centres serve all children. A health centre, a maternal and child health clinic or a pharmacist is a close place to ask for advice.",
+          "ar": "وفي الأردن، يذكر مكتب منظمة الصحة العالمية أن نحو 700 مركز صحي تابع لوزارة الصحة تخدم جميع الأطفال. والمركز الصحي، أو عيادة الأمومة والطفولة، أو الصيدلاني، أماكن قريبة لطلب المشورة.",
+          "src": [
+            "H-WHO-EMRO-JORDAN-IMMUNIZATION"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "Danger signs: seek emergency care now",
+        "ar": "علامات الخطر: اطلبوا الرعاية الطارئة الآن"
+      },
+      "points": [
+        {
+          "en": "WHO describes severe dehydration as two or more of these: very sleepy or unconscious, sunken eyes, unable to drink or drinking poorly, or pinched skin going back very slowly. Seek emergency care now.",
+          "ar": "تصف منظمة الصحة العالمية الجفاف الشديد بوجود علامتين أو أكثر مما يلي: نعاس شديد أو فقدان الوعي، وغور العينين، وعدم القدرة على الشرب أو الشرب بضعف، وعودة الجلد ببطء شديد بعد قرصه. اطلبوا الرعاية الطارئة الآن.",
+          "src": [
+            "H-WHO-DIARRHOEAL-DISEASE"
+          ]
+        },
+        {
+          "en": "The NHS lists cold skin, or blue, grey, pale or blotchy skin, lips or tongue. These can be signs of shock from dehydration. Seek emergency care now.",
+          "ar": "وتذكر NHS برودة الجلد، أو أن يصير لون الجلد أو الشفتين أو اللسان أزرق أو رماديًا أو شاحبًا أو مبقّعًا. فقد تكون هذه علامات صدمة بسبب الجفاف. اطلبوا الرعاية الطارئة الآن.",
+          "src": [
+            "H-NHS-DEHYDRATION"
+          ]
+        },
+        {
+          "en": "The NHS also lists being sleepier than normal or difficult to wake, and confusion. Seek emergency care now.",
+          "ar": "وتذكر NHS أيضًا أن يكون الطفل أكثر نعاسًا من المعتاد أو يصعب إيقاظه، أو أن يبدو مشوّش الذهن. اطلبوا الرعاية الطارئة الآن.",
+          "src": [
+            "H-NHS-DEHYDRATION"
+          ]
+        },
+        {
+          "en": "NHS 111 Wales lists further emergency signs with vomiting: a stiff neck with pain when looking at bright lights, a sudden severe headache, or the child might have swallowed something poisonous. Seek emergency care now.",
+          "ar": "وتذكر خدمة NHS 111 في ويلز علامات طارئة أخرى مع الاستفراغ: تيبّس الرقبة مع ألم عند النظر إلى الضوء القوي، أو صداع شديد مفاجئ، أو احتمال أن يكون الطفل بلع مادة سامة. اطلبوا الرعاية الطارئة الآن.",
+          "src": [
+            "H-NHS111WALES-DIARRHOEA-VOMITING"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "diarrhoea",
+      "diarrhea",
+      "diarhea",
+      "vomiting",
+      "child throwing up",
+      "tummy bug",
+      "stomach flu",
+      "gastroenteritis",
+      "dehydration",
+      "ORS",
+      "oral rehydration solution",
+      "rehydration salts",
+      "zinc",
+      "rotavirus",
+      "rotavirus vaccine",
+      "loose stool",
+      "watery stool",
+      "blood in stool",
+      "sunken eyes",
+      "no wet nappies"
+    ],
+    "ar": [
+      "إسهال",
+      "اسهال",
+      "إسهال الأطفال",
+      "استفراغ",
+      "ترجيع",
+      "ابني بستفرغ",
+      "بنتي عندها اسهال",
+      "البيبي بيسهل",
+      "نزلة معوية",
+      "رشح معدة",
+      "التهاب الامعاء",
+      "جفاف",
+      "جفاف عند الاطفال",
+      "محلول الجفاف",
+      "أملاح الإرواء",
+      "محلول ارواء",
+      "زنك",
+      "روتا",
+      "مطعوم الروتا",
+      "دم بالبراز"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": []
+  },
+  "sources": [
+    {
+      "id": "H-WHO-DIARRHOEAL-DISEASE",
+      "title": "Diarrhoeal disease",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NHS-DIARRHOEA-VOMITING",
+      "title": "Diarrhoea and vomiting",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-DEHYDRATION",
+      "title": "Dehydration",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/conditions/dehydration/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS111WALES-DIARRHOEA-VOMITING",
+      "title": "NHS 111 Wales - Health A-Z : Diarrhoea and vomiting",
+      "publisher": "NHS 111 Wales",
+      "url": "https://111.wales.nhs.uk/encyclopaedia/d/article/diarrhoeaandvomiting/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NICE-CG84-RECOMMENDATIONS",
+      "title": "Recommendations | Diarrhoea and vomiting caused by gastroenteritis in under 5s: diagnosis and management | NICE guideline CG84",
+      "publisher": "National Institute for Health and Care Excellence (NICE)",
+      "url": "https://www.nice.org.uk/guidance/cg84/chapter/Recommendations",
+      "year": "2009",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-ABOUT-ROTAVIRUS",
+      "title": "About Rotavirus",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/rotavirus/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-EMRO-JORDAN-IMMUNIZATION",
+      "title": "Immunization",
+      "publisher": "World Health Organization, Jordan country office",
+      "url": "https://www.emro.who.int/jordan/priority-areas/immunization.html",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-JPS-PAEDIATRIC-GASTROENTERITIS-CONSENSUS-2022",
+      "title": "National Consensus for the Management of Acute Gastroenteritis in Jordanian Children: Consensus Recommendations Endorsed by the Jordanian Paediatric Society",
+      "publisher": "International Journal of Pediatrics (Rawashdeh M and others; endorsed by the Jordanian Paediatric Society)",
+      "url": "https://doi.org/10.1155/2022/4456232",
+      "year": "2022",
+      "jurisdiction": "JO",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-KHASAWNEH-JORDAN-GASTROENTERITIS-PATHOGENS-2025",
+      "title": "Prevalence of Acute Gastroenteritis Enteropathogens Among Hospitalized Children in Jordan: A Single-Center Study",
+      "publisher": "Viruses (Khasawneh AI and others)",
+      "url": "https://doi.org/10.3390/v17050657",
+      "year": "2025",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "How this check was done",
+        "verdict": "unconfirmed",
+        "note": "Independent check 2026-12-09: 6 web searches (nhs.uk twice, nice.org.uk, who.int, cdc.gov, emro.who.int) and PubMed records. Page fetching not attempted beyond the rule; statements were checked against search extracts only. Statements below marked unconfirmed rest on the researcher's extract of a page whose title and address were seen."
+      },
+      {
+        "point": "H-WHO-DIARRHOEAL-DISEASE details",
+        "verdict": "unconfirmed",
+        "note": "Address and title seen; 443 832 deaths, zinc 25% and 30%, and the severe dehydration signs were seen in the extract. Not seen in the extract: causes (bacteria, viruses, parasites), ORS as clean water, salt and sugar, the 'some dehydration' signs, dehydration as the main threat, continued feeding with breast milk, and the prevention list. Publication year not seen, left empty."
+      },
+      {
+        "point": "H-NHS-DIARRHOEA-VOMITING details",
+        "verdict": "unconfirmed",
+        "note": "Address and title seen; extract confirmed that the anti-diarrhoea medicine loperamide is not suitable for children under 12 and that a pharmacist may suggest rehydration sachets. Not seen: continue breast or bottle feeding with small frequent feeds, and the urgent-advice list (dehydration in a child under 5, cannot keep fluids down, bloody diarrhoea or bleeding from the bottom). Copy these from the live page before release."
+      },
+      {
+        "point": "H-NHS-DEHYDRATION",
+        "verdict": "unconfirmed",
+        "note": "Address and title seen; baby signs, urgent appointment signs and the 999 signs (cold skin, blue, grey, pale or blotchy skin, lips or tongue, sleepier than normal or difficult to wake, confusion) seen in the extract, partly through the NHS 111 Wales dehydration page reproducing the NHS wording."
+      },
+      {
+        "point": "H-NHS111WALES-DIARRHOEA-VOMITING",
+        "verdict": "unconfirmed",
+        "note": "Address and title seen in a search result. The extract listed stiff neck with pain from bright light, sudden severe headache and possible poisoning as 999 signs 'across several NHS sources' without naming this page; confirm the list on the live page."
+      },
+      {
+        "point": "H-NICE-CG84-RECOMMENDATIONS safety-netting and small frequent ORS",
+        "verdict": "unconfirmed",
+        "note": "Address seen (search title 'Recommendations'; exact page title kept from the NICE naming pattern). Durations, juices and fizzy drinks, antibiotics, 48 hours and 2 weeks seen. Not seen: ORS often and in small amounts, continue milk feeds, and the advice-to-parents list."
+      },
+      {
+        "point": "H-CDC-ABOUT-ROTAVIRUS symptoms",
+        "verdict": "unconfirmed",
+        "note": "Address and title seen; dehydration signs and vaccination as the best protection seen. The symptom list (watery diarrhoea, vomiting, fever, tummy pain) was not in the extract."
+      },
+      {
+        "point": "WHO estimates around 443 832 deaths ... while UNICEF reports around 374,000 in 2024",
+        "verdict": "adjusted",
+        "note": "UNICEF market update was not searched and could not be confirmed; UNICEF figure and source removed. WHO figure confirmed in the WHO fact sheet extract and kept as given."
+      },
+      {
+        "point": "vomiting usually lasts 1 to 2 days ... in most children it stops within 2 weeks",
+        "verdict": "adjusted",
+        "note": "NICE CG84: vomiting usually 1 to 2 days and stops within 3 days in most; diarrhoea usually 5 to 7 days and stops within 2 weeks in most. The draft attached the 2-week figure ambiguously."
+      },
+      {
+        "point": "Doctors describe these causes in general. Only an examination...",
+        "verdict": "adjusted",
+        "note": "Merged into the first point on causes to keep 6 points in the section."
+      },
+      {
+        "point": "Yes. WHO advises continuing nutrient-rich foods... / The NHS ... small feeds more often",
+        "verdict": "adjusted",
+        "note": "Two points merged into one, with the stray 'Yes.' removed."
+      },
+      {
+        "point": "WHO recommends zinc supplements ... The doctor or pharmacist advises the right product and amount",
+        "verdict": "adjusted",
+        "note": "Reworded to what the WHO extract says (zinc shortens episodes by 25%, 30% less stool); 'product' removed to avoid product choice; the doctor or pharmacist decides whether it is needed."
+      },
+      {
+        "point": "In Jordan, a 2022 national consensus endorsed by the Jordanian Paediatric Society",
+        "verdict": "added",
+        "note": "PubMed record PMID 36082204 (doi 10.1155/2022/4456232): almost half of children in Jordan do not receive optimal treatment; recommends ORS, continued feeding and avoiding routine antibiotics."
+      },
+      {
+        "point": "In Jordan, a study of 195 children ... norovirus 27.2% and rotavirus 24.1%",
+        "verdict": "added",
+        "note": "PubMed record PMID 40431668 (doi 10.3390/v17050657), single-centre study in northern Jordan, winters 2022 to 2024."
+      },
+      {
+        "point": "The NHS says not to give medicines that stop diarrhoea to children under 12. NICE says...",
+        "verdict": "adjusted",
+        "note": "NHS wording confirmed (loperamide not suitable under 12). NICE public leaflet H-NICE-CG84-PUBLIC removed: its address did not appear in any search result."
+      },
+      {
+        "point": "The CDC advises washing hands ... at least 20 seconds",
+        "verdict": "removed",
+        "note": "CDC About Handwashing was not reached within the search allowance; point and source H-CDC-ABOUT-HANDWASHING removed. Hand washing with soap remains through the WHO prevention list."
+      },
+      {
+        "point": "The NHS and NICE advise keeping a child away from school ... 2 days",
+        "verdict": "adjusted",
+        "note": "Now attributed to NICE only (48 hours after the last episode; no swimming pools for 2 weeks after the last diarrhoea), which the NICE extract confirmed; NHS wording not seen."
+      },
+      {
+        "point": "Some people believe every diarrhoea needs an antibiotic",
+        "verdict": "adjusted",
+        "note": "Jordanian consensus added as a second source (avoid routine antibiotic use)."
+      },
+      {
+        "point": "Some people believe a medicine that stops diarrhoea helps a child recover",
+        "verdict": "adjusted",
+        "note": "NICE public leaflet removed (unconfirmed address); NHS under-12 wording kept."
+      },
+      {
+        "point": "The NHS advises urgent medical advice the same day if a child under 5 has signs of dehydration...",
+        "verdict": "adjusted",
+        "note": "'Same day' removed; 'keeps being sick and cannot keep fluids down' moved here from the deleted urgent point. Still unconfirmed on a live extract (see above)."
+      },
+      {
+        "point": "The NHS advises an urgent appointment if a child seems drowsy, has few or no tears...",
+        "verdict": "adjusted",
+        "note": "NHS dehydration extract lists tiredness or drowsiness, dark urine and peeing less for an urgent GP appointment or NHS 111; reworded to match."
+      },
+      {
+        "point": "In Jordan, a Ministry of Health health centre ... can look at the child and advise",
+        "verdict": "adjusted",
+        "note": "Reworded to what WHO Jordan says (some 700 health centres serving all children) plus the app's standard pointer to health centres, maternal and child health clinics and pharmacists."
+      },
+      {
+        "point": "The NHS also lists difficulty breathing, confusion, and being sleepier than normal",
+        "verdict": "adjusted",
+        "note": "'Difficulty breathing' did not appear in the NHS dehydration extract and was removed; confusion and sleepier than normal or difficult to wake confirmed."
+      },
+      {
+        "point": "WHO lists the signs of severe dehydration",
+        "verdict": "adjusted",
+        "note": "WHO fact sheet: severe dehydration means at least two of the signs; 'two or more' added so the list is given as WHO gives it."
+      },
+      {
+        "point": "Blood in the stool, a child who cannot keep fluids down... Do not wait at home",
+        "verdict": "removed",
+        "note": "Blended NHS, NICE and NHS dehydration advice into one instruction, against the house rule; the separate statements remain in the doctor section."
+      }
+    ]
+  }
+}

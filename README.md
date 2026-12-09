@@ -33,7 +33,7 @@ Each link can be added to a phone's home screen as an app of its own. A device o
 
 To make a copy of the site that is always Dr Omar's edition, write this line in `assets/js/config.js`: `edition: "omar",` (the file says `edition: "both",` for the merged app).
 
-Dr Salma's portrait is a still of her own drawing. `node tools/make-portrait.mjs` renders it again into `assets/img/` after her drawing changes. `node tools/test-doctors.mjs` checks the three pages, the home page and Dr Omar's page in both languages on a phone and on a wide screen. `node tools/serve-static.mjs` opens the whole site on this computer.
+Dr Salma's portrait is a still of her own drawing. `node tools/make-portrait.mjs` renders it again into `assets/img/` after her drawing changes. `node tools/test-doctors.mjs` checks the three pages, the home page and Dr Omar's page in both languages on a phone and on a wide screen, in the merged app and in Dr Omar's edition, and checks that his danger signs always come first. `node tools/serve-static.mjs` opens the whole site on this computer.
 
 The full documentation is in `docs/`.
 
