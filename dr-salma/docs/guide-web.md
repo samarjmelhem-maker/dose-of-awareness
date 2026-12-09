@@ -102,6 +102,7 @@ Add these to the end of the address:
 |---|---|
 | `?lang=en` | Opens in English |
 | `?embed=1` | Opens without the ribbon and without installing anything on the phone, for showing inside another page or app |
+| `?date=2026-12-27` | Shows the app as it will look on that day (to see launch day before it comes) |
 | `?review=CODE` | Lets a reviewer use the live conversation when `live.on` is `"review"`. The code is `live.reviewCode` in the settings file |
 
 ## Troubleshooting
