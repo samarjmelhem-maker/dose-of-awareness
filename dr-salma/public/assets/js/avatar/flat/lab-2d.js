@@ -49,7 +49,6 @@ function button(row, label, fn, id) {
 }
 
 // ---- holding one mouth shape, or speaking a text
-let raf = 0;
 let hold = null;
 let line = null;
 function stopMouth() {
@@ -57,7 +56,7 @@ function stopMouth() {
   line = null;
 }
 function frame() {
-  raf = requestAnimationFrame(frame);
+  requestAnimationFrame(frame);
   if (!form) return;
   if (hold) {
     form.setMouth(hold);
@@ -123,6 +122,15 @@ button(mouths, "half open (aa 0.5)", () => {
   w.aa = 0.5;
   hold = w;
 });
+
+const drawn = group("Drawn mouth shapes (shown directly, until the next change)");
+for (const name of MOUTH_SHAPES) {
+  button(drawn, name, () => {
+    stopMouth();
+    form.setMouth(emptyWeights());
+    form.el.setAttribute("data-m", name);
+  }, "d-" + name);
+}
 
 const talk = group("Speak a text (mouth from the letters)");
 const box = el("input", { type: "text", class: "lab-text", dir: "auto", "aria-label": "Text to speak", value: "أهلاً بكِ، أنا د. سلمى. كيف أساعدكِ اليوم؟" });

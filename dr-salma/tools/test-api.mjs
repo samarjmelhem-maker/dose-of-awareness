@@ -34,7 +34,7 @@ const section = (title) => console.log("\n" + title);
 
 /* ------------------------------------- the stand-in for the AI and speech services ------------------------------------- */
 
-const fake = { aiCalls: 0, voiceCalls: 0, mode: "good", last: null, lastVoice: null, server: null, url: "" };
+const fake = { aiCalls: 0, byModel: {}, voiceCalls: 0, mode: "good", last: null, lastVoice: null, server: null, url: "" };
 const AUDIO = Buffer.concat([Buffer.from("ID3"), Buffer.alloc(2400, 7)]);
 
 function readBody(req) {
@@ -94,6 +94,7 @@ async function startFake() {
     if (req.url === "/chat" || req.url === "/messages") {
       fake.aiCalls++;
       fake.last = { url: req.url, headers: req.headers, body: json };
+      if (json && json.model) fake.byModel[json.model] = (fake.byModel[json.model] || 0) + 1;
       if (fake.mode === "error") return send(500, { error: "down" });
       if (fake.mode === "slow") await new Promise((r) => setTimeout(r, 1600));
       if (req.url === "/chat") {
@@ -118,9 +119,9 @@ async function startFake() {
 
 /* --------------------------------------------------- starting the app --------------------------------------------------- */
 
-const safetyPath = path.join(root, "public", "assets", "js", "core", "safety.js");
-const realSafety = existsSync(safetyPath);
-const shared = await loadShared(root, realSafety ? {} : { safety: await import(pathToFileURL(path.join(root, "tools", "standin", "safety-standin.js")).href) });
+// The safety check, the search, the wording and the data: the very files the app loads.
+const realSafety = true;
+const shared = await loadShared(root);
 const { kb, health, modules } = shared;
 const hasTopics = (health.topics || []).length > 0;
 
@@ -196,7 +197,7 @@ function unknownQuestion(lang, skip = 0) {
 /* ====================================================== the checks ====================================================== */
 
 await startFake();
-console.log("Dr Salma · API checks" + (realSafety ? "" : "  (the safety check is not on disk yet: a small stand-in is used)"));
+console.log("Dr Salma · API checks");
 
 const voiceProfile = JSON.stringify({
   url: fake.url + "/speak/{voice}?l={lang}",
@@ -400,7 +401,6 @@ section("5. A reply that strays becomes the careful answer");
   const ar = await ask(A, { text: arQ, lang: "ar", country: "JO" });
   check("Arabic: the bridge answer opens with her fixed words and names the directory source", ar.data?.kind === "bridge" && ar.data.reply.startsWith(opening.ar) && ar.data.source_ids.includes("J06"), JSON.stringify(ar.data).slice(0, 200));
   fake.mode = "good";
-  fake.aiCallsForA = fake.aiCalls;
 }
 
 section("6. Limits: long input, empty input, daily budget, rate, slow service");
@@ -457,7 +457,7 @@ section("6. Limits: long input, empty input, daily budget, rate, slow service");
   check("sign-in tries are limited", tries.join(",") === "401,401,401,429", tries.join(","));
 
   // A service that answers too late.
-  const E = await startApp({ AI_API_URL: fake.url + "/chat", AI_API_KEY: "test-key-chat", AI_MODEL: "test-model", AI_TIMEOUT_MS: "1000" });
+  const E = await startApp({ AI_API_URL: fake.url + "/chat", AI_API_KEY: "test-key-chat", AI_MODEL: "test-model-slow", AI_TIMEOUT_MS: "1000" });
   fake.mode = "slow";
   const t0 = Date.now();
   const slow = await ask(E, { text: unknownQuestion("en", 0), lang: "en" });
@@ -599,7 +599,7 @@ let cookie = "";
   const today = s.days?.[0] || {};
   check("today's figures separate the three kinds of answer", today.reviewed > 0 && today.generated > 0 && today.bridge > 0 && today.emergency >= 3 && today.questions >= today.reviewed + today.generated + today.bridge, JSON.stringify(today));
   check("visits and languages are counted", today.visits === 2 && today.ar > 0 && today.en > 0);
-  check("the AI budget is shown", s.ai?.on === true && s.ai.callsToday === fake.aiCallsForA && s.ai.dailyLimit === 500 && s.ai.cached > 0, JSON.stringify(s.ai));
+  check("the AI budget is shown", s.ai?.on === true && s.ai.callsToday === fake.byModel["test-model"] && s.ai.dailyLimit === 500 && s.ai.cached > 0, JSON.stringify(s.ai));
   check("the review table lists every answer and topic", s.review?.items.length === kb.cards.length + (health.topics || []).length && s.review.counts.approved >= 1 && s.review.counts.changes === 1);
   check("the unanswered list holds the wording (LOG_UNANSWERED on)", s.gaps?.length > 0 && s.gaps.some((g) => g.question.length > 5) && s.logUnanswered === true);
   check("feedback totals", s.feedback?.yes === 1 && s.feedback.no === 1 && s.feedback.items.length === 2);
@@ -685,8 +685,21 @@ section("12. The browser's side of the API (engine-server.js)");
   check("with no server configured every call is quiet", (await off.probe()).ok === false && (await off.ask({ text: "x" })) === null && (await off.speak("x", "en")) === null && (await off.feedback({ helpful: true })) === false && Object.keys(await off.review()).length === 0);
   const dead = createServerEngine({ config: { api: { base: "http://127.0.0.1:9" } }, env: { storage: null, fetch: withVisitor } });
   check("an unreachable server fails silently", (await dead.probe()).ok === false && (await dead.ask({ text: "x" })) === null);
-  const framed = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: withVisitor, inFrame: true } });
-  check("inside a frame that blocks requests nothing is called", framed.base === "" && (await framed.probe()).ok === false);
+  let reached = 0;
+  const counting = (url, init) => {
+    reached++;
+    return withVisitor(url, init);
+  };
+  const framed = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: counting, inFrame: true, location: { protocol: "about:", origin: "null", href: "about:srcdoc" } } });
+  check("inside a frame with no address of its own nothing is called", framed.base === "" && (await framed.probe()).ok === false && reached === 0);
+  const preview = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: counting, inFrame: true, sandbox: { use() {} }, location: { protocol: "https:", origin: "https://preview.example", hostname: "preview.example", href: "https://preview.example/a" } } });
+  check("inside the preview frame nothing is called", preview.base === "" && (await preview.ask({ text: "x" })) === null && reached === 0);
+  const embedded = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: counting, inFrame: true, location: { protocol: "https:", origin: "https://www.example.edu.jo", hostname: "www.example.edu.jo", href: "https://www.example.edu.jo/app/?embed=1" } } });
+  check("embedded in the institution's page the server is still used", (await embedded.probe()).ok === true && reached === 1);
+  const phone = createServerEngine({ config: { siteUrl: A.url, api: { base: "auto" } }, env: { storage: null, fetch: counting, inFrame: false, location: { protocol: "capacitor:", origin: "capacitor://localhost", hostname: "localhost", href: "capacitor://localhost/index.html" } } });
+  check("inside the phone app the public address is the server", phone.base === A.url + "/api/" && (await phone.probe()).ok === true);
+  const web = createServerEngine({ config: {}, env: { storage: null, fetch: counting, inFrame: false, location: { protocol: "https:", origin: "https://app.example", hostname: "app.example", href: "https://app.example/dr-salma/index.html?lang=en#talk" } } });
+  check("on a web address the server is looked for beside the page", web.base === "https://app.example/dr-salma/api/");
   const auto = createServerEngine({ config: {}, env: { storage: null, fetch: withVisitor, location: { protocol: "file:", href: "file:///x/index.html" } } });
   check("opened as a file: no server is looked for", auto.base === "");
 }
@@ -760,8 +773,6 @@ if (realSafety) {
   await new Promise((r) => child.once("exit", r));
   check("the database file sits in the volume folder", existsSync(path.join(dir, "dr-salma.sqlite")));
   await rm(dir, { recursive: true, force: true });
-} else {
-  console.log("  skipped: the real safety check is not on disk yet, so the plain start command cannot load it.");
 }
 
 await stopAll();
@@ -772,4 +783,4 @@ if (failures.length) {
   for (const f of failures) console.log("  - " + f);
   process.exit(1);
 }
-console.log(`All ${passed} checks passed.` + (realSafety ? "" : " (Run again once the real safety check is on disk.)"));
+console.log(`All ${passed} checks passed.`);

@@ -176,23 +176,27 @@ try {
       await page.evaluate(() => window.__lab.form.advance(3.2));
     }
     if (want("entrance")) {
-      for (const at of [0.35, 0.8, 1.9]) {
-        await page.evaluate((t) => {
-          const f = window.__lab.form;
-          if (t < 0.5) f.entrance();
-          f.pause();
-          f.advance(t < 0.5 ? t : t === 0.8 ? 0.45 : 1.1);
-        }, at);
-        // the fade of the stage is set by the running loop; here it is set from the clock
-        await page.evaluate((t) => {
-          window.__lab.form.el.style.opacity = String(Math.min(1, t / 0.55));
-        }, at);
-        await shoot(page, "entrance-" + String(at).replace(".", "_"));
-      }
+      // her first appearance, at three moments; the clock is driven by hand, so the fade of
+      // the stage (normally set by the running loop) is set here from the same clock
       await page.evaluate(() => {
-        window.__lab.form.advance(4);
-        window.__lab.form.el.style.opacity = "1";
+        const f = window.__lab.form;
+        f.entrance();
+        f.pause();
       });
+      let at = 0;
+      for (const t of [0.35, 0.8, 1.9]) {
+        await page.evaluate(
+          ([step, now]) => {
+            const f = window.__lab.form;
+            f.advance(step);
+            f.el.style.opacity = String(Math.min(1, now / 0.55));
+          },
+          [t - at, t]
+        );
+        at = t;
+        await shoot(page, "entrance-" + String(t).replace(".", "_"));
+      }
+      await page.evaluate(() => window.__lab.form.advance(4));
     }
     if (want("snapshot")) {
       const info = await page.evaluate(() => {

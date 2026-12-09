@@ -419,6 +419,8 @@ export function mount(root, ctx) {
     if (done && turn.pending && (!config.review || config.review.health !== "reviewed")) parts.push(el("span", { class: "pill pill--pending", text: t("talk.pending") }));
     if (count) parts.push(chips);
     if (done && turn.nextStep) parts.push(el("p", { class: "answer__step", dir: "auto" }, el("b", { text: t("talk.nextStep") }), stepParts(turn.nextStep)));
+    const helped = done ? helpfulRow(turn) : null;
+    if (helped) parts.push(helped);
     foot.replaceChildren(...parts);
 
     paintFollow(done ? turn : null);
@@ -429,6 +431,27 @@ export function mount(root, ctx) {
       announced = turn.id;
       if (screen.dataset.call !== "on" && !state.sound) ctx.announce([leadText, turn.text].filter(Boolean).join(" "));
     }
+  }
+
+  // "Did this answer help?" Shown only when the campaign server is there to receive the reply.
+  const rated = new Set();
+  function helpfulRow(turn) {
+    if (!ctx.hasServer() || !["answer", "bridge"].includes(turn.kind) || !lastUser) return null;
+    if (rated.has(turn.id)) return el("p", { class: "helped", text: t("talk.helpfulThanks") });
+    const row = el("div", { class: "helped", role: "group", "aria-label": t("talk.helpful") });
+    const send = (helpful) => () => {
+      rated.add(turn.id);
+      ctx.sendFeedback({ helpful, question: lastUser.text || "", engine: turn.engine || "", card_ids: turn.cardIds || [], lang: turn.lang || ctx.lang() });
+      row.replaceChildren(t("talk.helpfulThanks"));
+      ctx.announce(t("talk.helpfulThanks"));
+    };
+    row.append(
+      el("span", { text: t("talk.helpful") }),
+      el("button", { class: "chip", type: "button", dataset: { act: "helpful-yes" }, onClick: send(true) }, t("talk.helpfulYes")),
+      el("button", { class: "chip", type: "button", dataset: { act: "helpful-no" }, onClick: send(false) }, t("talk.helpfulNo")),
+      el("small", { text: t("talk.helpfulNote") })
+    );
+    return row;
   }
 
   function chipFor(item, where) {
@@ -475,6 +498,9 @@ export function mount(root, ctx) {
   /* ───────────── question buttons, "who is this about?", place of care ───────────── */
 
   function starterChips() {
+    if (typeof convo.suggestions === "function") {
+      try { const own = convo.suggestions(); if (Array.isArray(own) && own.length) return own; } catch (e) { /* the list below is used */ }
+    }
     const lang = ctx.lang();
     const wanted = ABOUT_MODULE[state.about] || "";
     const cards = (ctx.kb.cards || []).filter((card) => card.chip && card.chip[lang] && card.urgency !== "emergency");

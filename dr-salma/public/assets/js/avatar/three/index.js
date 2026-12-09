@@ -14,8 +14,8 @@ import { createMotion } from "./motion.js";
 const FOV = 21;
 // What the stage shows, in metres of the figure: from the waist up on a roomy stage,
 // closer (bust) on a small one.
-const WIDE = { y0: 1.0, y1: 1.9, half: 0.36 };
-const NEAR = { y0: 1.2, y1: 1.885, half: 0.3 };
+const WIDE = { y0: 1.0, y1: 1.85, half: 0.36 };
+const NEAR = { y0: 1.2, y1: 1.835, half: 0.3 };
 
 function canDraw3d() {
   try {
@@ -100,7 +100,7 @@ export async function createThree(container, { look, quality = "auto", reducedMo
   function frame(now) {
     if (!running) return;
     raf = requestAnimationFrame(frame);
-    const dt = Math.min((now - last) / 1000 || 0.016, 0.05);
+    const dt = Math.min((now - last) / 1000 || 0.016, 0.1);
     last = now;
     motion.update(dt);
     if (motion.entering) {
@@ -149,6 +149,8 @@ export async function createThree(container, { look, quality = "auto", reducedMo
   function onLost(e) {
     e.preventDefault();
     lost = true;
+    // forget everything that was held on the graphics chip; it is sent again after the return
+    release();
   }
   function onRestored() {
     lost = false;

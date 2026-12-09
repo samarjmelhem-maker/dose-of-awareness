@@ -52,8 +52,7 @@ async function snap(page, name) {
   count++;
 }
 
-// Holds the eyes open so that a blink never lands in a picture.
-const steady = (page) => page.evaluate(() => window.salmaLab.form.pause());
+// Back to the resting pose, held still with open eyes so that a blink never lands in a picture.
 const reset = (page) =>
   page.evaluate(() => {
     const lab = window.salmaLab;
@@ -185,6 +184,23 @@ try {
     await snap(page, name);
   }
   await reset(page);
+
+  // her first appearance: coming in, then the wave
+  for (const [name, at] of [["entrance-1", 220], ["entrance-2", 1500]]) {
+    await page.evaluate(() => {
+      window.salmaLab.form.resume();
+      void window.salmaLab.form.entrance();
+    });
+    await page.waitForTimeout(at);
+    await page.evaluate(() => {
+      window.salmaLab.form.el.setAttribute("data-lid", "0");
+      window.salmaLab.form.pause();
+    });
+    await snap(page, name);
+    await page.evaluate(() => window.salmaLab.form.resume());
+    await page.waitForTimeout(3300 - at);
+    await reset(page);
+  }
 
   // a close look at the face
   if (!only || "face".includes(only)) {

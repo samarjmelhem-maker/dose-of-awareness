@@ -149,7 +149,8 @@ function buildCap() {
 // The edge of the hair as it appears from the front (face units), for the painted face.
 export function hairlineFront() {
   const pts = [];
-  for (let d = -90; d <= 90; d += 2) {
+  // past about 78 degrees on the fuller side the hair is behind the outline of the face
+  for (let d = -90; d <= 78; d += 2) {
     const uy = clamp(hairline(d) - 0.03, -0.98, 0.98);
     const sn = Math.sqrt(1 - uy * uy);
     const p = skullPoint(sn * Math.sin(d * DEG), uy, sn * Math.cos(d * DEG), true);
@@ -236,12 +237,12 @@ function lockList() {
         [-0.03, 1.758, 0.074, 0.018, 0.01],
         [0.016, 1.746, 0.092, 0.026, 0.012],
         [0.06, 1.723, 0.084, 0.03, 0.013],
-        [0.096, 1.684, 0.058, 0.028, 0.014],
-        [0.117, 1.634, 0.046, 0.022, 0.013],
-        [0.124, 1.584, 0.042, 0.018, 0.012],
-        [0.121, 1.538, 0.044, 0.016, 0.011],
-        [0.113, 1.4988, 0.05, 0.012, 0.009],
-        [0.107, 1.4732, 0.06, 0.007, 0.006],
+        [0.102, 1.684, 0.058, 0.028, 0.014],
+        [0.129, 1.634, 0.046, 0.022, 0.013],
+        [0.136, 1.584, 0.042, 0.018, 0.012],
+        [0.133, 1.538, 0.044, 0.016, 0.011],
+        [0.125, 1.4988, 0.05, 0.012, 0.009],
+        [0.119, 1.4732, 0.06, 0.007, 0.006],
       ],
       { ax: 0.004, az: 0.002, len: 0.12, phase: 1, from: 0.55, full: 0.9, out: mixDir([0.1, 0.5, 0.86], [0.8, 0, 0.6]) },
       { seg: 10, capStart: 0.12, capEnd: 0.3, rep: 2, sway: 1.1 }

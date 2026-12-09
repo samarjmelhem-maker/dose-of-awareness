@@ -25,6 +25,8 @@ function svg(tag, attrs = {}) {
 
 const numberText = new Intl.NumberFormat("en-GB");
 const n = (v) => numberText.format(Number(v) || 0);
+// "1 answer", "3 answers"
+const count = (v, one, many) => `${n(v)} ${Number(v) === 1 ? one : many}`;
 const dayText = (day, long = false) => {
   const d = new Date(day + "T12:00:00Z");
   if (Number.isNaN(d.getTime())) return day;
@@ -146,27 +148,27 @@ function drawStatus() {
   else if (ai.mode === "off") aiLine.push("Set up on the host, but switched off in the app's settings file.");
   else {
     aiLine.push(
-      `${n(ai.cacheHitsToday)} answered again from the store for free today; ${n(ai.failuresToday)} replies refused by the checks; ${n(ai.cached)} answers in the store.`,
+      `${count(ai.cacheHitsToday, "question", "questions")} answered again from the store for free today; ${count(ai.failuresToday, "reply", "replies")} refused by the checks or not received; ${count(ai.cached, "answer", "answers")} in the store.`,
       meter(ai.callsToday, ai.dailyLimit, "paid requests")
     );
-    if (ai.overLimitToday) aiLine.push(el("p", { class: "sub", text: `${n(ai.overLimitToday)} questions arrived after the allowance was used up and were answered without the AI.` }));
+    if (ai.overLimitToday) aiLine.push(el("p", { class: "sub", text: `${count(ai.overLimitToday, "question", "questions")} arrived after the allowance was used up and got an answer without the AI.` }));
   }
   line("Written AI answers", ...aiLine);
 
   const v = s.voice;
   const vLine = [v.on ? flag("on", "On") : flag("off", "Off")];
   if (!v.on) vLine.push("Answers are shown as captions. Recorded clips still play in the app.");
-  else vLine.push(`${n(v.callsToday)} new sentences recorded today; ${n(v.cacheHitsToday)} played again from the disk for free.`, meter(v.charsToday, v.dailyChars, "characters"));
+  else vLine.push(`${count(v.callsToday, "new sentence", "new sentences")} recorded today; ${n(v.cacheHitsToday)} played again from the disk for free.`, meter(v.charsToday, v.dailyChars, "characters"));
   line("Spoken answers", ...vLine);
 
   const c = s.review.counts;
   line(
     "Specialist review",
     c.pending + c.changes === 0 ? flag("on", "Complete") : flag("off", "In progress"),
-    `${n(c.approved)} approved, ${n(c.changes)} need changes, ${n(c.pending)} not yet reviewed.` +
+    `${n(c.approved)} approved, ${n(c.changes)} ${c.changes === 1 ? "needs" : "need"} changes, ${n(c.pending)} not yet reviewed.` +
       (s.healthReview === "pending" ? " Health topics carry the stamp “Awaiting specialist review” until each one is approved below." : "")
   );
-  line("Feedback", `${n(s.feedback.yes)} found an answer helpful, ${n(s.feedback.no)} did not.`);
+  line("Feedback", `${count(s.feedback.yes, "person", "people")} found an answer helpful, ${n(s.feedback.no)} did not.`);
 }
 
 /* --------------------------------------------------- the chart --------------------------------------------------- */
@@ -251,15 +253,17 @@ function drawChart() {
       tip.replaceChildren(
         el("strong", { text: dayText(r.day, true) }),
         ...SERIES.map((s) => el("span", {}, el("i", { class: "k-" + s.key, text: s.label }), el("b", { text: n(r[s.key]) }))),
-        el("span", {}, el("i", { text: "Danger signs" }), el("b", { text: n(r.emergency + r.urgent) })),
-        el("span", {}, el("i", { text: "Visits" }), el("b", { text: n(r.visits) }))
+        el("span", { class: "extra rule" }, el("i", { text: "Danger signs" }), el("b", { text: n(r.emergency + r.urgent) })),
+        el("span", { class: "extra" }, el("i", { text: "Visits" }), el("b", { text: n(r.visits) }))
       );
       tip.hidden = false;
       const wrap = chart.getBoundingClientRect();
       const scale = wrap.width / W;
-      const left = Math.min(Math.max(0, cx * scale - tip.offsetWidth / 2), wrap.width - tip.offsetWidth);
+      // Beside the column, never on top of it: to its right, or to its left when the right edge is near.
+      const edge = (cx + slot / 2) * scale + 8;
+      const left = edge + tip.offsetWidth <= wrap.width ? edge : Math.max(0, (cx - slot / 2) * scale - 8 - tip.offsetWidth);
       tip.style.left = left + "px";
-      tip.style.top = Math.max(0, y(totals[i]) * scale - tip.offsetHeight - 10) + "px";
+      tip.style.top = Math.max(0, Math.min(y(totals[i]) * scale - 12, wrap.height - tip.offsetHeight - 4)) + "px";
       hit.classList.add("on");
     };
     const hideTip = () => {

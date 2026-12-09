@@ -11,6 +11,8 @@
 //   "https://…"       a full address, for the static copy and the phone apps
 //   ""                no server: every call returns quietly with nothing
 // Every failure is silent: the app then answers from the phone as it always can.
+// env (all optional, for the conversation and for the checks): { fetch, location, storage, preview, inFrame }
+//   Inside the preview frame, where requests to other addresses are blocked, nothing is called at all.
 
 const PROBE_MS = 4000;
 const ASK_MS = 20000;
@@ -31,17 +33,22 @@ export function createServerEngine({ config = {}, env = {} } = {}) {
     }
   }
 
-  // A frame that cannot reach its own server: a preview frame, or a page with no address of its own.
+  // A frame that cannot reach its own server: the preview frame, or a framed page with no web address of its own.
+  // A page framed by the institution's site (?embed=1) has its own address and may call its server as usual.
   function blockedFrame() {
-    if (typeof env.inFrame === "boolean") return env.inFrame && !env.frameCanFetch;
+    // The preview frame hands the conversation a capability object (the only thing with a use() function).
+    const preview = env.preview === true || Object.keys(env).some((k) => env[k] && typeof env[k] === "object" && typeof env[k].use === "function");
+    if (preview) return true;
     let framed = false;
-    try {
-      framed = g.self !== g.top;
-    } catch {
-      framed = true;
+    if (typeof env.inFrame === "boolean") framed = env.inFrame;
+    else {
+      try {
+        framed = g.self !== g.top;
+      } catch {
+        framed = true;
+      }
     }
     if (!framed) return false;
-    if (g.claude && typeof g.claude.use === "function") return true;
     const origin = loc && loc.origin;
     return !origin || origin === "null" || !/^https?:$/.test((loc && loc.protocol) || "");
   }

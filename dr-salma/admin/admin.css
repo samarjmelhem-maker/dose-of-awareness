@@ -151,8 +151,8 @@ form label { margin-top: 14px; }
 .swatch.generated { background: var(--blue); }
 .swatch.bridge { background: var(--amber); }
 
-.chart-wrap { position: relative; }
-#chart { display: block; width: 100%; height: auto; }
+.chart-wrap { position: relative; overflow-x: auto; }
+#chart { display: block; width: 100%; min-width: 660px; height: auto; }
 #chart .grid { stroke: var(--rule); stroke-width: 1; }
 #chart .base { stroke: #B9C3D6; stroke-width: 1; }
 #chart .tick { fill: var(--muted); font: 400 11px var(--font); font-variant-numeric: tabular-nums; }
@@ -178,11 +178,14 @@ form label { margin-top: 14px; }
 }
 .tip strong { display: block; font-size: 13px; margin-bottom: 2px; }
 .tip span { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
-.tip i { font-style: normal; display: inline-flex; align-items: center; gap: 6px; }
-.tip i::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
-.tip .k-reviewed { color: #7FD9BF; }
-.tip .k-generated { color: #8CC6F5; }
-.tip .k-bridge { color: #F2C566; }
+.tip i { font-style: normal; display: inline-flex; align-items: center; gap: 7px; color: #fff; }
+.tip i::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: transparent; }
+.tip .k-reviewed::before { background: #35B592; }
+.tip .k-generated::before { background: #5AAEF0; }
+.tip .k-bridge::before { background: #E3A93A; }
+.tip .extra { color: #C9D6EC; }
+.tip .extra i { color: #C9D6EC; }
+.tip .rule { margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
 .tip span b { color: #fff; font-weight: 600; }
 
 .table-view summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--blue); padding: 6px 0; }
@@ -199,11 +202,13 @@ form label { margin-top: 14px; }
 .ledger td { padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .ledger tbody tr:hover td { background: #FBF6EE; }
 .ledger .num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ledger .q { min-width: 220px; max-width: 420px; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+.ledger .q { min-width: 160px; max-width: 420px; overflow-wrap: anywhere; unicode-bidi: plaintext; }
 .ledger .when { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ledger .muted { color: var(--muted); }
 .ledger .id { font-weight: 700; white-space: nowrap; }
-.ledger select { min-width: 150px; }
+.ledger select { min-width: 176px; }
+#review { min-width: 860px; }
+.scroll.tall { max-height: 760px; }
 .ledger input[type="text"] { min-width: 150px; }
 .ledger td.note input { min-width: 200px; }
 .mark { font-weight: 700; }

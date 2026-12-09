@@ -8,16 +8,28 @@ import { hex } from "./util.js";
 const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 const dir = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
 
-// Shared by every material: light directions (world space) and the soft-skinning values
-// that let hair and neck follow the head smoothly.
-export const shared = {
+// The studio: a soft key light from her right and above, a fill from the other side and a
+// warm light from behind (directions in world space).
+const LIGHTS = {
   uKey: { value: dir(-0.5, 0.62, 0.6) },
   uFill: { value: dir(0.75, 0.15, 0.55) },
   uBack: { value: dir(0.55, 0.45, -0.7) },
-  uHeadMat: { value: new THREE.Matrix4() },
-  uSway: { value: new THREE.Vector3() },
-  uJaw: { value: 0 },
 };
+
+// Values that every material of one character shares: the turn of the head (hair and neck
+// follow it smoothly), the sway of the hair and the drop of the jaw.
+export function makeShared() {
+  return {
+    uHeadMat: { value: new THREE.Matrix4() },
+    uSway: { value: new THREE.Vector3() },
+    uJaw: { value: 0 },
+  };
+}
+let shared = makeShared();
+// Materials made after this call belong to the character that owns these values.
+export function useShared(s) {
+  shared = s;
+}
 
 const VERT = /* glsl */ `
 attribute float aHead;
@@ -182,9 +194,9 @@ export function softMat(o = {}) {
       uEdge: { value: o.edge ?? 0.0 },
       uMap: { value: o.map || null },
       uOutline: { value: 0 },
-      uKey: shared.uKey,
-      uFill: shared.uFill,
-      uBack: shared.uBack,
+      uKey: LIGHTS.uKey,
+      uFill: LIGHTS.uFill,
+      uBack: LIGHTS.uBack,
       uHeadMat: shared.uHeadMat,
       uSway: shared.uSway,
       uJaw: shared.uJaw,

@@ -114,7 +114,7 @@ function lapelInner(y) {
   return V_TOP[0] + (V_POINT[0] - V_TOP[0]) * t - 0.005 * Math.sin(Math.PI * clamp(t));
 }
 const LAPEL_OUTER = [
-  [1.446, 0.082], [1.41, 0.094], [1.382, 0.099], [1.368, 0.074], [1.347, 0.102], [1.318, 0.089], [1.28, 0.064],
+  [1.446, 0.064], [1.41, 0.088], [1.382, 0.098], [1.368, 0.074], [1.347, 0.102], [1.318, 0.089], [1.28, 0.064],
   [1.24, 0.038], [1.21, 0.014], [1.192, 0.002],
 ];
 function lapelOuter(y) {
@@ -171,16 +171,16 @@ function buildLapelGeometry(side) {
 // The collar: a soft band that comes round the back of the neck and meets the lapels.
 function buildCollarGeometry() {
   const pts = [];
-  const N = 14;
+  const N = 16;
   for (let i = 0; i <= N; i++) {
-    const al = (-132 + (264 * i) / N) * (Math.PI / 180);
-    const f = Math.abs(al) / (132 * (Math.PI / 180));
-    const rx = 0.067 + 0.012 * f * f;
-    const rz = 0.07;
+    const al = (-148 + (296 * i) / N) * (Math.PI / 180);
+    const f = Math.abs(al) / (148 * (Math.PI / 180));
+    const rx = 0.066 + 0.016 * f * f;
+    const rz = 0.068;
     const x = rx * Math.sin(al);
     const z = CZ - 0.004 - rz * Math.cos(al);
-    const y = 1.474 - 0.026 * f * f;
-    pts.push({ p: [x, y, z], w: 0.018 + 0.006 * f, h: 0.0055, out: [Math.sin(al), 0.75, -Math.cos(al)] });
+    const y = 1.476 - 0.04 * f * f;
+    pts.push({ p: [x, y, z], w: 0.017 + 0.007 * f, h: 0.0055, out: [Math.sin(al), 0.7 - 0.3 * f, -Math.cos(al)] });
   }
   return loftSpine(pts, { rings: 48, seg: 10, capStart: 0.03, capEnd: 0.03, power: 0.7 });
 }
@@ -321,7 +321,7 @@ function paintTorso(look) {
   x.clip();
   // the shade under the chin and the collar bones
   const sh = mixHex(look.skinShade, "#8a4a38", 0.3);
-  blob(0, 1.475, 0.075, 0.05, sh, 0.55);
+  blob(0, 1.49, 0.06, 0.03, sh, 0.18);
   blob(0, 1.42, 0.014, 0.012, sh, 0.2);
   for (const s of [-1, 1]) {
     x.save();

@@ -3,7 +3,7 @@
 
 import * as THREE from "../../../vendor/three/three.module.min.js";
 import { mixHex } from "./util.js";
-import { softMat, canvasTexture, shared } from "./shading.js";
+import { softMat, canvasTexture, makeShared, useShared } from "./shading.js";
 import { createFacePainter } from "./face-paint.js";
 import { HEAD, buildHeadGeometry, buildEarGeometry, buildNeckGeometry } from "./head.js";
 import { buildHairGeometry, paintHairTexture, hairlineFront } from "./hair.js";
@@ -35,6 +35,8 @@ function facePalette(look) {
 }
 
 export function buildCharacter(look, { quality = "high", lang = "ar", alive = () => true } = {}) {
+  const shared = makeShared();
+  useShared(shared);
   const root = new THREE.Group(); // the whole figure: weight shifts and turning
   const upper = new THREE.Group(); // everything that rises with the breath
   root.add(upper);
@@ -56,12 +58,12 @@ export function buildCharacter(look, { quality = "high", lang = "ar", alive = ()
   const pearlGeo = new THREE.SphereGeometry(0.04, 16, 12);
   for (const s of [-1, 1]) {
     const ear = new THREE.Mesh(earGeo, skin);
-    ear.position.set(s * 0.8, -0.2, -0.05);
+    ear.position.set(s * 0.868, -0.2, -0.1);
     ear.scale.x = s;
     ear.rotation.y = s * 0.28;
     skull.add(ear);
     const pearl = new THREE.Mesh(pearlGeo, pearlMat);
-    pearl.position.set(s * 0.815, -0.415, -0.03);
+    pearl.position.set(s * 0.885, -0.4, -0.075);
     skull.add(pearl);
   }
   upper.add(headPivot);
@@ -78,8 +80,8 @@ export function buildCharacter(look, { quality = "high", lang = "ar", alive = ()
     hair: true,
     softSkin: true,
     double: true,
-    spec: 0.2,
-    gloss: 46,
+    spec: 0.32,
+    gloss: 40,
     glow: mixHex(look.hairLight, "#ffd9b0", 0.35),
     rim: mixHex(look.hairLight, "#ffcf9e", 0.4),
     rimAmt: 0.5,
@@ -121,5 +123,5 @@ export function buildCharacter(look, { quality = "high", lang = "ar", alive = ()
   }
   setHead(0, 0, 0);
 
-  return { root, upper, headPivot, skull, face, faceTex, torso: body.torso, armL, armR, setHead };
+  return { root, upper, headPivot, skull, face, faceTex, torso: body.torso, armL, armR, setHead, shared };
 }

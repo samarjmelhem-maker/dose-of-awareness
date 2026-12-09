@@ -3,7 +3,8 @@
 //   questions by typing and by button, tries the danger phrases, clears the conversation, measures colour contrast,
 //   looks for sideways scrolling, and saves pictures of what it saw in shots/app/.
 // What it costs: nothing. It runs on this computer only and contacts no other address.
-// Use: npm run test:ui          (add -- --keep to leave the pictures of an earlier run in place)
+// Use: npm run test:ui          (add -- --keep to leave the pictures of an earlier run in place,
+//                                or -- --only=frame to run just the checks whose name holds that word)
 // Parts of the app that are not on disk yet are reported as "pending", not as failures.
 
 import fs from "node:fs";
@@ -60,7 +61,9 @@ async function addStubs(page) {
 
 const results = [];
 const note = (status, name, detail) => { results.push({ status, name, detail: detail || "" }); console.log(`${status === "pass" ? "ok     " : status === "pending" ? "pending" : "FAIL   "} ${name}${detail ? "  — " + detail : ""}`); };
+const only = (process.argv.find((arg) => arg.startsWith("--only=")) || "").slice(7).toLowerCase();
 async function check(name, fn) {
+  if (only && !name.toLowerCase().includes(only)) return;
   try {
     const out = await fn();
     if (out && out.pending) note("pending", name, out.pending);
@@ -75,13 +78,14 @@ const server = await startServer({ port: 0 });
 const base = server.url.endsWith("/") ? server.url : server.url + "/";
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"] });
 fs.mkdirSync(shots, { recursive: true });
-if (!process.argv.includes("--keep")) for (const file of fs.readdirSync(shots)) if (file.endsWith(".png")) fs.rmSync(path.join(shots, file));
+if (!process.argv.includes("--keep") && !only) for (const file of fs.readdirSync(shots)) if (file.endsWith(".png")) fs.rmSync(path.join(shots, file));
 
 const allErrors = [];
 const missingSeen = new Set();
+let apiProbes = 0; // the test server is a plain file server: the app's one look for the campaign server answers 404
 
 // Opens the app. standin: true puts the small test conversation in place of the real one.
-async function open({ width = 390, height = 844, lang = "ar", hash = "talk", query = "", standin = !parts.conversation, reducedMotion = "no-preference", editConfig = null, workers = "block" } = {}) {
+async function open({ width = 390, height = 844, lang = "ar", hash = "talk", query = "", standin = !parts.conversation, reducedMotion = "no-preference", editConfig = null, workers = "block", before = null } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: width < 800 ? 2 : 1, hasTouch: width < 800, serviceWorkers: workers, reducedMotion, locale: lang === "ar" ? "ar-JO" : "en-GB" });
   const page = await context.newPage();
   const errors = [];
@@ -90,11 +94,13 @@ async function open({ width = 390, height = 844, lang = "ar", hash = "talk", que
     const url = (message.location() && message.location().url) || "";
     const rel = url.startsWith(base) ? url.slice(base.length).split("?")[0] : "";
     if (rel && OPTIONAL.includes(rel) && !onDisk(rel)) { missingSeen.add(rel); return; }
+    if (rel.startsWith("api/")) { apiProbes++; return; }
     errors.push(`${message.text()} ${url}`.trim());
   });
   page.on("pageerror", (error) => errors.push("page error: " + error.message));
   if (standin) await page.route("**/assets/js/core/conversation.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: standinSource }));
   else await addStubs(page);
+  if (before) await before(page);
   if (editConfig) {
     await page.route("**/assets/js/config.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: editConfig(fs.readFileSync(path.join(pub, "assets/js/config.js"), "utf8")) }));
   }
@@ -103,7 +109,11 @@ async function open({ width = 390, height = 844, lang = "ar", hash = "talk", que
   const close = async () => { allErrors.push(...errors.map((text) => `[${lang} ${width}] ${text}`)); await context.close(); };
   return { page, context, errors, close };
 }
-const shot = (page, name) => page.screenshot({ path: path.join(shots, name + ".png") });
+// A picture, taken once any sheet has finished rising.
+const shot = async (page, name) => {
+  if (await page.evaluate(() => !!document.querySelector(".sheet"))) await page.waitForTimeout(450);
+  await page.screenshot({ path: path.join(shots, name + ".png") });
+};
 const turnId = (page) => page.evaluate(() => { const card = document.querySelector(".answer"); return card ? card.dataset.turn || "" : ""; });
 async function ask(page, text) {
   const before = await turnId(page);
@@ -319,7 +329,8 @@ for (const lang of ["ar", "en"]) {
     await bannerShown(page);
     let seen = await page.evaluate(() => ({ text: document.querySelector(".emergency__text").textContent, tel: !!document.querySelector('.emergency a[href^="tel:"]'), local: (document.querySelector(".emergency__num") || {}).textContent || "", role: document.querySelector(".emergency").getAttribute("role"), card: document.querySelector(".answer").hidden, engines: Array.from(document.querySelectorAll(".answer")).map((node) => node.dataset.engine) }));
     need(seen.text.length > 10 && seen.role === "alert", "the banner has no text");
-    need(!seen.tel && seen.local.length > 5, "with the country not said, a local-number line is expected and no 911 link");
+    need(!seen.tel, "with the country not said, no 911 link may be offered");
+    need(/local|المحلي|بلدك/.test(seen.text + " " + seen.local), "with the country not said, the banner should point to the local emergency number");
     need(!seen.engines.includes("live") && !seen.engines.includes("artifact"), "an AI engine answered a danger phrase");
     await shot(page, `emergency-${lang}-390`);
     await scanContrast(page, `emergency ${lang}`);
@@ -463,6 +474,47 @@ await check("the Arabic notice before a live talk uses the agreed wording", asyn
   await close();
 });
 
+await check("with the campaign server: screens are counted without personal data, and a reply to \"did this help?\" is sent", async () => {
+  if (!parts.conversation) return { pending: "needs the real conversation part" };
+  const sent = [];
+  const { page, errors, close } = await open({ lang: "en", before: async (page) => {
+    await page.route("**/api/**", (route) => {
+      const url = new URL(route.request().url());
+      const name = url.pathname.split("/api/")[1] || "";
+      if (name === "health") return route.fulfill({ contentType: "application/json", body: JSON.stringify({ ok: true, edition: "test", ai: false, voice: false, storage: "temporary" }) });
+      if (name === "review") return route.fulfill({ contentType: "application/json", body: "{}" });
+      sent.push({ name, body: route.request().postData() || "" });
+      return route.fulfill({ contentType: "application/json", body: JSON.stringify({ ok: true }) });
+    });
+  } });
+  const before = await ask(page, "Can the flu shot give me the flu?");
+  await answered(page, before);
+  await page.waitForSelector('.answer [data-act="helpful-yes"]', { timeout: 10000 });
+  await page.waitForTimeout(600);
+  await shot(page, "helpful-en-390");
+  await scanContrast(page, "helpful en");
+  await page.click('.answer [data-act="helpful-yes"]');
+  await page.evaluate(() => { location.hash = "#about"; });
+  await page.waitForTimeout(700);
+  await close();
+  const feedback = sent.find((item) => item.name === "feedback");
+  const views = sent.filter((item) => item.name === "event");
+  need(feedback && /"helpful":true/.test(feedback.body) && /flu shot/.test(feedback.body), "the reply was not sent with its question");
+  need(views.length >= 1 && views.every((item) => !/name|phone|email/i.test(item.body.replace(/"name":"view"/g, ""))), "screen counts are missing or carry more than they should");
+  need(!errors.length, "console: " + errors.join(" | "));
+  return { detail: `${views.length} screen counts, 1 reply` };
+});
+
+await check("without a server the \"did this help?\" control is not shown", async () => {
+  const { page, close } = await open({ lang: "en" });
+  const before = await ask(page, "Can the flu shot give me the flu?");
+  await answered(page, before);
+  await page.waitForTimeout(500);
+  const shown = await page.evaluate(() => !!document.querySelector(".helped"));
+  await close();
+  need(!shown, "a control that cannot send anything is shown");
+});
+
 /* ───────────── 5. frames, service worker, keyboard, motion, markup ───────────── */
 
 await check("inside a frame: no service worker, no dead microphone, and the own-page button when an address is set", async () => {
@@ -471,16 +523,21 @@ await check("inside a frame: no service worker, no dead microphone, and the own-
   await page.route("**/assets/js/config.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: fs.readFileSync(path.join(pub, "assets/js/config.js"), "utf8").replace('siteUrl: ""', 'siteUrl: "https://example.org/dr-salma"') }));
   if (!parts.conversation) await page.route("**/assets/js/core/conversation.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: standinSource }));
   else await addStubs(page);
-  await page.route("**/frame-holder.html", (route) => route.fulfill({ contentType: "text/html; charset=utf-8", body: "<!DOCTYPE html><title>holder</title>" }));
-  await page.goto("http://frame-holder.test/frame-holder.html");
+  // the page that holds the frame comes from a second address, so that the app sees a frame it does not own
+  const other = await startServer({ port: 0 });
+  await page.goto((other.url.endsWith("/") ? other.url : other.url + "/") + "assets/voice/README.txt");
   await page.setContent(`<iframe src="${base}index.html?lang=en" width="390" height="800" title="app"></iframe>`);
   const frame = await (await page.waitForSelector("iframe")).contentFrame();
-  await frame.waitForSelector("html[data-ready='1']", { timeout: 20000 });
+  const framePage = [];
+  page.on("pageerror", (error) => framePage.push(error.message));
+  page.on("console", (message) => { if (message.type() === "error" && !/api\/health|404/.test(message.text() + message.location().url)) framePage.push(message.text()); });
+  await frame.waitForSelector("html[data-ready='1']", { timeout: 20000 }).catch(() => { throw new Error("the app did not start inside the frame: " + (framePage.join(" | ") || "no error was logged")); });
   const seen = await frame.evaluate(async () => ({ framed: document.body.classList.contains("is-framed"), workers: (await navigator.serviceWorker.getRegistrations()).length, mic: document.querySelector(".composer__mic").hidden, own: document.querySelector(".composer__own").hidden, href: document.querySelector(".composer__own").href }));
   need(seen.framed && seen.workers === 0, "the frame was not noticed, or a service worker was registered inside it");
   need(seen.mic ? !seen.own && seen.href.startsWith("https://example.org/dr-salma") : true, "the microphone is hidden but the own-page button is not offered");
   await page.screenshot({ path: path.join(shots, "framed-en-390.png") });
   await context.close();
+  await other.close();
 });
 
 await check("outside a frame the service worker is registered", async () => {
@@ -559,6 +616,35 @@ await check("Dr Salma herself: 3D entrance, then the drawn form, and the 3D / 2D
   return seg ? null : { detail: "the 3D form is not available in this browser, so the switch stays hidden" };
 });
 
+await check("her window, with a test figure: entrance, settling into the drawn form, the 3D / 2D switch, gestures from other screens", async () => {
+  const figure = fs.readFileSync(path.join(here, "standin", "avatar-standin.js"), "utf8");
+  const { page, errors, close } = await open({ lang: "ar", before: (page) => page.route("**/assets/js/avatar/index.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: figure })) });
+  await page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
+  await page.waitForFunction(() => window.__avatarStandin && window.__avatarStandin.entrance === 1);
+  let seen = await page.evaluate(() => ({ dock: document.querySelector(".talk").dataset.dock, seg: !document.querySelector(".seg").hidden, mode: document.querySelector(".avatar-standin").dataset.mode, asked: window.__avatarStandin.options.mode, holder: getComputedStyle(document.querySelector(".stage__ph")).opacity }));
+  need(seen.dock === "full" && seen.mode === "3d" && seen.asked === "auto" && seen.seg, "first visit should open large, in 3D, with the switch: " + JSON.stringify(seen));
+  const box = await page.evaluate(() => { const r = document.querySelector(".stage").getBoundingClientRect(); return r.height / window.innerHeight; });
+  need(box > 0.5 && box < 0.6, "her window should take about 56% of the phone screen at first, it takes " + Math.round(box * 100) + "%");
+  // first question: she settles into the drawn form and the window makes room
+  const before = await ask(page, "هل مطعوم الإنفلونزا يسبب الإنفلونزا؟");
+  await answered(page, before);
+  await page.waitForFunction(() => document.querySelector(".avatar-standin").dataset.mode === "2d" && document.querySelector(".talk").dataset.dock === "docked");
+  need(await page.evaluate(() => localStorage.getItem("drsalma.avatarMode")) === null, "settling by itself must not be stored as the person's choice");
+  // the person chooses 3D: remembered, and the window grows to its middle size
+  await page.click('.seg [data-mode="3d"]');
+  await page.waitForFunction(() => document.querySelector('.seg [data-mode="3d"]').getAttribute("aria-pressed") === "true" && document.querySelector(".talk").dataset.dock === "mid");
+  need(/3d/.test(await page.evaluate(() => localStorage.getItem("drsalma.avatarMode") || "")), "the chosen form is not remembered");
+  // away from the conversation she pauses; a gesture asked meanwhile is played on return
+  await page.evaluate(() => { location.hash = "#about"; });
+  await page.waitForFunction(() => window.__avatarStandin.paused === true);
+  await page.evaluate(() => { location.hash = "#talk"; });
+  await page.waitForFunction(() => window.__avatarStandin.paused === false);
+  seen = await page.evaluate(() => ({ resizes: window.__avatarStandin.resizes }));
+  need(seen.resizes >= 1, "she was not told that her window changed size");
+  await close();
+  need(!errors.length, "console: " + errors.join(" | "));
+});
+
 await check("the real conversation part is in place", async () => {
   if (!parts.conversation) return { pending: `not on disk yet: ${coreMissing.join(", ") || "assets/js/core/conversation.js"}; the checks above ran with the small test conversation in tools/standin/` };
   return stubbed.length ? { pending: `the real conversation ran, with a test stand-in for: ${stubbed.join(", ")}` } : null;
@@ -605,5 +691,6 @@ await server.close();
 
 const count = (status) => results.filter((item) => item.status === status).length;
 console.log(`\n${count("pass")} passed, ${count("pending")} pending, ${count("fail")} failed. Pictures: shots/app/`);
+if (apiProbes) console.log(`The test server is a plain file server: the app looked for the campaign server ${apiProbes} times and got "not found", as expected (api.base "" in config.js stops the look-up on a static copy).`);
 if (missingSeen.size) console.log("Not on disk yet (reported as pending, not as errors): " + Array.from(missingSeen).join(", "));
 process.exit(count("fail") ? 1 : 0);

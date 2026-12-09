@@ -30,8 +30,7 @@ const SESSION_HOURS = 8;
 /* ------------------------------------------- loading the shared modules ------------------------------------------- */
 
 // The safety check, the search, the wording and the data are the very files the browser loads.
-// `replace` lets the checks hand in a module that is not on disk yet; the running server never uses it.
-export async function loadShared(root = APP_ROOT, replace = {}) {
+export async function loadShared(root = APP_ROOT) {
   const at = (rel) => pathToFileURL(path.join(root, "public", "assets", rel)).href;
   const need = async (rel, what) => {
     try {
@@ -41,7 +40,7 @@ export async function loadShared(root = APP_ROOT, replace = {}) {
     }
   };
   const [safety, retrieval, text, persona, grounding, kbFile] = await Promise.all([
-    replace.safety || need("js/core/safety.js", "the safety check"),
+    need("js/core/safety.js", "the safety check"),
     need("js/core/retrieval.js", "the search over the reviewed answers"),
     need("js/core/text.js", "the text helpers"),
     need("js/core/persona.js", "Dr Salma's own words"),

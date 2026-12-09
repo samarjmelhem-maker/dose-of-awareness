@@ -21,8 +21,8 @@ function relief(x, y) {
   const ridge = Math.pow(along, 1.6) * (1 - smooth(noseY + 0.01, noseY - 0.1, y) * 0.97);
   const widthN = 0.04 + 0.03 * along;
   d += 0.1 * ridge * Math.exp(-(x * x) / (2 * widthN * widthN)) * smooth(eyeY + 0.14, eyeY + 0.0, y);
-  d += 0.085 * gauss(x, y - (noseY - 0.002), 0.06, 0.058);
-  d += 0.034 * (gauss(x - 0.082, y - (noseY - 0.036), 0.038, 0.042) + gauss(x + 0.082, y - (noseY - 0.036), 0.038, 0.042));
+  d += 0.085 * gauss(x, y - (noseY - 0.002), 0.05, 0.052);
+  d += 0.03 * (gauss(x - 0.072, y - (noseY - 0.034), 0.034, 0.04) + gauss(x + 0.072, y - (noseY - 0.034), 0.034, 0.04));
   // the muzzle and the lips
   d += 0.045 * gauss(x, y - (mouthY + 0.01), 0.22, 0.14);
   d += 0.022 * gauss(x, y - (mouthY + 0.04), 0.15, 0.035);
@@ -42,7 +42,7 @@ function relief(x, y) {
 export function skullPoint(ux, uy, uz, features = true) {
   // below the eyes the outline is fuller than a ball: a soft oval that keeps its cheeks
   const side = Math.hypot(ux, uz) || 1e-6;
-  const full = Math.pow(side, -0.3 * smooth(0.0, -0.45, uy));
+  const full = Math.pow(side, -0.22 * smooth(0.0, -0.45, uy));
   let x = ux * 0.86 * full;
   let y = uy;
   let z = uz * (uz > 0 ? 0.94 : 1.03);
@@ -52,7 +52,7 @@ export function skullPoint(ux, uy, uz, features = true) {
   y -= 0.15 * low * low * front;
   z += 0.27 * Math.pow(low, 1.5) * front;
   // jaw taper: a soft oval, narrower toward the chin
-  x *= 1 - 0.42 * smooth(-0.6, -1.0, uy) * smooth(-0.7, 0.15, uz);
+  x *= 1 - 0.4 * smooth(-0.55, -1.0, uy) * smooth(-0.7, 0.15, uz);
   // gentle cheekbone width and a slightly narrower temple
   x *= 1 + 0.04 * gauss(0, uy + 0.3, 1, 0.22) * front - 0.03 * gauss(0, uy - 0.35, 1, 0.25) * front;
   // full cheeks and a rounded chin

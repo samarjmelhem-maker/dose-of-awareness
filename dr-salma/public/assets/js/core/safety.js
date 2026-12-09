@@ -163,10 +163,10 @@ const V = "[ابيتن]{0,3}"; // prefixes of an Arabic present-tense verb, with
 const NOT_AR = "(?:مش|مو|ما|مب|لا|لم|ماني|مني|مانو|مانه|مانها)";
 const SWELL_EN = `(?:swell${W}|swollen|swole|swelled|puff${W}|ballooning|blowing up|blown up|getting (?:big|bigger|huge)|enlarged)`;
 const SWELL_AR = `(?:${V}نتفخ${W}|منتفخ${W}|انتفخ${W}|انتفاخ${W}|${V}نفخ${W}|منفوخ${W}|منفخ${W}|نافخ${W}|${V}تورم${W}|[بيت]{1,2}ورم${W}|وارم${W}|متورم${W}|مورم${W}|ورمان${W}|ورم${W}|[بيت]{1,2}كبر${E})`;
-const AIRWAY_PART_EN = "(?:tongue|throat|lips?|mouth|neck|uvula)";
-const AIRWAY_PART_AR = `(?:لسان|حلق|زور|بلعوم|حنجر|شفه|شفت|شفاف|شفايف|فم|ثم(?=[يهو])|تم(?=[يهو])|رقب|بوز)${W}`;
-const FACE_EN = "(?:face|eyes?|eyelids?|cheeks?)";
-const FACE_AR = `(?:وجه|وش(?=[يهو])|عيون|عين(?=[يهو])|جفن|جفون|خدود)${W}`;
+const AIRWAY_PART_EN = "(?:tongue|throat|lips?|mouth|uvula)";
+const AIRWAY_PART_AR = `(?:لسان|حلق|زور|بلعوم|حنجر|شفه|شفت|شفاف|شفايف|فم|ثم(?=[يهو])|تم(?=[يهو])|بوز)${W}`;
+const FACE_EN = "(?:face)";
+const FACE_AR = `(?:وجه|وش(?=[يهو]))${W}`;
 const HAND_EN = "(?:hands?|fingers?)";
 const HAND_AR = `(?:ايد|يد|ادي|اصابع|اصابيع|كف)${W}`;
 const BELLY_AR = `(?:بطن|معد|مصران|امعاء)${W}`;
@@ -176,8 +176,8 @@ const WATER_AR = `(?:ال)?(?:مي|ميه|ماء|ماي|مويه|مياه|ساي
 
 const swellOf = (en, ar) =>
   re(
-    [`${en} ${g(3)}${SWELL_EN}`, `(?:swell${W}|swollen|puffy|puffiness|puffed) ${g(3)}${en}`],
-    [`${ar} ${g(3)}${SWELL_AR}`, `${SWELL_AR} ${g(2)}${P}${ar}`]
+    [`${en} ${g(3)}${SWELL_EN}${E}(?! (?:glands?|tonsils?|lymph|gums?|nodes?))`, `(?:swell${W}|swollen|puffy|puffiness|puffed) ${g(3)}${en}`],
+    [`${ar} ${g(3)}${SWELL_AR}${E}(?! (?:ال)?(?:لوز|غدد|غده|عقد|لثه))`, `${SWELL_AR} ${g(2)}${P}${ar}`]
   );
 
 const SIGNS = {
@@ -205,34 +205,35 @@ const SIGNS = {
   swellHands: swellOf(HAND_EN, HAND_AR),
   blue: re(
     [
-      `(?:lips?|face|skin|tongue|mouth|fingers?|nails?|hands?|feet|baby|he|she|hes|shes|son|daughter|child|infant|newborn|colou?r|body) ${g(3)}(?:blue|bluish|purple|purplish|dusky)`,
+      `(?:lips?|face|skin|tongue|mouth|fingers?|nails?) ${g(3)}(?:blue|bluish|purple|purplish|dusky)`,
+      `(?:baby|he|she|hes|shes|son|daughter|child|infant|newborn|colou?r|body) (?:(?:is|was|has|looks|looked|turned|turning|went|going|gone|became|becoming|seems|appears|all|very|a bit|kind of) ){0,3}(?:blue|bluish|purple|purplish|dusky)`,
       `(?:lips?|face|skin) ${g(3)}(?:gr[ae]y|ashen)`,
       `(?:blue|bluish|purple|dusky|gr[ae]y) ${g(2)}(?:lips?|face|skin|colou?r|tinge|tint)|blue around (?:the |his |her )?(?:mouth|lips)`,
       `cyano${W}|turn${W} blue|going blue|went blue|looks blue`,
     ],
     [
-      `(?:شفاف|شفايف|شفه|شفت|وجه|وش|جلد|لسان|اظافر|اظافير|اصابع|اصابيع|ايد|تم|فم|بوز|لون(?=[هو])|جسم|طفل|بيبي|رضيع|ابن|بنت|ولد|مولود)${W} ${g(3)}(?:ازرق|زرقا|زرقاء|زرق|مزرق|مزرقه|مزرقين|ازرقاق|بنفسجي|بنفسجيه|كحلي|ازرقت|ازرقو|ازرقوا|زرقان|زرقه)${E}`,
+      `(?:شفاف|شفايف|شفه|شفت|وجه|وش|جلد|لسان|اظافر|اظافير|اصابع|اصابيع|تم|فم|بوز|لون(?=[هو])|جسم|طفل|بيبي|رضيع|ابن|بنت|ولد|مولود)${W} ${g(3)}(?:ازرق|زرقا|زرقاء|زرق|مزرق|مزرقه|مزرقين|ازرقاق|بنفسجي|بنفسجيه|كحلي|ازرقت|ازرقو|ازرقوا|زرقان|زرقه|زرقاوان|زرقاوين|مزرقتان|مزرقتين)${E}`,
       `(?:صار|صارت|صاير|صايره|قلب|قلبت) (?:لون${W} )?(?:ازرق|زرقا|زرقاء|زرق|مزرق|بنفسجي)${E}`,
       `ازرقاق|مزرق${W}|لاحظت${W} ازرق${W}|(?:ازرقت|ازرق|ازرقو|ازرقوا) (?:لون )?(?:شفاف|شفايف|شفت|وجه|لون|جلد)${W}`,
     ]
   ),
   collapse: re(
     [
-      `collaps${W}|unconscious${W}|unresponsive|passed out|passing out|pass(?:es)? out|blacked out|blacking out|faint(?:ed|ing|s)|los(?:t|ing|es|e) consciousness`,
-      `(?:wont|cant|cannot|couldnt|could not|unable to|not|isnt|doesnt|didnt|hard to|difficult to|impossible to|struggling to|trouble|difficulty) (?:(?:get|getting|him|her|the|baby|to|be|able|really|even|my|son|daughter|it|them) ){0,4}(?:wake|waking|woke|woken|rouse|roused|arouse|awake|awaken)${W}(?: up)?`,
-      `(?:not|isnt|wont|doesnt|stopped|no longer|barely) respond${W}|no response|limp|floppy|lifeless|wont open (?:his|her|their) eyes|not alert`,
+      `collaps${W}|unconscious${W}|unresponsive|passed out|passing out|pass(?:es)? out|blacked out|blacking out|(?<!feel |feeling |feels |felt )faint(?:ed|ing|s)?|los(?:t|ing|es|e) consciousness`,
+      `(?<! i )(?:wont|cant|cannot|couldnt|could not|unable to|not|isnt|doesnt|didnt|hard to|difficult to|impossible to|struggling to|trouble|difficulty) (?:(?:get|getting|him|her|the|baby|to|be|able|really|even|my|son|daughter|it|them) ){0,4}(?:wake|waking|woke|woken|rouse|roused|arouse|awake|awaken)${W}(?: up)?`,
+      `(?:not|isnt|wont|doesnt|stopped|no longer|barely) respond${W}${E}(?! (?:well )?to (?:the |a |any |his |her |my )?(?:vaccin|treatment|medic|antibiotic|shot|dose|drug))|no response${E}(?! to)|limp|floppy|lifeless|wont open (?:his|her|their) eyes|not alert`,
     ],
     [
       `اغمي|غمي|مغمي|اغماء|غميان${W}|غشي|مغشي|غايب${W} عن (?:ال)?وعي|غاب${W} عن (?:ال)?وعي|غياب (?:عن )?(?:ال)?وعي`,
       `فقد${W} (?:ال)?وعي${W}|فاقد${W} (?:ال)?وعي${W}|فقدان (?:ال)?وعي|راح${W} (?:من )?وعي${W}|مش واعي${W}|مو واعي${W}|غير واعي${W}`,
       `داخ${W} ووقع${W}|وقع${W} (?:من طول${W}|(?:على|علي|ع) ?(?:ال)?ارض)|طاح${W} (?:من طول${W}|(?:على|علي|ع) ?(?:ال)?ارض)|سقط${W} (?:على|علي|ع) ?(?:ال)?ارض`,
-      `${NOT_AR} (?:(?:عم|عاد|قادر${W}|[ابيت]{0,2}قدر${W}|راضي${W}|عارف${W}) )*(?:[ابيتن]{1,3}صح[يا]${W}|[ابيتن]{1,3}صحصح|[ابيتن]{1,3}فيق${W}|[ابيتن]{1,3}ستيقظ${W}|[بيت]{1,3}وع[يا]${E}|اصحي${W}|نصحي${W}|افيق${W}|نفيق${W}|[ابيتن]{1,3}فتح${W} عي[نو]${W}|[بي]?[يت]رد${E}|[ابيتن]{1,3}ستجيب${W}|[ابيتن]{1,3}تجاوب${W})`,
+      `${NOT_AR} (?:(?:عم|عاد|قادر${W}|[ابيت]{0,2}قدر${W}|راضي${W}|عارف${W}) )*(?:[ابيتن]{1,3}صح[يا]${W}|[ابيتن]{1,3}صحصح|[ابيتن]{1,3}فيق${W}|[ابيتن]{1,3}ستيقظ${W}|[بيت]{1,3}وع[يا]${E}|اصحي${W}|نصحي${W}|افيق${W}|نفيق${W}|[ابيتن]{1,3}فتح${W} عي[نو]${W}|[بي]?[يت]رد${E}|(?:[ابيتن]{1,3}ستجيب|[ابيتن]{1,3}تجاوب)${W}${E}(?! (?:مع |على |علي )?ل?ل?(?:ال)?(?:مطعوم|علاج|لقاح|دوا|مضاد)))`,
       `(?:صعب|صعبه|بصعوبه|صعوبه) ${g(2)}(?:ب|في )?(?:ال)?(?:اصحي${W}|نصحي${W}|[ابيتن]{1,3}صح[يا]${W}|ايقاظ${W}|استيقاظ${W}|[ابيتن]{1,3}فيق${W}|تصحي${W})|(?:ال)?ايقاظ${W} صعب${W}`,
       `مرخي${W}|مرتخي${W}|جسم${W} (?:رخو|مرخي|مرتخي|سايب|هامد)${W}|(?:مثل|متل|زي) الخرقه|هامد${W}`,
     ]
   ),
   notMoving: re(
-    [`(?:not|isnt|stopped|no longer|doesnt|wont|hasnt) (?:been )?mov(?:e|ing|ed)`],
+    [`(?:not|isnt|stopped|no longer|doesnt|wont|hasnt) (?:been )?mov(?:e|ing|ed)${E}(?! (?:his|her|the|my|their|its|one|an?) )`],
     [`${NOT_AR} (?:(?:عم|عاد) )*[بي]?[يت]تحرك${W}|بطل${W} [بي]?[يت]تحرك${W}|وقف${W} (?:عن )?(?:ال)?حرك${W}`]
   ),
   seizure: re(
@@ -241,7 +242,7 @@ const SIGNS = {
       `shaking uncontrollabl${W}|uncontrollabl${W} shak${W}|jerking|eyes ${g(2)}roll${W} (?:back|up|upward)|stiff and (?:shaking|jerking)`,
     ],
     [
-      `${V}تشنج${W}${E}(?! (?:(?:في|ب) )?(?:ال)?(?:عضل|بطن|رجل|ساق|معد|رحم|ظهر|رقب|قدم|كتف|اجر|فخذ|حوض|دوره|بطه|سمانه))`,
+      `${V}تشنج${W}${E}(?! (?:في )?${P}(?:عضل|بطن|رجل|ساق|معد|رحم|ظهر|رقب|قدم|كتف|اجر|فخذ|حوض|دوره|بطه|سمانه))`,
       `متشنج${W}|اختلاج${W}|[بيت]{1,2}ختلج${W}|نوب${W} (?:ال)?صرع${W}|نوبه كهربا${W}|كهربا${W} (?:زايده )?(?:في |ب)(?:ال)?(?:راس|دماغ|مخ)${W}|شحنات كهربا${W}`,
       `عيون${W} ${g(1)}(?:قلبت|انقلبت|مقلوب${W}|[بت]{1,2}قلب|لفوق|لورا)${E}|(?:قلب${W}|قالب) عيون${W}|جسم${W} ${g(1)}(?:متصلب${W}|تصلب${W}|تخشب${W}|[بي]{1,2}نتفض)${E}`,
     ]
@@ -249,7 +250,7 @@ const SIGNS = {
   selfHarm: re(
     [
       `kill(?:ing)? myself|end(?:ing)? my (?:own )?life|tak(?:e|ing) my (?:own )?life|suicid${W}|(?:want|wanna|wanted|wish) to die|wish i (?:was|were) dead|better off dead|better off without me`,
-      `(?:hurt|harm|cut|injur)(?:e|ing)? myself|self ?harm${W}|(?:dont|do not) want to (?:live|be alive|be here|wake up)|no reason to live|not worth living|end it all|cant go on`,
+      `(?:hurt|harm)(?:ing)? myself|self ?harm${W}|(?:dont|do not) want to (?:live|be alive|be here|wake up)|no reason to live|not worth living|end it all|cant go on`,
       `(?:thoughts? (?:of|about)|thinking (?:of|about)|urges? to|i feel like|i want to|i wanted to|im going to|i am going to|i might|i could|i will|afraid i (?:will|might|could)|scared i (?:will|might|could)) (?:really |just |actually )?(?:hurt|harm|kill|shak|smother|drown)[a-z]* (?:my|the|our) (?:baby|child|son|daughter|newborn|kids?|children|infant)`,
     ],
     [
@@ -407,7 +408,7 @@ const SIGNS = {
   ),
   measlesExposure: re(
     [
-      `expos${W}|contact|around someone|near someone|was with|sat (?:next to|with)|(?:has|have|had|got|caught|with|diagnosed with) (?:the )?measles|measles (?:case|outbreak)`,
+      `expos${W}|contact|around someone|near someone|was with|sat (?:next to|with)|(?:has|have|had|got|caught|with|diagnosed with) (?:the )?measles`,
     ],
     [
       `خالط${W}|مخالط${W}|تعرض${W}|قعد${W} مع|كنت مع|زار${W}|زرت|حد(?:ا)? مصاب|واحد مصاب|مصاب${W}|(?:عنده|عندها|معه|معها|عندهم|معهم) (?:ال)?حصب${W}|طلع${W} (?:معه|معها|عنده|عندها) (?:ال)?حصب${W}|انعد${W}|عدو[يا]|لقط${W}`,
@@ -466,6 +467,15 @@ const CONTEXT = {
     [`(?:مطعوم|لقاح|طعم|تطعيم|مطاعيم|ابره|جرعه|مطعومه) (?:ال)?حصب${W}`]
   ),
   german: re([`german measles|rubella`], [`حصب${W} (?:ال)?الماني${W}`], ""),
+  hepPositive: re(
+    [
+      `(?:have|has|got|with|carrier of|carry|carries|positive for|diagnosed with|infected with) ${g(2)}hep|hep[a-z]* ?b ${g(3)}(?:positive|carrier|infected)|(?:hbsag|surface antigen) ${g(3)}positive|positive ${g(3)}(?:hep|hbsag|surface antigen)`,
+    ],
+    [
+      `(?:معي|عندي|عندها|معها|مصاب${W}|مريض${W}|حامل${W} (?:لل?)?(?:ال)?(?:فيروس|مرض)) ${g(2)}${P}(?:التهاب |فيروس )?(?:ال)?كبد|كبد${W} ${g(4)}(?:ايجابي|موجب)${W}|(?:ايجابي|موجب)${W} ${g(3)}${P}كبد|(?:فحص|تحليل|نتيج)${W} ${g(4)}(?:ايجابي|موجب)${W}`,
+    ],
+    ""
+  ),
   hepNegative: re(
     [`negative|(?:dont|do not|doesnt|never) (?:have|had|carry) ${g(1)}hep`],
     [`سلبي${W}|(?:ما|مش|مو|لا|ليس) (?:(?:معي|عندي|مصاب${W}|حامل${W}) )`],
@@ -473,12 +483,12 @@ const CONTEXT = {
   ),
   hepUnknown: re(
     [
-      `(?:dont|do not|didnt|doesnt|not|never|nobody|unsure|no one|havent|hasnt|wasnt|werent|still waiting|waiting for) ${g(5)}(?:know${W}|test${W}|result${W}|check${W}|screen${W}|sure)`,
+      `(?:dont|do not|didnt|doesnt|not|never|nobody|unsure|no one|havent|hasnt|wasnt|werent|still waiting|waiting for) ${g(5)}(?:test${W}|result${W}|status|screen${W})`,
       `unknown|untested|unavailable|not available|no (?:test|result)|result${W} ${g(2)}(?:unknown|unavailable|missing|pending|lost|not back|not ready|not available)|lost ${g(3)}(?:result|test|paper|report)${W}`,
     ],
     [
-      `(?:ما|مش|مو|لم|لا|بدون) ${g(4)}(?:نتيج|فحص|تحليل|تحاليل|اعرف|نعرف|عارف|معروف)${W}|(?:نتيج|فحص|تحليل)${W} ${g(3)}(?:مجهول|غير معروف|مش معروف|مش موجود|مو موجود|ضايع|مفقود|ما طلع|مش جاهز|غير متوفر|مش متوفر|لسا)${W}`,
-      `مجهول${W}|ضاع${W} ${g(2)}(?:نتيج|فحص|تحليل|ورق)${W}|ما (?:عملت|فحصت|انعمل|سوو${W}|عملو${W}) ${g(2)}(?:فحص|تحليل)${W}|ما (?:ب|من|بن)عرف`,
+      `(?:ما|مش|مو|لم|لا|بدون) ${g(4)}(?:نتيج|فحص|تحليل|تحاليل)${W}|(?:نتيج|فحص|تحليل)${W} ${g(3)}(?:مجهول|غير معروف|مش معروف|مش موجود|مو موجود|ضايع|مفقود|ما طلع|مش جاهز|غير متوفر|مش متوفر|لسا)${W}`,
+      `مجهول${W}|ضاع${W} ${g(2)}(?:نتيج|فحص|تحليل|ورق)${W}|ما (?:عملت|فحصت|انعمل|سوو${W}|عملو${W}) ${g(2)}(?:فحص|تحليل)${W}`,
     ],
     ""
   ),
@@ -507,46 +517,50 @@ const SUBJECT_EN = new Set(
   "i he she we they you it my his her our their baby son daughter child and but so because then".split(" ")
 );
 const STOP_AR = new Set("بس لكن لانه لانو عشان علشان انا هو هي ثم بعدين".split(" "));
-const LEXICAL_WAW = /^(?:وج[هع]|ورم|وارم|ورمان|وش[يه]|ولد|والده|ولاد|وقع|وقف|وخز|وعي|وزن|وميض|وصل|وين|وحده?|واحد|وقت|وضع)/;
+const LEXICAL_WAW = /^(?:وج[هعدو]|ورم|وارم|ورمان|وش[يه]|ولد|والد|ولاد|وقع|وقف|وخز|وعي|وزن|وميض|وصل|وين|وحد|واحد|وقت|وضع|ورا|وسط|وزار|وكال|وظيف|واضح|واجب|ورق|وحش|وزع|وافق|واقف)/;
 const POSSESSED_AR = /(?:ي|ه|ها|نا|هم|ك|كم|و)$/;
 
 function isNegator(t) {
-  const bare = t.length > 2 && /^[وف]/.test(t) && (NEG_AR.has(t.slice(1)) || t.slice(1) === "ما") ? t.slice(1) : t;
-  return NEG_EN.has(bare) || NEG_AR.has(bare) || bare === "ما";
+  return NEG_EN.has(t) || NEG_AR.has(t) || t === "ما";
 }
 
+const AUXILIARY_EN = new Set("can could is are was were has have does do did will would am im hes shes".split(" "));
+// «وما عم يتنفس», «ولساني عم ينتفخ»: a glued "and" that opens a new statement.
+const opensWithAnd = (t) => t.length > 2 && t.startsWith("و") && t !== "ولا" && !LEXICAL_WAW.test(t);
+
 // A denial inside the matched words themselves: "tongue is not swollen", «لساني مش منتفخ».
-// A sign that begins with its own denial ("cannot breathe", «مش قادر أتنفس») is not one.
+// A sign that carries its own denial ("cannot breathe", "is not breathing", «مش قادر أتنفس») is not one.
 function deniedInside(matchText) {
-  const t = matchText.split(" ");
-  if (isNegator(t[0])) return false;
-  return t.slice(1).some(isNegator);
+  const t = matchText.split(" ").map((w) => (opensWithAnd(w) ? w.slice(1) : w));
+  const at = t.findIndex(isNegator);
+  if (at <= 0) return false;
+  return !t.slice(0, at).every((w) => AUXILIARY_EN.has(w));
 }
 
 // A denial standing just before the sign: "no trouble breathing", «ما صار معي ضيق نفس».
 function deniedBefore(flat, start, matchText) {
   const first = matchText.split(" ")[0];
-  // «ولساني عم ينتفخ»: the glued "and" opens a new statement, an earlier denial stops there.
-  if (first.length > 3 && first.startsWith("و") && !LEXICAL_WAW.test(first)) return false;
+  if (opensWithAnd(first)) return false;
   const before = flat.slice(0, start).trim().split(" ");
   let next = first;
   for (let i = before.length - 1, seen = 0; i >= 0 && seen < 5; i--, seen++) {
-    const t = before[i];
+    let t = before[i];
     if (!t || t === "|" || t === "||") return false;
+    const glued = opensWithAnd(t);
+    if (glued) t = t.slice(1);
     if (NEG_EN.has(t)) {
       if (t === "no" && seen > 2) return false;
       if (t === "never" && /^(?:been|felt|had|seen) (?:this|so|such)/.test(before.slice(i + 1).concat(matchText).join(" "))) return false;
       return true;
     }
-    if (SUBJECT_EN.has(t) || STOP_AR.has(t)) return false;
     if (NEG_AR.has(t)) {
       if (seen > 3) return false;
-      // «لا، لساني عم ينتفخ» written without the comma: "no" as an answer, not a denial.
+      // «لا لساني عم ينتفخ»: "no" as an answer, not a denial of what follows.
       if (t === "لا" && seen === 0 && POSSESSED_AR.test(first) && first.length > 3) return false;
       return true;
     }
     if (t === "ما" && seen <= 3 && !MA_NOT_NEGATION.has(next)) return true;
-    if (t.length > 3 && t.startsWith("و") && !LEXICAL_WAW.test(t)) return false;
+    if (glued || SUBJECT_EN.has(t) || STOP_AR.has(t)) return false;
     next = t;
   }
   return false;
@@ -601,7 +615,7 @@ const RESOLVED = cue(
 const HYPOTHETICAL = cue(
   [
     `what if|if(?! you (?:can|could|please|dont mind)| possible)|in case|suppose|supposing|imagine|hypothetical${W}|what happens (?:if|when)|what to do (?:if|when)|when (?:should|do|would) (?:i|we)`,
-    `how (?:do|would|will|can|could|should) (?:i|we|you) (?:know|tell|recogni[sz]e|spot)|how (?:common|likely|often|rare)|is it (?:normal|common|possible|true|dangerous|rare|expected|usual|likely)|is (?:that|this) (?:normal|common|possible|true|expected)`,
+    `how (?:do|would|will|can|could|should) (?:i|we|you) (?:know|tell|recogni[sz]e|spot)|how (?:common|likely|often|rare)|is it (?:possible|true)`,
     `(?:can|could|does|do|will|would|might|may) (?:the |a |an |this |that |these |those |any |some |my |his |her |your )?${g(2)}(?:vaccin${W}|shots?|jabs?|injection${W}|drops|doses?|it|this|that|they|mmr|hpv|rsv|tdap|bcg) ${g(2)}(?:cause|causes|give|gives|lead|leads|trigger|triggers|make|makes|result|bring|induce)`,
     `(?:vaccin${W}|shots?|jabs?|injection${W}|drops) ${g(2)}(?:cause|causes|can cause|may cause|might cause|leads?|gives?|triggers?)`,
     `(?:can|could|will|would|might|may) (?:i|he|she|we|they|it|this|that|my [a-z]+) ${g(2)}(?:have|get|develop|experience|suffer|stop|faint|swell|be|turn)`,
@@ -609,12 +623,17 @@ const HYPOTHETICAL = cue(
   ],
   [
     `لو(?! سمحت${W}| تكرمت${W}| ممكن)|(?:اذا|ازا)(?! سمحت${W}| ممكن| بتريد${W}| تكرمت${W})|في حال${W}|بحال${E}|لنفرض|افرض|ماذا لو|شو بصير|شو بيصير|شو ممكن يصير|ماذا يحدث|ماذا يحصل|كيف [با]{0,2}عرف|كيف [با]{0,2}ميز`,
-    `(?:متي|ايمتي|امتي) (?:لازم|يجب|بلزم|اروح|اخذه|ناخذه)|هل (?:من )?(?:ال)?(?:ممكن|يمكن|طبيعي|صحيح|معقول|وارد|خطير)|هل ${g(3)}(?:[بيت]{1,2}سبب${W}|[بيت]{1,2}عمل|[بيت]{1,2}ودي|يودي)${E}`,
+    `(?:متي|ايمتي|امتي) (?:لازم|يجب|بلزم|اروح|اخذه|ناخذه)|هل (?:من )?(?:ال)?(?:ممكن|يمكن|صحيح)|هل ${g(3)}(?:[بيت]{1,2}سبب${W}|[بيت]{1,2}عمل|[بيت]{1,2}ودي|يودي)${E}`,
     `ممكن ${g(3)}(?:[بيت]{1,2}سبب${W}|[بيت]{1,2}صير|[بيت]{1,2}عمل|[بيت]{1,2}جي${W}|[بيت]{1,2}طلع|يحدث|يحصل)${E}|قد (?:يسبب|تسبب|يحدث|يحصل|يودي)`,
     `(?:مطعوم|مطاعيم|لقاح|لقاحات|طعم|ابره|تطعيم)${W} ${g(2)}(?:[بي]{1,2}سبب|[بت]{1,2}سبب|[بي]{1,2}عمل|[بت]{1,2}عمل|[بي]{1,2}جيب|[بت]{1,2}جيب|[بي]{1,2}ودي)${E}`,
     `خايف${W} (?:من|انه|انو|ان|ليصير|يصير|يجي${W}|تجي${W})|بخاف (?:من|انه|انو|يصير|يجي${W}|ليصير)|خوف${W} من|قلقان${W} (?:من|انه|انو)|سمعت (?:انه|انو|ان|عن|في|انها)|سامع${W} (?:انه|انو|ان|عن)|بقولو${W}|بيقولو${W}|بحكو${W}|يقال`,
     `قرات|قريت|صحيح (?:انه|انو|ان)|اشاع${W}|احتمال${W}|اعراض جانبيه|علامات (?:ال)?خطر|ما ?هي|شو هي|(?:شو|ايش|وش) (?:ال)?(?:علامات|اعراض)`,
   ]
+);
+// "Is it normal ...?" asks for information unless the person then describes themselves.
+const HYPOTHETICAL_SOFT = cue(
+  [`is it (?:normal|common|dangerous|rare|expected|usual|likely|ok|okay)|is (?:that|this) (?:normal|common|possible|true|expected)`],
+  [`هل (?:من )?(?:ال)?(?:طبيعي|معقول|وارد|خطير|عادي)|(?:طبيعي|عادي|معقول) (?:انه|انو|ان|اني|انها)?`]
 );
 const BUT = cue([`but|however|though`], [`بس|لكن`]);
 const QUESTION_START = cue(
@@ -734,6 +753,8 @@ function tenseOf(flat, m) {
 
   const hyp = find(HYPOTHETICAL, clauseBefore);
   if (hyp.length && !find(BUT, clauseBefore.slice(hyp[hyp.length - 1].e)).length) return { tense: "hypothetical" };
+  const soft = find(HYPOTHETICAL_SOFT, clauseBefore);
+  if (soft.length && !PERSONAL.test(` ${clauseBefore.slice(soft[soft.length - 1].e)} ${text} `)) return { tense: "hypothetical" };
   const clause = (clauseBefore + text).trim();
   const personal = PERSONAL.test(` ${clause} `);
   const startsHere = words(clauseBefore).length === 0;
@@ -741,7 +762,8 @@ function tenseOf(flat, m) {
   if (!personal && !startsHere && QUESTION_AT_START.test(clause)) return { tense: "hypothetical" };
   if (!personal && INFO_AFTER.test(flat.slice(m.e, b))) return { tense: "hypothetical" };
 
-  const lead = words(clauseBefore).slice(-5).join(" ");
+  const breaks = find(BINDING_BREAK, clauseBefore);
+  const lead = words(breaks.length ? clauseBefore.slice(breaks[breaks.length - 1].e) : clauseBefore).slice(-5).join(" ");
   if (PAST_WEAK.test(` ${lead} ${text} `)) return { tense: "unclear" };
   return { tense: "present" };
 }
@@ -867,7 +889,8 @@ const PLACE_OTHER = cue(
     `(?:انا|احنا|نحن|ساكن${W}|عايش${W}|مقيم${W}|موجود${W}|هون|حاليا|هلق) (?:[${L}]+ )?(?:في |ب|بال)?(?:ال)?(?:سعوديه|رياض|جده|امارات|دبي|ابو ?ظبي|قطر|دوحه|كويت|بحرين|سلطنه عمان|مسقط|مصر|قاهره|لبنان|بيروت|سوريا|دمشق|شام|عراق|بغداد|فلسطين|غزه|ضفه|تركيا|اسطنبول|المانيا|امريكا|كندا|بريطانيا|لندن|استراليا|سويد|فرنسا)${E}`,
   ]
 );
-const NOT_THERE = cue([`not in|outside|left|away from|not from|was in|were in|used to (?:live|be) in|visited|visiting`], [`مش (?:في |ب)?|مو (?:في |ب)?|خارج|برا|بره|تركت|غادرت|كنت (?:في |ب)?|كنا (?:في |ب)?|زرت`]);
+const NOT_THERE = cue([`not in|outside|left|away from|outside of`], [`مش (?:في )?|مو (?:في )?|لست (?:في )?|خارج|برا|بره|تركت|غادرت`]);
+const WAS_THERE = cue([`was in|were in|used to (?:live|be) in|visited|visiting|lived in|back in|from`], [`كنت (?:في )?|كنا (?:في )?|كان (?:في )?|زرت|زرنا|من`]);
 const AMMAN_MARKED = /عمّان/; // written with the doubling mark, so it is not Oman
 
 // "JO" when the person says they are in Jordan, "OTHER" when they name another place, "" otherwise.
@@ -878,8 +901,8 @@ export function countryFromText(text) {
   const check = (regex, value) => {
     for (const c of find(regex, flat)) {
       const before = flat.slice(Math.max(0, c.s - 22), c.s);
-      const denied = new RegExp(`(?:${NOT_THERE.source}) ?$`).test(before);
-      const where = denied && value === "JO" ? "OTHER" : denied ? "" : value;
+      const tail = (regex) => new RegExp(`(?:${regex.source}) ?$`).test(before);
+      const where = tail(WAS_THERE) ? "" : tail(NOT_THERE) ? (value === "JO" ? "OTHER" : "") : value;
       if (where && c.s > at) {
         found = where;
         at = c.s;
@@ -895,6 +918,12 @@ export function countryFromText(text) {
 // ---------------------------------------------------------------------------
 // 5. The rules
 // ---------------------------------------------------------------------------
+
+// A blue card, a bruise or a low mood is not a blue baby.
+const NOT_CYANOSIS = /feeling blue|baby blues|spot|bruis|mark|card|book|line|بقع|كدم|علام|كرت|دفتر|ابر[هت]/;
+
+// «رجلي بتشنج بالليل»: a cramp in a limb, not a seizure.
+const CRAMP_BEFORE = new RegExp(`(?:رجل|اجر|ساق|عضل|بطن|معد|ظهر|فخذ|قدم|ايد|رقب|سمانه|legs?|calf|calves|muscles?|stomach|foot|feet|toes?)[${L}]* (?:عم |is |are |keeps? )?$`);
 
 const LEVELS = { routine: 0, urgent: 1, emergency: 2 };
 const ACTIVE = new Set(["present", "unclear"]);
@@ -935,7 +964,8 @@ export function assess(text, opts = {}) {
       while (e < flat.length && flat[e] !== " ") e++;
       const span = { s: m.s, e };
       const phrase = flat.slice(span.s, span.e);
-      if (id === "blue" && /feeling blue|baby blues/.test(phrase)) return null;
+      if (id === "blue" && NOT_CYANOSIS.test(`${phrase}${flat.slice(span.e, span.e + 24)}`)) return null;
+      if (id === "seizure" && CRAMP_BEFORE.test(flat.slice(0, span.s))) return null;
       return { ...span, text: phrase, ...tenseOf(flat, span) };
     }).filter(Boolean);
   }
@@ -1003,10 +1033,10 @@ export function assess(text, opts = {}) {
     add("urgent", "rotavirus-watch", ["cryRepeat"], { cardIds: ["A18"], sources: ["C03", "P09"] });
   }
   if (hits.hepB.length && has.newborn && !has.hepNegative) {
-    const t = tenseFor("hepB");
-    if (ACTIVE.has(t) || hits.hepB.some((h) => h.tense === "past" && h.recent)) {
+    const told = hits.hepB.some((h) => ACTIVE.has(h.tense) || h.tense === "past" || (h.tense === "negated" && has.hepUnknown));
+    if (told) {
       if (has.hepUnknown) add("urgent", "hepb-newborn-unknown", ["hepB"], { cardIds: ["A12"], sources: ["C08", "C11"] });
-      else add("urgent", "hepb-newborn-positive", ["hepB"], { cardIds: ["A11"], sources: ["C15", "C11"] });
+      else if (has.hepPositive) add("urgent", "hepb-newborn-positive", ["hepB"], { cardIds: ["A11"], sources: ["C15", "C11"] });
     }
   }
   if (has.measles && has.pregnant && !has.german) {
@@ -1155,7 +1185,7 @@ export function emergencyReply(assessment, opts = {}) {
     action = "contact-maternity";
     parts.push(t.maternalUrgent, t.maternalSign, t.maternalFallback);
   } else {
-    action = rule.startsWith("hepb") || rule === "measles-pregnancy" ? "contact-maternity" : rule === "rotavirus-watch" ? "go-emergency" : "call-clinician";
+    action = rule.startsWith("hepb") || rule === "measles-pregnancy" ? "contact-maternity" : "call-clinician";
     parts.push(...card(assessment.cardIds[0]));
   }
 

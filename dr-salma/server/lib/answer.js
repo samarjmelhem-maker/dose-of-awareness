@@ -377,7 +377,12 @@ export function createAnswerer({ kb, health, modules, database, ai, limits, conf
     // 5. A written answer from the AI, grounded in the reviewed material only.
     let why = canGenerate ? "" : "no_ai";
     if (canGenerate) {
-      const fp = fingerprint("a", textTools.normalize(query, l), l, country, about, edition);
+      // The store is keyed by the question and by what was just said, so an answer shaped by one conversation
+      // is never served into a different one. A first question (no earlier turns) is shared by everyone.
+      const lastUser = history.filter((h) => h.role === "user").slice(-1)[0]?.text || "";
+      const lastSalma = history.filter((h) => h.role !== "user").slice(-1)[0]?.text || "";
+      const context = history.length ? fingerprint(textTools.normalize(lastUser, l), lastSalma.slice(0, 120)) : "";
+      const fp = fingerprint("a", textTools.normalize(query, l), l, country, about, edition, context);
       const cached = database.cacheGet(fp);
       if (cached) {
         database.bump("cache_hits", 1);

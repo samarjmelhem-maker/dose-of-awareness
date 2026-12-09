@@ -5,7 +5,7 @@
 //
 // Every colour comes from the shared palette (look.js); shades are mixed from it.
 
-import { S, G, P, L, mix, mirror, linear, radial } from "./svg.js";
+import { S, G, P, L, d, mix, mirror, linear, radial } from "./svg.js";
 import { buildMouths } from "./mouths.js";
 import { ribbon, strand } from "./hair.js";
 
@@ -31,12 +31,11 @@ export function buildFigure({ look, label }) {
   const url = (n) => `url(#${uid}${n})`;
   const K = look;
 
-  // mixed shades
-  const skinMid = mix(K.skin, K.skinShade, 0.28);
-  const skinNeck = mix(K.skin, K.skinShade, 0.5);
-  const discIn = mix(K.top, "#FFFFFF", 0.9);
-  const discMid = mix(K.top, "#FFFFFF", 0.78);
-  const discOut = mix(K.top, "#FFFFFF", 0.56);
+  // mixed shades (the lightest tone of the palette serves for lights and glints)
+  const light = K.teeth;
+  const discIn = mix(K.top, light, 0.9);
+  const discMid = mix(K.top, light, 0.78);
+  const discOut = mix(K.top, light, 0.56);
   const lapel = mix(K.coat, K.coatShade, 0.55);
   const coatDeep = mix(K.coatShade, K.coatLine, 0.35);
 
@@ -51,12 +50,12 @@ export function buildFigure({ look, label }) {
   defs.appendChild(linear(id("ct"), 0, 0, 1, 0, [[0, K.coat], [1, K.coatShade]]));
   defs.appendChild(linear(id("tp"), 0, 0, 0, 1, [[0, K.top], [1, K.topShade]]));
   defs.appendChild(linear(id("hr"), 150, 50, 230, 400, [[0, mix(K.hairMid, K.hair, 0.35)], [0.3, K.hairMid], [0.7, mix(K.hairMid, K.hair, 0.25)], [1, mix(K.hairMid, K.hairLight, 0.3)]], true));
-  defs.appendChild(linear(id("hb"), 0, 0, 0, 1, [[0, K.hair], [1, mix(K.hair, "#000000", 0.25)]]));
+  defs.appendChild(linear(id("hb"), 0, 0, 0, 1, [[0, K.hair], [1, mix(K.hair, K.pupil, 0.45)]]));
   defs.appendChild(radial(id("ir"), 0.5, 0.62, 0.6, [[0, K.irisLight], [0.6, K.iris], [1, mix(K.iris, K.pupil, 0.6)]]));
   defs.appendChild(radial(id("bl"), 0.5, 0.5, 0.5, [[0, K.blush, 0.5], [0.6, K.blush, 0.22], [1, K.blush, 0]]));
   defs.appendChild(radial(id("gl"), 0.5, 0.5, 0.5, [[0, K.skinLight, 0.7], [0.55, K.skinLight, 0.3], [1, K.skinLight, 0]]));
-  defs.appendChild(radial(id("pl"), 0.36, 0.32, 0.75, [[0, "#FFFFFF"], [0.5, K.pearl], [1, mix(K.pearl, K.skinShade, 0.35)]]));
-  defs.appendChild(radial(id("mt"), 0.38, 0.34, 0.75, [[0, "#FFFFFF"], [0.6, K.stethMetal], [1, mix(K.stethMetal, K.steth, 0.35)]]));
+  defs.appendChild(radial(id("pl"), 0.36, 0.32, 0.75, [[0, light], [0.5, K.pearl], [1, mix(K.pearl, K.skinShade, 0.35)]]));
+  defs.appendChild(radial(id("mt"), 0.38, 0.34, 0.75, [[0, light], [0.6, K.stethMetal], [1, mix(K.stethMetal, K.steth, 0.35)]]));
 
   // shapes used both as a clip and as a drawing
   const FACE = "M141 160C139 118 163 94 200 94C237 94 261 118 259 160C259 190 253 212 240 229C228 245 213 256 200 256C187 256 172 245 160 229C147 212 141 190 141 160Z";
@@ -73,7 +72,8 @@ export function buildFigure({ look, label }) {
 
   const all = G("s-all");
   svg.appendChild(S("circle", { cls: "s-disc", cx: 200, cy: 220, r: 200, fill: url("bg") }));
-  svg.appendChild(all);
+  // everything stays inside the circle, also while she comes in
+  svg.appendChild(S("g", { "clip-path": url("dc") }, all));
   const breath = G("s-breath");
   all.appendChild(breath);
 
@@ -103,7 +103,7 @@ export function buildFigure({ look, label }) {
   body.appendChild(L("M229 311C220 307 210 309 204 315", K.skinShade, 1.6, { opacity: 0.4 }));
   // teal top with a soft round neckline
   body.appendChild(P("M160 308C172 332 228 332 240 308L232 372L210 440L190 440L168 372Z", url("tp")));
-  body.appendChild(L("M162 311C174 333 226 333 238 311", mix(K.top, "#FFFFFF", 0.32), 1.8, { opacity: 0.85 }));
+  body.appendChild(L("M162 311C174 333 226 333 238 311", mix(K.top, light, 0.32), 1.8, { opacity: 0.85 }));
   // front panels of the coat
   body.appendChild(P("M162 296L170 372L190 440L40 440C44 372 86 330 150 306C154 304 158 300 162 296Z", K.coat));
   body.appendChild(P("M238 296L230 372L210 440L360 440C356 372 314 330 250 306C246 304 242 300 238 296Z", mix(K.coat, K.coatShade, 0.6)));
@@ -127,7 +127,7 @@ export function buildFigure({ look, label }) {
   steth.appendChild(L("M227 291C234 308 238 322 238 336", K.steth, 5.4));
   steth.appendChild(S("circle", { cx: 238, cy: 347, r: 11, fill: url("mt"), stroke: K.steth, "stroke-width": 2.6 }));
   steth.appendChild(S("circle", { cx: 238, cy: 347, r: 5.4, fill: mix(K.stethMetal, K.steth, 0.3) }));
-  steth.appendChild(S("circle", { cx: 235.6, cy: 344.6, r: 2, fill: "#FFFFFF", opacity: 0.8 }));
+  steth.appendChild(S("circle", { cx: 235.6, cy: 344.6, r: 2, fill: light, opacity: 0.8 }));
   body.appendChild(steth);
 
   // badge: her name and "AI"
@@ -160,7 +160,7 @@ export function buildFigure({ look, label }) {
   const lockL = G("s-lock s-lock-l");
   const L1 = { x0: 140, y0: 100, x1: 124, y1: 396, amp: 9, amp0: 1, waves: 2.3, phase: 2.6, w0: 9, w1: 23, taper: 0.26 };
   const L2 = { x0: 150, y0: 190, x1: 150, y1: 374, amp: 7, amp0: 2, waves: 1.7, phase: 0.3, w0: 7, w1: 11, taper: 0.42 };
-  const L3 = { x0: 131, y0: 108, x1: 106, y1: 380, amp: 8, amp0: 1, waves: 2.2, phase: 2.4, w0: 5, w1: 8, taper: 0.45 };
+  const L3 = { x0: 135, y0: 108, x1: 106, y1: 380, amp: 8, amp0: 1, waves: 2.2, phase: 2.4, w0: 5, w1: 8, taper: 0.45 };
   lay(lockL, L2, hairDeep);
   lay(lockL, L3, hairWarm);
   lay(lockL, L1, url("hr"));
@@ -226,8 +226,8 @@ export function buildFigure({ look, label }) {
     iris.appendChild(S("circle", { cx, cy, r: 9.5, fill: url("ir") }));
     iris.appendChild(S("circle", { cx, cy, r: 9, fill: "none", stroke: K.pupil, "stroke-width": 1.2, opacity: 0.55 }));
     iris.appendChild(S("circle", { cx, cy, r: 4.4, fill: K.pupil }));
-    iris.appendChild(S("circle", { cx: cx + 3.1, cy: cy - 3.2, r: 2.6, fill: "#FFFFFF" }));
-    iris.appendChild(S("circle", { cx: cx - 3.3, cy: cy + 3.5, r: 1.2, fill: "#FFFFFF", opacity: 0.75 }));
+    iris.appendChild(S("circle", { cx: cx + 3.1, cy: cy - 3.2, r: 2.6, fill: light }));
+    iris.appendChild(S("circle", { cx: cx - 3.3, cy: cy + 3.5, r: 1.2, fill: light, opacity: 0.75 }));
     ball.appendChild(iris);
     // shade of the upper lid on the eye
     ball.appendChild(P(m("M150 156L190 156L190 173C182 164 166 163 150 171Z"), K.pupil, { opacity: 0.16 }));
@@ -280,6 +280,9 @@ export function buildFigure({ look, label }) {
   // hair over the forehead, with the parting and warm highlights
   const cap = G("s-cap");
   cap.appendChild(P(CAP, url("hr")));
+  // a soft sheen across the crown
+  cap.appendChild(P("M139 112C150 84 182 64 222 66C196 72 170 88 152 114C146 122 141 132 137 142C136 132 136 122 139 112Z", K.hairLight, { opacity: 0.17 }));
+  cap.appendChild(P("M240 66C258 76 271 98 274 124C266 104 254 88 238 78Z", K.hairLight, { opacity: 0.14 }));
   cap.appendChild(L("M227 93C229 80 231 66 234 55", K.hair, 2.2, { opacity: 0.75 }));
   cap.appendChild(L("M220 87C198 77 168 87 146 118", K.hairLight, 4, { opacity: 0.5 }));
   cap.appendChild(L("M224 73C198 59 164 68 141 98", K.hairLight, 3.2, { opacity: 0.38 }));
@@ -297,8 +300,16 @@ export function buildFigure({ look, label }) {
     g.appendChild(L("M-22.2 20Q0 12 22.2 20", K.coatLine, 2.2));
     g.appendChild(P("M-15 9Q0 3 15 9L14 -2L-14 -2Z", K.top));
   };
+  // a slender finger: a little narrower toward a rounded tip
   const finger = (g, x, base, len, angle, fill, w = 9.6, cls) => {
-    const r = S("rect", { cls, x: x - w / 2, y: base - len, width: w, height: len + 6, rx: w / 2, fill });
+    const h = w / 2;
+    const t = w * 0.39;
+    const top = base - len;
+    const r = S("path", {
+      cls,
+      fill,
+      d: d`M${x - h} ${base + 6}L${x - h} ${base - len * 0.45}L${x - t} ${top + t * 1.1}C${x - t} ${top + t * 0.3} ${x - t * 0.6} ${top} ${x} ${top}C${x + t * 0.6} ${top} ${x + t} ${top + t * 0.3} ${x + t} ${top + t * 1.1}L${x + h} ${base - len * 0.45}L${x + h} ${base + 6}Z`,
+    });
     g.appendChild(S("g", { transform: `rotate(${angle} ${x} ${base})` }, r));
     return r;
   };

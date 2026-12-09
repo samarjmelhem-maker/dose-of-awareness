@@ -233,7 +233,7 @@ export function skinMaterial(look, extra = {}) {
     soft: 0.36,
     sss: 0.03,
     fill: 0.42,
-    edge: 0.5,
+    edge: 0.62,
     spec: 0.03,
     gloss: 18,
     ...extra,

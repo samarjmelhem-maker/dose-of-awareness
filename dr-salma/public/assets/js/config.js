@@ -87,6 +87,14 @@ export const config = {
     sdk: "assets/vendor/voice/"
   },
 
+  // The campaign server (written AI answers, her spoken voice, anonymous counts, the specialists' sign-off).
+  // The app works without it: it then answers from the reviewed answers kept on the phone.
+  //   "auto"         the app looks for the server beside its own page (use this when the server hosts the app);
+  //                  the phone apps look for it at siteUrl
+  //   "https://..."  the full address of the server, when the pages are hosted somewhere else (a static copy, the phone apps)
+  //   ""             no server at all. Choose this for a static copy with no server, so that the app does not look for one.
+  api: { base: "auto" },
+
   // Review of the health library (pregnancy care, medicines, women's health, infections).
   //   "pending"   every health topic carries the stamp "Awaiting specialist review"
   //   "reviewed"  removes the stamps, once the specialists have signed the review form

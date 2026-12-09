@@ -5,7 +5,7 @@
    data-lid, data-enter) and four numbers: --s-gx, --s-gy (gaze), --s-lx (where
    she looks, for the head) and --s-e (loudness of her voice). */
 
-.s-fig { position: absolute; inset: 0; display: block; background: transparent; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.s-fig { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: block; background: transparent; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .s-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .s-fig--bare .s-disc { display: none; }
 .s-badge-name, .s-badge-ai { font-family: var(--font, "Alexandria", "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif); }

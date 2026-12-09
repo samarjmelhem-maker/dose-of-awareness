@@ -282,6 +282,18 @@ function quietConversation() {
 }
 let convo = quietConversation();
 
+// The campaign server, when there is one: anonymous counts of the screens opened, and the "did this help?" replies.
+// Nothing is sent when no server answers, and never a name, an address or anything that identifies a person.
+let serverOn = false;
+function countView(route) {
+  if (!serverOn || !convo.server || typeof convo.server.event !== "function") return;
+  try { convo.server.event("view", { lang, route }); } catch (e) { /* counting is a courtesy */ }
+}
+function sendFeedback(data) {
+  if (!serverOn || !convo.server || typeof convo.server.feedback !== "function") return Promise.resolve(false);
+  return Promise.resolve().then(() => convo.server.feedback(data)).catch(() => false);
+}
+
 /* ───────────── moving between screens ───────────── */
 
 const TABS = [
@@ -357,6 +369,7 @@ async function showRoute(opts) {
     try { mainEl.focus({ preventScroll: true }); } catch (e) { /* focus is a courtesy */ }
     const key = "nav." + (route.name === "topic" ? "learn" : route.name);
     announce(t(key));
+    countView(route.hash);
   }
 }
 
@@ -553,6 +566,8 @@ const ctx = {
   setCountry,
   confirmClear,
   quietly,
+  hasServer: () => serverOn,
+  sendFeedback,
   formatDate: (iso) => formatDate(iso, lang)
 };
 
@@ -586,6 +601,10 @@ async function start() {
       if (text) toast(text);
     });
   } catch (e) { /* no notices */ }
+
+  if (convo.server && typeof convo.server.probe === "function") {
+    Promise.resolve().then(() => convo.server.probe()).then((found) => { serverOn = !!(found && found.ok); if (serverOn) countView(readRoute().hash); }).catch(() => {});
+  }
 
   talk = mountTalk(talkRoot, ctx);
   window.addEventListener("hashchange", () => showRoute());

@@ -259,7 +259,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       c.lineWidth = 0.03;
       c.beginPath();
       c.moveTo(s * 0.1, eyeY + 0.14);
-      c.bezierCurveTo(s * 0.05, eyeY - 0.02, s * 0.06, noseY + 0.2, s * 0.088, noseY + 0.03);
+      c.bezierCurveTo(s * 0.05, eyeY - 0.02, s * 0.052, noseY + 0.22, s * 0.07, noseY + 0.09);
       c.stroke();
     }
     c.restore();
@@ -268,14 +268,14 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     // under the tip, the wings and the nostrils
     blob(c, 0, noseY - 0.09, 0.07, 0.02, sh, 0.26);
     for (const s of [-1, 1]) {
-      blob(c, s * 0.048, noseY - 0.07, 0.024, 0.0105, "#6e3328", 0.62, s * 0.4);
+      blob(c, s * 0.044, noseY - 0.068, 0.022, 0.01, "#6e3328", 0.6, s * 0.4);
       c.save();
       c.lineCap = "round";
       c.strokeStyle = rgba(sh, 0.34);
       c.lineWidth = 0.007;
       c.beginPath();
-      c.moveTo(s * 0.092, noseY - 0.004);
-      c.bezierCurveTo(s * 0.114, noseY - 0.03, s * 0.11, noseY - 0.072, s * 0.084, noseY - 0.082);
+      c.moveTo(s * 0.086, noseY - 0.008);
+      c.bezierCurveTo(s * 0.104, noseY - 0.03, s * 0.1, noseY - 0.068, s * 0.076, noseY - 0.078);
       c.stroke();
       c.restore();
     }
@@ -392,6 +392,22 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       ctx.restore();
     }
 
+    // a soft tone on the upper lid, between the lashes and the crease
+    {
+      const lift0 = 0.04 * (0.55 + 0.45 * open);
+      ctx.save();
+      ctx.fillStyle = rgba("#a2604f", 0.2 + 0.1 * blink);
+      ctx.shadowColor = rgba("#a2604f", 0.5);
+      ctx.shadowBlur = 0.014 * k;
+      ctx.beginPath();
+      ctx.moveTo(I[0] + side * 0.03, I[1] + 0.012);
+      ctx.bezierCurveTo(U1[0], U1[1], U2[0], U2[1], O[0], O[1]);
+      ctx.lineTo(O[0] + side * 0.03, O[1] + lift0 * 0.8);
+      ctx.bezierCurveTo(U2[0], U2[1] + lift0 + 0.01, U1[0] + side * 0.03, U1[1] + lift0 + 0.008, I[0] + side * 0.03, I[1] + 0.012);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
     // crease of the upper lid
     ctx.save();
     ctx.lineCap = "round";
@@ -483,8 +499,8 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
       botPts.push([p[0] - nx * th * 0.5, p[1] - ny * th * 0.5]);
     }
     ctx.save();
-    ctx.fillStyle = rgba(pal.brow, 0.88);
-    ctx.shadowColor = rgba(pal.brow, 0.6);
+    ctx.fillStyle = rgba(mixHex(pal.brow, pal.hairLight, 0.12), 0.84);
+    ctx.shadowColor = rgba(pal.brow, 0.55);
     ctx.shadowBlur = 0.016 * k;
     ctx.beginPath();
     ctx.moveTo(topPts[0][0], topPts[0][1]);

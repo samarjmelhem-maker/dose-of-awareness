@@ -9,7 +9,7 @@
     "vendor": "node tools/vendor-three.mjs",
     "build": "node tools/build-app.mjs",
     "serve": "node tools/serve.mjs",
-    "test": "node tools/test-kb.mjs && node tools/test-safety.mjs && node tools/test-retrieval.mjs && node tools/test-core.mjs",
+    "test": "node tools/test-kb.mjs && node tools/test-safety.mjs && node tools/test-retrieval.mjs && node tools/test-core.mjs && node --disable-warning=ExperimentalWarning tools/test-api.mjs",
     "test:ui": "node tools/test-ui.mjs",
     "sync": "npx cap sync",
     "icons": "node tools/make-icons.mjs",

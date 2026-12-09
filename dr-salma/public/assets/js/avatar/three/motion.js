@@ -4,7 +4,6 @@
 import * as THREE from "../../../vendor/three/three.module.min.js";
 import { VISEMES } from "../lipsync.js";
 import { clamp, lerp, smooth, damp, noise1, easeOut, easeInOut, makeRng } from "./util.js";
-import { shared } from "./shading.js";
 import { blendMouth, MOUTH_KEYS } from "./face-paint.js";
 import { HAND_SHAPES } from "./arms.js";
 
@@ -82,8 +81,8 @@ const GESTURES = {
     dur: 2.3,
     rise: 0.4,
     // a delighted little clap in front of the chest
-    R: (t) => ({ p: [-0.03 - 0.028 * Math.abs(Math.sin(t * 8.5)), 1.295, 0.2], f: [0.12, 0.85, 0.5], n: [1, 0, 0.05], e: [-0.7, -1, 0], shape: "flat" }),
-    L: (t) => ({ p: [-0.03 - 0.028 * Math.abs(Math.sin(t * 8.5)), 1.29, 0.205], f: [0.12, 0.85, 0.5], n: [1, 0, 0.05], e: [-0.7, -1, 0], shape: "flat" }),
+    R: (t) => ({ p: [-0.02 - 0.03 * Math.abs(Math.sin(t * 8.5)), 1.295, 0.2], f: [-0.04, 0.85, 0.5], n: [1, 0, 0.05], e: [-0.7, -1, 0], shape: "flat" }),
+    L: (t) => ({ p: [-0.02 - 0.03 * Math.abs(Math.sin(t * 8.5)), 1.29, 0.205], f: [-0.04, 0.85, 0.5], n: [1, 0, 0.05], e: [-0.7, -1, 0], shape: "flat" }),
     head: (t, k) => ({ pitch: -0.03 * k, roll: 0.05 * k * Math.sin(t * 4.2) }),
     expr: { smile: 0.6, grin: 1, squint: 0.4, brow: 0.3 },
   },
@@ -112,6 +111,7 @@ function makeArmState(side) {
 }
 
 export function createMotion(ch, { reducedMotion = false } = {}) {
+  const shared = ch.shared;
   const rnd = makeRng(20261209);
   let state = "idle";
   let exprName = "neutral";
