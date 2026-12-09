@@ -4,6 +4,29 @@ A bilingual (Arabic and English) vaccine awareness campaign led by healthcare st
 
 Live address: https://samarjmelhem-maker.github.io/dose-of-awareness/
 
+## One app, two doctors
+
+The app carries one name and holds two virtual doctors. Both are drawn characters run by AI, both are labelled that way wherever they appear, and both give education only.
+
+- **Dr Omar** answers questions about vaccines, at every age. His page is `omar.html`.
+- **Dr Salma** answers questions about women's and children's health: pregnancy care, medicines in pregnancy and breastfeeding, women's health and caring for children. Her page lives in its own folder, `dr-salma/public/index.html`, with its own content and settings.
+
+Three pages join them:
+
+- `doctors.html`, "Choose your doctor": two cards of equal weight, each with a portrait, the scope in one line, three questions to try and a button into the doctor's page. The doctor opened last carries a small "Last visited" mark. Nothing is skipped: the choice is always offered.
+- `about-omar.html` and `about-salma.html`: who the doctor is, what to ask and what not to ask, how answers are made and reviewed, the limits, the languages and who stands behind the campaign.
+
+The home page, the header, the menu, the footer and the middle tab of the phone app all lead to the choice. Dr Omar's page has a small "Switch doctor" control. When a typed question belongs to Dr Salma's field (pregnancy care, breastfeeding, women's health, child care), Dr Omar answers as before and then adds one line with a button to her. A danger sign still gets the emergency answer alone, first.
+
+Settings are in `assets/js/config.js` under `doctors`:
+
+- `room` and `about` are the addresses of each doctor's page and of the page about them.
+- `social` holds the links of each doctor's own accounts: `instagram`, `facebook`, `youtube`, `tiktok`, `x`, `whatsapp`. Paste the full link, starting with `https://`. An empty line stays hidden, so nothing shows until an account exists.
+
+Dr Salma's portrait is a still of her own drawing. `node tools/make-portrait.mjs` renders it again into `assets/img/` after her drawing changes. `node tools/test-doctors.mjs` checks the three pages, the home page and Dr Omar's page in both languages on a phone and on a wide screen. `node tools/serve-static.mjs` opens the whole site on this computer.
+
+The full documentation is in `docs/`.
+
 ## The year
 
 The campaign launches on 27 December 2026 and runs to 31 December 2027, in four seasons of two vaccines each. A season opens on its date and stays open until the end of the year.

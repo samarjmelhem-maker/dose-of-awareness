@@ -47,6 +47,13 @@ export const strings = {
     "talk.live": "مباشر",
     "talk.stageLabel": "د. سلمى في نافذة الاستشارة",
     "talk.avatarControl": "د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي. اضغط لتتفاعل معها.",
+    // Her greeting on the first screen, shown before the conversation part has arrived. These four lines are copies,
+    // word for word, of the greeting in assets/js/core/persona.js; "npm run build" and "npm run test:ui" fail when
+    // they differ.
+    "talk.hello": "أهلًا وسهلًا! أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة جرعة وعي. معلوماتي مبنية على الأدلة العلمية ويراجعها مختصون، وأعرض مصدر كل معلومة. عن أي موضوع نتحدّث اليوم؟",
+    "talk.helloReviewed": "أهلًا وسهلًا! أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة جرعة وعي. معلوماتي مبنية على الأدلة العلمية وراجعها مختصون، وأعرض مصدر كل معلومة. عن أي موضوع نتحدّث اليوم؟",
+    "talk.helloHer": "أهلًا وسهلًا! أنا د. سلمى، مثقِّفتكِ الصحية بالذكاء الاصطناعي في حملة جرعة وعي. معلوماتي مبنية على الأدلة العلمية ويراجعها مختصون، وأعرض لكِ مصدر كل معلومة. عن أي موضوع تحبّين أن نتحدّث اليوم؟",
+    "talk.helloHerReviewed": "أهلًا وسهلًا! أنا د. سلمى، مثقِّفتكِ الصحية بالذكاء الاصطناعي في حملة جرعة وعي. معلوماتي مبنية على الأدلة العلمية وراجعها مختصون، وأعرض لكِ مصدر كل معلومة. عن أي موضوع تحبّين أن نتحدّث اليوم؟",
     "talk.status.idle": "اكتب سؤالك، أو اختر سؤالًا من الأسئلة.",
     "talk.status.busy": "لحظة، د. سلمى تجهّز الجواب…",
     "talk.status.connecting": "جارٍ الاتصال بد. سلمى…",
@@ -202,6 +209,11 @@ export const strings = {
     "talk.live": "Live",
     "talk.stageLabel": "Dr Salma in the consultation window",
     "talk.avatarControl": "Dr Salma, an AI health educator. Press to interact with her.",
+    // Her greeting on the first screen: copies, word for word, of the greeting in assets/js/core/persona.js.
+    "talk.hello": "Hello! I'm Dr Salma, an AI health educator from A Dose of Awareness. My information is evidence-based and under review by specialists, and I show the source behind every answer. What would you like to talk about today?",
+    "talk.helloReviewed": "Hello! I'm Dr Salma, an AI health educator from A Dose of Awareness. My information is evidence-based and reviewed by specialists, and I show the source behind every answer. What would you like to talk about today?",
+    "talk.helloHer": "Hello! I'm Dr Salma, an AI health educator from A Dose of Awareness. My information is evidence-based and under review by specialists, and I show the source behind every answer. What would you like to talk about today?",
+    "talk.helloHerReviewed": "Hello! I'm Dr Salma, an AI health educator from A Dose of Awareness. My information is evidence-based and reviewed by specialists, and I show the source behind every answer. What would you like to talk about today?",
     "talk.status.idle": "Type your question, or pick one below.",
     "talk.status.busy": "One moment, Dr Salma is preparing the answer…",
     "talk.status.connecting": "Connecting to Dr Salma…",

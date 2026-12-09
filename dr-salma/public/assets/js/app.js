@@ -12,7 +12,6 @@
 import { config } from "./config.js";
 import { store } from "./core/store.js";
 import { translate, loadViewStrings, formatDate } from "./i18n.js";
-import { greeting as greetingLine } from "./core/persona.js";
 import { mount as mountTalk } from "./views/talk.js";
 
 // The reviewed knowledge. Empty until its file has arrived (see loadRest below).
@@ -378,7 +377,10 @@ function holdConversation() {
       const had = own.turns.find((turn) => turn.kind === "greeting");
       if (had) return had;
       const review = config.review && config.review.vaccines === "reviewed" ? "reviewed" : "pending";
-      const hello = newTurn({ text: greetingLine(own.lang, own.about, review), kind: "greeting", engine: "device" });
+      // (her words come from the conversation part, which arrives after the first screen; until then the copy kept
+      // with the page's own strings is shown: the same sentence, word for word)
+      const key = "talk.hello" + (own.about === "pregnant" ? "Her" : "") + (review === "reviewed" ? "Reviewed" : "");
+      const hello = newTurn({ text: translate(own.lang === "en" ? "en" : "ar", key), kind: "greeting", engine: "device" });
       change({ turns: own.turns.concat(hello) });
       emit("turn", hello);
       return hello;
@@ -884,7 +886,7 @@ function warmUp(safe, find, index) {
 }
 
 async function loadRest() {
-  fetchAhead(["./core/conversation.js", "./core/safety.js", "./core/retrieval.js", "./core/grounding.js", "./core/engine-device.js",
+  fetchAhead(["./core/conversation.js", "./core/persona.js", "./core/text.js", "./core/safety.js", "./core/retrieval.js", "./core/grounding.js", "./core/engine-device.js",
     "./core/engine-server.js", "./core/engine-live.js", "./core/engine-artifact.js", "./server-flag.js"]);
   const [data, lib, core, safe, find] = await Promise.all([
     import("../data/kb.js").catch(() => null),

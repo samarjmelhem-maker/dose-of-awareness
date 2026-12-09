@@ -50,8 +50,8 @@
           ]
         },
         {
-          "en": "Countries adapt the schedule, as the WHO allows. In the United Kingdom, NICE plans 10 routine appointments for a first pregnancy and 7 for women who have given birth before.",
-          "ar": "تكيّف الدول هذا الجدول بما يناسبها، والمنظمة تجيز ذلك. في المملكة المتحدة، يخطّط المعهد الوطني للصحة وجودة الرعاية (NICE) لـ10 مواعيد دورية في الحمل الأول، و7 مواعيد لمن سبق لها أن ولدت.",
+          "en": "Countries adapt the schedule, as the WHO allows. In the United Kingdom, NICE plans 10 routine appointments for a first pregnancy and 7 for women who have given birth before. The NHS offers 2 ultrasound scans as well.",
+          "ar": "تكيّف الدول هذا الجدول بما يناسبها، والمنظمة تجيز ذلك. في المملكة المتحدة، يخطّط المعهد الوطني للصحة وجودة الرعاية (NICE) لـ10 مواعيد دورية في الحمل الأول، و7 مواعيد لمن سبق لها أن ولدت. وتعرض هيئة الخدمات الصحية الوطنية (NHS) فحصين بالسونار أيضًا.",
           "src": [
             "H-WHO-ANC-IMPLEMENTING-2017",
             "H-NICE-NG201-ANTENATAL-CARE",
@@ -77,24 +77,23 @@
       "points": [
         {
           "en": "At the first full visit there are many questions. In the United Kingdom, the NHS says the midwife or doctor asks about the last period, general health, earlier pregnancies, family health, work, housing and feelings.",
-          "ar": "في أول زيارة كاملة تكثر الأسئلة. في المملكة المتحدة، تقول هيئة الخدمات الصحية الوطنية (NHS) إن القابلة أو الطبيب يسألان عن آخر دورة شهرية، وعن الصحة العامة، وحالات الحمل السابقة، وصحة العائلة، والعمل، والسكن، وكيف تشعرين.",
+          "ar": "في أول زيارة كاملة تكثر الأسئلة. في المملكة المتحدة، تقول NHS إن القابلة أو الطبيب يسألان عن آخر دورة شهرية، وعن الصحة العامة، وحالات الحمل السابقة، وصحة العائلة، والعمل، والسكن، وكيف تشعرين.",
           "src": [
-            "H-NHS-ANTENATAL-CARE",
-            "H-NHS-ANTENATAL-APPOINTMENTS"
+            "H-NHS-ANTENATAL-CARE"
           ]
         },
         {
-          "en": "Blood pressure and urine are checked through pregnancy. The NHS says the urine is tested for protein, and that both checks help to find pre-eclampsia, a pregnancy condition with high blood pressure.",
-          "ar": "يُقاس ضغط الدم ويُفحص البول على امتداد الحمل. تقول NHS إن البول يُفحص بحثًا عن البروتين، وإن الفحصين يساعدان على اكتشاف تسمّم الحمل (Pre-eclampsia)، وهو حالة في الحمل يرتفع معها ضغط الدم.",
+          "en": "Blood pressure and urine are checked through pregnancy. In the United Kingdom, the NHS lists a blood pressure check and a urine test for protein at most appointments. They help to find pre-eclampsia, a pregnancy condition with high blood pressure.",
+          "ar": "يُقاس ضغط الدم ويُفحص البول على امتداد الحمل. في المملكة المتحدة، تذكر NHS قياس الضغط وفحص البول بحثًا عن البروتين في معظم المواعيد. ويساعد الفحصان على اكتشاف تسمّم الحمل (Pre-eclampsia)، وهو حالة في الحمل يرتفع معها ضغط الدم.",
           "src": [
-            "H-NHS-ANTENATAL-APPOINTMENTS"
+            "H-NHS-ANTENATAL-APPOINTMENTS",
+            "H-NICE-NG201-ANTENATAL-CARE"
           ]
         },
         {
-          "en": "Blood tests are offered early. In the United Kingdom they include blood group, a check for anaemia (low haemoglobin, the part of blood that carries oxygen), and tests for hepatitis B, HIV and syphilis.",
-          "ar": "تُعرض تحاليل الدم في وقت مبكر. في المملكة المتحدة تشمل فصيلة الدم، وفحص فقر الدم (Anaemia)، أي نقص الهيموغلوبين الذي يحمل الأكسجين في الدم، وتحاليل التهاب الكبد ب (Hepatitis B) وفيروس نقص المناعة البشري (HIV) والزهري (Syphilis).",
+          "en": "Blood tests are offered early. In the United Kingdom, NICE lists blood group, a check for anaemia (low haemoglobin, the part of blood that carries oxygen), and screening for hepatitis B, HIV and syphilis.",
+          "ar": "تُعرض تحاليل الدم في وقت مبكر. في المملكة المتحدة، يذكر NICE فصيلة الدم، وفحص فقر الدم (Anaemia)، أي نقص الهيموغلوبين الذي يحمل الأكسجين في الدم، وتحاليل الكشف عن التهاب الكبد ب (Hepatitis B) وفيروس نقص المناعة البشري (HIV) والزهري (Syphilis).",
           "src": [
-            "H-NHS-SCREENING-TESTS",
             "H-NICE-NG201-ANTENATAL-CARE"
           ]
         },
@@ -102,15 +101,15 @@
           "en": "The WHO recommends one ultrasound scan before 24 weeks of pregnancy. It helps to estimate the age of the pregnancy and to find twins or problems in the baby's development.",
           "ar": "توصي منظمة الصحة العالمية بفحص واحد بالسونار (Ultrasound) قبل الأسبوع 24 من الحمل. يساعد هذا الفحص على تقدير عمر الحمل، وعلى اكتشاف التوائم أو مشكلات في نموّ الجنين.",
           "src": [
-            "H-WHO-ANC-RECOMMENDATIONS-2016"
+            "H-WHO-ANC-RECOMMENDATIONS-2016",
+            "H-WHO-ANC-RIGHT-CARE-2016"
           ]
         },
         {
-          "en": "In the United Kingdom, the NHS offers two scans, one at 11 to 14 weeks and one at 18 to 21 weeks. Screening tests are offered, and the woman decides whether to have them.",
-          "ar": "في المملكة المتحدة، تعرض NHS فحصين بالسونار: الأول بين الأسبوعين 11 و14، والثاني بين الأسبوعين 18 و21. فحوصات الكشف المبكر تُعرض على المرأة، وهي التي تقرّر إن كانت تريد إجراءها.",
+          "en": "In the United Kingdom, the NHS offers two scans. The first, at 11 to 14 weeks, estimates when the baby is due. The second, at 18 to 21 weeks, checks the baby's physical development.",
+          "ar": "في المملكة المتحدة، تعرض NHS فحصين بالسونار. الأول بين الأسبوعين 11 و14، ويُقدَّر به موعد الولادة. والثاني بين الأسبوعين 18 و21، ويُفحص فيه نموّ جسم الجنين.",
           "src": [
-            "H-NHS-ANTENATAL-APPOINTMENTS",
-            "H-NHS-SCREENING-TESTS"
+            "H-NHS-ANTENATAL-APPOINTMENTS"
           ]
         },
         {
@@ -151,10 +150,9 @@
           ]
         },
         {
-          "en": "Vaccine programmes differ between countries. In the United States, the CDC also recommends a vaccine against whooping cough in every pregnancy. Your health centre confirms which vaccines are given in Jordan.",
-          "ar": "برامج المطاعيم تختلف من بلد إلى آخر. في الولايات المتحدة، توصي مراكز السيطرة على الأمراض والوقاية منها (CDC) أيضًا بمطعوم ضد السعال الديكي (Whooping cough) في كل حمل. ومركزك الصحي يؤكّد لك المطاعيم المعتمدة في الأردن.",
+          "en": "Vaccine programmes differ between countries. In the United States, the CDC has recommended a vaccine against whooping cough in every pregnancy since 2012. Your health centre confirms which vaccines are given in Jordan.",
+          "ar": "برامج المطاعيم تختلف من بلد إلى آخر. في الولايات المتحدة، توصي مراكز السيطرة على الأمراض والوقاية منها (CDC) منذ عام 2012 بمطعوم ضد السعال الديكي (Whooping cough) في كل حمل. ومركزك الصحي يؤكّد لك المطاعيم المعتمدة في الأردن.",
           "src": [
-            "H-CDC-ADULT-IMMUNIZATION-NOTES",
             "H-CDC-MMWR-TDAP-PREGNANCY-2013",
             "H-MOH-JO-REPRODUCTIVE-HEALTH-NEWS"
           ]
@@ -211,11 +209,10 @@
           ]
         },
         {
-          "en": "The WHO recommends that each pregnant woman carries her own pregnancy notes. In the United Kingdom, the NHS describes maternity notes that the woman brings to every appointment. A pregnancy card or booklet from your centre does the same job.",
-          "ar": "توصي منظمة الصحة العالمية بأن تحمل كل حامل ملف حملها معها. وفي المملكة المتحدة، تصف NHS «ملف الأمومة» (Maternity notes) الذي تحضره المرأة إلى كل موعد. وبطاقة متابعة الحمل أو دفترها من مركزك يؤدّيان الغرض نفسه.",
+          "en": "The WHO recommends that each pregnant woman carries her own pregnancy notes. In the United Kingdom, the NHS describes maternity notes that the woman brings to every appointment.",
+          "ar": "توصي منظمة الصحة العالمية بأن تحمل كل حامل ملف حملها معها. وفي المملكة المتحدة، تصف NHS «ملف الأمومة» (Maternity notes) الذي تحضره المرأة إلى كل موعد.",
           "src": [
             "H-WHO-ANC-IMPLEMENTING-2017",
-            "H-WHO-ANC-RECOMMENDATIONS-2016",
             "H-NHS-ANTENATAL-CARE"
           ]
         }
@@ -229,32 +226,34 @@
       },
       "points": [
         {
-          "en": "Jordan's Ministry of Health says its health centres give maternal and child health services free of charge. They include care during pregnancy and after birth, counselling, health education and vaccines for pregnant women. Your centre confirms what applies to you.",
-          "ar": "تقول وزارة الصحة الأردنية إن مراكزها الصحية تقدّم خدمات الأمومة والطفولة مجانًا. وتشمل رعاية الحامل ورعاية ما بعد الولادة، والمشورة، والتثقيف الصحي، ومطاعيم الحوامل. ومركزك الصحي يوضّح لك ما ينطبق عليك.",
+          "en": "Jordan's Ministry of Health says all its health centres give maternal and child health services free of charge. They include care during pregnancy and after birth, family planning, health education and vaccines for pregnant women.",
+          "ar": "تقول وزارة الصحة الأردنية إن خدمات الأمومة والطفولة تُقدَّم مجانًا في كل المراكز التابعة لها. وتشمل رعاية الحامل ورعاية ما بعد الولادة، وتنظيم الأسرة، والتثقيف الصحي، ومطاعيم الحوامل.",
           "src": [
             "H-MOH-JO-REPRODUCTIVE-HEALTH-NEWS"
           ]
         },
         {
-          "en": "UNRWA health centres give antenatal care to registered Palestine refugees. UNRWA describes a full first examination, regular follow-up, and checks for high blood pressure, diabetes, anaemia and problems of the teeth and gums.",
-          "ar": "المراكز الصحية التابعة للأونروا (UNRWA) تقدّم متابعة الحمل للاجئين الفلسطينيين المسجّلين لديها. وتصف الأونروا فحصًا أوّليًا شاملًا، ومتابعة منتظمة، وفحوصات للكشف عن ارتفاع ضغط الدم والسكري وفقر الدم ومشكلات الأسنان واللثة.",
+          "en": "UNRWA health centres give antenatal care to Palestine refugees. UNRWA describes a full first examination, regular follow-up, and screening for high blood pressure and diabetes of pregnancy, anaemia and problems of the teeth and gums.",
+          "ar": "المراكز الصحية التابعة للأونروا (UNRWA) تقدّم متابعة الحمل للاجئين الفلسطينيين. وتصف الأونروا فحصًا أوّليًا شاملًا، ومتابعة منتظمة، وفحوصات للكشف عن ارتفاع ضغط الدم والسكري المرتبطين بالحمل، وعن فقر الدم ومشكلات الأسنان واللثة.",
           "src": [
-            "H-UNRWA-HEALTH"
+            "H-UNRWA-HEALTH-ANNUAL-REPORT-2022",
+            "H-LANCET-UNRWA-EHEALTH-2021"
           ]
         },
         {
           "en": "UNRWA says all pregnant women in its care receive iron and folic acid. It encourages a first visit as early as possible and at least four antenatal visits.",
           "ar": "تقول الأونروا إن كل الحوامل اللواتي تتابعهنّ يحصلن على الحديد وحمض الفوليك. وتشجّع على أن تكون الزيارة الأولى في أبكر وقت ممكن، وعلى 4 زيارات متابعة على الأقل.",
           "src": [
-            "H-UNRWA-HEALTH"
+            "H-UNRWA-HEALTH-ANNUAL-REPORT-2022"
           ]
         },
         {
-          "en": "Advice on the number of visits differs. The WHO recommends at least eight contacts, and UNRWA encourages at least four visits. Your own doctor, midwife or health centre sets the plan for your pregnancy.",
-          "ar": "تختلف التوصيات في عدد الزيارات. منظمة الصحة العالمية توصي بـ8 زيارات على الأقل، والأونروا تشجّع على 4 زيارات على الأقل. وطبيبك أو قابلتك أو مركزك الصحي هو من يضع خطة حملك أنتِ.",
+          "en": "Advice on the number of visits differs. The WHO recommends at least eight contacts. UNRWA encourages at least four visits and measures its services against that number. Your own doctor, midwife or health centre sets the plan for your pregnancy.",
+          "ar": "تختلف التوصيات في عدد الزيارات. منظمة الصحة العالمية توصي بـ8 زيارات على الأقل. والأونروا تشجّع على 4 زيارات على الأقل، وبهذا العدد تقيس أداء خدماتها. وطبيبك أو قابلتك أو مركزك الصحي هو من يضع خطة حملك أنتِ.",
           "src": [
             "H-WHO-ANC-RIGHT-CARE-2016",
-            "H-UNRWA-HEALTH"
+            "H-UNRWA-HEALTH-ANNUAL-REPORT-2022",
+            "H-LANCET-UNRWA-EHEALTH-2021"
           ]
         }
       ]
@@ -313,24 +312,23 @@
           ]
         },
         {
-          "en": "In the United States, ACOG says care is best started in the first three months, ideally before 10 weeks. Starting later still matters: NICE says a woman who makes contact later is offered an appointment within 2 weeks if possible.",
-          "ar": "في الولايات المتحدة، تقول ACOG إن الأفضل أن تبدأ المتابعة في الأشهر الثلاثة الأولى، ويُفضَّل قبل الأسبوع 10. وإن تأخّرت البداية فالمتابعة تبقى مهمة: يقول NICE إن من تتواصل متأخرة يُعرض عليها موعد خلال أسبوعين إن أمكن.",
+          "en": "In the United States, ACOG says it is reasonable to offer a first assessment before 10 weeks. Starting later still matters: NICE says a woman who makes contact after 9 weeks is offered an appointment within 2 weeks if possible.",
+          "ar": "في الولايات المتحدة، ترى ACOG أن من المناسب عرض التقييم الأول قبل الأسبوع 10. وإن تأخّرت البداية فالمتابعة تبقى مهمة: يقول NICE إن من تتواصل بعد الأسبوع 9 يُعرض عليها موعد خلال أسبوعين إن أمكن.",
           "src": [
-            "H-ACOG-PRENATAL-CARE",
+            "H-ACOG-TAILORED-PRENATAL-CARE-2025",
             "H-NICE-NG201-ANTENATAL-CARE"
           ]
         },
         {
-          "en": "Between visits, there is no need to wait if something worries you. The CDC advises talking to your health care provider when something does not feel right. The NHS advises calling straight away if the baby moves less than usual.",
-          "ar": "بين الزيارات، لا داعي لانتظار الموعد القادم إذا أقلقك شيء. تنصح مراكز CDC بالتحدّث إلى من يتابع صحتك حين تشعرين بأن شيئًا ليس على ما يرام. وتنصح NHS بالاتصال فورًا إذا قلّت حركة الجنين عن المعتاد.",
+          "en": "There is no need to wait for the next visit if something worries you. In the United States, the CDC advises talking to your health care provider when something does not feel right.",
+          "ar": "لا داعي لانتظار الموعد القادم إذا أقلقك شيء. في الولايات المتحدة، تنصح مراكز CDC بالتحدّث إلى من يتابع صحتك حين تشعرين بأن شيئًا ليس على ما يرام.",
           "src": [
-            "H-CDC-MATERNAL-WARNING-SIGNS",
-            "H-NHS-BABY-MOVEMENTS"
+            "H-CDC-MATERNAL-WARNING-SIGNS"
           ]
         },
         {
-          "en": "Before any medicine in pregnancy, including one bought without a prescription, the NHS advises checking with a pharmacist, midwife or doctor. Tell every doctor and pharmacist about a pregnancy or a planned pregnancy before a medicine is chosen.",
-          "ar": "قبل أي دواء في الحمل، ومنه ما يُشترى بدون وصفة، تنصح NHS بسؤال الصيدلاني أو القابلة أو الطبيب. وأخبري كل طبيب وصيدلاني بأنك حامل أو تخططين للحمل قبل اختيار أي دواء.",
+          "en": "Before any medicine in pregnancy, even one bought without a prescription, the NHS advises asking a pharmacist, midwife or doctor. Tell every doctor and pharmacist about a current or planned pregnancy. Never start or stop a medicine on your own.",
+          "ar": "قبل أي دواء في الحمل، حتى ما يُشترى بدون وصفة، تنصح NHS بسؤال الصيدلاني أو القابلة أو الطبيب. أخبري كل طبيب وصيدلاني بأنك حامل أو تخططين للحمل. ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك.",
           "src": [
             "H-NHS-MEDICINES-PREGNANCY",
             "H-ACOG-PRENATAL-CARE"
@@ -361,7 +359,7 @@
           ]
         },
         {
-          "en": "The CDC lists a headache that will not go away or gets worse over time, dizziness or fainting, changes in your vision, and a fever of 100.4°F (38°C) or higher.",
+          "en": "The CDC lists a headache that won't go away or gets worse over time, dizziness or fainting, changes in your vision, and a fever of 100.4°F (38°C) or higher.",
           "ar": "تذكر مراكز CDC الصداع الذي لا يزول أو يشتدّ مع الوقت، والدوخة أو الإغماء، وتغيّر النظر، والحرارة التي تبلغ 100.4 فهرنهايت (38 درجة مئوية) أو أكثر.",
           "src": [
             "H-CDC-MATERNAL-WARNING-SIGNS",
@@ -501,24 +499,6 @@
       "kind": "other-country-guidance"
     },
     {
-      "id": "H-NHS-SCREENING-TESTS",
-      "title": "Screening tests in pregnancy",
-      "publisher": "NHS (National Health Service, United Kingdom)",
-      "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-tests/",
-      "year": "",
-      "jurisdiction": "UK",
-      "kind": "other-country-guidance"
-    },
-    {
-      "id": "H-NHS-BABY-MOVEMENTS",
-      "title": "Your baby's movements",
-      "publisher": "NHS (National Health Service, United Kingdom)",
-      "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
-      "year": "",
-      "jurisdiction": "UK",
-      "kind": "other-country-guidance"
-    },
-    {
       "id": "H-NHS-MEDICINES-PREGNANCY",
       "title": "Medicines in pregnancy",
       "publisher": "NHS (National Health Service, United Kingdom)",
@@ -573,15 +553,6 @@
       "kind": "clinical-evidence"
     },
     {
-      "id": "H-CDC-ADULT-IMMUNIZATION-NOTES",
-      "title": "Adult Immunization Schedule Notes",
-      "publisher": "Centers for Disease Control and Prevention (CDC)",
-      "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html",
-      "year": "",
-      "jurisdiction": "US",
-      "kind": "other-country-guidance"
-    },
-    {
       "id": "H-CDC-MMWR-TDAP-PREGNANCY-2013",
       "title": "Updated Recommendations for Use of Tetanus Toxoid, Reduced Diphtheria Toxoid, and Acellular Pertussis Vaccine (Tdap) in Pregnant Women: Advisory Committee on Immunization Practices (ACIP), 2012",
       "publisher": "Centers for Disease Control and Prevention (CDC), Morbidity and Mortality Weekly Report",
@@ -609,11 +580,11 @@
       "kind": "clinical-evidence"
     },
     {
-      "id": "H-UNRWA-HEALTH",
-      "title": "Health",
+      "id": "H-UNRWA-HEALTH-ANNUAL-REPORT-2022",
+      "title": "Department of Health Annual Report 2022",
       "publisher": "United Nations Relief and Works Agency for Palestine Refugees in the Near East (UNRWA)",
-      "url": "https://www.unrwa.org/what-we-do/health",
-      "year": "",
+      "url": "https://www.unrwa.org/sites/default/files/content/resources/annual_report_2022_final_version_compressed-july_2023.pdf",
+      "year": "2023",
       "jurisdiction": "OTHER",
       "kind": "service"
     },
@@ -641,129 +612,129 @@
     "gathered": "2026-12-09",
     "checks": [
       {
-        "point": "Whole topic: how far the check went",
+        "point": "Whole topic: second independent check",
+        "verdict": "confirmed",
+        "note": "Second check on 2026-12-09 with 8 web searches (results read, pages not opened: page fetching is blocked) and PubMed records. 15 of 17 sources confirmed by address and title. Two NHS pages remain unconfirmed and are named below. Earlier wording changes by the first checker are kept unless an entry below says otherwise."
+      },
+      {
+        "point": "H-WHO-ANC-RIGHT-CARE-2016, H-WHO-ANC-RECOMMENDATIONS-2016",
+        "verdict": "confirmed",
+        "note": "Both addresses and titles seen in a who.int search result, 2026-12-09. The result gives: minimum of eight contacts, up from four; first contact in the first 12 weeks, then 20, 26, 30, 34, 36, 38 and 40 weeks; one ultrasound scan before 24 weeks to estimate gestational age and detect fetal anomalies and multiple pregnancies; tetanus vaccination and tobacco use among the content of contacts."
+      },
+      {
+        "point": "The WHO recommends that pregnant women take iron and folic acid every day",
+        "verdict": "unconfirmed",
+        "note": "The guideline address and title are confirmed, but the search result of 2026-12-09 did not show the iron and folic acid recommendation itself (it showed only that folic acid should start as early as possible). The sentence follows the researcher's extract of the 2016 guideline. A reviewer should read recommendation A.2 in the guideline. The exact wording on tetanus and on tobacco was likewise not shown word for word."
+      },
+      {
+        "point": "H-WHO-ANC-IMPLEMENTING-2017",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 28655799, doi 10.9745/GHSP-D-17-00141, 2026-12-09: title and WHO authors confirmed; abstract states women-held case notes and a model with a minimum of 8 antenatal care contacts."
+      },
+      {
+        "point": "H-NHS-ANTENATAL-APPOINTMENTS",
+        "verdict": "confirmed",
+        "note": "Address and title seen in an nhs.uk search result, 2026-12-09. The result gives: appointments for a first baby and fewer for women who have given birth before, 2 ultrasound scans, blood pressure measured and urine tested for protein at most appointments, a scan at 11 to 14 weeks to estimate when the baby is due and a scan at 18 to 21 weeks to check the baby's physical development."
+      },
+      {
+        "point": "Blood pressure and urine are checked through pregnancy",
         "verdict": "adjusted",
-        "note": "LIMIT. The checker's own web searches could not be run (the search budget of the session was used up) and page fetching was blocked for who.int, nhs.uk, acog.org, cdc.gov, dhsprogram.com and unrwa.org (hosts outside the allowed network). Checked in this session through PubMed and PubMed Central only: the WHO contact model against de Masi et al. 2017 by WHO staff (doi 10.9745/GHSP-D-17-00141); the WHO ultrasound recommendation against Moncrieff et al. 2021 with WHO co-authors (doi 10.1371/journal.pone.0261096); all CDC warning signs against the CDC-authored table in Behm et al. 2022 (doi 10.1089/jwh.2022.0428); the CDC whooping cough vaccine advice against the ACIP report in MMWR 2013 (PMC4604886); ACOG tailored care against Clinical Consensus No. 8 (doi 10.1097/AOG.0000000000005889); UNRWA four-visit indicator against Ballout et al. 2021 (doi 10.1016/S0140-6736(21)01503-8). NOT re-read on a live page: the three NHS antenatal pages, the NHS baby movements and medicines pages, NICE NG201, the ACOG Prenatal Care FAQ, the CDC web pages, the WHO guideline text on iron and folic acid, tetanus and tobacco, the Ministry of Health news item, the 2023 survey summary report and the UNRWA Health page. Those rest on the researcher's search extracts and need a read of the live pages before release."
+        "note": "Reworded to what the NHS appointments page shows (a blood pressure check and a urine test for protein at most appointments). The link to pre-eclampsia is kept as a plain explanation and NICE NG201 is added as a source; the NHS sentence that names pre-eclampsia was not shown in the search result."
       },
       {
-        "point": "Summary: in Jordan, Ministry of Health centres give this care free of charge",
+        "point": "In the United Kingdom, the NHS offers two scans",
         "verdict": "adjusted",
-        "note": "Now attributed: the Ministry of Health says its health centres provide this care free of charge. The Ministry news item could not be opened and has no confirmed date, so the statement is given as the Ministry's own."
+        "note": "Scan weeks confirmed in the nhs.uk search result, 2026-12-09. The purpose of each scan is now given as the NHS states it. The sentence that screening is the woman's choice was removed with its source, the NHS screening page, which could not be confirmed."
       },
       {
-        "point": "Antenatal care is the regular health care ... Since 2016 ... first contact is in the first 12 weeks",
+        "point": "Blood tests are offered early",
         "verdict": "adjusted",
-        "note": "Wording supported as written. Source added: the paper by WHO staff (de Masi et al. 2017), which states the change from 4 to a minimum of 8 contacts, the meaning of contact, and contacts at up to 12, then 20, 26, 30, 34, 36, 38 and 40 weeks. This settles which WHO text carries the schedule."
+        "note": "Now attributed to NICE NG201 alone (booking appointment: blood group, full blood count, and the offer of screening for HIV, hepatitis B and syphilis). The NHS screening page was dropped because its address could not be confirmed in a search result. The NICE wording on blood tests was not shown word for word in the search result of 2026-12-09."
       },
       {
-        "point": "five in the last three months, when checks become more frequent",
+        "point": "H-NICE-NG201-ANTENATAL-CARE",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a nice.org.uk search result, 2026-12-09. The result gives recommendation wording: first (booking) appointment to take place by 10+0 weeks; a woman who contacts or is referred to maternity services later than 9+0 weeks is offered an appointment within 2 weeks if possible. The numbers 10 and 7 routine appointments and the wording on extra or longer appointments were not shown in the result; the NHS result supports fewer appointments after a first baby."
+      },
+      {
+        "point": "H-ACOG-PRENATAL-CARE",
+        "verdict": "confirmed",
+        "note": "Address and title seen in an acog.org search result, 2026-12-09. The result gives: bring the first day of the last period, used to estimate the due date; a list of medicines, vitamins and supplements or the bottles; health conditions, past surgeries and vaccination records; visits usually include blood pressure, weight, fundal height and fetal heart tones."
+      },
+      {
+        "point": "ACOG says care is best started in the first three months, ideally before 10 weeks",
         "verdict": "adjusted",
-        "note": "Replaced the closing clause with the reason WHO staff give: the third trimester is the period when mother and unborn baby are most at risk (de Masi et al. 2017)."
+        "note": "The acog.org search result of 2026-12-09 gives ACOG's tailored care wording: it is reasonable to offer an initial prenatal assessment before 10 weeks from the last period or within a reasonable time after the pregnancy is discovered. The sentence now says that, on Clinical Consensus No. 8. The NICE half now says after 9 weeks, as NICE does."
       },
       {
-        "point": "NICE plans 10 routine appointments ... when the pregnancy has no complications",
+        "point": "H-ACOG-TAILORED-PRENATAL-CARE-2025",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 40245426, doi 10.1097/AOG.0000000000005889, 2026-12-09: title confirmed; abstract covers frequency of prenatal visits and monitoring, and telemedicine."
+      },
+      {
+        "point": "H-CDC-MATERNAL-WARNING-SIGNS",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a cdc.gov search result, 2026-12-09. The result gives: headache that won't go away or gets worse over time; temperature of 100.4°F (38°C) or higher; extreme swelling of hands or face; severe swelling, redness or pain of your leg or arm; tell them you are pregnant or were pregnant within the last year. Headache wording aligned to the CDC's. The other signs rest on the first checker's reading of the CDC-authored table."
+      },
+      {
+        "point": "H-CDC-HEAR-HER-CAMPAIGN-2022",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 36525044, doi 10.1089/jwh.2022.0428, 2026-12-09: title and CDC authors confirmed; urgent maternal warning signs during pregnancy and in the year after."
+      },
+      {
+        "point": "the CDC also recommends a vaccine against whooping cough in every pregnancy",
         "verdict": "adjusted",
-        "note": "NICE NG201 words this as 10 routine appointments for nulliparous women and 7 for parous women; the clause about complications is not in that recommendation and was removed. Opening sentence now rests on the WHO paper, which says countries may adapt the schedule. Not re-read on a live page in this session (NICE, NHS)."
+        "note": "PubMed record PMID 23425962 (MMWR 2013), 2026-12-09: on 24 October 2012 ACIP voted to recommend Tdap during every pregnancy. The year is added. The CDC adult schedule notes page was dropped as a source because its address could not be confirmed; the MMWR report carries the point."
       },
       {
-        "point": "ACOG says the visit schedule can be set with each woman ... only periodic in-person visits",
+        "point": "H-MOH-JO-REPRODUCTIVE-HEALTH-NEWS",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a moh.gov.jo search result, 2026-12-09. The news item says maternal and child health and family planning services are given free of charge in all Ministry centres (about 520) by qualified staff, and lists care in pregnancy and after birth, child care to age five, family planning, health education and vaccines for pregnant women and children. The item shows no date."
+      },
+      {
+        "point": "They include care during pregnancy and after birth, counselling, health education",
         "verdict": "adjusted",
-        "note": "The FAQ wording could not be confirmed. Rewritten on ACOG Clinical Consensus No. 8 (2025), found in PubMed: tailored prenatal care covering frequency of visits and monitoring, and telemedicine. The phrase about periodic in-person visits at average risk was dropped."
+        "note": "Counselling was not in the Ministry's list as shown in the search result; replaced by family planning, which is. The count of centres is not given because the item has no date."
       },
       {
-        "point": "The first visit is usually the longest",
-        "verdict": "adjusted",
-        "note": "Removed: no NHS wording for it was confirmed. The list of questions asked at the booking appointment is kept as the NHS gives it. Not re-read on a live page in this session."
+        "point": "H-DOS-JPFHS-2023-SUMMARY",
+        "verdict": "confirmed",
+        "note": "Address and title (SR288) seen in a dhsprogram.com search result, 2026-12-09. The result gives: 97% of ever-married women age 15 to 49 with a live birth in the two years before the survey had antenatal care from a skilled provider (doctor or nurse/midwife); among women with antenatal care for the most recent birth, 98% blood pressure measured, 95% urine sample, 96% blood sample, 55% informed of danger signs."
       },
       {
-        "point": "Blood pressure and urine are checked again and again",
-        "verdict": "adjusted",
-        "note": "Plainer wording (checked through pregnancy). NHS content unchanged. Not re-read on a live page in this session."
-      },
-      {
-        "point": "Blood tests ... blood group, a check for anaemia ... hepatitis B, HIV and syphilis",
-        "verdict": "adjusted",
-        "note": "Source corrected: blood group and the full blood count (anaemia) are in NICE NG201 for the booking appointment; hepatitis B, HIV and syphilis are on the NHS screening page. Not re-read on a live page in this session."
-      },
-      {
-        "point": "the CDC schedule also recommends a vaccine that protects against whooping cough in each pregnancy",
-        "verdict": "adjusted",
-        "note": "Confirmed in the CDC ACIP report (MMWR 2013): Tdap during every pregnancy. That report is added as a source beside the schedule notes page."
-      },
-      {
-        "point": "Tobacco includes the waterpipe (argileh) ... rose from 2.5% in 2007 to 6.4% in 2017",
-        "verdict": "added",
-        "note": "Jordan fact added for waterpipe smoking (rule 9): Kheirallah et al., PLOS ONE 2021, analysis of four Jordan national survey waves, pregnant women, waterpipe use 2.5% to 6.4% (doi 10.1371/journal.pone.0253655). Found in PubMed in this session."
-      },
-      {
-        "point": "Keep your pregnancy record or card and bring it to every visit",
-        "verdict": "adjusted",
-        "note": "Rewritten from a personal instruction to what authorities say: the WHO 2016 guideline recommends that each pregnant woman carries her own case notes (confirmed in de Masi et al. 2017); the NHS part is kept. The last sentence about a card from the health centre is a general remark, not a statement about what Jordanian centres issue."
-      },
-      {
-        "point": "Jordan's Ministry of Health says its health centres give maternal and child health services free of charge",
-        "verdict": "adjusted",
-        "note": "Kept as the Ministry's statement, with a closing sentence that the centre confirms what applies to the reader. Not re-read on a live page in this session; the news item has no confirmed date."
-      },
-      {
-        "point": "488 health centres giving maternal and child health services in Jordan in 2024",
+        "point": "H-UNRWA-HEALTH",
         "verdict": "removed",
-        "note": "Removed with its source (Ministry of Health Annual Statistical Report 2024). The figure and the link could not be confirmed in this session, the report title was rebuilt from garbled text, and the Ministry news item gives a different count (about 520). Rule 6 asks for numbers exactly as a confirmed source gives them. It can be restored after a read of the report."
+        "note": "The page at unrwa.org/what-we-do/health did not appear in the unrwa.org search of 2026-12-09. Replaced by H-UNRWA-HEALTH-ANNUAL-REPORT-2022, whose address and title appeared in that search."
       },
       {
-        "point": "97% of ever-married women aged 15 to 49 with a recent birth",
-        "verdict": "adjusted",
-        "note": "The survey measure is women with a live birth in the two years before the survey; wording corrected. Figures 97%, 98%, 95%, 96% and 55% are kept from the researcher's extract of the summary report. Not re-read on a live page in this session."
-      },
-      {
-        "point": "It is always right to ask your doctor or midwife which signs to watch for",
-        "verdict": "adjusted",
-        "note": "Reworded as a general statement (any woman can ask) so that it does not read as personal advice."
-      },
-      {
-        "point": "Across UNRWA's five fields of work ... 92% ... at least four antenatal visits in 2017",
+        "point": "H-UNRWA-HEALTH-ANNUAL-REPORT-2022",
         "verdict": "added",
-        "note": "Regional figure added from UNRWA Department of Health staff, The Lancet 2021 (doi 10.1016/S0140-6736(21)01503-8): pregnant women with a live birth attending at least four antenatal visits, 87% in 2012 and 92% in 2017, across Jordan, Syria, Lebanon, West Bank and Gaza. It also confirms that UNRWA works to a four-visit minimum. Section heading widened to Jordan and the region."
+        "note": "Seen in an unrwa.org search result, 2026-12-09. UNRWA Department of Health annual reports say: UNRWA encourages a first antenatal assessment as early as possible and at least four antenatal visits; a comprehensive initial physical examination and regular follow-up, with screening for pregnancy-related hypertension, gestational diabetes, anaemia and oral health problems; iron and folic acid for all pregnant women. The result drew on several annual reports (2018 to 2022); a reviewer should confirm the page of the 2022 report. The reports also say UNRWA took up the WHO 2016 guidance while keeping four visits as its measure, and give 87.6% for four or more visits in 2022 (not added to the text)."
       },
       {
-        "point": "Start early. The WHO places the first contact in the first 12 weeks",
-        "verdict": "adjusted",
-        "note": "Opening changed from an instruction to what authorities advise. WHO 12 weeks confirmed (de Masi et al. 2017). NICE by 10 weeks is NG201 wording (10+0 weeks). Not re-read on a live page in this session (NICE)."
+        "point": "H-LANCET-UNRWA-EHEALTH-2021, H-PLOSONE-JORDAN-MATERNAL-TOBACCO-2021",
+        "verdict": "confirmed",
+        "note": "PubMed records PMID 34227948 (doi 10.1016/S0140-6736(21)01503-8) and PMID 34242237 (doi 10.1371/journal.pone.0253655), 2026-12-09: 87% in 2012 and 92% in 2017 for at least four antenatal visits across five fields; waterpipe use among pregnant women in Jordan 2.5% to 6.4%, 2007 to 2017."
       },
       {
-        "point": "If that time has passed, care is still worth starting",
-        "verdict": "adjusted",
-        "note": "Replaced by what NICE NG201 says: a woman who contacts services later than 9 weeks is offered a first appointment within 2 weeks if possible. ACOG part kept. Not re-read on a live page in this session."
+        "point": "The NHS advises calling straight away if the baby moves less than usual",
+        "verdict": "removed",
+        "note": "The NHS page on baby movements could not be confirmed in this session, so the sentence and its source were removed from this point. Reduced or stopped movement of the baby stays in the urgent section, in the CDC's words (confirmed)."
       },
       {
-        "point": "The NHS advises contacting your midwife or maternity service ... if the baby moves less than usual",
-        "verdict": "adjusted",
-        "note": "Sources corrected. The advice to speak up when something does not feel right is on the CDC warning signs page; the advice to call straight away when the baby moves less is on the NHS page Your baby's movements, not on the two antenatal pages first cited. Not re-read on a live page in this session."
+        "point": "A pregnancy card or booklet from your centre does the same job",
+        "verdict": "removed",
+        "note": "A general remark with no source; removed."
       },
       {
-        "point": "A pharmacist is a good first point of advice about medicines and supplements",
-        "verdict": "adjusted",
-        "note": "The sentence rested only on general ACOG advice. Rewritten on the NHS page Medicines in pregnancy, which names the pharmacist, midwife or doctor as the people to check with before any medicine. The rule to tell every doctor and pharmacist is kept. Not re-read on a live page in this session."
+        "point": "H-NHS-ANTENATAL-CARE",
+        "verdict": "unconfirmed",
+        "note": "The page Your antenatal care did not appear in the nhs.uk searches of 2026-12-09 (the result showed Your antenatal appointments and a hub page, Your antenatal care and appointments). It carries the questions at the first visit, writing down questions, the partner coming along and maternity notes. No confirmed source in the file covers these, so it is kept and needs a read of the live page."
       },
       {
-        "point": "the CDC lists urgent warning signs in pregnancy and in the year after it",
-        "verdict": "adjusted",
-        "note": "Added that there are 15 signs, as the CDC-authored paper states (Behm et al. 2022). That paper is added as a source for the whole section."
-      },
-      {
-        "point": "swelling, redness or pain of a leg",
-        "verdict": "adjusted",
-        "note": "CDC wording is severe swelling, redness or pain of your leg or arm. Corrected, and the signs are now in the CDC's own words (throwing up, baby's movement stopping or slowing, thoughts about harming yourself or your baby)."
-      },
-      {
-        "point": "vaginal bleeding or fluid leaking during pregnancy",
-        "verdict": "adjusted",
-        "note": "The draft left out one of the 15 CDC signs, heavy vaginal bleeding or discharge after pregnancy. Added so the list is complete as the authority gives it. Fever 100.4°F (38°C) confirmed: the CDC table gives both figures."
-      },
-      {
-        "point": "Sources: links and titles",
-        "verdict": "adjusted",
-        "note": "No link could be opened or searched in this session. Kept as the researcher found them: WHO news release and guideline, NHS, NICE, ACOG, CDC, Ministry of Health news item, survey summary report, UNRWA Health page (its antenatal text may sit on another UNRWA page). Added from PubMed with confirmed titles: WHO implementation paper, ACOG Clinical Consensus No. 8, CDC Hear Her paper, CDC ACIP report, UNRWA Lancet abstract, PLOS ONE Jordan tobacco study. Dropped: Ministry of Health statistical report 2024."
+        "point": "H-NHS-MEDICINES-PREGNANCY",
+        "verdict": "unconfirmed",
+        "note": "The page Medicines in pregnancy did not appear in the search of 2026-12-09. It carries the advice to check with a pharmacist, midwife or doctor before any medicine. Kept because it protects the reader and is shared with the medicines topics; needs a read of the live page. The rule never to start or stop a medicine on her own is now repeated in this point."
       }
     ]
   }

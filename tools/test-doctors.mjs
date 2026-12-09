@@ -69,6 +69,7 @@ function contrastReport() {
     if (r.width < 2 || r.height < 2) continue;
     const fg0 = parse(cs.color); if (!fg0) continue;
     const { bases, dim } = behind(el);
+    if (dim < 0.05) continue;   /* faded out completely (a notice that has gone): nothing to read */
     let worst = 99, at = null;
     bases.forEach(b => { let fg = over(fg0, b); if (dim < 1) fg = over([fg[0], fg[1], fg[2], dim], b); const k = ratio(fg, b); if (k < worst) { worst = k; at = [hex(fg), hex(b)]; } });
     pairs++;
@@ -115,7 +116,7 @@ try {
         const label = pg + ".html " + lang + " " + tag, page = await open(ctx, pg + ".html?lang=" + lang + extra, label);
         await basics(page, label, lang);
         if (tag === "app view") ok(await page.evaluate(() => document.body.classList.contains("app") && !!document.querySelector('#tabs a.mid[href$="#doctors"]')), label + ": the middle tab opens the choice of doctor");
-        if (tag === "embedded") ok(await page.evaluate(() => document.body.classList.contains("embed") && getComputedStyle(document.querySelector("#top")).display !== "none" ? getComputedStyle(document.querySelector(".top")).display === "none" : true), label + ": the header is hidden");
+        if (tag === "embedded") ok(await page.evaluate(() => { const shown = q => Array.from(document.querySelectorAll(q)).some(e => e.getBoundingClientRect().height > 0); return document.body.classList.contains("embed") && !shown(".top") && !shown(".foot") && !shown(".tabbar"); }), label + ": header, footer and tab bar are hidden");
         if (shots && !extra && w === 390 && pg !== "index" && pg !== "omar") await page.screenshot({ path: path.join(shots, pg + "-" + lang + "-390.png"), fullPage: true });
         if (shots && !extra && w === 1280 && pg !== "index" && pg !== "omar") await page.screenshot({ path: path.join(shots, pg + "-" + lang + "-1280.png"), fullPage: true });
         await page.close();
@@ -223,14 +224,16 @@ try {
       await page.close();
 
       /* a filled setting shows a labelled link that opens outside; a value that is not a full https link stays hidden */
-      page = await ctx.newPage();
+      /* (a browser without the offline helper, so that the changed settings are the ones the page reads) */
+      const sctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+      page = await sctx.newPage();
       await page.route("**/assets/js/config.js", async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()) + '\nDW.config.doctors.' + id + '.social.instagram = "https://www.instagram.com/example";DW.config.doctors.' + id + '.social.youtube = "soon";DW.config.doctors.' + id + '.social.whatsapp = "https://whatsapp.com/channel/example";' }); });
       await page.goto(base + "about-" + id + ".html?lang=" + lang); await page.waitForSelector(".dgrid");
       const f = await page.evaluate(() => Array.from(document.querySelectorAll("#follow a")).map(x => x.getAttribute("data-net") + "|" + x.getAttribute("href") + "|" + x.target + "|" + x.rel + "|" + x.textContent.trim()));
       ok(f.length === 2 && f[0].startsWith("instagram|https://www.instagram.com/example|_blank|noopener|") && f[0].split("|")[4].length > 1 && f[1].startsWith("whatsapp|"), label + ": a filled social setting shows a labelled link that opens outside", f.join(" ; "));
       const fc = await page.evaluate(contrastReport);
       ok(!fc.bad.length, label + ": the social links are readable", fc.bad.join(" | "));
-      await page.close(); await ctx.close();
+      await page.close(); await sctx.close(); await ctx.close();
     }
   }
 
@@ -275,7 +278,8 @@ try {
     ar: ["من يحتاج مطعوم الإنفلونزا؟", "هل مطعوم الإنفلونزا آمن للحامل؟", "متى يأخذ طفلي مطعوم الحصبة؟", "كم سعر مطعوم المكورات الرئوية؟", "ما مطعوم الحج والعمرة؟", "هل المطاعيم تسبب التوحد؟", "ما هي الحملة؟"],
     en: ["Who needs the flu vaccine?", "Is the flu vaccine safe in pregnancy?", "When does my child get the measles vaccine?", "How much is the pneumococcal vaccine?", "Which vaccine do I need for Hajj?", "Do vaccines cause autism?", "What is the campaign?"]
   };
-  const DANGER = { ar: "طفلي عنده صعوبة في التنفس بعد المطعوم", en: "My baby has difficulty breathing after the vaccine" };
+  /* both name a child, a word of Dr Salma's field: the emergency answer must still come alone */
+  const DANGER = { ar: "طفلي عنده صعوبة في التنفس بعد المطعوم", en: "My baby cannot breathe" };
   for (const lang of LANGS) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await open(ctx, "omar.html?lang=" + lang, "Dr Omar's page " + lang);
@@ -299,6 +303,9 @@ try {
     ok(m === HIS[lang].length && m >= 6, "Dr Omar's page " + lang + ": no hand-over for " + m + " of " + HIS[lang].length + " vaccine questions");
     const d = await askHim(DANGER[lang]);
     ok(/urgent/.test(d.first) && /911/.test(d.text) && !d.hand, "Dr Omar's page " + lang + ": a danger sign gets the emergency answer first, with nothing added", d.first);
+    /* a short notice (a new badge) fades in and out over the page: the measure waits until it has gone */
+    await page.waitForFunction(() => !document.querySelector(".toast.on"), null, { timeout: 10000 }).catch(() => {});
+    await page.waitForTimeout(400);
     const hc = await page.evaluate(contrastReport);
     ok(!hc.bad.length, "Dr Omar's page " + lang + ": the conversation with the hand-over lines is readable", hc.bad.slice(0, 5).join(" | "));
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "Dr Omar's page " + lang + ": no sideways scrolling with the hand-over lines");

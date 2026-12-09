@@ -53,8 +53,8 @@
           ]
         },
         {
-          "en": "Iodine is a mineral the baby needs for healthy brain development. In the United States, ACOG lists iodised table salt, dairy products, seafood, meat and eggs as food sources.",
-          "ar": "اليود معدن يحتاجه الجنين لينمو دماغه نموًّا سليمًا. في الولايات المتحدة، تذكر الكلية الأمريكية لأطباء النساء والتوليد (ACOG) من مصادره في الطعام: ملح الطعام المدعّم باليود، والحليب ومشتقاته، والمأكولات البحرية، واللحم، والبيض.",
+          "en": "Iodine is a mineral the baby needs for healthy brain development. In the United States, ACOG lists iodised table salt, dairy products, seafood, meat, some breads and eggs as food sources.",
+          "ar": "اليود معدن يحتاجه الجنين لينمو دماغه نموًّا سليمًا. في الولايات المتحدة، تذكر الكلية الأمريكية لأطباء النساء والتوليد (ACOG) من مصادره في الطعام: ملح الطعام المدعّم باليود، والحليب ومشتقاته، والمأكولات البحرية، واللحم، وبعض أنواع الخبز، والبيض.",
           "src": [
             "H-ACOG-NUTRITION-PREGNANCY"
           ]
@@ -97,10 +97,11 @@
           ]
         },
         {
-          "en": "The NHS says some women need a higher amount that a doctor prescribes, for example after a previous pregnancy affected by a neural tube defect, with diabetes, or with certain medicines.",
-          "ar": "تقول NHS إن بعض النساء يحتجن إلى كمية أعلى يصفها الطبيب، مثل من سبق أن تأثّر حملٌ لها بعيب في الأنبوب العصبي، ومن لديها سكري، ومن تأخذ أدوية معيّنة.",
+          "en": "Some women need a higher amount, which a doctor prescribes. The CDC gives the example of a woman who has had a pregnancy affected by a neural tube defect. A doctor confirms who needs it.",
+          "ar": "بعض النساء يحتجن إلى كمية أعلى يصفها الطبيب. ومن الأمثلة التي تذكرها CDC: من سبق أن تأثّر حملٌ لها بعيب في الأنبوب العصبي. والطبيب هو من يحدّد من تحتاج إليها.",
           "src": [
-            "H-NHS-PREGNANCY-VITAMINS"
+            "H-NHS-PREGNANCY-VITAMINS",
+            "H-CDC-FOLIC-ACID"
           ]
         }
       ]
@@ -127,10 +128,10 @@
           ]
         },
         {
-          "en": "Advice on vitamin D also differs. WHO does not recommend vitamin D supplements for all pregnant women, but says they may be given when deficiency is suspected. In the United Kingdom, the NHS advises a supplement in autumn and winter.",
-          "ar": "وكذلك تختلف النصائح حول فيتامين د. منظمة الصحة العالمية لا توصي به مكمّلًا لكل الحوامل، وتقول إنه قد يُعطى إذا اشتُبه بنقصه. وفي المملكة المتحدة، تنصح NHS بمكمّل منه في الخريف والشتاء.",
+          "en": "Advice on vitamin D differs too. WHO does not recommend it for all pregnant women, but says it may be given when a deficiency has been documented. In the United Kingdom, the NHS advises a supplement from October to March.",
+          "ar": "وتختلف النصائح حول فيتامين د أيضًا. منظمة الصحة العالمية لا توصي به لكل الحوامل، وتقول إنه قد يُعطى إذا ثبت نقصه. وفي المملكة المتحدة، تنصح NHS بمكمّل منه من تشرين الأول إلى آذار.",
           "src": [
-            "H-WHO-VITAMIN-D-PREGNANCY",
+            "H-WHO-ANC-RECOMMENDATIONS-2016",
             "H-NHS-PREGNANCY-VITAMINS"
           ]
         },
@@ -138,12 +139,12 @@
           "en": "WHO recommends daily calcium supplements in pregnancy only where people get little calcium from food, to lower the risk of pre-eclampsia, a condition with high blood pressure in pregnancy.",
           "ar": "لا توصي منظمة الصحة العالمية بمكمّل الكالسيوم يوميًا في الحمل إلا حيث يكون الكالسيوم في طعام الناس قليلًا، وغايتها تخفيف خطر تسمّم الحمل (Pre-eclampsia)، وهو حالة يرتفع معها ضغط الدم في الحمل.",
           "src": [
-            "H-WHO-CALCIUM-PREGNANCY"
+            "H-WHO-ANC-RECOMMENDATIONS-2016"
           ]
         },
         {
-          "en": "For iodine, WHO and UNICEF rely mainly on iodised salt. They recommend iodine supplements for pregnant women in countries where fewer than 20% of households have iodised salt.",
-          "ar": "في اليود، تعتمد منظمة الصحة العالمية واليونيسف أولًا على الملح المدعّم باليود. وتوصيان بمكمّل اليود للحوامل في البلدان التي يصل فيها هذا الملح إلى أقل من 20% من البيوت.",
+          "en": "For iodine, WHO relies first on iodised salt. It advises iodine supplements for pregnant women where this salt does not reach people, for example in emergencies, among displaced people and in remote areas.",
+          "ar": "في اليود، تعتمد منظمة الصحة العالمية أولًا على الملح المدعّم باليود. وتنصح بمكمّل اليود للحوامل حيث لا يصل هذا الملح إلى الناس، كما في حالات الطوارئ، وبين النازحين، وفي المناطق النائية.",
           "src": [
             "H-WHO-IODINE-PREGNANCY"
           ]
@@ -172,8 +173,8 @@
           ]
         },
         {
-          "en": "The same survey notes that pregnant women in Jordan receive iron and folic acid supplements free of charge during antenatal care visits.",
-          "ar": "ويذكر المسح نفسه أن الحوامل في الأردن يحصلن على مكمّلات الحديد وحمض الفوليك مجانًا في زيارات متابعة الحمل.",
+          "en": "The same survey notes that pregnant women in Jordan are given iron and folic acid supplements free of charge at antenatal care visits, and that about 6 in 10 pregnant women take them.",
+          "ar": "ويذكر المسح نفسه أن الحوامل في الأردن يحصلن على مكمّلات الحديد وحمض الفوليك مجانًا في زيارات متابعة الحمل، وأن نحو 6 من كل 10 حوامل يأخذنها.",
           "src": [
             "H-MOH-JO-JNMNS-2019"
           ]
@@ -212,7 +213,7 @@
           "en": "WHO recommends that pregnant women with a high daily caffeine intake lower it, to reduce the risk of pregnancy loss and of a low birth weight baby.",
           "ar": "توصي منظمة الصحة العالمية الحامل التي تأخذ كمية عالية من الكافيين في اليوم بأن تخفّفها، لتقليل خطر فقدان الحمل وخطر ولادة طفل ناقص الوزن.",
           "src": [
-            "H-WHO-CAFFEINE-PREGNANCY"
+            "H-WHO-ANC-RECOMMENDATIONS-2016"
           ]
         },
         {
@@ -220,15 +221,13 @@
           "ar": "بعض الجهات الوطنية تضع حدًّا يوميًا أدنى من المستوى الذي تعدّه المنظمة عاليًا، ومنها NHS في المملكة المتحدة. وفي الولايات المتحدة، تقول ACOG إن الكافيين باعتدال لا يبدو عاملًا رئيسيًا في فقدان الحمل أو الولادة المبكرة.",
           "src": [
             "H-NHS-FOODS-TO-AVOID",
-            "H-ACOG-CAFFEINE-OPINION-462",
-            "H-ACOG-COFFEE-PREGNANCY"
+            "H-ACOG-CAFFEINE-OPINION-462"
           ]
         },
         {
-          "en": "Caffeine is not only in coffee. WHO also counts tea, cola drinks, energy drinks, chocolate and caffeine tablets. By the NHS's figures, two mugs of instant coffee reach its daily limit, and a mug of tea has less.",
-          "ar": "الكافيين ليس في القهوة وحدها. المنظمة تحسب معها الشاي، ومشروبات الكولا، ومشروبات الطاقة، والشوكولاتة، وحبوب الكافيين. وبحسب أرقام NHS، يبلغ كوبان كبيران من القهوة سريعة التحضير حدّها اليومي، وفي كوب الشاي الكبير كافيين أقل.",
+          "en": "Caffeine is not only in coffee. By the NHS's figures, two mugs of instant coffee reach its daily limit, and a mug of tea has less caffeine than a mug of instant coffee.",
+          "ar": "الكافيين ليس في القهوة وحدها. بحسب أرقام NHS، يبلغ كوبان كبيران من القهوة سريعة التحضير حدّها اليومي، وفي كوب الشاي الكبير كافيين أقل مما في كوب القهوة سريعة التحضير.",
           "src": [
-            "H-WHO-CAFFEINE-PREGNANCY",
             "H-NHS-FOODS-TO-AVOID"
           ]
         },
@@ -264,25 +263,26 @@
           ]
         },
         {
-          "en": "Listeria infection in the mother is often mild, but the CDC says it can lead to miscarriage, stillbirth, early birth or a serious infection in the newborn baby.",
-          "ar": "عدوى الليستيريا تكون خفيفة عند الأم في الغالب، لكن CDC تقول إنها قد تؤدي إلى فقدان الحمل، أو وفاة الجنين قبل الولادة، أو الولادة المبكرة، أو عدوى شديدة عند المولود.",
+          "en": "Listeriosis is the illness that listeria causes. The NHS describes signs such as a high temperature, aches and pains, chills, feeling or being sick and diarrhoea, and says that in pregnancy it can cause miscarriage or stillbirth.",
+          "ar": "داء الليستيريا (Listeriosis) هو المرض الذي تسبّبه هذه البكتيريا. تذكر NHS من علاماته: ارتفاع الحرارة، وأوجاع الجسم، والقشعريرة، والغثيان أو التقيؤ، والإسهال، وتقول إنه قد يسبّب في الحمل فقدان الحمل أو وفاة الجنين قبل الولادة.",
           "src": [
-            "H-CDC-LISTERIA-SYMPTOMS"
-          ]
-        },
-        {
-          "en": "For milk and cheese, the CDC advises choosing pasteurised products. In the United Kingdom, the NHS says hard cheeses can be eaten and that soft blue-veined cheeses must be thoroughly cooked first.",
-          "ar": "في الحليب والجبن، تنصح CDC باختيار المبستر منهما. وفي المملكة المتحدة، تقول NHS إن الأجبان القاسية يمكن أكلها، وإن الأجبان الطرية ذات العروق الزرقاء لا تؤكل إلا بعد طهيها جيدًا.",
-          "src": [
-            "H-CDC-FOOD-PREGNANT-WOMEN",
+            "H-NHS-LISTERIOSIS",
             "H-NHS-FOODS-TO-AVOID"
           ]
         },
         {
-          "en": "The NHS advises avoiding raw or undercooked meat, and cooking meat until there is no trace of pink or blood. Raw meat carries a small risk of toxoplasmosis, an infection that can cause miscarriage.",
-          "ar": "تنصح NHS بتجنّب اللحم النيء أو غير المطهوّ جيدًا، وبطهي اللحم حتى لا يبقى فيه أثر للّون الوردي أو الدم. ففي اللحم النيء خطر قليل لداء المقوّسات (Toxoplasmosis)، وهو عدوى قد تسبّب فقدان الحمل.",
+          "en": "In the United Kingdom, NHS advice is to avoid unpasteurised milk and soft cheeses that are mould-ripened or blue-veined, unless the cheese is cooked until steaming hot.",
+          "ar": "في المملكة المتحدة، تنصح NHS بتجنّب الحليب غير المبستر، والأجبان الطرية المعتّقة بالعفن أو ذات العروق الزرقاء، إلا إذا طُهي الجبن حتى يتصاعد منه البخار.",
           "src": [
             "H-NHS-FOODS-TO-AVOID"
+          ]
+        },
+        {
+          "en": "The NHS advises avoiding raw or undercooked meat and cured meats in pregnancy. They can carry toxoplasmosis, an infection that can cause miscarriage.",
+          "ar": "تنصح NHS بتجنّب اللحم النيء أو غير المطهوّ جيدًا واللحوم المقدّدة في الحمل. فقد تنقل داء المقوّسات (Toxoplasmosis)، وهو عدوى قد تسبّب فقدان الحمل.",
+          "src": [
+            "H-NHS-FOODS-TO-AVOID",
+            "H-NHS-TOXOPLASMOSIS"
           ]
         },
         {
@@ -294,10 +294,10 @@
           ]
         },
         {
-          "en": "To prevent toxoplasmosis, the CDC advises washing or peeling fruit and vegetables, cleaning cutting boards and knives that touched raw meat, washing hands after contact with soil, and letting someone else change cat litter when possible.",
-          "ar": "للوقاية من داء المقوّسات، تنصح CDC بغسل الخضار والفواكه أو تقشيرها، وتنظيف ألواح التقطيع والسكاكين التي لامست لحمًا نيئًا، وغسل اليدين بعد لمس التراب، وأن يتولّى شخص آخر تغيير رمل القطط كلما أمكن.",
+          "en": "To prevent toxoplasmosis, CDC recommendations include cooking meat to a safe temperature, peeling or thoroughly washing fruit and vegetables, cleaning surfaces and utensils that touched raw meat, and pregnant women not changing cat litter when someone else can.",
+          "ar": "للوقاية من داء المقوّسات، توصي CDC بطهي اللحم حتى درجة حرارة آمنة، وتقشير الخضار والفواكه أو غسلها جيدًا، وتنظيف الأسطح والأدوات التي لامست لحمًا نيئًا، وألّا تغيّر الحامل رمل القطط إن وُجد من يقوم بذلك.",
           "src": [
-            "H-CDC-TOXOPLASMOSIS-PREVENTION"
+            "H-CDC-MMWR-TOXOPLASMOSIS-2000"
           ]
         }
       ]
@@ -332,24 +332,48 @@
           ]
         },
         {
-          "en": "The CDC advises pregnant women to call a doctor if they have a fever and feel more tired and achy than normal, and to mention any food they are worried about.",
-          "ar": "تنصح CDC الحامل بأن تتصل بطبيبها إذا أصابتها حمّى وشعرت بتعب وأوجاع في الجسم أكثر من المعتاد، وبأن تذكر له أي طعام يقلقها.",
-          "src": [
-            "H-CDC-LISTERIA-SYMPTOMS"
-          ]
-        },
-        {
-          "en": "The NHS says listeriosis in pregnancy can also cause stomach pain or the baby moving less than usual, and advises asking for urgent medical advice. Only an examination or test can tell the cause.",
-          "ar": "تقول NHS إن داء الليستيريا في الحمل قد يسبّب أيضًا ألمًا في البطن، أو أن تلاحظ الحامل أن حركة جنينها أقل من المعتاد، وتنصح بطلب مشورة طبية عاجلة. والفحص أو التحليل وحده يبيّن السبب.",
+          "en": "Fever, aches or an upset stomach have many causes. Only an examination or a test can tell the cause. A doctor is the right person to ask, and it helps to mention any food you are worried about.",
+          "ar": "للحمّى وأوجاع الجسم واضطراب المعدة أسباب كثيرة. والفحص أو التحليل وحده يبيّن السبب. اسألي الطبيب، واذكري له أي طعام يقلقكِ.",
           "src": [
             "H-NHS-LISTERIOSIS"
           ]
         },
         {
-          "en": "The NHS says the risk of toxoplasmosis is lowered by not eating raw or undercooked meat or cured meats, and not drinking unpasteurised goats' milk. A woman who is worried about an exposure can ask her doctor.",
-          "ar": "تقول NHS إن خطر داء المقوّسات يقلّ بتجنّب اللحم النيء أو غير المطهوّ جيدًا واللحوم المقدّدة، وحليب الماعز غير المبستر. ومن يقلقها أنها تعرّضت له تستطيع أن تسأل طبيبها.",
+          "en": "The NHS says toxoplasmosis usually feels like flu, and names raw or undercooked meat, cured meats and unpasteurised goats' milk as foods to avoid in pregnancy. A pregnant woman who is worried about an exposure can ask her doctor.",
+          "ar": "تقول NHS إن أعراض داء المقوّسات تشبه الإنفلونزا غالبًا، وتذكر مما يُتجنَّب في الحمل: اللحم النيء أو غير المطهوّ جيدًا، واللحوم المقدّدة، وحليب الماعز غير المبستر. والحامل التي يقلقها أنها تعرّضت له تسأل طبيبها.",
           "src": [
-            "H-NHS-TOXOPLASMOSIS"
+            "H-NHS-TOXOPLASMOSIS",
+            "H-NHS-FOODS-TO-AVOID"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "When is it urgent or an emergency?",
+        "ar": "متى تكون الحالة عاجلة أو طارئة؟"
+      },
+      "points": [
+        {
+          "en": "The NHS advises pregnant women to ask for urgent medical advice if they feel unwell after eating a food on the avoid list, have signs of food poisoning for more than 48 hours, or have signs of listeriosis or toxoplasmosis.",
+          "ar": "تنصح NHS الحامل بطلب مشورة طبية عاجلة إذا شعرت بتوعّك بعد أكل طعام من الأطعمة التي تُتجنَّب، أو استمرت عندها علامات التسمّم الغذائي أكثر من 48 ساعة، أو ظهرت عليها علامات داء الليستيريا أو داء المقوّسات.",
+          "src": [
+            "H-NHS-FOODS-TO-AVOID"
+          ]
+        },
+        {
+          "en": "The NHS says listeriosis in pregnancy can also cause stomach ache or the baby moving less than usual. These signs need urgent medical advice. Only an examination or test can tell the cause.",
+          "ar": "تقول NHS إن داء الليستيريا في الحمل قد يسبّب أيضًا ألمًا في البطن، أو أن تلاحظ الحامل أن حركة جنينها أقل من المعتاد. هذه العلامات تحتاج إلى مشورة طبية عاجلة. والفحص أو التحليل وحده يبيّن السبب.",
+          "src": [
+            "H-NHS-LISTERIOSIS"
+          ]
+        },
+        {
+          "en": "The NHS lists emergency signs such as a severe headache with a stiff neck, a fit (seizure), sudden confusion, or a rash that does not fade when a glass is rolled over it. Seek emergency care now.",
+          "ar": "تذكر NHS من العلامات الطارئة: صداعًا شديدًا مع تيبّس في الرقبة، أو نوبة تشنّج، أو تشوّشًا مفاجئًا في الوعي، أو طفحًا جلديًا لا يختفي عند الضغط عليه بكوب زجاجي. اطلبي الرعاية الطارئة فورًا.",
+          "src": [
+            "H-NHS-LISTERIOSIS"
           ]
         }
       ]
@@ -428,20 +452,11 @@
       "kind": "who-guidance"
     },
     {
-      "id": "H-WHO-CALCIUM-PREGNANCY",
-      "title": "Calcium supplementation during pregnancy to reduce the risk of pre-eclampsia",
+      "id": "H-WHO-ANC-RECOMMENDATIONS-2016",
+      "title": "WHO recommendations on antenatal care for a positive pregnancy experience",
       "publisher": "World Health Organization",
-      "url": "https://www.who.int/tools/elena/interventions/calcium-pregnancy",
-      "year": "",
-      "jurisdiction": "GLOBAL",
-      "kind": "who-guidance"
-    },
-    {
-      "id": "H-WHO-VITAMIN-D-PREGNANCY",
-      "title": "Vitamin D supplementation during pregnancy",
-      "publisher": "World Health Organization",
-      "url": "https://www.who.int/tools/elena/interventions/vitamind-supp-pregnancy",
-      "year": "",
+      "url": "https://iris.who.int/server/api/core/bitstreams/9dccde13-3593-4a22-9237-61abe5a3c6b7/content",
+      "year": "2016",
       "jurisdiction": "GLOBAL",
       "kind": "who-guidance"
     },
@@ -450,15 +465,6 @@
       "title": "Iodine supplementation in pregnant and lactating women",
       "publisher": "World Health Organization",
       "url": "https://www.who.int/tools/elena/interventions/iodine-pregnancy",
-      "year": "",
-      "jurisdiction": "GLOBAL",
-      "kind": "who-guidance"
-    },
-    {
-      "id": "H-WHO-CAFFEINE-PREGNANCY",
-      "title": "Restricting caffeine intake during pregnancy",
-      "publisher": "World Health Organization",
-      "url": "https://www.who.int/tools/elena/interventions/caffeine-pregnancy",
       "year": "",
       "jurisdiction": "GLOBAL",
       "kind": "who-guidance"
@@ -492,7 +498,7 @@
     },
     {
       "id": "H-NHS-PREGNANCY-VITAMINS",
-      "title": "Pregnancy vitamins and supplements - NHS",
+      "title": "Pregnancy vitamins and supplements",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/",
       "year": "",
@@ -501,7 +507,7 @@
     },
     {
       "id": "H-NHS-FOODS-TO-AVOID",
-      "title": "Foods to avoid in pregnancy - NHS",
+      "title": "Foods to avoid in pregnancy",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
       "year": "",
@@ -510,7 +516,7 @@
     },
     {
       "id": "H-NHS-LISTERIOSIS",
-      "title": "Listeriosis - NHS",
+      "title": "Listeriosis",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/conditions/listeriosis/",
       "year": "",
@@ -519,7 +525,7 @@
     },
     {
       "id": "H-NHS-TOXOPLASMOSIS",
-      "title": "Toxoplasmosis - NHS",
+      "title": "Toxoplasmosis",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/conditions/toxoplasmosis/",
       "year": "",
@@ -554,20 +560,11 @@
       "kind": "other-country-guidance"
     },
     {
-      "id": "H-CDC-TOXOPLASMOSIS-PREVENTION",
-      "title": "Preventing Toxoplasmosis",
-      "publisher": "Centers for Disease Control and Prevention",
-      "url": "https://www.cdc.gov/toxoplasmosis/prevention/index.html",
-      "year": "",
-      "jurisdiction": "US",
-      "kind": "other-country-guidance"
-    },
-    {
-      "id": "H-CDC-LISTERIA-SYMPTOMS",
-      "title": "Symptoms of Listeria Infection",
-      "publisher": "Centers for Disease Control and Prevention",
-      "url": "https://www.cdc.gov/listeria/signs-symptoms/index.html",
-      "year": "",
+      "id": "H-CDC-MMWR-TOXOPLASMOSIS-2000",
+      "title": "Preventing congenital toxoplasmosis",
+      "publisher": "Centers for Disease Control and Prevention (MMWR Recommendations and Reports)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15580732/",
+      "year": "2000",
       "jurisdiction": "US",
       "kind": "other-country-guidance"
     },
@@ -576,15 +573,6 @@
       "title": "Nutrition During Pregnancy",
       "publisher": "American College of Obstetricians and Gynecologists",
       "url": "https://www.acog.org/en/Womens%20Health/FAQs/Nutrition%20During%20Pregnancy",
-      "year": "",
-      "jurisdiction": "US",
-      "kind": "professional-body"
-    },
-    {
-      "id": "H-ACOG-COFFEE-PREGNANCY",
-      "title": "How much coffee can I drink while I'm pregnant?",
-      "publisher": "American College of Obstetricians and Gynecologists",
-      "url": "https://www.acog.org/womens-health/experts-and-stories/ask-acog/how-much-coffee-can-i-drink-while-pregnant",
       "year": "",
       "jurisdiction": "US",
       "kind": "professional-body"
@@ -604,14 +592,124 @@
     "gathered": "2026-12-09",
     "checks": [
       {
-        "point": "Whole topic: how far the check went",
-        "verdict": "adjusted",
-        "note": "LIMIT. The checker's own web searches could not be run: the session's web search budget was already used up, and page fetching is blocked for www.who.int, www.nhs.uk, www.cdc.gov, www.acog.org and moh.gov.jo (hosts outside the allowed network). No source page was opened and no link could be re-confirmed in search results. Checked in this session through PubMed and PubMed Central only: ACOG on caffeine against Committee Opinion No. 462 (doi 10.1097/AOG.0b013e3181eeb2a1); the fact that WHO's caffeine level is higher than the national limits against Sengpiel et al. 2013 (doi 10.1186/1741-7015-11-42); the WHO iron and folic acid recommendation, its listed outcomes and folic acid from before conception against the CDC and WHO authored Cochrane protocol CD014217 (doi 10.1002/14651858.CD014217); the WHO calcium recommendation against Pokhrel et al. 2022 (doi 10.1080/16549716.2022.2128283); the CDC folic acid advice and the timing of neural tube defects against CDC, MMWR 2015;64(1):1-5 (PMID 25590678); the CDC toxoplasmosis prevention list against CDC, MMWR Recomm Rep 2000;49(RR-2):59-68 (PMID 15580732); the higher listeria risk in pregnancy against CDC Vital Signs, MMWR 2013;62(22):448-52 (PMID 23739339); Jordan's flour fortification and the link of the 2019 survey report against Barham et al. 2024 (doi 10.3389/fnut.2024.1423904). NOT re-read on a live page, resting on the researcher's search extracts: all four NHS pages, the six WHO e-Library pages (wording on vitamin D, iodine and the food list in particular), the five CDC web pages, both ACOG web pages, the National Nutrition Strategy and the 19.1% and 37.3% anaemia figures of the 2019 survey. These need a read of the live pages before release."
+        "point": "Second check: method and limit",
+        "verdict": "confirmed",
+        "note": "Second independent check on 2026-12-09 with 8 web searches (the whole allowance) and PubMed. Page fetching is blocked, so pages were seen as search results (address, title and extract), not opened. 14 of 17 sources confirmed; 3 are listed below as unconfirmed."
       },
       {
-        "point": "The NHS says signs such as a fit (seizure) or sudden confusion ... Seek emergency care now",
+        "point": "H-NHS-PREGNANCY-VITAMINS",
+        "verdict": "confirmed",
+        "note": "Address and title seen (search result, 2026-12-09). Extract supports: folic acid from before pregnancy until 12 weeks; a higher amount prescribed by a doctor for some women; vitamin D from October to March; vitamin A supplements and cod liver oil avoided because too much vitamin A can harm the baby's development. Title aligned with the same id in the other topic files (without the ' - NHS' suffix)."
+      },
+      {
+        "point": "the NHS says a doctor or midwife will recommend iron supplements if a woman's iron level is low",
+        "verdict": "unconfirmed",
+        "note": "The search extract of the NHS vitamins page did not show an iron section; an NHS trust page says women are offered blood tests to see whether they need iron supplements. The sentence is kept as the researcher reported it and needs a read of the live NHS page."
+      },
+      {
+        "point": "The NHS says some women need a higher amount ... diabetes, or with certain medicines",
+        "verdict": "adjusted",
+        "note": "Only the fact of a higher prescribed amount was seen for the NHS (search result, 2026-12-09). The examples of diabetes and certain medicines were not seen and were removed. The example of a previous pregnancy affected by a neural tube defect is given from the CDC About Folic Acid page, which was seen."
+      },
+      {
+        "point": "H-NHS-FOODS-TO-AVOID",
+        "verdict": "confirmed",
+        "note": "Address and title seen (search result, 2026-12-09). Seen on the page extract: listeriosis can cause miscarriage or stillbirth; raw or undercooked meat, cured meats and unpasteurised goats' milk; when to get urgent help. The caffeine limit, the figures for a mug of instant coffee and of tea, liver, all pate, shark, swordfish and marlin, soft mould-ripened and blue-veined cheeses and the British egg scheme exception were seen in NHS trust leaflets that repeat the national advice, not on the national page itself."
+      },
+      {
+        "point": "the NHS says hard cheeses can be eaten ... cooking meat until there is no trace of pink or blood ... a small risk",
+        "verdict": "adjusted",
+        "note": "These three details were not seen in any result and were taken out. The cheese point now gives what was seen: avoid unpasteurised milk and soft mould-ripened or blue-veined cheeses unless cooked until steaming hot. The sentence that the CDC advises choosing pasteurised products was dropped; the CDC page names unpasteurised milk and cheese as riskier foods, which the first point of the section already says."
+      },
+      {
+        "point": "WHO also counts tea, cola drinks, energy drinks, chocolate and caffeine tablets",
         "verdict": "removed",
-        "note": "Rule 5 asks for emergency signs exactly as the authority lists them. The researcher saw only part of the NHS listeriosis list and the page could not be opened, so the partial list was removed rather than shown incomplete. Restore it as an \"urgent\" section from https://www.nhs.uk/conditions/listeriosis/ once the page can be read. The topic now links to preg-warning-signs."
+        "note": "The WHO list of caffeine sources was not seen in this session. The point now rests on the NHS figures only."
+      },
+      {
+        "point": "H-NHS-LISTERIOSIS and the new urgent section",
+        "verdict": "added",
+        "note": "Address and title seen (search result, 2026-12-09). The extract gives the signs (high temperature, aches and pains, chills, feeling or being sick, diarrhoea; in pregnancy stomach ache or the baby moving less) and emergency signs 'such as' a severe headache with a stiff neck, a fit, sudden confusion, or a rash that does not fade when a glass is rolled over it. An urgent section was added with these. The extract may not hold the complete NHS emergency list: compare with the live page before release."
+      },
+      {
+        "point": "H-NHS-TOXOPLASMOSIS",
+        "verdict": "confirmed",
+        "note": "Address and title seen (search result, 2026-12-09): usually flu-like symptoms; in pregnancy it can cause miscarriage."
+      },
+      {
+        "point": "H-WHO-IRON-FOLIC-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Address and title seen (search result, 2026-12-09). WHO text seen: daily iron and folic acid recommended for pregnant women to prevent maternal anaemia, puerperal sepsis, low birth weight and preterm birth; folic acid as early as possible, ideally before conception."
+      },
+      {
+        "point": "H-WHO-ANC-RECOMMENDATIONS-2016 replaces the WHO pages on caffeine, calcium and vitamin D",
+        "verdict": "adjusted",
+        "note": "The three e-Library addresses did not appear in any result. The WHO antenatal care recommendations did (address and title, search result, 2026-12-09), with the same recommendations: lower a high daily caffeine intake to reduce the risk of pregnancy loss and low birth weight; daily calcium in populations with low dietary calcium intake to reduce pre-eclampsia; vitamin D not recommended to improve outcomes. The points were moved to this source, which is the entry already used in preg-antenatal-visits."
+      },
+      {
+        "point": "WHO ... says they may be given when deficiency is suspected",
+        "verdict": "adjusted",
+        "note": "The WHO text seen says vitamin D may be given to pregnant women with documented deficiency. 'suspected' changed to 'documented'. The NHS part now gives the months seen in the extract, October to March."
+      },
+      {
+        "point": "They recommend iodine supplements ... where fewer than 20% of households have iodised salt",
+        "verdict": "adjusted",
+        "note": "The 20% threshold and the joint authorship with UNICEF were not seen in any result and were removed. The WHO text seen (search result, 2026-12-09) advises iodine supplements for pregnant and lactating women where iodised salt is not accessible, such as emergencies, displaced people and remote areas. The address of H-WHO-IODINE-PREGNANCY itself was not seen."
+      },
+      {
+        "point": "H-WHO-IODINE-PREGNANCY",
+        "verdict": "unconfirmed",
+        "note": "Address and title not seen in a result. Kept because no other source in the file carries the iodine point."
+      },
+      {
+        "point": "H-WHO-NUTRITION-COUNSELLING",
+        "verdict": "unconfirmed",
+        "note": "Address and title not seen in a result, and the search found no text of the counselling recommendation or of the food list. The three points that rest on it are kept as the researcher reported them and need a read of the live page, or of recommendation A.1.1 in the WHO antenatal care recommendations."
+      },
+      {
+        "point": "H-MOH-JO-JNMNS-2019 and H-MOH-JO-NUTRITION-STRATEGY",
+        "verdict": "confirmed",
+        "note": "Both addresses and titles seen (search result, 2026-12-09). Seen: anaemia in 19.1% of pregnant women in the settled population and 37.3% in the Syrian refugee camps (2019); supplements free of charge at antenatal visits and taken by about 6 in 10 pregnant women (added); the strategy's eligibility sentence for women diagnosed with anaemia and enrolled with maternal and child health services. The strategy's sentence on evaluating and renewing flour fortification was not seen and stays as the researcher reported it."
+      },
+      {
+        "point": "H-CDC-FOLIC-ACID and H-CDC-FOOD-PREGNANT-WOMEN",
+        "verdict": "confirmed",
+        "note": "Addresses and titles seen (search result, 2026-12-09). Seen: all women capable of becoming pregnant, including those not planning a pregnancy; a higher amount after a pregnancy affected by a neural tube defect; pregnant women more likely to get sick from germs such as listeria; undercooked meat and eggs, unpasteurised milk and cheese and unwashed produce as riskier foods."
+      },
+      {
+        "point": "H-CDC-PREGNANCY-WEIGHT",
+        "verdict": "unconfirmed",
+        "note": "The address was not seen. The CDC maternal and infant health overview lists a page with this title, and a CDC presentation seen in results gives weight gain guidance by body mass index before pregnancy, which supports the point."
+      },
+      {
+        "point": "H-CDC-LISTERIA-SYMPTOMS",
+        "verdict": "removed",
+        "note": "Address not seen. Its two points were rewritten from the NHS listeriosis and foods to avoid pages, which were seen, and the source was dropped. The CDC sentence about calling a doctor for fever with tiredness and aches was replaced by a general sentence that only an examination or test can tell the cause."
+      },
+      {
+        "point": "H-CDC-MMWR-TOXOPLASMOSIS-2000 replaces H-CDC-TOXOPLASMOSIS-PREVENTION",
+        "verdict": "adjusted",
+        "note": "The CDC web page address was not seen. The CDC recommendations in MMWR Recomm Rep 2000;49(RR-2):59-68 (PMID 15580732, PubMed record, 2026-12-09) give the list: cook meat to a safe temperature, peel or thoroughly wash fruit and vegetables, clean surfaces and utensils after raw meat, pregnant women avoid changing cat litter. 'Washing hands after contact with soil' is not in that record and was removed."
+      },
+      {
+        "point": "H-ACOG-NUTRITION-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Address and title seen (search result, 2026-12-09); the unusual address form is the one the search returns. The iodine sources listed are iodised table salt, dairy products, seafood, meat, some breads and eggs; 'some breads' was added."
+      },
+      {
+        "point": "H-ACOG-CAFFEINE-OPINION-462 and H-ACOG-COFFEE-PREGNANCY",
+        "verdict": "adjusted",
+        "note": "Committee Opinion No. 462 confirmed (PMID 20664420, doi 10.1097/AOG.0b013e3181eeb2a1, PubMed record, 2026-12-09): moderate caffeine does not appear to be a major contributing factor in miscarriage or preterm birth. The Ask ACOG coffee page was not seen in a result; the point is fully carried by the opinion, so that page was dropped."
+      },
+      {
+        "point": "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024",
+        "verdict": "confirmed",
+        "note": "Record seen (PMID 39114127, doi 10.3389/fnut.2024.1423904, PubMed record, 2026-12-09): title, journal, year and the authors from the Ministry of Health of Jordan, WFP, UNICEF and WHO. The flour fortification sentence is in the full text read by the first checker, not in the abstract."
+      },
+      {
+        "point": "Caffeine amounts",
+        "verdict": "unconfirmed",
+        "note": "The amounts stay out of the text because the validator rejects them. WHO's level (seen) is higher than the NHS limit (seen in NHS trust leaflets). The 'two mugs of instant coffee' sentence is arithmetic on the figures in those leaflets."
       },
       {
         "point": "WHO recommends that pregnant women with a high caffeine intake, more than 300 mg a day, lower it",
@@ -664,39 +762,14 @@
         "note": "Moved from the section on foods to limit into the first section, where food sources belong. Content unchanged (ACOG Nutrition During Pregnancy FAQ, not re-read)."
       },
       {
-        "point": "the NHS says hard cheeses are safe",
-        "verdict": "adjusted",
-        "note": "'are safe' changed to 'can be eaten', closer to the NHS list of what can be eaten."
-      },
-      {
         "point": "The NHS also lists all types of pate",
         "verdict": "adjusted",
         "note": "A few words added to explain the term for readers in Jordan."
       },
       {
-        "point": "the CDC advises rinsing fruit and vegetables, washing cutting boards and knives after each food",
-        "verdict": "adjusted",
-        "note": "Aligned with the CDC recommendations in MMWR 2000: peel or wash fruit and vegetables, clean surfaces and utensils after contact with raw meat, avoid changing cat litter."
-      },
-      {
-        "point": "The NHS says toxoplasmosis in pregnancy is prevented by avoiding ...",
-        "verdict": "adjusted",
-        "note": "'is prevented' changed to 'the risk is lowered'; the NHS gives ways to reduce the risk, not a guarantee."
-      },
-      {
-        "point": "The CDC advises a pregnant woman to call her doctor if she has a fever ...",
-        "verdict": "adjusted",
-        "note": "Kept in general terms and shortened. The sentence that only an examination or test can tell the cause sits with the next point on listeriosis signs."
-      },
-      {
         "point": "Section title: What do authorities say about iron, vitamin D, calcium and iodine?",
         "verdict": "adjusted",
         "note": "Shortened; the validator allows 10 words in a heading."
-      },
-      {
-        "point": "Sources: Barham et al. 2024 and ACOG Committee Opinion No. 462",
-        "verdict": "added",
-        "note": "Two sources added because their text was read in this session through PubMed. The 19 links gathered by the researcher are kept unchanged; none could be re-confirmed here. The ACOG Nutrition During Pregnancy link has an unusual form and should be opened once to see that it resolves."
       }
     ]
   }

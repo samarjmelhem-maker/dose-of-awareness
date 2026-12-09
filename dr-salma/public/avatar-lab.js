@@ -7,23 +7,34 @@
 //   &policy=3d-2d|3d-3d|2d-2d (first-then: she runs her own balance of 3D and 2D)  &back=ms  &moments=0
 //   &adaptive=1 (lower the 3D quality by the measured drawing speed)  &slow=ms (pretend each picture takes this long)
 //   &point=down  &bare=1 (no figure is made; the checks make their own with __lab.create)
+//   &character=salma|omar (who is on the bench; default salma)
 
 import { createAvatar } from "./assets/js/avatar/index.js";
 import { VISEMES } from "./assets/js/avatar/lipsync.js";
+import { getCharacter, CHARACTERS } from "./assets/js/avatar/characters/index.js";
 
 const STATES = ["idle", "listening", "thinking", "speaking", "concerned"];
 const GESTURES = ["wave", "nod", "shake", "explain", "point", "heart", "count", "stop", "tilt", "celebrate"];
-const HABITS = ["steth", "badge", "shift", "tuck", "smile"];
 const REACTIONS = ["wave", "nod", "tilt", "blink", "heart"];
 const MOMENTS = ["celebrate", "farewell", "welcome"];
-const LABELS = { ar: "د. سلمى. زرّ للتفاعل معها", en: "Dr Salma. Press to interact with her" };
-const EXPRESSIONS = ["neutral", "smile", "warm", "serious", "surprised"];
-const LINES = {
-  ar: "أهلًا وسهلًا بكِ. كيف يمكن المساعدة اليوم؟",
-  en: "Hello and welcome. How can Dr Salma help today?",
+const LABELS = {
+  salma: { ar: "د. سلمى. زرّ للتفاعل معها", en: "Dr Salma. Press to interact with her" },
+  omar: { ar: "د. عمر. زرّ للتفاعل معه", en: "Dr Omar. Press to interact with him" },
 };
-
+const EXPRESSIONS = ["neutral", "smile", "warm", "serious", "surprised"];
 const params = new URLSearchParams(location.search);
+// who is on the bench
+const who = getCharacter(params.get("character"));
+const HABITS = who.habits;
+const LINES = {
+  ar: who.id === "omar" ? "أهلًا وسهلًا. كيف يمكن المساعدة اليوم؟" : "أهلًا وسهلًا بكِ. كيف يمكن المساعدة اليوم؟",
+  en: `Hello and welcome. How can ${who.name.en} help today?`,
+};
+document.title = who.name.en + " · character bench";
+const title = document.querySelector(".lab-title");
+if (title) title.textContent = document.title;
+document.documentElement.setAttribute("data-character", who.id);
+
 const stages = document.getElementById("stages");
 const note = document.getElementById("note");
 const pair = params.get("pair") === "1";
@@ -206,6 +217,9 @@ async function create(options = {}) {
   const el = document.createElement("div");
   el.className = "lab-stage";
   stages.appendChild(el);
+  // the stage takes the colours of the character on it (a check may put another one there)
+  const onStage = getCharacter(options.character || who);
+  if (onStage.id !== "salma") el.style.background = `linear-gradient(180deg, ${onStage.look.stageTop} 0%, ${onStage.look.stageTop} 55%, ${onStage.look.stageBottom} 100%)`;
   const lang = params.get("lang") === "en" ? "en" : "ar";
   const slow = +params.get("slow") || 0;
   const given = {
@@ -214,7 +228,8 @@ async function create(options = {}) {
     quality: params.get("quality") || "auto",
     // on the bench the quality stays as asked, unless the adaptive behaviour itself is tried
     adaptive: params.get("adaptive") === "1",
-    label: LABELS[lang],
+    character: onStage.id,
+    label: LABELS[onStage.id][lang],
     pointTo: params.get("point") === "down" ? "down" : "up",
   };
   if (slow > 0) given.frameProbe = () => slow;
@@ -247,6 +262,13 @@ async function start() {
     } else if (params.get("policy")) await create({});
     else await makeStage(params.get("mode") || "auto");
     const main = lab.avatars[0];
+
+    // the switch between the characters reloads the bench with the other one
+    buttons("row-character", Object.keys(CHARACTERS), (n) => {
+      const next = new URLSearchParams(location.search);
+      next.set("character", n);
+      location.search = "?" + next.toString();
+    }, { toggle: true, first: Object.keys(CHARACTERS).indexOf(who.id) });
 
     const modes = buttons("row-mode", ["3d", "2d"], (n) => {
       say("Switching to " + n + "…");

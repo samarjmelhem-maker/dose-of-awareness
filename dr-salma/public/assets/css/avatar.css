@@ -1,4 +1,4 @@
-/* Dr Salma: the look and the movements of her 2D drawn form.
+/* The character (Dr Salma, Dr Omar): the look and the movements of the 2D drawn form.
    The drawing is turned over left to right inside the picture (see figure.js), so a
    positive x or a clockwise turn in these rules shows the other way round on screen.
    The drawing itself is built by assets/js/avatar/flat/; this sheet shows the
@@ -101,6 +101,11 @@
 .s-fig[data-g="tuck"] .s-lock-r { animation: s-tuck 2.4s ease-in-out 1; }
 @keyframes s-tuck { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(-3deg) translateX(1.5px); } 65% { transform: rotate(-1.6deg); } }
 .s-fig[data-g="smile"] .s-hg { animation: s-greet 2.5s ease-in-out 1; }
+/* his habit: a look down and a hand to the knot of his tie */
+.s-tie { transform-box: view-box; transform-origin: 200px 306px; }
+.s-fig[data-g="tie"] .s-hg { animation: s-peek 2.6s ease-in-out 1; }
+.s-fig[data-g="tie"] .s-tie { animation: s-tie 2.6s ease-in-out 1; }
+@keyframes s-tie { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 34% { transform: translate(-1.2px, 0.6px) rotate(-2deg); } 52% { transform: translate(1px, -0.6px) rotate(1.6deg); } 72% { transform: translate(0, -0.8px) rotate(0deg); } }
 .s-fig[data-g="smile"] .s-squint, .s-fig[data-g="tuck"] .s-squint { opacity: 1; }
 .s-fig[data-g="smile"] .s-blush { opacity: 1; }
 
@@ -132,6 +137,9 @@
 @keyframes s-heart { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(1.5px, -2.5px); } }
 .s-fig[data-g="stop"] .s-hand-s { transform: translateY(0); animation: s-stop 0.6s ease-out 0.45s 1; }
 @keyframes s-stop { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-4px) scale(1.05); } }
+.s-hand-t { transform-origin: 203px 407px; }
+.s-fig[data-g="tie"] .s-hand-t { transform: translateY(0); animation: s-tiehand 1.05s ease-in-out 0.55s 2; }
+@keyframes s-tiehand { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-1.5px, -2px) rotate(-2deg); } }
 .s-fig[data-g="celebrate"] .s-hand-e, .s-fig[data-g="celebrate"] .s-hand-w { transform: translateY(-14px); animation: s-cheer 0.6s ease-in-out 0.45s 3; }
 @keyframes s-cheer { 0%, 100% { transform: translateY(-14px) rotate(0deg); } 50% { transform: translateY(-26px) rotate(4deg); } }
 
@@ -152,7 +160,7 @@
 /* With reduced motion she only blinks, moves her mouth and breathes slowly. */
 .s-fig.s-reduced .s-hs, .s-fig.s-reduced .s-hg, .s-fig.s-reduced .s-lock, .s-fig.s-reduced .s-body, .s-fig.s-reduced .s-hand, .s-fig.s-reduced .s-fc { animation: none !important; }
 .s-fig.s-reduced .s-hp, .s-fig.s-reduced .s-hb, .s-fig.s-reduced .s-all { transform: none !important; transition: none; }
-.s-fig.s-reduced .s-steth { animation: none !important; }
+.s-fig.s-reduced .s-steth, .s-fig.s-reduced .s-tie { animation: none !important; }
 .s-fig.s-reduced .s-hand { transition: none; }
 .s-fig.s-reduced .s-iris, .s-fig.s-reduced .s-brows, .s-fig.s-reduced .s-brow, .s-fig.s-reduced .s-squint, .s-fig.s-reduced .s-blush { transition: none; }
 .s-fig.s-reduced .s-breath { animation-duration: 8s; }
@@ -160,7 +168,7 @@
 @media (prefers-reduced-motion: reduce) {
   .s-fig .s-hs, .s-fig .s-hg, .s-fig .s-lock, .s-fig .s-body, .s-fig .s-hand, .s-fig .s-fc { animation: none !important; }
   .s-fig .s-hp, .s-fig .s-hb, .s-fig .s-all { transform: none !important; transition: none; }
-  .s-fig .s-steth { animation: none !important; }
+  .s-fig .s-steth, .s-fig .s-tie { animation: none !important; }
   .s-fig .s-breath { animation-duration: 8s; }
   .s-fig[data-enter] .s-all { animation: s-fade 0.45s ease-out both; }
 }

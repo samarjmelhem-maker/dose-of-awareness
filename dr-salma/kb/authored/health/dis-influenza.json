@@ -28,15 +28,16 @@
           "en": "A cold and flu are caused by different viruses, but they can feel alike. The United States CDC describes a cold as starting gradually, with fever rare and sneezing common.",
           "ar": "الرشح والإنفلونزا تسبّبهما فيروسات مختلفة، لكن أعراضهما قد تتشابه. تصف مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) الرشح بأنه يبدأ تدريجيًّا، وتندر معه الحرارة ويكثر العطاس.",
           "src": [
-            "H-CDC-COLD-OR-FLU"
+            "H-CDC-COLD-OR-FLU",
+            "H-CDC-FLU-SIGNS"
           ]
         },
         {
-          "en": "The CDC describes flu as coming on suddenly, with fever common and aches often severe. In the United Kingdom, the NHS notes that flu tends to be more severe than a cold.",
-          "ar": "أما الإنفلونزا فتصفها مراكز CDC بأنها تبدأ فجأة، وتشيع معها الحرارة، وتكون آلام الجسم فيها شديدة في الغالب. وفي المملكة المتحدة، تذكر هيئة الخدمات الصحية البريطانية (NHS) أن الإنفلونزا تكون عادةً أشدّ من الرشح.",
+          "en": "By contrast, the CDC describes flu as starting suddenly and usually bringing a fever.",
+          "ar": "أما الإنفلونزا فتصفها مراكز CDC بأنها تبدأ فجأة، وترافقها الحرارة في العادة.",
           "src": [
             "H-CDC-COLD-OR-FLU",
-            "H-NHS-FLU"
+            "H-CDC-FLU-SIGNS"
           ]
         },
         {
@@ -146,8 +147,8 @@
           ]
         },
         {
-          "en": "The United States CDC says a person can pass flu on from one day before symptoms start. People are most contagious, meaning most likely to pass it on, in the first three days of illness.",
-          "ar": "تقول مراكز CDC إن المصاب قد ينقل العدوى من اليوم الذي يسبق ظهور الأعراض. ويكون في أشدّ حالات العدوى، أي أقدر على نقلها إلى غيره، في الأيام الثلاثة الأولى من المرض.",
+          "en": "The United States CDC says the virus can be found in most infected people from one day before symptoms start until five to seven days after they fall sick. People are most contagious in the first three days of illness.",
+          "ar": "تقول مراكز CDC إن الفيروس يوجد عند معظم المصابين من اليوم الذي يسبق ظهور الأعراض، وحتى خمسة إلى سبعة أيام بعد بدء المرض. ويكون المصاب أقدر على نقل العدوى إلى غيره في الأيام الثلاثة الأولى من مرضه.",
           "src": [
             "H-CDC-HOW-FLU-SPREADS"
           ]
@@ -161,17 +162,18 @@
           ]
         },
         {
-          "en": "WHO also advises washing and drying hands regularly, covering the mouth and nose when coughing or sneezing, not touching the eyes, nose or mouth, opening windows, and avoiding crowded, closed spaces.",
-          "ar": "وتنصح المنظمة أيضًا بغسل اليدين وتجفيفهما بانتظام، وتغطية الفم والأنف عند السعال أو العطاس، وعدم لمس العينين والأنف والفم، وفتح النوافذ، والابتعاد عن الأماكن المغلقة المزدحمة.",
+          "en": "WHO also advises washing and drying hands regularly, covering the mouth and nose when coughing or sneezing, and not touching the eyes, nose or mouth.",
+          "ar": "وتنصح المنظمة أيضًا بغسل اليدين وتجفيفهما بانتظام، وتغطية الفم والأنف عند السعال أو العطاس، وعدم لمس العينين والأنف والفم.",
           "src": [
+            "H-WHO-INFLUENZA-SEASONAL",
             "H-WHO-AVOID-FLU"
           ]
         },
         {
-          "en": "WHO says people who feel sick should stay home as far as possible. The United States CDC advises staying home until symptoms are improving and there has been no fever for at least 24 hours without fever medicine.",
-          "ar": "تقول منظمة الصحة العالمية إن من يشعر بالمرض يبقى في البيت قدر الإمكان. وفي الولايات المتحدة، تنصح مراكز CDC بالبقاء في البيت إلى أن تتحسّن الأعراض وتمرّ 24 ساعة على الأقل بلا حرارة ودون دواء خافض لها.",
+          "en": "WHO advises people who feel unwell to stay home. The United States CDC advises staying home until symptoms are improving and there has been no fever for at least 24 hours without fever medicine.",
+          "ar": "تنصح منظمة الصحة العالمية من يشعر بالمرض بالبقاء في البيت. وفي الولايات المتحدة، تنصح مراكز CDC بالبقاء في البيت إلى أن تتحسّن الأعراض وتمرّ 24 ساعة على الأقل بلا حرارة ودون دواء خافض لها.",
           "src": [
-            "H-WHO-AVOID-FLU",
+            "H-WHO-INFLUENZA-SEASONAL",
             "H-CDC-HEALTHY-HABITS"
           ]
         }
@@ -192,31 +194,30 @@
           ]
         },
         {
-          "en": "A pharmacist can advise which fever or pain medicine suits an adult or a child, and the amount. In the United Kingdom, the NHS says not to give aspirin to children under 16.",
-          "ar": "الصيدلاني يرشدك إلى دواء الحرارة أو الألم المناسب للبالغ أو للطفل، وإلى الكمية المناسبة منه. وفي المملكة المتحدة، تقول هيئة NHS إن الأسبرين (Aspirin) لا يُعطى للأطفال دون 16 سنة.",
+          "en": "A pharmacist can advise which fever or pain medicine suits an adult or a child, and the amount. In the United Kingdom, the NHS says a pharmacist can give treatment advice for flu.",
+          "ar": "الصيدلاني يرشدك إلى دواء الحرارة أو الألم المناسب للبالغ أو للطفل، وإلى الكمية المناسبة منه. وفي المملكة المتحدة، تقول هيئة الخدمات الصحية البريطانية (NHS) إن الصيدلاني يقدّم المشورة في علاج الإنفلونزا.",
           "src": [
             "H-NHS-FLU"
           ]
         },
         {
-          "en": "Antibiotics do not work against flu, because flu is caused by a virus and antibiotics act on bacteria.",
-          "ar": "المضادات الحيوية (Antibiotics) لا تنفع في علاج الإنفلونزا، لأن سببها فيروس، والمضادات الحيوية تعمل ضد البكتيريا.",
+          "en": "Antibiotics are not a treatment for flu. In the United Kingdom, the NHS says doctors do not recommend them for flu, because they will not relieve the symptoms or speed up recovery.",
+          "ar": "المضادات الحيوية (Antibiotics) ليست علاجًا للإنفلونزا. تقول هيئة NHS إن الأطباء لا ينصحون بها للإنفلونزا، لأنها لا تخفّف الأعراض ولا تعجّل الشفاء.",
           "src": [
-            "H-CDC-FLU-ANTIVIRALS",
             "H-NHS-FLU"
           ]
         },
         {
-          "en": "Antivirals are prescription medicines that act against the flu virus. WHO says people at high risk or with severe symptoms should be treated with them as soon as possible. A doctor decides who needs one.",
-          "ar": "مضادات الفيروسات (Antivirals) أدوية تُصرف بوصفة طبية وتعمل ضد فيروس الإنفلونزا. تقول منظمة الصحة العالمية إن الأكثر عرضة للخطر وأصحاب الأعراض الشديدة يُعالَجون بها في أسرع وقت ممكن. والطبيب هو من يقرّر من يحتاجها.",
+          "en": "Antivirals are prescription medicines that act against the flu virus. They are not antibiotics. WHO says people at high risk or with severe symptoms should be treated with them as soon as possible. A doctor decides who needs one.",
+          "ar": "مضادات الفيروسات (Antivirals) أدوية تُصرف بوصفة طبية وتعمل ضد فيروس الإنفلونزا، وهي غير المضادات الحيوية. تقول منظمة الصحة العالمية إن الأكثر عرضة للخطر وأصحاب الأعراض الشديدة يُعالَجون بها في أسرع وقت ممكن. والطبيب هو من يقرّر من يحتاجها.",
           "src": [
             "H-WHO-INFLUENZA-SEASONAL",
             "H-CDC-FLU-ANTIVIRALS"
           ]
         },
         {
-          "en": "The United States CDC says antivirals work best when started within two days after symptoms begin. Starting later can still help someone at higher risk or very sick.",
-          "ar": "تقول مراكز CDC إن مضادات الفيروسات تعطي أفضل نتيجة إذا بدأ العلاج بها خلال يومين من ظهور الأعراض. والبدء بعد ذلك قد يفيد أيضًا من هو أكثر عرضة للخطر أو من اشتدّ مرضه.",
+          "en": "The United States CDC says antivirals work best when started within 1 to 2 days after symptoms begin. Starting later can still help, especially for someone at higher risk or very sick.",
+          "ar": "تقول مراكز CDC إن مضادات الفيروسات تعطي أفضل نتيجة إذا بدأ العلاج بها خلال يوم إلى يومين من ظهور الأعراض. والبدء بعد ذلك قد يفيد أيضًا، وخصوصًا من هو أكثر عرضة للخطر أو من اشتدّ مرضه.",
           "src": [
             "H-CDC-FLU-ANTIVIRALS"
           ]
@@ -252,8 +253,15 @@
           ]
         },
         {
-          "en": "In the United Kingdom, the NHS advises urgent medical advice when a person with flu symptoms is 65 or over, pregnant, has a long-term condition or a weakened immune system, or is not better after 7 days.",
-          "ar": "في المملكة المتحدة، تنصح هيئة NHS بطلب مشورة طبية عاجلة إذا ظهرت أعراض الإنفلونزا على من بلغ 65 سنة أو أكثر، أو على حامل، أو على صاحب مرض مزمن أو مناعة ضعيفة، أو إذا لم تتحسّن الأعراض بعد 7 أيام.",
+          "en": "In the United Kingdom, the NHS advises urgent medical advice when a person with flu symptoms is 65 or over, pregnant, or has a long-term medical condition or a weakened immune system.",
+          "ar": "في المملكة المتحدة، تنصح هيئة NHS بطلب مشورة طبية عاجلة إذا ظهرت أعراض الإنفلونزا على من بلغ 65 سنة أو أكثر، أو على حامل، أو على صاحب مرض مزمن أو مناعة ضعيفة.",
+          "src": [
+            "H-NHS-FLU"
+          ]
+        },
+        {
+          "en": "The NHS list also includes being worried about a baby's or child's symptoms, feeling very unwell or short of breath, and symptoms that have not improved after 7 days.",
+          "ar": "وتضمّ قائمة NHS أيضًا القلق من أعراض رضيع أو طفل، والشعور بتوعّك شديد أو بضيق في النفَس، وعدم تحسّن الأعراض بعد 7 أيام.",
           "src": [
             "H-NHS-FLU"
           ]
@@ -266,8 +274,8 @@
           ]
         },
         {
-          "en": "ACOG also says antiviral treatment for a pregnant woman with suspected flu should not be delayed while waiting for test results. Her own doctor confirms what is right for her.",
-          "ar": "وتقول ACOG أيضًا إن علاج الحامل بمضادات الفيروسات عند الاشتباه بالإنفلونزا لا يُؤخَّر انتظارًا لنتيجة الفحص. وطبيبها هو من يؤكد ما يناسب حالتها.",
+          "en": "ACOG also says antiviral treatment for a pregnant woman with suspected flu should start as soon as possible and should not wait for test results. Her own doctor confirms what is right for her.",
+          "ar": "وتقول ACOG أيضًا إن علاج الحامل بمضادات الفيروسات عند الاشتباه بالإنفلونزا يبدأ في أسرع وقت ممكن، ولا يُؤخَّر انتظارًا لنتيجة الفحص. وطبيبها هو من يؤكد ما يناسب حالتها.",
           "src": [
             "H-ACOG-INFLUENZA-COMMITTEE-STATEMENT",
             "H-ACOG-INFLUENZA-PREGNANCY"
@@ -283,8 +291,8 @@
       },
       "points": [
         {
-          "en": "The United States CDC lists emergency warning signs for a child with flu. They include fast breathing or trouble breathing, bluish lips or face, ribs pulling in with each breath, and chest pain. Seek emergency care now.",
-          "ar": "تذكر مراكز CDC في الولايات المتحدة علامات خطر طارئة عند الطفل المصاب بالإنفلونزا. منها التنفّس السريع أو صعوبة التنفّس، وازرقاق الشفتين أو الوجه، وانسحاب الأضلاع إلى الداخل مع كل نفَس، وألم الصدر. اطلبي الرعاية الطارئة الآن.",
+          "en": "For a child with flu, the US CDC emergency signs include fast breathing or trouble breathing, bluish lips or face, ribs pulling in with each breath, chest pain, and severe muscle pain (child refuses to walk). Seek emergency care now.",
+          "ar": "تذكر مراكز CDC في الولايات المتحدة علامات خطر طارئة عند الطفل المصاب بالإنفلونزا. منها التنفّس السريع أو صعوبة التنفّس، وازرقاق الشفتين أو الوجه، وانسحاب الأضلاع إلى الداخل مع كل نفَس، وألم الصدر، وألم شديد في العضلات يجعل الطفل يرفض المشي. اطلبي الرعاية الطارئة الآن.",
           "src": [
             "H-CDC-FLU-SIGNS"
           ]
@@ -318,8 +326,8 @@
           ]
         },
         {
-          "en": "In the United Kingdom, the NHS emergency list for flu includes sudden chest pain, difficulty breathing and coughing up blood. Seek emergency care now.",
-          "ar": "وفي المملكة المتحدة، تضمّ قائمة NHS للحالات الطارئة مع الإنفلونزا ألم الصدر المفاجئ، وصعوبة التنفّس، وخروج دم مع السعال. اطلبي الرعاية الطارئة الآن.",
+          "en": "In the United Kingdom, the NHS lists three emergency signs with flu: sudden chest pain, severe difficulty breathing, and coughing up blood. Seek emergency care now.",
+          "ar": "وفي المملكة المتحدة، تذكر هيئة NHS ثلاث علامات طارئة مع الإنفلونزا: ألم الصدر المفاجئ، وصعوبة شديدة في التنفّس، وخروج دم مع السعال. اطلبي الرعاية الطارئة الآن.",
           "src": [
             "H-NHS-FLU"
           ]
@@ -341,11 +349,11 @@
           ]
         },
         {
-          "en": "WHO estimates that flu causes 290 000 to 650 000 deaths from breathing-related illness in the world each year. This estimate was published in 2017.",
-          "ar": "وتقدّر المنظمة أن الإنفلونزا تسبّب في العالم كل سنة ما بين 290,000 و650,000 وفاة بأمراض الجهاز التنفّسي. وقد نُشر هذا التقدير عام 2017.",
+          "en": "WHO estimates that flu causes 290 000 to 650 000 deaths from breathing-related illness worldwide each year. A worldwide study published in 2018, using data from 1999 to 2015, estimated 291 243 to 645 832 such deaths a year.",
+          "ar": "وتقدّر المنظمة أن الإنفلونزا تسبّب في العالم كل سنة ما بين 290,000 و650,000 وفاة بأمراض الجهاز التنفّسي. وقدّرت دراسة عالمية نُشرت عام 2018، اعتمادًا على بيانات السنوات 1999 إلى 2015، العدد بين 291,243 و645,832 وفاة في السنة.",
           "src": [
             "H-WHO-INFLUENZA-SEASONAL",
-            "H-WHO-FLU-DEATHS-2017"
+            "H-LANCET-FLU-MORTALITY-2018"
           ]
         },
         {
@@ -438,15 +446,6 @@
       "publisher": "World Health Organization",
       "url": "https://www.who.int/news-room/questions-and-answers/item/how-can-i-avoid-getting-the-flu",
       "year": "",
-      "jurisdiction": "GLOBAL",
-      "kind": "who-guidance"
-    },
-    {
-      "id": "H-WHO-FLU-DEATHS-2017",
-      "title": "Up to 650 000 people die of respiratory diseases linked to seasonal flu each year",
-      "publisher": "World Health Organization",
-      "url": "https://www.who.int/news/item/13-12-2017-up-to-650-000-people-die-of-respiratory-diseases-linked-to-seasonal-flu-each-year",
-      "year": "2017",
       "jurisdiction": "GLOBAL",
       "kind": "who-guidance"
     },
@@ -557,6 +556,15 @@
       "year": "2020",
       "jurisdiction": "GLOBAL",
       "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-LANCET-FLU-MORTALITY-2018",
+      "title": "Estimates of global seasonal influenza-associated respiratory mortality: a modelling study",
+      "publisher": "The Lancet (journal; lead authors from the US CDC)",
+      "url": "https://doi.org/10.1016/S0140-6736(17)33293-2",
+      "year": "2018",
+      "jurisdiction": "GLOBAL",
+      "kind": "clinical-evidence"
     }
   ],
   "review": {
@@ -564,84 +572,134 @@
     "gathered": "2026-12-09",
     "checks": [
       {
-        "point": "Whole topic: how far the check went",
-        "verdict": "adjusted",
-        "note": "LIMIT. The checker's own web searches could not be run (the session's search budget was already used up) and page fetching was blocked (www.who.int, www.cdc.gov and www.nhs.uk are outside the session's allowed network). Checked in this session through PubMed only: the Jordan surveillance study (doi 10.1111/irv.12354), the Lancet Global Health under-5 study (doi 10.1016/S2214-109X(19)30545-5), ACOG Committee Statement No. 7 (doi 10.1097/AOG.0000000000005479), and the study behind WHO's death estimate (doi 10.1016/S0140-6736(17)33293-2). NOT re-checked on a live page: the three WHO pages, the WHO EMRO page, the five CDC pages, the NHS page and the two ACOG web pages. Every point that cites them rests on the researcher's search extracts and needs a read of the live pages before release."
+        "point": "H-WHO-INFLUENZA-SEASONAL",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a who.int search result, 2026-12-09. The result confirms: around a billion cases a year including 3 to 5 million severe; 290 000 to 650 000 respiratory deaths a year; symptoms begin 1 to 4 days after infection, about 2 days on average, and last around a week; higher-risk groups (pregnant women, children under 5, older people, chronic conditions, weakened immunity); antivirals as soon as possible for people at high risk or with severe symptoms; rest and fluids for others. The symptom list, the cough lasting 2 weeks or more, pneumonia and sepsis, the hygiene advice and 'seek care if symptoms get worse' were not quoted in the result and still rest on the researcher's extract of this page. Review year not shown; left empty."
       },
       {
-        "point": "All source links, titles and years",
-        "verdict": "adjusted",
-        "note": "LIMIT. Links and titles of the WHO, EMRO, CDC, NHS and ACOG web pages could not be confirmed again in a live search; they are kept as the researcher found them, with review years left empty. The title of the 2025 ACOG practice advisory is as the researcher saw it (ACOG's own title probably has a colon after Pregnancy). Confirmed on PubMed: title, journal, year and DOI of the Jordan study, the Lancet Global Health study and ACOG Committee Statement No. 7."
+        "point": "H-WHO-AVOID-FLU",
+        "verdict": "confirmed",
+        "note": "Address and title seen in two who.int search results, 2026-12-09. The result shows the page lists the higher-risk groups and recommends yearly vaccination. The hygiene items were not quoted; they are now cited jointly with the WHO fact sheet."
       },
       {
-        "point": "ACOG Committee Statement No. 7 (new source)",
+        "point": "opening windows, and avoiding crowded, closed spaces",
+        "verdict": "removed",
+        "note": "A who.int search on 2026-12-09 did not find these two items on the WHO page, so they were taken out of the hygiene point."
+      },
+      {
+        "point": "H-WHO-FLU-DEATHS-2017",
+        "verdict": "removed",
+        "note": "The 2017 WHO news page did not appear in any search result of this session, so the source was dropped. The 290 000 to 650 000 range is on the WHO fact sheet (confirmed). The year is now carried by the Lancet study below."
+      },
+      {
+        "point": "H-LANCET-FLU-MORTALITY-2018",
         "verdict": "added",
-        "note": "Added as a source confirmed in this session (PubMed abstract, Obstetrics & Gynecology, February 2024). It says pregnant and postpartum individuals are at significantly higher risk of serious complications from flu, and that antiviral treatment should not be delayed while awaiting test results. If the 2025 practice advisory has replaced it, keep only the advisory once its text is confirmed."
+        "note": "PubMed record 29248255 seen 2026-12-09 (doi 10.1016/S0140-6736(17)33293-2, The Lancet 2018;391:1285-1300, online 14 December 2017): 291 243 to 645 832 seasonal influenza-associated respiratory deaths a year, from estimates for 1999 to 2015. The sentence 'This estimate was published in 2017' was replaced by this study's own figures and year."
       },
       {
-        "point": "Pregnancy is a higher-risk time at every stage. In the United States, ACOG counts the first 2 weeks after giving birth as a higher-risk time too.",
-        "verdict": "adjusted",
-        "note": "The 2-week sentence was an inference from ACOG's advice on whom to call. Restated on what ACOG Committee Statement No. 7 says (PubMed abstract): pregnant and postpartum individuals are at significantly higher risk of serious complications. The 2-week figure stays only in the doctor section, as ACOG's own advice."
+        "point": "H-EMRO-INFLUENZA-QA",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a search result, 2026-12-09. The result confirms: most at risk are pregnant women at any stage of pregnancy, children under 5, people over 65, people with chronic conditions including HIV/AIDS, asthma, heart and lung diseases and diabetes, and health-care workers because of exposure."
       },
       {
-        "point": "ACOG advises starting antiviral treatment as soon as possible for pregnant women with suspected flu, without waiting for test results.",
-        "verdict": "adjusted",
-        "note": "Reworded to the sentence confirmed in ACOG Committee Statement No. 7 (PubMed abstract): antiviral treatment should not be delayed while awaiting respiratory infection test results. 'As soon as possible' was dropped because it could not be confirmed on the practice advisory page. The country is now named through the preceding point."
+        "point": "H-CDC-FLU-SIGNS",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a cdc.gov search result, 2026-12-09. Children: fast breathing or trouble breathing, bluish lips or face, ribs pulling in with each breath, chest pain, severe muscle pain (child refuses to walk), dehydration, not alert when awake, seizures, fever above 104°F not controlled by fever-reducing medicine, any fever under 12 weeks. Adults: difficulty breathing or shortness of breath, persistent chest or abdominal pain or pressure, persistent dizziness or confusion, seizures, not urinating, severe muscle pain, severe weakness or unsteadiness, fever or cough that improve then return or worsen, worsening of chronic conditions. Some people with flu have no fever."
       },
       {
-        "point": "WHO advises seeking care if symptoms get worse ... so early contact with a doctor matters for them.",
-        "verdict": "adjusted",
-        "note": "The closing clause was the writer's own inference, not WHO wording. Replaced by what the WHO fact sheet is reported to say (treat people at high risk with antivirals as soon as possible) and a plain statement that the doctor decides."
+        "point": "severe muscle pain (child refuses to walk)",
+        "verdict": "added",
+        "note": "Confirmed on the CDC list for children (search result, 2026-12-09) and added to the first children's point. 'Worsening of chronic medical conditions' was confirmed for adults only; for children it was not quoted, so it was not added and the children's points still say the list 'includes' these signs. A specialist should compare the children's list with the live page. 40°C is the conversion of the CDC's 104°F."
       },
       {
-        "point": "Seek emergency care now if a child with flu has fast breathing ... (three points on children, US CDC)",
-        "verdict": "adjusted",
-        "note": "LIMIT. The researcher saw ten items of the CDC list for children in search extracts and left out two it could not confirm for children: severe muscle pain (child refuses to walk) and worsening of chronic medical conditions. The checker also knows both as items of that list but could not open the page, so they were NOT added. The three points now say the list 'includes' these signs, and the third point now says plainly that it is about a child. The child list must be completed from the live CDC page before release."
+        "point": "H-CDC-COLD-OR-FLU",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a cdc.gov search result, 2026-12-09. Confirmed: flu starts suddenly and usually brings fever; a cold builds gradually, rarely brings fever and often brings sneezing (the same comparison is on the CDC signs page, now cited too). 'Aches often severe' and the NHS sentence 'flu tends to be more severe than a cold' were not seen and were removed."
       },
       {
-        "point": "In the United Kingdom, the NHS lists sudden chest pain, severe difficulty breathing and coughing up blood",
-        "verdict": "adjusted",
-        "note": "LIMIT. 'Severe' was dropped before 'difficulty breathing': the checker knows the NHS item as 'have difficulty breathing', and the wider wording is the safer one for an emergency sign. The point now says the list 'includes' these signs. The exact NHS wording (possibly 'coughing up a lot of blood') must be copied from the live page before release."
+        "point": "H-CDC-HOW-FLU-SPREADS",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a cdc.gov search result, 2026-12-09. The page says the virus can be detected in most infected people from one day before symptoms until five to seven days after becoming sick, and people are most contagious in the first three days. The point was reworded to this (it used to say a person 'can pass flu on' from one day before)."
       },
       {
-        "point": "The NHS in the United Kingdom says aspirin must not be given to children under 16.",
-        "verdict": "adjusted",
-        "note": "LIMIT. Softened to 'says not to give'. Not confirmed that this sentence is on the NHS flu page itself; the NHS medicine page on aspirin is known to add 'unless their doctor prescribes it'. Confirm the page and the wording before release."
+        "point": "H-CDC-HEALTHY-HABITS",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a cdc.gov search result, 2026-12-09: stay home when sick; normal activities again when, for at least 24 hours, symptoms are improving overall and there is no fever without fever-reducing medicine."
       },
       {
-        "point": "In the United Kingdom, the NHS advises urgent medical advice for a person with flu symptoms who is 65 or over ...",
-        "verdict": "adjusted",
-        "note": "LIMIT. Small wording change only. The NHS list could not be read; the checker believes it also has an item about being worried about a baby's or child's symptoms, which matters for this audience. Compare with the live page before release."
+        "point": "H-CDC-FLU-ANTIVIRALS",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a cdc.gov search result, 2026-12-09: prescription medicines; they work best when started within 1 to 2 days after symptoms begin; later treatment can still help, especially with a higher-risk condition or severe illness. CDC also says antivirals are different from antibiotics. 'Within two days' was changed to 'within 1 to 2 days'."
       },
       {
-        "point": "Flu usually comes on suddenly. Fever is common and aches are often severe ...",
-        "verdict": "adjusted",
-        "note": "The description comes from the CDC cold-or-flu comparison, so the CDC is now named as its source; the NHS sentence is kept apart with the country named."
+        "point": "H-NHS-FLU",
+        "verdict": "confirmed",
+        "note": "Address and title ('Flu - NHS') seen in two nhs.uk search results, 2026-12-09. Urgent advice list: worried about a baby's or child's symptoms, 65 or over, pregnant, long-term medical condition, weakened immune system, feeling very unwell or short of breath, not improved after 7 days. Emergency list: sudden chest pain, severe difficulty breathing, coughing up blood."
       },
       {
-        "point": "A new vaccine is offered every year because protection fades with time and the viruses keep changing.",
+        "point": "NHS urgent-advice list",
         "verdict": "adjusted",
-        "note": "Changed to what WHO is reported to say: it recommends the vaccine every year. 'Is offered' described a service that the sources do not describe for Jordan."
+        "note": "Split into two points and completed with 'worried about a baby's or child's symptoms' and 'feeling very unwell or short of breath', as the search result lists them (2026-12-09)."
       },
       {
-        "point": "Antivirals are prescription medicines that act against the flu virus.",
+        "point": "NHS emergency list",
         "verdict": "adjusted",
-        "note": "Text unchanged. The CDC antiviral page was added as a second source, because 'prescription medicines' is CDC wording, not WHO wording."
+        "note": "Now 'severe difficulty breathing', as both search results give it (2026-12-09). The exact wording of each item (for example whether the page says 'a lot of blood') should be read on the live page by the specialist."
       },
       {
-        "point": "In Jordan, four hospitals tested 2891 patients admitted with severe chest infections ...",
-        "verdict": "adjusted",
-        "note": "Numbers confirmed against the PubMed abstract (2891 tested, 257 or 9% positive, 57% of positive cases under 5 years, peak November to January in non-pandemic years). 'Chest infections' changed to 'breathing infections', closer to the study's severe acute respiratory infections."
+        "point": "the NHS says not to give aspirin to children under 16",
+        "verdict": "removed",
+        "note": "An nhs.uk search on 2026-12-09 did not find this sentence on the flu page. Removed."
       },
       {
-        "point": "Title and three section headings",
+        "point": "NHS: pharmacist and antibiotics",
         "verdict": "adjusted",
-        "note": "Shortened: the headings of the what, spread and care sections were longer than the 10 words the project check allows, and the title was a three-part list. No facts changed."
+        "note": "'A pharmacist can give treatment advice and recommend flu remedies' and 'GPs do not recommend antibiotics for flu because they will not relieve your symptoms or speed up your recovery' were seen on 2026-12-09 on NHS 111 Wales and NHS trust and practice pages that reproduce the national flu page, not in the extract of nhs.uk/conditions/flu itself. The points were reworded to these sentences; the earlier 'virus, not bacteria' explanation was not seen and was dropped. To be read on the live page."
       },
       {
-        "point": "WHO estimates that flu causes 290 000 to 650 000 deaths ... published in 2017",
+        "point": "H-ACOG-FLU-VACCINE-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Address and title seen in an acog.org search result, 2026-12-09. The page says: if you think you have the flu and you are pregnant (or you have had a baby within the past 2 weeks), contact your obstetrician or other health care professional right away."
+      },
+      {
+        "point": "H-ACOG-INFLUENZA-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Address and title as listed seen in an acog.org search result, 2026-12-09 (practice advisory, August 2025): empiric antivirals as soon as possible, ideally within 48 hours of symptom onset, for all pregnant individuals with suspected influenza; testing should not delay treatment. 'As soon as possible' was restored to the antiviral point. No medicine name or dose is given in the topic."
+      },
+      {
+        "point": "H-ACOG-INFLUENZA-COMMITTEE-STATEMENT",
+        "verdict": "confirmed",
+        "note": "PubMed record 38016152 seen 2026-12-09 (Obstet Gynecol 2024;143(2):e24-e30): pregnant and postpartum individuals are at significantly higher risk of serious complications; antiviral treatment should not be delayed while awaiting test results."
+      },
+      {
+        "point": "H-IORV-JORDAN-SARI-INFLUENZA",
+        "verdict": "confirmed",
+        "note": "PubMed record 26505620 seen 2026-12-09: four sentinel hospitals, January 2008 to February 2014, 2891 tested, 257 (9%) positive, 57% of positive cases under 5 years, yearly seasonal pattern, peak November to January in non-pandemic years. Authors from the Jordanian Ministry of Health and the US CDC."
+      },
+      {
+        "point": "H-LANCET-FLU-UNDER5-2018",
+        "verdict": "confirmed",
+        "note": "PubMed record 32087815 seen 2026-12-09 (Lancet Glob Health 2020;8:e497-e510): 109.5 million influenza virus episodes and 870 000 hospital admissions for influenza-associated acute lower respiratory infection in children under 5 in 2018."
+      },
+      {
+        "point": "WHO: stay home",
         "verdict": "adjusted",
-        "note": "Text unchanged. Cross-checked on PubMed: the Lancet modelling study behind the estimate (doi 10.1016/S0140-6736(17)33293-2, online 14 December 2017) gives 291 243 to 645 832 respiratory deaths a year, which fits WHO's rounded range. The WHO pages themselves were not re-read."
+        "note": "'Stay home as far as possible' was not seen; reworded to the fact sheet's advice to stay home when feeling unwell (researcher's extract of the confirmed page)."
+      },
+      {
+        "point": "In Jordan, Ministry of Health health centres and maternal and child health clinics can examine you or your child.",
+        "verdict": "unconfirmed",
+        "note": "No published Jordanian Ministry of Health page on flu was found; this service sentence is general orientation and is not taken from the cited NHS page. A Jordanian source should be added when one is available."
+      },
+      {
+        "point": "Two rules protect you with any medicine",
+        "verdict": "confirmed",
+        "note": "House safety rule required for every medicine topic; cited to the ACOG advisory only as the pregnancy medicine context."
+      },
+      {
+        "point": "Arabic figures",
+        "verdict": "adjusted",
+        "note": "In Arabic, millions are written in words or as full figures, because the project check reads a digit followed by 'مل' as a dose."
       }
     ]
   }

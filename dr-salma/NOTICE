@@ -1,0 +1,37 @@
+Dr Salma (د. سلمى): third-party parts
+
+The app contains or is built with the parts below. Each keeps its own licence. Everything else in this
+folder is covered by the file LICENSE.
+
+Inside the published app (public/)
+
+  3D drawing library and its model loader
+    Where: public/assets/vendor/three/
+    Licence: MIT. The full notice is in public/assets/vendor/three/NOTICES.txt
+
+  Browser library for the optional live conversation
+    Where: public/assets/vendor/voice/
+    Licence and notices: public/assets/vendor/voice/THIRD-PARTY-NOTICES.txt
+    The library is loaded only if the live conversation is switched on in the settings file.
+
+  Typeface "Alexandria" (Arabic and Latin)
+    Where: public/assets/fonts/alexandria-arabic.woff2, alexandria-latin.woff2
+    Licence: SIL Open Font License, version 1.1
+
+  Typeface "Aref Ruqaa" (Arabic, bold)
+    Where: public/assets/fonts/aref-ruqaa-arabic-700.woff2
+    Licence: SIL Open Font License, version 1.1
+
+Used by the optional server and the tools (installed by "npm ci", not part of the published pages)
+
+  Express (the web server framework): MIT
+  Capacitor (the wrapper for the Android and iOS projects): MIT
+  esbuild (used once to pack the 3D library): MIT
+
+The licences of the installed packages are in their own folders under node_modules/ after installation.
+
+Sources of the medical content
+
+  The knowledge base cites published sources (the Jordanian Ministry of Health, the World Health
+  Organization, public health agencies and scientific journals). Each source is listed with its title and
+  link on the app's Sources page. The sources are cited and linked; they are not reproduced.

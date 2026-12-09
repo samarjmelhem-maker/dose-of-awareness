@@ -262,8 +262,6 @@ const FIRST_SCREEN = [
   "assets/js/config.js",
   "assets/js/i18n.js",
   "assets/js/core/store.js",
-  "assets/js/core/persona.js",
-  "assets/js/core/text.js",
   "assets/js/views/talk.js",
   "assets/js/avatar/index.js",
   "assets/js/avatar/look.js",
@@ -470,6 +468,29 @@ async function firstScreenPrograms() {
   return [...seen].sort();
 }
 
+// Her greeting on the first screen is a copy kept with the page's own strings (the conversation part, where her
+// words live, arrives later). The copy must be the same sentence, word for word.
+async function checkGreeting() {
+  const link = (rel) => "file://" + toPosix(path.join(pub, rel)).replace(/^([A-Za-z]:)/, "/$1");
+  let persona = null;
+  let words = null;
+  try {
+    persona = await import(link("assets/js/core/persona.js"));
+    words = await import(link("assets/js/i18n.js"));
+  } catch (error) {
+    notes.push("The greeting of the first screen was not compared with the conversation part: one of the two files could not be read.");
+    return;
+  }
+  if (typeof persona.greeting !== "function" || typeof words.translate !== "function") return;
+  const differ = [];
+  for (const lang of ["ar", "en"]) for (const about of ["", "pregnant"]) for (const review of ["pending", "reviewed"]) {
+    const key = "talk.hello" + (about === "pregnant" ? "Her" : "") + (review === "reviewed" ? "Reviewed" : "");
+    if (words.translate(lang, key) !== persona.greeting(lang, about, review)) differ.push(`${key} (${lang})`);
+  }
+  if (differ.length) problems.push(`Her greeting on the first screen differs from the conversation part (assets/js/core/persona.js). Copy the sentence into public/assets/js/i18n.js for: ${differ.join(", ")}`);
+  else notes.push("Her greeting on the first screen is word for word the greeting of the conversation part.");
+}
+
 async function checkFirstScreen() {
   const html = await readFile(path.join(pub, "index.html"), "utf8").catch(() => null);
   if (html === null) return;
@@ -505,6 +526,7 @@ await checkManifest();
 await previewLine();
 const savedSet = await writeOfflineFile();
 await checkFirstScreen();
+await checkGreeting();
 await report(savedSet);
 console.log("");
 for (const note of notes) console.log("- " + note);

@@ -193,7 +193,7 @@ async function measure(profileName, lang) {
 
   // B. A returning visitor, everything in: a tapped question button, a typed question, a change of screen. Five
   // fresh pages; the middle value of each counts.
-  const tries = { chip: [], typed: [], route: [], long: [] };
+  const tries = { chip: [], typed: [], route: {}, long: [] };
   for (let turn = 0; turn < 5; turn++) {
     const { page, context, cdp, net, problems } = await openPage(profile, lang, { firstVisit: false, slowNetwork: false, slowProcessor: false });
     await page.waitForSelector("html[data-ready='1']", { timeout: 120000 });
@@ -223,8 +223,8 @@ async function measure(profileName, lang) {
     tries.typed.push(await timer);
     await page.waitForTimeout(900);
 
-    // the screens were fetched in the background while the page was idle: each change is timed, the slowest counts
-    let slowest = 0;
+    // the screens were fetched in the background while the page was idle: each change is timed; for each screen
+    // the middle of its tries is taken, and the slowest screen counts
     for (const name of ["learn", "journey", "myths", "visit", "talk"]) {
       timer = page.evaluate((view) => window.__time(() => {
         if (view === "talk") return !document.getElementById("view-talk").hidden;
@@ -232,10 +232,9 @@ async function measure(profileName, lang) {
         return !box.hidden && box.dataset.view === view && box.childElementCount > 0;
       }), name);
       await page.locator(`#tabbar a[data-tab='${name}']`).tap();
-      slowest = Math.max(slowest, await timer);
+      (tries.route[name] = tries.route[name] || []).push(await timer);
       await page.waitForTimeout(500);
     }
-    tries.route.push(slowest);
     const tasks = await page.evaluate((since) => window.__perf.tasks.filter((task) => task.at >= since), from);
     tries.long.push(tasks.reduce((max, task) => Math.max(max, task.ms), 0));
     if (problems.length) row.fails.push("errors on the page: " + problems.slice(0, 3).join(" | "));
@@ -243,7 +242,8 @@ async function measure(profileName, lang) {
   }
   row.chip = middle(tries.chip);
   row.typed = middle(tries.typed);
-  row.route = middle(tries.route);
+  row.route = Math.max(...Object.values(tries.route).map(middle));
+  row.slowScreen = Object.keys(tries.route).find((name) => middle(tries.route[name]) === row.route) || "";
   row.longTalk = middle(tries.long);
   row.tries = tries;
 
@@ -292,10 +292,10 @@ const columns = [
   ["3D arrives", (row) => ms(row.long3d)],
   ["button", (row) => ms(row.chip)],
   ["typed", (row) => ms(row.typed)],
-  ["screen", (row) => ms(row.route)]
+  ["screen", (row) => ms(row.route) + (row.slowScreen ? ` (${row.slowScreen})` : "")]
 ];
 if (process.argv.includes("--json")) console.log(JSON.stringify(rows, null, 2));
-for (const row of rows) if (row.tries) console.log(`every try, ${PROFILES[row.profile].label}, ${row.lang}: first screen ${row.firstAll.join(" ")} | button ${row.tries.chip.join(" ")} | typed ${row.tries.typed.join(" ")} | screen ${row.tries.route.join(" ")} | long task in the conversation ${row.tries.long.join(" ")}`);
+for (const row of rows) if (row.tries) console.log(`every try, ${PROFILES[row.profile].label}, ${row.lang}: first screen ${row.firstAll.join(" ")} | button ${row.tries.chip.join(" ")} | typed ${row.tries.typed.join(" ")} | screens ${Object.entries(row.tries.route).map(([name, values]) => `${name} ${values.join(" ")}`).join(", ")} | long task in the conversation ${row.tries.long.join(" ")}`);
 const cells = [columns.map(([title]) => title)].concat(rows.map((row) => columns.map(([, read]) => read(row))));
 const widths = columns.map((_, at) => Math.max(...cells.map((line) => line[at].length)));
 console.log("");

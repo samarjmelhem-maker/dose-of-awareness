@@ -1,4 +1,4 @@
-// The drawn mouth shapes of Dr Salma and the rule that picks one of them from
+// The drawn mouth shapes of the character and the rule that picks one of them from
 // the lip-sync weights. Every shape is generated from a few measurements
 // (width, how far the lips part, how much the corners lift), so that all of
 // them share the same lips.
@@ -34,7 +34,10 @@ const DRAWN = {
 // Names of all drawn shapes (the style sheet shows the one named in data-m).
 export const MOUTH_SHAPES = Object.keys(DRAWN);
 
-function drawMouth(name, m, look, uid) {
+function drawMouth(name, m0, look, uid, lips) {
+  // lips: optional proportions of a character's lips (width, thickness of each lip, sheen)
+  const m = lips ? Object.assign({}, m0, { hw: m0.hw * lips.hw, ut: m0.ut * lips.ut, lt: m0.lt * lips.lt }) : m0;
+  const sheen = lips ? lips.sheen : 1;
   const g = G("s-m s-m-" + name);
   const hw = m.hw;
   const lift = m.lift || 0;
@@ -65,7 +68,7 @@ function drawMouth(name, m, look, uid) {
     g.appendChild(S("clipPath", { id: clip }, S("ellipse", { cx: CX, cy, rx: hw, ry })));
     g.appendChild(S("ellipse", { cx: CX, cy, rx: hw, ry, fill: look.mouthInside }));
     if (m.tongue) g.appendChild(S("g", { "clip-path": `url(#${clip})` }, S("ellipse", { cx: CX, cy: cy + ry * 0.85, rx: hw * 0.8, ry: ry * 0.55, fill: look.tongue })));
-    g.appendChild(S("ellipse", { cx: CX, cy: cy + ry + m.lt * 0.42, rx: orx * 0.42, ry: m.lt * 0.2, fill: look.lipLight, opacity: 0.6 }));
+    g.appendChild(S("ellipse", { cx: CX, cy: cy + ry + m.lt * 0.42, rx: orx * 0.42, ry: m.lt * 0.2, fill: look.lipLight, opacity: 0.6 * sheen }));
     return g;
   }
 
@@ -107,7 +110,7 @@ function drawMouth(name, m, look, uid) {
   g.appendChild(P(upper, upperFill));
   g.appendChild(P(lower, lowerFill));
   // soft light on the lower lip
-  g.appendChild(S("ellipse", { cx: CX + 1, cy: yl + m.lt * 0.46, rx: hw * 0.4, ry: m.lt * 0.2, fill: look.lipLight, opacity: 0.62 }));
+  g.appendChild(S("ellipse", { cx: CX + 1, cy: yl + m.lt * 0.46, rx: hw * 0.4, ry: m.lt * 0.2, fill: look.lipLight, opacity: 0.62 * sheen }));
   if (!open) {
     g.appendChild(L(d`M${xl} ${yc}C${CX - hw * k} ${cu} ${CX + hw * k} ${cu} ${xr} ${yc}`, look.lipDark, 1.5));
   }
@@ -119,8 +122,8 @@ function drawMouth(name, m, look, uid) {
 }
 
 // Draws every mouth shape into parent; only the one named by data-m is shown.
-export function buildMouths(parent, look, uid) {
-  for (const name of MOUTH_SHAPES) parent.appendChild(drawMouth(name, DRAWN[name], look, uid));
+export function buildMouths(parent, look, uid, lips) {
+  for (const name of MOUTH_SHAPES) parent.appendChild(drawMouth(name, DRAWN[name], look, uid, lips || null));
 }
 
 // ---------------------------------------------------------------- picking

@@ -539,12 +539,14 @@ await check("\"clear the conversation\" removes every trace of the conversation 
   const extra = left.filter((key) => !["drsalma.lang", "drsalma.avatarMode", "drsalma.met", "drsalma.avatarSlow", "drsalma.country"].includes(key));
   need(left.includes("drsalma.avatarMode"), "her chosen form was forgotten");
   need(!extra.length && !session.length, "left on the device after clearing: " + extra.concat(session).join(", "));
-  need(!(await page.evaluate(() => Object.keys(localStorage).some((key) => /flu shot|"JO"|"child"/.test(localStorage.getItem(key) || "")))), "a stored value still holds something personal");
+  need(!(await page.evaluate(() => Object.keys(localStorage).some((key) => /flu shot|"child"/.test(localStorage.getItem(key) || "")))), "a stored value still holds something of the conversation");
+  need(await page.evaluate(() => (localStorage.getItem("drsalma.country") || "").includes("JO")), "the place of care, a mark of the device, was forgotten");
   // the open screen starts afresh too, and so does the conversation
   need(await page.evaluate(() => !document.querySelector("#view-other .mcard[data-state='answered']")), "the rumour game still shows the answered card");
   await page.evaluate(() => { location.hash = "#talk"; });
   await page.waitForFunction(() => document.querySelector(".answer").dataset.kind === "greeting" && document.querySelector(".asked").hidden);
-  need(await page.evaluate(() => document.querySelector('[data-act="care"]').dataset.country === "" && !document.querySelector('.talk [data-about][aria-pressed="true"]')), "the place of care or \"who is this about\" survived the clearing");
+  need(await page.evaluate(() => !document.querySelector('.talk [data-about][aria-pressed="true"]')), "\"who is this about\" survived the clearing");
+  need(await page.evaluate(() => document.querySelector('[data-act="care"]').dataset.country === "JO"), "the place of care is a mark of the device: it should still show after the clearing");
   await close();
   need(!errors.length, "console: " + errors.join(" | "));
 });
@@ -989,6 +991,24 @@ await check("the real character: her control is named in the page language, the 
   await close();
   need(!errors.length, "console: " + errors.join(" | "));
   return seg ? { detail: `${fade.frames} pictures watched during the change` } : { detail: "the 3D form is not available in this browser: the change of form was not watched" };
+});
+
+await check("her greeting on the first screen (kept with the page's strings) is word for word the greeting of the conversation part", async () => {
+  if (!parts.conversation) return { pending: "needs the real conversation part" };
+  const persona = await import("../public/assets/js/core/persona.js");
+  const words = await import("../public/assets/js/i18n.js");
+  const differ = [];
+  for (const lang of ["ar", "en"]) for (const about of ["", "pregnant"]) for (const review of ["pending", "reviewed"]) {
+    const key = "talk.hello" + (about === "pregnant" ? "Her" : "") + (review === "reviewed" ? "Reviewed" : "");
+    if (words.translate(lang, key) !== persona.greeting(lang, about, review)) differ.push(`${key} (${lang})`);
+  }
+  need(!differ.length, "these lines of public/assets/js/i18n.js are no longer the greeting of assets/js/core/persona.js: " + differ.join(", "));
+  // and in the page: the sentence does not change when the conversation part takes over from the first screen
+  const { page, errors, close } = await open({ lang: "ar" });
+  const shown = await page.evaluate(() => document.querySelector(".answer__text").textContent);
+  await close();
+  need(shown === persona.greeting("ar", "", "pending") || shown === persona.greeting("ar", "", "reviewed"), "the greeting on the screen is not the conversation's greeting: " + shown.slice(0, 80));
+  need(!errors.length, "console: " + errors.join(" | "));
 });
 
 await check("a question asked before the knowledge has arrived is kept: it shows at once, she thinks, and the answer comes the moment the knowledge is in", async () => {

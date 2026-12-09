@@ -99,8 +99,8 @@
           ]
         },
         {
-          "en": "WHO says measles in pregnancy can be dangerous for the mother and can lead to the baby being born early with a low birth weight.",
-          "ar": "وتقول منظمة الصحة العالمية إن الحصبة في أثناء الحمل قد تكون خطرة على الأم، وقد تؤدي إلى ولادة الطفل قبل أوانه وبوزن منخفض.",
+          "en": "WHO says measles in pregnancy can be dangerous for the mother. It can lead to miscarriage, or to the baby being born early with a low birth weight.",
+          "ar": "وتقول منظمة الصحة العالمية إن الحصبة في أثناء الحمل قد تكون خطرة على الأم. وقد تؤدي إلى الإجهاض التلقائي (Miscarriage)، أي فقدان الحمل، أو إلى ولادة الطفل قبل أوانه وبوزن منخفض.",
           "src": [
             "H-WHO-MEASLES"
           ]
@@ -151,8 +151,8 @@
           ]
         },
         {
-          "en": "WHO recommends vitamin A for children with measles as part of their medical care. A doctor or health worker gives it, in the amount and at the times they decide. It is not started at home without medical advice.",
-          "ar": "توصي منظمة الصحة العالمية بإعطاء فيتامين أ للأطفال المصابين بالحصبة ضمن رعايتهم الطبية. يعطيه الطبيب أو الكادر الصحي بالكمية والمواعيد التي يحدّدها، ولا يُبدأ به في البيت من غير مشورة طبية.",
+          "en": "WHO recommends vitamin A for children under 5 years with suspected measles, as part of their medical care. A doctor or health worker gives it, in the amount they decide. It is not started at home without medical advice.",
+          "ar": "توصي منظمة الصحة العالمية بإعطاء فيتامين أ للأطفال دون 5 سنوات عند الاشتباه بإصابتهم بالحصبة، ضمن رعايتهم الطبية. يعطيه الطبيب أو الكادر الصحي بالكمية التي يحدّدها، ولا يُبدأ به في البيت من غير مشورة طبية.",
           "src": [
             "H-WHO-MEASLES"
           ]
@@ -182,22 +182,15 @@
           ]
         },
         {
-          "en": "WHO says countries should aim to reach and keep at least 95% of children vaccinated with both doses in every district, so that measles stops spreading.",
-          "ar": "وتقول منظمة الصحة العالمية إن على الدول أن تسعى إلى تطعيم 95% على الأقل من الأطفال بالجرعتين في كل منطقة، وأن تحافظ على هذه النسبة، حتى يتوقف انتشار الحصبة.",
-          "src": [
-            "H-WHO-MEASLES"
-          ]
-        },
-        {
-          "en": "In Jordan, WHO and UNICEF state that the measles-rubella vaccine used is safe and effective at saving children's lives.",
-          "ar": "في الأردن، تؤكد منظمة الصحة العالمية واليونيسف (UNICEF) أن مطعوم الحصبة والحصبة الألمانية (MR) المستخدم آمن، وفعّال في إنقاذ حياة الأطفال.",
+          "en": "In Jordan, WHO and UNICEF said in September 2023 that the measles-rubella (MR) vaccine is safe and effective at protecting children. It is provided free of charge for the children it is meant for.",
+          "ar": "في الأردن، قالت منظمة الصحة العالمية واليونيسف (UNICEF) في أيلول 2023 إن مطعوم الحصبة والحصبة الألمانية (MR) آمن وفعّال في حماية الأطفال. ويُعطى مجانًا للأطفال المشمولين به.",
           "src": [
             "H-WHO-EMRO-JORDAN-MR-VACCINE"
           ]
         },
         {
-          "en": "Jordan's Ministry of Health, with WHO and UNICEF, organised a national catch-up campaign with the measles-rubella vaccine for children who had missed doses.",
-          "ar": "ونظّمت وزارة الصحة الأردنية، مع منظمة الصحة العالمية واليونيسف، حملة وطنية بمطعوم الحصبة والحصبة الألمانية، لتعويض الأطفال عمّا فاتهم من جرعات.",
+          "en": "The same statement explains that the vaccine is prequalified by WHO. This means it meets global standards of quality, safety and efficacy, which is how well it works.",
+          "ar": "ويوضح البيان نفسه أن المطعوم حاصل على اعتماد مسبق من منظمة الصحة العالمية (WHO prequalification). ومعنى ذلك أنه يطابق المعايير العالمية للجودة والمأمونية والفعالية.",
           "src": [
             "H-WHO-EMRO-JORDAN-MR-VACCINE"
           ]
@@ -233,6 +226,20 @@
           ]
         },
         {
+          "en": "NHS 111 Wales also advises urgent medical advice when a baby under 1 year has been in contact with measles, or when a pregnant woman or a person with a weakened immune system has been in close contact.",
+          "ar": "وتنصح خدمة NHS 111 في ويلز كذلك بطلب مشورة طبية عاجلة إذا خالط رضيعٌ دون السنة مصابًا بالحصبة، أو إذا خالطت امرأة حامل أو شخص ضعيف المناعة مصابًا عن قرب.",
+          "src": [
+            "H-NHS111WALES-MEASLES"
+          ]
+        },
+        {
+          "en": "In the United States, the CDC advises phoning your doctor straight away if you have been near someone with measles. The doctor tells you what is right for your case.",
+          "ar": "في الولايات المتحدة، تنصح CDC بالاتصال بالطبيب فورًا إذا كنتِ قرب شخص مصاب بالحصبة. والطبيب هو من يخبرك بما يناسب حالتك.",
+          "src": [
+            "H-CDC-MEASLES-SICK-EXPOSED"
+          ]
+        },
+        {
           "en": "The NHS advises keeping a child with measles away from school for at least 4 days from when the rash first appears.",
           "ar": "وتنصح NHS كذلك بإبقاء الطفل المصاب بالحصبة بعيدًا عن المدرسة 4 أيام على الأقل، تبدأ من أول ظهور الطفح.",
           "src": [
@@ -252,6 +259,14 @@
           "en": "Seek emergency care now if a person with measles has a seizure (fit), has severe difficulty breathing, cannot stay awake, or suddenly becomes confused. The NHS in the United Kingdom lists these among its emergency signs.",
           "ar": "اطلبي الرعاية الطارئة الآن إذا أصابت المريضَ بالحصبة نوبة تشنّج أو صعوبة شديدة في التنفّس، أو كان لا يستطيع البقاء مستيقظًا، أو تشوّش ذهنه فجأة. هذه العلامات ترد في قائمة الطوارئ لدى NHS في المملكة المتحدة.",
           "src": [
+            "H-NHS-MEASLES",
+            "H-NHS111WALES-MEASLES"
+          ]
+        },
+        {
+          "en": "The NHS describes severe difficulty breathing as gasping, choking or not being able to get words out.",
+          "ar": "وتصف NHS صعوبة التنفّس الشديدة بأنها لهاث، أو اختناق، أو عجز عن إخراج الكلام.",
+          "src": [
             "H-NHS-MEASLES"
           ]
         },
@@ -263,15 +278,15 @@
           ]
         },
         {
-          "en": "In the United States, the CDC says to go to a hospital emergency department immediately if symptoms get rapidly worse. Signs include trouble breathing, pain when breathing or coughing, dehydration, and a fever or headache that will not go away.",
-          "ar": "في الولايات المتحدة، تنصح CDC بالتوجّه فورًا إلى قسم الطوارئ في المستشفى إذا ساءت الأعراض بسرعة. ومن العلامات التي تذكرها: صعوبة التنفّس، والألم عند التنفّس أو السعال، والجفاف، والحرارة أو الصداع اللذان لا يزولان.",
+          "en": "In the United States, the CDC says to go to a hospital emergency department immediately if symptoms get rapidly worse. Its signs include trouble breathing or breathing faster than normal, pain when breathing or coughing, and dehydration.",
+          "ar": "في الولايات المتحدة، تنصح CDC بالتوجّه فورًا إلى قسم الطوارئ في المستشفى إذا ساءت الأعراض بسرعة. ومن علاماتها: صعوبة التنفّس أو تسارعه عن المعتاد، والألم عند التنفّس أو السعال، والجفاف.",
           "src": [
             "H-CDC-MEASLES-SICK-EXPOSED"
           ]
         },
         {
-          "en": "For young children, the CDC also lists bluish colour around the mouth and trouble feeding. Seek emergency care now.",
-          "ar": "وعند الأطفال الصغار، تذكر CDC أيضًا ازرقاق اللون حول الفم وصعوبة الرضاعة أو الأكل. اطلبي الرعاية الطارئة الآن.",
+          "en": "The CDC list also has a fever or headache that will not stop, confusion or severe weakness, and, in young children, a blue colour around the mouth or difficulty feeding. Seek emergency care now.",
+          "ar": "وتضمّ قائمة CDC أيضًا الحرارة أو الصداع اللذين لا يتوقفان، وتشوّش الذهن أو الوهن الشديد، وعند الأطفال الصغار ازرقاق اللون حول الفم أو صعوبة الرضاعة والأكل. اطلبي الرعاية الطارئة الآن.",
           "src": [
             "H-CDC-MEASLES-SICK-EXPOSED"
           ]
@@ -293,8 +308,8 @@
       },
       "points": [
         {
-          "en": "WHO estimates that there were 72 000 deaths from measles worldwide in 2025, mostly among children under 5 years.",
-          "ar": "تقدّر منظمة الصحة العالمية أن الحصبة سبّبت 72 000 وفاة في العالم عام 2025، معظمها بين أطفال دون 5 سنوات.",
+          "en": "WHO estimates that there were 72 000 deaths from measles worldwide in 2025, mostly among unvaccinated or under-vaccinated children under 5 years.",
+          "ar": "تقدّر منظمة الصحة العالمية أن الحصبة سبّبت 72 000 وفاة في العالم عام 2025، معظمها بين أطفال دون 5 سنوات لم يأخذوا المطعوم أو لم يكملوا جرعاته.",
           "src": [
             "H-WHO-MEASLES"
           ]
@@ -307,22 +322,22 @@
           ]
         },
         {
-          "en": "Worldwide, 84% of children received a first dose of measles vaccine in 2025, according to WHO. This was below the 86% recorded in 2019.",
-          "ar": "وبحسب منظمة الصحة العالمية، أخذ 84% من أطفال العالم الجرعة الأولى من مطعوم الحصبة عام 2025. وهذه النسبة أقل من 86% المسجّلة عام 2019.",
+          "en": "Worldwide, 84% of children received a first dose of measles vaccine in 2025, according to WHO. This was slightly below the 86% recorded in 2019.",
+          "ar": "وبحسب منظمة الصحة العالمية، أخذ 84% من أطفال العالم الجرعة الأولى من مطعوم الحصبة عام 2025. وهذه النسبة أقل بقليل من 86% المسجّلة عام 2019.",
           "src": [
             "H-WHO-MEASLES"
           ]
         },
         {
-          "en": "In Jordan, WHO and UNICEF reported an outbreak in April 2023, when 163 measles cases were reported in 7 governorates.",
-          "ar": "في الأردن، ذكرت منظمة الصحة العالمية واليونيسف تفشّيًا للحصبة في نيسان 2023، سُجّلت فيه 163 إصابة في 7 محافظات.",
+          "en": "In Jordan, WHO and UNICEF reported an outbreak in April 2023, when 163 measles cases were reported in seven governorates.",
+          "ar": "في الأردن، ذكرت منظمة الصحة العالمية واليونيسف تفشّيًا للحصبة في نيسان 2023، سُجّلت فيه 163 إصابة في سبع محافظات.",
           "src": [
             "H-WHO-EMRO-JORDAN-MR-VACCINE"
           ]
         },
         {
-          "en": "The same statement says approximately 112 000 children under 5 years in Jordan had missed routine doses of measles-containing vaccine.",
-          "ar": "ويذكر البيان نفسه أن نحو 112 000 طفل دون 5 سنوات في الأردن فاتتهم جرعات روتينية من المطاعيم الواقية من الحصبة.",
+          "en": "The same statement says that since the COVID-19 pandemic approximately 112 000 children under five years in Jordan had missed routine doses of measles-containing vaccine.",
+          "ar": "ويذكر البيان نفسه أن نحو 112 000 طفل دون خمس سنوات في الأردن فاتتهم، منذ جائحة كوفيد-19، جرعات روتينية من المطاعيم الواقية من الحصبة.",
           "src": [
             "H-WHO-EMRO-JORDAN-MR-VACCINE"
           ]
@@ -390,10 +405,10 @@
     },
     {
       "id": "H-WHO-EMRO-JORDAN-MR-VACCINE",
-      "title": "Measles-rubella vaccine in Jordan is safe and effective at saving children's lives",
+      "title": "Measles-rubella vaccine in Jordan is safe and effective at saving children’s lives",
       "publisher": "World Health Organization Regional Office for the Eastern Mediterranean (WHO EMRO), Jordan country office, with UNICEF",
       "url": "https://www.emro.who.int/jor/jordan-news/measles-rubella-vaccine-in-jordan-is-safe-and-effective-at-saving-childrens-lives-who-and-unicef.html",
-      "year": "",
+      "year": "2023",
       "jurisdiction": "JO",
       "kind": "who-guidance"
     },
@@ -402,6 +417,15 @@
       "title": "Measles - NHS",
       "publisher": "NHS (United Kingdom)",
       "url": "https://www.nhs.uk/conditions/measles/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS111WALES-MEASLES",
+      "title": "NHS 111 Wales - Health A-Z : Measles",
+      "publisher": "NHS 111 Wales (United Kingdom)",
+      "url": "https://111.wales.nhs.uk/encyclopaedia/m/article/measles",
       "year": "",
       "jurisdiction": "UK",
       "kind": "other-country-guidance"
@@ -430,84 +454,144 @@
     "gathered": "2026-12-09",
     "checks": [
       {
-        "point": "Whole topic: how far the check went",
-        "verdict": "adjusted",
-        "note": "LIMIT. The checker's own web searches could not be run (the session's search budget was already used up) and page fetching was blocked (www.who.int, www.emro.who.int, www.nhs.uk and www.cdc.gov are outside the session's allowed network). No WHO, NHS or CDC statement in this topic was re-checked on a live page; every point rests on the researcher's search extracts and needs a read of the live pages before release. Checked in this session through PubMed only: a measles outbreak in Jordan in 2023 with over 160 reported cases and a Ministry of Health measles-rubella catch-up campaign starting in mid-October 2023 (Barakat et al., Vaccines 2023, PubMed Central full text, doi 10.3390/vaccines11111672); children admitted with measles in Irbid from April 2023 (Alsulaiman et al., Infection and Drug Resistance 2025, abstract, doi 10.2147/IDR.S518009). Neither paper is cited as a source. The English draft (dis-measles.draft.en.json, with the researcher's basis notes) was kept, not deleted, so that this check can be finished. Read first on the live pages: the full NHS 999 list, the full CDC emergency list, the WHO vitamin A sentence, the WHO pregnancy sentence, and every 2025 figure."
+        "point": "Whole topic: how the second check was done",
+        "verdict": "confirmed",
+        "note": "Second check on 2026-12-09 with 8 web searches (all of the allowance; who.int 2, nhs.uk 3, cdc.gov 2, emro.who.int and unicef.org 1) and one PubMed record. Page fetching is blocked, so statements were read in search result extracts, not on the full pages. Entries below say for each point whether the extract showed it. Points marked 'unconfirmed' rest on the researcher's extract of a page whose address and title were confirmed."
       },
       {
-        "point": "All source links, titles and years",
-        "verdict": "adjusted",
-        "note": "LIMIT. Links, titles and publishers could not be confirmed again in a live search; they are kept as the researcher found them in search results, with years left empty. The WHO EMRO title probably ends with ': WHO and UNICEF' (the link suggests it); the NHS page's own heading is probably 'Measles' without '- NHS'. The CDC risk groups (adults over 20, pregnant women, weakened immune system) may sit on the CDC page 'Measles Symptoms and Complications' and not on 'About Measles'; confirm which page carries them."
+        "point": "H-WHO-MEASLES",
+        "verdict": "confirmed",
+        "note": "Address https://www.who.int/news-room/fact-sheets/detail/measles and title 'Measles' seen in two who.int search results, 2026-12-09. Year left empty: the review date was not shown (the page carries 2025 estimates)."
       },
       {
-        "point": "WHO says symptoms usually begin 7 to 14 days after contact with the virus",
+        "point": "H-WHO-EMRO-JORDAN-MR-VACCINE",
+        "verdict": "adjusted",
+        "note": "Address and title seen in search result ('WHO EMRO - Measles-rubella vaccine in Jordan is safe and effective at saving children’s lives'), 2026-12-09; the same statement is on unicef.org/jordan. Joint WHO and UNICEF statement dated 28 September 2023, Amman: year set to 2023, apostrophe as on the page."
+      },
+      {
+        "point": "H-NHS-MEASLES",
+        "verdict": "confirmed",
+        "note": "Address https://www.nhs.uk/conditions/measles/ and title 'Measles - NHS' seen in two nhs.uk search results, 2026-12-09. Year not shown, left empty."
+      },
+      {
+        "point": "H-NHS111WALES-MEASLES",
+        "verdict": "added",
+        "note": "New source. Address https://111.wales.nhs.uk/encyclopaedia/m/article/measles and title 'NHS 111 Wales - Health A-Z : Measles' seen in three search results, 2026-12-09. Added because the advice on contact with measles (baby under 1 year, pregnancy, weakened immune system) was shown for this page and could not be tied to the nhs.uk page. The id is used in no other topic file."
+      },
+      {
+        "point": "H-CDC-MEASLES-SICK-EXPOSED",
+        "verdict": "confirmed",
+        "note": "Address https://www.cdc.gov/measles/if-sick-exposed/index.html and title 'Measles: What to Do If You Get Sick or Exposed' seen in search result, 2026-12-09. Year not shown."
+      },
+      {
+        "point": "H-CDC-ABOUT-MEASLES",
+        "verdict": "confirmed",
+        "note": "Address https://www.cdc.gov/measles/about/index.html and title 'About Measles' seen in search result, 2026-12-09. The extract says this page gives the same four risk groups as 'Measles Symptoms and Complications' (children under 5, adults over 20, pregnant women, weakened immune systems), so the points stay on this source."
+      },
+      {
+        "point": "WHO: virus active in the air or on surfaces for up to two hours",
+        "verdict": "confirmed",
+        "note": "WHO fact sheet extract: remains active and contagious in the air or on infected surfaces for up to two hours. Search result, 2026-12-09."
+      },
+      {
+        "point": "WHO: one of the most contagious diseases; spread by nose and throat secretions; unvaccinated young children and pregnant women at highest risk; complications list; no specific treatment; two doses",
+        "verdict": "unconfirmed",
+        "note": "Not shown in the extracts of this session (they showed 'mostly among unvaccinated or under-vaccinated children under 5' and 'poorly nourished young children, especially those with insufficient vitamin A'). Kept on the researcher's extract of the confirmed WHO fact sheet; pneumonia and encephalitis are also on the CDC page (search result, 2026-12-09). To be read on the live page by the specialist."
+      },
+      {
+        "point": "WHO: measles in pregnancy ... miscarriage, or the baby being born early with a low birth weight",
+        "verdict": "adjusted",
+        "note": "'Miscarriage' restored: the WHO fact sheet extract says measles in pregnancy can result in miscarriage or the baby being born prematurely with a low birth weight (search result, 2026-12-09). The first checker had removed it from memory. For comparison only, not in the text: the CDC extract names premature birth or a low-birth-weight baby."
+      },
+      {
+        "point": "WHO adults over 30; CDC adults over 20",
+        "verdict": "confirmed",
+        "note": "WHO fact sheet: complications most common in children under 5 years and adults over age 30. CDC: children under 5 and adults over 20, pregnant women, weakened immune systems (such as leukaemia or HIV). Both in search results, 2026-12-09. Kept as a stated difference, not blended."
+      },
+      {
+        "point": "WHO recommends vitamin A for children with measles",
+        "verdict": "adjusted",
+        "note": "The fact sheet extract says: for children under 5 with suspected measles, two doses of vitamin A, immediately on diagnosis and repeated the next day (search result, 2026-12-09). Point reworded to 'children under 5 years with suspected measles'; the number and timing of doses are left out on purpose (no schedules)."
+      },
+      {
+        "point": "WHO says countries should aim to reach and keep at least 95% ... in every district",
         "verdict": "removed",
-        "note": "A number with an uncertain owner. As the checker knows the two pages, 7 to 14 days is the CDC wording and the WHO fact sheet says 10 to 14 days; the researcher also saw 7 to 18 days for the rash. None could be read on a live page, so the figure was taken out (numbers only when the source gives them). Add it back, with the right authority named, after reading the WHO fact sheet."
+        "note": "A targeted search of who.int did not show this sentence in the fact sheet; the only 95% in the extract is about where deaths occur. Removed. Restore only if the live page carries it."
       },
       {
-        "point": "Doctors describe first symptoms like a cold: a high temperature, a runny or blocked nose ...",
-        "verdict": "adjusted",
-        "note": "The wording is the NHS list, and the researcher could not confirm that the WHO list includes fever. The point now names the NHS and the United Kingdom and cites the NHS page only."
-      },
-      {
-        "point": "Small white spots may appear inside the cheeks and on the back of the lips; A rash usually appears a few days after the cold-like symptoms",
-        "verdict": "adjusted",
-        "note": "Both sentences use NHS wording (WHO says inside the cheeks only, and face and upper neck). They now say 'The NHS says' and cite the NHS page only, so that two descriptions are not blended."
-      },
-      {
-        "point": "WHO says measles in pregnancy ... can lead to miscarriage, or to the baby being born early with a low birth weight",
-        "verdict": "adjusted",
-        "note": "Pregnancy claim narrowed. As the checker knows the WHO fact sheet, it says dangerous for the mother and the baby born prematurely with a low birth weight; miscarriage (with stillbirth) is on the NHS list of risks in pregnancy. 'Miscarriage' was removed from the WHO sentence because the attribution could not be confirmed. If the live NHS page confirms it, add a separate NHS point."
-      },
-      {
-        "point": "Complications listed by WHO include blindness, encephalitis, severe diarrhoea and pneumonia",
-        "verdict": "adjusted",
-        "note": "Text unchanged. The CDC source id was removed from this point because the sentence states the WHO list."
-      },
-      {
-        "point": "WHO recommends vitamin A for children under 5 years with suspected measles",
-        "verdict": "adjusted",
-        "note": "The researcher flagged that the wording of this WHO sentence has changed between versions (earlier versions: all children or adults with measles). Restated as children with measles, which both versions support, with no doses or timing. Added the protective line that vitamin A is given by a doctor or health worker and is not started at home without medical advice (content rule 4). Confirm the age group on the live fact sheet."
-      },
-      {
-        "point": "Jordan's Ministry of Health, with WHO and UNICEF, ran a national catch-up campaign",
-        "verdict": "adjusted",
-        "note": "'Ran' changed to 'organised', because the WHO and UNICEF statement may have been issued when the campaign was starting. A campaign by the Ministry of Health beginning in mid-October 2023 is confirmed in Barakat et al., Vaccines 2023 (PubMed Central, doi 10.3390/vaccines11111672)."
-      },
-      {
-        "point": "A phone call first lets the clinic prepare",
-        "verdict": "adjusted",
-        "note": "Sentence taken out of the point. It was the researcher's own explanation, not something the NHS extract says. The point now keeps only the NHS advice to phone before going in because measles spreads easily."
-      },
-      {
-        "point": "If you are pregnant, or care for a young baby, and have been near someone with measles, phone your doctor or health centre",
+        "point": "Jordan's Ministry of Health, with WHO and UNICEF, organised a national catch-up campaign",
         "verdict": "removed",
-        "note": "The researcher marked it unverified and it cited the WHO fact sheet, which does not give this advice. It could not be verified in this session, so it was deleted as instructed. Worth restoring: as the checker knows the NHS page, it asks for an urgent appointment when a baby under 1 year has been in contact with measles, or when a pregnant woman or a person with a weakened immune system has been in close contact. Add it as an NHS point once the live page confirms the wording."
+        "note": "The extract of the WHO and UNICEF statement did not show the campaign sentence, and the PubMed abstract of Barakat et al., Vaccines 2023 (doi 10.3390/vaccines11111672, record seen 2026-12-09) confirms only a measles outbreak in Jordan in 2023. Removed; replaced by two confirmed sentences of the statement (free of charge for targeted children; WHO prequalification means global standards of quality, safety and efficacy). Worth restoring from the EMRO campaign pages once read."
       },
       {
-        "point": "These are the signs listed by the NHS in the United Kingdom",
-        "verdict": "adjusted",
-        "note": "Changed to 'lists these among its emergency signs', because the full NHS 999 list was not seen and probably has more items (for example a child who is limp, floppy or not responding normally). Emergency signs must be copied exactly from the live page before release."
+        "point": "MR vaccine in Jordan safe and effective, free of charge; WHO prequalification",
+        "verdict": "added",
+        "note": "Statement extract: the MR vaccine, provided free of charge for targeted children in Jordan, is safe and effective at protecting children from deadly disease and outbreaks; WHO prequalification means the vaccine meets global standards of quality, safety and efficacy. Search result, 2026-12-09."
       },
       {
-        "point": "The NHS also lists a rash that does not fade when a glass is pressed against it, and a stiff neck or finding light uncomfortable",
-        "verdict": "adjusted",
-        "note": "Kept, with 'The NHS list also includes'. The researcher saw it attributed once to the nhs.uk measles page and once to a local NHS trust guide. The checker knows these two items as part of the NHS 999 wording but could not confirm them on the measles page; delete the point if the live page does not carry them."
+        "point": "A Ministry of Health health centre or maternal and child health clinic can check a child's vaccination record",
+        "verdict": "unconfirmed",
+        "note": "A signpost, not a statement of the cited page. No Ministry of Health page could be searched within the allowance. The specialist may prefer to cite the Ministry's vaccination programme page used in other topics."
       },
       {
-        "point": "This was slightly below the 86% recorded in 2019",
-        "verdict": "adjusted",
-        "note": "'Slightly' removed; it is a judgement the source extract does not make. The 2025 figures (72 000 deaths, 770 000 in 2000, more than 60 million deaths prevented, 84% first-dose coverage) are from the researcher's extract of the WHO fact sheet and could not be re-checked; no 2025 report was found on PubMed."
+        "point": "NHS first symptoms, white spots, rash, skin colour, unlikely after both doses",
+        "verdict": "confirmed",
+        "note": "Seen in NHS-site extracts, 2026-12-09: starts with cold-like symptoms, rash a few days later; 'Small white spots may appear inside the cheeks and on the back of the lips a few days later'; 'The rash looks brown or red on white skin. It may be harder to see on brown and black skin'; unlikely to be measles after two vaccine doses or measles before. The last search returned these from NHS 111 Wales and regional NHS pages that reuse the national text, not from nhs.uk itself. Not shown: the full list of first symptoms and 'starts on the face and behind the ears'."
       },
       {
-        "point": "In Jordan ... 163 measles cases were reported in 7 governorates; approximately 112 000 children under 5 years",
+        "point": "NHS: ask for an urgent doctor's appointment if you think you or your child may have measles",
+        "verdict": "confirmed",
+        "note": "nhs.uk measles page extract: ask for an urgent GP appointment or get help from NHS 111 if you think you or your child may have measles. Search result, 2026-12-09."
+      },
+      {
+        "point": "NHS: phone the clinic before you go in",
+        "verdict": "unconfirmed",
+        "note": "Not shown in an NHS extract. The CDC extract gives the same advice for hospitals (call before arrival). Kept on the researcher's extract."
+      },
+      {
+        "point": "NHS 111 Wales: baby under 1 year in contact, pregnant woman or weakened immune system in close contact",
+        "verdict": "added",
+        "note": "Restores the exposure point the first checker removed. Extract: urgent GP appointment or NHS 111 Wales if your child is under 1 year old and has come into contact with someone who has measles; also close contact in pregnancy or with a weakened immune system. Search results, 2026-12-09. Attributed to NHS 111 Wales, the page it was shown for."
+      },
+      {
+        "point": "CDC: phone your doctor straight away if you have been near someone with measles",
+        "verdict": "added",
+        "note": "CDC page extract: immediately call your healthcare provider if you have been exposed. Search result, 2026-12-09."
+      },
+      {
+        "point": "NHS: off school for at least 4 days from when the rash first appears",
+        "verdict": "confirmed",
+        "note": "NHS-site extracts: infectious until about 4 days after the rash first appears; children cannot go back to school or nursery until at least 4 days after the rash starts. The CDC extract agrees (isolated for 4 days after the rash). Search results, 2026-12-09."
+      },
+      {
+        "point": "NHS emergency signs",
         "verdict": "adjusted",
-        "note": "'The same report' changed to 'The same statement'. Partly corroborated on PubMed: over 160 reported cases in the 2023 outbreak (doi 10.3390/vaccines11111672) and hospital admissions in Irbid from April 2023 (doi 10.2147/IDR.S518009). The exact 163, the 7 governorates and the 112 000 children could not be confirmed and rest on the researcher's extract of the WHO EMRO page."
+        "note": "nhs.uk extract of the 999 list: seizures; severe difficulty breathing (gasping, choking or not able to get words out); sudden confusion; a rash that does not fade under the glass test; a stiff neck or discomfort from light. 'Unable to stay awake' was shown in the NHS 111 Wales list, so that page is cited too. The description of severe breathing difficulty was added as a point. The nhs.uk extract was cut short, so the wording stays 'lists these among'; the full list must be copied from the live page before release. Search results, 2026-12-09."
+      },
+      {
+        "point": "CDC emergency signs",
+        "verdict": "adjusted",
+        "note": "Now the list as the extract gives it: trouble breathing or breathing faster than normal; pain when breathing or coughing; dehydration; fever or headache that will not stop; confusion or severe weakness; blue colour around the mouth or difficulty feeding in young children. 'Breathing faster than normal' and 'confusion or severe weakness' were missing and are added; 'trouble feeding' is confirmed. Phoning the hospital before arrival confirmed. Search result, 2026-12-09."
+      },
+      {
+        "point": "WHO figures for 2025",
+        "verdict": "confirmed",
+        "note": "Fact sheet extract: 72 000 deaths in 2025, mostly unvaccinated or under-vaccinated children under 5; down from 770 000 in 2000; more than 60 million deaths averted 2000 to 2025; first-dose coverage 84% in 2025, 'slightly below' 86% in 2019. 'Slightly' restored because the source says it. Regional WHO pages still show the older 2024 figures (95 000 deaths). Search results, 2026-12-09."
+      },
+      {
+        "point": "Jordan: 163 cases, seven governorates, approximately 112 000 children under five",
+        "verdict": "confirmed",
+        "note": "Statement extract: approximately 112,000 children under five years missed routine doses since the COVID-19 pandemic; outbreak 'earlier in April 2023, when 163 measles cases were reported in seven governorates'. Search result, 2026-12-09. 'Seven' and 'five' written as the source writes them."
+      },
+      {
+        "point": "Onset of symptoms after contact",
+        "verdict": "removed",
+        "note": "Still left out. WHO pages differ in the extracts: the WHO Africa page says 7 to 14 days after exposure, the WHO topic page 10 to 14 days after infection; the fact sheet's own sentence was not shown."
       },
       {
         "point": "Arabic: more than 60 million deaths",
         "verdict": "adjusted",
-        "note": "In the Arabic line the number is written in words (ستين مليون), because the checking tool reads digits followed by the letters of 'million' in Arabic as a dose. The English keeps the figure 60 million."
+        "note": "Number written in words in Arabic (ستين مليون) because the checking tool reads digits followed by the Arabic letters of 'million' as a dose. English keeps 60 million."
       }
     ]
   }

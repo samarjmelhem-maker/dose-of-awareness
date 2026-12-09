@@ -3,8 +3,12 @@
 // What it does: turns a typed or spoken question into search words, folds everyday names,
 // Levantine wording and common misspellings into one idea (kb.concepts), and scores every
 // reviewed answer (kb.cards) and every health topic (health.topics) against it.
+// The rumour-or-fact items (health.rumours and the older statements in kb.mythfact) are
+// searchable too, when asked for: a typed claim ("is it true that…", «سمعت أن…», or the
+// claim itself) finds its correction.
 // It also spots the few questions that need one clarifying question first, picks the
-// paragraphs that ground a longer answer, and works out which sources stand behind a reply.
+// paragraphs that ground a longer answer, works out which sources stand behind a reply,
+// and notices a vaccine subject that belongs to the campaign's other doctor.
 //
 // What it costs: nothing. Everything runs on the device; no page access and no network.
 //
@@ -15,6 +19,9 @@
 //   A search over an index that is still being built finishes it first, so results never differ.
 //   best(index, "هل مطعوم الإنفلونزا يسبّب الإنفلونزا؟", { lang: "ar" })
 //     -> { type: "card", card, score, coverage, confident } or null
+//   search(index, "is it true that …", { rumours: true })   // also { type: "rumour", rumour, score, hits }
+//   search(index, "…", { type: "rumour" })                  // the rumour-or-fact items only (for a search box)
+//   Rumours are left out unless asked for, so that a caller written for answers and topics gets only those.
 
 import { detectLang, normalizeAr, normalizeEn, tokens } from "./text.js";
 
@@ -30,6 +37,13 @@ const EXACT_BUTTON = 1000;
 const CONFIDENT_COVERAGE = 0.42;
 const CONFIDENT_LEAD = 1.08;
 const TIE = 0.05;
+// A rumour-or-fact item competes with the answers and topics only when the question states most of its claim.
+const CLAIM_SHARE = 0.6;
+// Such an item comes before a health topic that fits about as well; more so when the question is put as hearsay,
+// and before the topic it belongs to. A reviewed vaccine answer still comes first when the two fit equally well.
+const RUMOUR_LIFT = 1.15;
+const HEARSAY_LIFT = 1.2;
+const OWN_TOPIC_LIFT = 1.5;
 
 const CONCEPT_PREFIX = "zz";
 const TASHKEEL = /[ؐ-ًؚ-ٰٟۖ-ۭـ]/g;
@@ -51,6 +65,87 @@ function markUmrah(text) {
   s = s.replace(UMRAH_PATTERNS[1], `$1 ${CONCEPT_PREFIX}travel `);
   s = s.replace(UMRAH_PATTERNS[2], `$1$2 ${CONCEPT_PREFIX}travel `);
   return s;
+}
+
+// The ways people bring up something they were told ("is it true that", "I heard that", «هل صحيح أن», «سمعت أن»,
+// «بقولوا إنو», «قالولي»). They say nothing about the subject, so the search reads the sentence without them.
+const SITES_EN = "facebook|whatsapp|tiktok|tik tok|instagram|youtube|telegram|twitter|social media|the internet|the news|the web|a group|google";
+const TELLERS_EN = "they|people|some people|many people|someone|somebody|everyone|everybody|a friend|a neighbou?r|a relative|a doctor|my (?:neighbou?r|friends?|sister|brother|mother|mum|mom|father|dad|mother[- ]in[- ]law|sister[- ]in[- ]law|husband|wife|family|aunt|uncle|cousin|colleague|grandmother|grandma|in[- ]laws)";
+const HEARSAY_EN = [
+  new RegExp(`\\b(?:is|was|isn['’]?t) (?:it|that|this) (?:really |actually |even )?(?:true|correct|right|a fact|a myth|a rumou?r|just a rumou?r)(?: or (?:not|false|a rumou?r|a myth))?(?: that)?\\b[,:]?`, "gi"),
+  new RegExp(`\\b(?:i|we)(?:['’]ve| have)? (?:just |once |also )?(?:heard|read|saw|seen|was told|were told|been told|came across)(?: somewhere| online| it| this)?(?: (?:on|in|from) (?:${SITES_EN}|${TELLERS_EN}))?(?: that)?\\b[,:.]?`, "gi"),
+  new RegExp(`\\b(?:${TELLERS_EN})(?: all| always| keeps?| keep)? (?:say|says|said|saying|think|thinks|told me|tells? me|claims?|claimed|believes?|insists?)(?: that)?\\b[,:]?`, "gi"),
+  new RegExp(`\\b(?:on|in) (?:${SITES_EN})\\b[,:.]?`, "gi"),
+  /[,;.]?\s*\b(?:is (?:it|that|this) (?:really )?(?:true|right|correct)|true or false|right|true)\s*\?+\s*$/gi,
+];
+const THAT_AR = "(?:\\s+(?:ان|انه|انو|انها|انهم|انك|بانه|بان))?";
+const TELLERS_AR = "جارتي|جاري|صاحبتي|صاحبي|صديقتي|صديقي|حماتي|امي|ابوي|اختي|اخوي|جوزي|زوجي|مرتي|زوجتي|ستي|جدتي|خالتي|عمتي|الناس|ناس|كثيرون|كتير ناس|الكل|اهلي|اهل جوزي|قرايبي|الجيران";
+const SITES_AR = "(?:ال)?(?:فيسبوك|فيس بوك|فيس|واتساب|واتس اب|واتس|تيك توك|تيكتوك|انستغرام|انستا|يوتيوب|تلغرام|تويتر|انترنت|نت|جروب|قروب|مجموعه العائله|مواقع التواصل)";
+const HEARSAY_AR = [
+  new RegExp(`${EDGE}(?:هل\\s+)?(?:صحيح|صح|حقيقي|فعلا|معقول|مزبوط|مظبوط)(?:\\s+(?:الكلام|اللي بنسمعه|ما يقال))?${THAT_AR}${END}`, "g"),
+  new RegExp(`${EDGE}(?:هل\\s+)?(?:هي|هذه|هاي|هذا|هاد)\\s+(?:اشاعه|اشاعة|شائعة|شائعه|خرافه|خرافة|حقيقه|حقيقة)${THAT_AR}${END}`, "g"),
+  new RegExp(`${EDGE}(?:و|ف)?(?:انا\\s+)?(?:سمعت|سامعه|سامعة|سامع|قريت|قرات|شفت|وصلني|وصلتني رساله|وصلتني رسالة)(?:\\s+(?:على|ع|عن|من|في|ب)\\s*(?:${SITES_AR}|${TELLERS_AR}))?${THAT_AR}${END}`, "g"),
+  new RegExp(`${EDGE}(?:و|ف)?(?:بقولوا|بيقولوا|بقولو|بيقولو|يقولون|يقولوا|بحكوا|بيحكوا|بحكو|قالوا|قالو|يقال|بنسمع|منسمع|قالولي|قالوا لي|قالتلي|قالت لي|قاللي|قال لي|حكولي|حكوا لي|حكتلي|حكت لي|حكالي|خبروني|خبرتني)${THAT_AR}${END}`, "g"),
+  new RegExp(`${EDGE}(?:${TELLERS_AR})\\s+(?:بتقول|تقول|بقول|يقول|بقولوا|بيقولوا|يقولون|قالت|قال|قالوا|حكت|حكى|حكوا|بتحكي|بحكي|بحكوا)(?:\\s+لي)?${THAT_AR}${END}`, "g"),
+  new RegExp(`${EDGE}(?:على|ع|في|ب)\\s*${SITES_AR}${END}`, "g"),
+  new RegExp(`[،,؛.]?\\s*(?:هل\\s+)?(?:هذا|هاد|هاي|هذه|الكلام)?\\s*(?:صحيح|صح|مزبوط|مظبوط|حقيقي)\\s*[؟?]+\\s*$`, "g"),
+];
+
+// The sentence without the hearsay opening, and whether one was found. A sentence that is nothing but the
+// opening is returned as it came.
+function withoutHearsay(text, lang) {
+  const raw = String(text || "");
+  let s = raw;
+  if (lang === "ar") {
+    s = s.replace(TASHKEEL, "").replace(/[أإآٱ]/g, "ا");
+    for (const re of HEARSAY_AR) s = s.replace(re, (m, edge) => (typeof edge === "string" ? edge : "") + " ");
+  } else {
+    for (const re of HEARSAY_EN) s = s.replace(re, " ");
+  }
+  s = s.replace(/\s+/g, " ").trim();
+  const found = s.length < raw.replace(/\s+/g, " ").trim().length - 2;
+  if (!found || !/[A-Za-z؀-ۿ]{2}/.test(s)) return { text: raw, found: false };
+  return { text: s, found: true };
+}
+
+// True when a sentence is put as something the person was told or read.
+export function hearsay(text, lang) {
+  return withoutHearsay(text, lang || detectLang(text)).found;
+}
+
+// Every rumour-or-fact item in one shape, the newer sets first:
+//   { id, group, verdict, statement, fact, why, step, topicId, cardId, src, pending }
+// An older vaccine statement (kb.mythfact) has no text of its own beside the statement: its fact is the reviewed
+// answer it is tied to, word for word, and it is marked fromCard.
+export function rumours(kb, health) {
+  const out = [];
+  const seen = new Set();
+  for (const item of (health && Array.isArray(health.rumours) ? health.rumours : [])) {
+    if (!item || !item.id || seen.has(item.id) || !item.statement) continue;
+    seen.add(item.id);
+    out.push(item);
+  }
+  const cards = new Map(((kb && kb.cards) || []).map((c) => [c.id, c]));
+  for (const item of (kb && Array.isArray(kb.mythfact) ? kb.mythfact : [])) {
+    const card = item && cards.get(item.cardId);
+    if (!card || !item.id || seen.has(item.id) || !item.statement) continue;
+    seen.add(item.id);
+    out.push({
+      id: item.id,
+      group: "vaccines",
+      verdict: item.verdict === "fact" || item.verdict === "partly" ? item.verdict : "rumour",
+      statement: item.statement,
+      fact: { en: card.en || "", ar: card.ar || "" },
+      why: { en: "", ar: "" },
+      step: { en: "", ar: "" },
+      topicId: "",
+      cardId: card.id,
+      src: (item.sources && item.sources.length ? item.sources : card.sources || []).slice(),
+      pending: false,
+      fromCard: true,
+    });
+  }
+  return out;
 }
 
 // Everyday question words that carry no topic (in their folded spelling).
@@ -225,6 +320,10 @@ function emptyIndex(kb, health) {
     buttons: new Map(),
     cardById: new Map(),
     topicById: new Map(),
+    rumours: rumours(kb, health),
+    rumourDocs: { ar: [], en: [] },
+    rumourById: new Map(),
+    idfAll: { ar: new Map(), en: new Map() },
     passages: [],
     passageIdf: new Map(),
     passageMaxIdf: 1,
@@ -272,6 +371,15 @@ function* build(index) {
         yield;
       }
     }
+  }
+  for (const item of index.rumours) {
+    for (const lang of ["en", "ar"]) {
+      collectVocabulary(index, item.statement && item.statement[lang], lang);
+      if (!item.fromCard) collectVocabulary(index, item.fact && item.fact[lang], lang);
+      collectVocabulary(index, item.why && item.why[lang], lang);
+      for (const k of (item.keywords && item.keywords[lang]) || []) collectVocabulary(index, k, lang);
+    }
+    yield;
   }
   for (const w of index.vocabulary) {
     if (w.length < 5 || w.startsWith(CONCEPT_PREFIX)) continue;
@@ -321,6 +429,32 @@ function* build(index) {
     const n = index.docs[lang].length || 1;
     for (const [t, count] of df) index.idf[lang].set(t, Math.log(1 + n / count));
     index.maxIdf[lang] = Math.log(1 + n);
+  }
+
+  // One entry per rumour-or-fact item and language. They are kept apart from the answers and topics, so that
+  // adding a set of rumours never changes how an answer or a topic is scored.
+  for (const item of index.rumours) {
+    index.rumourById.set(item.id, item);
+    for (const lang of ["en", "ar"]) {
+      const statement = (item.statement && item.statement[lang]) || "";
+      if (!statement) continue;
+      const doc = makeDoc(index, { type: "rumour", id: item.id, rumour: item, lang, module: item.group });
+      addPhrases(index, doc, [statement, ...((item.keywords && item.keywords[lang]) || [])], lang);
+      addField(doc, analyse(index, item.fact && item.fact[lang], lang), item.fromCard ? FIELD.text : FIELD.summary);
+      addField(doc, analyse(index, item.why && item.why[lang], lang), FIELD.text);
+      // the words that make the claim: the question must state most of them
+      doc.claim = [...new Set(analyse(index, statement, lang))].filter((t) => weightOf(index, t) >= 0.4);
+      index.rumourDocs[lang].push(doc);
+    }
+    yield;
+  }
+  for (const lang of ["en", "ar"]) {
+    const all = new Map(index.idf[lang]);
+    const df = new Map();
+    for (const doc of index.rumourDocs[lang]) for (const t of doc.fields.keys()) if (!all.has(t)) df.set(t, (df.get(t) || 0) + 1);
+    const n = (index.docs[lang].length + index.rumourDocs[lang].length) || 1;
+    for (const [t, count] of df) all.set(t, Math.min(index.maxIdf[lang], Math.log(1 + n / count)));
+    index.idfAll[lang] = all;
   }
 
   // Paragraphs and table rows of the clinical chapters, for grounding a longer answer.
@@ -445,8 +579,7 @@ export function createIndexAsync(kb, health, { slice = 6, pause } = {}) {
 }
 
 
-function scoreDoc(index, doc, query, lang) {
-  const idf = index.idf[lang];
+function scoreDoc(index, doc, query, lang, idf = index.idf[lang]) {
   let score = 0;
   let strong = 0;
   const hits = [];
@@ -503,17 +636,67 @@ function readQuery(index, text, lang) {
   return { list, set, total, signature: [...set].sort().join(" ") };
 }
 
+// The rumour-or-fact items that fit a question. every: all that share a word with it (a search box);
+// otherwise only those whose claim the question states.
+function rumourResults(index, query, lang, { every = false, module, heard = false } = {}) {
+  const idf = index.idfAll[lang];
+  let total = 0;
+  for (const t of query.set) total += (idf.has(t) ? weightOf(index, t) * idf.get(t) : UNKNOWN_WEIGHT * index.maxIdf[lang]) * FIELD.keyword;
+  const out = [];
+  for (const doc of index.rumourDocs[lang]) {
+    if (module && doc.module !== module) continue;
+    const found = scoreDoc(index, doc, query, lang, idf);
+    if (!found) continue;
+    let all = 0;
+    let said = 0;
+    for (const t of doc.claim) {
+      const w = weightOf(index, t) * (idf.get(t) || 1);
+      all += w;
+      if (query.set.has(t)) said += w;
+    }
+    const claim = all ? said / all : 0;
+    const worded = doc.wordings.has(query.signature);
+    if (!every && claim < CLAIM_SHARE && !worded) continue;
+    out.push({
+      type: "rumour",
+      rumour: doc.rumour,
+      score: found.score,
+      coverage: total ? Math.min(1, found.base / total) : 0,
+      strong: found.strong,
+      hits: found.hits,
+      claim,
+      lift: RUMOUR_LIFT * (heard ? HEARSAY_LIFT : 1),
+    });
+  }
+  out.sort((a, b) => b.score - a.score);
+  return out;
+}
+
+// Does a rumour-or-fact result come before this answer or topic?
+function rumourFirst(r, other) {
+  if (other.score >= EXACT_BUTTON) return false;
+  // a reviewed vaccine answer that fits equally well keeps its place
+  if (other.type === "card") return r.score > other.score * (1 + TIE);
+  const own = !!r.rumour.topicId && !!other.topic && other.topic.id === r.rumour.topicId;
+  return r.score * r.lift * (own ? OWN_TOPIC_LIFT : 1) >= other.score * (1 - TIE);
+}
+
 // The answers that fit a question, best first.
-// Each result: { type: "card" | "topic", card?, topic?, section?, score, coverage, hits }.
-export function search(index, text, { lang, limit = 5, module } = {}) {
+// Each result: { type: "card" | "topic", card?, topic?, section?, score, coverage, hits }, and, when rumours are
+// asked for (rumours: true, or type: "rumour" for those alone), { type: "rumour", rumour, score, coverage, hits }.
+export function search(index, text, { lang, limit = 5, module, type, rumours: withRumours = false } = {}) {
   ready(index);
   const language = lang || detectLang(text);
-  const query = readQuery(index, text, language);
+  const heard = withoutHearsay(text, language);
+  let query = readQuery(index, heard.text, language);
+  if (heard.found && !query.set.size) query = readQuery(index, text, language);
+  if (type === "rumour") return query.set.size ? rumourResults(index, query, language, { every: true, module, heard: heard.found }).slice(0, limit) : [];
   const button = index.buttons.get(exactKey(text));
   if (!query.set.size && !button) return [];
   const results = [];
   for (const doc of index.docs[language]) {
     if (module && doc.module !== module) continue;
+    if (type && doc.type !== type) continue;
     const found = scoreDoc(index, doc, query, language);
     const exact = doc.type === "card" && button === doc.id;
     if (!found && !exact) continue;
@@ -539,19 +722,45 @@ export function search(index, text, { lang, limit = 5, module } = {}) {
     if (close && a.type !== b.type) return a.type === "card" ? -1 : 1;
     return b.score - a.score || (a.type === "card" ? -1 : 1);
   });
-  return results.slice(0, limit);
+  if (!withRumours || type || !index.rumourDocs[language].length) return results.slice(0, limit);
+  // The rumour-or-fact items whose claim the question states take their place among the answers and topics,
+  // whose own order stays as it is.
+  const found = rumourResults(index, query, language, { module, heard: heard.found });
+  if (!found.length) return results.slice(0, limit);
+  const slots = results.map(() => []);
+  const last = [];
+  for (const r of found) {
+    const at = results.findIndex((other) => rumourFirst(r, other));
+    (at < 0 ? last : slots[at]).push(r);
+  }
+  const merged = [];
+  results.forEach((other, i) => merged.push(...slots[i], other));
+  merged.push(...last);
+  return merged.slice(0, limit);
+}
+
+// A rumour-or-fact item and the answer or topic it is tied to are one subject: neither makes the other unsure.
+function sameSubject(a, b) {
+  const [r, other] = a.type === "rumour" ? [a, b] : b.type === "rumour" ? [b, a] : [null, null];
+  if (!r || other.type === "rumour") return false;
+  return (!!other.card && other.card.id === r.rumour.cardId) || (!!other.topic && other.topic.id === r.rumour.topicId);
 }
 
 // The single best answer, and whether it is sure enough to be given without asking the AI.
-export function best(index, text, { lang, module } = {}) {
-  const results = search(index, text, { lang, limit: 3, module });
+// rumours: true lets a rumour-or-fact item be the best answer when the question states its claim.
+export function best(index, text, { lang, module, rumours: withRumours = false } = {}) {
+  const results = search(index, text, { lang, limit: withRumours ? 6 : 3, module, rumours: withRumours });
   const top = results[0];
   if (!top || top.score <= 0) return null;
-  const next = results[1];
-  const clear = !next || top.score >= next.score * CONFIDENT_LEAD || top.score >= EXACT_BUTTON;
+  const next = withRumours ? results.slice(1).find((r) => !sameSubject(top, r)) : results[1];
+  const lift = top.type === "rumour" && next && next.type === "topic" ? top.lift : 1;
+  const clear = !next || top.score * lift >= next.score * CONFIDENT_LEAD || top.score >= EXACT_BUTTON;
   const confident = top.strong >= 1 && top.coverage >= CONFIDENT_COVERAGE && clear;
   const out = { type: top.type, score: top.score, coverage: top.coverage, confident, hits: top.hits };
-  if (top.type === "card") out.card = top.card;
+  if (top.type === "rumour") {
+    out.rumour = top.rumour;
+    out.claim = top.claim;
+  } else if (top.type === "card") out.card = top.card;
   else {
     out.topic = top.topic;
     out.section = top.section;
@@ -746,6 +955,7 @@ export function passages(index, text, { lang, limit = 6 } = {}) {
 
 function sourcesOf(result) {
   if (!result) return [];
+  if (result.type === "rumour" || result.rumour) return (result.rumour && result.rumour.src) || [];
   if (result.type === "card" || result.card) return result.card.sources || [];
   const points = (result.section && result.section.points) || [];
   return points.slice(0, 4).flatMap((p) => p.src || []);

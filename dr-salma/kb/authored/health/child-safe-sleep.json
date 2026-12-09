@@ -1,0 +1,750 @@
+{
+  "id": "child-safe-sleep",
+  "group": "children",
+  "title": {
+    "en": "Safe sleep for babies: lowering the risk of sudden infant death",
+    "ar": "النوم الآمن للرضيع: تقليل خطر الموت المفاجئ"
+  },
+  "summary": {
+    "en": "Health authorities advise the same simple steps for every sleep: place the baby on the back, on a firm, flat surface of the baby's own, with nothing soft around, in the parents' room for the first months. Keeping the baby away from smoke and from getting too hot lowers the risk too. Authorities in the United States and the United Kingdom both say never to fall asleep with a baby on a sofa or armchair.",
+    "ar": "تنصح الجهات الصحية بالخطوات البسيطة نفسها في كل نومة: الرضيع على ظهره، على فرشة متماسكة ومستوية في سرير خاص به، بلا أي شيء طريّ حوله، وفي غرفة والديه في الأشهر الأولى. وإبعاده عن الدخان وعن الحرّ الزائد يقلّل الخطر أيضاً. وتتفق الجهات الصحية في الولايات المتحدة والمملكة المتحدة على عدم النوم مع الرضيع على الكنبة أو الكرسي الوثير أبداً."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "What are sudden infant death and safe sleep?",
+        "ar": "ما موت الرضيع المفاجئ؟ وما النوم الآمن؟"
+      },
+      "points": [
+        {
+          "en": "Sudden infant death syndrome, often shortened to SIDS, is the name doctors use when a baby under one year old dies suddenly and no cause can be found.",
+          "ar": "متلازمة موت الرضيع المفاجئ (Sudden Infant Death Syndrome)، وتُختصر إلى SIDS، هي الاسم الذي يطلقه الأطباء على وفاة طفل لم يكمل سنته الأولى فجأة، من دون أن يُعرف لوفاته سبب.",
+          "src": [
+            "H-CUREUS-SIDS-AWARENESS-SAUDI",
+            "H-CDC-SUID-DATA"
+          ]
+        },
+        {
+          "en": "In the United States, the Centers for Disease Control and Prevention (CDC) counts three kinds of sudden unexpected infant death: SIDS, accidental suffocation or strangulation in bed, and deaths of unknown cause.",
+          "ar": "في الولايات المتحدة، تعدّ المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC) ثلاثة أنواع من وفاة الرضيع المفاجئة غير المتوقعة: متلازمة موت الرضيع المفاجئ، والاختناق أو الخنق غير المقصود في الفراش، ووفيات لم يُعرف سببها.",
+          "src": [
+            "H-CDC-SUID-DATA",
+            "H-AAP-SAFE-SLEEP-2022"
+          ]
+        },
+        {
+          "en": "CDC figures for the United States in 2022 show SIDS as 41% of sudden unexpected infant deaths, deaths of unknown cause as 31%, and accidental suffocation or strangulation in bed as 28%.",
+          "ar": "تُظهر أرقام المراكز الأمريكية (CDC) لعام 2022 في الولايات المتحدة أن متلازمة موت الرضيع المفاجئ شكّلت 41% من وفيات الرضّع المفاجئة غير المتوقعة، والوفيات التي لم يُعرف سببها 31%، والاختناق أو الخنق غير المقصود في الفراش 28%.",
+          "src": [
+            "H-CDC-SUID-CAUSE-2022"
+          ]
+        },
+        {
+          "en": "Safe sleep means the simple habits that lower these risks at every sleep, day and night. The advice below comes from the American Academy of Pediatrics (AAP) 2022 recommendations, the CDC and the United Kingdom's NHS.",
+          "ar": "النوم الآمن عادات بسيطة تقلّل هذه المخاطر في كل نومة، في الليل وفي قيلولة النهار. والنصائح التالية مأخوذة من توصيات الأكاديمية الأمريكية لطب الأطفال (AAP) لعام 2022، ومن المراكز الأمريكية (CDC)، ومن هيئة الخدمات الصحية الوطنية البريطانية (NHS).",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-CDC-SLEEP-SAFELY",
+            "H-NHS-REDUCE-SIDS-RISK"
+          ]
+        },
+        {
+          "en": "In a 2023 survey of 277 mothers of babies in Saudi Arabia, 64% placed their baby on the back to sleep and 54% had heard of SIDS. This advice is new to many families.",
+          "ar": "في استطلاع أُجري عام 2023 وشمل 277 أماً لأطفال رضّع في السعودية، كانت 64% منهن يضعن الرضيع على ظهره عند النوم، و54% سمعن بمتلازمة موت الرضيع المفاجئ. فهذه النصائح جديدة على كثير من الأسر.",
+          "src": [
+            "H-CUREUS-SIDS-AWARENESS-SAUDI"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "What do the authorities advise for every sleep?",
+        "ar": "بماذا تنصح الجهات الصحية في كل نومة؟"
+      },
+      "points": [
+        {
+          "en": "On the back, every time. In the United States, the AAP advises that every caregiver places the baby on the back for every sleep until the first birthday. In the United Kingdom, the NHS also advises back sleeping.",
+          "ar": "على الظهر في كل مرة. في الولايات المتحدة تنصح الأكاديمية (AAP) بأن يضع كل من يرعى الرضيع الطفلَ على ظهره في كل نومة حتى يتمّ سنته الأولى. وفي المملكة المتحدة تنصح الهيئة (NHS) كذلك بالنوم على الظهر.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-NHS-REDUCE-SIDS-RISK"
+          ]
+        },
+        {
+          "en": "If a baby rolls over during sleep, the NHS advises moving the baby onto the back again, until the baby can roll from back to front and back again without help.",
+          "ar": "وإذا انقلب الرضيع في نومه، تنصح الهيئة البريطانية (NHS) بإعادته إلى ظهره، إلى أن يصير قادراً وحده على الانقلاب من ظهره إلى بطنه ثم العودة إلى ظهره.",
+          "src": [
+            "H-NHS-REDUCE-SIDS-RISK"
+          ]
+        },
+        {
+          "en": "On a firm, flat surface of the baby's own. The AAP and the CDC describe a firm mattress that is not tilted, in a cot made for babies, covered only by a fitted sheet.",
+          "ar": "على سطح متماسك ومستوٍ خاص بالرضيع. تصف الأكاديمية (AAP) والمراكز الأمريكية (CDC) فرشة متماسكة غير مائلة، في سرير مصنوع للرضّع، لا يغطيها إلا شرشف مشدود على قياسها.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-CDC-SLEEP-SAFELY"
+          ]
+        },
+        {
+          "en": "Nothing soft in the cot. The CDC lists blankets, pillows, bumper pads and soft toys as things to keep out of a baby's sleep area. In the United Kingdom, the NHS advises against duvets, quilts, pillows and baby nests.",
+          "ar": "لا شيء طريّ في السرير. تذكر المراكز الأمريكية (CDC) البطانيات والمخدات وواقيات جوانب السرير والألعاب المحشوّة ضمن ما يبقى خارج مكان نوم الرضيع. وفي المملكة المتحدة تنصح الهيئة (NHS) بتجنّب اللحف والأغطية المبطّنة والمخدات وأعشاش النوم (baby nests).",
+          "src": [
+            "H-CDC-SLEEP-SAFELY",
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-NHS-REDUCE-SIDS-RISK"
+          ]
+        },
+        {
+          "en": "Advice on blankets differs. In the United States, the AAP and the CDC say no blankets in the cot. In the United Kingdom, the NHS describes light blankets tucked in securely, feet at the foot of the cot, head uncovered.",
+          "ar": "تختلف النصيحة في البطانيات. في الولايات المتحدة تقول الأكاديمية (AAP) والمراكز (CDC): لا بطانيات في سرير الرضيع. وفي المملكة المتحدة تصف الهيئة (NHS) بطانيات خفيفة تُثبَّت أطرافها جيداً، وقدما الرضيع عند أسفل السرير، ورأسه مكشوف.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-CDC-SLEEP-SAFELY",
+            "H-NHS-REDUCE-SIDS-RISK"
+          ]
+        },
+        {
+          "en": "In the parents' room. In the United States, the AAP and the CDC say ideally for at least the first six months. The NHS in the United Kingdom says at least the first six months, in a separate cot.",
+          "ar": "في غرفة الوالدين. في الولايات المتحدة تقول الأكاديمية (AAP) والمراكز (CDC): يُفضَّل ذلك في الأشهر الستة الأولى على الأقل. وفي المملكة المتحدة تقول الهيئة (NHS): في الأشهر الستة الأولى على الأقل، في سرير خاص به.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-CDC-SLEEP-SAFELY",
+            "H-NHS-REDUCE-SIDS-RISK"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "What raises the risk?",
+        "ar": "ما الذي يزيد الخطر؟"
+      },
+      "points": [
+        {
+          "en": "Tobacco smoke. The NHS says babies who are around cigarette smoke before and after birth have a higher risk of SIDS. The AAP advises avoiding smoke and nicotine during pregnancy and after the birth.",
+          "ar": "دخان التبغ. تقول الهيئة البريطانية (NHS) إن الرضّع الذين يتعرضون لدخان السجائر قبل الولادة وبعدها أكثر عرضة لمتلازمة موت الرضيع المفاجئ. وتنصح الأكاديمية الأمريكية (AAP) بتجنّب الدخان والنيكوتين في الحمل وبعد الولادة.",
+          "src": [
+            "H-NHS-REDUCE-SIDS-RISK",
+            "H-AAP-SAFE-SLEEP-2022"
+          ]
+        },
+        {
+          "en": "The World Health Organization (WHO) says there is no safe level of second-hand smoke, the smoke breathed in from other people's tobacco. Its European office says tobacco smoke can cause SIDS in infancy, and counts waterpipes (argileh) as smoked tobacco.",
+          "ar": "تقول منظمة الصحة العالمية (WHO) إنه لا يوجد مستوى آمن من التدخين السلبي، أي استنشاق دخان تبغ الآخرين. ويقول مكتبها الأوروبي إن دخان التبغ قد يسبّب متلازمة موت الرضيع المفاجئ، ويذكر الأرجيلة ضمن منتجات التبغ المدخَّنة.",
+          "src": [
+            "H-WHO-TOBACCO",
+            "H-WHO-EURO-TOBACCO-HEALTH-EFFECTS"
+          ]
+        },
+        {
+          "en": "In Jordan, the Ministry of Health has run an awareness campaign on second-hand smoke and children. It names sudden infant death and lung infections among the harms.",
+          "ar": "في الأردن، أطلقت وزارة الصحة حملة للتوعية بآثار التدخين السلبي على الأطفال. وتذكر الحملة موت الرضيع المفاجئ والتهابات الرئة ضمن أضراره.",
+          "src": [
+            "H-MOHJO-PASSIVE-SMOKING-CHILDREN"
+          ]
+        },
+        {
+          "en": "A study in Jordan in June 2020 found higher levels of cotinine, a marker of tobacco smoke, in the urine of newborns whose mothers smoked, or breathed other people's smoke, during pregnancy.",
+          "ar": "وجدت دراسة أُجريت في الأردن في حزيران 2020 مستويات أعلى من الكوتينين (cotinine)، وهو علامة على دخان التبغ، في بول المواليد الذين كانت أمهاتهم يدخّنّ في الحمل أو يستنشقن دخان غيرهن.",
+          "src": [
+            "H-AOGH-JORDAN-SMOKING-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Sofas and armchairs. The AAP says a baby should never be placed to sleep on a sofa, couch or armchair, alone or with another person. The NHS says never to sleep with a baby on a sofa or armchair.",
+          "ar": "الكنبة والكرسي الوثير. تقول الأكاديمية الأمريكية (AAP) إن الرضيع لا يوضع أبداً لينام على كنبة أو أريكة أو كرسي وثير، وحده أو مع شخص آخر. وتنصح الهيئة البريطانية (NHS) بعدم النوم مع الرضيع على كنبة أو كرسي وثير أبداً.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-NHS-SIDS"
+          ]
+        },
+        {
+          "en": "Overheating. In the United Kingdom, the NHS describes a room at about 16 to 20C, and removing a layer if the baby's skin is hot or sweaty. The AAP (United States) advises no hats indoors after the first hours.",
+          "ar": "الحرّ الزائد. في المملكة المتحدة تصف الهيئة (NHS) غرفة حرارتها بين 16 و20 درجة مئوية تقريباً، ونزع طبقة من ملابس الرضيع أو غطائه إذا كان جلده ساخناً أو متعرّقاً. وفي الولايات المتحدة تنصح الأكاديمية (AAP) بألّا يُلبَس الرضيع قبعة داخل البيت بعد ساعاته الأولى.",
+          "src": [
+            "H-NHS-REDUCE-SIDS-RISK",
+            "H-AAP-SAFE-SLEEP-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ask",
+      "title": {
+        "en": "What about sharing a bed with a baby?",
+        "ar": "ماذا عن نوم الرضيع في سرير والديه؟"
+      },
+      "points": [
+        {
+          "en": "The wording differs between countries. In the United States, the AAP says it is unable to recommend bed sharing under any circumstances. It advises sharing a room, with the baby on a separate surface close to the parents' bed.",
+          "ar": "تختلف الصياغة من بلد إلى آخر. في الولايات المتحدة تقول الأكاديمية (AAP) إنها لا تستطيع أن توصي بنوم الرضيع في سرير والديه في أي ظرف. وتنصح بأن ينام في غرفتهما، على سطح خاص به قريب من سريرهما.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, NICE asks health professionals to talk with parents about safer practices: a firm, flat mattress, no pillows or duvets near the baby, no other children or pets in the bed, and never a sofa or chair.",
+          "ar": "في المملكة المتحدة، يطلب المعهد الوطني للصحة وجودة الرعاية (NICE) من العاملين الصحيين أن يتحدثوا مع الوالدين عن ممارسات أكثر أماناً: فرشة متماسكة ومستوية، ولا مخدات ولا لحف قرب الرضيع، ولا أطفال آخرون ولا حيوانات أليفة في السرير، ولا نوم على كنبة أو كرسي أبداً.",
+          "src": [
+            "H-NICE-NG194-POSTNATAL-CARE"
+          ]
+        },
+        {
+          "en": "NICE advises strongly against sharing a bed with a baby of low birth weight, or when a parent smokes, has had 2 or more units of alcohol, has taken a medicine that causes drowsiness, or has used recreational drugs.",
+          "ar": "وينصح المعهد (NICE) بشدة بعدم مشاركة السرير مع رضيع وُلد بوزن منخفض، أو إذا كان أحد الوالدين يدخّن، أو شرب وحدتين أو أكثر من الكحول، أو أخذ دواءً يسبّب النعاس، أو تعاطى مخدرات.",
+          "src": [
+            "H-NICE-NG194-POSTNATAL-CARE"
+          ]
+        },
+        {
+          "en": "The NHS gives similar cautions about smoking, alcohol and medicines that cause drowsiness. It also says not to share a bed with a baby born before 37 weeks of pregnancy or weighing less than 2.5kg at birth.",
+          "ar": "وللهيئة البريطانية (NHS) تحذيرات مشابهة تخص التدخين والكحول والأدوية التي تسبّب النعاس. وتنصح كذلك بعدم مشاركة السرير مع رضيع وُلد قبل الأسبوع 37 من الحمل، أو كان وزنه عند الولادة أقل من 2.5 كغم.",
+          "src": [
+            "H-NHS-REDUCE-SIDS-RISK"
+          ]
+        },
+        {
+          "en": "If a parent might doze off while feeding, the AAP says an adult bed is less hazardous than a sofa or armchair, though still not recommended. The baby goes back to the cot as soon as the parent wakes.",
+          "ar": "إذا كان من المحتمل أن يغفو أحد الوالدين وهو يُطعم الرضيع، تقول الأكاديمية الأمريكية (AAP) إن سرير الكبار أقل خطراً من الكنبة أو الكرسي الوثير، مع أنها لا توصي به. ويُعاد الرضيع إلى سريره حالما يستيقظ من كان معه.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022"
+          ]
+        },
+        {
+          "en": "UNICEF UK asks health workers to give parents the facts without frightening or blaming them. It says sleeping with a baby on a sofa or armchair should always be avoided.",
+          "ar": "تطلب اليونيسف في المملكة المتحدة (UNICEF UK) من العاملين الصحيين أن يقدّموا للوالدين الحقائق من غير تخويف ولا لوم. وتقول إن النوم مع الرضيع على كنبة أو كرسي وثير يُتجنَّب دائماً.",
+          "src": [
+            "H-UNICEFUK-COSLEEPING-SIDS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "feeding",
+      "title": {
+        "en": "Do breastfeeding, vaccines and dummies help?",
+        "ar": "هل تفيد الرضاعة الطبيعية والمطاعيم واللهّاية؟"
+      },
+      "points": [
+        {
+          "en": "Breastfeeding. Among its steps to reduce the risk of SIDS, the NHS advises breastfeeding if you can. In the United States, the AAP lists feeding with breast milk among the steps that lower the risk.",
+          "ar": "الرضاعة الطبيعية. تنصح الهيئة البريطانية (NHS) بالرضاعة الطبيعية إن أمكنت، ضمن خطواتها لتقليل خطر متلازمة موت الرضيع المفاجئ. وفي الولايات المتحدة تذكر الأكاديمية (AAP) التغذية بحليب الأم ضمن الخطوات التي تقلّل الخطر.",
+          "src": [
+            "H-NHS-REDUCE-SIDS-RISK",
+            "H-AAP-SAFE-SLEEP-2022"
+          ]
+        },
+        {
+          "en": "Vaccination. The AAP lists routine vaccination among the steps that lower the risk, and the NHS advises keeping a baby's routine vaccines up to date. A health centre or maternal and child health clinic can check your baby's vaccine record.",
+          "ar": "المطاعيم. تذكر الأكاديمية الأمريكية (AAP) مطاعيم الطفولة الروتينية ضمن الخطوات التي تقلّل الخطر، وتنصح الهيئة البريطانية (NHS) بأن يأخذ الرضيع مطاعيمه في مواعيدها. ويمكن للمركز الصحي أو لعيادة الأمومة والطفولة مراجعة دفتر مطاعيم طفلك.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-NHS-REDUCE-SIDS-RISK"
+          ]
+        },
+        {
+          "en": "Dummies. In the United States, the AAP advises offering a dummy (pacifier) at nap time and bedtime. For a breastfed baby it advises waiting until breastfeeding is going well.",
+          "ar": "اللهّاية (المصّاصة). في الولايات المتحدة تنصح الأكاديمية (AAP) بتقديم اللهّاية للرضيع عند القيلولة وعند نوم الليل. وللرضيع الذي يرضع من أمه تنصح بالانتظار حتى تستقر الرضاعة الطبيعية.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS words it more cautiously. It suggests thinking about a dummy to settle a baby to sleep, because some research suggests this can help lower the risk of SIDS.",
+          "ar": "وفي المملكة المتحدة تأتي عبارة الهيئة (NHS) أكثر حذراً: يمكن التفكير في استعمال اللهّاية لتهدئة الرضيع عند النوم، لأن بعض الأبحاث تشير إلى أنها قد تساعد على تقليل خطر متلازمة موت الرضيع المفاجئ.",
+          "src": [
+            "H-NHS-REDUCE-SIDS-RISK"
+          ]
+        },
+        {
+          "en": "The AAP adds that a dummy is never hung around the baby's neck or fastened to the baby's clothes during sleep.",
+          "ar": "وتضيف الأكاديمية (AAP) أن اللهّاية لا تُعلَّق في رقبة الرضيع ولا تُثبَّت في ملابسه وهو نائم أبداً.",
+          "src": [
+            "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP"
+          ]
+        },
+        {
+          "en": "Tummy time is for when the baby is awake. The AAP recommends short spells on the tummy each day while the baby is awake and an adult is watching.",
+          "ar": "وقت البطن (tummy time) يكون والرضيع مستيقظ. توصي الأكاديمية (AAP) بفترات قصيرة على البطن كل يوم، ما دام الرضيع مستيقظاً وأحد الكبار يراقبه.",
+          "src": [
+            "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP",
+            "H-AAP-SAFE-SLEEP-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "myths",
+      "title": {
+        "en": "Common beliefs worth checking",
+        "ar": "معتقدات شائعة تستحق التحقق"
+      },
+      "points": [
+        {
+          "en": "\"Sleeping on the side is just as safe.\" The AAP says side sleeping is not safe and is not advised. It advises placing babies on the back for every sleep.",
+          "ar": "«النوم على الجنب آمن مثل النوم على الظهر.» تقول الأكاديمية الأمريكية (AAP) إن النوم على الجنب غير آمن، ولا تنصح به. وتنصح بوضع الرضيع على ظهره في كل نومة.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022",
+            "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP"
+          ]
+        },
+        {
+          "en": "\"Wrapping the baby tightly prevents sudden death.\" The AAP says there is no evidence that swaddling lowers the risk. It says swaddling stops once a baby shows signs of trying to roll over.",
+          "ar": "«تقميط الرضيع بإحكام يحميه من الموت المفاجئ.» تقول الأكاديمية (AAP) إنه لا دليل على أن القماط (swaddling) يقلّل الخطر. وتقول إن التقميط يتوقف حين تظهر على الرضيع علامات محاولة الانقلاب.",
+          "src": [
+            "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP",
+            "H-AAP-SAFE-SLEEP-2022"
+          ]
+        },
+        {
+          "en": "\"A breathing monitor at home keeps the baby safe.\" The AAP advises against relying on home monitors to lower the risk of SIDS. It warns that products sold for sleep safety can give a false sense of security.",
+          "ar": "«جهاز مراقبة التنفس في البيت يحمي الرضيع.» تنصح الأكاديمية (AAP) بعدم الاعتماد على أجهزة المراقبة المنزلية لتقليل خطر متلازمة موت الرضيع المفاجئ. وتنبّه إلى أن المنتجات التي تُباع على أنها تزيد أمان النوم قد تعطي شعوراً زائفاً بالاطمئنان.",
+          "src": [
+            "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP"
+          ]
+        },
+        {
+          "en": "\"Cot bumpers and pillows make the cot safer.\" The AAP advises keeping the sleep space free of blankets, bumpers, toys and other objects. The CDC also lists bumper pads among the soft things to keep out.",
+          "ar": "«واقيات الجوانب والمخدات تجعل السرير أكثر أماناً.» تنصح الأكاديمية (AAP) بإبقاء مكان النوم خالياً من البطانيات وواقيات الجوانب والألعاب وأي أغراض أخرى. وتذكر المراكز الأمريكية (CDC) واقيات الجوانب ضمن الأشياء الطرية التي تبقى خارج السرير.",
+          "src": [
+            "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP",
+            "H-CDC-SLEEP-SAFELY"
+          ]
+        },
+        {
+          "en": "\"A weighted blanket helps a baby sleep.\" The AAP says weighted blankets, weighted sleep suits and weighted swaddles are not safe on or near a sleeping baby.",
+          "ar": "«البطانية الثقيلة تساعد الرضيع على النوم.» تقول الأكاديمية (AAP) إن البطانيات الثقيلة (weighted blankets) وملابس النوم والأقمطة المزوّدة بأثقال غير آمنة، سواء وُضعت على الرضيع النائم أو قربه.",
+          "src": [
+            "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP"
+          ]
+        },
+        {
+          "en": "\"A car seat or swing is fine for a long sleep.\" The AAP advises moving a baby who falls asleep in a car seat, pushchair, swing or carrier to a firm, flat surface as soon as possible.",
+          "ar": "«لا بأس بنومة طويلة في كرسي السيارة أو الهزّازة.» تنصح الأكاديمية (AAP) بنقل الرضيع الذي يغفو في كرسي السيارة أو العربة أو الهزّازة أو حمّالة الأطفال إلى سطح متماسك ومستوٍ في أقرب وقت ممكن.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When to talk to a doctor, midwife or pharmacist",
+        "ar": "متى أتحدث مع الطبيب أو القابلة أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "You can raise any question about your baby's sleep at a Ministry of Health health centre or a maternal and child health clinic. In the United Kingdom, NICE expects health workers to discuss safer sleep with parents after the birth.",
+          "ar": "يمكنك طرح أي سؤال عن نوم طفلك في المركز الصحي التابع لوزارة الصحة أو في عيادة الأمومة والطفولة. وفي المملكة المتحدة، ينتظر المعهد (NICE) من العاملين الصحيين أن يتحدثوا مع الوالدين عن النوم الأكثر أماناً بعد الولادة.",
+          "src": [
+            "H-NICE-NG194-POSTNATAL-CARE"
+          ]
+        },
+        {
+          "en": "If your baby was born early or small, the baby's doctor can advise on sleep for your baby. For babies born early, the NHS advises following safer sleep advice for a year from the due date, not the birth date.",
+          "ar": "إذا وُلد طفلك قبل أوانه أو بوزن قليل، فطبيبه هو من يبيّن ما يناسب نومه. وللمولود قبل أوانه تنصح الهيئة البريطانية (NHS) باتباع نصائح النوم الأكثر أماناً سنة كاملة تُحسب من الموعد الذي كان متوقعاً لولادته، لا من يوم ولادته.",
+          "src": [
+            "H-NHS-REDUCE-SIDS-RISK"
+          ]
+        },
+        {
+          "en": "A pharmacist can tell you whether a medicine you take can cause drowsiness. Never start or stop a medicine on your own, and tell every doctor and pharmacist if you are pregnant, planning a pregnancy or breastfeeding.",
+          "ar": "يستطيع الصيدلاني أن يخبرك هل يسبّب دواء تتناولينه النعاس. لا تبدئي دواءً ولا توقفيه من تلقاء نفسك، وأخبري كل طبيب وصيدلاني إذا كنتِ حاملاً أو تخططين للحمل أو ترضعين.",
+          "src": [
+            "H-NHS-REDUCE-SIDS-RISK",
+            "H-NICE-NG194-POSTNATAL-CARE"
+          ]
+        },
+        {
+          "en": "If someone at home smokes cigarettes or waterpipe, a doctor or pharmacist can advise on stopping. The AAP advises keeping babies away from smoke and nicotine during pregnancy and after birth.",
+          "ar": "إذا كان أحد في البيت يدخّن السجائر أو الأرجيلة، يستطيع الطبيب أو الصيدلاني أن يرشده إلى طرق الإقلاع. وتنصح الأكاديمية الأمريكية (AAP) بإبعاد الرضّع عن الدخان والنيكوتين في الحمل وبعد الولادة.",
+          "src": [
+            "H-AAP-SAFE-SLEEP-2022"
+          ]
+        },
+        {
+          "en": "If a baby seems unwell, the NHS advises getting medical help promptly. It says it can be hard to judge how serious an illness is in a baby.",
+          "ar": "إذا بدا الرضيع مريضاً، تنصح الهيئة البريطانية (NHS) بطلب المساعدة الطبية من دون تأخير. وتقول إنه قد يصعب تقدير مدى خطورة المرض عند الرضيع.",
+          "src": [
+            "H-NHS-SIDS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "When is it an emergency?",
+        "ar": "متى تكون الحالة طارئة؟"
+      },
+      "points": [
+        {
+          "en": "Seek emergency care now if a baby stops breathing or will not wake up. The NHS in the United Kingdom lists both as reasons to call an ambulance.",
+          "ar": "اطلبي الرعاية الطارئة الآن إذا توقف الرضيع عن التنفس أو تعذّر إيقاظه. تذكر الهيئة البريطانية (NHS) العلامتين كلتيهما ضمن أسباب طلب سيارة الإسعاف.",
+          "src": [
+            "H-NHS-BABY-SERIOUSLY-ILL"
+          ]
+        },
+        {
+          "en": "The NHS says it can be difficult to tell when a baby or toddler is seriously ill, and that the main thing is to trust your instincts.",
+          "ar": "تقول الهيئة البريطانية (NHS) إنه قد يصعب تمييز المرض الشديد عند الرضيع أو الطفل الصغير، وإن الأهم أن تثقي بإحساسك.",
+          "src": [
+            "H-NHS-BABY-SERIOUSLY-ILL"
+          ]
+        },
+        {
+          "en": "These signs have many possible causes, and only an examination can tell which one. Call an ambulance or go to the nearest hospital emergency department without waiting.",
+          "ar": "لهاتين العلامتين أسباب محتملة كثيرة، والفحص الطبي وحده يبيّن السبب. اطلبي سيارة إسعاف أو توجّهي إلى أقرب قسم طوارئ في مستشفى من دون انتظار.",
+          "src": [
+            "H-NHS-BABY-SERIOUSLY-ILL"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "safe sleep",
+      "baby sleep",
+      "SIDS",
+      "sids",
+      "cot death",
+      "crib death",
+      "sudden infant death",
+      "baby sleeping on back",
+      "baby sleeping on tummy",
+      "baby sleeping on side",
+      "co-sleeping",
+      "cosleeping",
+      "bed sharing",
+      "sleeping with baby in my bed",
+      "baby sleep on sofa",
+      "pillow for baby",
+      "swaddling",
+      "dummy pacifier",
+      "baby room temperature",
+      "argileh near baby"
+    ],
+    "ar": [
+      "النوم الآمن",
+      "نوم الرضيع",
+      "نوم البيبي",
+      "موت الرضيع المفاجئ",
+      "الموت المفاجئ للرضع",
+      "موت المهد",
+      "متلازمة موت الرضيع المفاجئ",
+      "نوم الرضيع على بطنه",
+      "ابني بنام على بطنه",
+      "نوم البيبي على جنبه",
+      "البيبي بنام جنبي بالتخت",
+      "نوم الرضيع جنب امه",
+      "النوم على الكنباية مع البيبي",
+      "مخدة للبيبي",
+      "مخده للرضيع",
+      "القماط",
+      "تقميط البيبي",
+      "اللهاية",
+      "مصاصة البيبي",
+      "الأرجيلة جنب البيبي"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": []
+  },
+  "sources": [
+    {
+      "id": "H-AAP-SAFE-SLEEP-2022",
+      "title": "Sleep-Related Infant Deaths: Updated 2022 Recommendations for Reducing Infant Deaths in the Sleep Environment",
+      "publisher": "American Academy of Pediatrics (policy statement, Pediatrics; doi 10.1542/peds.2022-057990)",
+      "url": "https://publications.aap.org/pediatrics/article/150/1/e2022057990/188304/Sleep-Related-Infant-Deaths-Updated-2022",
+      "year": "2022",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP",
+      "title": "How to Keep Your Sleeping Baby Safe: AAP Policy Explained",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-NHS-REDUCE-SIDS-RISK",
+      "title": "Reduce the risk of sudden infant death syndrome (SIDS)",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-SIDS",
+      "title": "Sudden infant death syndrome (SIDS)",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-BABY-SERIOUSLY-ILL",
+      "title": "Is your baby or toddler seriously ill?",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/baby/health/is-your-baby-or-toddler-seriously-ill/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-SLEEP-SAFELY",
+      "title": "Providing Care for Babies to Sleep Safely",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/sudden-infant-death/sleep-safely/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-SUID-DATA",
+      "title": "Data and Statistics for SUID and SIDS",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/sudden-infant-death/data-research/data/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-SUID-CAUSE-2022",
+      "title": "SUID by Cause of Death, 2022",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/sudden-infant-death/data-research/data/suids-deaths-by-cause.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NICE-NG194-POSTNATAL-CARE",
+      "title": "Postnatal care (NICE guideline NG194): Recommendations",
+      "publisher": "National Institute for Health and Care Excellence (NICE), United Kingdom",
+      "url": "https://www.nice.org.uk/guidance/ng194/chapter/recommendations",
+      "year": "2021",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-UNICEFUK-COSLEEPING-SIDS",
+      "title": "Co-sleeping and SIDS: A guide for health professionals",
+      "publisher": "UNICEF UK Baby Friendly Initiative",
+      "url": "https://www.unicef.org.uk/babyfriendly/baby-friendly-resources/sleep-and-night-time-resources/co-sleeping-and-sids/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-MOHJO-PASSIVE-SMOKING-CHILDREN",
+      "title": "إطلاق حملة إعلامية للتوعية بآثار التدخين السلبي على الأطفال",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://moh.gov.jo/AR//NewsDetails/%D8%A5%D8%B7%D9%84%D8%A7%D9%82_%D8%AD%D9%85%D9%84%D8%A9_%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A%D8%A9_%D9%84%D9%84%D8%AA%D9%88%D8%B9%D9%8A%D8%A9_%D8%A8%D8%A2%D8%AB%D8%A7%D8%B1_%D8%A7%D9%84%D8%AA%D8%AF%D8%AE%D9%8A%D9%86_%D8%A7%D9%84%D8%B3%D9%84%D8%A8%D9%8A_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    },
+    {
+      "id": "H-WHO-TOBACCO",
+      "title": "Tobacco",
+      "publisher": "World Health Organization (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tobacco",
+      "year": "2025",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-EURO-TOBACCO-HEALTH-EFFECTS",
+      "title": "Effects of tobacco on health",
+      "publisher": "World Health Organization, Regional Office for Europe (fact sheet)",
+      "url": "https://www.who.int/europe/news-room/fact-sheets/item/effects-of-tobacco-on-health",
+      "year": "2025",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-CUREUS-SIDS-AWARENESS-SAUDI",
+      "title": "The Awareness of Sudden Infant Death Among Saudi Arabian Women in 2023",
+      "publisher": "Cureus (Sankari SA and colleagues; PubMed record, doi 10.7759/cureus.50164)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38186490/",
+      "year": "2023",
+      "jurisdiction": "OTHER",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-AOGH-JORDAN-SMOKING-PREGNANCY",
+      "title": "Active and Passive Maternal Smoking During Pregnancy and Birth Outcomes: A Study From a Developing Country",
+      "publisher": "Annals of Global Health (Hamadneh S, Hamadneh J; PubMed record, doi 10.5334/aogh.3384)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34900622/",
+      "year": "2021",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "H-NICE-NG194-POSTNATAL-CARE",
+        "verdict": "unconfirmed",
+        "note": "Not searched again by the checker (6 searches allowed). The three NICE points rest on the researcher's recorded search result for recommendations 1.3.14 and 1.3.15, including the figure of 2 or more units of alcohol and the medicine that causes drowsiness. To be read against the live NICE page before sign-off."
+      },
+      {
+        "point": "H-UNICEFUK-COSLEEPING-SIDS",
+        "verdict": "unconfirmed",
+        "note": "Not searched again by the checker. The point rests on the researcher's recorded search result. The title was changed to follow the page address (co-sleeping-and-sids); the exact title and the year of the guide still need reading on the live page."
+      },
+      {
+        "point": "H-MOHJO-PASSIVE-SMOKING-CHILDREN",
+        "verdict": "unconfirmed",
+        "note": "Not searched again by the checker. That the Ministry's campaign names sudden infant death and lung infections rests on the researcher's recorded search result; the page date is not known."
+      },
+      {
+        "point": "H-NHS-SIDS",
+        "verdict": "unconfirmed",
+        "note": "The address came back in the checker's NHS search, but the two passages used (never sleep with a baby on a sofa or armchair; get medical help promptly because it is hard to judge how serious an illness is) were not shown in it. They rest on the researcher's recorded result."
+      },
+      {
+        "point": "AAP detailed wording",
+        "verdict": "unconfirmed",
+        "note": "The PubMed record of the 2022 AAP policy statement (doi 10.1542/peds.2022-057990) confirms back sleeping, a firm non-inclined surface, room sharing without bed sharing, no soft bedding, no overheating, human milk, no nicotine, routine immunisation, a pacifier, and new advice on home monitors and tummy time. The finer wording (unable to recommend bed sharing under any circumstances; adult bed less hazardous than a sofa; no hats indoors; car seats and swings; side sleeping not safe; no evidence for swaddling; false sense of security) was not shown in the checker's results and rests on the researcher's recorded results."
+      },
+      {
+        "point": "NHS: remove a layer if the baby's skin is hot or sweaty; duvets, quilts, pillows and baby nests",
+        "verdict": "unconfirmed",
+        "note": "The checker's NHS search confirmed back sleeping, feet to foot, 16 to 20C, same room for at least 6 months, the bed-sharing cautions for babies born before 37 weeks or under 2.5kg, breastfeeding, the dummy and vaccines. These two details were not shown and rest on the researcher's recorded result."
+      },
+      {
+        "point": "H-CDC-SUID-CAUSE-2022: 41%, 31%, 28%",
+        "verdict": "unconfirmed",
+        "note": "Seen only as a passage in a search result for the CDC page 'SUID by Cause of Death, 2022'; the page itself could not be opened. To be read against the live page."
+      },
+      {
+        "point": "Whole topic: independent check",
+        "verdict": "confirmed",
+        "note": "Check on 2026-12-09 by a checker who did not write the points. Method: 6 web searches (NHS seriously ill page, CDC data page, NHS urgent help page, NHS reduce the risk of SIDS page, HealthyChildren safe sleep page, WHO tobacco fact sheets) and the PubMed records of the AAP policy statement, the Saudi survey (doi 10.7759/cureus.50164) and the Jordan study (doi 10.5334/aogh.3384). Page fetching is blocked, so pages were seen as search results. The Arabic was written directly in Arabic by the checker."
+      },
+      {
+        "point": "The CDC reports about 3,400 sudden unexpected infant deaths in the United States in 2024 ... 1,351 ... 1,099 ... 947",
+        "verdict": "removed",
+        "note": "Not confirmed. The checker's search of the same CDC data page returned 1,131 deaths of unknown cause and 1,040 from accidental suffocation and strangulation in bed, with no year shown. Rule 6: numbers only with the source, year and place."
+      },
+      {
+        "point": "CDC figures for the United States in 2022 show SIDS as 41% ...",
+        "verdict": "added",
+        "note": "Replaces the removed counts with what the CDC page 'SUID by Cause of Death, 2022' was reported to say in the search result (new source H-CDC-SUID-CAUSE-2022)."
+      },
+      {
+        "point": "Seek emergency care now if a baby's skin, lips or tongue turn blue, grey, pale or blotchy",
+        "verdict": "removed",
+        "note": "Two searches of the NHS pages did not show this line on the national NHS page; the wording came back only from a local NHS trust page. Emergency signs are given only as the cited authority lists them."
+      },
+      {
+        "point": "The NHS says it can be difficult to tell when a baby or toddler is seriously ill ... trust your instincts",
+        "verdict": "added",
+        "note": "Shown in the search result for the NHS page 'Is your baby or toddler seriously ill?', together with the ambulance list (stops breathing, will not wake up). The address of this source was changed to the current NHS address returned first by the search."
+      },
+      {
+        "point": "Why sofas? Experts advising NICE in the United Kingdom explain ...",
+        "verdict": "removed",
+        "note": "The explanation comes from the NG194 evidence review and committee discussion, not from the recommendations page that was cited, and the checker could not confirm it."
+      },
+      {
+        "point": "A United States law signed in May 2022 banned the sale of cot bumpers and inclined sleepers",
+        "verdict": "removed",
+        "note": "Came from an AAP News item, not the cited policy statement, and the checker's search did not confirm it. The myth point now gives the AAP and CDC advice on bumpers, which was confirmed."
+      },
+      {
+        "point": "The World Health Organization (WHO) says smoke from waterpipes fills a room just as cigarette smoke does",
+        "verdict": "adjusted",
+        "note": "The two WHO documents cited (World No Tobacco Day 2020 fact sheet; WHO EMRO 'Waterpipe tobacco use' 2014) did not come back in the checker's search and were dropped. The point now gives what the search showed: WHO fact sheet 'Tobacco' (no safe level of second-hand smoke) and WHO Europe fact sheet 'Effects of tobacco on health' (tobacco smoke can cause SIDS in infancy; waterpipes among smoked tobacco products). The search result gave the first address with capital letters; the standard lower-case address is recorded."
+      },
+      {
+        "point": "Sofas and armchairs are the most dangerous places to fall asleep with a baby (summary)",
+        "verdict": "adjusted",
+        "note": "No authority seen uses 'most dangerous'. Reworded to what the AAP (United States) and NHS (United Kingdom) say: never on a sofa or armchair."
+      },
+      {
+        "point": "It describes the side as being as dangerous as sleeping on the tummy",
+        "verdict": "adjusted",
+        "note": "Not shown in the checker's search of the HealthyChildren page. Replaced by the AAP advice that was confirmed: the back for every sleep."
+      },
+      {
+        "point": "light blankets tucked in securely under the baby's arms",
+        "verdict": "adjusted",
+        "note": "The exact tucking height was not confirmed on the NHS page, so the point says only 'tucked in securely'. The point now opens by naming the difference: AAP and CDC (United States) say no blankets; the NHS (United Kingdom) describes light tucked blankets, feet to foot."
+      },
+      {
+        "point": "The NHS says breastfeeding lowers the risk of SIDS",
+        "verdict": "adjusted",
+        "note": "The NHS wording seen is 'breastfeed your baby if you can', listed among its steps to reduce the risk of SIDS. Reworded to match."
+      },
+      {
+        "point": "The NHS in the United Kingdom gives similar cautions, and adds babies born before 37 weeks",
+        "verdict": "adjusted",
+        "note": "Reworded to the NHS statement confirmed in the search: do not share a bed with a baby born before 37 weeks of pregnancy or weighing less than 2.5kg at birth."
+      },
+      {
+        "point": "If a baby rolls over during sleep, the NHS advises moving the baby onto the back again",
+        "verdict": "added",
+        "note": "NHS 'Reduce the risk of SIDS', shown in the search result."
+      },
+      {
+        "point": "In the United Kingdom, the NHS words it more cautiously ... dummy",
+        "verdict": "added",
+        "note": "The researcher found no NHS statement on dummies. The NHS page says to think about using a dummy to settle a baby to sleep, as some research suggests this can help lower the risk of SIDS. Kept apart from the AAP (United States) advice."
+      },
+      {
+        "point": "Vaccination ... the NHS advises keeping a baby's routine vaccines up to date",
+        "verdict": "adjusted",
+        "note": "NHS statement added from the search result, beside the AAP one."
+      },
+      {
+        "point": "So it is normal if this advice is new to you",
+        "verdict": "adjusted",
+        "note": "Editorial reassurance with no source. Replaced by a plain reading of the survey figures (PubMed record, doi 10.7759/cureus.50164): the advice is new to many families."
+      },
+      {
+        "point": "The AAP and the NHS both name babies born early or with a low birth weight as needing extra care",
+        "verdict": "adjusted",
+        "note": "Replaced by the NHS statement confirmed in the search: for a baby born early, follow safer sleep advice for a year from the due date, not the birth date."
+      },
+      {
+        "point": "If your baby seems unwell, do not wait",
+        "verdict": "adjusted",
+        "note": "Reworded as what the NHS advises in general rather than an instruction to the reader (rule 4)."
+      },
+      {
+        "point": "Not too hot (16 to 20C, hats)",
+        "verdict": "adjusted",
+        "note": "Moved from the 'prevent' section to the 'risk' section so that no section has more than 6 points. Content unchanged; 16 to 20C confirmed on the NHS page."
+      },
+      {
+        "point": "Section headings 'What is sudden infant death, and what does safe sleep mean?' and 'What do the authorities say about sharing a bed with a baby?'",
+        "verdict": "adjusted",
+        "note": "Shortened: both were longer than the 10 words the validator allows."
+      },
+      {
+        "point": "A study in Jordan in June 2020 found a marker of tobacco smoke",
+        "verdict": "adjusted",
+        "note": "PubMed record (doi 10.5334/aogh.3384) says cotinine was significantly higher in exposed newborns; the point now says 'higher levels of cotinine'."
+      }
+    ]
+  }
+}

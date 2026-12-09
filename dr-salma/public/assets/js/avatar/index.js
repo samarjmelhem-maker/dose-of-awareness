@@ -1,10 +1,13 @@
-// Dr Salma, the character. One object drives her two forms: the 3D figure (folder three/) and
-// the drawn 2D figure (folder flat/). The forms only draw; this file decides which one shows,
-// moves her mouth from sound or text, picks gestures, cross-fades between the forms, makes her
-// answer the person in front of her (her eyes follow the finger, a tap makes her react), gives
-// her small habits while she waits, and rests her when nobody can see her.
+// The character of the app: Dr Salma, or her colleague Dr Omar (option character). One object
+// drives the two forms of a character: the 3D figure (folder three/) and the drawn 2D figure
+// (folder flat/). The forms only draw; this file decides which one shows, moves the mouth from
+// sound or text, picks gestures, cross-fades between the forms, makes the character answer the
+// person in front of her or him (the eyes follow the finger, a tap brings a reaction), gives
+// small habits while waiting, and rests the figure when nobody can see it. The comments below
+// say "she"; everything holds for both characters, who share this one code path.
 //
 //   const avatar = await createAvatar(container, {
+//     character: "salma" | "omar",    // who is shown (default "salma"); see characters/
 //     lang, reducedMotion, quality, look,
 //     label,                          // name of the control that makes her react (page language)
 //     policy: { first: "3d" | "2d",   // how she first appears
@@ -25,12 +28,14 @@
 // Without a policy the older option mode: "auto" | "3d" | "2d" still works: the promise then
 // resolves when the asked form is showing.
 
-import { mergeLook } from "./look.js";
+import { lookOf } from "./look.js";
+import { getCharacter } from "./characters/index.js";
 import { createFlat } from "./flat/index.js";
 import { VISEMES, emptyWeights, textTimeline, sampleTimeline, createSpectrumReader, spectrumToVisemes, pickGesture } from "./lipsync.js";
 
 const STATES = ["idle", "listening", "thinking", "speaking", "concerned"];
-const HABITS = ["steth", "badge", "shift", "tuck", "smile"];
+// every small habit that some character has; each character names its own in its description
+const HABITS = ["steth", "badge", "shift", "tuck", "tie", "smile"];
 const GESTURES = ["wave", "nod", "shake", "explain", "point", "heart", "count", "stop", "tilt", "celebrate", ...HABITS];
 const EXPRESSIONS = ["neutral", "smile", "warm", "serious", "surprised"];
 const REACTIONS = ["wave", "nod", "tilt", "blink", "heart"];
@@ -42,11 +47,6 @@ const MOMENTS = {
   farewell: { gesture: "wave", expression: "warm", hold: 3400 },
   welcome: { gesture: "wave", expression: "smile", hold: 3400 },
 };
-const LABELS = {
-  ar: "د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي. زرّ للتفاعل معها",
-  en: "Dr Salma, an AI health educator. Press to interact with her",
-};
-
 const FADE_MS = 820;
 const FADE_CALM_MS = 260;
 // Mouth shapes used in turn when only the loudness of the voice is known.
@@ -170,7 +170,9 @@ export async function createAvatar(container, options = {}) {
   if (!container) throw new Error("createAvatar needs a container element");
   const born = clock();
   const lang = options.lang === "en" ? "en" : "ar";
-  const look = mergeLook(options.look);
+  const who = getCharacter(options.character);
+  const look = lookOf(who, options.look);
+  const habits = who.habits.filter((h) => HABITS.includes(h));
   const quality = options.quality === "low" || options.quality === "high" ? options.quality : "auto";
   let reduced = options.reducedMotion;
   if (reduced === undefined || reduced === null) {
@@ -191,6 +193,7 @@ export async function createAvatar(container, options = {}) {
 
   const root = document.createElement("div");
   root.className = "s-avatar";
+  root.setAttribute("data-character", who.id);
   Object.assign(root.style, { position: "absolute", top: "0", right: "0", bottom: "0", left: "0", overflow: "hidden", background: "transparent" });
   const layers = { "3d": makeLayer("3d"), "2d": makeLayer("2d") };
   root.appendChild(layers["3d"]);
@@ -258,6 +261,7 @@ export async function createAvatar(container, options = {}) {
         const mod = await import("./three/index.js");
         if (!alive) return null;
         const form = await mod.createThree(layers["3d"], {
+          character: who,
           look,
           quality,
           reducedMotion: reduced,
@@ -289,7 +293,7 @@ export async function createAvatar(container, options = {}) {
   }
   function makeFlat() {
     if (forms["2d"]) return forms["2d"];
-    const form = createFlat(layers["2d"], { look, reducedMotion: reduced, lang });
+    const form = createFlat(layers["2d"], { character: who, look, reducedMotion: reduced, lang });
     form.pause();
     form.setPointTo(pointTo);
     forms["2d"] = form;
@@ -607,6 +611,8 @@ export async function createAvatar(container, options = {}) {
   // ------------------------------------------------------------ gestures, faces, habits
   function doGesture(name) {
     if (!alive || !GESTURES.includes(name)) return;
+    // a habit of the other character (her hair, his tie) is not played
+    if (HABITS.includes(name) && !habits.includes(name)) return;
     lastGestureAt = clock();
     each((form) => form.gesture(name));
   }
@@ -644,9 +650,9 @@ export async function createAvatar(container, options = {}) {
   // Plays one habit now: the named one, or one that is not the one before. Returns its name.
   function habit(name) {
     if (!alive || !habitsOn || !running) return "";
-    const asked = typeof name === "string" && HABITS.includes(name);
+    const asked = typeof name === "string" && habits.includes(name);
     let pick = asked ? name : "";
-    while (!pick || (!asked && pick === lastHabit)) pick = HABITS[Math.floor(Math.random() * HABITS.length)];
+    while (!pick || (!asked && pick === lastHabit)) pick = habits[Math.floor(Math.random() * habits.length)];
     lastHabit = pick;
     doGesture(pick);
     planHabit();
@@ -776,7 +782,7 @@ export async function createAvatar(container, options = {}) {
     control = document.createElement("button");
     control.type = "button";
     control.className = "s-avatar-tap";
-    control.setAttribute("aria-label", String(options.label || LABELS[lang]));
+    control.setAttribute("aria-label", String(options.label || who.control[lang]));
     control.addEventListener("click", onTap);
     control.addEventListener("focus", onFocus);
     root.appendChild(control);
@@ -1152,6 +1158,14 @@ export async function createAvatar(container, options = {}) {
 
   // ------------------------------------------------------------ the interface
   const avatar = {
+    // who is shown: "salma" or "omar"
+    get character() {
+      return who.id;
+    },
+    // the small habits of this character, by name
+    get habits() {
+      return habits.slice();
+    },
     get isWebGL() {
       return webgl;
     },
@@ -1234,7 +1248,7 @@ export async function createAvatar(container, options = {}) {
     },
     // She reacts as to a tap; name is optional ("wave", "nod", "tilt", "blink", "heart").
     react,
-    // One of her small habits now ("steth", "badge", "shift", "tuck", "smile"); they come by themselves too.
+    // One of the small habits now (see avatar.habits for the names); they come by themselves too.
     habit,
     // Where "point" points: "up" (a raised finger) or "down" (toward what is shown under her).
     setPointTo(where) {

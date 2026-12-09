@@ -1,0 +1,890 @@
+{
+ "id": "child-newborn-care",
+ "group": "children",
+ "title": {
+  "en": "Caring for a newborn in the first weeks",
+  "ar": "رعاية المولود في أسابيعه الأولى"
+ },
+ "summary": {
+  "en": "A newborn mainly needs warmth, frequent feeds, a clean dry cord, clean hands around them and early health checks. Mothers, fathers and other caregivers can all give this care. A baby who is not feeding well, has a fever or a low temperature, breathes fast, has fits, does not move, or has yellow palms and soles needs emergency care now.",
+  "ar": "أكثر ما يحتاجه المولود: الدفء، والرضعات المتكرّرة، وسرّة نظيفة جافّة، وأيدٍ نظيفة تلمسه، وفحوص مبكّرة. الأم والأب وكل من يرعى المولود يقدرون على هذه الرعاية. أما المولود الذي لا يرضع جيدًا، أو ترتفع حرارته أو تنخفض، أو يتنفّس بسرعة، أو تصيبه تشنّجات، أو لا يتحرّك، أو تصفرّ راحتا يديه وباطن قدميه، فيحتاج رعاية طارئة الآن."
+ },
+ "sections": [
+  {
+   "key": "what",
+   "title": {
+    "en": "What does a newborn need most in the first weeks?",
+    "ar": "ما أهمّ ما يحتاجه المولود في أسابيعه الأولى؟"
+   },
+   "points": [
+    {
+     "en": "WHO lists the basic care for every newborn: keeping the baby warm, support with breastfeeding, cord care, vaccines by the national schedule and regular checks by a health worker.",
+     "ar": "تذكر منظمة الصحة العالمية (WHO) الرعاية الأساسية لكل مولود: تدفئته، ودعم أمه في الرضاعة الطبيعية، والعناية بسرّته، والمطاعيم بحسب البرنامج الوطني، وفحوص منتظمة يجريها مختصّ صحي.",
+     "src": [
+      "H-WHO-HANDBOOK-NEWBORN-INTERVENTIONS"
+     ]
+    },
+    {
+     "en": "Warmth comes first. WHO describes drying the baby at birth, skin-to-skin contact and a warm room as immediate care for a newborn.",
+     "ar": "الدفء أولًا. تعدّ المنظمة تجفيف المولود عند ولادته، وملامسة جلده لجلد من يرعاه، وتدفئة الغرفة، رعاية فورية له.",
+     "src": [
+      "H-WHO-HANDBOOK-NEWBORN-INTERVENTIONS"
+     ]
+    },
+    {
+     "en": "Skin-to-skin contact means the baby rests against the bare chest of a caregiver. For small babies and babies born early, WHO advises starting it immediately after birth.",
+     "ar": "ملامسة الجلد للجلد (skin-to-skin contact) معناها أن يستلقي المولود على الصدر العاري لمن يرعاه. وللمواليد صغار الحجم والخُدَّج، أي الذين وُلدوا قبل أوانهم، تنصح المنظمة بالبدء بها فور الولادة.",
+     "src": [
+      "H-WHO-SKIN-TO-SKIN-SMALL-BABIES"
+     ]
+    },
+    {
+     "en": "Fathers and other family members can give skin-to-skin care too. In its guidance on small and early babies, WHO says this can help a father bond with the baby and feel more confident as a caregiver.",
+     "ar": "الأب وباقي أفراد العائلة يقدرون هم أيضًا على ملامسة الجلد للجلد. وتقول المنظمة في إرشاداتها عن المواليد صغار الحجم والخُدَّج إن ذلك قد يقرّب الأب من مولوده ويزيد ثقته بنفسه وهو يرعاه.",
+     "src": [
+      "H-WHO-KMC-PRACTICE-GUIDE"
+     ]
+    },
+    {
+     "en": "WHO recommends at least four checks for mother and baby: in the first 24 hours, between 48 and 72 hours, between days 7 and 14, and in week six. The check around day 3 includes looking at the cord.",
+     "ar": "توصي المنظمة بأربعة فحوص على الأقل للأم ومولودها: في أول 24 ساعة، وبين 48 و72 ساعة بعد الولادة، وبين اليوم 7 واليوم 14، وفي الأسبوع السادس. وفي الفحص الذي يكون نحو اليوم الثالث تُفحص السرّة.",
+     "src": [
+      "H-WHO-HANDBOOK-NEWBORN-INTERVENTIONS",
+      "H-BMJGH-WHO-POSTNATAL-MODEL"
+     ]
+    },
+    {
+     "en": "In 2022, WHO recommended for the first time that every newborn is screened for eye abnormalities, hearing impairment and a high bilirubin level, the cause of jaundice.",
+     "ar": "في عام 2022 أوصت المنظمة، لأول مرة، بفحص كل مولود للكشف عن مشكلات العين، وضعف السمع، وارتفاع البيليروبين (bilirubin) في الدم، وهو سبب الصفار.",
+     "src": [
+      "H-BMJGH-WHO-POSTNATAL-MODEL"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "care",
+   "title": {
+    "en": "How do I care for the cord and bathe baby?",
+    "ar": "كيف أعتني بسرّة مولودي، وكيف أحمّمه؟"
+   },
+   "points": [
+    {
+     "en": "WHO recommends waiting 24 hours after birth before the first bath. If that is not possible for cultural reasons, WHO says to wait at least 6 hours.",
+     "ar": "توصي منظمة الصحة العالمية بتأخير الحمّام الأول إلى ما بعد 24 ساعة من الولادة. وإذا تعذّر ذلك بسبب العادات، تقول المنظمة بالانتظار 6 ساعات على الأقل.",
+     "src": [
+      "H-WHO-POSTNATAL-CARE-2013"
+     ]
+    },
+    {
+     "en": "WHO recommends clean, dry cord care for babies born in a health facility. In the United States, the AAP says there is no need to put alcohol on the cord stump, and that keeping it clean is enough.",
+     "ar": "توصي المنظمة بإبقاء السرّة نظيفة وجافّة عند المواليد الذين وُلدوا في مرفق صحي. وفي الولايات المتحدة، تقول الأكاديمية الأمريكية لطب الأطفال (AAP) إنه لا حاجة إلى وضع الكحول على بقيّة الحبل السرّي (cord stump)، وإن نظافتها تكفي.",
+     "src": [
+      "H-WHO-POSTNATAL-CARE-2013",
+      "H-AAP-UMBILICAL-CORD-CARE"
+     ]
+    },
+    {
+     "en": "UNICEF and the AAP advise sponge baths, which means washing with a soft cloth instead of putting the baby in water, until the cord stump falls off. Both say this takes around one to two weeks.",
+     "ar": "تنصح اليونيسف (UNICEF) وAAP بالاكتفاء بمسح جسم المولود بقطعة قماش ناعمة مبلولة، دون وضعه في الماء، إلى أن تسقط السرّة. وتذكران أن سقوطها يحتاج أسبوعًا إلى أسبوعين تقريبًا.",
+     "src": [
+      "H-UNICEF-BABY-FIRST-BATH",
+      "H-AAP-UMBILICAL-CORD-CARE"
+     ]
+    },
+    {
+     "en": "A newborn does not need a bath every day. UNICEF suggests about three baths a week. In the United Kingdom, the NHS says plain water is best for a baby's skin in the first month.",
+     "ar": "لا يحتاج المولود إلى حمّام كل يوم. تقترح اليونيسف نحو ثلاثة حمّامات في الأسبوع. وفي المملكة المتحدة، تقول هيئة الخدمات الصحية البريطانية (NHS) إن الماء وحده أفضل شيء لبشرة الطفل في شهره الأول.",
+     "src": [
+      "H-UNICEF-BABY-FIRST-BATH",
+      "H-NHS-BATHING-YOUR-BABY"
+     ]
+    },
+    {
+     "en": "The NHS also describes washing only the face, neck, hands and nappy area with bowls of warm water in the first few weeks, instead of a full bath.",
+     "ar": "وتصف NHS طريقة للأسابيع الأولى تغني عن الحمّام الكامل: غسل الوجه والرقبة واليدين ومنطقة الحفاض فقط، بماء دافئ في وعاء.",
+     "src": [
+      "H-NHS-BATHING-YOUR-BABY"
+     ]
+    },
+    {
+     "en": "UNICEF advises warm bath water, drying the baby well afterwards and never leaving a baby alone in water. A baby can drown very quickly in only a few centimetres of water.",
+     "ar": "تنصح اليونيسف بأن يكون ماء الحمّام دافئًا، وبتجفيف المولود جيدًا بعده، وبألّا يُترك وحده في الماء أبدًا. فالطفل قد يغرق بسرعة كبيرة في ماء لا يزيد عمقه على سنتيمترات قليلة.",
+     "src": [
+      "H-UNICEF-BABY-FIRST-BATH"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "feeding",
+   "title": {
+    "en": "How often does a newborn feed, and is it enough?",
+    "ar": "كم مرة يرضع المولود، وكيف أعرف أنه يشبع؟"
+   },
+   "points": [
+    {
+     "en": "The AAP advises feeding most healthy babies born at full term when they show signs of hunger, not by the clock. This is called responsive feeding.",
+     "ar": "تنصح AAP بإرضاع معظم المواليد الأصحاء الذين وُلدوا في أوانهم حين تظهر عليهم علامات الجوع، لا بحسب الساعة. وتُسمّى هذه الطريقة الرضاعة عند الطلب (responsive feeding).",
+     "src": [
+      "H-AAP-HOW-OFTEN-HOW-MUCH"
+     ]
+    },
+    {
+     "en": "The AAP notes that crying is a late sign of hunger. Babies show hunger earlier, for example by smacking their lips, making sucking movements or turning the head to search for the breast.",
+     "ar": "وتنبّه AAP إلى أن البكاء علامة متأخّرة على الجوع. فالمولود يُظهر جوعه قبل أن يبكي، كأن يحرّك شفتيه بصوت مسموع، أو يقوم بحركات مصّ، أو يدير رأسه باحثًا عن الثدي.",
+     "src": [
+      "H-AAP-HOW-OFTEN-HOW-MUCH",
+      "H-AAP-HOW-OFTEN-BREASTFEED"
+     ]
+    },
+    {
+     "en": "In the United States, the AAP says most newborns feed every 2 to 3 hours, about 8 to 12 times in 24 hours. A few days after birth, formula-fed newborns usually want a feed every three to four hours.",
+     "ar": "في الولايات المتحدة، تقول AAP إن معظم المواليد يرضعون كل ساعتين إلى 3 ساعات، أي نحو 8 إلى 12 مرة في 24 ساعة. وبعد أيام قليلة من الولادة، يطلب المولود الذي يرضع الحليب الصناعي رضعته كل 3 إلى 4 ساعات في العادة.",
+     "src": [
+      "H-AAP-HOW-OFTEN-HOW-MUCH",
+      "H-AAP-FORMULA-AMOUNT-SCHEDULE"
+     ]
+    },
+    {
+     "en": "Nappies are a simple sign of feeding. The AAP says a newborn has 2 to 3 wet nappies a day in the first few days, then at least 5 to 6 a day after the first 4 to 5 days.",
+     "ar": "الحفاضات علامة بسيطة على أن الرضاعة تكفي. تقول AAP إن المولود يبلّل حفاضين إلى 3 حفاضات في اليوم خلال أيامه الأولى، ثم 5 إلى 6 حفاضات على الأقل في اليوم بعد أول 4 إلى 5 أيام.",
+     "src": [
+      "H-AAP-HOW-OFTEN-HOW-MUCH"
+     ]
+    },
+    {
+     "en": "In the United Kingdom, NHS hospital guidance describes at least 6 wet nappies every 24 hours from day 5. The first stools are thick and black, and turn lighter and yellow by day 5 to 6.",
+     "ar": "وفي المملكة المتحدة، تذكر إرشادات أحد مستشفيات NHS أن الحفاضات المبلّلة تصير 6 على الأقل كل 24 ساعة ابتداءً من اليوم الخامس. ويكون البراز الأول أسود سميكًا، ثم يصير أفتح لونًا وأصفر في اليوم الخامس أو السادس.",
+     "src": [
+      "H-NHS-CUH-ENOUGH-MILK"
+     ]
+    },
+    {
+     "en": "The AAP notes that babies born early, and babies with a medical condition, may need feeds at set times. The baby's doctor or the health centre advises what suits each baby.",
+     "ar": "وتذكر AAP أن الخُدَّج والمواليد الذين لديهم حالة مرضية قد يحتاجون إلى رضعات في أوقات محدّدة. وطبيب الطفل أو المركز الصحي هو من يبيّن ما يناسب كل مولود.",
+     "src": [
+      "H-AAP-HOW-OFTEN-HOW-MUCH"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "signs",
+   "title": {
+    "en": "Which newborn things are normal, and what is jaundice?",
+    "ar": "ما الطبيعي عند المولود، وما هو الصفار؟"
+   },
+   "points": [
+    {
+     "en": "Tiny white or yellow spots on the cheeks, chin or tip of the nose are called milia. The AAP says they usually go on their own within the first two to three weeks.",
+     "ar": "الحبيبات البيضاء أو الصفراء الصغيرة جدًّا على الخدّين أو الذقن أو طرف الأنف تُسمّى الدُّخينات (milia). تقول AAP إنها تزول وحدها في العادة خلال أول أسبوعين إلى 3 أسابيع.",
+     "src": [
+      "H-AAP-BIRTHMARKS-RASHES"
+     ]
+    },
+    {
+     "en": "Swollen breasts are seen in many babies, girls and boys, in the first week. The AAP explains that the mother's hormones passed to the baby before birth. A few drops of milky fluid can be normal.",
+     "ar": "انتفاخ الثديين يظهر عند كثير من المواليد، بناتٍ وأولادًا، في الأسبوع الأول. وتفسّره AAP بهرمونات الأم التي وصلت إلى الجنين قبل ولادته. وقد تخرج منهما قطرات قليلة من سائل يشبه الحليب، وقد يكون ذلك طبيعيًّا.",
+     "src": [
+      "H-AAP-NEWBORN-APPEARANCE"
+     ]
+    },
+    {
+     "en": "Baby girls can have a white discharge from the vagina, sometimes with a little blood. The AAP describes light spotting that starts between 2 and 10 days of life as normal.",
+     "ar": "قد تخرج من مهبل المولودة إفرازات بيضاء، ومعها أحيانًا قليل من الدم. وتعدّ AAP نقط الدم الخفيفة التي تبدأ بين اليوم 2 واليوم 10 من عمرها أمرًا طبيعيًّا.",
+     "src": [
+      "H-AAP-NEWBORN-APPEARANCE"
+     ]
+    },
+    {
+     "en": "A few drops of blood around the time the cord stump falls off are normal, the AAP says.",
+     "ar": "وتقول AAP إن نزول قطرات قليلة من الدم وقت سقوط السرّة أمر طبيعي.",
+     "src": [
+      "H-AAP-UMBILICAL-CORD-CARE"
+     ]
+    },
+    {
+     "en": "Jaundice is a yellow colour of the skin and the whites of the eyes. The NHS says it is common in newborn babies and usually harmless. Only an examination or a test can tell whether it needs treatment.",
+     "ar": "اليرقان (jaundice)، أو الصفار كما نسمّيه، هو اصفرار الجلد وبياض العينين. تقول NHS إنه شائع عند المواليد وغير مؤذٍ في الغالب. ولا يُعرف إن كان يحتاج علاجًا إلا بالفحص أو التحليل.",
+     "src": [
+      "H-NHS-JAUNDICE-BABIES"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "prevent",
+   "title": {
+    "en": "Protecting my baby from infection, and the first tests",
+    "ar": "كيف أحمي مولودي من العدوى، وما فحوصه الأولى؟"
+   },
+   "points": [
+    {
+     "en": "The AAP advises asking anyone who is ill to visit only after they have recovered, and gently reminding young children not to kiss the baby or come too close, above all when they are coughing.",
+     "ar": "تنصح AAP بأن يُطلب من أي شخص مريض تأجيل زيارته إلى أن يتعافى، وبتذكير الأطفال الصغار بلطف ألّا يقبّلوا المولود ولا يقتربوا منه كثيرًا، خصوصًا إذا كانوا يسعلون.",
+     "src": [
+      "H-AAP-COCOON-NEWBORN"
+     ]
+    },
+    {
+     "en": "Washing hands lowers the risk of infection, but the AAP says it is not enough alone. It also asks the people around the baby to be up to date with their own vaccines.",
+     "ar": "غسل اليدين يقلّل خطر العدوى، لكن AAP تقول إنه لا يكفي وحده. وتطلب أيضًا أن يكون مَن حول المولود قد أخذوا مطاعيمهم كلها في مواعيدها.",
+     "src": [
+      "H-AAP-COCOON-NEWBORN"
+     ]
+    },
+    {
+     "en": "The AAP says adults with a cold sore, a small blister on the lip caused by the herpes simplex virus, should not kiss babies. This virus is dangerous for newborns.",
+     "ar": "تقول AAP إن البالغ الذي ظهرت على شفته حبّة السخونة (cold sore)، وهي حبّة صغيرة فيها سائل يسبّبها فيروس الهربس البسيط، عليه ألّا يقبّل الأطفال الرضّع. فهذا الفيروس خطير على المواليد.",
+     "src": [
+      "H-AAP-COLD-SORES"
+     ]
+    },
+    {
+     "en": "In the United Kingdom, the NHS offers an examination of the eyes, heart, hips and, in boys, testicles before 72 hours of age and again at 6 to 8 weeks, and a heel prick blood test at about day 5.",
+     "ar": "في المملكة المتحدة، تعرض NHS فحصًا للعينين والقلب والوركين، وللخصيتين عند الذكور، قبل أن يبلغ المولود 72 ساعة، ثم مرة ثانية بين الأسبوع 6 والأسبوع 8. وتعرض أيضًا فحص دم بوخزة في الكعب في اليوم الخامس تقريبًا.",
+     "src": [
+      "H-NHS-NEWBORN-PHYSICAL-EXAM",
+      "H-NHS-NEWBORN-SCREENING-OVERVIEW"
+     ]
+    },
+    {
+     "en": "In Jordan, the Ministry of Health runs a national newborn screening programme through maternal and child health clinics. A heel prick blood test looks for phenylketonuria, G6PD deficiency (favism) and thyroid problems.",
+     "ar": "في الأردن، تدير وزارة الصحة برنامجًا وطنيًّا لفحص حديثي الولادة في عيادات الأمومة والطفولة. تؤخذ نقطة دم من كعب المولود للكشف عن الفينيل كيتونيوريا (PKU)، ونقص إنزيم G6PD المعروف بالتفوّل أو «أنيميا الفول»، ومشكلات الغدّة الدرقية.",
+     "src": [
+      "H-MOHJO-STRATEGIC-PLAN-2018-2022",
+      "H-UNICEF-JORDAN-NEWBORN-SCREENING-MANUAL",
+      "H-CHILDREN-JORDAN-PKU-SCREENING"
+     ]
+    },
+    {
+     "en": "Phenylketonuria is an inherited condition that can harm the brain when it is not treated. In a study at Jordan's Ministry of Health clinic, 56% of 294 patients seen from 2008 to 2021 were found through newborn screening.",
+     "ar": "الفينيل كيتونيوريا مرض وراثي قد يؤذي الدماغ إذا لم يُعالَج. وفي دراسة أُجريت في عيادة وزارة الصحة الأردنية، تبيّن أن 56% من 294 مريضًا راجعوها بين عامي 2008 و2021 اكتُشف مرضهم بفحص حديثي الولادة.",
+     "src": [
+      "H-CHILDREN-JORDAN-PKU-SCREENING"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "doctor",
+   "title": {
+    "en": "When should I see a doctor, midwife or health centre?",
+    "ar": "متى أراجع الطبيب أو القابلة أو المركز الصحي؟"
+   },
+   "points": [
+    {
+     "en": "In the United Kingdom, the NHS advises an urgent appointment with a doctor or midwife when a baby over 24 hours old looks yellow, or when known jaundice is not getting better or is getting worse.",
+     "ar": "في المملكة المتحدة، تنصح NHS بموعد عاجل عند الطبيب أو القابلة إذا بدا الاصفرار على مولود تجاوز عمره 24 ساعة، أو إذا كان الصفار مشخّصًا عنده ولا يتحسّن أو يزداد.",
+     "src": [
+      "H-NHS-JAUNDICE-BABIES"
+     ]
+    },
+    {
+     "en": "The NHS gives the same advice when a baby with jaundice has dark urine or pale, cream-coloured stools. It treats jaundice in a baby less than 24 hours old as an emergency.",
+     "ar": "وتنصح NHS بالأمر نفسه إذا كان بول المولود المصاب بالصفار غامقًا، أو كان برازه فاتحًا بلون الكريما. أما الصفار عند مولود لم يُكمل 24 ساعة من عمره فتعدّه حالة طارئة.",
+     "src": [
+      "H-NHS-JAUNDICE-BABIES"
+     ]
+    },
+    {
+     "en": "The AAP advises calling the baby's doctor for a bad-smelling yellowish discharge from the cord, red skin around its base, or crying when the cord is touched. Active bleeding from the cord needs a call at once.",
+     "ar": "تنصح AAP بالاتصال بطبيب الطفل إذا خرجت من السرّة إفرازات مصفرّة كريهة الرائحة، أو احمرّ الجلد حول قاعدتها، أو بكى المولود عند لمسها. وإذا كانت السرّة تنزف فالاتصال بالطبيب يكون فورًا.",
+     "src": [
+      "H-AAP-UMBILICAL-CORD-CARE",
+      "H-AAP-UMBILICAL-CORD-SYMPTOMS"
+     ]
+    },
+    {
+     "en": "The AAP's cord care page says the stump dries and falls off between 1 and 3 weeks after birth, and that a doctor's visit is needed if it is still there after that. Another AAP page mentions 6 weeks.",
+     "ar": "تقول صفحة العناية بالسرّة لدى AAP إن السرّة تجفّ وتسقط بين الأسبوع الأول والأسبوع الثالث بعد الولادة، وإن زيارة الطبيب لازمة إذا بقيت بعد ذلك. وتذكر صفحة أخرى لدى AAP مدة 6 أسابيع.",
+     "src": [
+      "H-AAP-UMBILICAL-CORD-CARE",
+      "H-AAP-UMBILICAL-CORD-SYMPTOMS"
+     ]
+    },
+    {
+     "en": "WHO says a baby's vaccines follow each country's national schedule. The health centre or maternal and child health clinic confirms the dates of vaccines and the heel prick test, and a pharmacist can be a first point of advice.",
+     "ar": "تقول منظمة الصحة العالمية إن مطاعيم المولود تُعطى بحسب البرنامج الوطني في كل بلد. والمركز الصحي أو عيادة الأمومة والطفولة يحدّدان لكِ مواعيد المطاعيم وموعد فحص الكعب، ويمكنك أن تبدئي بسؤال الصيدلاني.",
+     "src": [
+      "H-WHO-HANDBOOK-NEWBORN-INTERVENTIONS"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "urgent",
+   "title": {
+    "en": "Which danger signs need emergency care now?",
+    "ar": "أي علامات الخطر تحتاج رعاية طارئة الآن؟"
+   },
+   "points": [
+    {
+     "en": "WHO lists signs that mean a newborn needs to be seen by a health worker without delay. The first is a baby who is not feeding well. Seek emergency care now.",
+     "ar": "تذكر منظمة الصحة العالمية علامات تعني أن المولود يحتاج أن يراه مختصّ صحي دون تأخير. أولها أنه لا يرضع جيدًا. اطلبي الرعاية الطارئة الآن.",
+     "src": [
+      "H-WHO-POSTNATAL-POSITIVE-EXPERIENCE"
+     ]
+    },
+    {
+     "en": "Fits, which doctors call convulsions. Seek emergency care now.",
+     "ar": "التشنّجات (convulsions)، أو النوبات كما يسمّيها الناس. اطلبي الرعاية الطارئة الآن.",
+     "src": [
+      "H-WHO-POSTNATAL-POSITIVE-EXPERIENCE"
+     ]
+    },
+    {
+     "en": "Fast breathing, which WHO defines as 60 breaths a minute or more, or the lower chest pulling in strongly with each breath. Seek emergency care now.",
+     "ar": "التنفّس السريع، وتحدّده المنظمة بـ60 نَفَسًا في الدقيقة أو أكثر، أو انسحاب أسفل الصدر إلى الداخل بقوّة مع كل نَفَس. اطلبي الرعاية الطارئة الآن.",
+     "src": [
+      "H-WHO-POSTNATAL-POSITIVE-EXPERIENCE"
+     ]
+    },
+    {
+     "en": "A baby who does not move on their own. Seek emergency care now.",
+     "ar": "المولود الذي لا يتحرّك من تلقاء نفسه. اطلبي الرعاية الطارئة الآن.",
+     "src": [
+      "H-WHO-POSTNATAL-POSITIVE-EXPERIENCE"
+     ]
+    },
+    {
+     "en": "Fever, which WHO sets for a newborn at 37.5C or higher, or a low body temperature below 35.5C. WHO's advice to families also names a baby who feels cold. Seek emergency care now.",
+     "ar": "الحمّى، وتحدّدها المنظمة عند المولود بحرارة 37.5 درجة مئوية أو أكثر، أو انخفاض حرارة جسمه إلى أقل من 35.5 درجة مئوية. وتذكر المنظمة في نصائحها للأهل أيضًا المولود الذي يبدو باردًا عند لمسه. اطلبي الرعاية الطارئة الآن.",
+     "src": [
+      "H-WHO-POSTNATAL-POSITIVE-EXPERIENCE",
+      "H-WHO-NEWBORN-MORTALITY"
+     ]
+    },
+    {
+     "en": "Any yellow colour in the first 24 hours after birth, or yellow palms and soles at any age. Seek emergency care now.",
+     "ar": "أي اصفرار في أول 24 ساعة بعد الولادة، أو اصفرار راحتَي اليدين وباطن القدمين في أي عمر. اطلبي الرعاية الطارئة الآن.",
+     "src": [
+      "H-WHO-POSTNATAL-POSITIVE-EXPERIENCE"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "myths",
+   "title": {
+    "en": "Common beliefs, and what the evidence says",
+    "ar": "معتقدات شائعة، وماذا تقول الأدلّة؟"
+   },
+   "points": [
+    {
+     "en": "In 2025, researchers interviewed 12 women in a village in northern Jordan. Newborn care was learned from mothers and older women. Some women said they felt confused when the doctor said one thing and the family another.",
+     "ar": "في عام 2025 قابل باحثون 12 امرأة في قرية شمال الأردن. تبيّن أن رعاية المولود تُتعلَّم من الأمهات والنساء الأكبر سنًّا. وقالت بعضهن إنهن يحترن حين يقول الطبيب شيئًا وتقول العائلة شيئًا آخر.",
+     "src": [
+      "H-HEALTHCARE-JORDAN-NEWBORN-PRACTICES"
+     ]
+    },
+    {
+     "en": "Belief: a newborn needs a bath straight after birth and every day. WHO recommends waiting 24 hours for the first bath, and in the United Kingdom the NHS says a daily bath is not needed.",
+     "ar": "المعتقد: المولود يحتاج حمّامًا فور ولادته ثم كل يوم. والحقيقة: توصي منظمة الصحة العالمية بتأخير الحمّام الأول 24 ساعة، وتقول NHS في المملكة المتحدة إن الحمّام اليومي غير ضروري.",
+     "src": [
+      "H-WHO-POSTNATAL-CARE-2013",
+      "H-NHS-BATHING-YOUR-BABY"
+     ]
+    },
+    {
+     "en": "Belief: olive oil, salt, herbal powder or alcohol helps the cord heal and fall off. Women in Jordanian studies described such practices. WHO recommends keeping the cord clean and dry, and the AAP says alcohol is not needed.",
+     "ar": "المعتقد: زيت الزيتون أو الملح أو مسحوق الأعشاب أو الكحول يساعد السرّة على الشفاء والسقوط. وقد ذكرت نساء في دراسات أردنية مثل هذه العادات. والحقيقة: توصي المنظمة بإبقاء السرّة نظيفة وجافّة، وتقول AAP إنه لا حاجة إلى الكحول.",
+     "src": [
+      "H-HEALTHCARE-JORDAN-NEWBORN-PRACTICES",
+      "H-WHO-POSTNATAL-CARE-2013",
+      "H-AAP-UMBILICAL-CORD-CARE"
+     ]
+    },
+    {
+     "en": "Belief: sugar water or anise tea before the first breastfeeds settles a baby's stomach. Women in the same study described this. WHO recommends breast milk only for the first 6 months: no other food or drink, not even water.",
+     "ar": "المعتقد: الماء والسكر أو مغلي اليانسون قبل الرضعات الأولى يريح بطن المولود. وقد ذكرت نساء في الدراسة نفسها هذه العادة. والحقيقة: توصي المنظمة بحليب الأم وحده في الأشهر الستة الأولى، فلا طعام ولا شراب غيره، ولا حتى الماء.",
+     "src": [
+      "H-HEALTHCARE-JORDAN-NEWBORN-PRACTICES",
+      "H-WHO-BREASTFEEDING-TOPIC",
+      "H-WHO-IYCF-FACT-SHEET"
+     ]
+    },
+    {
+     "en": "Belief: clean hands are enough to protect a baby from visitors. The AAP says hand washing helps but is not enough alone, and asks ill visitors to wait until they recover.",
+     "ar": "المعتقد: نظافة اليدين تكفي لحماية المولود من الزوّار. والحقيقة: تقول AAP إن غسل اليدين يفيد لكنه لا يكفي وحده، وتطلب من الزائر المريض أن ينتظر حتى يتعافى.",
+     "src": [
+      "H-AAP-COCOON-NEWBORN"
+     ]
+    },
+    {
+     "en": "Belief: a yellow baby is never a worry. The NHS says jaundice is usually harmless, but WHO lists yellow colour in the first 24 hours, or yellow palms and soles, as danger signs.",
+     "ar": "المعتقد: اصفرار المولود لا يستدعي القلق أبدًا. والحقيقة: تقول NHS إن الصفار غير مؤذٍ في الغالب، لكن منظمة الصحة العالمية تعدّ الاصفرار في أول 24 ساعة، أو اصفرار راحتَي اليدين وباطن القدمين، من علامات الخطر.",
+     "src": [
+      "H-NHS-JAUNDICE-BABIES",
+      "H-WHO-POSTNATAL-POSITIVE-EXPERIENCE"
+     ]
+    }
+   ]
+  }
+ ],
+ "keywords": {
+  "en": [
+   "newborn care",
+   "new born baby",
+   "first weeks with baby",
+   "umbilical cord",
+   "cord stump",
+   "baby belly button",
+   "baby bath",
+   "first bath",
+   "skin to skin",
+   "how often to feed newborn",
+   "wet nappies",
+   "diapers",
+   "baby jaundice",
+   "jaundise",
+   "yellow baby",
+   "newborn danger signs",
+   "baby not feeding",
+   "heel prick test",
+   "newborn screening",
+   "visitors and newborn"
+  ],
+  "ar": [
+   "رعاية المولود",
+   "العناية بالمولود",
+   "حديث الولادة",
+   "البيبي الجديد",
+   "مولود جديد",
+   "سرة المولود",
+   "سره البيبي",
+   "متى بتوقع السرة",
+   "تحميم المولود",
+   "اول حمام للبيبي",
+   "كم مرة يرضع المولود",
+   "ابني ما برضع",
+   "حفاضات المولود",
+   "صفار المولود",
+   "الصفار عند حديثي الولادة",
+   "اليرقان",
+   "ابو صفار",
+   "فحص الكعب",
+   "علامات الخطر عند المولود",
+   "زيارة المولود الجديد"
+  ]
+ },
+ "related": {
+  "cards": [],
+  "topics": [
+   "preg-breastfeeding",
+   "dis-fever-child",
+   "med-breastfeeding"
+  ]
+ },
+ "sources": [
+  {
+   "id": "H-WHO-HANDBOOK-NEWBORN-INTERVENTIONS",
+   "title": "Recommendations on interventions along the life course: Newborn",
+   "publisher": "World Health Organization, Department of Maternal, Newborn, Child and Adolescent Health and Ageing (programme manager's handbook)",
+   "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/handbooks/programme-manager-s-handbook-mncah/recommendations-on-interventions-along-life-course/newborn",
+   "year": "",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-WHO-SKIN-TO-SKIN-SMALL-BABIES",
+   "title": "WHO advises immediate skin to skin care for survival of small and preterm babies",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/news/item/15-11-2022-who-advises-immediate-skin-to-skin-care-for-survival-of-small-and-preterm-babies",
+   "year": "2022",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-WHO-KMC-PRACTICE-GUIDE",
+   "title": "Kangaroo mother care: a clinical practice guide",
+   "publisher": "World Health Organization",
+   "url": "https://cdn.who.int/media/docs/default-source/newborn-health/kangaroo_mother_care_a_clinical_practice_guide.pdf?sfvrsn=4211ba4c_3",
+   "year": "",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-BMJGH-WHO-POSTNATAL-MODEL",
+   "title": "WHO recommendations on maternal and newborn care for a positive postnatal experience: strengthening the maternal and newborn care continuum",
+   "publisher": "BMJ Global Health (peer-reviewed journal; authors from the World Health Organization; PubMed record, doi 10.1136/bmjgh-2022-010992)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36717156/",
+   "year": "2023",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-WHO-POSTNATAL-CARE-2013",
+   "title": "WHO recommendations on Postnatal care of the mother and newborn 2013",
+   "publisher": "World Health Organization",
+   "url": "https://iris.who.int/server/api/core/bitstreams/de085c59-2f77-44ff-831c-f50da6fa52c5/content",
+   "year": "2013",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-AAP-UMBILICAL-CORD-CARE",
+   "title": "Umbilical Cord Care in Newborns - HealthyChildren.org",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Umbilical-Cord-Care.aspx",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-UNICEF-BABY-FIRST-BATH",
+   "title": "Baby basics: Your baby's first bath",
+   "publisher": "UNICEF Parenting",
+   "url": "https://www.unicef.org/parenting/child-care/your-babys-first-bath",
+   "year": "",
+   "jurisdiction": "GLOBAL",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-NHS-BATHING-YOUR-BABY",
+   "title": "Bathing your baby - Best Start in Life - NHS",
+   "publisher": "National Health Service (NHS)",
+   "url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/caring-for-your-baby/bathing-your-baby/",
+   "year": "",
+   "jurisdiction": "UK",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-AAP-HOW-OFTEN-HOW-MUCH",
+   "title": "How Often and How Much Should Your Baby Eat? - HealthyChildren.org",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/How-Often-and-How-Much-Should-Your-Baby-Eat.aspx",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-AAP-HOW-OFTEN-BREASTFEED",
+   "title": "How Often To Breastfeed - HealthyChildren.org",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-Often-to-Breastfeed.aspx",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-AAP-FORMULA-AMOUNT-SCHEDULE",
+   "title": "Amount and Schedule of Baby Formula Feedings - HealthyChildren.org",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/amount-and-schedule-of-formula-feedings.aspx",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-NHS-CUH-ENOUGH-MILK",
+   "title": "Signs your baby is getting enough milk",
+   "publisher": "Cambridge University Hospitals NHS Foundation Trust (NHS)",
+   "url": "https://www.cuh.nhs.uk/rosie-hospital/maternity/infant-feeding/signs-your-baby-is-getting-enough-milk/",
+   "year": "",
+   "jurisdiction": "UK",
+   "kind": "service"
+  },
+  {
+   "id": "H-AAP-BIRTHMARKS-RASHES",
+   "title": "Baby Birthmarks & Rashes - HealthyChildren.org",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Your-Newborns-Skin-Birthmarks-and-Rashes.aspx",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-AAP-NEWBORN-APPEARANCE",
+   "title": "symptomviewer - HealthyChildren.org",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org symptom checker: Newborn Appearance Questions)",
+   "url": "https://www.healthychildren.org/English/tips-tools/Symptom-Checker/Pages/symptomviewer.aspx?symptom=Newborn+Appearance+Questions",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-NHS-JAUNDICE-BABIES",
+   "title": "Jaundice in babies - NHS",
+   "publisher": "National Health Service (NHS)",
+   "url": "https://www.nhs.uk/conditions/jaundice-in-babies/",
+   "year": "",
+   "jurisdiction": "UK",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-AAP-COCOON-NEWBORN",
+   "title": "How to Cocoon a Newborn: Family & Friends Can Protect Baby From Germs - HealthyChildren.org",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/safety-prevention/immunizations/Pages/How-to-Cocoon-a-Newborn-Only-an-E-Mail-Away.aspx",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-AAP-COLD-SORES",
+   "title": "Cold Sores in Children: About the Herpes Simplex Virus - HealthyChildren.org",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/Herpes-Simplex-Virus-Cold-Sores.aspx",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-NHS-NEWBORN-PHYSICAL-EXAM",
+   "title": "Newborn physical examination - NHS",
+   "publisher": "National Health Service (NHS)",
+   "url": "https://www.nhs.uk/baby/newborn-screening/physical-examination/",
+   "year": "",
+   "jurisdiction": "UK",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-NHS-NEWBORN-SCREENING-OVERVIEW",
+   "title": "Newborn screening - Overview - NHS",
+   "publisher": "National Health Service (NHS)",
+   "url": "https://www.nhs.uk/conditions/baby/newborn-screening/overview/",
+   "year": "",
+   "jurisdiction": "UK",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-MOHJO-STRATEGIC-PLAN-2018-2022",
+   "title": "MoH Strategic Plan 2018 - 2022",
+   "publisher": "Ministry of Health, Jordan",
+   "url": "https://moh.gov.jo/ebv4.0/root_storage/en/eb_list_page/the_ministry_of_health_strategic_plan_2018-2022.pdf",
+   "year": "2018",
+   "jurisdiction": "JO",
+   "kind": "national-policy"
+  },
+  {
+   "id": "H-UNICEF-JORDAN-NEWBORN-SCREENING-MANUAL",
+   "title": "Newborns Screening Program Manual",
+   "publisher": "UNICEF Jordan, with the Ministry of Health, Jordan",
+   "url": "https://www.unicef.org/jordan/reports/newborns-screening-program-manual",
+   "year": "",
+   "jurisdiction": "JO",
+   "kind": "national-policy"
+  },
+  {
+   "id": "H-CHILDREN-JORDAN-PKU-SCREENING",
+   "title": "Epidemiology of Phenylketonuria Disease in Jordan: Medical and Nutritional Challenges",
+   "publisher": "Children (Basel) (peer-reviewed journal; authors from the Ministry of Health, Jordan, and Mutah University; PubMed record, doi 10.3390/children9030402)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35327772/",
+   "year": "2022",
+   "jurisdiction": "JO",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-AAP-UMBILICAL-CORD-SYMPTOMS",
+   "title": "HealthyChildren: Umbilical Cord Symptoms",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org symptom checker)",
+   "url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Umbilical+Cord+Symptoms",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-WHO-POSTNATAL-POSITIVE-EXPERIENCE",
+   "title": "WHO recommendations on maternal and newborn care for a positive postnatal experience",
+   "publisher": "World Health Organization",
+   "url": "https://iris.who.int/server/api/core/bitstreams/73dec697-c033-449c-8323-1cd04a8d8f20/content",
+   "year": "2022",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-WHO-NEWBORN-MORTALITY",
+   "title": "Newborn mortality",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/newborn-mortality",
+   "year": "",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-HEALTHCARE-JORDAN-NEWBORN-PRACTICES",
+   "title": "Women's Perceptions on Newborn Care Practices, Knowledge Sources, Benefits, and Challenges in Rural Northern Jordan: A Qualitative Study",
+   "publisher": "Healthcare (Basel) (peer-reviewed journal; authors from Jordanian universities; PubMed record, doi 10.3390/healthcare14010052)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41516983/",
+   "year": "2025",
+   "jurisdiction": "JO",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-WHO-BREASTFEEDING-TOPIC",
+   "title": "Breastfeeding",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/health-topics/breastfeeding",
+   "year": "",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-WHO-IYCF-FACT-SHEET",
+   "title": "Infant and young child feeding",
+   "publisher": "World Health Organization (WHO), fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+   "year": "",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  }
+ ],
+ "review": {
+  "status": "pending",
+  "gathered": "2026-12-09",
+  "checks": [
+   {
+    "point": "Whole topic: how far the check went",
+    "verdict": "unconfirmed",
+    "note": "Independent check on 2026-12-09 by a checker who did not write the points. Method: 6 web searches (the allowance), aimed at the WHO danger signs (3 searches), nhs.uk jaundice (1) and healthychildren.org cord care and feeding (2); pages could not be opened, so they were seen as search results (title, address and the passages returned). PubMed, used freely: the Jordanian study in full text (PubMed Central PMC12785348, https://doi.org/10.3390/healthcare14010052), the WHO authors' article on the 2022 postnatal guideline in full text (PMC9887708, https://doi.org/10.1136/bmjgh-2022-010992) and the abstract of the Jordanian phenylketonuria study (https://doi.org/10.3390/children9030402). Every point not named below as re-seen rests on the researcher's search extracts and should be read against the live page by the specialist before sign-off."
+   },
+   {
+    "point": "Fever, which WHO sets for a newborn at 37.5C or higher, or a low body temperature below 35.5C",
+    "verdict": "unconfirmed",
+    "note": "The two temperature figures were not returned by any of the checker's three WHO searches. They rest on the researcher's search extract of the WHO 2022 list. That extract wrote 'more than' for both breathing and fever, but two of the checker's results showed the WHO recommendation as 'fast breathing (breathing rate ≥60 per minute)', so the text now says '60 breaths a minute or more' and '37.5C or higher'. The specialist should read Recommendation 25 of the WHO 2022 guideline (and Recommendation 5 of the 2013 one) to settle 'above' versus 'or higher' for the fever figure. Note also that the fever topic (dis-fever-child) gives the NHS and AAP line of 38C for babies under 3 months; WHO's newborn list is lower, and the two topics should be read together."
+   },
+   {
+    "point": "H-WHO-POSTNATAL-POSITIVE-EXPERIENCE and H-WHO-POSTNATAL-CARE-2013 (links)",
+    "verdict": "unconfirmed",
+    "note": "The two WHO document links are kept as the researcher recorded them from search results; the checker's own results showed the 2013 guideline at another address (NCBI Bookshelf, NBK190090) and the 2022 list on a recommendations database, not these two links. Re-seen in the checker's results: the 2022 list (not feeding well, history of convulsions, fast breathing, any jaundice in the first 24 hours, yellow palms and soles at any age, parents encouraged to seek care early), clean and dry cord care, and chlorhexidine only for home births where newborn deaths are high. Not re-seen: the wording on the first bath (24 hours, or at least 6 hours), severe chest in-drawing and no spontaneous movement; these rest on the researcher's extract."
+   },
+   {
+    "point": "H-WHO-KMC-PRACTICE-GUIDE: fathers and other family members can give skin-to-skin care",
+    "verdict": "unconfirmed",
+    "note": "Not searched again. The researcher could not tell whether the line on fathers comes from the WHO kangaroo mother care clinical practice guide or from the WHO implementation strategy; the year is left empty. The specialist should open the document."
+   },
+   {
+    "point": "H-NHS-CUH-ENOUGH-MILK: at least 6 wet nappies every 24 hours from day 5; stools yellow by day 5 to 6",
+    "verdict": "unconfirmed",
+    "note": "Not searched again. The researcher's search pooled several NHS hospital pages, so the exact wording may sit on another trust's page. The point is worded as NHS hospital guidance in the United Kingdom, not as national NHS advice."
+   },
+   {
+    "point": "H-AAP-NEWBORN-APPEARANCE and H-AAP-BIRTHMARKS-RASHES: swollen breasts, vaginal discharge, milia",
+    "verdict": "unconfirmed",
+    "note": "Not searched again. The search-result title of the first page is literally 'symptomviewer - HealthyChildren.org'. The AAP pages '11 Common Conditions in Newborns' and 'Your Baby's First Month: Growth & Physical Appearance' appeared in the checker's results and may be the true carriers of these lines."
+   },
+   {
+    "point": "H-WHO-SKIN-TO-SKIN-SMALL-BABIES, H-UNICEF-BABY-FIRST-BATH, H-NHS-BATHING-YOUR-BABY, H-AAP-COCOON-NEWBORN, H-AAP-COLD-SORES, H-NHS-NEWBORN-PHYSICAL-EXAM, H-NHS-NEWBORN-SCREENING-OVERVIEW, H-MOHJO-STRATEGIC-PLAN-2018-2022, H-UNICEF-JORDAN-NEWBORN-SCREENING-MANUAL",
+    "verdict": "unconfirmed",
+    "note": "Not searched again by the checker (no searches left). Links, titles and passages are kept as the researcher recorded them from search results. For Jordan, PubMed confirms that a national newborn screening programme exists and finds phenylketonuria; that the heel prick also covers G6PD deficiency and thyroid problems, and that maternal and child health clinics take part, rests on the researcher's extracts of the Ministry's strategic plan and the UNICEF Jordan manual."
+   },
+   {
+    "point": "H-WHO-NEWBORN-MORTALITY, H-WHO-BREASTFEEDING-TOPIC, H-WHO-IYCF-FACT-SHEET",
+    "verdict": "unconfirmed",
+    "note": "Reused exactly from preg-breastfeeding.json, where a check on the same day recorded the passages seen (danger signs for families including a baby who feels cold; breast milk only for six months, no other food or drink, not even water). Not searched again for this topic."
+   },
+   {
+    "point": "Babies show hunger earlier, for example by smacking their lips, making sucking movements or turning the head",
+    "verdict": "unconfirmed",
+    "note": "Seen in a healthychildren.org search result (crying is a late sign of hunger; smacking the lips, suckling motions, rooting), but the result pooled several AAP pages, so which of the two cited pages carries each phrase is not settled."
+   },
+   {
+    "point": "a pharmacist can be a first point of advice",
+    "verdict": "unconfirmed",
+    "note": "Signposting written for Jordan; no source states it. The same point's first sentence (vaccines by the national schedule) is WHO's. Jordan's own vaccine schedule for newborns was not found in this session, so no vaccine is named."
+   },
+   {
+    "point": "an urgent appointment ... when a baby over 24 hours old looks yellow",
+    "verdict": "unconfirmed",
+    "note": "Re-seen through a GP practice page that carries the NHS text: urgent GP or midwife appointment or NHS 111 for a baby over 24 hours old whose diagnosed jaundice is not getting better or is getting worse, and for dark pee or pale creamy poo. The part 'you think they have jaundice' rests on the researcher's extract of nhs.uk."
+   },
+   {
+    "point": "when the baby feels cold to touch",
+    "verdict": "adjusted",
+    "note": "The phrase was not in the WHO list the researcher cited. It is now given separately and attributed to WHO's advice to families (fact sheet 'Newborn mortality', already in the folder), and the summary says 'a low temperature' in place of 'feels cold'."
+   },
+   {
+    "point": "Fast breathing, which WHO defines as more than 60 breaths a minute",
+    "verdict": "adjusted",
+    "note": "Changed to '60 breaths a minute or more': the checker's WHO results showed 'breathing rate ≥60 per minute'."
+   },
+   {
+    "point": "WHO describes four checks for mother and baby ... The day 3 check includes the cord and jaundice",
+    "verdict": "adjusted",
+    "note": "Moved to the first section and reworded from two sources seen: the WHO handbook (first 24 hours; day 3, 48 to 72 hours, check the cord for infection; days 7 to 14) and the WHO authors' article in BMJ Global Health (at least four contacts: first 24 hours, 48 to 72 hours, days 7 to 14, week six). 'Jaundice' at the day 3 check was not in the checker's results and was taken out."
+   },
+   {
+    "point": "In 2022, WHO recommended for the first time that every newborn is screened for eye abnormalities, hearing impairment and a high bilirubin level",
+    "verdict": "added",
+    "note": "From the WHO authors' article on the 2022 guideline, read in full text through PubMed Central (https://doi.org/10.1136/bmjgh-2022-010992)."
+   },
+   {
+    "point": "the AAP also advises letting the cord stump dry naturally, without alcohol or other germ killers",
+    "verdict": "adjusted",
+    "note": "The AAP cord care page seen in search says there is no need to use alcohol on the stump and to just keep it clean. Both places (care and beliefs) now say 'no need' in place of 'advises against'."
+   },
+   {
+    "point": "UNICEF says this takes around 1 to 2 weeks",
+    "verdict": "adjusted",
+    "note": "The AAP page gives the same time (sponge baths until the stump falls off, by about one or two weeks of age), so the sentence now names both."
+   },
+   {
+    "point": "The AAP also advises a visit to the doctor when the cord stump is still attached after about 3 weeks",
+    "verdict": "adjusted",
+    "note": "Source corrected. It is the AAP cord care article that says the stump falls off between 1 and 3 weeks and that a doctor's visit is needed beyond that; the AAP symptom page says to call if the cord stays attached beyond 6 weeks. Both are now given, each attributed to its page."
+   },
+   {
+    "point": "bottle-fed newborns usually feed every 2 to 3 hours",
+    "verdict": "adjusted",
+    "note": "Not what the AAP results say. Seen: most newborns eat every 2 to 3 hours (How Often and How Much Should Your Baby Eat?); a few days after birth formula-fed newborns want to eat every three to four hours (Amount and Schedule of Baby Formula Feedings, added as a source). '8 to 12 times' is kept as the same statement in other words; the researcher's extract gave it for breastfed newborns."
+   },
+   {
+    "point": "The AAP notes that crying is a late sign of hunger",
+    "verdict": "added",
+    "note": "Added because the researcher could not confirm feeding cues and the checker's AAP search returned them. See the unconfirmed entry above on which AAP page carries the wording."
+   },
+   {
+    "point": "The NHS also lists dark yellow or brown urine and pale stools",
+    "verdict": "adjusted",
+    "note": "Reworded to the NHS wording seen (dark pee, pale creamy poo) and joined with a fact seen on the main nhs.uk result: jaundice in a baby less than 24 hours old is listed under calling 999 or going to A&E."
+   },
+   {
+    "point": "a small blister on the lip caused by a virus",
+    "verdict": "adjusted",
+    "note": "The virus is now named (herpes simplex), as in the title of the AAP page."
+   },
+   {
+    "point": "In Jordan, the Ministry of Health runs a national newborn screening programme",
+    "verdict": "adjusted",
+    "note": "A PubMed record was added as a third source: a study by Ministry of Health authors that names the national newborn screening programme (https://doi.org/10.3390/children9030402). 'Maternal and child health clinics' moved into the first sentence."
+   },
+   {
+    "point": "Phenylketonuria is an inherited condition ... 56% of 294 patients seen from 2008 to 2021 were found through newborn screening",
+    "verdict": "added",
+    "note": "From the abstract on PubMed (Children, 2022, https://doi.org/10.3390/children9030402): 294 patients at the Ministry of Health phenylketonuria clinic in Amman between 2008 and 2021, 56% diagnosed through the national newborn screening programme; untreated, the condition leads to severe brain problems. Added to explain the term and to show why the heel prick matters in Jordan."
+   },
+   {
+    "point": "Your Ministry of Health health centre gives the dates of the checks and vaccines, and a pharmacist can guide you on where to go",
+    "verdict": "adjusted",
+    "note": "Reworded as signposting (the health centre or maternal and child health clinic confirms the dates of vaccines and the heel prick test) so that it does not state how the service is organised."
+   },
+   {
+    "point": "In a 2025 study, researchers interviewed 12 women ... some traditional practices may not match medical advice",
+    "verdict": "adjusted",
+    "note": "Read in full text through PubMed Central (https://doi.org/10.3390/healthcare14010052). The sentence about traditions not matching medical advice is the paper's background on communities worldwide, not a finding from these 12 women, so it was replaced by findings: care is learned from mothers and older women, and some women felt confused between the doctor's advice and the family's."
+   },
+   {
+    "point": "Belief: the cord heals faster with alcohol or something put on it",
+    "verdict": "adjusted",
+    "note": "Made specific from the Jordanian paper: women described olive oil, salt and herbal powder on the cord, and earlier Jordanian studies cited in it described alcohol. WHO's clean, dry cord care and the AAP's 'no need for alcohol' are the answers."
+   },
+   {
+    "point": "Belief: sugar water or anise tea before the first breastfeeds settles a baby's stomach",
+    "verdict": "added",
+    "note": "The Jordanian paper reports sugar water and anise tea given to newborns before breastfeeding. Answered with WHO's advice on breast milk only for six months, from the two WHO pages already confirmed in preg-breastfeeding.json."
+   },
+   {
+    "point": "H-WHO-HANDBOOK-NEWBORN-INTERVENTIONS (title)",
+    "verdict": "adjusted",
+    "note": "The address appeared in three of the checker's searches, without a page title. The researcher's title was the name of the WHO department; it is now written from the address (recommendations on interventions along the life course, newborn), with the department in the publisher field. The specialist may wish to copy the exact heading from the page."
+   },
+   {
+    "point": "Section headings",
+    "verdict": "adjusted",
+    "note": "Three English headings were shortened to fit the ten-word limit: cord care and bathing, feeding, and infection and first tests."
+   }
+  ]
+ }
+}

@@ -5,7 +5,7 @@
   "description": "Dr Salma: the bilingual women's and children's health educator of A Dose of Awareness",
   "type": "module",
   "scripts": {
-    "kb": "node tools/import-kb.mjs && node tools/build-health.mjs",
+    "kb": "node tools/import-kb.mjs && node tools/test-rumours.mjs && node tools/build-health.mjs && node tools/build-videos.mjs",
     "vendor": "node tools/vendor-three.mjs",
     "build": "node tools/build-app.mjs",
     "serve": "node tools/serve.mjs",
@@ -15,6 +15,8 @@
     "sync": "npx cap sync",
     "icons": "node tools/make-icons.mjs",
     "test:health": "node tools/test-health.mjs",
+    "test:rumours": "node tools/test-rumours.mjs",
+    "videos": "node tools/build-videos.mjs",
     "start": "node --disable-warning=ExperimentalWarning server/server.js",
     "test:api": "node --disable-warning=ExperimentalWarning tools/test-api.mjs",
     "test:views": "node tools/test-views.mjs",

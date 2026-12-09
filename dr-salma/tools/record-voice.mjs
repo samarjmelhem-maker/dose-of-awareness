@@ -206,6 +206,11 @@ async function main() {
   const chosen = all.filter(
     (i) => langs.includes(i.lang) && (only ? only.has(i.id) && (i.kind !== "topic" || !i.pending || o["include-pending"]) : inScope(i, o))
   );
+  if (only) {
+    const held = all.filter((i) => langs.includes(i.lang) && only.has(i.id) && !chosen.includes(i));
+    const ids = [...new Set(held.map((i) => i.id))];
+    if (ids.length) console.log(`Left out because the topic still awaits review: ${ids.join(", ")}. Add --include-pending to record it all the same.`);
+  }
   await mkdir(out, { recursive: true });
   const table = await readList(listFile);
 

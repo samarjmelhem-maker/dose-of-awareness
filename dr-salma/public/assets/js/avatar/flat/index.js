@@ -1,14 +1,14 @@
-// The 2D drawn form of Dr Salma. It is an SVG figure built in the same way as
-// the campaign's Dr Omar (a bust in a circle, layered groups, poses chosen by
-// class names and data attributes in the style sheet avatar.css), with her own
-// design and more movement: many mouth shapes, blinking, gaze, brows, head
-// moves, breathing, swaying hair and five hand poses.
+// The 2D drawn form of a character (Dr Salma or Dr Omar). It is an SVG figure: a bust in a
+// circle, layered groups, poses chosen by class names and data attributes in the style
+// sheet avatar.css, with many mouth shapes, blinking, gaze, brows, head moves, breathing,
+// swaying hair and hand poses.
 //
-// createFlat(container, { look, reducedMotion, lang, backdrop }) -> Form
+// createFlat(container, { character, look, reducedMotion, lang, backdrop }) -> Form
 // The style sheet assets/css/avatar.css must be linked by the page.
 
-import { mergeLook } from "../look.js";
-import { buildFigure, HEAD_BOX, VIEW } from "./figure.js";
+import { lookOf } from "../look.js";
+import { getCharacter } from "../characters/index.js";
+import { buildFigure, VIEW } from "./figure.js";
 import { createMouthPicker, MOUTH_SHAPES } from "./mouths.js";
 
 const STATES = ["idle", "listening", "thinking", "speaking", "concerned"];
@@ -16,14 +16,9 @@ const EXPRESSIONS = ["neutral", "smile", "warm", "serious", "surprised"];
 // How long each gesture is shown, in milliseconds.
 const GESTURES = {
   wave: 2400, nod: 900, shake: 1300, explain: 2800, point: 3000, heart: 2800, count: 3600, stop: 3200, tilt: 1700, celebrate: 2400,
-  // her small habits: settling the stethoscope, a glance at her badge, a shift of weight,
-  // a touch of her hair, a small smile
-  steth: 2600, badge: 2200, shift: 2800, tuck: 2500, smile: 2600,
-};
-
-const LABEL = {
-  ar: "د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي",
-  en: "Dr Salma, an AI health educator",
+  // small habits: settling the stethoscope, a glance at the badge, a shift of weight,
+  // a touch of her hair or of his tie, a small smile
+  steth: 2600, badge: 2200, shift: 2800, tuck: 2500, tie: 2700, smile: 2600,
 };
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -32,7 +27,8 @@ const now = () => (typeof performance !== "undefined" && performance.now ? perfo
 export { MOUTH_SHAPES };
 
 export function createFlat(container, opts = {}) {
-  const look = mergeLook(opts.look);
+  const who = getCharacter(opts.character);
+  const look = lookOf(who, opts.look);
   const lang = opts.lang === "en" ? "en" : "ar";
   let reduced;
   if (opts.reducedMotion === undefined || opts.reducedMotion === null) {
@@ -45,7 +41,8 @@ export function createFlat(container, opts = {}) {
 
   const el = document.createElement("div");
   el.className = "s-fig" + (reduced ? " s-reduced" : "") + (opts.backdrop === false ? " s-fig--bare" : "");
-  const { svg } = buildFigure({ look, label: LABEL[lang] });
+  el.setAttribute("data-character", who.id);
+  const { svg, headBox: HEAD_BOX } = buildFigure({ look, label: who.label[lang], character: who });
   el.appendChild(svg);
   container.appendChild(el);
 
@@ -144,7 +141,7 @@ export function createFlat(container, opts = {}) {
       y -= 3.4;
     }
     // a habit sends her eyes to what her attention is on
-    if (gestureName === "steth") y += 3.2;
+    if (gestureName === "steth" || gestureName === "tie") y += 3.2;
     else if (gestureName === "badge") {
       x += 3.6;
       y += 3;
@@ -239,6 +236,8 @@ export function createFlat(container, opts = {}) {
   }
   function gesture(name) {
     if (dead || !Object.prototype.hasOwnProperty.call(GESTURES, name)) return;
+    // a habit that belongs to the other character (her hair, his tie) is not played
+    if ((name === "tuck" && who.build.hair !== "long") || (name === "tie" && who.build.chest !== "tie")) return;
     if (reduced) return; // with reduced motion she only blinks, speaks and breathes
     cancel(gestureTimer);
     el.removeAttribute("data-g");
