@@ -137,7 +137,7 @@
 @keyframes s-heart { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(1.5px, -2.5px); } }
 .s-fig[data-g="stop"] .s-hand-s { transform: translateY(0); animation: s-stop 0.6s ease-out 0.45s 1; }
 @keyframes s-stop { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-4px) scale(1.05); } }
-.s-hand-t { transform-origin: 203px 407px; }
+.s-hand-t { transform-origin: 226px 350px; }
 .s-fig[data-g="tie"] .s-hand-t { transform: translateY(0); animation: s-tiehand 1.05s ease-in-out 0.55s 2; }
 @keyframes s-tiehand { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-1.5px, -2px) rotate(-2deg); } }
 .s-fig[data-g="celebrate"] .s-hand-e, .s-fig[data-g="celebrate"] .s-hand-w { transform: translateY(-14px); animation: s-cheer 0.6s ease-in-out 0.45s 3; }

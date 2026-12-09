@@ -14,7 +14,7 @@ import { S, G, P, L, d, mix, mirror, linear, radial } from "./svg.js";
 import { buildMouths } from "./mouths.js";
 import { ribbon, strand } from "./hair.js";
 import { getCharacter } from "../characters/index.js";
-import { MAN_FACE, MAN_HAIR, MAN_BROW, manEars, manBeardJaw, manBeard, manHair, manShirt } from "./man.js";
+import { MAN_FACE, MAN_HAIR, MAN_BROW, KNOT, manEars, manBeard, manHair, manShirt } from "./man.js";
 
 let counter = 0;
 
@@ -42,7 +42,7 @@ const FIGURES = {
   },
   man: {
     // from the top of his hair to the bottom of his beard; as wide as hers (the same face)
-    headBox: { x: 122, y: 56, w: 156, h: 204 },
+    headBox: { x: 122, y: 63, w: 156, h: 197 },
     face: MAN_FACE,
     brow: MAN_BROW,
     eye: 1,
@@ -55,17 +55,18 @@ const FIGURES = {
       upper: 0.16,
       // his resting mouth is a closed smile with thinner lips; his smile opens on his teeth
       shapes: {
-        rest: { hw: 20.6, lift: 5.2, ut: 3.6, lt: 5.4, dip: 1.6 },
-        smile: { hw: 21, lift: 5.4, ut: 4.4, lt: 5.8, top: 1.2, bot: 4.8, teeth: 4.4 },
+        rest: { hw: 20.6, lift: 6.5, ut: 3.6, lt: 5.4, dip: 1.6 },
+        smile: { hw: 21, lift: 6.4, ut: 4.4, lt: 5.8, top: 1.2, bot: 3.8, teeth: 3.3 },
       },
+      crease: true,
     },
     hand: 1.06,
     coat: "M22 440C24 362 74 318 148 302C153 300.6 158 299 162 296L238 296C242 299 247 300.6 252 302C326 318 376 362 378 440Z",
     coatL: "M162 296L170 372L190 440L22 440C24 362 74 318 148 302C153 300.6 158 299 162 296Z",
     coatR: "M238 296L230 372L210 440L378 440C376 362 326 318 252 302C247 300.6 242 299 238 296Z",
     fold: "M88 346C97 372 99 404 95 440",
-    neck: "M176 232L176 280C175 291 168 298 154 304L152 346L248 346L246 304C232 298 225 291 224 280L224 232Z",
-    chin: "M176 258C186 281 214 281 224 258L224 232L176 232Z",
+    neck: "M173 232L173 280C172 291 166 298 154 304L152 346L248 346L246 304C234 298 228 291 227 280L227 232Z",
+    chin: "M173 258C184 282 216 282 227 258L227 232L173 232Z",
     chinShade: 0.85,
   },
 };
@@ -266,9 +267,9 @@ export function buildFigure({ look, label, character }) {
     H.appendChild(S("circle", { cls: "s-pearl", cx: 261.5, cy: 201.5, r: 5, fill: url("pl"), stroke: pearlEdge, "stroke-width": 0.8 }));
   }
 
-  // face; the jaw is a copy of the face that drops a little when the mouth opens wide
-  H.appendChild(P(FACE, url("fk"), { cls: "s-jaw" }));
-  if (B.beard) H.appendChild(manBeardJaw(K));
+  // face; the jaw is a copy of the face that drops a little when the mouth opens wide (a beard
+  // carries its own lower part that drops, see man.js)
+  if (!B.beard) H.appendChild(P(FACE, url("fk"), { cls: "s-jaw" }));
   H.appendChild(P(FACE, url("fk")));
   const onFace = S("g", { "clip-path": url("fc") });
   // shadow of the hair on the forehead, light on the forehead, blush
@@ -475,8 +476,32 @@ export function buildFigure({ look, label, character }) {
     return g;
   };
   place("s-hand-h", "translate(138 386) rotate(58)", heartHand());
-  // tie: his hand comes up to the knot of his tie (the back of the hand shows)
-  if (B.chest === "tie") place("s-hand-t", "translate(203 407) rotate(-4) scale(0.9)", heartHand());
+  // tie: his hand comes up to the knot of his tie and pinches it between thumb and index finger,
+  // a little to its side so that the knot stays in view
+  const pinchHand = () => {
+    const g = S("g");
+    sleeve(g);
+    // the back of the hand, turned three-quarters
+    g.appendChild(P("M-14 5C-17 -6 -19 -18 -17 -34C-15 -42 -8 -46 0 -46L15 -44C19 -32 19 -16 14 -2Q2 9 -14 5Z", url("sk")));
+    // three fingers curled into the palm
+    g.appendChild(S("rect", { x: -16, y: -50, width: 11, height: 16, rx: 5.5, fill: tones[3] }));
+    g.appendChild(S("rect", { x: -7, y: -53, width: 11, height: 17, rx: 5.5, fill: tones[2] }));
+    g.appendChild(L("M-7 -44L-7 -38M2.6 -46L2.6 -40", K.skinShade, 1.3, { opacity: 0.45 }));
+    // the index finger bends over to meet the thumb at the knot
+    g.appendChild(L("M5 -46C4 -55 -1 -60 -6 -60", tones[1], 9.4));
+    g.appendChild(L("M15 -26C14 -40 6 -52 -3 -58", tones[0], 10.2));
+    g.appendChild(S("ellipse", { cx: -5, cy: -59, rx: 3.2, ry: 2.4, fill: mix(K.skinLight, K.teeth, 0.3), opacity: 0.8 }));
+    return g;
+  };
+  // the meeting point of thumb and index finger (-5, -59) lands just beside the knot
+  if (B.chest === "tie") {
+    const a = (-18 * Math.PI) / 180;
+    const hx = -5 * F.hand;
+    const hy = -59 * F.hand;
+    const tx = KNOT.x + 9 - (hx * Math.cos(a) - hy * Math.sin(a));
+    const ty = KNOT.y + 1 - (hx * Math.sin(a) + hy * Math.cos(a));
+    place("s-hand-t", `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(-18)`, pinchHand());
+  }
 
   return { svg, uid, headBox: F.headBox };
 }

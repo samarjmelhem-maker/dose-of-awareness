@@ -25,7 +25,7 @@ export const MAN_BROW = "M190.6 151.6C183 148.4 172 146.4 163.4 146.6C157.4 146.
 // It is drawn in two layers of the same colour: the part on the cheeks and over the lip stays
 // still; the part from the mouth down (BEARD_LOW) drops with the jaw, and its lower edge is the
 // only lower edge, so that the beard reads as one shape whatever the mouth does.
-const BEARD_EDGE = "M132 140L152.2 140C151.8 156 151.6 170 151.8 184C152.4 197 155.4 207.6 161 214.4C166 219.6 171.6 221 176.2 220C180.6 213.6 189.4 210.6 200 212.4C210.6 210.6 219.4 213.6 223.8 220C228.4 221 234 219.6 239 214.4C244.6 207.6 247.6 197 248.2 184C248.4 170 248.2 156 247.8 140L268 140";
+const BEARD_EDGE = "M132 140L152.6 140C152 154 150.8 168 148.8 184C149.6 197 154.6 207.6 161 214.4C166 219.6 171.6 221 176.2 220C180.6 213.6 189.4 210.6 200 212.4C210.6 210.6 219.4 213.6 223.8 220C228.4 221 234 219.6 239 214.4C245.4 207.6 250.4 197 251.2 184C249.2 168 248 154 247.4 140L268 140";
 const BEARD_UP = BEARD_EDGE + "L268 237L132 237Z";
 const BEARD_LOW = "M132 222L268 222L268 270L132 270Z";
 // the stubble round the edge of the cheeks: a little wider than the beard and faint

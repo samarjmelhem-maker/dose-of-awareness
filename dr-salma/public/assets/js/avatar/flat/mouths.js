@@ -120,6 +120,12 @@ function drawMouth(name, m0, look, uid, lips) {
   const cs = mix(look.lipDark, look.skinShade, 0.35);
   g.appendChild(L(d`M${xl - 1} ${yc - 0.8}Q${xl - 0.2} ${yc} ${xl + 0.8} ${yc + 0.2}`, cs, 1.3, { opacity: 0.7 }));
   g.appendChild(L(d`M${xr + 1} ${yc - 0.8}Q${xr + 0.2} ${yc} ${xr - 0.8} ${yc + 0.2}`, cs, 1.3, { opacity: 0.7 }));
+  // a character's own smile creases just beyond the corners (in the beard, a little darker)
+  if (lips && lips.crease && (name === "rest" || name === "smile")) {
+    const cr = mix(look.lipDark, look.hair, 0.55);
+    g.appendChild(L(d`M${xl - 1.2} ${yc - 2.2}Q${xl - 3.4} ${yc + 0.6} ${xl - 2.2} ${yc + 3.6}`, cr, 1.2, { opacity: 0.55 }));
+    g.appendChild(L(d`M${xr + 1.2} ${yc - 2.2}Q${xr + 3.4} ${yc + 0.6} ${xr + 2.2} ${yc + 3.6}`, cr, 1.2, { opacity: 0.55 }));
+  }
   return g;
 }
 
