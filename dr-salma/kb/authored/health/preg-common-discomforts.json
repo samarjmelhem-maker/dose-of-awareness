@@ -139,8 +139,8 @@
           ]
         },
         {
-          "en": "For pelvic girdle pain, the NHS describes referral to a physiotherapist, exercises for the pelvic floor and tummy muscles, and a support belt or crutches if needed. In England, NICE also advises considering physiotherapy, a non-rigid support belt, or both.",
-          "ar": "لألم حزام الحوض، تذكر NHS التحويل إلى اختصاصي العلاج الطبيعي، وتمارين لعضلات قاع الحوض والبطن، وحزامًا داعمًا أو عكّازين عند الحاجة. وفي إنجلترا، ينصح NICE كذلك بالنظر في العلاج الطبيعي أو حزام داعم غير صلب، أو كليهما.",
+          "en": "For pelvic girdle pain, the NHS describes referral to a physiotherapist, exercises for the pelvic floor and core (trunk) muscles, and a support belt or crutches if needed. In England, NICE advises considering physiotherapy, a non-rigid support belt, or both.",
+          "ar": "لألم حزام الحوض، تذكر NHS التحويل إلى اختصاصي العلاج الطبيعي، وتمارين لعضلات قاع الحوض والجذع، وحزامًا داعمًا أو عكّازين عند الحاجة. وفي إنجلترا، ينصح NICE كذلك بالنظر في العلاج الطبيعي أو حزام داعم غير صلب، أو كليهما.",
           "src": [
             "H-NHS-PELVIC-PAIN-PREGNANCY",
             "H-NICE-NG201-ANTENATAL-CARE"
@@ -210,8 +210,8 @@
           ]
         },
         {
-          "en": "The NHS says antacids are taken at least 2 hours apart from iron or folic acid, because they can stop the body absorbing them. If they do not help, the doctor may prescribe a medicine that lowers stomach acid.",
-          "ar": "تقول NHS إن مضادات الحموضة تؤخذ بفاصل ساعتين على الأقل عن الحديد أو حمض الفوليك، لأنها قد تمنع الجسم من امتصاصهما. وإذا لم تنفع، فقد يصف الطبيب دواءً يخفّض حمض المعدة.",
+          "en": "The NHS says antacids are not taken together with iron or folic acid, because they can stop the body absorbing them; the pharmacist advises the gap. If antacids do not help, the doctor may prescribe an acid-lowering medicine.",
+          "ar": "تقول NHS إن مضادات الحموضة لا تؤخذ مع الحديد أو حمض الفوليك في الوقت نفسه، لأنها قد تمنع الجسم من امتصاصهما، والصيدلاني ينصح بالفاصل بينها. وإذا لم تنفع، فقد يصف الطبيب دواءً يخفّض حمض المعدة.",
           "src": [
             "H-NHS-INDIGESTION-HEARTBURN"
           ]
@@ -264,7 +264,7 @@
         },
         {
           "en": "In northern Jordan, a study of 1,313 pregnant women in 2019 and 2020 found that 33.10% treated themselves with medicines and 32.14% used herbal remedies. Its authors ask health workers to raise awareness of unsafe use in pregnancy.",
-          "ar": "في شمال الأردن، وجدت دراسة شملت 1,313 حاملًا في عامي 2019 و2020 أن 33.10% منهنّ عالجن أنفسهنّ بأدوية من تلقاء أنفسهنّ، وأن 32.14% استعملن علاجات عشبية. ويدعو أصحاب الدراسة العاملين الصحيين إلى توعية الحوامل بمخاطر الاستعمال غير الآمن.",
+          "ar": "في شمال الأردن، وجدت دراسة شملت 1,313 حاملًا في عامي 2019 و2020 أن 33.10% منهنّ أخذن أدوية من تلقاء أنفسهنّ، وأن 32.14% استعملن علاجات عشبية. ويدعو أصحاب الدراسة العاملين الصحيين إلى توعية الحوامل بمخاطر الاستعمال غير الآمن.",
           "src": [
             "H-PRP-JORDAN-SELF-MEDICATION"
           ]
@@ -751,7 +751,7 @@
       {
         "point": "H-NHS-INDIGESTION-HEARTBURN",
         "verdict": "confirmed",
-        "note": "Title and address in web search 3 of this session, 2026-12-09 and web search 18 of this session, 2026-12-09. Extract: small meals often, not eating within 3 hours of bed, sitting upright, propping head and shoulders, left side; antacids and alginates; 2 hours apart from iron and folic acid; GP may prescribe a medicine to reduce stomach acid; see midwife or GP if self-care does not work. The page's list of other warning signs was seen only in part and is not used."
+        "note": "Title and address in web search 3 of this session, 2026-12-09 and web search 18 of this session, 2026-12-09. Extract: small meals often, not eating within 3 hours of bed, sitting upright, propping head and shoulders, left side; antacids and alginates; kept at least two hours apart from iron and folic acid (the interval is left out of the topic as a schedule; the pharmacist advises it); GP may prescribe a medicine to reduce stomach acid; see midwife or GP if self-care does not work. The page's list of other warning signs was seen only in part and is not used."
       },
       {
         "point": "H-NHS-COMMON-HEALTH-PROBLEMS",
@@ -766,7 +766,7 @@
       {
         "point": "H-NHS-PELVIC-PAIN-PREGNANCY",
         "verdict": "confirmed",
-        "note": "Title and address in web search 6 of this session, 2026-12-09. Extract: stiff or unevenly moving pelvic joints, not harmful to the baby, estimate of up to 1 in 5 pregnant women to some degree (the page gives no year), physiotherapy, exercises, support belt or crutches, contact midwife or GP when walking, stairs or getting out of bed is hard."
+        "note": "Title and address in web search 6 of this session, 2026-12-09. Extract: stiff or unevenly moving pelvic joints, not harmful to the baby, estimate of up to 1 in 5 pregnant women to some degree (the page gives no year), physiotherapy, pelvic floor and core exercises, support belt or crutches, contact midwife or GP when walking, stairs or getting out of bed is hard."
       },
       {
         "point": "H-NHS-SWOLLEN-ANKLES",
