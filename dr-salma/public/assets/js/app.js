@@ -885,9 +885,14 @@ function warmUp(safe, find, index) {
   next();
 }
 
-async function loadRest() {
+// The knowledge and the conversation part start their journey as soon as the line is free. They are only fetched
+// here, side by side; they are run later, by loadRest(), once her figure is drawn.
+function fetchRest() {
   fetchAhead(["./core/conversation.js", "./core/persona.js", "./core/text.js", "./core/safety.js", "./core/retrieval.js", "./core/grounding.js", "./core/engine-device.js",
-    "./core/engine-server.js", "./core/engine-live.js", "./core/engine-artifact.js", "./server-flag.js"]);
+    "./core/engine-server.js", "./core/engine-live.js", "./core/engine-artifact.js", "./server-flag.js", "../data/kb.js", "../data/health.js"]);
+}
+
+async function loadRest() {
   const [data, lib, core, safe, find] = await Promise.all([
     import("../data/kb.js").catch(() => null),
     import("../data/health.js").catch(() => null),
@@ -982,17 +987,18 @@ async function start() {
   const shown = route({ quiet: true });
   // Everything else comes after that first picture, and after the files of her figure, the last part of the first
   // screen, have arrived (or a few seconds have passed on a very slow line): the knowledge does not take their
-  // place in the queue. Her figure is then put together while the knowledge travels.
+  // place in the queue. It travels while her figure is put together, and is put to work once she is drawn.
   // A visit that opens on another screen does not wait for her: that screen needs the knowledge first.
   const onTalk = readRoute().name === "talk";
   const atMost = (promise, ms) => Promise.race([Promise.resolve(promise).catch(() => {}), new Promise((resolve) => window.setTimeout(resolve, ms))]);
   await painted();
   if (onTalk) await atMost(talk && talk.figureFiles, 4000);
-  const rest = loadRest().catch(() => { if (!loaded) { convo.fail(); loaded = true; restDone(); } });
+  fetchRest();
   if (onTalk) await atMost(talk && talk.drawn, 4000);
   document.documentElement.dataset.first = "1";
+  await painted();
   viewStyles();
-  await rest;
+  await loadRest().catch(() => { if (!loaded) { convo.fail(); loaded = true; restDone(); } });
   await shown.catch(() => {});
   document.documentElement.dataset.ready = "1";
   fetchViews();
