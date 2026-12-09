@@ -5,8 +5,8 @@
 //     - what was downloaded up to that moment and in all;
 //     - the longest stretch in which the page could not react (a "long task");
 //     - a tapped question button, a typed question, and a change of screen.
-//   It prints a table and fails when a budget is broken. It also checks that the 3D library and the knowledge files
-//   are never asked for before the first screen is there.
+//   It prints a table and fails when a budget is broken. It also checks that the knowledge files are never asked
+//   for before the first picture (her greeting in writing) and the 3D library never before the whole first screen.
 //   A computer that does other work at the same time gives uneven times, so the first screen is opened three times
 //   and each action is tried on three fresh pages: the middle value counts. The actions are timed once everything
 //   has arrived, with the processor held back; the network no longer matters for them.
@@ -172,8 +172,9 @@ async function measure(profileName, lang) {
     row.longLoad = perf.tasks.filter((task) => task.at <= perf.ready).reduce((max, task) => Math.max(max, task.ms), 0);
     row.long3d = perf.tasks.filter((task) => task.at > perf.ready).reduce((max, task) => Math.max(max, task.ms), 0);
     row.form = await page.evaluate(() => { const talk = document.querySelector(".talk"); return talk ? talk.dataset.form || "" : ""; });
-    const early = [...net.requests.values()].filter((request) => request.at < perf.first && /vendor\/three\/|avatar\/three\/|data\/(kb|health)\.js/.test(request.url));
-    if (early.length) row.fails.push("asked for before the first screen: " + early.map((request) => request.url).join(", "));
+    // the knowledge waits for the first picture (her greeting in writing); her 3D form waits for the whole first screen
+    const early = [...net.requests.values()].filter((request) => (request.at < perf.greeting - 30 && /data\/(kb|health)\.js/.test(request.url)) || (request.at < perf.first && /vendor\/three\/|avatar\/three\//.test(request.url)));
+    if (early.length) row.fails.push("asked for too early: " + early.map((request) => request.url).join(", "));
     if (problems.length) row.fails.push("errors on the page: " + problems.slice(0, 3).join(" | "));
     await context.close();
   }

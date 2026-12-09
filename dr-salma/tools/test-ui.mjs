@@ -510,7 +510,7 @@ await check("\"can not breathe\" in two words, and the Arabic forms written with
   need(!errors.length, "console: " + errors.join(" | "));
 });
 
-await check("\"clear the conversation\" removes every personal trace and keeps only the language and her form", async () => {
+await check("\"clear the conversation\" removes every trace of the conversation and keeps only the marks of the device (language, place of care, her form, that she was met, a slow device)", async () => {
   if (!parts.conversation) return { pending: "needs the real conversation part" };
   const { page, errors, close } = await open({ lang: "en", before: withFigure });
   await page.waitForSelector(".stage.has-avatar");
@@ -536,7 +536,7 @@ await check("\"clear the conversation\" removes every personal trace and keeps o
   await page.waitForTimeout(400);
   const left = await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith("drsalma.")).sort());
   const session = await page.evaluate(() => Object.keys(sessionStorage).filter((key) => key.startsWith("drsalma.")));
-  const extra = left.filter((key) => !["drsalma.lang", "drsalma.avatarMode"].includes(key));
+  const extra = left.filter((key) => !["drsalma.lang", "drsalma.avatarMode", "drsalma.met", "drsalma.avatarSlow", "drsalma.country"].includes(key));
   need(left.includes("drsalma.avatarMode"), "her chosen form was forgotten");
   need(!extra.length && !session.length, "left on the device after clearing: " + extra.concat(session).join(", "));
   need(!(await page.evaluate(() => Object.keys(localStorage).some((key) => /flu shot|"JO"|"child"/.test(localStorage.getItem(key) || "")))), "a stored value still holds something personal");

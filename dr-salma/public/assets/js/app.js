@@ -906,7 +906,7 @@ async function loadRest() {
     // instead of building its own in one long go.
     if (find && typeof find.createIndexAsync === "function") {
       try {
-        index = await find.createIndexAsync(kb, health || undefined, { slice: 28, pause: breath });
+        index = await find.createIndexAsync(kb, health || undefined, { slice: 40, pause: breath });
         if (index) {
           about.retrieval = {
             ...find,
@@ -978,16 +978,19 @@ async function start() {
   window.addEventListener("online", () => { env.online = true; });
   window.addEventListener("offline", () => { env.online = false; toast(t("notice.offline")); });
   const shown = route({ quiet: true });
-  // Her figure is the last part of the first screen. Nothing else is asked of the network until it is drawn (or a
-  // few seconds have passed on a very slow line), so that the knowledge does not take its place in the queue.
+  // Everything else comes after that first picture, and after the files of her figure, the last part of the first
+  // screen, have arrived (or a few seconds have passed on a very slow line): the knowledge does not take their
+  // place in the queue. Her figure is then put together while the knowledge travels.
   // A visit that opens on another screen does not wait for her: that screen needs the knowledge first.
-  if (readRoute().name === "talk") await Promise.race([Promise.resolve(talk && talk.drawn).catch(() => {}), new Promise((resolve) => window.setTimeout(resolve, 4000))]);
-  document.documentElement.dataset.first = "1";
-
-  // Everything else comes after that first picture.
+  const onTalk = readRoute().name === "talk";
+  const atMost = (promise, ms) => Promise.race([Promise.resolve(promise).catch(() => {}), new Promise((resolve) => window.setTimeout(resolve, ms))]);
   await painted();
+  if (onTalk) await atMost(talk && talk.figureFiles, 4000);
+  const rest = loadRest().catch(() => { if (!loaded) { convo.fail(); loaded = true; restDone(); } });
+  if (onTalk) await atMost(talk && talk.drawn, 4000);
+  document.documentElement.dataset.first = "1";
   viewStyles();
-  await loadRest().catch(() => { convo.fail(); loaded = true; restDone(); });
+  await rest;
   await shown.catch(() => {});
   document.documentElement.dataset.ready = "1";
   fetchViews();

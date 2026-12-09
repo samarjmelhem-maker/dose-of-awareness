@@ -20,22 +20,32 @@
         {
           "en": "Urgent maternal warning signs are symptoms that can point to a serious complication and need medical care straight away. In the United States, the CDC lists 15 of them, for pregnancy and for the year after it ends.",
           "ar": "علامات الخطر العاجلة عند الأم أعراض قد تدلّ على مضاعفات خطيرة، وتحتاج رعاية طبية فورًا. في الولايات المتحدة، تذكر مراكز السيطرة على الأمراض والوقاية منها (CDC) 15 علامة، في الحمل وخلال السنة التي تلي انتهاءه.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
-          "en": "The World Health Organization (WHO) advises every pregnant woman and her family to know the danger signs, such as bleeding, severe headaches, belly pain, high fever and swollen feet, and to know where to go immediately for care.",
-          "ar": "تنصح منظمة الصحة العالمية كل حامل وأسرتها بمعرفة علامات الخطر، مثل النزيف والصداع الشديد وألم البطن والحرارة العالية وتورّم القدمين، وبمعرفة المكان الذي تتوجّه إليه فورًا لطلب الرعاية.",
-          "src": ["H-WHO-KEEPING-WELL-PREGNANCY", "H-WHO-SERVICES-PREGNANCY"]
+          "en": "The World Health Organization (WHO) guide for health workers has a list of danger signs for pregnant women. It says to go to the hospital or health centre immediately, day or night, without waiting, if any of them appears.",
+          "ar": "في دليل منظمة الصحة العالمية للعاملين الصحيين قائمة بعلامات الخطر عند الحامل. ويقول الدليل بالتوجّه إلى المستشفى أو المركز الصحي فورًا، ليلًا أو نهارًا، دون انتظار، إذا ظهرت أي علامة منها.",
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
         },
         {
           "en": "The CDC says its list does not cover every symptom. It advises a woman who feels that something is not right, or is not sure it is serious, to talk to her health care provider.",
           "ar": "تقول مراكز CDC إن قائمتها لا تشمل كل عرَض ممكن. وتنصح المرأة التي تشعر بأن شيئًا ليس على ما يرام، أو لا تعرف إن كان الأمر خطيرًا، بأن تتحدّث إلى من يقدّم لها الرعاية الصحية.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS"
+          ]
         },
         {
           "en": "A warning sign does not tell you the cause. Doctors describe these signs as possible signals of a serious complication, such as pre-eclampsia, a pregnancy condition with high blood pressure. Only an examination or a test can tell.",
           "ar": "علامة الخطر لا تخبرك بالسبب. يصف الأطباء هذه العلامات بأنها قد تشير إلى مضاعفات خطيرة، مثل تسمّم الحمل (Pre-eclampsia)، وهو حالة في الحمل يرتفع معها ضغط الدم. والفحص أو التحليل وحده يحدّد السبب.",
-          "src": ["H-CDC-HEAR-HER-CAMPAIGN-2022", "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"]
+          "src": [
+            "H-CDC-HEAR-HER-CAMPAIGN-2022",
+            "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
+          ]
         }
       ]
     },
@@ -47,34 +57,55 @@
       },
       "points": [
         {
-          "en": "A fit (convulsion). The WHO guide says to go to the hospital or health centre immediately, day or night, without waiting. In the United States, ACOG lists seizures after birth among the reasons to seek emergency help.",
-          "ar": "التشنّجات. يقول دليل منظمة الصحة العالمية بالتوجّه إلى المستشفى أو المركز الصحي فورًا، ليلًا أو نهارًا، دون انتظار. وفي الولايات المتحدة، تذكر الكلية الأمريكية لأطباء النساء والتوليد (ACOG) التشنّجات بعد الولادة ضمن أسباب طلب المساعدة الطارئة.",
-          "src": ["H-WHO-PCPNC-DANGER-SIGNS", "H-ACOG-POSTPARTUM-PAIN"]
+          "en": "A fit (convulsion). The WHO guide lists convulsions among the signs for going to the hospital or health centre immediately. In the United States, ACOG lists seizures after birth among the reasons to seek emergency help.",
+          "ar": "التشنّجات. يذكرها دليل منظمة الصحة العالمية ضمن علامات التوجّه إلى المستشفى أو المركز الصحي فورًا. وفي الولايات المتحدة، تذكر الكلية الأمريكية لأطباء النساء والتوليد (ACOG) التشنّجات بعد الولادة ضمن أسباب طلب المساعدة الطارئة.",
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS",
+            "H-ACOG-POSTPARTUM-PAIN"
+          ]
         },
         {
           "en": "A headache that will not go away or gets worse over time. The CDC describes the worst headache of your life, one lasting after medicine and fluids, or one starting suddenly. The WHO guide lists severe headaches with blurred vision.",
           "ar": "صداع لا يزول أو يشتدّ مع الوقت. تصفه مراكز CDC بأنه أسوأ صداع في حياتك، أو صداع يبقى بعد الدواء وشرب السوائل، أو صداع يبدأ فجأة. ويذكر دليل منظمة الصحة العالمية الصداع الشديد مع تشوّش الرؤية.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022", "H-WHO-PCPNC-DANGER-SIGNS"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022",
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
         },
         {
           "en": "Changes in your vision. The CDC describes flashes of light or bright spots, blind spots, not being able to see at all for a short time, blurry vision, not being able to focus, or seeing double.",
           "ar": "تغيّر في النظر. تصف مراكز CDC رؤية ومضات ضوء أو بقع لامعة، أو بقعًا لا ترين فيها، أو فقدان الرؤية تمامًا لوقت قصير، أو تشوّش الرؤية، أو صعوبة تركيز النظر، أو رؤية الأشياء مزدوجة.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
           "en": "Trouble breathing. The CDC describes feeling short of breath suddenly or over time, a tight throat or chest, or trouble breathing when lying flat. The WHO guide lists fast or difficult breathing.",
           "ar": "صعوبة في التنفّس. تصف مراكز CDC ضيق نفَس يأتي فجأة أو يزداد مع الوقت، أو شدًّا في الحلق أو الصدر، أو صعوبة في التنفّس عند الاستلقاء على الظهر. ويذكر دليل منظمة الصحة العالمية التنفّس السريع أو الصعب.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022", "H-WHO-PCPNC-DANGER-SIGNS"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022",
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
         },
         {
           "en": "Chest pain or a fast-beating heart. The CDC describes tightness or pressure in the centre of the chest, pain that travels to the back, neck or arm, or a fast or irregular heartbeat.",
           "ar": "ألم في الصدر أو تسارع في دقّات القلب. تصف مراكز CDC شدًّا أو ضغطًا في وسط الصدر، أو ألمًا يمتدّ إلى الظهر أو الرقبة أو الذراع، أو دقّات قلب سريعة أو غير منتظمة.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
           "en": "Thoughts of harming yourself or your baby. The CDC describes feeling very sad, hopeless or not good enough, or scary thoughts that are hard to get rid of. This is a health sign that needs care now, like any other.",
           "ar": "أفكار بإيذاء نفسك أو طفلك. تصف مراكز CDC الشعور بحزن شديد أو يأس أو بأنك مقصّرة، أو أفكارًا مخيفة يصعب التخلّص منها. هذه علامة صحية تحتاج رعاية الآن، مثل أي علامة أخرى.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022", "H-ACOG-POSTPARTUM-PAIN"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022",
+            "H-ACOG-POSTPARTUM-PAIN"
+          ]
         }
       ]
     },
@@ -88,32 +119,51 @@
         {
           "en": "Dizziness or fainting. The CDC describes fainting or passing out, dizziness and light-headedness that is ongoing or comes and goes over many days, or a gap in time that you cannot remember.",
           "ar": "الدوخة أو الإغماء. تصف مراكز CDC الإغماء أو فقدان الوعي، أو دوخة وخفّة في الرأس تستمرّ أو تذهب وتعود على مدى أيام كثيرة، أو فترة من الوقت لا تتذكّرين ما جرى فيها.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
           "en": "Fever. The CDC gives a temperature of 100.4°F (38°C) or higher. The WHO guide lists fever with being too weak to get out of bed for going immediately, and fever alone for a visit as soon as possible.",
           "ar": "الحرارة. تحدّدها مراكز CDC بـ100.4 فهرنهايت (38 درجة مئوية) أو أكثر. أما دليل منظمة الصحة العالمية فيضع الحرارة مع ضعف يمنعك من النهوض من السرير ضمن التوجّه فورًا، والحرارة وحدها ضمن المراجعة في أقرب وقت ممكن.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022", "H-WHO-PCPNC-DANGER-SIGNS"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022",
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
         },
         {
           "en": "Extreme swelling of the hands or face. The CDC describes swelling that makes it hard to bend your fingers, wear rings or open your eyes fully. It is not the usual slight swelling of pregnancy.",
           "ar": "تورّم شديد في اليدين أو الوجه. تصف مراكز CDC تورّمًا يصعب معه ثني الأصابع أو لبس الخواتم أو فتح العينين تمامًا. وهو ليس التورّم الخفيف المعتاد في الحمل.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
           "en": "Severe nausea and vomiting, beyond the usual queasy feeling of early pregnancy. The CDC describes being unable to drink for more than 8 hours or to eat for more than 24 hours.",
           "ar": "غثيان وقيء شديدان، أكثر من الغثيان المعتاد في أول الحمل. تصف مراكز CDC عدم القدرة على الشرب أكثر من 8 ساعات، أو على الأكل أكثر من 24 ساعة.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
           "en": "Severe swelling, redness or pain of a leg or arm. The CDC describes swelling, pain or tenderness, usually in the calf or in one leg, sometimes red and warm, during pregnancy or up to 6 weeks after birth.",
           "ar": "تورّم شديد أو احمرار أو ألم في الساق أو الذراع. تصف مراكز CDC تورّمًا أو ألمًا، غالبًا في بطّة الساق أو في ساق واحدة، وقد تكون المنطقة حمراء ودافئة، في الحمل أو حتى 6 أسابيع بعد الولادة.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
           "en": "Overwhelming tiredness. The CDC describes suddenly feeling very tired and weak, and not feeling refreshed however much you sleep. It says this is not like long-term (chronic) tiredness.",
           "ar": "تعب شديد يغلبك. تصف مراكز CDC شعورًا مفاجئًا بتعب وضعف شديدين، ونومًا لا يعيد إليك نشاطك مهما طال. وتقول إنه يختلف عن التعب المزمن.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         }
       ]
     },
@@ -127,32 +177,51 @@
         {
           "en": "Severe belly pain that does not go away. The CDC describes sharp, stabbing or cramp-like pain, or pain that starts suddenly and is severe or gets worse. The WHO guide lists severe belly pain for going immediately.",
           "ar": "ألم شديد في البطن لا يزول. تصف مراكز CDC ألمًا حادًّا أو كالطعن أو يشبه المغص، أو ألمًا يبدأ فجأة ويكون شديدًا أو يزداد مع الوقت. ويضع دليل منظمة الصحة العالمية ألم البطن الشديد ضمن التوجّه فورًا.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022", "H-WHO-PCPNC-DANGER-SIGNS"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022",
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
         },
         {
           "en": "Bleeding or fluid leaking from the vagina during pregnancy. The CDC describes any bleeding that is more than spotting, like a period, fluid leaking, or a discharge that smells bad.",
           "ar": "نزيف أو نزول سائل من المهبل في الحمل. تصف مراكز CDC أي نزيف يزيد على التنقيط ويشبه الدورة الشهرية، أو تسرّب سائل، أو إفرازات لها رائحة كريهة.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
           "en": "Authorities word bleeding differently. The WHO guide lists vaginal bleeding in pregnancy, without naming an amount, for going immediately. The CDC, in the United States, describes bleeding that is more than spotting.",
           "ar": "تختلف صياغة الجهات في النزيف. دليل منظمة الصحة العالمية يذكر النزيف المهبلي في الحمل، دون تحديد كمية، ضمن التوجّه فورًا. ومراكز CDC في الولايات المتحدة تصف النزيف الذي يزيد على التنقيط.",
-          "src": ["H-WHO-PCPNC-DANGER-SIGNS", "H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS",
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
           "en": "The baby's movements stopping or slowing. The CDC and, in the United Kingdom, the NHS both say there is no set number of movements that is normal. What matters is a change from your baby's usual pattern.",
           "ar": "توقّف حركة الجنين أو قلّتها. تتفق مراكز CDC وهيئة الخدمات الصحية الوطنية البريطانية (NHS) على أنه لا يوجد عدد محدّد من الحركات يُعدّ طبيعيًا. المهم هو أي تغيّر عن النمط الذي اعتدتِه من جنينك.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022", "H-NHS-BABY-MOVEMENTS"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022",
+            "H-NHS-BABY-MOVEMENTS"
+          ]
         },
         {
           "en": "In the United Kingdom, the NHS advises contacting a midwife or maternity unit straight away if the baby moves less than usual, stops moving or changes pattern. It says not to wait until the next day, even at night.",
           "ar": "في المملكة المتحدة، تنصح NHS بالاتصال بالقابلة أو قسم الولادة فورًا إذا قلّت حركة الجنين عن المعتاد أو توقّفت أو تغيّر نمطها. وتقول بعدم الانتظار إلى اليوم التالي، حتى لو كان الوقت منتصف الليل.",
-          "src": ["H-NHS-BABY-MOVEMENTS"]
+          "src": [
+            "H-NHS-BABY-MOVEMENTS"
+          ]
         },
         {
-          "en": "The NHS also lists pain just below the ribs, vomiting, severe headache, vision problems and sudden swelling of the face, hands or feet as possible signs of pre-eclampsia, a pregnancy condition with high blood pressure.",
-          "ar": "وتذكر NHS أيضًا الألم تحت الأضلاع مباشرة، والقيء، والصداع الشديد، ومشاكل النظر، والتورّم المفاجئ في الوجه أو اليدين أو القدمين، كعلامات محتملة لتسمّم الحمل، وهو حالة في الحمل يرتفع معها ضغط الدم.",
-          "src": ["H-NHS-PRE-ECLAMPSIA-SYMPTOMS"]
+          "en": "The NHS also lists severe headaches, vision problems, pain just below the ribs, vomiting and sudden swelling of the feet, ankles, face and hands as symptoms of pre-eclampsia, a pregnancy condition with high blood pressure.",
+          "ar": "وتذكر NHS أيضًا الصداع الشديد، ومشاكل النظر، والألم تحت الأضلاع مباشرة، والقيء، والتورّم المفاجئ في القدمين والكاحلين والوجه واليدين، ضمن أعراض تسمّم الحمل، وهو حالة في الحمل يرتفع معها ضغط الدم.",
+          "src": [
+            "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
+          ]
         }
       ]
     },
@@ -166,27 +235,39 @@
         {
           "en": "The warning signs do not end with the birth. The CDC's list applies during pregnancy and for the whole year after it ends, because serious complications can still happen in that year.",
           "ar": "علامات الخطر لا تنتهي بالولادة. قائمة مراكز CDC تنطبق على الحمل وعلى السنة الكاملة التي تلي انتهاءه، لأن المضاعفات الخطيرة قد تحدث خلال تلك السنة أيضًا.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
           "en": "Heavy bleeding or discharge after birth. The CDC describes soaking through one or more pads in an hour, passing clots bigger than an egg or passing tissue, or a vaginal discharge that smells bad.",
           "ar": "نزيف غزير أو إفرازات بعد الولادة. تصف مراكز CDC امتلاء فوطة صحية أو أكثر بالدم خلال ساعة، أو نزول كتل دم أكبر من البيضة أو نزول أنسجة، أو إفرازات مهبلية لها رائحة كريهة.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022"
+          ]
         },
         {
           "en": "After birth, the WHO guide says to go to the hospital or health centre immediately, day or night, for vaginal bleeding that increases, fits, fast or difficult breathing, or fever with being too weak to get out of bed.",
           "ar": "بعد الولادة، يقول دليل منظمة الصحة العالمية بالتوجّه إلى المستشفى أو المركز الصحي فورًا، ليلًا أو نهارًا، عند نزيف مهبلي يزداد، أو تشنّجات، أو تنفّس سريع أو صعب، أو حرارة مع ضعف يمنع النهوض من السرير.",
-          "src": ["H-WHO-PCPNC-DANGER-SIGNS"]
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
         },
         {
-          "en": "In the United States, ACOG advises seeking emergency help after birth for chest pain, coughing or gasping for air, seizures, or thoughts of hurting yourself or your baby.",
-          "ar": "في الولايات المتحدة، تنصح الكلية الأمريكية لأطباء النساء والتوليد (ACOG) بطلب المساعدة الطارئة بعد الولادة عند ألم الصدر، أو السعال أو اللهاث طلبًا للهواء، أو التشنّجات، أو أفكار بإيذاء نفسك أو طفلك.",
-          "src": ["H-ACOG-POSTPARTUM-PAIN"]
+          "en": "In the United States, ACOG advises seeking emergency help after birth for chest pain, coughing or gasping for air, seizures, thoughts of hurting yourself or your baby, severe pain in the lower belly, or leg pain with swelling and tenderness.",
+          "ar": "في الولايات المتحدة، تنصح ACOG بطلب المساعدة الطارئة بعد الولادة عند ألم الصدر، أو السعال أو اللهاث طلبًا للهواء، أو التشنّجات، أو أفكار بإيذاء نفسك أو طفلك، أو ألم شديد أسفل البطن، أو ألم الساقين مع تورّم وألم عند اللمس.",
+          "src": [
+            "H-ACOG-POSTPARTUM-PAIN"
+          ]
         },
         {
           "en": "In the United Kingdom, the NHS says pre-eclampsia rarely starts before the 20th week of pregnancy. Less often, it can appear for the first time in the first 4 weeks after birth.",
           "ar": "في المملكة المتحدة، تقول NHS إن تسمّم الحمل نادرًا ما يبدأ قبل الأسبوع 20 من الحمل. وفي حالات أقلّ، قد يظهر لأول مرة خلال أول 4 أسابيع بعد الولادة.",
-          "src": ["H-NHS-PRE-ECLAMPSIA-SYMPTOMS"]
+          "src": [
+            "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
+          ]
         }
       ]
     },
@@ -200,32 +281,48 @@
         {
           "en": "Emergency now. For any sign on its list, the CDC says to seek medical care immediately. The WHO guide says to go to the hospital or health centre immediately, day or night, without waiting.",
           "ar": "رعاية طارئة الآن. عند أي علامة في قائمتها، تقول مراكز CDC بطلب الرعاية الطبية فورًا. ويقول دليل منظمة الصحة العالمية بالتوجّه إلى المستشفى أو المركز الصحي فورًا، ليلًا أو نهارًا، دون انتظار.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS", "H-CDC-HEAR-HER-CAMPAIGN-2022", "H-WHO-PCPNC-DANGER-SIGNS"]
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-CDC-HEAR-HER-CAMPAIGN-2022",
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
         },
         {
           "en": "As soon as possible. In pregnancy, the WHO guide lists fever, belly pain, feeling ill, and swelling of the fingers, face or legs as reasons to go to the health centre as soon as possible.",
           "ar": "في أقرب وقت ممكن. في الحمل، يذكر دليل منظمة الصحة العالمية الحرارة، وألم البطن، والشعور بالمرض، وتورّم الأصابع أو الوجه أو الساقين، كأسباب لمراجعة المركز الصحي في أقرب وقت ممكن.",
-          "src": ["H-WHO-PCPNC-DANGER-SIGNS"]
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
         },
         {
           "en": "After birth, the WHO guide adds swollen, red or tender breasts or nipples to the reasons to go to the health centre as soon as possible.",
           "ar": "وبعد الولادة، يضيف دليل منظمة الصحة العالمية تورّم الثديين أو الحلمتين، أو احمرارهما، أو ألمهما عند اللمس، إلى أسباب مراجعة المركز الصحي في أقرب وقت ممكن.",
-          "src": ["H-WHO-PCPNC-DANGER-SIGNS"]
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
         },
         {
-          "en": "Authorities differ on swelling. The WHO guide puts swelling of fingers, face or legs under as soon as possible. The CDC lists extreme swelling as urgent. In the United Kingdom, the NHS advises immediate medical advice for sudden swelling.",
+          "en": "Authorities differ on swelling. The WHO guide puts swelling of fingers, face or legs under as soon as possible. The CDC lists extreme swelling as urgent. The NHS, in the United Kingdom, advises medical advice immediately for sudden swelling.",
           "ar": "تختلف الجهات في التورّم. دليل منظمة الصحة العالمية يضع تورّم الأصابع أو الوجه أو الساقين ضمن المراجعة في أقرب وقت. ومراكز CDC تعدّ التورّم الشديد علامة عاجلة. وفي المملكة المتحدة، تنصح NHS بطلب المشورة الطبية فورًا عند التورّم المفاجئ.",
-          "src": ["H-WHO-PCPNC-DANGER-SIGNS", "H-CDC-MATERNAL-WARNING-SIGNS", "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"]
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS",
+            "H-CDC-MATERNAL-WARNING-SIGNS",
+            "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
+          ]
         },
         {
-          "en": "Wherever you seek care, whether a hospital, a health centre or a pharmacy, the CDC advises telling the person who looks after you that you are pregnant or were pregnant within the last year.",
-          "ar": "أينما طلبتِ الرعاية، في المستشفى أو المركز الصحي أو الصيدلية، تنصح مراكز CDC بأن تخبري من يقدّم لك الرعاية بأنك حامل أو كنتِ حاملًا خلال السنة الماضية.",
-          "src": ["H-CDC-MATERNAL-WARNING-SIGNS"]
+          "en": "The CDC advises telling whoever gives you care that you are pregnant or were pregnant within the last year. In Jordan, that means every doctor, midwife, nurse and pharmacist you turn to.",
+          "ar": "تنصح مراكز CDC بأن تخبري من يقدّم لك الرعاية بأنك حامل أو كنتِ حاملًا خلال السنة الماضية. وفي الأردن، يعني ذلك كل طبيب وقابلة وممرّضة وصيدلاني تتوجّهين إليه.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS"
+          ]
         },
         {
-          "en": "In Jordan, the WHO advice to know beforehand where to go means knowing your nearest hospital emergency department and your Ministry of Health health centre or maternal and child health clinic. Your doctor or midwife confirms what applies to you.",
-          "ar": "في الأردن، نصيحة منظمة الصحة العالمية بمعرفة المكان مسبقًا تعني أن تعرفي أقرب قسم طوارئ في مستشفى، ومركزك الصحي التابع لوزارة الصحة أو عيادة الأمومة والطفولة. وطبيبك أو قابلتك يؤكّدان ما يناسب حالتك.",
-          "src": ["H-WHO-KEEPING-WELL-PREGNANCY", "H-WHO-SERVICES-PREGNANCY"]
+          "en": "The WHO guide names the hospital or the health centre. In Jordan, it helps to know beforehand your nearest hospital emergency department and your Ministry of Health health centre. Your doctor or midwife confirms what applies to you.",
+          "ar": "يذكر دليل منظمة الصحة العالمية المستشفى أو المركز الصحي. وفي الأردن، يفيدك أن تعرفي مسبقًا أقرب قسم طوارئ في مستشفى ومركزك الصحي التابع لوزارة الصحة. وطبيبك أو قابلتك يؤكّدان ما يناسب حالتك.",
+          "src": [
+            "H-WHO-PCPNC-DANGER-SIGNS"
+          ]
         }
       ]
     },
@@ -237,24 +334,32 @@
       },
       "points": [
         {
-          "en": "Jordan's Ministry of Health reported a national maternal mortality ratio of 23.7 deaths per 100,000 live births in 2023, with 41 maternal deaths in that year.",
-          "ar": "سجّلت وزارة الصحة الأردنية نسبة وطنية لوفيات الأمهات بلغت 23.7 وفاة لكل 100,000 ولادة حيّة في عام 2023، مع 41 وفاة بين الأمهات في ذلك العام.",
-          "src": ["H-MOH-JO-MATERNAL-MORTALITY-2023"]
+          "en": "Jordan's Ministry of Health reported 41 maternal deaths in 2023. That is a national maternal mortality ratio of 23.7 deaths per 100,000 live births.",
+          "ar": "سجّلت وزارة الصحة الأردنية 41 وفاة بين الأمهات في عام 2023. وهذا يعني نسبة وطنية لوفيات الأمهات مقدارها 23.7 وفاة لكل 100,000 ولادة حيّة.",
+          "src": [
+            "H-MOH-JO-MATERNAL-MORTALITY-2023"
+          ]
         },
         {
-          "en": "In the same report, the national advisory group judged that 63.2% of the 2023 deaths could have been avoided.",
-          "ar": "وفي التقرير نفسه، رأت اللجنة الاستشارية الوطنية أن 63.2% من وفيات عام 2023 كان يمكن تجنّبها.",
-          "src": ["H-MOH-JO-MATERNAL-MORTALITY-2023"]
+          "en": "In the same report, the National Advisory Group that reviews these deaths considered 63.2% of them avoidable.",
+          "ar": "وفي التقرير نفسه، رأت المجموعة الاستشارية الوطنية التي تراجع هذه الوفيات أن 63.2% منها كان يمكن تجنّبها.",
+          "src": [
+            "H-MOH-JO-MATERNAL-MORTALITY-2023"
+          ]
         },
         {
           "en": "An earlier study reviewed all 76 maternal deaths in Jordan in 2007 and 2008. Published in 2012 in the Eastern Mediterranean Health Journal, it found that delay in seeking care accounted for 55.3% of the deaths.",
           "ar": "راجعت دراسة سابقة كل وفيات الأمهات في الأردن في عامي 2007 و2008، وعددها 76 وفاة. نُشرت عام 2012 في المجلة الصحية لشرق المتوسط، وأرجعت 55.3% من الوفيات إلى التأخّر في طلب الرعاية.",
-          "src": ["H-EMHJ-JORDAN-MATERNAL-DELAYS"]
+          "src": [
+            "H-EMHJ-JORDAN-MATERNAL-DELAYS"
+          ]
         },
         {
           "en": "The same study found that women who did not recognise the danger signs of pregnancy were more likely to delay seeking care.",
           "ar": "ووجدت الدراسة نفسها أن النساء اللواتي لم يتعرّفن على علامات الخطر في الحمل كنّ أكثر عرضة لتأخير طلب الرعاية.",
-          "src": ["H-EMHJ-JORDAN-MATERNAL-DELAYS"]
+          "src": [
+            "H-EMHJ-JORDAN-MATERNAL-DELAYS"
+          ]
         }
       ]
     }
@@ -338,24 +443,6 @@
       "kind": "who-guidance"
     },
     {
-      "id": "H-WHO-KEEPING-WELL-PREGNANCY",
-      "title": "Keeping well during pregnancy and after childbirth",
-      "publisher": "World Health Organization",
-      "url": "https://www.who.int/tools/your-life-your-health/life-phase/pregnancy--birth-and-after-childbirth/keeping-well-during-pregnancy-and-after-childbirth",
-      "year": "",
-      "jurisdiction": "GLOBAL",
-      "kind": "who-guidance"
-    },
-    {
-      "id": "H-WHO-SERVICES-PREGNANCY",
-      "title": "Getting the health services you need during pregnancy",
-      "publisher": "World Health Organization",
-      "url": "https://www.who.int/tools/your-life-your-health/life-phase/pregnancy--birth-and-after-childbirth/getting-the-health-services-you-need-during-pregnancy",
-      "year": "2022",
-      "jurisdiction": "GLOBAL",
-      "kind": "who-guidance"
-    },
-    {
       "id": "H-NHS-BABY-MOVEMENTS",
       "title": "Your baby's movements - NHS",
       "publisher": "National Health Service (NHS)",
@@ -406,9 +493,79 @@
     "gathered": "2026-12-09",
     "checks": [
       {
-        "point": "Whole topic: how far the check went",
+        "point": "H-CDC-MATERNAL-WARNING-SIGNS",
+        "verdict": "confirmed",
+        "note": "Address and title Urgent Maternal Warning Signs and Symptoms seen in a cdc.gov search result, 2026-12-09. The result quotes the page: this list is not meant to cover every symptom you might have; be sure to tell them if you are pregnant or were pregnant within the last year; fever of 100.4°F or higher; signs apply in pregnancy and the year after. The page shows no year, so the year is left empty."
+      },
+      {
+        "point": "H-CDC-HEAR-HER-CAMPAIGN-2022",
+        "verdict": "confirmed",
+        "note": "PubMed record 36525044, 2026-12-09: title, Journal of Women's Health 2022;31(12):1677-1685, all authors at the CDC Division of Reproductive Health, doi 10.1089/jwh.2022.0428. Campaign covers pregnancy and the year after pregnancy."
+      },
+      {
+        "point": "H-EMHJ-JORDAN-MATERNAL-DELAYS",
+        "verdict": "confirmed",
+        "note": "PubMed record 22764427, 2026-12-09: East Mediterr Health J 2012;18(5):426-31, doi 10.26719/2012.18.5.426. All maternal deaths 2007-2008 (n = 76); delay in seeking care 55.3%; women who did not recognise the danger signs of pregnancy significantly more likely to delay seeking care (OR 6.32)."
+      },
+      {
+        "point": "H-NHS-BABY-MOVEMENTS",
+        "verdict": "confirmed",
+        "note": "Address and title Your baby's movements - NHS seen in an nhs.uk search result, 2026-12-09. The result gives: no set number of movements, the usual pattern is what matters; contact the midwife or maternity unit straight away if the baby moves less or the pattern changes; do not wait until the next day, even in the middle of the night."
+      },
+      {
+        "point": "H-NHS-PRE-ECLAMPSIA-SYMPTOMS",
+        "verdict": "confirmed",
+        "note": "Address and title Pre-eclampsia - Symptoms - NHS seen in an nhs.uk search result, 2026-12-09. Quoted there: rarely happens before the 20th week of pregnancy; although less common, can develop for the first time in the first 4 weeks after birth; severe headaches, vision problems, pain just below the ribs, vomiting, sudden swelling of the feet, ankles, face and hands; seek medical advice immediately."
+      },
+      {
+        "point": "The NHS also lists ... sudden swelling of the feet, ankles, face and hands",
         "verdict": "adjusted",
-        "note": "LIMIT. The checker's own web searches could not be run (the session's search budget was used up) and page fetching was blocked (cdc.gov, nhs.uk outside the allowed network). Checked in this session: all CDC sign descriptions against the table of 15 urgent maternal warning signs reproduced by CDC staff in Behm et al., J Womens Health 2022 (PubMed Central, doi 10.1089/jwh.2022.0428); the Jordan study against its PubMed record (doi 10.26719/2012.18.5.426). NOT re-checked on a live page: the WHO guide, the two WHO Your life, your health pages, the two NHS pages, the ACOG page and the Ministry of Health 2023 report. Those rest on the researcher's search extracts and need a read of the live pages before release."
+        "note": "List put in the NHS wording (ankles added; symptoms of pre-eclampsia rather than possible signs). The NHS says to seek medical advice immediately on noticing any symptom of pre-eclampsia; sudden swelling is one of those symptoms. Search result, 2026-12-09."
+      },
+      {
+        "point": "H-ACOG-POSTPARTUM-PAIN",
+        "verdict": "confirmed",
+        "note": "Address and title Postpartum Pain Management seen in an acog.org search result, 2026-12-09. The result gives the emergency list: chest pain, coughing or gasping for air, seizures, thoughts of hurting yourself or your baby, severe lower abdominal pain, and leg pain, swelling and tenderness. The last two items, cut by the first checker, are restored. Page year not shown, left empty."
+      },
+      {
+        "point": "H-WHO-PCPNC-DANGER-SIGNS",
+        "verdict": "confirmed",
+        "note": "Address (afro.who.int PDF) and title seen in two who.int search results, 2026-12-09. Quoted there for pregnancy: go to the hospital or health centre immediately, day or night, DO NOT wait, for vaginal bleeding, convulsions, severe headaches with blurred vision, fever and too weak to get out of bed, severe abdominal pain, fast or difficult breathing. The edition year of the linked file was not shown, so the year stays empty."
+      },
+      {
+        "point": "WHO guide, second tier: fever, belly pain, feeling ill, swelling of fingers, face or legs as soon as possible; after birth, swollen, red or tender breasts or nipples",
+        "verdict": "unconfirmed",
+        "note": "The source is confirmed, but the as soon as possible lists were not quoted in any search result of 2026-12-09 and the PDF could not be opened. The three points that use this tier (fever, swelling, the two as soon as possible points) keep the first checker's wording and need a read of pages C17 and D28 of the linked file."
+      },
+      {
+        "point": "After birth, the WHO guide says to go immediately for vaginal bleeding that increases, fits, fast or difficult breathing, fever with weakness",
+        "verdict": "unconfirmed",
+        "note": "A search result of 2026-12-09 confirms increased bleeding as a WHO reason to return at once after birth and says the core list is the same across editions, but the after-birth list of the linked file was not quoted item by item. Kept at the four items; to be read on the PDF."
+      },
+      {
+        "point": "Sources: Keeping well during pregnancy and after childbirth; Getting the health services you need during pregnancy (WHO)",
+        "verdict": "removed",
+        "note": "Neither page appeared in a who.int search on 2026-12-09, so title and address could not be confirmed. Both were dropped. Their two points now rest on the confirmed WHO guide and say only what it says: a danger-sign list, and going to the hospital or health centre immediately. The list bleeding, severe headaches, belly pain, high fever and swollen feet was removed."
+      },
+      {
+        "point": "H-MOH-JO-MATERNAL-MORTALITY-2023",
+        "verdict": "confirmed",
+        "note": "Address and title Jordan's National Maternal Mortality Report 2023 seen in a moh.gov.jo search result, 2026-12-09. Quoted there: 41 maternal deaths, MMR of 23.7 maternal deaths per 100,000 live births (173,127 live births); NAG considered 63.2% of all deaths avoidable. Year of publication not shown, left empty."
+      },
+      {
+        "point": "the national advisory group judged that 63.2% of the 2023 deaths could have been avoided",
+        "verdict": "adjusted",
+        "note": "Brought to the report's wording: the National Advisory Group considered 63.2% of all deaths avoidable. Search result, 2026-12-09."
+      },
+      {
+        "point": "Wherever you seek care, whether a hospital, a health centre or a pharmacy",
+        "verdict": "adjusted",
+        "note": "The CDC sentence is be sure to tell them if you are pregnant or were pregnant within the last year; it names no places. The CDC advice is now given first and the Jordan application (every doctor, midwife, nurse and pharmacist) is a separate sentence."
+      },
+      {
+        "point": "Limits of this check",
+        "verdict": "unconfirmed",
+        "note": "Page fetching is blocked, so no page was read in full; 8 web searches and 2 PubMed records were used on 2026-12-09. Each CDC sign description rests on the table in the CDC-authored paper (first check) plus the cdc.gov result. No Jordanian public page listing danger signs was found or cited."
       },
       {
         "point": "Summary: heavy bleeding, a severe headache ... Go to the nearest hospital",
@@ -456,24 +613,9 @@
         "note": "CDC sign is heavy vaginal bleeding or discharge after pregnancy; bad-smelling discharge added from the CDC description."
       },
       {
-        "point": "After birth, the WHO guide says to go to hospital immediately ... severe headache with blurred vision ... severe belly pain",
-        "verdict": "adjusted",
-        "note": "Editions of the WHO guide differ on the after-birth list and the edition of the linked file is unknown. Kept only the items found in both editions known to the checker: bleeding that increases, fits, fast or difficult breathing, fever with being too weak to get out of bed. To be confirmed on the linked PDF."
-      },
-      {
-        "point": "ACOG advises emergency help after birth for ... severe lower belly pain, or pain, swelling and tenderness in the legs",
-        "verdict": "adjusted",
-        "note": "Which ACOG list holds lower belly pain and leg pain could not be confirmed, so the point keeps only chest pain, coughing or gasping for air, seizures and thoughts of hurting yourself or your baby. Both removed items remain covered as urgent by the CDC list."
-      },
-      {
         "point": "ACOG advises calling the obstetrician straight away after birth for fever, heavy bleeding, vomiting ... headache",
         "verdict": "removed",
         "note": "The ACOG tiering could not be confirmed in this session, and a lower tier for heavy bleeding or a headache with vision changes conflicts with the CDC list. Restore only after reading the ACOG page, and then as a named difference between ACOG and CDC."
-      },
-      {
-        "point": "The NHS says pre-eclampsia ... usually starts after 20 weeks",
-        "verdict": "adjusted",
-        "note": "NHS wording is that it rarely happens before the 20th week; country named. The first 4 weeks after birth figure is the researcher's extract and should be read on the NHS page."
       },
       {
         "point": "As soon as possible, which in practice means the same day",
@@ -484,11 +626,6 @@
         "point": "Authorities place swelling differently ... The NHS wants sudden swelling checked immediately",
         "verdict": "adjusted",
         "note": "NHS statement moved to the NHS pre-eclampsia symptoms page (sudden swelling is a listed symptom; medical advice immediately) and the country named."
-      },
-      {
-        "point": "63.2% ... This is why knowing the warning signs and acting on them quickly matters",
-        "verdict": "adjusted",
-        "note": "The explanatory sentence was the writer's own conclusion, not the report's; removed. The figure itself is the researcher's extract of the Ministry of Health report and must be confirmed in the PDF, as must 23.7 and 41."
       },
       {
         "point": "over half of the deaths happened in the first 24 hours after delivery",

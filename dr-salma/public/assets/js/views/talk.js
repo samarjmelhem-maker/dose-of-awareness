@@ -289,10 +289,14 @@ export function mount(root, ctx) {
     });
   }
 
+  // "figureFiles" settles when the files of her figure have arrived (or could not be fetched): from then on the
+  // network is free for the knowledge, while her figure is put together.
+  let figureFilesIn = () => {};
+  const figureFiles = new Promise((resolve) => { figureFilesIn = resolve; });
   async function loadAvatar() {
     let made = null;
     try {
-      const mod = await import("../avatar/index.js");
+      const mod = await import("../avatar/index.js").finally(() => figureFilesIn());
       const back = Number(avatarPlan.backTo2dMs);
       const policy = {
         // 3D by itself only for the entrance of a first visit (or always, when the settings keep her in 3D)
@@ -591,6 +595,10 @@ export function mount(root, ctx) {
     return other ? value.slice(other.length).trim() : value;
   }
 
+  // Her answer is painted in two steps. The words come first, at once. What surrounds them (the sources, the next
+  // step, the follow-up questions, the reading aloud for a screen reader) follows one picture later, once for
+  // however many changes arrived in between. The card says data-done="true" only when all of it is there.
+  let restDue = false;
   function paintAnswer() {
     const turn = latest;
     const live = partial && (!turn || partial.id === turn.id || !turn.done);
@@ -604,10 +612,11 @@ export function mount(root, ctx) {
     }
     answer.hidden = false;
     const done = !!(turn && turn.done) && !(live && partial.id !== (turn && turn.id));
+    const id = (turn && turn.id) || (partial && partial.id) || "";
     answer.dataset.kind = (turn && turn.kind) || "answer";
     answer.dataset.engine = (turn && turn.engine) || "";
-    answer.dataset.turn = (turn && turn.id) || (partial && partial.id) || "";
-    answer.dataset.done = String(done);
+    if (!done || answer.dataset.turn !== id) answer.dataset.done = "false";
+    answer.dataset.turn = id;
     const turnLang = (turn && turn.lang) || ctx.lang();
     words.lang = turnLang;
     lead.lang = turnLang;
@@ -620,6 +629,20 @@ export function mount(root, ctx) {
     heading.lang = turnLang;
     if (heading.textContent !== titleText) heading.textContent = titleText;
     if (words.textContent !== text) words.textContent = text || "";
+
+    if (first) { first = false; paintAnswerRest(); return; }
+    if (restDue) return;
+    restDue = true;
+    afterPaint(() => { restDue = false; if (!gone) paintAnswerRest(); });
+  }
+  let first = true; // the screen's very first picture is painted whole
+  function paintAnswerRest() {
+    const turn = latest;
+    const live = partial && (!turn || partial.id === turn.id || !turn.done);
+    if (answer.hidden || (!turn && !live)) return;
+    const done = !!(turn && turn.done) && !(live && partial.id !== (turn && turn.id));
+    const leadText = turn && turn.lead ? String(turn.lead) : "";
+    answer.dataset.done = String(done);
 
     const sources = done && turn ? (turn.sources || []) : [];
     const chips = chipsOf(sources);
@@ -753,6 +776,13 @@ export function mount(root, ctx) {
     }
     const kept = topics.slice(0, 2);
     return cards.slice(0, room - kept.length).concat(kept);
+  }
+  // The row is painted once for however many changes of the conversation arrive in one go, after the words.
+  let chipsDue = false;
+  function chipsSoon() {
+    if (chipsDue) return;
+    chipsDue = true;
+    afterPaint(() => { chipsDue = false; if (!gone) paintChips(); });
   }
   function paintChips() {
     // The knowledge is still on its way: the row keeps its place with three quiet outlines, so nothing jumps later.
@@ -911,7 +941,7 @@ export function mount(root, ctx) {
     state = next || {};
     if (hadTurns && !(state.turns || []).length) { latest = null; lastUser = null; partial = null; heard = null; emergency = null; clarify = null; suggested = null; asked = 0; paintAll(); return; }
     paintState();
-    if (!suggested) paintChips();
+    if (!suggested) chipsSoon();
   }));
   offs.push(convo.on("turn", (turn) => {
     if (!turn) return;
@@ -980,6 +1010,7 @@ export function mount(root, ctx) {
 
   return {
     drawn,
+    figureFiles,
     show() {
       visible = true;
       endPeek(true);
