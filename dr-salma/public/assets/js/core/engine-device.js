@@ -510,13 +510,14 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     return topicLines(topic, s, picked, l, t);
   }
 
-  // A library button: the summary, then the section, as before, and the thread takes note of it.
+  // A library button: the summary, then the section's first four points, and the thread takes note of it.
   function topicButton(topic, sectionKey, l, t) {
-    const base = fromTopic(topic, sectionKey, l);
     const section = sectionOf(topic, sectionKey);
-    const shown = (section?.points || []).slice(0, 4).map((_, i) => pointUnit(topic, section, i));
-    const units = ["topic:" + topic.id, ...shown];
-    return { ...base, followUps: smart ? topicChips(topic, section, l, t, units) : base.followUps, units, last: { type: "topic", id: topic.id, sectionKey: section?.key || null } };
+    const first = (section?.points || []).slice(0, 4).map((p, i) => ({ p, i }));
+    // the summary is given once in a conversation; a later button of the same topic goes straight to its section
+    if (smart && first.length) return topicLines(topic, section, first, l, t);
+    const base = fromTopic(topic, sectionKey, l);
+    return { ...base, units: ["topic:" + topic.id, ...first.map(({ i }) => pointUnit(topic, section, i))], last: { type: "topic", id: topic.id, sectionKey: section?.key || null } };
   }
 
   /* the childhood visits and the vaccines they list */
@@ -818,7 +819,10 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     const any = new Set(termsOf(text, l).filter(own));
     const need = asked.size ? asked : any;
     const onTopic = t.last?.type === "topic";
-    for (const r of search(subject + " " + text, l, { limit: 8 })) {
+    // on a vaccine thread a reviewed vaccine answer is tried before a health topic
+    const found = search(subject + " " + text, l, { limit: 8 });
+    const ordered = onTopic ? found : [...found.filter((r) => r.card), ...found.filter((r) => !r.card)];
+    for (const r of ordered) {
       if (r.strong < 1 || r.coverage < 0.3) continue;
       if (skip.includes(unitOf(r))) continue;
       if (r.card && t.said.has("card:" + r.card.id)) continue;
@@ -1019,6 +1023,7 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     return "";
   }
 
+  const VACCINE_WORD = { en: /\b(vaccin\w*|shots?|jabs?|drops)\b/, ar: /(مطعوم|مطاعيم|لقاح|تطعيم|طعم|نقط)/ };
   const WHAT_IS = {
     en: /\bwhat (is|are|does)\b|\btell me about\b|\bexplain\b|\bwhat(s| is) .* for\b/,
     ar: /(^| )(ما|شو|ايش|ماهو|ماهي) (هو |هي )?|احكيلي عن|اشرحيلي|عرفيني|شو يعني|ماذا يعني/
@@ -1060,6 +1065,12 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     const planned = scheduleAnswer(text, l, country, t, whole, who);
     if (planned) return done({ ...planned, confident: !planned.clarify }, planned.clarify ? "ask-age" : "visit");
 
+    // "what is the BCG vaccine?": the vaccine's own entry says it best
+    const named = vaccineNamed(text, l);
+    const aboutVaccine = named && !limit && (VACCINE_WORD[l].test(flat(text, l)) || /\b(bcg|ipv|opv|hib|mmr|pcv|dtp|dtap|tdap)\b/i.test(text));
+    const asksWhat = followIntent(text, l).intent === "protect" || (WHAT_IS[l].test(flat(text, l)) && subjectOfText(text, l).length <= 1);
+    if (aboutVaccine && asksWhat) return done(vaccineAnswer(named, l, country, t), "vaccine");
+
     // a question that leaves the person out ("is the flu vaccine safe?") is read with who the talk is about
     let m = whole;
     if ((!m || !m.confident) && ANGLE[who]) {
@@ -1076,14 +1087,15 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
         const extra = angleCard(m.card, who, l, t);
         if (extra) a = join(a, cardAnswer(extra, l, country, t), who, l);
       }
-      if (limit) return done({ ...a, lead: persona.limitReply(limit, l, country, true).lead, nextStep: persona.nextStep(l, "limit", t.step), askCountry: false }, "match");
-      return done({ ...a, lead: leadFor(text, l, t, m.card, who) }, "match");
+      if (!limit) return done({ ...a, lead: leadFor(text, l, t, m.card, who) }, "match");
+      // After the kind line, general information follows only when it clearly belongs to the question: a reviewed
+      // answer on the very medicine or situation asked about, or, for "do I have …?", the health topic on that illness.
+      const close = m.coverage >= 0.8 && (limit === "diagnosis" ? !!m.topic : !!m.card && subjectOfText(text, l).length >= 2);
+      if (close) return done({ ...a, lead: persona.limitReply(limit, l, country, true).lead, nextStep: persona.nextStep(l, "limit", t.step), askCountry: false }, "match");
+      return done(limitAnswer(limit, text, l, country, t), "limit");
     }
 
-    const named = vaccineNamed(text, l);
-    if (named && !limit && (followIntent(text, l).intent === "protect" || WHAT_IS[l].test(flat(text, l)) || termsOf(text, l).length <= 2)) {
-      return done(vaccineAnswer(named, l, country, t), "vaccine");
-    }
+    if (named && !limit && (asksWhat || WHAT_IS[l].test(flat(text, l)) || termsOf(text, l).length <= 2)) return done(vaccineAnswer(named, l, country, t), "vaccine");
     if (limit) return done(limitAnswer(limit, text, l, country, t), "limit");
 
     const b = bridgeAnswer(text, l, country, t);

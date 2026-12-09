@@ -7,6 +7,9 @@
 //     - a tapped question button, a typed question, and a change of screen.
 //   It prints a table and fails when a budget is broken. It also checks that the 3D library and the knowledge files
 //   are never asked for before the first screen is there.
+//   A computer that does other work at the same time gives uneven times, so the first screen is opened three times
+//   and each action is tried on three fresh pages: the middle value counts. The actions are timed once everything
+//   has arrived, with the processor held back; the network no longer matters for them.
 //   One figure is printed without a budget: the longest long task while her 3D form arrives on a first visit. This
 //   browser draws 3D with the processor alone, held back four times, which no phone does; the figure is shown so
 //   that a change for the worse is noticed, and the character has its own check (npm run test:avatar).
@@ -103,7 +106,9 @@ function watchPage() {
   });
 }
 
-async function openPage(profile, lang, { firstVisit }) {
+const middle = (values) => { const sorted = values.filter((value) => Number.isFinite(value)).sort((a, b) => a - b); return sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : NaN; };
+
+async function openPage(profile, lang, { firstVisit, slowNetwork = true, slowProcessor = true }) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, serviceWorkers: "block", locale: lang === "ar" ? "ar-JO" : "en-GB" });
   const page = await context.newPage();
   const problems = [];
@@ -114,8 +119,8 @@ async function openPage(profile, lang, { firstVisit }) {
   const cdp = await context.newCDPSession(page);
   await cdp.send("Network.enable");
   await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
-  await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: profile.rtt, downloadThroughput: profile.down / 8, uploadThroughput: profile.up / 8 });
-  await cdp.send("Emulation.setCPUThrottlingRate", { rate: profile.cpu });
+  if (slowNetwork) await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: profile.rtt, downloadThroughput: profile.down / 8, uploadThroughput: profile.up / 8 });
+  if (slowProcessor) await cdp.send("Emulation.setCPUThrottlingRate", { rate: profile.cpu });
   const net = { start: 0, requests: new Map(), chunks: 0, total: 0, files: 0 };
   cdp.on("Network.requestWillBeSent", (event) => {
     if (!net.start) net.start = event.timestamp;
@@ -149,6 +154,7 @@ async function measure(profileName, lang) {
   const row = { profile: profileName, lang, fails: [] };
 
   // A. A first visit, nothing kept: the first screen, the downloads, the long tasks while everything arrives.
+  const firsts = [];
   {
     const { page, context, net, problems } = await openPage(profile, lang, { firstVisit: true });
     await page.waitForFunction(() => window.__perf && window.__perf.first > 0, null, { timeout: 90000 });
@@ -156,32 +162,45 @@ async function measure(profileName, lang) {
     await quiet(net, page, 2500);
     await page.waitForTimeout(1500);
     const perf = await page.evaluate(() => window.__perf);
-    row.shell = Math.round(perf.shell);
-    row.greeting = Math.round(perf.greeting);
-    row.figure = Math.round(perf.figure);
-    row.first = Math.round(perf.first);
+    firsts.push(perf);
     row.ready = Math.round(perf.ready);
     // the files that had arrived in full when the first screen stood
     row.bytesFirst = [...net.requests.values()].filter((request) => request.done != null && request.done <= perf.first).reduce((sum, request) => sum + request.bytes, 0);
     row.bytesTotal = net.total;
     row.files = net.files;
+    row.longFirst = perf.tasks.filter((task) => task.at <= perf.first).reduce((max, task) => Math.max(max, task.ms), 0);
     row.longLoad = perf.tasks.filter((task) => task.at <= perf.ready).reduce((max, task) => Math.max(max, task.ms), 0);
     row.long3d = perf.tasks.filter((task) => task.at > perf.ready).reduce((max, task) => Math.max(max, task.ms), 0);
     row.form = await page.evaluate(() => { const talk = document.querySelector(".talk"); return talk ? talk.dataset.form || "" : ""; });
-    row.longFirst = perf.tasks.filter((task) => task.at <= perf.first).reduce((max, task) => Math.max(max, task.ms), 0);
     const early = [...net.requests.values()].filter((request) => request.at < perf.first && /vendor\/three\/|avatar\/three\/|data\/(kb|health)\.js/.test(request.url));
     if (early.length) row.fails.push("asked for before the first screen: " + early.map((request) => request.url).join(", "));
     if (problems.length) row.fails.push("errors on the page: " + problems.slice(0, 3).join(" | "));
     await context.close();
   }
+  // the first screen twice more: the middle of the three counts
+  for (let again = 0; again < 2; again++) {
+    const { page, context } = await openPage(profile, lang, { firstVisit: true });
+    await page.waitForFunction(() => window.__perf && window.__perf.first > 0, null, { timeout: 90000 });
+    firsts.push(await page.evaluate(() => window.__perf));
+    await context.close();
+  }
+  row.shell = Math.round(middle(firsts.map((perf) => perf.shell)));
+  row.greeting = Math.round(middle(firsts.map((perf) => perf.greeting)));
+  row.figure = Math.round(middle(firsts.map((perf) => perf.figure)));
+  row.first = Math.round(middle(firsts.map((perf) => perf.first)));
+  row.firstAll = firsts.map((perf) => Math.round(perf.first));
 
-  // B. A returning visitor: a tapped question button, a typed question, a change of screen.
-  {
-    const { page, context, net, problems } = await openPage(profile, lang, { firstVisit: false });
+  // B. A returning visitor, everything in: a tapped question button, a typed question, a change of screen. Three
+  // fresh pages; the middle value of each counts.
+  const tries = { chip: [], typed: [], route: [], long: [] };
+  for (let turn = 0; turn < 3; turn++) {
+    const { page, context, cdp, net, problems } = await openPage(profile, lang, { firstVisit: false, slowNetwork: false, slowProcessor: false });
     await page.waitForSelector("html[data-ready='1']", { timeout: 120000 });
     await page.waitForSelector(".chips [data-from='suggest']", { timeout: 30000 });
-    await quiet(net, page);
-    await page.waitForTimeout(600);
+    await quiet(net, page, 1200);
+    await page.waitForTimeout(1500);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: profile.cpu });
+    await page.waitForTimeout(400);
     const from = await page.evaluate(() => performance.now());
     const answerShown = () => page.evaluate(() => {
       const before = (document.querySelector(".answer") || { dataset: {} }).dataset.turn || "";
@@ -194,17 +213,17 @@ async function measure(profileName, lang) {
 
     let timer = answerShown();
     await page.locator(".chips [data-from='suggest']").first().tap();
-    row.chip = await timer;
-    await page.waitForTimeout(700);
+    tries.chip.push(await timer);
+    await page.waitForTimeout(900);
 
     await page.fill("#talk-q", QUESTIONS[lang]);
     timer = answerShown();
     await page.press("#talk-q", "Enter");
-    row.typed = await timer;
-    await page.waitForTimeout(700);
+    tries.typed.push(await timer);
+    await page.waitForTimeout(900);
 
     // the screens were fetched in the background while the page was idle: each change is timed, the slowest counts
-    row.route = 0;
+    let slowest = 0;
     for (const name of ["learn", "journey", "myths", "visit", "talk"]) {
       timer = page.evaluate((view) => window.__time(() => {
         if (view === "talk") return !document.getElementById("view-talk").hidden;
@@ -212,14 +231,20 @@ async function measure(profileName, lang) {
         return !box.hidden && box.dataset.view === view && box.childElementCount > 0;
       }), name);
       await page.locator(`#tabbar a[data-tab='${name}']`).tap();
-      row.route = Math.max(row.route, await timer);
+      slowest = Math.max(slowest, await timer);
       await page.waitForTimeout(500);
     }
+    tries.route.push(slowest);
     const tasks = await page.evaluate((since) => window.__perf.tasks.filter((task) => task.at >= since), from);
-    row.longTalk = tasks.reduce((max, task) => Math.max(max, task.ms), 0);
+    tries.long.push(tasks.reduce((max, task) => Math.max(max, task.ms), 0));
     if (problems.length) row.fails.push("errors on the page: " + problems.slice(0, 3).join(" | "));
     await context.close();
   }
+  row.chip = middle(tries.chip);
+  row.typed = middle(tries.typed);
+  row.route = middle(tries.route);
+  row.longTalk = middle(tries.long);
+  row.tries = tries;
 
   const over = (label, value, limit) => { if (!(value <= limit)) row.fails.push(`${label} ${value} ms, budget ${limit} ms`); };
   over("first screen", row.first, BUDGETS[profileName].first);
@@ -269,10 +294,11 @@ const columns = [
   ["screen", (row) => ms(row.route)]
 ];
 if (process.argv.includes("--json")) console.log(JSON.stringify(rows, null, 2));
+for (const row of rows) if (row.tries) console.log(`every try, ${PROFILES[row.profile].label}, ${row.lang}: first screen ${row.firstAll.join(" ")} | button ${row.tries.chip.join(" ")} | typed ${row.tries.typed.join(" ")} | screen ${row.tries.route.join(" ")} | long task in the conversation ${row.tries.long.join(" ")}`);
 const cells = [columns.map(([title]) => title)].concat(rows.map((row) => columns.map(([, read]) => read(row))));
 const widths = columns.map((_, at) => Math.max(...cells.map((line) => line[at].length)));
 console.log("");
-console.log("Times in milliseconds from the start of loading. Network and processor held back as each profile says.");
+console.log("Times in milliseconds. Network and processor held back as each profile says. Where a value was taken three times, the middle one is shown.");
 for (const [at, line] of cells.entries()) {
   console.log(line.map((cell, i) => cell.padEnd(widths[i])).join("  "));
   if (at === 0) console.log(widths.map((width) => "-".repeat(width)).join("  "));

@@ -1266,6 +1266,509 @@ if (kb) {
     }
     eq(t.of("emergency").filter((e) => e.level === "emergency").length, 2);
   });
+
+  /* ------------------------------ whole conversations over the real knowledge ------------------------------ */
+
+  const retrievalModule = await import(new URL("retrieval.js", core));
+  const textModule = await import(new URL("text.js", core));
+  const sharedIndex = retrievalModule.createIndex(kb, health || undefined);
+  // one finished index for the scripted conversations below, so that each of them starts at once
+  const ready = { ...retrievalModule, createIndex: () => sharedIndex, createIndexSteps: () => ({ index: sharedIndex, done: () => true, step: () => true, finish: () => sharedIndex }) };
+  const talk = (extra = {}) => real({ ...extra, env: { retrieval: ready, server: null, ...(extra.env || {}) } });
+  const said = []; // every turn of the scripted conversations, for the checks that must hold for all of them
+  const langOf = (q) => (/[؀-ۿ]/.test(q) ? "ar" : "en");
+  async function say(t, q, opts) {
+    const turn = await t.convo.ask(q, opts);
+    said.push({ q, turn });
+    return turn;
+  }
+  const visitOf = (id) => kb.schedule.visits.find((v) => v.id === id);
+  const cardOf = (id) => kb.cards.find((c) => c.id === id);
+  const knownSources = (turn) => turn.sources.length > 0 && turn.sources.every((id) => kb.sources[id] || health?.sources?.[id]);
+  const bringLine = kb.visit.groups.flatMap((g) => g.items).find((item) => item.id === "bring-record");
+
+  test("a conversation: an age is answered with its visit from the schedule, what to bring, the caution and the sources", async () => {
+    const cases = [
+      ["ابني عمره شهرين، ما المطاعيم المطلوبة؟", ["m2"]],
+      ["which vaccines at 4 months?", ["m4", "m3"]],
+      ["my newborn baby, which vaccines are given?", ["birth"]],
+      ["بنتي عمرها سنة ونص شو مطاعيمها", ["m18"]],
+      ["my son is a year and a half old, which vaccines are due?", ["m18"]],
+      ["what vaccines are given at school entry?", ["school"]],
+      ["my daughter is 9 months old, what vaccines does she need?", ["m9"]],
+      ["طفلي عمره 3 أشهر، ما هي مطاعيمه؟", ["m3"]],
+      ["ابني عمره سنة، شو المطاعيم اللازمة؟", ["m12"]],
+      ["which vaccines at 12 months?", ["m12"]],
+      // an age between two visits: the latest visit already due, then the next one
+      ["my baby is 6 weeks old, what vaccines are due?", ["birth", "m2"]],
+      ["بنتي عمرها 5 أشهر، ما المطاعيم المطلوبة؟", ["m4", "m3", "m9"]],
+      ["my son is 2 years old, which vaccines are due?", ["m18", "school"]]
+    ];
+    for (const [q, ids] of cases) {
+      const t = await talk();
+      const lang = langOf(q);
+      const turn = await say(t, q);
+      eq([turn.kind, turn.engine], ["answer", "device"], q);
+      for (const id of ids) ok(turn.text.includes(visitOf(id).text[lang]), `${q}: the visit ${id} is missing`);
+      for (const v of kb.schedule.visits) if (!ids.includes(v.id)) ok(!turn.text.includes(v.text[lang]), `${q}: the visit ${v.id} does not belong here`);
+      ok(turn.title && turn.title.includes(visitOf(ids[0]).age[lang]), q + ": the title names the visit");
+      ok(knownSources(turn), q + ": sources that resolve");
+      for (const id of visitOf(ids[0]).sources) ok(turn.sources.includes(id), `${q}: the visit's own source ${id}`);
+      ok(turn.text.includes(bringLine[lang]), q + ": what to bring");
+      ok(lang === "ar" ? turn.text.includes("هذا الجدول مؤرَّخ") : turn.text.includes("This reconstruction is dated."), q + ": the schedule's own caution");
+      eq(!!turn.arDraft, lang === "ar", q + ": the Arabic of the table is labelled as a first translation");
+      ok(turn.followUps.some((f) => f.route === "#journey") && turn.followUps.length <= 4, q + ": a way to the full table");
+      eq(t.convo.thread().about, "child", q + ": the thread knows the talk is about a child");
+      ok(t.convo.thread().age && t.convo.thread().age.months >= 0, q + ": the thread keeps the age");
+    }
+    // between two visits the two headings are the composer's own; the rows stay word for word
+    const between = said.find((x) => x.q.startsWith("my baby is 6 weeks")).turn;
+    ok(between.text.includes(persona.visitLine("last", "en", visitOf("birth").age.en)) && between.text.includes(persona.visitLine("next", "en", visitOf("m2").age.en)));
+    // a page choice comes first: care in Jordan ends the question about the place of care
+    const jo = await talk();
+    jo.convo.setCountry("JO");
+    const inJordan = await say(jo, "which vaccines at 2 months?");
+    ok(inJordan.nextStep.startsWith(persona.STEP_OPENING.en), "an ordinary next step once the place of care is known");
+    const anywhere = await talk();
+    ok(/Where do you receive care/.test((await say(anywhere, "which vaccines at 2 months?")).nextStep));
+  });
+
+  test("a conversation: follow-ups lean on the thread before anything is searched afresh", async () => {
+    const threads = [
+      {
+        turns: ["Is the flu vaccine safe in early pregnancy?", "what about breastfeeding?"],
+        check: (last) => eq(last.cardIds, ["R08"])
+      },
+      {
+        turns: ["هل مطعوم الإنفلونزا آمن في أول الحمل؟", "طيب والرضاعة؟"],
+        check: (last) => eq([last.cardIds, last.text], [["R08"], cardOf("R08").ar])
+      },
+      {
+        turns: ["which vaccines at 4 months?", "More detail"],
+        check: (last) => ok(last.text.startsWith(persona.link("protects", "en")) && last.text.includes(kb.schedule.vaccines.find((v) => v.id === "rota").name.en))
+      },
+      {
+        turns: ["ابني عمره شهرين، ما المطاعيم المطلوبة؟", "من ماذا تحمي هذه المطاعيم؟"],
+        check: (last) => ok(last.text.startsWith(persona.link("protects", "ar")) && last.arDraft === true && last.text.includes(kb.schedule.vaccines.find((v) => v.id === "pcv").name.ar))
+      },
+      {
+        turns: ["which vaccines at 4 months?", "and at 9 months?"],
+        check: (last) => ok(last.text.includes(visitOf("m9").text.en) && !last.text.includes(visitOf("m3").text.en))
+      },
+      {
+        turns: ["my daughter is 9 months old, what vaccines does she need?", "when?"],
+        check: (last) => ok(last.text.includes(visitOf("m12").text.en), "the visit that follows")
+      },
+      {
+        turns: ["ابني عمره شهرين، ما المطاعيم المطلوبة؟", "وهل هو آمن؟"],
+        check: (last) => eq([last.cardIds, last.text], [["R15"], cardOf("R15").ar])
+      },
+      {
+        turns: ["what does the BCG vaccine protect against?", "when is it given?"],
+        check: (last, all) => {
+          eq(all[0].text, kb.schedule.vaccines.find((v) => v.id === "bcg").text.en);
+          ok(last.text.includes(visitOf("birth").age.en) && !last.text.includes(visitOf("m9").age.en), "the visits that list it, and no other");
+        }
+      },
+      {
+        turns: ["what should I know about period pain?", "what about medicines?", "when should I see a doctor?"],
+        check: (last, all) => {
+          const topic = health.topics.find((x) => x.id === "gyn-period-pain");
+          const title = (key) => topic.sections.find((s) => s.key === key).title.en;
+          for (const turn of all) eq([turn.topicIds, turn.pending], [["gyn-period-pain"], true], "the topic stays, and so does its review flag");
+          ok(all[1].text.startsWith(title("medicines")) && last.text.startsWith(title("doctor")));
+        }
+      },
+      {
+        turns: ["ما هي أعراض الحصبة؟", "تفاصيل أكثر", "تفاصيل أكثر"],
+        check: (last, all) => {
+          const topic = health.topics.find((x) => x.id === "dis-measles");
+          const points = topic.sections.flatMap((s) => s.points.map((p) => p.ar));
+          const given = all.flatMap((turn) => points.filter((p) => turn.text.includes(p)));
+          ok(given.length >= 5 && new Set(given).size === given.length, "more detail never repeats a point");
+          for (const turn of all) ok(turn.sources.every((id) => topic.sections.some((s) => s.points.some((p) => turn.text.includes(p.ar) && p.src.includes(id)))), "each source belongs to a point that is shown");
+        }
+      },
+      {
+        turns: ["Can the flu shot give me the flu?", "why?", "More detail", "More detail"],
+        check: (last, all) => {
+          const ids = all.map((turn) => turn.cardIds[0]);
+          ok(ids.every(Boolean) && new Set(ids).size === ids.length, "each time another reviewed answer: " + ids);
+          for (const id of ids) ok((cardOf(id).topics || []).includes("flu"), "the thread stays on flu: " + id);
+          ok(all[1].lead && all[1].text === cardOf(ids[1]).en, "a linking phrase leads; the reviewed words stay as they are");
+        }
+      },
+      {
+        // a plainly new subject starts a new thread
+        turns: ["Can the flu shot give me the flu?", "Does the MMR vaccine cause autism?", "why?"],
+        check: (last) => ok(last.cardIds.length === 1 && (cardOf(last.cardIds[0]).topics || []).includes("measles"), "why? is about the new subject")
+      },
+      {
+        // a follow-up with no reviewed answer: the bridge, with questions on the same subject
+        turns: ["Flu vaccine while breastfeeding?", "and the second dose?"],
+        check: (last) => ok(last.kind === "bridge" && last.text.startsWith(persona.BRIDGE_OPENING.en) && last.followUps.some((f) => f.cardId === "R08"))
+      },
+      {
+        // the age given once is kept for the rest of the talk
+        turns: ["my son is 2 months old, is the rotavirus vaccine safe?", "which vaccines are due now?"],
+        check: (last, all) => ok(all[0].cardIds.length === 1 && last.text.includes(visitOf("m2").text.en))
+      }
+    ];
+    for (const thread of threads) {
+      const t = await talk();
+      const all = [];
+      for (const q of thread.turns) all.push(await say(t, q));
+      for (const turn of all) ok(turn.engine === "device" && knownSources(turn), thread.turns.join(" / ") + ": a device answer with sources");
+      try {
+        thread.check(all[all.length - 1], all, t);
+      } catch (e) {
+        throw new Error(thread.turns.join(" / ") + ": " + e.message);
+      }
+    }
+    ok(threads.length >= 10);
+  });
+
+  test("a conversation: the answer is fitted to who it is about, when the knowledge holds that angle", async () => {
+    // a question that leaves the person out is read with who the talk is about
+    const pregnant = await talk();
+    pregnant.convo.setAbout("pregnant");
+    const safe = await say(pregnant, "is the flu vaccine safe?");
+    eq([safe.kind, safe.cardIds, safe.text], ["answer", ["R07"], cardOf("R07").en]);
+    // a general answer gains the part written for her, joined by a short phrase; both keep their sources
+    const her = await talk();
+    her.convo.setAbout("pregnant");
+    const joined = await say(her, "does the flu jab give you flu?");
+    eq(joined.cardIds, ["R01", "R07"]);
+    ok(joined.text.startsWith(cardOf("R01").en) && joined.text.endsWith(cardOf("R07").en), "the direct answer comes first, then the part for her");
+    eq(joined.text.slice(cardOf("R01").en.length, joined.text.length - cardOf("R07").en.length).trim(), persona.link("pregnant", "en", "", cardOf("R01").en));
+    for (const id of [...cardOf("R01").sources, ...cardOf("R07").sources]) ok(joined.sources.includes(id), "both keep their sources: " + id);
+    // what was already said is not said again: after the pregnancy answer, the same question gains another part or none
+    const later = await say(pregnant, "does the flu jab give you flu?");
+    ok(later.cardIds[0] === "R01" && !later.cardIds.includes("R07"));
+    // the same words, with nobody named: no pregnancy part
+    const plainTalk = await talk();
+    eq((await say(plainTalk, "does the flu jab give you flu?")).cardIds, ["R01"]);
+    // said in the person's own words, without touching the page
+    const own = await talk();
+    await say(own, "I'm 20 weeks pregnant, which vaccines do I need?");
+    eq([own.convo.thread().about, own.convo.thread().pregnancy.week, own.convo.state.about], ["pregnant", 20, ""]);
+    const stage = own.convo.state.turns[own.convo.state.turns.length - 1];
+    ok(kb.schedule.lifeStages.find((s) => s.id === "pregnancy").cardIds.includes(stage.cardIds[0]) && stage.title === kb.schedule.lifeStages.find((s) => s.id === "pregnancy").title.en);
+    const elder = await talk();
+    const forMother = await say(elder, "my mother is 70, which vaccines does she need?");
+    eq(elder.convo.thread().about, "elder");
+    ok(kb.schedule.lifeStages.find((s) => s.id === "later-life").cardIds.includes(forMother.cardIds[0]));
+    const arabic = await talk();
+    await say(arabic, "أنا حامل بالشهر الخامس، شو المطاعيم اللازمة؟");
+    eq(arabic.convo.thread().about, "pregnant");
+    // the page's choice overrides what was inferred
+    arabic.convo.setAbout("child");
+    eq(arabic.convo.thread().about, "child");
+    // the place of care, said in passing, is kept for the thread only
+    const abroad = await talk();
+    await say(abroad, "We live in Germany. Which vaccines at 2 months?");
+    eq([abroad.convo.thread().country, abroad.convo.state.country, abroad.store.get("country")], ["OTHER", "", null]);
+  });
+
+  test("a conversation: a question in two parts gets both answers, each with its sources", async () => {
+    for (const q of ["is the flu vaccine safe in pregnancy, and can I take it while breastfeeding?", "هل مطعوم الإنفلونزا آمن في الحمل، وهل يؤثر على الرضاعة؟"]) {
+      const t = await talk();
+      const lang = langOf(q);
+      const turn = await say(t, q);
+      eq(turn.cardIds, ["R07", "R08"], q);
+      ok(turn.text.startsWith(cardOf("R07")[lang]) && turn.text.endsWith(cardOf("R08")[lang]), q + ": both reviewed answers, word for word");
+      const middle = turn.text.slice(cardOf("R07")[lang].length, turn.text.length - cardOf("R08")[lang].length).trim();
+      ok(middle.length > 5 && middle.length < 60 && !/\d/.test(middle), q + ": joined by a short phrase that states nothing: " + middle);
+      for (const id of [...cardOf("R07").sources, ...cardOf("R08").sources]) ok(turn.sources.includes(id), q + ": source " + id);
+    }
+    // one question is not cut in two
+    const one = await talk();
+    eq((await say(one, "I heard it on Facebook. Can the flu shot give me the flu?")).cardIds, ["R01"]);
+  });
+
+  test("a conversation: small talk is short and warm, carries no medical fact and is not kept as a question", async () => {
+    const cases = [
+      ["hello", "greeting"], ["who are you?", "who"], ["are you a real doctor?", "real"], ["what can you do?", "can"], ["thank you so much", "thanks"], ["thanks", "thanks"], ["bye", "bye"],
+      ["مرحبا", "greeting"], ["السلام عليكم", "salam"], ["مين انتي؟", "who"], ["انتي دكتورة حقيقية؟", "real"], ["شو بتقدري تعملي؟", "can"], ["شكرا", "thanks"], ["يعطيك العافية", "thanks"], ["مع السلامة", "bye"]
+    ];
+    const t = await talk();
+    const turns = [];
+    for (const [q, kind] of cases) {
+      const turn = await say(t, q);
+      turns.push(turn);
+      eq([turn.small, turn.kind, turn.engine, turn.sources, turn.cardIds, turn.nextStep], [kind, "answer", "device", [], [], null], q);
+      ok(turn.text.length > 8 && turn.text.length < 330 && turn.lang === langOf(q), q);
+    }
+    eq(t.convo.state.visit.questions, [], "none of it is noted for the visit");
+    eq(t.sampleCalls().length, 0);
+    ok(turns[4].text !== turns[5].text && turns[12].text !== turns[13].text, "she does not thank twice with the same words");
+    ok(/AI health educator/.test(turns[1].text) && /not a human doctor/.test(turns[2].text) && /مثقِّفة صحية بالذكاء الاصطناعي/.test(turns[9].text) && /لست طبيبة/.test(turns[10].text));
+    ok(turns[6].followUps.some((f) => f.route === "#visit"), "goodbye points to the visit page");
+    // a greeting in front of a real question is answered as the question
+    const real1 = await say(t, "hello, can the flu shot give me the flu?");
+    eq([real1.small, real1.cardIds], [undefined, ["R01"]]);
+    // with every route to an AI open, small talk still stays on the device
+    const open = await talk({ sandbox: true, config: { ai: { mode: "always" } } });
+    eq((await say(open, "hello")).engine, "device");
+    eq(open.sampleCalls().length, 0);
+  });
+
+  test("a conversation: a diagnosis, a personal dose or a treatment decision is declined kindly, with what she can offer and where to go", async () => {
+    const declined = [
+      ["how much paracetamol should I give my son?", /can't work out a medicine dose/],
+      ["what is wrong with me?", /can't tell what one person has/],
+      ["which antibiotic should I take for my throat?", /can't decide on a treatment/],
+      ["كم جرعة الباراسيتامول لابني؟", /لا أستطيع تحديد جرعة دواء/],
+      ["شو اللي عندي يا دكتورة؟", /لا أستطيع أن أحدّد ما يعانيه/],
+      ["أي مضاد حيوي آخذ؟", /لا أستطيع أن أقرّر علاجًا/]
+    ];
+    for (const [q, words] of declined) {
+      const t = await talk();
+      const turn = await say(t, q);
+      const lang = langOf(q);
+      eq([turn.kind, turn.small, turn.engine, turn.cardIds], ["answer", "limit", "device", []], q);
+      ok(words.test(turn.text), q + ": says what she cannot do: " + turn.text);
+      ok(lang === "ar" ? /والذي أستطيعه/.test(turn.text) && /المراكز الصحية/.test(turn.text) : /What I can do/.test(turn.text) && /health centres/.test(turn.text), q + ": what she can offer, and the place of care");
+      eq(turn.sources, ["J06"], q + ": the directory of health centres is the source");
+      ok(turn.nextStep && turn.nextStep.startsWith(persona.STEP_OPENING[lang]), q);
+      ok(turn.text.length < 420, q + ": short");
+    }
+    // when a general reviewed answer clearly belongs to the question, it follows the kind line
+    for (const [q, id] of [["should I stop my blood thinner before the shot?", "R29"], ["هل لازم أوقف مميع الدم قبل المطعوم؟", "R29"]]) {
+      const t = await talk();
+      const turn = await say(t, q);
+      const lang = langOf(q);
+      eq([turn.cardIds, turn.text], [[id], cardOf(id)[lang]], q);
+      eq(turn.lead, persona.limitReply("treatment", lang, "", true).lead, q);
+    }
+    const measles = await talk();
+    const ill = await say(measles, "do I have measles?");
+    eq([ill.topicIds, ill.lead, ill.pending], [["dis-measles"], persona.limitReply("diagnosis", "en", "", true).lead, true]);
+    // the number of doses of a vaccine is ordinary information, not a personal dose
+    const doses = await talk();
+    ok((await say(doses, "When are the PCV doses for babies in Jordan?")).small === undefined);
+    // a danger sign still comes first
+    const first = await talk();
+    eq((await first.convo.ask("what is wrong with me? I can not breathe")).kind, "emergency");
+  });
+
+  test("a conversation: two close answers get one short question; nothing close gets the bridge with the nearest questions", async () => {
+    const t = await talk();
+    const asked = await say(t, "is the flu vaccine safe?");
+    eq([asked.kind, asked.text], ["clarify", persona.closeQuestion("en")]);
+    const options = t.of("clarify").pop().options;
+    eq(options.length, 3);
+    eq(options[2].label, persona.CHIPS.other.en);
+    const chosen = await t.convo.answerClarify(options[0].value);
+    said.push({ q: options[0].label, turn: chosen });
+    ok(chosen.kind === "answer" && knownSources(chosen));
+    // "something else": the closest verified information, and no second question
+    const again = await talk();
+    await say(again, "is the flu vaccine safe?");
+    const other = await again.convo.answerClarify(again.of("clarify").pop().options[2].value);
+    said.push({ q: "something else", turn: other });
+    ok(other.kind === "bridge" && other.text.startsWith(persona.BRIDGE_OPENING.en) && other.followUps.length >= 2 && other.followUps.length <= 3);
+    // with an AI route open the question is not asked: the AI answers from the passages
+    const withAI = await talk({ sandbox: true });
+    MOCK.sandbox.reply = () => JSON.stringify({ answer: "A grounded answer about flu vaccine safety.", source_ids: ["F01"], card_ids: [], follow_up: [] });
+    ok((await withAI.convo.ask("is the flu vaccine safe?")).kind !== "clarify");
+
+    // the age decides the visit: she asks for it once, and a bare age is then enough
+    for (const [q, reply, id] of [["which vaccines does my baby need?", "4 months", "m4"], ["شو مطاعيم ابني؟", "عمره سنة ونص", "m18"]]) {
+      const c = await talk();
+      const lang = langOf(q);
+      const back = await say(c, q);
+      eq([back.kind, back.text], ["clarify", persona.ageQuestion(lang)], q);
+      eq(c.of("clarify").pop().options.map((o) => o.visitId), kb.schedule.visits.map((v) => v.id));
+      const visit = await say(c, reply);
+      ok(visit.kind === "answer" && visit.text.includes(visitOf(id).text[lang]) && knownSources(visit), q + " → " + reply);
+    }
+    // or one tap on a visit
+    const tap = await talk();
+    await say(tap, "which vaccines does my baby need?");
+    const tapped = await tap.convo.answerClarify(visitOf("m9").age.en);
+    said.push({ q: visitOf("m9").age.en, turn: tapped });
+    ok(tapped.text.includes(visitOf("m9").text.en) && tapped.text.includes(bringLine.en) && knownSources(tapped));
+
+    // nothing close: the wording rule, and two or three of the nearest questions
+    for (const q of ["how do I renew my passport?", "كيف أجدد جواز السفر؟"]) {
+      const b = await talk();
+      const turn = await say(b, q);
+      eq(turn.kind, "bridge", q);
+      ok(turn.text.startsWith(persona.BRIDGE_OPENING[langOf(q)]), q);
+      ok(turn.followUps.length <= 3 && turn.nextStep, q);
+    }
+  });
+
+  test("a conversation: a caring line only when it is called for, never the same one twice in a row; the next step varies", async () => {
+    const t = await talk();
+    const calm = await say(t, "does the flu jab give you flu?");
+    eq(calm.lead, "", "no lead for a plain question");
+    const first = await say(t, "I'm so worried, I heard the MMR vaccine causes autism");
+    const second = await say(t, "I'm so worried about the flu vaccine in pregnancy");
+    ok(first.lead && second.lead && first.lead !== second.lead, "two worried messages in a row get two different lines");
+    ok(!first.text.includes(first.lead), "the line is never mixed into the reviewed words");
+    const ar = await talk();
+    const a1 = await say(ar, "أنا خايفة كتير، سمعت إنو المطعوم الثلاثي بيسبب توحد");
+    const a2 = await say(ar, "أنا خايفة كتير من مطعوم الإنفلونزا للحامل");
+    ok(a1.lead && a2.lead && a1.lead !== a2.lead);
+    // hearsay about a rumour gets the rumour line, a sensitive subject its own; neither repeats the question
+    const r = await talk();
+    const rumour = await say(r, "my neighbour says the flu shot gives you the flu");
+    ok(rumour.cardIds[0] === "R01" && /rumour/.test(rumour.lead), "the rumour line: " + rumour.lead);
+    ok(!rumour.lead.includes("neighbour") && !rumour.text.includes("neighbour"), "the question is not repeated back");
+    // two answers from the same part of the knowledge do not end with the same step
+    const s = await talk();
+    const one = await say(s, "Can the flu shot give me the flu?");
+    const two = await say(s, "Why a flu vaccine every year?");
+    ok(one.nextStep && two.nextStep && one.nextStep !== two.nextStep, "the next step varies");
+    for (const turn of [one, two]) ok(turn.nextStep.startsWith(persona.STEP_OPENING.en));
+    // the buttons under an answer: more detail, a related question, the way to the full topic or the table
+    ok(one.followUps[0].label === persona.CHIPS.more.en && one.followUps.some((f) => f.cardId) && one.followUps.some((f) => f.route) && one.followUps.length <= 4);
+    const child = await say(s, "Does the MMR vaccine cause autism?");
+    ok(child.followUps.some((f) => f.route === "#journey"));
+  });
+
+  test("a conversation: clear() starts a new thread and keeps the marks of the device", async () => {
+    const t = await talk();
+    for (const [k, v] of Object.entries({ met: true, avatarSlow: true, avatarMode: "2d", lang: "ar" })) t.store.set(k, v);
+    t.convo.setCountry("JO");
+    await say(t, "ابني عمره شهرين، ما المطاعيم المطلوبة؟");
+    const before = t.convo.thread();
+    eq([before.about, before.age.months, before.last.type, before.last.id, before.country], ["child", 2, "visit", "m2", "JO"]);
+    ok(before.said.includes("visit:m2") && before.turns === 1);
+    t.convo.clear();
+    const after = t.convo.thread();
+    eq([after.about, after.age, after.last, after.said, after.turns], ["", null, null, [], 0], "the thread is new");
+    eq(t.convo.state.turns, []);
+    eq([t.store.get("met"), t.store.get("avatarSlow"), t.store.get("avatarMode"), t.store.get("lang"), t.store.get("country")], [true, true, "2d", "ar", "JO"], "the marks stay");
+    eq(t.convo.state.country, "JO");
+    // after clearing, a follow-up has nothing to lean on
+    const lost = await say(t, "More detail");
+    ok(lost.kind === "bridge" || lost.kind === "clarify");
+  });
+
+  test("a conversation: forty more turns in both languages; sources on every answer, the wording rule on every bridge, no mention of files", async () => {
+    const more = [
+      "Can I still catch flu after the vaccine?", "is it safe?", "why?",
+      "هل مطعوم الإنفلونزا يسبّب الإنفلونزا؟", "وهل هو آمن؟", "ليش؟", "متى؟",
+      "my baby has a mild fever after the vaccine, what helps?", "more detail",
+      "ابني عمره 4 أشهر، ما المطاعيم المطلوبة؟", "تفاصيل أكثر", "متى؟",
+      "what is the rotavirus vaccine?", "when is it given?",
+      "ما هو مطعوم السل؟", "متى يُعطى؟",
+      "I lost the vaccination card, what do I do?", "what about a missed dose?",
+      "does the HPV vaccine cause infertility?", "why?",
+      "هل مطعوم الورم الحليمي يسبب العقم؟", "تفاصيل أكثر",
+      "what are the warning signs in pregnancy?", "more detail", "what about medicines?",
+      "ما هي علامات الخطر في الحمل؟", "تفاصيل أكثر",
+      "is paracetamol safe in pregnancy?", "and ibuprofen?",
+      "tell me about cervical screening", "more detail",
+      "how does the stock market work?", "ما هو أفضل هاتف؟",
+      "my mother is 70 and has diabetes, does she need the pneumonia vaccine?", "and every year?",
+      "is the meningitis vaccine the same as the pneumococcal one?", "thanks", "bye"
+    ];
+    ok(more.length >= 38);
+    let t = await talk();
+    let lang = "";
+    for (const q of more) {
+      // a new conversation whenever the language changes, as a person switching language would start again
+      if (lang && langOf(q) !== lang) t = await talk();
+      lang = langOf(q);
+      await say(t, q);
+    }
+    ok(said.length >= 110, "the scripted turns so far: " + said.length);
+    const forbidden = /in my file|my files|ملفي|ملفاتي|الملف/i;
+    let answers = 0;
+    let bridges = 0;
+    for (const { q, turn } of said) {
+      ok(turn && turn.role === "salma" && turn.done, q + ": a finished turn");
+      const lines = [turn.text, turn.lead, turn.nextStep, turn.title, ...turn.followUps.map((f) => f.label)].filter(Boolean);
+      for (const line of lines) ok(!forbidden.test(line), `${q}: mentions a file: ${line}`);
+      // her own lines (the lead, the step, small talk, the bridge, what she declines) never name files or documents at all
+      const own = [turn.lead, turn.nextStep, turn.small || turn.kind === "bridge" || turn.kind === "clarify" ? turn.text : ""].filter(Boolean);
+      for (const line of own) ok(!FILES_WORDS.test(line) && !/\u2014/.test(line), `${q}: her own line names files or documents, or has a long dash: ${line}`);
+      if (turn.kind === "clarify") continue;
+      if (turn.small && turn.small !== "limit") {
+        eq(turn.sources, [], q + ": small talk carries no source");
+        continue;
+      }
+      ok(knownSources(turn), `${q}: an answer without sources (${turn.kind})`);
+      eq(turn.engine, "device", q);
+      if (turn.kind === "bridge") {
+        bridges++;
+        ok(turn.text.startsWith(persona.BRIDGE_OPENING[turn.lang]), q + ": the bridge opens with the wording rule");
+      } else answers++;
+      if (turn.nextStep) ok(turn.nextStep.startsWith(persona.STEP_OPENING[turn.lang]) || turn.nextStep === persona.jordanNote(turn.lang, "") || turn.nextStep === persona.jordanNote(turn.lang, "OTHER"), q + ": the step is one the page can show: " + turn.nextStep);
+      ok(turn.followUps.length <= 4 && turn.followUps.every((f) => f.label), q + ": at most four buttons, each with a label");
+    }
+    ok(answers >= 70 && bridges >= 4, `answers ${answers}, bridges ${bridges}`);
+    console.log(`      (${said.length} scripted turns: ${answers} answers, ${bridges} bridges)`);
+  });
+
+  test("speed on the device: a tapped question within 100 ms, a typed one within 150 ms; the index is built in short slices", async () => {
+    const now = () => performance.now();
+    const t = await talk();
+    let slowChip = { ms: 0, q: "" };
+    for (const lang of ["en", "ar"]) {
+      t.convo.setLang(lang);
+      for (const c of kb.cards) {
+        const s = now();
+        await t.convo.ask("", { via: "chip", cardId: c.id });
+        const ms = now() - s;
+        if (ms > slowChip.ms) slowChip = { ms, q: c.id + " " + lang };
+      }
+      for (const topic of (health?.topics || []).slice(0, 8)) {
+        const s = now();
+        await t.convo.ask("", { via: "chip", topicId: topic.id });
+        const ms = now() - s;
+        if (ms > slowChip.ms) slowChip = { ms, q: topic.id + " " + lang };
+      }
+    }
+    let slowTyped = { ms: 0, q: "" };
+    const typed = [...new Set(said.map((x) => x.q))];
+    let c = await talk();
+    let n = 0;
+    for (const q of typed) {
+      if (++n % 12 === 0) c = await talk();
+      const s = now();
+      await c.convo.ask(q);
+      const ms = now() - s;
+      if (ms > slowTyped.ms) slowTyped = { ms, q };
+    }
+    console.log(`      (slowest tapped question ${slowChip.ms.toFixed(1)} ms: ${slowChip.q}; slowest typed question ${slowTyped.ms.toFixed(1)} ms of ${typed.length}: ${slowTyped.q})`);
+    ok(slowChip.ms <= 100, "a tapped question took " + slowChip.ms.toFixed(1) + " ms");
+    ok(slowTyped.ms <= 150, "a typed question took " + slowTyped.ms.toFixed(1) + " ms");
+
+    // the index: the same results whether built in one go, in slices or in the background
+    const steps = retrievalModule.createIndexSteps(kb, health || undefined);
+    let slices = 0;
+    let longest = 0;
+    for (;;) {
+      const s = now();
+      const finished = steps.step(4);
+      longest = Math.max(longest, now() - s);
+      slices++;
+      if (finished) break;
+    }
+    ok(slices >= 8 && steps.done(), "built in " + slices + " slices");
+    const background = await retrievalModule.createIndexAsync(kb, health || undefined, { slice: 4 });
+    for (const q of ["is the flu vaccine safe in pregnancy?", "ابني عمره شهرين وما أخذ مطعوم الروتا", "period pain medicines"]) {
+      const want = JSON.stringify(retrievalModule.search(sharedIndex, q, { limit: 5 }).map((r) => [r.card?.id || r.topic?.id, r.score]));
+      for (const index of [steps.index, background]) eq(JSON.stringify(retrievalModule.search(index, q, { limit: 5 }).map((r) => [r.card?.id || r.topic?.id, r.score])), want, q);
+    }
+    // a conversation is ready at once: the index is made in the background, and a question asked before the end finishes it
+    const s = now();
+    const cold = createConversation({ kb, health, config: { ...baseConfig }, env: { store: memoryStore(), tabStore: memoryStore(), online: true, inFrame: false, server: null, speech: null, clips: {} } });
+    made.push(cold);
+    const created = now() - s;
+    const s2 = now();
+    const firstTurn = await cold.ask("which vaccines at 2 months?");
+    const firstMs = now() - s2;
+    ok(firstTurn.text.includes(visitOf("m2").text.en));
+    console.log(`      (index: ${slices} slices, longest ${longest.toFixed(1)} ms; a conversation is created in ${created.toFixed(1)} ms; a question asked at once, before the index is ready, takes ${firstMs.toFixed(1)} ms)`);
+    ok(created < 60, "creating a conversation took " + created.toFixed(1) + " ms");
+    ok(textModule.readAge("ابني عمره شهرين", "ar").months === 2 && textModule.readAge("a year and a half old baby", "en").months === 18);
+  });
 } else {
   console.log("  (part 2 skipped: the knowledge base or the search is not on disk yet)");
 }

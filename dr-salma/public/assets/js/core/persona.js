@@ -449,7 +449,7 @@ const SMALL = {
 
 const SMALL_PATTERNS = {
   en: [
-    ["tech", /\b(which|what) (technology|company|model|ai|llm|system|software) (is|are|powers?|runs?|made|built|do you)|\bwho (made|built|created|developed|trained|programmed|designed) you\b|\bare you (chatgpt|gpt|a chatbot)\b|\bwhat (model|technology) are you\b/],
+    ["tech", /\b(which|what) (technology|company|model|ai|llm|system|software) (is|are|powers?|runs?|made|built|do you)|\bwho (made|built|created|developed|trained|programmed|designed) you\b|\bare you (a |an )?(chatbot|language model|computer program)\b|\bwhat (model|technology) are you\b/],
     ["real", /\bare you (a |an )?(real|human|actual|true|doctor|robot|bot|ai|machine|person)\b|\b(real|human) (doctor|person|being)\b|\bam i (talking|speaking|chatting) (to|with) (a |an )?(real|human|person|robot|bot|doctor|machine|ai)\b|\bis this (a |an )?(real|bot|robot|ai|human)\b/],
     ["who", /\bwho are you\b|\bwhat are you\b|\bwhats your name\b|\bwhat is your name\b|\bintroduce yourself\b|\bwho is dr salma\b|\btell me about yourself\b/],
     ["can", /\bwhat can you (do|help|tell|explain)\b|\bwhat do you (do|know|cover)\b|\bhow can you help\b|\bwhat can i ask\b|\bhow does this work\b|\bhow do i use (this|you)\b|\bwhat (topics|questions) (do|can) you\b/],

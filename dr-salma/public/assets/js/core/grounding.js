@@ -405,7 +405,7 @@ export function followIntent(text, lang = "") {
 
 // -> { elliptical, query, intent }  query = the text to search the reviewed answers with
 //   history: [{ role: "user" | "salma", text }] oldest first
-//   thread:  optional { subject } — the wording of the reviewed answer the conversation is on. With it, a bare
+//   thread:  optional { subject }: the wording of the reviewed answer the conversation is on. With it, a bare
 //            follow-up ("why?", «متى؟», "is it safe?") is joined to that subject instead of the earlier question.
 export function resolveFollowUp(text, history = [], lang = "", thread = null) {
   const raw = String(text || "").trim();

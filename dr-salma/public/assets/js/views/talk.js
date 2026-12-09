@@ -226,12 +226,17 @@ export function mount(root, ctx) {
   }
 
   // The conversation rests, or a question has come: she takes her everyday form and her window makes room.
-  function settle() {
+  // With "soon" her window changes size one picture later: the words that were just written are drawn first.
+  function settle(soon) {
     window.clearTimeout(settleTimer);
     entering = false;
     link();
-    if (avatar && typeof avatar.settle === "function") { try { Promise.resolve(avatar.settle()).catch(() => {}); } catch (e) { /* she stays as she is */ } }
-    paintDock();
+    const rest = () => {
+      if (gone) return;
+      if (avatar && typeof avatar.settle === "function") { try { Promise.resolve(avatar.settle()).catch(() => {}); } catch (e) { /* she stays as she is */ } }
+      paintDock();
+    };
+    if (soon) afterPaint(rest); else rest();
   }
 
   // The 3D / 2D switch: the person's own choice, remembered on this device.
@@ -913,9 +918,9 @@ export function mount(root, ctx) {
     if (turn.role === "user") {
       lastUser = turn; asked++; partial = null; heard = null; emergency = null; clarify = null;
       hideClosing();
-      settle();
+      settle(true);
       nod();
-      paintEmergency(); paintAsked(); paintDock();
+      paintEmergency(); paintAsked();
       return;
     }
     latest = turn;

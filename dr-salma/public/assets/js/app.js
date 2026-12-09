@@ -481,11 +481,29 @@ function readRoute() {
   const name = PAGES[raw] || "talk";
   return { name, id: "", hash: raw || "talk", tab: name === "sources" || name === "about" ? "" : name };
 }
+// A change of screen is drawn at the tap itself. The browser's own notice of the new address arrives a few pictures
+// later; "drawnFor" remembers the address the screen was last drawn for, so that it is not drawn a second time.
+let drawnFor = null;
+function route(opts) {
+  drawnFor = location.hash;
+  return showRoute(opts);
+}
 function go(target) {
   const hash = "#" + String(target || "talk").replace(/^#/, "");
-  if (location.hash === hash) showRoute();
-  else location.hash = hash;
+  if (location.hash !== hash) location.hash = hash;
+  route();
 }
+// Links inside the app that lead to one of its screens (the tabs, a topic, "ask Dr Salma").
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
+  if (!link || link.target === "_blank") return;
+  let raw = "";
+  try { raw = decodeURIComponent(link.getAttribute("href").slice(1)); } catch (e) { return; }
+  if (!(PAGES[raw] || (raw.startsWith("topic-") && raw.length > 6))) return;
+  event.preventDefault();
+  go(link.getAttribute("href"));
+});
 
 const talkRoot = document.getElementById("view-talk");
 const pageRoot = document.getElementById("view-other");
@@ -956,10 +974,10 @@ async function start() {
 
   // The first screen: drawn now, from what is already here.
   talk = mountTalk(talkRoot, ctx);
-  window.addEventListener("hashchange", () => showRoute());
+  window.addEventListener("hashchange", () => { if (location.hash !== drawnFor) route(); });
   window.addEventListener("online", () => { env.online = true; });
   window.addEventListener("offline", () => { env.online = false; toast(t("notice.offline")); });
-  const shown = showRoute({ quiet: true });
+  const shown = route({ quiet: true });
   // Her figure is the last part of the first screen. Nothing else is asked of the network until it is drawn (or a
   // few seconds have passed on a very slow line), so that the knowledge does not take its place in the queue.
   // A visit that opens on another screen does not wait for her: that screen needs the knowledge first.

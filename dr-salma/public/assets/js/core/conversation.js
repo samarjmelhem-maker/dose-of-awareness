@@ -3,6 +3,9 @@
 //   question back; a reviewed answer that fits is given from the device; only when none fits is the AI asked (when one
 //   is available and allowed: the campaign's own server first, then the preview frame's AI, then the live written
 //   assistant); otherwise she gives the closest verified information and says who can confirm the rest.
+//   A thread is kept for the session, in memory only: who the talk is about, the child's age or the stage of the
+//   pregnancy, the place of care, what the talk is on and what was already said. Follow-ups ("why?", "more detail",
+//   "and at 9 months?") are read against it, and "clear conversation" starts a new one.
 // What it costs: nothing on the device. An AI answer or a newly spoken sentence may cost on the server or in the live
 //   conversation (see "api", "live" and "ai" in config.js); question buttons and danger signs never use either.
 // Use: const convo = createConversation({ kb, health, config, env }); convo.on("turn", fn); convo.ask("…", { via: "text" }).

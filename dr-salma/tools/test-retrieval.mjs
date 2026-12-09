@@ -13,7 +13,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { best, clarify, createIndex, inferSources, passages, search, terms } from "../public/assets/js/core/retrieval.js";
+import { best, clarify, closest, concepts, createIndex, createIndexAsync, createIndexSteps, indexReady, inferSources, passages, search, subjectTerms, terms, visitsForAge } from "../public/assets/js/core/retrieval.js";
+import { readAge, readPregnancy, sentences } from "../public/assets/js/core/text.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const kb = JSON.parse(readFileSync(join(ROOT, "kb", "kb.json"), "utf8"));
@@ -254,6 +255,56 @@ check("inferred sources always resolve", inferSources(index, "قديش سعر ا
 check("nothing is inferred from nothing", inferSources(index, "", "").length === 0);
 const topicSources = inferSources(index, "anaemia iron tablets in pregnancy", "");
 check("topic sources are inferred for a health question", topicSources.includes("H-TEST-ONE"), topicSources.join(","));
+
+// ---- 8. The index in slices, and what the conversation reads from a sentence ---------------------
+const fingerprintOf = (ix, q, lang) => JSON.stringify(search(ix, q, { lang, limit: 6 }).map((r) => [idOf(r), Math.round(r.score * 1e6), Math.round(r.coverage * 1e6)]));
+const probes = [["Is the flu vaccine safe in early pregnancy?", "en"], ["my baby is two months old and missed the rotavirus drops", "en"], ["هل مطعوم الإنفلونزا آمن للحامل؟", "ar"], ["ابني عمره شهرين وعنده حرارة بعد المطعوم", "ar"], ["anaemia iron tablets in pregnancy", "en"]];
+const sliced = createIndexSteps(kb, index.health);
+check("a sliced index is not ready before its last slice", !indexReady(sliced.index) && !sliced.done());
+let slices = 0;
+while (!sliced.step(3)) slices++;
+check("the index is built in many short slices", slices >= 5 && sliced.done() && indexReady(sliced.index), String(slices));
+const lazy = createIndexSteps(kb, index.health);
+const background = await createIndexAsync(kb, index.health, { slice: 3, pause: (fn) => setTimeout(fn, 0) });
+for (const [q, lang] of probes) {
+  const want = fingerprintOf(index, q, lang);
+  check("sliced index, same results: " + q, fingerprintOf(sliced.index, q, lang) === want);
+  check("background index, same results: " + q, fingerprintOf(background, q, lang) === want);
+  // a search on an index that is still being built finishes the build first
+  check("unfinished index, same results: " + q, fingerprintOf(lazy.index, q, lang) === want);
+}
+check("the first search finished the unfinished index", lazy.done() && indexReady(lazy.index));
+check("passages are the same on a sliced index", JSON.stringify(passages(sliced.index, "PCV doses for babies in Jordan", { lang: "en" }).map((p) => p.id)) === JSON.stringify(passages(index, "PCV doses for babies in Jordan", { lang: "en" }).map((p) => p.id)));
+
+const around = (months) => {
+  const v = visitsForAge(kb, months);
+  return [v.at && v.at.id, v.last && v.last.id, v.next && v.next.id].join("/");
+};
+for (const [months, want] of [[0, "birth//m2"], [2, "m2//m3"], [1.84, "m2//m3"], [3, "m3//m4"], [4, "m4//m9"], [9, "m9//m12"], [12, "m12//m18"], [18, "m18//school"], [1.38, "/birth/m2"], [2.5, "/m2/m3"], [5, "/m4/m9"], [10, "/m9/m12"], [15, "/m12/m18"], [24, "/m18/school"], [72, "school//"], [144, "school//"]]) {
+  check(`the visits around ${months} months`, around(months) === want, around(months));
+}
+check("no visit for an age that makes no sense", around(-1) === "//" && around(NaN) === "//");
+
+const ages = [
+  ["ابني عمره شهرين، ما المطاعيم المطلوبة؟", "ar", 2], ["which vaccines at 4 months?", "en", 4], ["عمره سنة ونص", "ar", 18], ["a year and a half old", "en", 18], ["my baby is 6 weeks old", "en", 6 / 4.345],
+  ["بنتي عمرها سنتين", "ar", 24], ["my newborn baby", "en", 0], ["مولود جديد", "ar", 0], ["vaccines at school entry", "en", 72], ["my mother is 70", "en", 840], ["طفلي عمره 9 شهور", "ar", 9], ["he is 18 months old", "en", 18]
+];
+for (const [q, lang, want] of ages) {
+  const got = readAge(q, lang);
+  check("the age in: " + q, !!got && Math.abs(got.months - want) < 0.06, JSON.stringify(got));
+}
+for (const [q, lang] of [["he had a fever for 2 days", "en"], ["I'm 20 weeks pregnant", "en"], ["أنا حامل في الشهر الخامس", "ar"], ["the flu vaccine every year", "en"], ["صار له يومين مريض", "ar"]]) {
+  check("no age in: " + q, readAge(q, lang) === null, JSON.stringify(readAge(q, lang)));
+}
+check("the week of a pregnancy", readPregnancy("I'm 20 weeks pregnant", "en").week === 20 && readPregnancy("I'm 20 weeks pregnant", "en").trimester === 2);
+check("the month of a pregnancy, in Arabic", (readPregnancy("أنا حامل في الشهر الخامس", "ar") || {}).month === 5, JSON.stringify(readPregnancy("أنا حامل في الشهر الخامس", "ar")));
+check("no pregnancy stage in a plain question", readPregnancy("is the flu vaccine safe?", "en") === null);
+check("sentences are kept word for word", sentences("One at 38.5 degrees. Two, e.g. this one. Three?").join("|") === "One at 38.5 degrees.|Two, e.g. this one.|Three?" && sentences("جملة أولى. جملة ثانية؟ ثالثة").length === 3);
+
+check("the ideas named in a sentence", concepts(index, "is the flu vaccine safe in pregnancy?", "en").some((c) => c.id === "flu" && c.role === "topic") && concepts(index, "هل مطعوم الروتا آمن؟", "ar").some((c) => c.id === "rota"));
+check("the subject leaves out generic and weak words", JSON.stringify(subjectTerms(index, "which vaccines does my baby need?", "en")) === "[]" && subjectTerms(index, "ابني عمره شهرين، هل مطعوم الروتا آمن؟", "ar").join() === "zzrota");
+const near = closest(index, "flu vaccine", { lang: "en" });
+check("two close answers are told apart from one clear answer", !!near && idOf(near.first) !== idOf(near.second) && closest(index, "Can the flu shot give me the flu?", { lang: "en" }) === null && closest(index, "how do I renew my passport?", { lang: "en" }) === null);
 
 console.log(`Search: ${passed} checks passed, ${failures.length} failed.`);
 if (failures.length) {
