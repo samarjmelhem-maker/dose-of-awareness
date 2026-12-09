@@ -837,8 +837,8 @@ check("Dr Omar: his badge reads «د. عمر» with AI under it in both forms, a
   await context.close();
 });
 
-// 15b. her badge carries her name alone, with no "AI" tag, in both forms; nothing read out labels her "AI"
-check("Dr Salma: her badge reads «د. سلمى» alone in both forms, and no AI label is announced", "webgl", async (browser) => {
+// 15b. her badge carries her name with the small "AI" tag in both forms, like his; the screen reader hears that she works with AI
+check("Dr Salma: her badge reads «د. سلمى» with the AI tag in both forms, and the screen reader hears that she works with AI", "webgl", async (browser) => {
   const { context, page } = await open(browser);
   const r = await page.evaluate(async () => {
     const lab = window.__lab;
@@ -854,9 +854,9 @@ check("Dr Salma: her badge reads «د. سلمى» alone in both forms, and no AI
     a.destroy();
     return out;
   });
-  expect(r.name2d === "د. سلمى" && !r.tag2d, "drawn badge: " + JSON.stringify([r.name2d, r.tag2d]));
+  expect(r.name2d === "د. سلمى" && r.tag2d, "drawn badge: " + JSON.stringify([r.name2d, r.tag2d]));
   expect(r.name3d === "د. سلمى", "3D badge: " + r.name3d);
-  expect(/سلمى/.test(r.label) && !/ذكاء|\bAI\b|طبيبة|doctor/.test(r.label + " " + r.control), "her label: " + JSON.stringify([r.label, r.control]));
+  expect(/سلمى/.test(r.label) && /الذكاء الاصطناعي/.test(r.label) && /الذكاء الاصطناعي/.test(r.control) && !/طبيبة/.test(r.label + " " + r.control), "her label: " + JSON.stringify([r.label, r.control]));
   await context.close();
 });
 

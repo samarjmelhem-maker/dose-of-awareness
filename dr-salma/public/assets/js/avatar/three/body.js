@@ -539,7 +539,7 @@ function buildShirtAndTie(look, shape) {
 
 // ---------------------------------------------------------------- badge
 // big: the name and the pill fill more of the card (his badge: his name is longer)
-// tag: the small word drawn in a white pill under the name; Dr Salma has none, so her card shows her name alone
+// tag: the small word drawn in a white pill under the name ("AI" for both doctors); a card without a tag shows the name alone
 function paintBadge(look, lang, name = "د. سلمى", big = false, tag = "") {
   const c = document.createElement("canvas");
   c.width = 320;

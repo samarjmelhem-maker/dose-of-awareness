@@ -18,7 +18,7 @@ const GESTURES = ["wave", "nod", "shake", "explain", "point", "heart", "count", 
 const REACTIONS = ["wave", "nod", "tilt", "blink", "heart"];
 const MOMENTS = ["celebrate", "farewell", "welcome"];
 const LABELS = {
-  salma: { ar: "د. سلمى. زرّ للتفاعل معها", en: "Dr Salma. Press to interact with her" },
+  salma: { ar: "د. سلمى، مثقِّفة صحية تعمل بالذكاء الاصطناعي. زرّ للتفاعل معها", en: "Dr Salma, a health educator who works with artificial intelligence. Press to interact with her" },
   omar: { ar: "د. عمر. زرّ للتفاعل معه", en: "Dr Omar. Press to interact with him" },
 };
 const EXPRESSIONS = ["neutral", "smile", "warm", "serious", "surprised"];

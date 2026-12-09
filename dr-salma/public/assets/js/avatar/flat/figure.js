@@ -202,7 +202,7 @@ export function buildFigure({ look, label, character }) {
   body.appendChild(steth);
 
   // badge: the name, and under it a small tag in a pill only when the character has one
-  // (Dr Salma's badge carries her name alone)
+  // (both badges carry the name with the small "AI" tag)
   const tag = who.badge.tag || "";
   const badge = S("g", { cls: "s-badge", transform: "translate(530 0) scale(-1 1)" });
   badge.appendChild(S("rect", { x: 262, y: 361, width: 5, height: 9, rx: 1.5, fill: K.stethMetal }));
