@@ -6,7 +6,7 @@ Live address: https://samarjmelhem-maker.github.io/dose-of-awareness/
 
 ## One app, two doctors
 
-The app carries one name and holds two virtual doctors. Both are drawn characters run by AI, both are labelled that way wherever they appear, and both give education only.
+The merged app is called **Megadose «ميغادوز»** and holds two virtual doctors. Both are drawn characters run by AI, both are labelled that way wherever they appear, and both give education only.
 
 - **Dr Omar** answers questions about vaccines, at every age. His page is `omar.html`.
 - **Dr Salma** answers questions about women's and children's health: pregnancy care, medicines in pregnancy and breastfeeding, women's health and caring for children. Her page lives in its own folder, `dr-salma/public/index.html`, with its own content and settings.
@@ -25,11 +25,13 @@ Settings are in `assets/js/config.js` under `doctors`:
 
 The same pages also give the campaign app with Dr Omar alone, beside the merged one. One hosted site offers three links (`<site>` is the address of the campaign site):
 
-- The merged app, with the choice of doctor: `<site>/`
-- Dr Omar only: `<site>/?edition=omar`
-- Dr Salma only: `<site>/dr-salma/public/?solo=1`
+- Megadose «ميغادوز», the merged app, with the choice of doctor: `<site>/`
+- A Dose of Awareness «جرعة وعي», Dr Omar only: `<site>/?edition=omar`
+- Mamadose «مامادوز», Dr Salma only: `<site>/dr-salma/public/?solo=1`
 
 Each link can be added to a phone's home screen as an app of its own. A device opened once with `?edition=omar` stays in Dr Omar's edition until it is opened with `?edition=both`. In Dr Omar's edition there is no "Doctors" entry, no page or card of Dr Salma and no switch-doctor control, and the pages of the merged app lead to his.
+
+The names are settings: `names` in `assets/js/config.js` holds the name of each app (`both`, `omar`, `salma`) and of the campaign (`campaign`), in Arabic and English. `node tools/build-pages.mjs` writes them into the two app manifests (`manifest.webmanifest` for Megadose, `manifest-omar.webmanifest` for A Dose of Awareness) and the page titles. The header of the merged app reads «ميغادوز» with a small line «من حملة جرعة وعي» / "from the A Dose of Awareness campaign"; Dr Omar's edition reads «جرعة وعي». The campaign keeps its own name on its own pages (the seasons, the leaflets, the checker, certificates, about the campaign) and in the footer. Dr Salma's own app keeps its name in her folder (`appName` in `dr-salma/public/assets/js/config.js`). Store names, app ids and a note on the word "megadose" are in `dr-salma/README.md` (section "The names").
 
 To make a copy of the site that is always Dr Omar's edition, write this line in `assets/js/config.js`: `edition: "omar",` (the file says `edition: "both",` for the merged app).
 

@@ -1,0 +1,698 @@
+{
+  "group": "pregnancy",
+  "items": [
+    {
+      "id": "rm-pregnancy-01",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A pregnant woman must eat for two, so she should eat double portions.",
+        "ar": "الحامل لازم تأكل عن اثنين، يعني ضعف أكلها العادي."
+      },
+      "fact": {
+        "en": "A pregnant woman does not need to eat for two, even with twins. The NHS in the United Kingdom advises about 200 extra calories a day, and only in the last 3 months. What matters most is a varied, healthy diet.",
+        "ar": "لا تحتاج الحامل أن تأكل عن اثنين، حتى لو كانت حاملًا بتوأم. تنصح هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) بنحو 200 سعرة حرارية إضافية في اليوم، وفي الأشهر الثلاثة الأخيرة فقط. الأهم أن يكون الأكل صحيًا ومتنوعًا."
+      },
+      "why": {
+        "en": "Families want the baby to grow well, and feeding the mother generously is a loving tradition. But the baby's needs are met by varied, good food, not double amounts, and the extra food needed is small and comes late in pregnancy.",
+        "ar": "الأهل يريدون أن يكبر الجنين بصحة جيدة، وإكرام الحامل بالأكل عادة فيها محبة. لكن ما يحتاجه الجنين أكل متنوع ومفيد، لا كمية مضاعفة، والزيادة المطلوبة قليلة وتأتي في آخر الحمل."
+      },
+      "step": {
+        "en": "At your next antenatal visit, ask your doctor or midwife what a healthy weight gain is for you.",
+        "ar": "في زيارة متابعة الحمل القادمة، اسألي طبيبك أو القابلة عن زيادة الوزن الصحية المناسبة لك."
+      },
+      "topicId": "preg-nutrition-supplements",
+      "cardId": "",
+      "src": [
+        "H-NHS-HEALTHY-EATING-PREGNANCY"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-02",
+      "verdict": "partly",
+      "statement": {
+        "en": "Dyeing your hair while pregnant will harm the baby.",
+        "ar": "صبغ الشعر في الحمل يضرّ الجنين."
+      },
+      "fact": {
+        "en": "Most research shows that dyeing hair in pregnancy is safe, says the NHS in the United Kingdom. Some women choose to wait until after the first 12 weeks, and gloves, a well-aired room and keeping to the time on the packet lower exposure further.",
+        "ar": "تقول هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) إن معظم الأبحاث تُظهر أن صبغ الشعر في الحمل آمن. بعض النساء يفضّلن الانتظار حتى تمرّ أول 12 أسبوعًا، ولبس القفازات وتهوية الغرفة والالتزام بالوقت المكتوب على العلبة يقلّل التعرّض أكثر."
+      },
+      "why": {
+        "en": "The worry is understandable, because dyes contain strong chemicals. That is the grain of truth: simple care lowers exposure, and the NHS advises trying the dye on a strand of hair first.",
+        "ar": "القلق مفهوم، فالصبغة فيها مواد كيميائية قوية. وهنا جزء الحقيقة في الكلام: الحذر البسيط يقلّل التعرّض، وتنصح NHS بتجربة الصبغة على خصلة من الشعر أولًا."
+      },
+      "step": {
+        "en": "If you plan to colour your hair, try the dye on a strand first, and ask your midwife or pharmacist if you have reacted to dye before.",
+        "ar": "إذا نويتِ صبغ شعرك، جرّبي الصبغة على خصلة صغيرة أولًا، واسألي القابلة أو الصيدلاني إذا تحسّستِ من الصبغة من قبل."
+      },
+      "topicId": "",
+      "cardId": "",
+      "src": [
+        "H-NHS-HAIR-DYE-PREGNANCY"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-03",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Intimacy during pregnancy harms the baby or causes a miscarriage.",
+        "ar": "العلاقة الزوجية في الحمل تؤذي الجنين أو تسبّب الإجهاض."
+      },
+      "fact": {
+        "en": "In a healthy pregnancy, sex is generally safe, says the American College of Obstetricians and Gynecologists (ACOG). The fluid-filled sac and the strong muscles of the womb protect the baby. A woman with a pregnancy complication should ask her doctor what is safe for her.",
+        "ar": "في الحمل السليم، العلاقة الزوجية آمنة عمومًا، كما تقول الكلية الأمريكية لأطباء النسائية والتوليد (ACOG). فالكيس المليء بالسائل وعضلات الرحم القوية تحمي الجنين. والمرأة التي عندها مشكلة في الحمل تسأل طبيبها عمّا هو آمن لها."
+      },
+      "why": {
+        "en": "Many couples worry about hurting the baby, and some are told to avoid intimacy for the whole pregnancy. ACOG says mild cramps or spotting afterwards can happen, but heavy bleeding or strong cramps that do not go away are reasons to call the doctor.",
+        "ar": "كثير من الأزواج يخافون أن يؤذوا الجنين، وبعضهم يسمع نصيحة بالابتعاد طوال الحمل. تقول ACOG إن مغصًا خفيفًا أو نقاط دم قليلة بعد العلاقة قد تحدث، أما النزيف الغزير أو المغص الشديد الذي لا يزول فسبب للاتصال بالطبيب."
+      },
+      "step": {
+        "en": "If you have any pregnancy complication or have had bleeding, ask your doctor or midwife what is safe for you.",
+        "ar": "إذا كان عندك أي مشكلة في الحمل أو حصل معك نزيف، اسألي طبيبك أو القابلة عمّا هو آمن لك."
+      },
+      "topicId": "preg-antenatal-visits",
+      "cardId": "",
+      "src": [
+        "H-ACOG-SEX-DURING-PREGNANCY"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-04",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Swollen feet and hands in pregnancy are always normal, so there is no need to tell anyone.",
+        "ar": "تورّم الرجلين واليدين في الحمل طبيعي دائمًا، فلا داعي أن تخبري أحدًا."
+      },
+      "fact": {
+        "en": "Slow swelling of the feet and ankles is common in pregnancy, but sudden swelling of the face, hands or feet can be a sign of pre-eclampsia, a condition with high blood pressure. The NHS in the United Kingdom advises calling the midwife, doctor or labour ward immediately.",
+        "ar": "التورّم البطيء في القدمين والكاحلين شائع في الحمل. لكن التورّم المفاجئ في الوجه أو اليدين أو القدمين قد يكون علامة على تسمّم الحمل، وهو حالة يرتفع فيها ضغط الدم. وتنصح هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) بالاتصال بالقابلة أو الطبيب أو قسم الولادة فورًا."
+      },
+      "why": {
+        "en": "Because mild swelling is so common, it is easy to think all swelling is harmless. The CDC in the United States lists extreme swelling of the hands or face as an urgent warning sign, and also severe swelling, redness or pain of a leg or arm.",
+        "ar": "لأن التورّم الخفيف شائع جدًا، من السهل أن نظنّ أن كل تورّم لا يضرّ. لكن مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) تعدّ التورّم الشديد في اليدين أو الوجه علامة خطر عاجلة، وكذلك التورّم الشديد أو الاحمرار أو الألم في ساق أو ذراع."
+      },
+      "step": {
+        "en": "If swelling of your face, hands or feet comes on suddenly, call your midwife, doctor or labour ward straight away.",
+        "ar": "إذا ظهر تورّم مفاجئ في وجهك أو يديك أو قدميك، اتصلي فورًا بالقابلة أو الطبيب أو قسم الولادة."
+      },
+      "topicId": "preg-blood-pressure",
+      "cardId": "",
+      "src": [
+        "H-NHS-SWOLLEN-ANKLES",
+        "H-CDC-MATERNAL-WARNING-SIGNS"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-05",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Once you have had a caesarean, every birth after it must be a caesarean too.",
+        "ar": "من ولدت مرة بعملية قيصرية، لازم تكون كل ولاداتها بعدها قيصرية."
+      },
+      "fact": {
+        "en": "Many women can have a vaginal birth after one caesarean. In the United Kingdom, the Royal College of Obstetricians and Gynaecologists (RCOG) says about three out of four women with a straightforward pregnancy who go into labour naturally after one caesarean give birth vaginally.",
+        "ar": "كثير من النساء يستطعن الولادة الطبيعية بعد عملية قيصرية واحدة. تقول الكلية الملكية لأطباء النسائية والتوليد في المملكة المتحدة (RCOG) إن نحو ثلاث من كل أربع نساء، حملهنّ بلا مشاكل ويبدأ مخاضهنّ طبيعيًا بعد قيصرية واحدة، يلدن ولادة طبيعية."
+      },
+      "why": {
+        "en": "The belief makes sense, because some women do need another caesarean, for example after three or more caesareans, or when the earlier cut was in the upper part of the womb. The choice depends on each woman's history, so it is made with her doctor.",
+        "ar": "لهذا الاعتقاد أصل، فبعض النساء يحتجن فعلًا إلى قيصرية أخرى، مثل من أجرين ثلاث قيصريات أو أكثر، أو من كان الجرح السابق عندهنّ في الجزء العلوي من الرحم. الخيار يختلف من امرأة لأخرى، ويُقرَّر مع الطبيب."
+      },
+      "step": {
+        "en": "Ask your obstetrician early in pregnancy which birth options are open to you, and bring the report of your earlier operation.",
+        "ar": "اسألي طبيبك في بداية الحمل عن خيارات الولادة المتاحة لك، وخذي معك تقرير العملية السابقة."
+      },
+      "topicId": "preg-antenatal-visits",
+      "cardId": "",
+      "src": [
+        "H-RCOG-BIRTH-AFTER-CAESAREAN"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-06",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Iron tablets in pregnancy harm the baby, so it is better to stop taking them.",
+        "ar": "حبوب الحديد في الحمل تضرّ الجنين، فالأحسن تركها."
+      },
+      "fact": {
+        "en": "Iron and folic acid supplements protect mother and baby. The World Health Organization (WHO) recommends them daily in pregnancy to help prevent anaemia in the mother, low birth weight and early birth. In Jordan, the Ministry of Health gives them free at antenatal visits.",
+        "ar": "مكمّلات الحديد وحمض الفوليك تحمي الأم والجنين. توصي منظمة الصحة العالمية (WHO) بأخذها يوميًا في الحمل للوقاية من فقر الدم عند الأم ونقص وزن المولود والولادة المبكرة. وفي الأردن تقدّمها وزارة الصحة مجانًا في زيارات متابعة الحمل."
+      },
+      "why": {
+        "en": "Iron tablets can cause constipation or an upset stomach, and that discomfort can make them seem harmful. The NHS in the United Kingdom advises talking to the doctor, who may suggest a different type. In Jordan's 2019 national survey, 19.1% of pregnant women outside refugee camps had anaemia.",
+        "ar": "قد تسبّب حبوب الحديد إمساكًا أو اضطرابًا في المعدة، وهذا الانزعاج يجعلها تبدو ضارة. تنصح هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) بالتحدث مع الطبيب، فقد يقترح نوعًا آخر. وفي المسح الوطني الأردني لعام 2019، كان عند 19.1% من الحوامل خارج مخيمات اللاجئين فقر دم."
+      },
+      "step": {
+        "en": "If iron tablets upset your stomach, tell your doctor, midwife or pharmacist rather than stopping them on your own.",
+        "ar": "إذا أتعبت حبوب الحديد معدتك، أخبري طبيبك أو القابلة أو الصيدلاني بدل أن توقفيها من نفسك."
+      },
+      "topicId": "preg-nutrition-supplements",
+      "cardId": "",
+      "src": [
+        "H-WHO-IRON-FOLIC-PREGNANCY",
+        "H-MOH-JO-JNMNS-2019",
+        "H-NHS-COMMON-HEALTH-PROBLEMS"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-07",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Ultrasound scans harm the baby, so it is better to avoid them.",
+        "ar": "صور السونار تضرّ الجنين، فالأحسن الابتعاد عنها."
+      },
+      "fact": {
+        "en": "Ultrasound scans done for a medical reason are a normal part of pregnancy care. The US Food and Drug Administration (FDA) advises using ultrasound only when there is a medical need, and discourages extra scans done only for keepsake pictures or videos.",
+        "ar": "صور السونار التي تُجرى لسبب طبي جزء طبيعي من رعاية الحمل. وتنصح إدارة الغذاء والدواء الأمريكية (FDA) باستخدام السونار عند وجود حاجة طبية فقط، ولا تشجّع على صور أو فيديوهات إضافية تُؤخذ للذكرى فقط."
+      },
+      "why": {
+        "en": "The worry has a small grain of truth: the FDA says ultrasound can warm body tissue slightly and that long-term effects of this are not known. That is why scans are done by trained staff for a reason, not because a medical scan is dangerous.",
+        "ar": "في هذا القلق جزء صغير من الحقيقة: تقول FDA إن الموجات قد تدفّئ أنسجة الجسم قليلًا، وإن آثار ذلك على المدى البعيد غير معروفة. لهذا يُجرى السونار على يد مختصين ولسبب واضح، لا لأن الفحص الطبي خطر."
+      },
+      "step": {
+        "en": "Go to the scans your doctor or midwife offers, and ask what each one is checking.",
+        "ar": "احضري صور السونار التي يطلبها طبيبك أو القابلة، واسألي ماذا يفحص كل منها."
+      },
+      "topicId": "preg-antenatal-visits",
+      "cardId": "",
+      "src": [
+        "H-FDA-ULTRASOUND-IMAGING",
+        "H-FDA-KEEPSAKE-IMAGES"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-08",
+      "verdict": "rumour",
+      "statement": {
+        "en": "The first yellow milk is dirty and heavy, so it should be thrown away before breastfeeding.",
+        "ar": "أول حليب أصفر بعد الولادة وسخ وثقيل، ولازم يُرمى قبل الرضاعة."
+      },
+      "fact": {
+        "en": "The first milk, called colostrum, is the right first food for a newborn and is rich in antibodies that help protect against infection. The World Health Organization (WHO) and UNICEF recommend starting breastfeeding within the first hour after birth.",
+        "ar": "الحليب الأول، واسمه اللِّبأ، هو الغذاء الأنسب للمولود، وهو غني بالأجسام المضادة التي تساعد على حمايته من العدوى. وتوصي منظمة الصحة العالمية (WHO) واليونيسف ببدء الرضاعة في الساعة الأولى بعد الولادة."
+      },
+      "why": {
+        "en": "Colostrum is thick and yellow, unlike later milk, so in many places it was once thought unclean. Many families in Jordan now value it: in a 2014 study of 572 new mothers in Jordanian hospitals, almost all gave their babies colostrum.",
+        "ar": "اللبأ كثيف وأصفر ويختلف شكله عن الحليب الذي يأتي بعده، لذلك ظُنّ قديمًا في أماكن كثيرة أنه غير نظيف. واليوم تعرف عائلات كثيرة في الأردن قيمته: ففي دراسة نُشرت عام 2014 شملت 572 أمًا بعد الولادة في مستشفيات أردنية، أرضعت كل الأمهات تقريبًا أطفالهنّ اللبأ."
+      },
+      "step": {
+        "en": "Before the birth, tell your family and the hospital staff that you want your baby on your breast within the first hour.",
+        "ar": "قبل الولادة، أخبري عائلتك وفريق المستشفى أنك تريدين إرضاع طفلك في الساعة الأولى."
+      },
+      "topicId": "preg-breastfeeding",
+      "cardId": "",
+      "src": [
+        "H-WHO-EARLY-BREASTFEEDING",
+        "H-WHO-IYCF-FACT-SHEET",
+        "H-MCN-JORDAN-COLOSTRUM-2014"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-09",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Women with small breasts cannot make enough milk for their baby.",
+        "ar": "صاحبة الصدر الصغير حليبها لا يكفي طفلها."
+      },
+      "fact": {
+        "en": "Breast size does not decide how much milk a mother makes. An NHS family health service in Derbyshire, United Kingdom, explains that the difference in size is the amount of fat, not the breast's ability to make milk.",
+        "ar": "حجم الصدر لا يحدّد كمية الحليب. توضّح خدمة صحة الأسرة التابعة لهيئة الخدمات الصحية الوطنية (NHS) في ديربيشير بالمملكة المتحدة أن الفرق في الحجم هو كمية الدهون، لا قدرة الثدي على صنع الحليب."
+      },
+      "why": {
+        "en": "Comparing bodies is natural, and a mother who worries about her milk may notice her size first. The NHS says the signs to watch are the baby's wet and dirty nappies and a baby who seems content after most feeds, not the size of the breast.",
+        "ar": "المقارنة بين الأجسام أمر طبيعي، والأم القلقة على حليبها قد تلتفت إلى حجم صدرها أولًا. لكن NHS تقول إن العلامات التي تُراقَب هي حفاضات الطفل المبلّلة والمتّسخة، وراحته بعد معظم الرضعات، لا حجم الصدر."
+      },
+      "step": {
+        "en": "If you worry about your milk, ask a midwife or breastfeeding counsellor at your health centre to watch a feed.",
+        "ar": "إذا قلقتِ على حليبك، اطلبي من قابلة أو مرشدة رضاعة في المركز الصحي أن تراقب رضعة كاملة."
+      },
+      "topicId": "preg-breastfeeding",
+      "cardId": "",
+      "src": [
+        "H-NHS-DERBYSHIRE-BREASTFEEDING",
+        "H-NHS-ENOUGH-MILK"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-10",
+      "verdict": "fact",
+      "statement": {
+        "en": "A mother who has the flu can keep breastfeeding her baby.",
+        "ar": "الأم المصابة بالإنفلونزا تستطيع أن تكمل رضاعة طفلها."
+      },
+      "fact": {
+        "en": "True. The CDC in the United States says flu does not pass through breast milk, and the milk carries antibodies that help protect the baby. If she is too ill to feed, her expressed milk can be given to the baby.",
+        "ar": "صحيح. تقول مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) إن الإنفلونزا لا تنتقل عبر حليب الأم، وإن الحليب يحمل أجسامًا مضادة تساعد على حماية الطفل. وإذا كانت الأم متعبة جدًا، يمكن أن تشفط حليبها ويُعطى للطفل."
+      },
+      "why": {
+        "en": "Many families fear the baby will catch the illness through the milk. Flu spreads mainly through coughs and sneezes, so washing hands before feeds matters. The NHS in the United Kingdom also advises carrying on breastfeeding with mastitis, a painful, swollen breast.",
+        "ar": "تخاف عائلات كثيرة أن ينتقل المرض إلى الطفل عن طريق الحليب. لكن الإنفلونزا تنتقل غالبًا برذاذ السعال والعطس، لذلك يفيد غسل اليدين قبل الرضاعة. وتنصح هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) أيضًا بالاستمرار في الرضاعة عند التهاب الثدي."
+      },
+      "step": {
+        "en": "If you are ill, tell your doctor or pharmacist that you are breastfeeding before taking any medicine.",
+        "ar": "إذا مرضتِ، أخبري طبيبك أو الصيدلاني أنك ترضعين قبل أن تأخذي أي دواء."
+      },
+      "topicId": "preg-breastfeeding",
+      "cardId": "",
+      "src": [
+        "H-CDC-FLU-BREASTFEEDING",
+        "H-NHS-BREAST-PAIN-BREASTFEEDING",
+        "H-NHS-BREASTFEEDING-MEDICINES"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-11",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Feeling low after the birth is just weakness; a strong mother should get over it alone.",
+        "ar": "الحزن بعد الولادة مجرد ضعف، والأم القوية تتغلّب عليه وحدها."
+      },
+      "fact": {
+        "en": "Postnatal depression is an illness, not a weakness, and having it does not make someone a bad parent, says the NHS in the United Kingdom. It can start any time in the first year after the birth, and with support and treatment it gets better.",
+        "ar": "اكتئاب ما بعد الولادة مرض وليس ضعفًا، والإصابة به لا تعني أن الأم سيئة، كما تقول هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS). قد يبدأ في أي وقت خلال السنة الأولى بعد الولادة، ومع الدعم والعلاج يتحسّن."
+      },
+      "why": {
+        "en": "Mothers are expected to be happy, so low mood can bring shame and silence. Baby blues are common but do not last more than 2 weeks after the birth; low mood that lasts longer needs care. The CDC in the United States lists thoughts of harming yourself or your baby as an urgent warning sign.",
+        "ar": "يُنتظر من الأم أن تكون سعيدة، فيجلب الحزن الخجل والسكوت. كآبة الأيام الأولى شائعة ولا تستمر أكثر من أسبوعين بعد الولادة، أما الحزن الذي يطول فيحتاج إلى رعاية. وتعدّ مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) التفكير في إيذاء النفس أو الطفل علامة خطر عاجلة."
+      },
+      "step": {
+        "en": "If low mood lasts more than two weeks after the birth, tell your doctor, midwife or health centre; if you have thoughts of harm, seek emergency care now.",
+        "ar": "إذا استمر الحزن أكثر من أسبوعين بعد الولادة، أخبري طبيبك أو القابلة أو المركز الصحي. وإذا راودتك أفكار بالإيذاء، اطلبي الرعاية الطارئة الآن."
+      },
+      "topicId": "preg-warning-signs",
+      "cardId": "",
+      "src": [
+        "H-NHS-POSTNATAL-DEPRESSION",
+        "H-NHS-WALES-POSTNATAL-DEPRESSION",
+        "H-CDC-MATERNAL-WARNING-SIGNS"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-12",
+      "verdict": "fact",
+      "statement": {
+        "en": "A baby who has only breast milk needs no water in the first six months, even in hot weather.",
+        "ar": "الرضيع الذي يرضع من أمه فقط لا يحتاج إلى ماء في أول ستة أشهر، حتى في الحر."
+      },
+      "fact": {
+        "en": "True. The World Health Organization (WHO) and UNICEF recommend breast milk only for the first 6 months, with no other food or drink, not even water. Breast milk gives the baby the water it needs.",
+        "ar": "صحيح. توصي منظمة الصحة العالمية (WHO) واليونيسف بحليب الأم وحده في أول 6 أشهر، بلا أي طعام أو شراب آخر، ولا حتى الماء. فحليب الأم يعطي الطفل حاجته من الماء."
+      },
+      "why": {
+        "en": "Giving water feels caring, especially in summer, and older relatives often advise it. In a 2014 study of 572 mothers in Jordan, 68% had given their babies fluids other than breast milk by the end of the first month. WHO's advice makes no exception for water.",
+        "ar": "إعطاء الماء يبدو اهتمامًا بالطفل، خاصة في الصيف، وكثيرًا ما ينصح به الكبار في العائلة. ففي دراسة أردنية نُشرت عام 2014 شملت 572 أمًا، أعطت 68% منهنّ أطفالهنّ سوائل غير حليب الأم بحلول نهاية الشهر الأول. لكن توصية منظمة الصحة العالمية لا تستثني الماء."
+      },
+      "step": {
+        "en": "In hot weather, offer the breast more often instead of water, and ask the health centre if your baby seems unwell.",
+        "ar": "في الجو الحار، أرضعي طفلك مرات أكثر بدل إعطائه الماء، وراجعي المركز الصحي إذا بدا متعبًا."
+      },
+      "topicId": "preg-breastfeeding",
+      "cardId": "",
+      "src": [
+        "H-WHO-BREASTFEEDING-TOPIC",
+        "H-WHO-IYCF-FACT-SHEET",
+        "H-MCN-JORDAN-COLOSTRUM-2014"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-13",
+      "verdict": "partly",
+      "statement": {
+        "en": "If the baby cries after feeds your milk is not enough, so add formula to be safe.",
+        "ar": "إذا بكى الطفل بعد الرضعة فحليبك لا يكفيه، فأضيفي الحليب الصناعي احتياطًا."
+      },
+      "fact": {
+        "en": "Crying alone does not show a lack of milk. Wet and dirty nappies and a baby who seems content after most feeds are better signs, says the NHS. Giving formula without a medical reason can lower the milk supply, an NHS trust in the United Kingdom explains.",
+        "ar": "البكاء وحده لا يعني أن الحليب قليل. تقول هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) إن الحفاضات المبلّلة والمتّسخة وراحة الطفل بعد معظم الرضعات علامات أدقّ. وتوضّح إحدى مؤسسات NHS أن إعطاء الحليب الصناعي بلا سبب طبي قد يقلّل حليب الأم."
+      },
+      "why": {
+        "en": "Babies cry for many reasons, and worry about milk is common: in a study of 500 mothers in Irbid, Jordan (2016 to 2017), too little milk was a main reason mothers gave for not breastfeeding only. Some babies do need extra milk, which a health worker decides after weighing the baby.",
+        "ar": "يبكي الأطفال لأسباب كثيرة، والقلق على الحليب شائع: ففي دراسة شملت 500 أم في إربد بين عامي 2016 و2017، كانت قلة الحليب من أهم الأسباب التي ذكرتها الأمهات لعدم الاكتفاء بالرضاعة الطبيعية. وبعض الأطفال يحتاجون فعلًا إلى حليب إضافي، ويقرّر ذلك العامل الصحي بعد وزن الطفل."
+      },
+      "step": {
+        "en": "Before adding formula, ask your health centre to weigh your baby and watch a feed.",
+        "ar": "قبل أن تضيفي الحليب الصناعي، اطلبي من المركز الصحي وزن طفلك ومراقبة رضعة."
+      },
+      "topicId": "preg-breastfeeding",
+      "cardId": "",
+      "src": [
+        "H-NHS-ENOUGH-MILK",
+        "H-NHS-MPFT-BREASTFEEDING",
+        "H-IBJ-NORTH-JORDAN-BARRIERS"
+      ]
+    },
+    {
+      "id": "rm-pregnancy-14",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A new mother must not shower or bathe for forty days after giving birth.",
+        "ar": "النُّفَساء ممنوع أن تستحمّ قبل أن تُتمّ الأربعين يومًا."
+      },
+      "fact": {
+        "en": "Washing after the birth is safe and part of good care. The NHS in the United Kingdom advises a bath or shower with plain warm water, then patting yourself dry carefully.",
+        "ar": "الاستحمام بعد الولادة آمن وجزء من العناية بالنفس. تنصح هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) بحمّام أو دُش بماء دافئ فقط، ثم تجفيف الجسم بلطف بالتربيت."
+      },
+      "why": {
+        "en": "The forty days are a time of rest and family care that many women value, and some fear that water will chill or harm the body. Warm water and careful drying fit with that care, so rest and washing can go together.",
+        "ar": "الأربعون يومًا وقت راحة ورعاية من العائلة تقدّره نساء كثيرات، وبعض الناس يخشون أن يؤذي الماء الجسم أو يسبّب البرد. الماء الدافئ والتجفيف الجيد ينسجمان مع هذه الرعاية، فالراحة والاستحمام يجتمعان."
+      },
+      "step": {
+        "en": "Tell your midwife or doctor if your stitches are sore, or if you have a high temperature or a sore, tender tummy.",
+        "ar": "أخبري القابلة أو الطبيب إذا كانت الغرز مؤلمة، أو إذا أصابتك حرارة مرتفعة أو ألم في البطن عند لمسه."
+      },
+      "topicId": "preg-warning-signs",
+      "cardId": "",
+      "src": [
+        "H-NHS-BODY-AFTER-BIRTH"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "H-NHS-HEALTHY-EATING-PREGNANCY",
+      "title": "Healthy eating in pregnancy - Best Start in Life - NHS",
+      "publisher": "National Health Service (England)",
+      "url": "https://www.nhs.uk/best-start-in-life/pregnancy/healthy-eating-in-pregnancy/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-HAIR-DYE-PREGNANCY",
+      "title": "Is hair dye safe in pregnancy? - Best Start in Life - NHS",
+      "publisher": "National Health Service (England)",
+      "url": "https://www.nhs.uk/best-start-in-life/pregnancy/using-hair-dye-in-pregnancy-is-it-safe/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-ACOG-SEX-DURING-PREGNANCY",
+      "title": "Is it safe to have sex during pregnancy?",
+      "publisher": "American College of Obstetricians and Gynecologists",
+      "url": "https://www.acog.org/womens-health/experts-and-stories/ask-acog/is-it-safe-to-have-sex-during-pregnancy",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-NHS-SWOLLEN-ANKLES",
+      "title": "Swollen ankles, feet and fingers in pregnancy - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/swollen-ankles-feet-and-fingers/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-MATERNAL-WARNING-SIGNS",
+      "title": "Urgent Maternal Warning Signs and Symptoms",
+      "publisher": "Centers for Disease Control and Prevention (CDC), Hear Her campaign",
+      "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-RCOG-BIRTH-AFTER-CAESAREAN",
+      "title": "Birth options after previous caesarean birth",
+      "publisher": "Royal College of Obstetricians and Gynaecologists",
+      "url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/birth-after-previous-caesarean/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-WHO-IRON-FOLIC-PREGNANCY",
+      "title": "Daily iron and folic acid supplementation during pregnancy",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/tools/elena/interventions/daily-iron-pregnancy",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-MOH-JO-JNMNS-2019",
+      "title": "Jordan National Micronutrient and Nutrition Survey 2019",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://www.moh.gov.jo/ebv4.0/root_storage/ar/eb_list_page/jnmns19_report_220207_printable.pdf",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    },
+    {
+      "id": "H-NHS-COMMON-HEALTH-PROBLEMS",
+      "title": "Common health problems in pregnancy - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/common-health-problems/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-FDA-ULTRASOUND-IMAGING",
+      "title": "Ultrasound Imaging",
+      "publisher": "US Food and Drug Administration",
+      "url": "https://www.fda.gov/radiation-emitting-products/medical-imaging/ultrasound-imaging",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-FDA-KEEPSAKE-IMAGES",
+      "title": "Avoid Fetal \"Keepsake\" Images, Heartbeat Monitors",
+      "publisher": "US Food and Drug Administration",
+      "url": "https://www.fda.gov/ForConsumers/ConsumerUpdates/ucm095508.htm",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-WHO-EARLY-BREASTFEEDING",
+      "title": "Early initiation of breastfeeding to promote exclusive breastfeeding",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/tools/elena/interventions/early-breastfeeding",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-IYCF-FACT-SHEET",
+      "title": "Infant and young child feeding",
+      "publisher": "World Health Organization (WHO), fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-MCN-JORDAN-COLOSTRUM-2014",
+      "title": "Colostrum and complementary feeding practices among Jordanian women.",
+      "publisher": "MCN, The American Journal of Maternal Child Nursing (Abuidhail J; The Hashemite University, Jordan; PubMed record, doi 10.1097/NMC.0000000000000056)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24978004/",
+      "year": "2014",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-NHS-DERBYSHIRE-BREASTFEEDING",
+      "title": "Breastfeeding your baby",
+      "publisher": "Derbyshire Family Health Service (NHS)",
+      "url": "https://derbyshirefamilyhealthservice.nhs.uk/breastfeeding",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-NHS-ENOUGH-MILK",
+      "title": "Breastfeeding: is my baby getting enough milk? - NHS",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/enough-milk/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-FLU-BREASTFEEDING",
+      "title": "Influenza (Flu) and Breastfeeding",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/illnesses-conditions/flu.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-BREAST-PAIN-BREASTFEEDING",
+      "title": "Breast pain and breastfeeding - NHS",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/breast-pain/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-BREASTFEEDING-MEDICINES",
+      "title": "Breastfeeding and medicines - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/medicines/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-POSTNATAL-DEPRESSION",
+      "title": "Postnatal depression - NHS",
+      "publisher": "National Health Service (England)",
+      "url": "https://www.nhs.uk/mental-health/conditions/postnatal-depression/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-WALES-POSTNATAL-DEPRESSION",
+      "title": "NHS 111 Wales - Health A-Z : Postnatal depression",
+      "publisher": "NHS 111 Wales",
+      "url": "https://111.wales.nhs.uk/encyclopaedia/p/article/postnataldepression/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-BREASTFEEDING-TOPIC",
+      "title": "Breastfeeding",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/health-topics/breastfeeding",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NHS-MPFT-BREASTFEEDING",
+      "title": "Breastfeeding :: Midlands Partnership University NHS Foundation Trust",
+      "publisher": "Midlands Partnership University NHS Foundation Trust",
+      "url": "https://www.mpft.nhs.uk/services/infant-feeding-support/breastfeeding",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-IBJ-NORTH-JORDAN-BARRIERS",
+      "title": "Predictors and barriers to breastfeeding in north of Jordan: could we do better?",
+      "publisher": "International Breastfeeding Journal (Khasawneh W, Khasawneh AA; Jordan University of Science and Technology; PubMed record, doi 10.1186/s13006-017-0140-y)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29234457/",
+      "year": "2017",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-NHS-BODY-AFTER-BIRTH",
+      "title": "Your body after the birth - NHS",
+      "publisher": "National Health Service (England)",
+      "url": "https://www.nhs.uk/pregnancy/labour-and-birth/your-body/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Search record",
+        "verdict": "confirmed",
+        "note": "Fact check of the researcher's draft, 2026-12-09. 10 web searches used (the allowance), plus free PubMed records; no page was fetched. Of 25 sources now listed, every one has its address and title seen in a search result or PubMed record in this check, or is reused exactly from a pregnancy topic file whose review.checks records it as seen (H-NHS-SWOLLEN-ANKLES, H-CDC-MATERNAL-WARNING-SIGNS, H-WHO-IRON-FOLIC-PREGNANCY, H-MOH-JO-JNMNS-2019, H-NHS-COMMON-HEALTH-PROBLEMS, H-WHO-IYCF-FACT-SHEET, H-WHO-BREASTFEEDING-TOPIC, H-NHS-ENOUGH-MILK, H-NHS-BREAST-PAIN-BREASTFEEDING, H-NHS-BREASTFEEDING-MEDICINES, H-IBJ-NORTH-JORDAN-BARRIERS). Arabic written for every field."
+      },
+      {
+        "point": "rm-pregnancy-01",
+        "verdict": "confirmed",
+        "note": "NHS Best Start in Life 'Healthy eating in pregnancy' seen in an nhs.uk search result, 2026-12-09: no need to eat for 2, even with twins or more; about 200 extra calories a day in the final 3 months. The draft's line that extra food adds weight that is hard to lose was not seen and was removed."
+      },
+      {
+        "point": "rm-pregnancy-02",
+        "verdict": "adjusted",
+        "note": "NHS 'Is hair dye safe in pregnancy?' seen in an nhs.uk search result, 2026-12-09: most research shows it is safe; strand test, gloves, ventilation, keep to the packet's timing; some wait until after 12 weeks. The draft's claim that the chemicals were harmful only at very high doses, and that skin reacts differently in pregnancy, was not seen and was removed; 'shortest time' changed to the packet's time."
+      },
+      {
+        "point": "rm-pregnancy-03",
+        "verdict": "adjusted",
+        "note": "ACOG 'Is it safe to have sex during pregnancy?' seen in an acog.org search result, 2026-12-09: most sexual activity safe in healthy pregnancies; the amniotic sac and uterine muscles protect the fetus; call with complications, severe and persistent cramping or heavy bleeding. The step's specific conditions (low-lying placenta, waters broken) were not seen and were replaced by 'any pregnancy complication or bleeding'."
+      },
+      {
+        "point": "rm-pregnancy-04",
+        "verdict": "adjusted",
+        "note": "Sources reused from preg-common-discomforts.json (confirmed there). The CDC sign was 'pain or swelling in one leg' in the draft; the CDC wording recorded in the topic file is 'severe swelling, redness or pain of your leg or arm', now used. The step now repeats the NHS advice to call at once instead of 'the same day', and no longer asks for blood pressure checks, which the item's sources do not carry."
+      },
+      {
+        "point": "rm-pregnancy-05",
+        "verdict": "adjusted",
+        "note": "RCOG page 'Birth options after previous caesarean birth' seen in an rcog.org.uk search result, 2026-12-09, with the figure 'about three out of four women with a straightforward pregnancy who go into labour naturally give birth vaginally' and the exclusions (three or more caesareans, classical incision, previous rupture). Its address in the result is .../birth-after-previous-caesarean/, not the draft's .../birth-options-after-previous-caesarean-birth/; the source address was corrected. 'An older type of cut' changed to a cut in the upper part of the womb."
+      },
+      {
+        "point": "rm-pregnancy-06",
+        "verdict": "confirmed",
+        "note": "All three sources reused from preg-nutrition-supplements.json and preg-common-discomforts.json, confirmed there. The 19.1% figure is now given with its year and as women outside the refugee camps (the survey's settled population)."
+      },
+      {
+        "point": "rm-pregnancy-07",
+        "verdict": "confirmed",
+        "note": "Both FDA pages ('Ultrasound Imaging' and 'Avoid Fetal \"Keepsake\" Images, Heartbeat Monitors', ucm095508.htm) seen in an fda.gov search result, 2026-12-09: keepsake use strongly discouraged; long-term effects of tissue heating and cavitation not known; images reasonable during a medically indicated exam. The search result noted the consumer update is old; the current 'Ultrasound Imaging' page carries the same advice."
+      },
+      {
+        "point": "rm-pregnancy-08",
+        "verdict": "adjusted",
+        "note": "WHO 'Early initiation of breastfeeding to promote exclusive breastfeeding' seen in a who.int search result, 2026-12-09, with WHO and UNICEF advice to start within the first hour and colostrum described as rich in antibodies. The link with fewer newborn deaths was not seen in this check and was removed. The 'why' now uses a Jordan study (PubMed 24978004, read 2026-12-09): 572 postpartum women in 6 Jordanian hospitals, almost all breastfed colostrum. This shows the belief is fading in Jordan; the item is kept because the practice is still named in the region."
+      },
+      {
+        "point": "H-WHO-EMRO-FIRST-HOUR-2018",
+        "verdict": "removed",
+        "note": "The WHO EMRO 2018 news release did not appear in a who.int and emro.who.int search aimed at it, 2026-12-09; the result said no source with the EMRO '3 in 5' figure was found. Removed rather than kept unconfirmed, since the WHO pages and the Jordan PubMed study carry the item."
+      },
+      {
+        "point": "rm-pregnancy-09",
+        "verdict": "adjusted",
+        "note": "Derbyshire Family Health Service page 'Breastfeeding your baby' seen in an nhs.uk search result, 2026-12-09, with the passage that the size difference is the amount of fat each breast contains, not its capacity to make milk. The MPFT passage the draft used (most women make enough milk; poor attachment and infrequent feeds) was not seen, so that sentence was replaced with the NHS signs of enough milk (H-NHS-ENOUGH-MILK, reused). No national NHS, WHO or Jordan Ministry page on breast size came up."
+      },
+      {
+        "point": "rm-pregnancy-10",
+        "verdict": "adjusted",
+        "note": "The draft rested on two NHS trust pages whose passages were not seen (Milton Keynes leaflet, MPFT on mastitis). Replaced with CDC 'Influenza (Flu) and Breastfeeding' seen in a cdc.gov search result, 2026-12-09: breast milk remains the recommended food when the mother has flu; it carries antibodies; flu is not passed through breast milk; express milk if too ill to nurse. The statement is narrowed from 'a cold or fever' to flu, the illness the source covers. Mastitis and medicines now rest on NHS pages reused from preg-breastfeeding.json, where they are recorded as seen in search results."
+      },
+      {
+        "point": "H-NHS-MKUH-FEEDING-ADMISSION",
+        "verdict": "removed",
+        "note": "Not seen in a search aimed at breastfeeding during maternal illness, 2026-12-09; replaced by the CDC flu page."
+      },
+      {
+        "point": "rm-pregnancy-11",
+        "verdict": "adjusted",
+        "note": "nhs.uk search, 2026-12-09: the national NHS page 'Postnatal depression - NHS' now sits at nhs.uk/mental-health/conditions/postnatal-depression/ (address corrected); it says baby blues do not last more than 2 weeks, the illness can begin up to a year after the birth and usually gets better with support and treatment. The 'more than 1 in 10' figure was shown only on an NHS hospital trust page in the result, so the number was removed. 'Does not mean you are a bad parent' was seen on NHS 111 Wales (H-NHS-WALES-POSTNATAL-DEPRESSION, added). The CDC sign is reused from preg-warning-signs.json."
+      },
+      {
+        "point": "rm-pregnancy-12",
+        "verdict": "adjusted",
+        "note": "WHO sources reused from preg-breastfeeding.json (seen there). A Jordan figure was added from PubMed 24978004 (read 2026-12-09): 68% of 572 mothers had given fluids other than breast milk by the end of the first month."
+      },
+      {
+        "point": "rm-pregnancy-13",
+        "verdict": "adjusted",
+        "note": "The Royal Wolverhampton page was not seen in a search on formula top-ups, 2026-12-09. The MPFT page 'Breastfeeding :: Midlands Partnership University NHS Foundation Trust' appeared in the same search, which quoted it: introducing formula without a clinical reason can reduce milk supply; it replaces Royal Wolverhampton. Weight gain was removed from the NHS signs, since the recorded NHS extract lists nappies, swallowing and a content baby. The Irbid wording was checked against the PubMed abstract (29234457): inadequate breast milk supply was a main reported reason for non-exclusive breastfeeding."
+      },
+      {
+        "point": "H-NHS-RWT-BREASTFEEDING-FAQ",
+        "verdict": "removed",
+        "note": "Not seen in the search on formula top-ups, 2026-12-09; replaced by the MPFT page, which was seen."
+      },
+      {
+        "point": "rm-pregnancy-14",
+        "verdict": "adjusted",
+        "note": "NHS 'Your body after the birth' seen in an nhs.uk search result, 2026-12-09: a bath or shower with plain warm water, then pat dry; tell the midwife if stitches are sore; a high temperature and a sore, tender tummy as possible signs of infection. 'Bathe stitches every day to help prevent infection' was shown on an NHS Wales health board page, not on this page, so that line was removed; the step now uses the NHS signs."
+      },
+      {
+        "point": "Trust and service pages",
+        "verdict": "confirmed",
+        "note": "Two NHS local pages remain (Derbyshire, item 09; MPFT, item 13), both seen in nhs.uk search results, 2026-12-09. A reviewer may still prefer a national NHS, WHO or Jordan Ministry of Health page; none on breast size or formula top-ups came up in this check."
+      }
+    ]
+  }
+}

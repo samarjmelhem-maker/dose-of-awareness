@@ -1,0 +1,637 @@
+{
+  "group": "diseases",
+  "items": [
+    {
+      "id": "rm-diseases-01",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Flu is just a bad cold; rest a day or two and it passes, nothing more.",
+        "ar": "الإنفلونزا مجرد رشح قوي، يومين راحة وبتروح، وما في داعي لأكثر من هيك."
+      },
+      "fact": {
+        "en": "Flu is not just a bad cold. WHO estimates 3 to 5 million cases of severe flu illness worldwide each year, and says the risk is greater for pregnant women, children under 5, older people and people with long-term conditions or weak immunity.",
+        "ar": "الإنفلونزا ليست مجرد رشح قوي. تقدّر منظمة الصحة العالمية أنها تسبّب ما بين ثلاثة وخمسة ملايين حالة مرض شديد في العالم كل سنة، وتقول إن الخطر أكبر على الحوامل، والأطفال دون 5 سنوات، وكبار السن، ومن لديهم أمراض مزمنة أو مناعة ضعيفة."
+      },
+      "why": {
+        "en": "Flu and colds share a runny nose and a cough, so mixing them up is natural. The US CDC describes a cold as starting gradually, with fever rare, while flu starts suddenly and usually brings fever. WHO says most people recover within about a week, which can make flu seem harmless.",
+        "ar": "الإنفلونزا والرشح يشتركان في سيلان الأنف والسعال، فمن الطبيعي أن يختلط الأمر. تصف مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) الرشح بأنه يبدأ تدريجياً ونادراً ما تصاحبه حرارة، أما الإنفلونزا فتبدأ فجأة وغالباً مع حرارة. وتقول منظمة الصحة العالمية إن معظم الناس يتعافون خلال أسبوع تقريباً، ولهذا قد تبدو الإنفلونزا بلا خطر."
+      },
+      "step": {
+        "en": "If someone at home who is pregnant, under 5, older or living with a long-term illness gets flu symptoms, contact a doctor or health centre early instead of waiting.",
+        "ar": "إذا ظهرت أعراض الإنفلونزا على أحد في البيت من الحوامل أو الأطفال دون 5 سنوات أو كبار السن أو أصحاب الأمراض المزمنة، فتواصلي مع الطبيب أو المركز الصحي مبكراً ولا تنتظري."
+      },
+      "topicId": "dis-influenza",
+      "cardId": "",
+      "src": [
+        "H-WHO-INFLUENZA-SEASONAL",
+        "H-CDC-COLD-OR-FLU"
+      ]
+    },
+    {
+      "id": "rm-diseases-02",
+      "verdict": "partly",
+      "statement": {
+        "en": "She went out with wet hair in the cold, so of course she caught the flu.",
+        "ar": "طلعت بالبرد وشعرها مبلول، أكيد عشان هيك أخذت إنفلونزا."
+      },
+      "fact": {
+        "en": "Flu is caused by influenza viruses that pass from person to person, mainly in tiny droplets when someone with flu coughs, sneezes or talks. Cold air and wet hair are not how the virus spreads.",
+        "ar": "سبب الإنفلونزا فيروسات تنتقل من شخص إلى آخر، غالباً عبر رذاذ دقيق يخرج حين يسعل المصاب أو يعطس أو يتكلم. الهواء البارد والشعر المبلول ليسا طريقاً لانتقال الفيروس."
+      },
+      "why": {
+        "en": "There is a grain of truth in the timing: flu is more common in the cold months. In Jordan, a study of hospital patients from 2008 to 2014 found that flu peaked between November and January in years without a pandemic. The cold season and the virus arrive together, so the cold gets the blame.",
+        "ar": "في هذا الاعتقاد جزء من الحقيقة يخصّ التوقيت، فالإنفلونزا أكثر انتشاراً في أشهر البرد. ففي الأردن، وجدت دراسة على مرضى المستشفيات بين 2008 و2014 أن الإنفلونزا تبلغ ذروتها بين تشرين الثاني وكانون الثاني في السنوات التي لم تشهد جائحة. البرد والفيروس يأتيان معاً، فيُلام البرد."
+      },
+      "step": {
+        "en": "In the flu season, wash your hands often, cover coughs and sneezes, and stay home when you are unwell, as the US CDC advises.",
+        "ar": "في موسم الإنفلونزا، اغسلي يديك كثيراً، وغطّي فمك وأنفك عند السعال أو العطس، والزمي البيت حين تكونين مريضة، كما تنصح مراكز CDC الأمريكية."
+      },
+      "topicId": "dis-influenza",
+      "cardId": "",
+      "src": [
+        "H-CDC-HOW-FLU-SPREADS",
+        "H-IORV-JORDAN-SARI-INFLUENZA",
+        "H-CDC-HEALTHY-HABITS"
+      ]
+    },
+    {
+      "id": "rm-diseases-03",
+      "verdict": "fact",
+      "statement": {
+        "en": "Flu is more dangerous for a pregnant woman, so she should call her doctor early if she gets it.",
+        "ar": "الإنفلونزا أخطر على الحامل، فلازم تتصل بالدكتور بدري إذا مسكتها."
+      },
+      "fact": {
+        "en": "This is true. The WHO office for the Eastern Mediterranean names pregnant women, at any stage of pregnancy, among those most at risk from flu. In the United States, ACOG says women who are pregnant or have recently given birth face a significantly higher risk of serious complications.",
+        "ar": "هذا صحيح. يذكر المكتب الإقليمي لمنظمة الصحة العالمية لشرق المتوسط الحوامل، في أي مرحلة من الحمل، بين أكثر الناس عرضة لخطر الإنفلونزا. وفي الولايات المتحدة، تقول الكلية الأمريكية لأطباء النساء والتوليد (ACOG) إن الحوامل ومن وضعن حديثاً أكثر عرضة بكثير للمضاعفات الخطيرة."
+      },
+      "why": {
+        "en": "Some women worry about medicines in pregnancy and prefer to wait for flu to pass. But ACOG advises a woman who is pregnant, or who gave birth within the past 2 weeks, to contact her doctor right away if she thinks she has flu, and says treatment should not wait for test results.",
+        "ar": "بعض النساء يقلقن من الأدوية في الحمل ويفضّلن انتظار أن تمرّ الإنفلونزا وحدها. لكن ACOG تنصح الحامل، أو من وضعت خلال الأسبوعين الماضيين، بالاتصال بطبيبها فوراً إذا ظنّت أنها مصابة بالإنفلونزا، وتقول إن العلاج لا ينبغي أن ينتظر نتيجة الفحص."
+      },
+      "step": {
+        "en": "If you are pregnant or have recently given birth and think you have flu, phone your doctor, midwife or health centre right away.",
+        "ar": "إذا كنتِ حاملاً أو وضعتِ حديثاً وظننتِ أنك مصابة بالإنفلونزا، فاتصلي بطبيبك أو القابلة أو المركز الصحي فوراً."
+      },
+      "topicId": "dis-influenza",
+      "cardId": "",
+      "src": [
+        "H-EMRO-INFLUENZA-QA",
+        "H-ACOG-INFLUENZA-COMMITTEE-STATEMENT",
+        "H-ACOG-FLU-VACCINE-PREGNANCY"
+      ]
+    },
+    {
+      "id": "rm-diseases-04",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Measles is a simple childhood illness every child gets; better to catch it and be done with it.",
+        "ar": "الحصبة مرض بسيط بيجي لكل الأولاد، أحسن الولد يمسكها ويخلص منها."
+      },
+      "fact": {
+        "en": "Measles can be serious and can kill. WHO estimates 72 000 measles deaths worldwide in 2025, mostly among unvaccinated or under-vaccinated children under 5. The US CDC says complications include pneumonia and encephalitis, a swelling of the brain.",
+        "ar": "الحصبة قد تكون خطيرة وقد تقتل. تقدّر منظمة الصحة العالمية أنها سبّبت 72 000 وفاة في العالم عام 2025، معظمها بين أطفال دون 5 سنوات لم يأخذوا المطعوم أو لم يكملوا جرعاته. وتذكر مراكز CDC الأمريكية من مضاعفاتها التهاب الرئة والتهاب الدماغ."
+      },
+      "why": {
+        "en": "Older relatives remember measles as something every child went through, and many recovered. Asked whether immunity from the illness is better, WHO's European office answers no: measles can bring severe, even life-threatening, complications. WHO estimates vaccination prevented more than 60 million measles deaths from 2000 to 2025.",
+        "ar": "يتذكّر الكبار الحصبة مرضاً مرّ به كل الأطفال، وكثيرون تعافوا منه. لكن حين سُئل المكتب الأوروبي لمنظمة الصحة العالمية إن كانت المناعة من المرض أفضل، كان جوابه: لا، فالحصبة قد تجرّ مضاعفات شديدة تهدّد الحياة. وتقدّر المنظمة أن المطعوم منع أكثر من ستين مليون وفاة بالحصبة بين عامَي 2000 و2025."
+      },
+      "step": {
+        "en": "Ask your health centre to check your child's vaccination card for any missing measles dose. In Jordan, WHO and UNICEF say the measles-rubella vaccine is safe, effective and free for the children it is meant for.",
+        "ar": "اطلبي من المركز الصحي مراجعة بطاقة مطاعيم طفلك للتأكد من أنه لم تفته أي جرعة من مطعوم الحصبة. وفي الأردن، تقول منظمة الصحة العالمية واليونيسف إن مطعوم الحصبة والحصبة الألمانية آمن وفعّال، ويُقدَّم مجاناً للأطفال المستهدفين."
+      },
+      "topicId": "dis-measles",
+      "cardId": "",
+      "src": [
+        "H-WHO-MEASLES",
+        "H-CDC-MEASLES-SIGNS-COMPLICATIONS",
+        "H-WHO-EURO-MEASLES-QA",
+        "H-WHO-EMRO-JORDAN-MR-VACCINE"
+      ]
+    },
+    {
+      "id": "rm-diseases-05",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Take the children to visit their cousin who has measles, so they all catch it now and finish with it.",
+        "ar": "خذي الأولاد يزوروا ابن عمهم اللي معه حصبة، خليهم يمسكوها كلهم هلّق ويخلصوا."
+      },
+      "fact": {
+        "en": "Deliberately exposing a child to measles puts the child's health and life at risk. The American Academy of Pediatrics calls such 'measles parties' unwise, because the disease can cost children their health or their lives. Vaccination protects without that risk.",
+        "ar": "تعريض الطفل للحصبة عمداً يعرّض صحته وحياته للخطر. تصف الأكاديمية الأمريكية لطب الأطفال (AAP) ما يُسمّى «حفلات الحصبة» بأنها تصرّف غير حكيم، لأن المرض قد يكلّف الأطفال صحتهم أو حياتهم. أما المطعوم فيحمي من دون هذا الخطر."
+      },
+      "why": {
+        "en": "The wish behind it is loving: to get an illness that seems unavoidable over with early. But measles can be prevented by vaccination. The US CDC names children under 5 among those most at risk of complications, which include pneumonia, encephalitis and death.",
+        "ar": "الدافع هنا محبة: أن يمرّ مرض يبدو لا مفرّ منه في وقت مبكر. لكن الحصبة يمكن الوقاية منها بالمطعوم. وتذكر مراكز CDC الأمريكية الأطفال دون 5 سنوات بين أكثر الفئات عرضة لمضاعفاتها، ومنها التهاب الرئة والتهاب الدماغ والوفاة."
+      },
+      "step": {
+        "en": "Postpone the visit, and ask your health centre whether your children's measles doses are complete. If anyone in your family has been near a person with measles, phone your doctor straight away, as the US CDC advises.",
+        "ar": "أجّلي الزيارة، واسألي المركز الصحي إن كانت جرعات مطعوم الحصبة عند أطفالك مكتملة. وإذا اختلط أحد من العائلة بشخص مصاب بالحصبة، فاتصلي بالطبيب فوراً، كما تنصح مراكز CDC الأمريكية."
+      },
+      "topicId": "dis-measles",
+      "cardId": "",
+      "src": [
+        "H-AAP-VPD-LETS-NOT-INVITE",
+        "H-CDC-MEASLES-SIGNS-COMPLICATIONS",
+        "H-CDC-MEASLES-SICK-EXPOSED"
+      ]
+    },
+    {
+      "id": "rm-diseases-06",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Give the child vitamin A and good food, and there is no need for the measles vaccine.",
+        "ar": "أعطي الولد فيتامين أ وأكل منيح، وما في داعي لمطعوم الحصبة."
+      },
+      "fact": {
+        "en": "Vitamin A does not prevent measles and does not replace the vaccine. The US CDC says the measles vaccine is the best way to prevent measles and its complications. Vitamin A is used in the care of a child who already has measles, under a health worker's supervision.",
+        "ar": "فيتامين أ لا يقي من الحصبة ولا يغني عن المطعوم. تقول مراكز CDC الأمريكية إن مطعوم الحصبة أفضل طريقة للوقاية منها ومن مضاعفاتها. أما فيتامين أ فيُستخدم في رعاية الطفل المصاب فعلاً بالحصبة، تحت إشراف عامل صحي."
+      },
+      "why": {
+        "en": "The idea has a root: WHO recommends vitamin A in treating children under 5 with suspected measles, and says poorly nourished children, especially those low in vitamin A, are most at risk of severe measles. Treatment was taken for protection. The CDC and the AAP warn that too much vitamin A can be harmful.",
+        "ar": "للفكرة أصل: توصي منظمة الصحة العالمية بفيتامين أ في علاج الأطفال دون 5 سنوات المشتبه بإصابتهم بالحصبة، وتقول إن الصغار سيّئي التغذية، وخاصة من ينقصهم فيتامين أ، هم الأكثر عرضة للحصبة الشديدة. فاختلط العلاج بالوقاية. وتحذّر مراكز CDC والأكاديمية الأمريكية لطب الأطفال من أن كثرة فيتامين أ قد تضرّ."
+      },
+      "step": {
+        "en": "Do not give vitamin A supplements on your own; ask your doctor or pharmacist first. Keep your child's measles vaccine doses on time.",
+        "ar": "لا تعطي طفلك مكمّلات فيتامين أ من تلقاء نفسك، واسألي الطبيب أو الصيدلاني أولاً. وحافظي على جرعات مطعوم الحصبة في مواعيدها."
+      },
+      "topicId": "dis-measles",
+      "cardId": "",
+      "src": [
+        "H-CDC-MEASLES-CLINICAL-OVERVIEW",
+        "H-AAP-FACTCHECK-VITAMIN-A",
+        "H-WHO-MEASLES"
+      ]
+    },
+    {
+      "id": "rm-diseases-07",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Don't eat from the same plate as someone with hepatitis B, and keep the children from hugging her.",
+        "ar": "لا تاكلوا من صحن واحد مع اللي عندها التهاب كبد ب، وما تخلّوا الأولاد يحضنوها."
+      },
+      "fact": {
+        "en": "Hepatitis B does not spread through everyday contact. WHO and the US CDC say it is not passed on by hugging, kissing, coughing, sneezing, food or water, or by sharing food, drinks or eating utensils.",
+        "ar": "التهاب الكبد ب لا ينتقل بالمخالطة اليومية. تقول منظمة الصحة العالمية ومراكز CDC الأمريكية إنه لا ينتقل بالعناق أو التقبيل أو السعال أو العطس أو الطعام أو الماء، ولا بمشاركة الأكل والشرب وأدوات الطعام."
+      },
+      "why": {
+        "en": "The worry is understandable, because hepatitis B is a serious infection. But WHO says it spreads through blood and some body fluids, most commonly from mother to child at birth. In Jordan, liver specialists consulted for a 2020 review named stigma as an obstacle to testing, so fear can keep people away from care.",
+        "ar": "القلق مفهوم، فالتهاب الكبد ب عدوى خطيرة. لكن منظمة الصحة العالمية تقول إنه ينتقل بالدم وبعض سوائل الجسم، وأكثر ما ينتقل من الأم إلى طفلها عند الولادة. وفي الأردن، ذكر أطباء كبد استُشيروا في مراجعة نُشرت عام 2020 أن الوصمة تعيق الفحص، فالخوف قد يُبعد الناس عن الرعاية."
+      },
+      "step": {
+        "en": "Share meals and hugs as usual. Keep toothbrushes and razors personal, and ask your health centre about testing and vaccination for the household, as the US CDC advises.",
+        "ar": "شاركيها الطعام والعناق كالمعتاد. واحرصي أن تبقى فرشاة الأسنان وشفرة الحلاقة لصاحبها وحده، واسألي المركز الصحي عن الفحص والمطعوم لأفراد الأسرة، كما تنصح مراكز CDC الأمريكية."
+      },
+      "topicId": "dis-hepatitis-b",
+      "cardId": "",
+      "src": [
+        "H-WHO-EURO-HEPATITIS-B-FACTSHEET-2022",
+        "H-CDC-HEPATITIS-B-BASICS",
+        "H-WHO-HEPATITIS-B",
+        "H-CDC-HEPB-CHRONIC-MANAGEMENT-2008",
+        "H-JVE-JORDAN-HEPB-CARE-PATHWAY"
+      ]
+    },
+    {
+      "id": "rm-diseases-08",
+      "verdict": "fact",
+      "statement": {
+        "en": "A mother with hepatitis B can still breastfeed her baby.",
+        "ar": "الأم اللي عندها التهاب كبد ب بتقدر ترضّع ابنها عادي."
+      },
+      "fact": {
+        "en": "This is true. WHO's European office and the US CDC say hepatitis B is not passed on in breast milk. The CDC says a mother with hepatitis B can breastfeed when her baby has had the hepatitis B vaccine and an immune globulin injection within 12 hours of birth.",
+        "ar": "هذا صحيح. يقول المكتب الأوروبي لمنظمة الصحة العالمية ومراكز CDC الأمريكية إن التهاب الكبد ب لا ينتقل عبر حليب الأم. وتقول CDC إن الأم المصابة تستطيع الإرضاع حين يأخذ طفلها مطعوم التهاب الكبد ب وحقنة الغلوبولين المناعي خلال 12 ساعة من الولادة."
+      },
+      "why": {
+        "en": "Many families fear the virus passes in the milk, and some mothers stop breastfeeding out of worry. In the United States, ACOG also says breastfeeding is safe when the baby has had both injections. The CDC advises asking the doctor about cracked nipples or open sores.",
+        "ar": "تخشى عائلات كثيرة أن ينتقل الفيروس بالحليب، فتتوقف بعض الأمهات عن الإرضاع خوفاً. وفي الولايات المتحدة، تقول ACOG أيضاً إن الإرضاع آمن حين يأخذ الطفل الحقنتين. وتنصح CDC بسؤال الطبيب إذا ظهرت تشقّقات في الحلمة أو جروح مفتوحة."
+      },
+      "step": {
+        "en": "If you have hepatitis B, tell your doctor and midwife before the birth, so your baby's injections can be given in the first hours of life.",
+        "ar": "إذا كان لديكِ التهاب الكبد ب، فأخبري طبيبك والقابلة قبل الولادة، حتى يأخذ طفلك حقنتيه في الساعات الأولى من حياته."
+      },
+      "topicId": "dis-hepatitis-b",
+      "cardId": "",
+      "src": [
+        "H-WHO-EURO-HEPATITIS-B-FACTSHEET-2022",
+        "H-CDC-HEPB-PROTECT-BABY",
+        "H-ACOG-HEPATITIS-PREGNANCY-FAQ"
+      ]
+    },
+    {
+      "id": "rm-diseases-09",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A fever must be brought down straight away, or it will burn the child's brain.",
+        "ar": "الحرارة لازم تنزل فوراً، وإلا بتحرق مخ الولد."
+      },
+      "fact": {
+        "en": "Fever is the body's way of fighting infection, not an illness in itself. The American Academy of Pediatrics says there is no evidence that fever itself causes long-term harm to the brain or nerves, and that febrile seizures, fits that can come with fever, cause no long-term health problems.",
+        "ar": "الحرارة طريقة الجسم في مقاومة العدوى، وليست مرضاً بحد ذاتها. تقول الأكاديمية الأمريكية لطب الأطفال إنه لا دليل على أن الحرارة نفسها تسبّب ضرراً دائماً للدماغ أو الأعصاب، وإن التشنّجات الحرارية، وهي نوبات قد ترافق الحرارة، لا تترك مشكلات صحية دائمة."
+      },
+      "why": {
+        "en": "This fear comes from love. In a 2006 survey of 264 caregivers at an Abu Dhabi hospital, 24% named brain and nerve damage as a main worry. The AAP says treating fever is about the child's comfort, not a normal temperature. NICE in the United Kingdom advises fever medicine only while the child seems distressed.",
+        "ar": "هذا القلق نابع من المحبة. في استبيان عام 2006 شمل 264 من أهالي الأطفال ومرافقيهم في مستشفى بأبوظبي في الإمارات، ذكر 24% منهم ضرر الدماغ والأعصاب بين أكبر مخاوفهم. وتقول الأكاديمية الأمريكية لطب الأطفال إن علاج الحرارة هدفه راحة الطفل، لا الوصول إلى رقم طبيعي. وفي بريطانيا، ينصح المعهد الوطني للصحة والرعاية (NICE) بدواء الحرارة ما دام الطفل منزعجاً فقط."
+      },
+      "step": {
+        "en": "Watch how your child looks and behaves, not only the number. WHO danger signs needing urgent care: not able to drink or breastfeed, vomiting everything, convulsions, or being lethargic or unconscious. For a baby under 3 months with a temperature of 38C or higher, the AAP says to call the doctor.",
+        "ar": "راقبي حال طفلك وتصرّفاته، لا الرقم وحده. علامات الخطر التي تذكرها منظمة الصحة العالمية وتحتاج رعاية عاجلة: عدم القدرة على الشرب أو الرضاعة، أو تقيّؤ كل ما يتناوله، أو التشنّجات، أو الخمول الشديد أو فقدان الوعي. وللرضيع دون 3 أشهر بحرارة 38 درجة أو أكثر، تنصح الأكاديمية الأمريكية بالاتصال بالطبيب."
+      },
+      "topicId": "dis-fever-child",
+      "cardId": "",
+      "src": [
+        "H-AAP-FEVER-ANTIPYRETIC-2011",
+        "H-AAP-FEBRILE-SEIZURES",
+        "H-NICE-NG143-RECOMMENDATIONS",
+        "H-EJEM-UAE-FEVER-PHOBIA-2006",
+        "H-WHO-IMCI-CHART-BOOKLET",
+        "H-AAP-FEVER-WHEN-TO-CALL"
+      ]
+    },
+    {
+      "id": "rm-diseases-10",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A child with a fever should not eat; keep food away until the temperature comes down.",
+        "ar": "الولد السخن ما لازم ياكل، خلّيه بلا أكل لحتى تنزل حرارته."
+      },
+      "fact": {
+        "en": "A child with a fever should not be kept from food or drink. Offer drinks often, and food if the child wants it. In the United Kingdom, NICE advises regular fluids for a child with fever, and breast milk for a breastfed baby.",
+        "ar": "لا يُمنع الطفل المحموم من الطعام أو الشراب. قدّمي له السوائل كثيراً، والطعام إن رغب فيه. وفي بريطانيا، ينصح المعهد الوطني للصحة والرعاية (NICE) بإعطاء الطفل المحموم سوائل بانتظام، وحليب الأم للطفل الذي يرضع."
+      },
+      "why": {
+        "en": "This is an old belief, passed on with good intentions, and a feverish child often has little appetite. An NHS hospital leaflet from Gloucestershire, in the United Kingdom, says not to worry about food if the child does not feel like eating, but to encourage more fluids.",
+        "ar": "هذا اعتقاد قديم يتناقله الناس بنيّة طيبة، والطفل المحموم كثيراً ما تقلّ شهيته. وتقول نشرة لمستشفيات غلوسترشير التابعة لهيئة الخدمات الصحية الوطنية في بريطانيا (NHS) إنه لا داعي للقلق على الطعام إذا لم يرغب الطفل في الأكل، والمهم تشجيعه على شرب سوائل أكثر."
+      },
+      "step": {
+        "en": "Keep breastfeeding and offer drinks often. Watch for signs of dehydration that NICE lists, such as a dry mouth, sunken eyes or no tears, and contact your doctor or health centre if you see them.",
+        "ar": "استمري في الإرضاع وقدّمي السوائل كثيراً. وانتبهي لعلامات الجفاف التي يذكرها NICE، مثل جفاف الفم، والعينين الغائرتين، والبكاء بلا دموع، وتواصلي مع الطبيب أو المركز الصحي إذا لاحظتِها."
+      },
+      "topicId": "dis-fever-child",
+      "cardId": "",
+      "src": [
+        "H-NICE-NG143-RECOMMENDATIONS",
+        "H-GLOS-NHS-FEVER-ADVICE"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "H-WHO-INFLUENZA-SEASONAL",
+      "title": "Influenza (seasonal)",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-CDC-COLD-OR-FLU",
+      "title": "Is it a cold or flu?",
+      "publisher": "Centers for Disease Control and Prevention (United States)",
+      "url": "https://www.cdc.gov/flu-resources/php/resources/cold-or-flu.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-HOW-FLU-SPREADS",
+      "title": "How Flu Spreads",
+      "publisher": "Centers for Disease Control and Prevention (United States)",
+      "url": "https://www.cdc.gov/flu/spread/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-IORV-JORDAN-SARI-INFLUENZA",
+      "title": "Influenza hospitalization epidemiology from a severe acute respiratory infection surveillance system in Jordan, January 2008-February 2014",
+      "publisher": "Influenza and Other Respiratory Viruses (journal; authors from the Jordanian Ministry of Health and the US CDC)",
+      "url": "https://doi.org/10.1111/irv.12354",
+      "year": "2016",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-CDC-HEALTHY-HABITS",
+      "title": "Healthy Habits to Prevent Flu",
+      "publisher": "Centers for Disease Control and Prevention (United States)",
+      "url": "https://www.cdc.gov/flu/prevention/actions-prevent-flu.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-EMRO-INFLUENZA-QA",
+      "title": "Questions and answers",
+      "publisher": "World Health Organization Regional Office for the Eastern Mediterranean",
+      "url": "https://www.emro.who.int/health-topics/influenza/questions-and-answers.html",
+      "year": "",
+      "jurisdiction": "OTHER",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-ACOG-INFLUENZA-COMMITTEE-STATEMENT",
+      "title": "Influenza in Pregnancy: Prevention and Treatment: ACOG Committee Statement No. 7",
+      "publisher": "American College of Obstetricians and Gynecologists, published in Obstetrics & Gynecology (journal)",
+      "url": "https://doi.org/10.1097/AOG.0000000000005479",
+      "year": "2024",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-FLU-VACCINE-PREGNANCY",
+      "title": "The Flu Vaccine and Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists",
+      "url": "https://www.acog.org/womens-health/faqs/the-flu-vaccine-and-pregnancy",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-WHO-MEASLES",
+      "title": "Measles",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/measles",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-CDC-MEASLES-SIGNS-COMPLICATIONS",
+      "title": "Measles Symptoms and Complications",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/measles/signs-symptoms/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-EURO-MEASLES-QA",
+      "title": "What you need to know about measles",
+      "publisher": "World Health Organization, Regional Office for Europe",
+      "url": "https://www.who.int/europe/news-room/questions-and-answers/item/what-you-need-to-know-about-measles",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-EMRO-JORDAN-MR-VACCINE",
+      "title": "Measles-rubella vaccine in Jordan is safe and effective at saving children’s lives",
+      "publisher": "World Health Organization Regional Office for the Eastern Mediterranean (WHO EMRO), Jordan country office, with UNICEF",
+      "url": "https://www.emro.who.int/jor/jordan-news/measles-rubella-vaccine-in-jordan-is-safe-and-effective-at-saving-childrens-lives-who-and-unicef.html",
+      "year": "2023",
+      "jurisdiction": "JO",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-AAP-VPD-LETS-NOT-INVITE",
+      "title": "Vaccine Preventable Diseases: Let's Not Invite Them Back",
+      "publisher": "American Academy of Pediatrics (AAP Voices)",
+      "url": "https://www.aap.org/en/news-room/aap-voices/vaccine-preventable-diseases/",
+      "year": "2025",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-CDC-MEASLES-SICK-EXPOSED",
+      "title": "Measles: What to Do If You Get Sick or Exposed",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/measles/if-sick-exposed/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-MEASLES-CLINICAL-OVERVIEW",
+      "title": "Clinical Overview of Measles",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-AAP-FACTCHECK-VITAMIN-A",
+      "title": "Fact Checked: Vitamin A Does Not Prevent Measles",
+      "publisher": "American Academy of Pediatrics",
+      "url": "https://www.aap.org/en/news-room/fact-checked/fact-checked-vitamin-a-does-not-prevent-measles/",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-WHO-EURO-HEPATITIS-B-FACTSHEET-2022",
+      "title": "Hepatitis B in the WHO European Region",
+      "publisher": "World Health Organization, Regional Office for Europe",
+      "url": "https://www.who.int/docs/librariesprovider2/default-document-library/hepatitis-b-in-the-who-european-region-factsheet-july-2022.pdf",
+      "year": "2022",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-CDC-HEPATITIS-B-BASICS",
+      "title": "Hepatitis B Basics",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/hepatitis-b/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-HEPATITIS-B",
+      "title": "Hepatitis B",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-CDC-HEPB-CHRONIC-MANAGEMENT-2008",
+      "title": "Recommendations for Identification and Public Health Management of Persons with Chronic Hepatitis B Virus Infection",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5708a1.htm",
+      "year": "2008",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-JVE-JORDAN-HEPB-CARE-PATHWAY",
+      "title": "Hepatitis B care pathway in Jordan: current situation, gaps and recommended actions",
+      "publisher": "Journal of Virus Eradication",
+      "url": "https://doi.org/10.1016/S2055-6640(20)30004-2",
+      "year": "2020",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-CDC-HEPB-PROTECT-BABY",
+      "title": "Protect Your Baby for Life - When a Pregnant Woman has Hepatitis B",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/hepatitis-b/media/HepBPerinatal-ProtectWhenPregnant.pdf",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-ACOG-HEPATITIS-PREGNANCY-FAQ",
+      "title": "Viral Hepatitis in Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/patient-resources/faqs/pregnancy/hepatitis-b-and-hepatitis-c-in-pregnancy",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAP-FEVER-ANTIPYRETIC-2011",
+      "title": "Fever and antipyretic use in children",
+      "publisher": "American Academy of Pediatrics (Section on Clinical Pharmacology and Therapeutics; Committee on Drugs), published in Pediatrics (journal)",
+      "url": "https://doi.org/10.1542/peds.2010-3852",
+      "year": "2011",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAP-FEBRILE-SEIZURES",
+      "title": "Febrile Seizures in Children",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Febrile-Seizures.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-NICE-NG143-RECOMMENDATIONS",
+      "title": "Fever in under 5s: assessment and initial management (NICE guideline NG143): Recommendations",
+      "publisher": "National Institute for Health and Care Excellence (NICE)",
+      "url": "https://www.nice.org.uk/guidance/ng143/chapter/recommendations",
+      "year": "2019",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-EJEM-UAE-FEVER-PHOBIA-2006",
+      "title": "'Fever phobia' in the emergency department: a survey of children's caregivers",
+      "publisher": "European Journal of Emergency Medicine (peer-reviewed journal; study at Shaikh Khalifa Medical Center, Abu Dhabi)",
+      "url": "https://doi.org/10.1097/01.mej.0000194401.15335.c7",
+      "year": "2006",
+      "jurisdiction": "OTHER",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-WHO-IMCI-CHART-BOOKLET",
+      "title": "Integrated Management of Childhood Illness: Chart Booklet",
+      "publisher": "World Health Organization",
+      "url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf",
+      "year": "2014",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-AAP-FEVER-WHEN-TO-CALL",
+      "title": "Fever: When to Call the Pediatrician",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-GLOS-NHS-FEVER-ADVICE",
+      "title": "Fever advice for children and young people",
+      "publisher": "Gloucestershire Hospitals NHS Foundation Trust (United Kingdom)",
+      "url": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/fever-advice-children-and-young-people/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole set: how the check was done",
+        "verdict": "confirmed",
+        "note": "Independent check on 2026-12-09 by a checker who did not write the draft. 9 web searches of the 10 allowed, each aimed at one authority: cdc.gov (measles complications; measles clinical overview and vitamin A; how flu spreads and healthy habits), aap.org (vitamin A fact check; measles parties), healthychildren.org and aap.org (fever, two searches), who.int (WHO Europe measles Q&A), gloshospitals.nhs.uk (fever leaflet). No page fetches; pages were seen as search results (title, address and extracts). PubMed records read for PMIDs 16679875 and 21357332. All 10 items kept; one source replaced. Arabic written for every field."
+      },
+      {
+        "point": "rm-diseases-01",
+        "verdict": "confirmed",
+        "note": "WHO seasonal influenza fact sheet (3 to 5 million severe cases, risk groups, recovery in about a week) and CDC 'Is it a cold or flu?' are recorded as confirmed in dis-influenza.json review.checks. Arabic writes 'three to five million' in words, following the library rule that digits before the Arabic word for million read as a dose."
+      },
+      {
+        "point": "rm-diseases-02",
+        "verdict": "confirmed",
+        "note": "cdc.gov search result, 2026-12-09: 'How Flu Spreads' (mainly droplets when people with flu cough, sneeze or talk) and 'Healthy Habits to Prevent Flu' (cover coughs and sneezes, wash hands often, stay home when sick) seen with address and title. Jordan SARI study (PMID 26505620) recorded as confirmed in dis-influenza.json: peak November to January in non-pandemic years. No national page on wet hair was found; the item stays 'partly' on the seasonal timing only."
+      },
+      {
+        "point": "rm-diseases-03",
+        "verdict": "adjusted",
+        "note": "Facts rest on WHO EMRO influenza Q&A, ACOG Committee Statement No. 7 (PMID 38016152) and the ACOG flu vaccine FAQ, all recorded as confirmed in dis-influenza.json. The 'why' line 'pregnancy is a time to wait and avoid doctors and medicines' was reworded to 'some women worry about medicines in pregnancy and prefer to wait', which is kinder and does not claim people avoid doctors."
+      },
+      {
+        "point": "rm-diseases-04",
+        "verdict": "adjusted",
+        "note": "cdc.gov search result, 2026-12-09: 'Measles Symptoms and Complications' seen; pneumonia, encephalitis and death listed. who.int search result, 2026-12-09: WHO Europe 'What you need to know about measles' answers 'No' to natural immunity being better and says a child with measles may develop severe, potentially life-threatening complications. The draft's 'temporary weakening of the immune system' was seen only in a WHO Europe brochure (not cited) and was replaced by the Q&A wording. WHO figures (72 000 deaths in 2025; more than 60 million deaths averted 2000 to 2025) and the free MR vaccine in Jordan are recorded as confirmed in dis-measles.json."
+      },
+      {
+        "point": "rm-diseases-05",
+        "verdict": "adjusted",
+        "note": "aap.org search result, 2026-12-09: AAP Voices 'Vaccine Preventable Diseases: Let's Not Invite Them Back' (2025) says letting children catch measles firsthand at measles parties is unwise because it could cost them their health or lives. The draft's CDC line 'especially dangerous for babies and young children, who may need hospital care and could die' was not seen; replaced by what the cdc.gov result showed: children under 5 among the groups at higher risk, with pneumonia, encephalitis and death as complications. CDC exposure advice (call the provider immediately) recorded as confirmed in dis-measles.json."
+      },
+      {
+        "point": "rm-diseases-06",
+        "verdict": "adjusted",
+        "note": "Verdict changed from 'partly' to 'rumour': the claim that the vaccine is not needed is false; the grain of truth (vitamin A in treatment, risk in children low in vitamin A) is explained in 'why'. cdc.gov search result, 2026-12-09: 'Clinical Overview of Measles' says vitamin A does not prevent measles, is not a substitute for vaccination, may be given under a provider's supervision as supportive care, and overuse can be toxic. aap.org result: 'Fact Checked: Vitamin A Does Not Prevent Measles', high doses potentially very harmful. WHO wording on poorly nourished children low in vitamin A recorded in dis-measles.json. No doses given."
+      },
+      {
+        "point": "rm-diseases-07",
+        "verdict": "confirmed",
+        "note": "WHO Europe 2022 hepatitis B fact sheet, CDC 'Hepatitis B Basics', WHO hepatitis B fact sheet (most commonly mother to child at birth), CDC 2008 recommendations (toothbrushes, razors, household testing and vaccination) and the 2020 Jordan care pathway review (stigma) are all recorded as confirmed in dis-hepatitis-b.json."
+      },
+      {
+        "point": "rm-diseases-08",
+        "verdict": "adjusted",
+        "note": "Fact reworded so it stands alone: breast milk does not carry hepatitis B (WHO Europe 2022 fact sheet, now added as a source, and CDC), and the CDC condition (vaccine and immune globulin within 12 hours of birth) is kept as the CDC words it. CDC 'Protect Your Baby for Life' and ACOG FAQ recorded as confirmed in dis-hepatitis-b.json."
+      },
+      {
+        "point": "rm-diseases-09",
+        "verdict": "adjusted",
+        "note": "The AAP 'Fever Without Fear' page did not appear in two searches on 2026-12-09, so it was replaced by the AAP clinical report 'Fever and antipyretic use in children' (PubMed 21357332, doi 10.1542/peds.2010-3852, read 2026-12-09): fever is a physiological mechanism that helps fight infection; no evidence that fever itself causes long-term neurologic complications; the goal is comfort rather than a normal temperature. 'Febrile seizures do not cause brain damage' changed to the AAP wording recorded in dis-fever-child.json (no long-term health problems). UAE survey confirmed in PubMed 16679875: 264 caregivers analysed, 24% concerned about central nervous system damage. AAP advice to call the doctor for a baby under 3 months with 38.0C or higher added from H-AAP-FEVER-WHEN-TO-CALL (confirmed in dis-fever-child.json). WHO IMCI danger signs kept as WHO words them."
+      },
+      {
+        "point": "rm-diseases-10",
+        "verdict": "adjusted",
+        "note": "gloshospitals.nhs.uk search result, 2026-12-09: leaflet 'Fever advice for children and young people' says do not worry about food if the child does not feel like eating but encourage more fluids, and continue breast milk. NICE NG143 fluids and dehydration signs recorded as confirmed in dis-fever-child.json; 'breast milk is the most suitable drink' changed to the NICE wording seen there. The English proverb 'Feed a cold, starve a fever' was replaced by the belief as said in Jordan, and 'old saying' became 'old belief'."
+      },
+      {
+        "point": "H-AAP-FEVER-WITHOUT-FEAR",
+        "verdict": "removed",
+        "note": "Address and title did not appear in any search result on 2026-12-09 (healthychildren.org and aap.org searched twice). Replaced by H-AAP-FEVER-ANTIPYRETIC-2011."
+      },
+      {
+        "point": "H-AAP-FEVER-ANTIPYRETIC-2011",
+        "verdict": "confirmed",
+        "note": "New source. PubMed record 21357332 read 2026-12-09: Pediatrics 2011;127(3):580-7, AAP Section on Clinical Pharmacology and Therapeutics and Committee on Drugs, doi 10.1542/peds.2010-3852. Id not used elsewhere in health/ or rumours/."
+      },
+      {
+        "point": "H-CDC-MEASLES-SIGNS-COMPLICATIONS, H-CDC-MEASLES-CLINICAL-OVERVIEW, H-AAP-FACTCHECK-VITAMIN-A, H-AAP-VPD-LETS-NOT-INVITE, H-WHO-EURO-MEASLES-QA, H-GLOS-NHS-FEVER-ADVICE",
+        "verdict": "confirmed",
+        "note": "New sources; each address and title seen in a search result on 2026-12-09 (cdc.gov, aap.org, who.int, gloshospitals.nhs.uk). Year 2025 added to the AAP Voices post as shown in the result. None of these ids is used elsewhere in health/ or rumours/."
+      },
+      {
+        "point": "H-EJEM-UAE-FEVER-PHOBIA-2006",
+        "verdict": "confirmed",
+        "note": "New source. PubMed record 16679875 read 2026-12-09: Betz and Grunfeld, Eur J Emerg Med 2006;13(3):129-33, Shaikh Khalifa Medical Center, Abu Dhabi; doi 10.1097/01.mej.0000194401.15335.c7."
+      },
+      {
+        "point": "Jordanian Ministry of Health",
+        "verdict": "unconfirmed",
+        "note": "No Ministry of Health page on flu, measles, hepatitis B or child fever was seen in this check (2026-12-09); no item cites the Ministry. Jordan evidence used: WHO and UNICEF MR vaccine statement, the Jordan SARI influenza study and the Jordan hepatitis B care pathway review."
+      }
+    ]
+  }
+}

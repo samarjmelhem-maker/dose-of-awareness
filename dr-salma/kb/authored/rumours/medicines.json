@@ -1,0 +1,699 @@
+{
+  "group": "medicines",
+  "items": [
+    {
+      "id": "rm-medicines-01",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Every medicine harms the baby in the womb, so a pregnant woman should stop taking all medicines.",
+        "ar": "كل دوا بيضرّ الجنين، فالحامل لازم توقّف كل الأدوية."
+      },
+      "fact": {
+        "en": "Stopping every medicine is not the safe choice in pregnancy. The CDC in the United States says that in some cases avoiding or stopping a medicine may be more harmful than taking it, and advises talking to health providers before starting or stopping any medicine.",
+        "ar": "إيقاف كل الأدوية في الحمل ليس هو الخيار الآمن. تقول مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) إن تجنّب الدواء أو إيقافه قد يكون في بعض الحالات أضرّ من أخذه، وتنصح بسؤال مقدّمي الرعاية الصحية قبل بدء أي دواء أو إيقافه."
+      },
+      "why": {
+        "en": "Wanting to protect the baby is a loving instinct, and care is wise: a few medicines do need to be avoided. But stopping a needed medicine can also harm a mother and her baby, so the answer is a check, not stopping everything.",
+        "ar": "الخوف على الجنين شعور نابع من المحبة، والحذر في محلّه، فبعض الأدوية يجب تجنّبها فعلًا. لكن إيقاف دواء تحتاجه الأم قد يضرّها ويضرّ جنينها أيضًا، لذلك الحل هو مراجعة الأدوية مع المختص، لا إيقافها كلها."
+      },
+      "step": {
+        "en": "Write down every medicine, vitamin and herb you take and show the list to your doctor, midwife or pharmacist.",
+        "ar": "اكتبي قائمة بكل دواء وفيتامين وعشبة تأخذينها، واعرضيها على طبيبك أو القابلة أو الصيدلاني."
+      },
+      "topicId": "med-principles",
+      "cardId": "",
+      "src": [
+        "H-CDC-MEDICINE-PREGNANCY",
+        "H-NHS-MEDICINES-PREGNANCY"
+      ]
+    },
+    {
+      "id": "rm-medicines-02",
+      "verdict": "rumour",
+      "statement": {
+        "en": "As soon as the pregnancy test is positive, stop your regular medicines straight away to protect the baby.",
+        "ar": "أول ما يطلع فحص الحمل إيجابي، وقّفي أدويتك الدائمة فورًا حتى تحمي الجنين."
+      },
+      "fact": {
+        "en": "A regular medicine should not be stopped on a positive test without a doctor. The NHS in the United Kingdom says not to stop epilepsy medicine without specialist advice, because a severe seizure in pregnancy could harm mother and baby.",
+        "ar": "لا يُوقَف الدواء الدائم عند ظهور فحص حمل إيجابي إلا بعد استشارة الطبيب. تقول هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) إن دواء الصرع لا يُوقَف دون استشارة الطبيب المختص، لأن نوبة صرع شديدة في الحمل قد تؤذي الأم والجنين."
+      },
+      "why": {
+        "en": "The news of a pregnancy brings a wish to keep the baby away from anything risky. For conditions such as epilepsy or high blood pressure, though, the illness itself can be the bigger danger, so the doctor reviews the medicine instead of it being stopped suddenly.",
+        "ar": "خبر الحمل يجعل الأم تريد أن تُبعد جنينها عن كل ما فيه خطر. لكن في أمراض مثل الصرع وارتفاع ضغط الدم قد يكون المرض نفسه هو الخطر الأكبر، لذلك يراجع الطبيب الدواء بدل أن يُوقَف فجأة."
+      },
+      "step": {
+        "en": "If you take a regular medicine, book a visit with your doctor as soon as you know you are pregnant, and do not stop it before you have spoken to them.",
+        "ar": "إذا كنتِ تأخذين دواءً بشكل دائم، احجزي موعدًا مع طبيبك أول ما تعرفين بالحمل، ولا توقفيه قبل أن تكلّميه."
+      },
+      "topicId": "med-avoid",
+      "cardId": "",
+      "src": [
+        "H-NHS-EPILEPSY-PREGNANCY",
+        "H-ACOG-HIGH-BLOOD-PRESSURE",
+        "H-NHS-MEDICINES-PREGNANCY"
+      ]
+    },
+    {
+      "id": "rm-medicines-03",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Herbs are natural, so herbal teas and mixtures from the herbalist are safe in pregnancy.",
+        "ar": "الأعشاب طبيعية، فشاي الأعشاب وخلطات العطّار آمنة على الحامل."
+      },
+      "fact": {
+        "en": "Natural does not always mean safe, as the World Health Organization (WHO) puts it. MotherToBaby in the United States says many herbal products have not been tested in pregnancy, and some contain ingredients that are not on the label.",
+        "ar": "الطبيعي ليس آمنًا دائمًا، كما تقول منظمة الصحة العالمية. وتقول خدمة MotherToBaby في الولايات المتحدة إن كثيرًا من المنتجات العشبية لم تُدرَس في الحمل، وبعضها فيه مكوّنات غير مكتوبة على العبوة."
+      },
+      "why": {
+        "en": "Herbal remedies are part of family tradition in Jordan. In a northern Jordan study (2019 to 2020), 75.6% of pregnant women who used them thought them safer than ordinary medicines. A University of Jordan review (2016) found that some plants used locally for women's health, such as shih (Artemisia), affected fertility in studies.",
+        "ar": "العلاج بالأعشاب جزء من تراث العائلات في الأردن. في دراسة في شمال الأردن (2019 إلى 2020)، رأت 75.6% من الحوامل اللواتي استعملن الأعشاب أنها أكثر أمانًا من الأدوية المعتادة. ووجدت مراجعة من الجامعة الأردنية (2016) أن بعض النباتات المستعملة محليًا لصحة المرأة، مثل الشيح، أثّرت على الخصوبة في الدراسات."
+      },
+      "step": {
+        "en": "Before drinking any herbal mixture or tea for a health reason, ask your pharmacist or doctor whether it suits pregnancy. Herbs used in moderation in ordinary cooking are a different matter.",
+        "ar": "قبل أن تشربي أي خلطة أو شاي أعشاب بقصد العلاج، اسألي الصيدلاني أو الطبيب إن كان يناسب الحمل. أما الأعشاب المستعملة باعتدال في الطبخ العادي فأمرها مختلف."
+      },
+      "topicId": "med-principles",
+      "cardId": "",
+      "src": [
+        "H-WHO-TRADITIONAL-MEDICINE-SUMMIT",
+        "H-MOTHERTOBABY-HERBAL-PRODUCTS",
+        "H-PRP-JORDAN-SELF-MEDICATION",
+        "H-PHARMBIOL-JORDAN-HERBS-GYN"
+      ]
+    },
+    {
+      "id": "rm-medicines-04",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Paracetamol in pregnancy causes autism, so it is better to bear the pain and fever.",
+        "ar": "الباراسيتامول بالحمل بيسبّب توحّد للولد، فالأحسن تتحمّلي الوجع والحرارة."
+      },
+      "fact": {
+        "en": "WHO said in September 2025 that there is currently no conclusive scientific evidence linking paracetamol in pregnancy to autism. The UK medicines regulator (MHRA) says paracetamol remains the recommended pain relief in pregnancy when used as directed.",
+        "ar": "قالت منظمة الصحة العالمية في أيلول 2025 إنه لا يوجد حاليًا دليل علمي قاطع يربط الباراسيتامول في الحمل بالتوحّد. وتقول هيئة تنظيم الأدوية في المملكة المتحدة (MHRA) إن الباراسيتامول ما زال مسكّن الألم الموصى به في الحمل عند استعماله حسب الإرشادات."
+      },
+      "why": {
+        "en": "Worry about this claim, widely shared in 2025, is understandable. In the United States the government said the FDA would note a possible link on the label, but the FDA said a cause is not established; ACOG says the evidence does not support one. A Swedish study of 2.4 million children found no such evidence.",
+        "ar": "انتشر هذا الكلام كثيرًا في 2025، والقلق منه مفهوم. في الولايات المتحدة أعلنت الحكومة أن إدارة الغذاء والدواء (FDA) ستذكر احتمال وجود علاقة على نشرة الدواء، لكن الإدارة قالت إن العلاقة السببية غير مثبتة، وتقول الكلية الأمريكية لأطباء النسائية والتوليد (ACOG) إن الأدلة لا تدعمها. ودراسة سويدية شملت 2.4 مليون طفل لم تجد دليلًا على ذلك."
+      },
+      "step": {
+        "en": "If you have pain or fever in pregnancy, ask your pharmacist or doctor which medicine suits you, and keep following your doctor's advice.",
+        "ar": "إذا كان عندك ألم أو حرارة في الحمل، اسألي الصيدلاني أو الطبيب عن الدواء المناسب لك، واستمرّي على نصائح طبيبك."
+      },
+      "topicId": "med-pain-fever",
+      "cardId": "",
+      "src": [
+        "H-WHO-AUTISM-STATEMENT",
+        "H-MHRA-PARACETAMOL-PREGNANCY",
+        "H-ACOG-ACETAMINOPHEN-ADVISORY",
+        "H-EXCLI-PARACETAMOL-PREGNANCY-REVIEW-2026"
+      ]
+    },
+    {
+      "id": "rm-medicines-05",
+      "verdict": "fact",
+      "statement": {
+        "en": "Ibuprofen and similar painkillers should be avoided in the second half of pregnancy unless a doctor advises them.",
+        "ar": "الإيبوبروفين والمسكّنات اللي من نوعه لازم نبعد عنها بالنص الثاني من الحمل، إلا إذا الطبيب نصح فيها."
+      },
+      "fact": {
+        "en": "True. The US Food and Drug Administration (FDA) advised in 2020 that pregnant women should not use these medicines, called NSAIDs, from 20 weeks of pregnancy unless a health professional advises it. They can affect the unborn baby's kidneys and the fluid around the baby.",
+        "ar": "صحيح. نصحت إدارة الغذاء والدواء الأمريكية (FDA) في 2020 بألّا تستعمل الحامل هذه الأدوية، وتُسمّى مضادات الالتهاب غير الستيرويدية (NSAIDs)، من الأسبوع 20 من الحمل إلا إذا نصحها بها مختص صحي. فهي قد تؤثّر على كليتي الجنين وعلى السائل المحيط به."
+      },
+      "why": {
+        "en": "Many people think a painkiller sold without a prescription is harmless at any stage. In the United Kingdom, bumps says ibuprofen taken before 20 weeks is unlikely to harm the baby, but after that it needs a doctor's prescription.",
+        "ar": "كثيرون يظنّون أن المسكّن الذي يُباع دون وصفة لا يضرّ في أي مرحلة. في المملكة المتحدة تقول خدمة bumps إن الإيبوبروفين قبل الأسبوع 20 غالبًا لا يضرّ الجنين، أما بعده فيحتاج إلى وصفة من الطبيب."
+      },
+      "step": {
+        "en": "If you are pregnant, ask the pharmacist before buying any cold and flu product, because some contain medicines that are best avoided in pregnancy.",
+        "ar": "إذا كنتِ حاملًا، اسألي الصيدلاني قبل شراء أي دواء للرشح والإنفلونزا، لأن بعضها فيه أدوية يُفضَّل تجنّبها في الحمل."
+      },
+      "topicId": "med-pain-fever",
+      "cardId": "",
+      "src": [
+        "H-FDA-NSAIDS-PREGNANCY",
+        "H-UKTIS-IBUPROFEN",
+        "H-UKTIS-COLDS-FLU"
+      ]
+    },
+    {
+      "id": "rm-medicines-06",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A breastfeeding mother who needs any medicine must stop breastfeeding while she takes it.",
+        "ar": "المرضعة إذا احتاجت أي دوا، لازم توقّف الرضاعة طول ما هي بتاخذه."
+      },
+      "fact": {
+        "en": "Most medicines can be taken while breastfeeding without affecting the baby, says WHO. The American Academy of Pediatrics (AAP) says many mothers are wrongly told to stop breastfeeding, when only a small number of medicines are unsuitable.",
+        "ar": "تقول منظمة الصحة العالمية إن معظم الأدوية يمكن أخذها أثناء الرضاعة دون أن تؤثّر على الطفل. وتقول الأكاديمية الأمريكية لطب الأطفال (AAP) إن كثيرًا من الأمهات يُنصَحن خطأً بإيقاف الرضاعة، مع أن عددًا قليلًا فقط من الأدوية لا يناسب المرضع."
+      },
+      "why": {
+        "en": "The worry comes from care for the baby, and from leaflets that sound alarming. Many medicines do pass into milk, but the CDC in the United States says most have little or no effect on the baby. Stopping breastfeeding without need takes away its benefits from both mother and baby.",
+        "ar": "هذا الخوف نابع من الحرص على الطفل، ومن نشرات دوائية تبدو مخيفة. صحيح أن أدوية كثيرة تنتقل إلى الحليب، لكن مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) تقول إن معظمها له أثر قليل أو لا أثر له على الطفل. وإيقاف الرضاعة دون حاجة يحرم الأم والطفل من فوائدها."
+      },
+      "step": {
+        "en": "When you get any medicine, tell the doctor or pharmacist that you are breastfeeding and your baby's age, and ask whether you can carry on.",
+        "ar": "عندما يُوصف لك أي دواء أو تشترينه، أخبري الطبيب أو الصيدلاني أنك ترضعين وكم عمر طفلك، واسأليه إن كان يمكنك أن تكملي الرضاعة."
+      },
+      "topicId": "med-breastfeeding",
+      "cardId": "",
+      "src": [
+        "H-WHO-BREASTFEEDING-QA",
+        "H-AAP-DRUGS-BREAST-MILK",
+        "H-CDC-BREASTFEEDING-PRESCRIPTIONS"
+      ]
+    },
+    {
+      "id": "rm-medicines-07",
+      "verdict": "rumour",
+      "statement": {
+        "en": "After taking any medicine, a mother must pump her milk and throw it away before feeding her baby.",
+        "ar": "بعد أي دوا، لازم الأم تشفط حليبها وتكبّه قبل ما ترضّع الولد."
+      },
+      "fact": {
+        "en": "For most medicines there is no need to throw breast milk away. The AAP says only a small proportion of medicines are unsuitable during breastfeeding, and names radioactive medicines, used for some scans and treatments, as needing a temporary pause.",
+        "ar": "مع معظم الأدوية لا داعي لرمي حليب الأم. تقول الأكاديمية الأمريكية لطب الأطفال (AAP) إن نسبة قليلة فقط من الأدوية لا تناسب الرضاعة، وتذكر الأدوية المشعّة، المستعملة في بعض الفحوصات والعلاجات، على أنها تحتاج إلى إيقاف مؤقت للرضاعة."
+      },
+      "why": {
+        "en": "Pumping and throwing milk away sounds like the safest choice, so it is often advised out of caution. Guidelines from the UK Association of Anaesthetists (2026) say it is not needed after an anaesthetic, and that such advice can contribute to stopping breastfeeding early.",
+        "ar": "شفط الحليب ورميه يبدو الخيار الأكثر أمانًا، لذلك يُنصَح به أحيانًا من باب الاحتياط. لكن إرشادات جمعية أطباء التخدير في المملكة المتحدة (2026) تقول إنه غير ضروري بعد التخدير، وإن هذه النصيحة قد تساهم في توقّف الرضاعة مبكرًا."
+      },
+      "step": {
+        "en": "Before throwing any milk away, ask the doctor or pharmacist whether your medicine really needs a pause in breastfeeding.",
+        "ar": "قبل أن ترمي أي حليب، اسألي الطبيب أو الصيدلاني إن كان دواؤك يحتاج فعلًا إلى إيقاف الرضاعة."
+      },
+      "topicId": "med-breastfeeding",
+      "cardId": "",
+      "src": [
+        "H-AAP-DRUGS-BREAST-MILK",
+        "H-ANAESTHETISTS-BREASTFEEDING-2026",
+        "H-WHO-BREASTFEEDING-QA"
+      ]
+    },
+    {
+      "id": "rm-medicines-08",
+      "verdict": "fact",
+      "statement": {
+        "en": "Most antibiotics can be taken while breastfeeding.",
+        "ar": "المرضعة بتقدر تاخذ أغلب المضادات الحيوية وهي بترضّع."
+      },
+      "fact": {
+        "en": "True. The NHS in the United Kingdom lists most antibiotics among the medicines that can be taken while breastfeeding without harming the baby. The doctor or pharmacist chooses one that suits both mother and baby.",
+        "ar": "صحيح. تذكر هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) معظم المضادات الحيوية ضمن الأدوية التي يمكن أخذها أثناء الرضاعة دون أن تضرّ الطفل. والطبيب أو الصيدلاني يختار المضاد المناسب للأم والطفل معًا."
+      },
+      "why": {
+        "en": "Some mothers fear an antibiotic will hurt the baby, so they stop breastfeeding or leave an infection untreated. In a national study in Jordan (2015), antibiotics were the most used medicines among breastfeeding women after painkillers, so the question is common.",
+        "ar": "بعض الأمهات يخفن أن يؤذي المضاد الحيوي الطفل، فيوقفن الرضاعة أو يتركن الالتهاب دون علاج. وفي دراسة وطنية في الأردن (2015)، كانت المضادات الحيوية أكثر الأدوية استعمالًا بين المرضعات بعد المسكّنات، فالسؤال يتكرّر كثيرًا."
+      },
+      "step": {
+        "en": "If you are prescribed an antibiotic, remind the doctor that you breastfeed, then take it exactly as prescribed.",
+        "ar": "إذا وُصف لك مضاد حيوي، ذكّري الطبيب أنك ترضعين، ثم خذيه تمامًا كما وُصف لك."
+      },
+      "topicId": "med-breastfeeding",
+      "cardId": "",
+      "src": [
+        "H-NHS-BEST-START-MEDICATION",
+        "H-BFM-JORDAN-MEDICATION-USE"
+      ]
+    },
+    {
+      "id": "rm-medicines-09",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Keep the leftover antibiotic; when a brother or sister gets the same illness, give it to them.",
+        "ar": "خلّي باقي المضاد الحيوي، ولمّا يمرض أخوه أو أخته بنفس المرض أعطيهم منه."
+      },
+      "fact": {
+        "en": "Antibiotics should not be saved for later or shared. The CDC in the United States says not to save them for a future illness or take antibiotics prescribed for someone else, because the wrong medicine can delay the right treatment and cause side effects.",
+        "ar": "المضاد الحيوي لا يُحفَظ لمرة قادمة ولا يُعطى لغير صاحبه. تقول مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) إنه لا يُحتفَظ به لمرض قادم، ولا يُؤخذ مضاد موصوف لشخص آخر، لأن الدواء الخطأ قد يؤخّر العلاج الصحيح ويسبّب آثارًا جانبية."
+      },
+      "why": {
+        "en": "Saving medicine feels thrifty, and the illness may look the same. In a Jordan University Hospital study published in 2018, 27.1% of parents reported giving a previously prescribed antibiotic for a similar illness. WHO says antibiotics do not work on viruses, and Jordan's Ministry of Health calls for their careful use to stop resistance.",
+        "ar": "حفظ الدواء يبدو توفيرًا، والمرض قد يبدو هو نفسه. في دراسة في مستشفى الجامعة الأردنية نُشرت في 2018، قال 27.1% من الأهل إنهم أعطوا مضادًا حيويًا وُصف سابقًا لمرض مشابه. وتقول منظمة الصحة العالمية إن المضادات الحيوية لا تعمل على الفيروسات، وتدعو وزارة الصحة الأردنية إلى استعمالها بحكمة لوقف مقاومة الميكروبات."
+      },
+      "step": {
+        "en": "Ask your pharmacist how to get rid of leftover antibiotics safely, and have each sick child seen before any antibiotic is given.",
+        "ar": "اسألي الصيدلاني كيف تتخلّصين من بقايا المضاد الحيوي بأمان، وخلّي الطبيب يفحص كل طفل مريض قبل أن يأخذ أي مضاد حيوي."
+      },
+      "topicId": "child-medicines-safety",
+      "cardId": "",
+      "src": [
+        "H-CDC-ANTIBIOTIC-DOS-DONTS",
+        "H-SPJ-JORDAN-PARENTS-ANTIBIOTICS",
+        "H-WHO-AMR-SURVEY-2015",
+        "H-MOH-JO-AMR-AWARENESS"
+      ]
+    },
+    {
+      "id": "rm-medicines-10",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Vitamins are harmless, so the more you take, the stronger you and your children will be.",
+        "ar": "الفيتامينات ما بتضرّ، وكل ما أخذتي أكثر كل ما صرتي إنتِ وولادك أقوى."
+      },
+      "fact": {
+        "en": "More vitamins are not always better, and too much of some can cause harm. The NHS in the United Kingdom advises pregnant women not to take cod liver oil or supplements containing vitamin A (retinol), because too much vitamin A can harm the baby's development.",
+        "ar": "زيادة الفيتامينات ليست دائمًا أفضل، والكثير من بعضها قد يضرّ. تنصح هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) الحامل بألّا تأخذ زيت كبد الحوت أو مكمّلات فيها فيتامين A (الريتينول)، لأن زيادة فيتامين A قد تضرّ نموّ الجنين."
+      },
+      "why": {
+        "en": "Vitamins are linked in our minds with good health, and giving more feels generous. For children too, a leaflet from an NHS hospital trust in the United Kingdom advises not giving more than one multivitamin product on the same day unless a health professional advises it.",
+        "ar": "نربط الفيتامينات في أذهاننا بالصحة الجيدة، وإعطاء المزيد يبدو كرمًا ومحبة. وللأطفال أيضًا، تنصح نشرة من مستشفى تابع لهيئة الخدمات الصحية الوطنية في المملكة المتحدة بألّا يُعطى الطفل أكثر من منتج فيتامينات متعددة واحد في اليوم نفسه، إلا بنصيحة مختص صحي."
+      },
+      "step": {
+        "en": "Show the pharmacist every vitamin, drop and oil you give your child or take yourself, and ask whether any of them double up.",
+        "ar": "اعرضي على الصيدلاني كل فيتامين ونقط وزيت تعطينه لطفلك أو تأخذينه أنتِ، واسأليه إن كان فيها تكرار."
+      },
+      "topicId": "med-avoid",
+      "cardId": "",
+      "src": [
+        "H-NHS-PREGNANCY-VITAMINS",
+        "H-NHS-KINGSTON-MULTIVITAMINS-CHILDREN"
+      ]
+    },
+    {
+      "id": "rm-medicines-11",
+      "verdict": "rumour",
+      "statement": {
+        "en": "An injection is stronger and works faster than tablets, so ask the doctor for an injection.",
+        "ar": "الإبرة أقوى وأسرع من الحبوب، فاطلبي من الدكتور يعطيكِ إبرة."
+      },
+      "fact": {
+        "en": "An injection is not stronger in itself. The World Health Organization (WHO) says that in many cases injections are unnecessary or could be replaced by medicine taken by mouth.",
+        "ar": "الإبرة ليست أقوى بحدّ ذاتها. تقول منظمة الصحة العالمية إن الحقن في حالات كثيرة غير ضرورية، أو يمكن أن يحلّ محلّها دواء يؤخذ بالفم."
+      },
+      "why": {
+        "en": "Many people feel an injection shows the illness is being taken seriously. WHO notes that people in many countries expect injections, believing they are the most effective treatment. The doctor chooses the way a medicine is given to suit each case.",
+        "ar": "يشعر كثيرون أن الإبرة دليل على أن المرض يُعالَج بجدية. وتذكر منظمة الصحة العالمية أن الناس في بلدان كثيرة يتوقّعون الحقن لأنهم يظنّون أنها أنجع علاج. أما الطبيب فيختار طريقة إعطاء الدواء بما يناسب كل حالة."
+      },
+      "step": {
+        "en": "If you are offered an injection, ask the doctor whether a medicine by mouth would work just as well for you or your child.",
+        "ar": "إذا عُرضت عليك إبرة، اسألي الطبيب إن كان دواء بالفم ينفع بالقدر نفسه لك أو لطفلك."
+      },
+      "topicId": "",
+      "cardId": "",
+      "src": [
+        "H-WHO-SMART-SYRINGES-2015"
+      ]
+    },
+    {
+      "id": "rm-medicines-12",
+      "verdict": "partly",
+      "statement": {
+        "en": "Fenugreek (hilbeh) and herbal milk drinks will surely increase a mother's milk supply.",
+        "ar": "الحلبة ومشروبات الأعشاب أكيد بتدرّ حليب الأم وبتزيده."
+      },
+      "fact": {
+        "en": "Partly. LactMed, a US government database on medicines and breastfeeding, says the evidence that fenugreek increases milk is mixed: some small studies found a short early effect, others found none. Fenugreek can also interact with some medicines, such as a blood thinner.",
+        "ar": "صحيح جزئيًا. تقول قاعدة بيانات LactMed الحكومية الأمريكية عن الأدوية والرضاعة إن الأدلة على أن الحلبة تزيد الحليب متضاربة: بعض الدراسات الصغيرة وجدت أثرًا قصيرًا في الأيام الأولى، وغيرها لم يجد أثرًا. وقد تتداخل الحلبة مع بعض الأدوية، مثل دواء لتمييع الدم."
+      },
+      "why": {
+        "en": "Herbal drinks for milk are a cherished tradition: in a 2017 survey in Hail, Saudi Arabia, 73% of women who used herbs in pregnancy did so to improve breastfeeding. LactMed notes that such products should not replace a check of the things that affect milk supply.",
+        "ar": "مشروبات الأعشاب لإدرار الحليب عادة عزيزة في عائلاتنا. في مسح أُجري في حائل في السعودية عام 2017، قالت 73% من النساء اللواتي استعملن الأعشاب في الحمل إنهن استعملنها لتحسين الرضاعة. وتنبّه LactMed إلى أن هذه المنتجات لا تغني عن فحص الأسباب التي تؤثّر على كمية الحليب."
+      },
+      "step": {
+        "en": "If you worry about your milk, ask a midwife or nurse at your maternal and child health centre to watch a feed before buying any supplement.",
+        "ar": "إذا كنتِ قلقة على حليبك، اطلبي من القابلة أو الممرضة في مركز الأمومة والطفولة أن تراقب رضعة قبل أن تشتري أي مكمّل."
+      },
+      "topicId": "med-breastfeeding",
+      "cardId": "",
+      "src": [
+        "H-NLM-LACTMED-FENUGREEK",
+        "H-SQUMJ-HAIL-HERBAL-PREGNANCY",
+        "H-MOH-JO-WOMEN-CHILD-DIRECTORATE"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "H-CDC-MEDICINE-PREGNANCY",
+      "title": "Medicine and Pregnancy: An Overview",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/medicine-and-pregnancy/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-MEDICINES-PREGNANCY",
+      "title": "Medicines in pregnancy",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/medicines/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-EPILEPSY-PREGNANCY",
+      "title": "Epilepsy and pregnancy",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/pregnancy/related-conditions/existing-health-conditions/epilepsy/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-ACOG-HIGH-BLOOD-PRESSURE",
+      "title": "Preeclampsia and High Blood Pressure During Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/womens-health/faqs/Preeclampsia-and-High-Blood-Pressure-During-Pregnancy",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-WHO-TRADITIONAL-MEDICINE-SUMMIT",
+      "title": "WHO convenes first high-level global summit on traditional medicine to explore evidence base, opportunities to accelerate health for all",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news/item/10-08-2023-who-convenes-first-high-level-global-summit-on-traditional-medicine-to-explore-evidence-base--opportunities-to-accelerate-health-for-all",
+      "year": "2023",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-MOTHERTOBABY-HERBAL-PRODUCTS",
+      "title": "Herbal Products",
+      "publisher": "MotherToBaby (Organization of Teratology Information Specialists)",
+      "url": "https://mothertobaby.org/fact-sheets/herbal-products-pregnancy/",
+      "year": "2025",
+      "jurisdiction": "US",
+      "kind": "service"
+    },
+    {
+      "id": "H-PRP-JORDAN-SELF-MEDICATION",
+      "title": "Self-medication among pregnant women attending outpatients' clinics in northern Jordan-a cross-sectional study",
+      "publisher": "Pharmacology Research & Perspectives (Alsous MM et al.), doi:10.1002/prp2.735",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7914772/",
+      "year": "2021",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-PHARMBIOL-JORDAN-HERBS-GYN",
+      "title": "The use of medicinal herbs in gynecological and pregnancy-related disorders by Jordanian women: a review of folkloric practice vs. evidence-based pharmacology",
+      "publisher": "Pharmaceutical Biology (Akour A, Kasabri V, Afifi FU, Bulatova N, University of Jordan; PubMed record, doi 10.3109/13880209.2015.1113994)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26911517/",
+      "year": "2016",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-WHO-AUTISM-STATEMENT",
+      "title": "WHO statement on autism-related issues",
+      "publisher": "World Health Organization (WHO)",
+      "url": "https://www.who.int/news/item/24-09-2025-who-statement-on-autism-related-issues",
+      "year": "2025",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-MHRA-PARACETAMOL-PREGNANCY",
+      "title": "Paracetamol and pregnancy - reminder that taking paracetamol during pregnancy remains safe - GOV.UK",
+      "publisher": "Medicines and Healthcare products Regulatory Agency (MHRA), United Kingdom",
+      "url": "https://www.gov.uk/drug-safety-update/paracetamol-and-pregnancy-reminder-that-taking-paracetamol-during-pregnancy-remains-safe",
+      "year": "2025",
+      "jurisdiction": "UK",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-ACOG-ACETAMINOPHEN-ADVISORY",
+      "title": "Acetaminophen Use in Pregnancy and Neurodevelopmental Outcomes",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/clinical/clinical-guidance/practice-advisory/articles/2025/09/acetaminophen-use-in-pregnancy-and-neurodevelopmental-outcomes",
+      "year": "2025",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-EXCLI-PARACETAMOL-PREGNANCY-REVIEW-2026",
+      "title": "Paracetamol in pregnancy: Navigating clinical uncertainty and avoiding the communication pitfalls of the \"measles, mumps, and rubella\" - autism controversy: A narrative review",
+      "publisher": "EXCLI Journal (Ben Saad H et al.), doi:10.17179/excli2026-9237",
+      "url": "https://doi.org/10.17179/excli2026-9237",
+      "year": "2026",
+      "jurisdiction": "OTHER",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-FDA-NSAIDS-PREGNANCY",
+      "title": "FDA recommends avoiding use of NSAIDs in pregnancy at 20 weeks or later because they can result in low amniotic fluid",
+      "publisher": "United States Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic",
+      "year": "2020",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-UKTIS-IBUPROFEN",
+      "title": "Ibuprofen",
+      "publisher": "UK Teratology Information Service (bumps: best use of medicines in pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/ibuprofen/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-UKTIS-COLDS-FLU",
+      "title": "Treatment of colds and flu during pregnancy",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/colds-and-flu/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-WHO-BREASTFEEDING-QA",
+      "title": "Breastfeeding",
+      "publisher": "World Health Organization (WHO), Questions and answers",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/breastfeeding",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-AAP-DRUGS-BREAST-MILK",
+      "title": "The transfer of drugs and therapeutics into human breast milk: an update on selected topics",
+      "publisher": "American Academy of Pediatrics, Committee on Drugs; published in Pediatrics (PubMed record)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23979084/",
+      "year": "2013",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-CDC-BREASTFEEDING-PRESCRIPTIONS",
+      "title": "Prescription Medication Use",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/vaccine-medication-drugs/prescriptions.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-ANAESTHETISTS-BREASTFEEDING-2026",
+      "title": "Guidelines for anaesthesia and sedation for patients who are breastfeeding: Guidelines from the Association of Anaesthetists",
+      "publisher": "Association of Anaesthetists, United Kingdom; published in Anaesthesia (Mitchell J et al.; PubMed record, doi 10.1111/anae.70128)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41532178/",
+      "year": "2026",
+      "jurisdiction": "UK",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-NHS-BEST-START-MEDICATION",
+      "title": "Medication when breastfeeding - Best Start in Life - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/can-i-breastfeed-if-im/taking-medication/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-BFM-JORDAN-MEDICATION-USE",
+      "title": "Medication Use in Breastfeeding Women: A National Study",
+      "publisher": "Breastfeeding Medicine (Al-Sawalha NA and colleagues, Jordan University of Science and Technology; PubMed record)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27548275/",
+      "year": "2016",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-CDC-ANTIBIOTIC-DOS-DONTS",
+      "title": "Healthy Habits: Antibiotic Do's and Don'ts",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-SPJ-JORDAN-PARENTS-ANTIBIOTICS",
+      "title": "An exploration of parents' knowledge, attitudes and practices towards the use of antibiotics in childhood upper respiratory tract infections in a tertiary Jordanian Hospital",
+      "publisher": "Saudi Pharmaceutical Journal (Abu Hammour K et al.), doi:10.1016/j.jsps.2018.04.006",
+      "url": "https://doi.org/10.1016/j.jsps.2018.04.006",
+      "year": "2018",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-WHO-AMR-SURVEY-2015",
+      "title": "WHO multi-country survey reveals widespread public misunderstanding about antibiotic resistance",
+      "publisher": "World Health Organization (WHO)",
+      "url": "https://www.who.int/news/item/16-11-2015-who-multi-country-survey-reveals-widespread-public-misunderstanding-about-antibiotic-resistance",
+      "year": "2015",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-MOH-JO-AMR-AWARENESS",
+      "title": "انشروا الوعي، أوقفوا مقاومة مضادات الميكروبات - وزارة الصحة الاردنية",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://www.moh.gov.jo/AR/NewsDetails/%D8%A7%D9%86%D8%B4%D8%B1%D9%88%D8%A7_%D8%A7%D9%84%D9%88%D8%B9%D9%8A%D8%8C_%D8%A3%D9%88%D9%82%D9%81%D9%88%D8%A7_%D9%85%D9%82%D8%A7%D9%88%D9%85%D8%A9_%D9%85%D8%B6%D8%A7%D8%AF%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D9%8A%D9%83%D8%B1%D9%88%D8%A8%D8%A7%D8%AA",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    },
+    {
+      "id": "H-NHS-PREGNANCY-VITAMINS",
+      "title": "Pregnancy vitamins and supplements",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-KINGSTON-MULTIVITAMINS-CHILDREN",
+      "title": "Multivitamins for children :: Multivitamins for children :: Kingston and Richmond NHS Foundation Trust",
+      "publisher": "Kingston and Richmond NHS Foundation Trust, United Kingdom",
+      "url": "https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-leaflets/multivitamins-children",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-SMART-SYRINGES-2015",
+      "title": "WHO calls for worldwide use of \"smart\" syringes",
+      "publisher": "World Health Organization (WHO)",
+      "url": "https://www.who.int/news/item/23-02-2015-who-calls-for-worldwide-use-of-smart-syringes",
+      "year": "2015",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NLM-LACTMED-FENUGREEK",
+      "title": "Fenugreek - Drugs and Lactation Database (LactMed®) - NCBI Bookshelf",
+      "publisher": "National Institute of Child Health and Human Development; NCBI Bookshelf, National Library of Medicine, United States",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK501779/",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-SQUMJ-HAIL-HERBAL-PREGNANCY",
+      "title": "Prevalence and Factors Influencing Use of Herbal Medicines During Pregnancy in Hail, Saudi Arabia: A cross-sectional study",
+      "publisher": "Sultan Qaboos University Medical Journal (Aljofan M, Alkhamaiseh S; PubMed record, doi 10.18295/squmj.2020.20.01.010)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32190372/",
+      "year": "2020",
+      "jurisdiction": "OTHER",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-MOH-JO-WOMEN-CHILD-DIRECTORATE",
+      "title": "وزارة الصحة الاردنية -مهام المديريات",
+      "publisher": "Ministry of Health, Jordan, Women and Child Health Directorate",
+      "url": "https://www.moh.gov.jo/ar/mch/SubSitePages/131/6",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "service"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Search record",
+        "verdict": "confirmed",
+        "note": "Independent check of the researcher's draft, 2026-12-09. 8 of the 10 allowed web searches used, plus free PubMed records; no page was fetched. Every listed source has its address and title seen in a search result or PubMed record in this check, or is reused exactly from a medicines or child topic file whose review.checks records it as seen (H-CDC-MEDICINE-PREGNANCY, H-NHS-MEDICINES-PREGNANCY, H-NHS-EPILEPSY-PREGNANCY, H-ACOG-HIGH-BLOOD-PRESSURE, H-WHO-TRADITIONAL-MEDICINE-SUMMIT, H-MOTHERTOBABY-HERBAL-PRODUCTS, H-PRP-JORDAN-SELF-MEDICATION in med-principles.json; H-WHO-AUTISM-STATEMENT, H-MHRA-PARACETAMOL-PREGNANCY, H-ACOG-ACETAMINOPHEN-ADVISORY, H-EXCLI-PARACETAMOL-PREGNANCY-REVIEW-2026, H-FDA-NSAIDS-PREGNANCY, H-UKTIS-IBUPROFEN, H-UKTIS-COLDS-FLU in med-pain-fever.json; H-WHO-BREASTFEEDING-QA, H-CDC-BREASTFEEDING-PRESCRIPTIONS, H-NHS-BEST-START-MEDICATION, H-MOH-JO-WOMEN-CHILD-DIRECTORATE in med-breastfeeding.json; H-NHS-PREGNANCY-VITAMINS in med-avoid.json and preg-nutrition-supplements.json). Arabic written for every field."
+      },
+      {
+        "point": "rm-medicines-01",
+        "verdict": "adjusted",
+        "note": "The first sentence 'Many medicines can be used in pregnancy' was not in the CDC extract (which says fewer than 10% of medicines approved since 1980 have enough safety information). The fact now gives only the CDC sentences recorded in med-principles.json: in some cases avoiding or stopping a medicine may be more harmful than taking it; talk to health providers before starting or stopping any medicine. 'An illness left untreated' in the why became 'stopping a needed medicine', the NHS wording."
+      },
+      {
+        "point": "rm-medicines-02",
+        "verdict": "adjusted",
+        "note": "Step 'keep taking it until then' reworded to the NHS wording (do not stop a prescribed medicine until you have spoken to a doctor), so it is not personal advice to continue a medicine."
+      },
+      {
+        "point": "rm-medicines-03",
+        "verdict": "adjusted",
+        "note": "The WHO 2023 release says centuries of use are not a guarantee of efficacy, not of safety; the fact now quotes only 'natural does not always mean safe'. 'Most women' replaced by the figure the study gives (75.6% of the 422 herbal users, Alsous 2021, PMID 33641261, via med-principles.json). Akour 2016 review confirmed on its PubMed record (PMID 26911517, doi 10.3109/13880209.2015.1113994): Artemisia monosperma and A. herba-alba, used for gynaecological issues in Jordan, found to exert an antifertility effect. 'In moderation' added to the cooking herbs sentence to match MotherToBaby."
+      },
+      {
+        "point": "rm-medicines-04",
+        "verdict": "adjusted",
+        "note": "Rule 5: authorities differ, so the why now names the United States position recorded in med-pain-fever.json (government announcement of 22 September 2025 that the FDA would note a possible association on the label, the FDA stating a causal relationship is not established, per Ben Saad et al. 2026, PMID 42093913; ACOG September 2025 advisory: evidence does not support a causal link). The sentence 'untreated high fever can itself carry risks' was dropped (its MHRA wording is unconfirmed in med-pain-fever.json). H-UKTIS-PARACETAMOL removed from this item as no sentence now draws on it. Step no longer mentions 'how much to take'."
+      },
+      {
+        "point": "rm-medicines-05",
+        "verdict": "adjusted",
+        "note": "Fact checked against the FDA extract in med-pain-fever.json (October 2020: not at 20 weeks or later unless a health professional advises; fetal kidney problems and low amniotic fluid). Step changed: the bumps colds and flu leaflet says to ask a pharmacist because some cold remedies contain medicines to avoid; it now addresses a pregnant reader and does not name a medicine to check for."
+      },
+      {
+        "point": "rm-medicines-07",
+        "verdict": "adjusted",
+        "note": "The AAP 2013 abstract (PubMed 23979084, re-read 2026-12-09) supports 'only a small proportion of medications are contraindicated' and the radioactive exception, but not 'pump and dump'. Added H-ANAESTHETISTS-BREASTFEEDING-2026 (new id, grep-checked in both folders): Association of Anaesthetists guideline, PubMed 41532178, doi 10.1111/anae.70128, seen 2026-12-09: discarding breastmilk after anaesthesia ('pumping and dumping') is not necessary, and such advice can contribute to early cessation of breastfeeding. Found after a search aimed at cdc.gov, nhs.uk, ncbi.nlm.nih.gov and acog.org. The draft's 'wastes precious milk and can upset feeding' was unsourced and removed."
+      },
+      {
+        "point": "rm-medicines-08",
+        "verdict": "adjusted",
+        "note": "'Many mothers stop breastfeeding' was unsourced; now 'some mothers fear'. Al-Sawalha 2016 (PubMed 27548275, seen 2026-12-09): 903 women, February to November 2015, analgesics followed by antibiotics most used. Step 'take the full course' became 'exactly as prescribed' (the CDC wording recorded in child-medicines-safety.json). H-NHS-BREASTFEEDING-MEDICINES removed from the item and the list: no sentence about antibiotics came from it."
+      },
+      {
+        "point": "rm-medicines-09",
+        "verdict": "confirmed",
+        "note": "CDC 'Healthy Habits: Antibiotic Do's and Don'ts' seen in a cdc.gov search result, 2026-12-09: do not save antibiotics for later, the wrong medicine may delay correct treatment and cause severe side effects; do not take antibiotics prescribed for someone else. Abu Hammour 2018 (PubMed 30202217): 27.1% used a previously prescribed antibiotic for a similar illness; now worded 'reported giving'. WHO 16 November 2015 survey release seen in a who.int result: antibiotics have no impact on viruses. Jordan MoH news item 'انشروا الوعي، أوقفوا مقاومة مضادات الميكروبات' seen at the listed moh.gov.jo address: an awareness day on rational use of antimicrobials; wording now 'calls for their careful use'."
+      },
+      {
+        "point": "rm-medicines-10",
+        "verdict": "adjusted",
+        "note": "The children's sentence now rests only on the Kingston and Richmond NHS Foundation Trust leaflet 'Multivitamins for children', title and address seen in a search result aimed at kingstonandrichmond.nhs.uk and 111.wales.nhs.uk, 2026-12-09, with the sentence: do not give more than one multivitamin product on the same day unless a healthcare professional advises it. The cod liver oil with vitamin drops sentence was removed with its source (see H-NHS111WALES-VITAMINS-CHILDREN). Fact opens with a plain statement before the NHS pregnancy advice (confirmed in med-avoid.json)."
+      },
+      {
+        "point": "rm-medicines-11",
+        "verdict": "adjusted",
+        "note": "WHO release 'WHO calls for worldwide use of \"smart\" syringes' (23 February 2015) seen in a who.int result, 2026-12-09: in many cases injections are unnecessary or could be replaced by oral medication; people in many countries expect injections, believing them the most effective treatment. The fact now uses that wording instead of 'WHO calls for unnecessary injections to be avoided'. The Saudi sentence was removed with H-WHO-EMRO-INJECTION-SAFETY-SAUDI. The last sentence of the why (the doctor chooses how a medicine is given) is a plain statement, not a quotation."
+      },
+      {
+        "point": "rm-medicines-12",
+        "verdict": "adjusted",
+        "note": "LactMed 'Fenugreek' (NBK501779) seen in an ncbi.nlm.nih.gov result, 2026-12-09: evidence mixed; one trial found an effect on day 7 but none on day 15 (early lactogenesis only); another found none; interaction with warfarin. The chickpea and peanut allergy sentence was not in this result and was replaced by the interaction sentence. LactMed (Coleus and fenugreek entries) notes galactogogues should not replace evaluation of factors affecting milk production, which now carries the why. 'Warm drinks and family support do help a mother rest' was unsourced and removed. Aljofan 2020 (PubMed 32190372): survey February to May 2017, 33% used herbs, 73% of them to improve lactation. H-AAP-DRUGS-BREAST-MILK removed from this item (its abstract only names galactagogues as a topic)."
+      },
+      {
+        "point": "H-NHS111WALES-VITAMINS-CHILDREN",
+        "verdict": "removed",
+        "note": "Recorded as unconfirmed in child-nutrition-anaemia.json. In this check the NHS 111 Wales page appeared at a different address (111.wales.nhs.uk/LiveWell/Pregnancy/Weaningvitamins/) with the title 'NHS 111 Wales - Pregnancy Guide', not the listed /doityourself/ address and title, so the entry could not be reused as confirmed. Removed from this set; the child-nutrition-anaemia.json entry is left untouched for its own reviewer."
+      },
+      {
+        "point": "H-WHO-EMRO-INJECTION-SAFETY-SAUDI",
+        "verdict": "removed",
+        "note": "Title and address seen in an emro.who.int result, 2026-12-09, but the extract was about staff injection safety in Abha in 2006 (sharps disposal, needlestick injuries). The draft's claim that doctors gave injections thinking patients wanted them was not seen, so the source and the sentence were removed."
+      },
+      {
+        "point": "H-NHS-MEDICINES-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Reused exactly from med-principles.json, where review.checks records it as seen in a search result (2026-12-09). Note for the specialist: med-avoid.json and preg-antenatal-visits.json record the same entry as unconfirmed in their own searches."
+      },
+      {
+        "point": "H-UKTIS-IBUPROFEN",
+        "verdict": "confirmed",
+        "note": "Reused from med-pain-fever.json, recorded there as confirmed, but its title was seen under an older address of the same site (/Medicine--pregnancy/Ibuprofen/); the leaflets-a-z address is the site's current form seen for other leaflets. A reader should open the live address."
+      },
+      {
+        "point": "Coverage",
+        "verdict": "unconfirmed",
+        "note": "No Jordanian Ministry of Health or Jordan Food and Drug Administration guidance on medicines in pregnancy or breastfeeding, vitamins or injections was found; Jordan appears through the MoH antimicrobial awareness news item, the Women and Child Health Directorate page and local studies. Two searches of the allowance were left unused."
+      }
+    ]
+  }
+}

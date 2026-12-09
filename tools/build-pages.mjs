@@ -22,7 +22,14 @@ const words = ["", "مطعوم واحد", "مطعومان", "ثلاثة مطاع
 const lead = `${words[count] || count + " مطعوماً"} على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك طبيبان افتراضيان بالذكاء الاصطناعي: د. عمر عن المطاعيم، ود. سلمى عن صحة المرأة والطفل.`;
 // The Dr Omar edition (config.js, edition): the same pages with Dr Omar alone. Its own description where the page names both doctors.
 const leadOmar = `${words[count] || count + " مطعوماً"} على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك د. عمر.`;
-const nameOmar = "جرعة وعي · د. عمر";
+// The names of the apps (config.js, names): the merged app, the app with Dr Omar alone, and the campaign itself.
+const NAMES = C.names || {}, appBoth = NAMES.both || C.campaign, appOmar = NAMES.omar || C.campaign, camp = NAMES.campaign || C.campaign;
+const nameOmar = appOmar.ar;
+// The pages that belong to the app (the doctors, the games, the films): their title carries the app's name. The campaign's own
+// pages (the seasons, the vaccine leaflets, the checker, certificates, about the campaign) keep the campaign's name.
+const APP_PAGES = ["index", "doctors", "about-omar", "about-salma", "omar", "record", "today", "play", "games", "myths", "videos"];
+const from = { ar: "من حملة " + camp.ar, en: "from the " + camp.en + " campaign" };
+const leadEn = `${(["", "One vaccine", "Two vaccines", "Three vaccines", "Four vaccines", "Five vaccines", "Six vaccines", "Seven vaccines", "Eight vaccines", "Nine vaccines", "Ten vaccines"][count] || count + " vaccines")} through the year, two in each season. Trusted information from the Ministry of Health and WHO, explained by healthcare students`;
 const first = t => (t.match(/^[^.]*\./) || [t])[0];
 const PAGES = [
   ["index", "home", "", lead, leadOmar],
@@ -55,18 +62,24 @@ const person = (C.people || []).find(p => p.orcid) || {};
 // In the Dr Omar edition, doctors.html and about-salma.html lead to these pages (edition.js); this is the link for a browser without scripts.
 const FORWARD = { doctors: ["omar.html", "اسأل د. عمر", "Ask Dr Omar"], "about-salma": ["about-omar.html", "من هو د. عمر؟", "About Dr Omar"] };
 const omarAttr = v => v ? ` data-omar="${esc(v)}"` : "";
-const shell = (page, title, desc, descOmar) => `<!DOCTYPE html>
+// The title of a page in each edition: [merged app, Dr Omar's app]. They differ only on the app's own pages.
+const titles = (file, title) => {
+  if (file === "index") return [appBoth.ar === camp.ar ? name : appBoth.ar + "، " + from.ar, appOmar.ar === camp.ar ? name : appOmar.ar + "، " + from.ar];
+  if (APP_PAGES.includes(file)) return [title + " - " + appBoth.ar, title + " - " + appOmar.ar];
+  return [title ? title + " - " + name : name, title ? title + " - " + name : name];
+};
+const shell = (page, title, desc, descOmar, file) => `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(title ? title + " - " + name : name)}</title>
+<title${omarAttr(titles(file, title)[1] !== titles(file, title)[0] && titles(file, title)[1])}>${esc(titles(file, title)[0])}</title>
 <meta name="description" content="${esc(desc)}"${omarAttr(descOmar)}>
 <meta name="author" content="${esc("Dr. " + (person.name ? person.name.en.replace(/^Dr\s+/, "") : ""))}">
 <meta name="copyright" content="${esc(C.copyright.en)}">
 ${hidden ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<meta name="theme-color" content="#0B67B2">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${esc(title ? title + " - " + name : name)}">
+<meta property="og:title" content="${esc(titles(file, title)[0])}"${omarAttr(titles(file, title)[1] !== titles(file, title)[0] && titles(file, title)[1])}>
 <meta property="og:description" content="${esc(desc)}"${omarAttr(descOmar)}>
 <meta property="og:image" content="assets/img/share.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -74,7 +87,8 @@ ${hidden ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<meta name=
 <link rel="icon" href="assets/img/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="${esc(name)}" data-omar="${esc(nameOmar)}">
+<meta name="application-name" content="${esc(appBoth.ar)}" data-omar="${esc(nameOmar)}">
+<meta name="apple-mobile-web-app-title" content="${esc(appBoth.ar)}" data-omar="${esc(nameOmar)}">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
@@ -90,7 +104,7 @@ ${SCRIPTS.map(s => `<script src="assets/js/${s}.js"></script>`).join("\n")}
 </body>
 </html>
 `;
-for (const [file, page, title, desc, descOmar] of PAGES) fs.writeFileSync(path.join(root, file + ".html"), shell(page, title, desc, descOmar));
+for (const [file, page, title, desc, descOmar] of PAGES) fs.writeFileSync(path.join(root, file + ".html"), shell(page, title, desc, descOmar, file));
 
 // The full view: one address that opens every season, for presenting the whole site. Search engines are always asked not to list it.
 const who = person.name ? person.name.en.replace(/^Dr\s+/, "Dr ") : "the campaign lead";
@@ -141,7 +155,9 @@ fs.writeFileSync(path.join(fullDir, "open.js"), `/* A Dose of Awareness: opens t
 // Each edition installs as an app of its own, and its address says which edition it is, so that two apps installed on one
 // phone never take each other's edition (the choice is remembered on the device, see assets/js/edition.js).
 const mf = JSON.parse(read("manifest.webmanifest"));
-mf.description = lead;
+mf.name = appBoth.ar;
+mf.short_name = appBoth.ar;
+mf.description = (appBoth.ar === camp.ar ? "" : `«${appBoth.ar}» ${from.ar}. `) + lead;
 mf.start_url = "./index.html?app=1&edition=both";
 // One app, two doctors: a shortcut for each. Dr Salma's page lives in its own folder (config.js, doctors.salma.room).
 const salmaRoom = ((C.doctors || {}).salma || {}).room || "dr-salma/public/index.html";
@@ -151,11 +167,12 @@ mf.shortcuts = [
   { name: "أي مطعوم أسأل عنه؟", url: "./index.html?app=1&edition=both#checker" },
   { name: "العب وتعلّم", url: "./index.html?app=1&edition=both#play" }
 ];
+mf.translations = { en: { name: appBoth.en, short_name: appBoth.en, description: (appBoth.en === camp.en ? "" : `${appBoth.en}, ${from.en}. `) + leadEn + ", and two virtual doctors run by AI answer your questions: Dr Omar on vaccines and Dr Salma on women's and children's health." } };
 fs.writeFileSync(path.join(root, "manifest.webmanifest"), JSON.stringify(mf, null, 2) + "\n");
 
 // The Dr Omar edition's manifest: its own name and address, the same icons and colours.
 const mo = {
-  name: nameOmar, short_name: nameOmar, description: leadOmar, lang: "ar", dir: "rtl",
+  name: appOmar.ar, short_name: appOmar.ar, description: (appOmar.ar === camp.ar ? "" : `«${appOmar.ar}» ${from.ar}. `) + leadOmar, lang: "ar", dir: "rtl",
   id: "./index.html?edition=omar", start_url: "./index.html?app=1&edition=omar", scope: "./",
   display: mf.display, orientation: mf.orientation, background_color: mf.background_color, theme_color: mf.theme_color,
   categories: mf.categories, icons: mf.icons,
@@ -164,7 +181,7 @@ const mo = {
     { name: "أي مطعوم أسأل عنه؟", url: "./index.html?app=1&edition=omar#checker" },
     { name: "العب وتعلّم", url: "./index.html?app=1&edition=omar#play" }
   ],
-  translations: { en: { name: "Dose of Awareness: Dr Omar", short_name: "Dose of Awareness: Dr Omar", description: `${(["", "One vaccine", "Two vaccines", "Three vaccines", "Four vaccines", "Five vaccines", "Six vaccines", "Seven vaccines", "Eight vaccines", "Nine vaccines", "Ten vaccines"][count] || count + " vaccines")} through the year, two in each season. Trusted information from the Ministry of Health and WHO, explained by healthcare students, and Dr Omar answers your questions.` } }
+  translations: { en: { name: appOmar.en, short_name: appOmar.en, description: (appOmar.en === camp.en ? "" : `${appOmar.en}, ${from.en}. `) + leadEn + ", and Dr Omar answers your questions." } }
 };
 fs.writeFileSync(path.join(root, "manifest-omar.webmanifest"), JSON.stringify(mo, null, 2) + "\n");
 

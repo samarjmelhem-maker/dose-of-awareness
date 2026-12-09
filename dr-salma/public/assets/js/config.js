@@ -14,6 +14,12 @@ export const config = {
   slogan: { ar: "قبل المطعوم، جرعة وعي", en: "Before the vaccine, a dose of awareness" },
   unit: { ar: "مركز الأمراض المعدية والمطاعيم، الجامعة الأردنية", en: "Infectious Disease and Vaccine Center, The University of Jordan" },
 
+  // The name of Dr Salma's own app (this page used on its own, installed on a phone or published in the stores).
+  // It is shown in the page title, the app's card for phones (manifest.webmanifest, written by "npm run build"),
+  // the About page and the texts she shares. Her own name is under "salma" below and does not change with it.
+  // The campaign site keeps the same name in its settings (assets/js/config.js at the top of the project, names.salma).
+  appName: { ar: "مامادوز", en: "Mamadose" },
+
   // People credited on the About page
   people: [
     { role: { ar: "مديرة مركز الأمراض المعدية والمطاعيم", en: "Director, Infectious Disease and Vaccine Center" },

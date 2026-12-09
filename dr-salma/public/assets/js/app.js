@@ -124,7 +124,8 @@ function applyLang() {
   const root = document.documentElement;
   root.lang = lang;
   root.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = lang === "ar" ? "د. سلمى · Dr Salma" : "Dr Salma · د. سلمى";
+  // The name of her own app (config.js, appName) and her own name, as in the page's title line.
+  document.title = config.appName ? L(config.appName) + " · " + L(config.salma.name) : (lang === "ar" ? "د. سلمى · Dr Salma" : "Dr Salma · د. سلمى");
 }
 
 /* ───────────── announcements, toast, sheets ───────────── */

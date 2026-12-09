@@ -756,7 +756,8 @@ await part("visit", async () => {
     await page.locator('[data-act="copy"]').click();
     await page.waitForTimeout(200);
     const copied = await page.evaluate(() => navigator.clipboard.readText());
-    check(label + ": 'copy this page' puts the questions, steps and checklist on the clipboard", copied.includes(q1) && copied.includes(s1) && copied.includes("✓ " + items[0][lang]) && copied.includes("- " + items[1][lang]) && copied.startsWith(stringsViews[lang]["visit.copyTitle"]), copied.slice(0, 80));
+    const appName = await page.evaluate((l) => window.__config.appName[l], lang);
+    check(label + ": 'copy this page' puts the questions, steps and checklist on the clipboard", copied.includes(q1) && copied.includes(s1) && copied.includes("✓ " + items[0][lang]) && copied.includes("- " + items[1][lang]) && copied.startsWith(stringsViews[lang]["visit.copyTitle"].replace("{app}", appName)), copied.slice(0, 80));
     check(label + ": the copy is confirmed", (await calls(page, "announce")).some((c) => c[0] === stringsViews[lang]["visit.copied"]));
     // where copying is refused, the text is offered for copying by hand
     await page.evaluate(() => { Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: () => Promise.reject(new Error("refused")) } }); });
@@ -867,6 +868,7 @@ await part("about", async () => {
     check(label + ": the people of the campaign are named", config.people.every((person) => text.includes(person.name[lang]) && text.includes(person.role[lang])));
     check(label + ": the rights line is the campaign's", (await page.locator(".about__rights").textContent()) === config.copyright[lang]);
     check(label + ": shows the version", text.includes(config.version));
+    check(label + ": names her own app and the campaign it comes from", text.includes(config.appName[lang]) && text.includes(config.campaign[lang]));
     check(label + ": no emergency number while the country is not known", (await page.locator('a[href="tel:911"]').count()) === 0 && !/911/.test(await page.locator(".about__emergency").innerText()));
     await page.evaluate(() => window.__setState({ country: "JO" }));
     const emergency = await page.locator(".about__emergency").innerText();

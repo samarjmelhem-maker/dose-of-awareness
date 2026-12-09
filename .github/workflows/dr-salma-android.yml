@@ -1,12 +1,12 @@
-# Builds the Android test app of Dr Salma: a file (APK) that installs on an Android phone for trying the app out.
+# Builds the Android test app of Mamadose, Dr Salma's own app: a file (APK) that installs on an Android phone for trying the app out.
 # What it does: prepares the pages, copies them into the Android project, builds the app and keeps the file
 #   with the run for 30 days. The file is a test build: it is not signed for the store.
 # What it costs: nothing for a public repository. A run takes about ten minutes.
-# To run: Actions, "Build Dr Salma's Android test app", Run workflow. It also runs by itself when the app's pages
+# To run: Actions, "Build Mamadose (Dr Salma) Android test app", Run workflow. It also runs by itself when the app's pages
 #   change on the main branch.
-# To get the file: open the finished run, scroll to "Artifacts", press "dr-salma-debug-apk". The guide
+# To get the file: open the finished run, scroll to "Artifacts", press "mamadose-debug-apk". The guide
 #   dr-salma/docs/guide-android.md shows how to put it on a phone.
-name: Build Dr Salma's Android test app
+name: Build Mamadose (Dr Salma) Android test app
 
 on:
   workflow_dispatch:
@@ -55,7 +55,7 @@ jobs:
       - name: Keep the file with this run
         uses: actions/upload-artifact@v7
         with:
-          name: dr-salma-debug-apk
+          name: mamadose-debug-apk
           path: dr-salma/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -63,6 +63,6 @@ jobs:
         run: |
           {
             echo "### The Android test app is ready"
-            echo "Scroll down this page to **Artifacts** and press **dr-salma-debug-apk** to download it (a zip file with app-debug.apk inside)."
+            echo "Scroll down this page to **Artifacts** and press **mamadose-debug-apk** to download it (a zip file with app-debug.apk inside)."
             echo "The steps for putting it on a phone are in dr-salma/docs/guide-android.md."
           } >> "$GITHUB_STEP_SUMMARY"

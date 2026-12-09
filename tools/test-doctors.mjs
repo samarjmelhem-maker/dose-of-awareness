@@ -165,6 +165,9 @@ try {
     ok(cards[1].go.startsWith(SALMA + "?lang=" + lang) && cards[1].qs.every(h => h.startsWith(SALMA + "?lang=" + lang)), "chooser " + lang + ": Dr Salma's button and examples lead to " + SALMA, cards[1].go);
     ok(cards[0].more === "#about-omar" && cards[1].more === "#about-salma", "chooser " + lang + ": each card links to the doctor's own page");
     ok((await page.locator(".docs-note").textContent()).trim().length > 60, "chooser " + lang + ": the sentence on how the two differ");
+    /* the merged app's name in the header, with the small line naming the campaign (config.js, names) */
+    const wm = await page.evaluate(() => ({ b: (document.querySelector(".brand .bn b") || {}).textContent || "", s: (document.querySelector(".brand .bn small") || {}).textContent || "", t: document.title, mf: document.querySelector('meta[name="apple-mobile-web-app-title"]').getAttribute("content") }));
+    ok(wm.b === C.names.both[lang] && wm.s === (lang === "ar" ? "من حملة " + C.names.campaign.ar : "from the " + C.names.campaign.en + " campaign") && wm.t.endsWith(C.names.both[lang]) && wm.mf === C.names.both.ar, "chooser " + lang + ": the header reads " + C.names.both[lang] + " with the campaign's line, and the page title and home-screen name follow", JSON.stringify(wm));
 
     /* Dr Omar: the button opens his page, the pick is remembered and marked */
     await Promise.all([page.waitForURL(u => u.pathname.endsWith("/" + OMAR)), page.click("#doc-omar .doc-btn")]);
@@ -329,7 +332,7 @@ try {
   /* ---------- 6. one name: the manifest and the offline copy ---------- */
   console.log("One name");
   const mf = JSON.parse(read("manifest.webmanifest")), sw = read("sw.js");
-  ok(mf.name === C.campaign.ar && mf.short_name === C.campaign.ar, "manifest: one name, " + C.campaign.ar);
+  ok(mf.name === C.names.both.ar && mf.short_name === C.names.both.ar && mf.translations && mf.translations.en.name === C.names.both.en, "manifest: the merged app's name, " + C.names.both.ar + " / " + C.names.both.en, mf.name);
   ok(/د\. عمر/.test(mf.description) && /د\. سلمى/.test(mf.description), "manifest: the description mentions both doctors");
   ok(mf.shortcuts.some(s => /#omar$/.test(s.url)) && mf.shortcuts.some(s => s.url.includes(SALMA)), "manifest: a shortcut for each doctor", mf.shortcuts.map(s => s.url).join(" "));
   ok(mf.shortcuts.every(s => fs.existsSync(path.join(root, s.url.replace(/^\.\//, "").split(/[?#]/)[0]))), "manifest: every shortcut leads to a file that exists");
@@ -392,10 +395,10 @@ try {
             await basics(page, label, lang);
             const l = await page.evaluate(leaks);
             ok(!l.length, label + ": nothing names Dr Salma or the choice of doctor", l.slice(0, 4).join(" | "));
-            const h = await page.evaluate(() => ({ mf: (document.querySelector('link[rel="manifest"]') || {}).getAttribute("href"), title: document.querySelector('meta[name="apple-mobile-web-app-title"]').getAttribute("content"), ed: window.DW.edition(),
+            const h = await page.evaluate(() => ({ mf: (document.querySelector('link[rel="manifest"]') || {}).getAttribute("href"), title: document.querySelector('meta[name="apple-mobile-web-app-title"]').getAttribute("content"), ed: window.DW.edition(), bn: (document.querySelector(".brand .bn b") || {}).textContent || null,
               tabs: Array.from(document.querySelectorAll("#tabs a")).map(a => a.getAttribute("href")), mid: (document.querySelector("#tabs a.mid") || { getAttribute: () => "" }).getAttribute("href"),
               pages: Array.from(document.querySelectorAll("a[href]")).map(a => a.getAttribute("href")).filter(x => /\.html/.test(x) && !/^https?:/.test(x)) }));
-            ok(h.ed === "omar" && h.mf === "manifest-omar.webmanifest" && h.title === "جرعة وعي · د. عمر", label + ": the edition's manifest and name are linked", h.ed + " " + h.mf + " " + h.title);
+            ok(h.ed === "omar" && h.mf === "manifest-omar.webmanifest" && h.title === C.names.omar.ar && (h.bn === null || h.bn === C.names.omar[lang]), label + ": the edition's manifest and name are linked, and the header reads " + C.names.omar[lang], h.ed + " " + h.mf + " " + h.title + " " + h.bn);
             if (tag === "app view") ok(h.mid.endsWith("#omar") && h.tabs.length === 5, label + ": the middle tab is Dr Omar", h.mid);
             if (ed) ok(h.pages.every(x => /[?&]edition=omar/.test(x)), label + ": every link to another page carries the edition", h.pages.filter(x => !/edition=omar/.test(x)).slice(0, 3).join(" "));
             if (tag === "embedded") ok(await page.evaluate(() => Array.from(document.querySelectorAll('a[target="_blank"]')).filter(a => /index\.html|omar\.html/.test(a.getAttribute("href"))).length > 0), label + ": inside another page, the site opens in a tab of its own");
@@ -431,7 +434,7 @@ try {
       }
       /* the manifest of the edition */
       const mo = await (await fetch(at + "manifest-omar.webmanifest")).json();
-      ok(mo.name === "جرعة وعي · د. عمر" && mo.translations && mo.translations.en.name === "Dose of Awareness: Dr Omar" && mo.start_url === "./index.html?app=1&edition=omar", tag0 + ": manifest-omar.webmanifest names the Dr Omar edition and starts in it", mo.name + " " + mo.start_url);
+      ok(mo.name === C.names.omar.ar && mo.translations && mo.translations.en.name === C.names.omar.en && mo.start_url === "./index.html?app=1&edition=omar", tag0 + ": manifest-omar.webmanifest names the Dr Omar edition and starts in it", mo.name + " " + mo.start_url);
       ok(mo.shortcuts.some(x => x.name === "اسأل د. عمر") && !/سلمى|Salma|dr-salma|doctors/.test(JSON.stringify(mo)) && mo.shortcuts.every(x => /edition=omar/.test(x.url)), tag0 + ": its shortcuts stay in the edition and none names Dr Salma");
       ok(JSON.stringify(mo.icons) === JSON.stringify(JSON.parse(read("manifest.webmanifest")).icons), tag0 + ": the same icons as the merged app");
     }

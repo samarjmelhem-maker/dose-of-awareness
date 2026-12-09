@@ -64,6 +64,19 @@ DW.config = {
   // end of the address (and back with ?edition=both). With "omar", this setting wins and the address cannot change it.
   edition: "both",
 
+  // THE NAMES OF THE APPS. One project gives three apps, and each has its own name. Change a name here only: the page
+  // builder (node tools/build-pages.mjs) writes it into the app manifests, and the header shows it.
+  //   both      the merged app, where the person picks Dr Omar or Dr Salma
+  //   omar      the app with Dr Omar alone
+  //   salma     Dr Salma's own app (her page used alone). Her own folder keeps the same name in dr-salma/public/assets/js/config.js.
+  //   campaign  the campaign itself, kept on the campaign's own pages (certificates, the vaccine checker, about the campaign)
+  names: {
+    both: { ar: "ميغادوز", en: "Megadose" },
+    omar: { ar: "جرعة وعي", en: "A Dose of Awareness" },
+    salma: { ar: "مامادوز", en: "Mamadose" },
+    campaign: { ar: "جرعة وعي", en: "A Dose of Awareness" }
+  },
+
   // ONE APP, TWO DOCTORS. The page "Choose your doctor" (doctors.html) shows a card for each doctor, and each doctor
   // has a page of their own (about-omar.html, about-salma.html).
   //   room    the page where the conversation with the doctor takes place

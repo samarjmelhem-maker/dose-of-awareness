@@ -1,7 +1,7 @@
 {
-  "name": "د. سلمى · Dr Salma",
-  "short_name": "د. سلمى",
-  "description": "د. سلمى مثقِّفة صحية بالذكاء الاصطناعي من حملة «جرعة وعي» في الجامعة الأردنية: تجيب عن أسئلة المطاعيم وصحة المرأة والطفل بالعربية والإنجليزية، وتعرض مصدر كل معلومة.",
+  "name": "مامادوز",
+  "short_name": "مامادوز",
+  "description": "«مامادوز»: د. سلمى مثقِّفة صحية بالذكاء الاصطناعي من حملة «جرعة وعي» في الجامعة الأردنية: تجيب عن أسئلة المطاعيم وصحة المرأة والطفل بالعربية والإنجليزية، وتعرض مصدر كل معلومة.",
   "lang": "ar",
   "dir": "rtl",
   "id": "./",
@@ -90,5 +90,12 @@
         }
       ]
     }
-  ]
+  ],
+  "translations": {
+    "en": {
+      "name": "Mamadose",
+      "short_name": "Mamadose",
+      "description": "Mamadose: Dr Salma, an AI health educator from the A Dose of Awareness campaign at The University of Jordan. She answers questions on vaccines and on women's and children's health in Arabic and English, and shows the source of every fact."
+    }
+  }
 }

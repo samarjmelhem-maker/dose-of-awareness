@@ -1,4 +1,4 @@
-package jo.edu.ju.doseofawareness.drsalma;
+package jo.edu.ju.mamadose;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

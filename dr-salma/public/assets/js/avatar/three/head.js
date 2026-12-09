@@ -76,11 +76,13 @@ export function skullPoint(ux, uy, uz, features = true, S = WOMAN) {
     x *= 1 - 0.25 * nape;
   }
   if (features) z += relief(x, y, S) * smooth(0.12, 0.6, uz);
-  // a beard also thickens the outline of the jaw a little
+  // a beard has volume: the jaw and the chin stand a little further out, so that the outline
+  // of the face widens slightly where the beard is
   if (S.beard) {
-    const jaw = smooth(-0.3, -0.75, uy) * smooth(-0.35, 0.3, uz);
-    x *= 1 + 0.035 * S.beard * jaw;
-    y -= 0.03 * S.beard * smooth(-0.6, -1.0, uy) * front;
+    const jaw = smooth(-0.3, -0.7, uy) * smooth(-0.35, 0.3, uz);
+    x *= 1 + 0.075 * S.beard * jaw;
+    y -= 0.05 * S.beard * smooth(-0.62, -1.0, uy) * front;
+    z += 0.03 * S.beard * smooth(-0.55, -0.95, uy) * front;
   }
   return [x, y, z];
 }
@@ -212,7 +214,8 @@ export function buildNeckGeometry(S = WOMAN) {
       const cs = Math.cos(a);
       pos.push(sx * r * (1 + 0.5 * flare * flare), y, cz + cs * r * (cs > 0 ? 0.9 : 1.0));
       head.push(smooth(1.445, 1.54, y));
-      ao.push(smooth(1.455, 1.515, y) * 0.95 * smooth(-0.7, 0.3, cs));
+      // (under a beard the shade reaches further down the neck)
+      ao.push((S.beard ? smooth(1.425, 1.51, y) : smooth(1.455, 1.515, y)) * 0.95 * smooth(-0.7, 0.3, cs));
     }
   }
   const row = seg + 1;

@@ -1,12 +1,12 @@
-# Builds Dr Salma's iPhone app for the simulator, to prove that the iPhone project is in working order.
+# Builds Mamadose, Dr Salma's own iPhone app, for the simulator, to prove that the iPhone project is in working order.
 # What it does: on one of GitHub's Mac computers it prepares the pages, copies them into the iPhone project and
 #   builds the app without a signature. The result runs in the iPhone simulator on a Mac. It does not install
 #   on a real iPhone.
 # Store builds and TestFlight need the institution's Apple developer account and its signing certificates.
 #   They are made on a Mac with that account signed in: see dr-salma/docs/guide-ios.md.
 # What it costs: nothing for a public repository. Mac runs are slower to start; a run takes about fifteen minutes.
-# To run: Actions, "Build Dr Salma's iPhone test app", Run workflow.
-name: Build Dr Salma's iPhone test app
+# To run: Actions, "Build Mamadose (Dr Salma) iPhone test app", Run workflow.
+name: Build Mamadose (Dr Salma) iPhone test app
 
 on:
   workflow_dispatch:
@@ -48,18 +48,18 @@ jobs:
         working-directory: dr-salma/ios/App
         run: |
           cd build/Build/Products/Debug-iphonesimulator
-          zip -qry "$RUNNER_TEMP/dr-salma-simulator-app.zip" App.app
+          zip -qry "$RUNNER_TEMP/mamadose-simulator-app.zip" App.app
       - name: Keep the file with this run
         uses: actions/upload-artifact@v7
         with:
-          name: dr-salma-ios-simulator
-          path: ${{ runner.temp }}/dr-salma-simulator-app.zip
+          name: mamadose-ios-simulator
+          path: ${{ runner.temp }}/mamadose-simulator-app.zip
           if-no-files-found: error
           retention-days: 30
       - name: Say what was made
         run: |
           {
             echo "### The iPhone project builds"
-            echo "The file under **Artifacts** (dr-salma-ios-simulator) runs in the iPhone simulator on a Mac. It is not signed and does not install on a real iPhone."
+            echo "The file under **Artifacts** (mamadose-ios-simulator) runs in the iPhone simulator on a Mac. It is not signed and does not install on a real iPhone."
             echo "TestFlight and the App Store need the institution's Apple developer account: see dr-salma/docs/guide-ios.md."
           } >> "$GITHUB_STEP_SUMMARY"

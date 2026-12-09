@@ -78,7 +78,7 @@
   DW.pages.doctors = function () {
     var last = lastDoctor();
     return '<section class="docs"><div class="docs-band"><div class="wrap"><span class="docs-eye">' + L("تطبيق واحد، طبيبان", "One app, two doctors") + "</span><h1>" + DW.titles.doctors() + '</h1><p class="lead">' +
-      L("في «جرعة وعي» طبيبان افتراضيان يعملان بالذكاء الاصطناعي. لكل منهما مجاله، فاختر الأقرب إلى سؤالك.", "A Dose of Awareness has two virtual doctors, both run by AI. Each has a field of their own, so choose the one closer to your question.") +
+      L("في «" + T(A.appName || C.campaign) + "» طبيبان افتراضيان يعملان بالذكاء الاصطناعي. لكل منهما مجاله، فاختر الأقرب إلى سؤالك.", T(A.appName || C.campaign) + " has two virtual doctors, both run by AI. Each has a field of their own, so choose the one closer to your question.") +
       '</p></div></div><div class="wrap"><div class="docs-grid">' + card("omar", last) + card("salma", last) + '</div><p class="docs-note">' +
       L("د. عمر لأسئلة المطاعيم من كل الناس، ود. سلمى لصحة المرأة والطفل، وكلاهما يجيب من معلومات يراجعها مختصون ويكتب المصدر تحت كل إجابة.", "Dr Omar is for vaccine questions from everyone and Dr Salma is for women's and children's health, and both answer from information that specialists review, with the source written under every answer.") +
       '</p><p class="small docs-limit">' + L("معلوماتهما للتوعية، ولا يشخّص أي منهما حالة ولا يصف علاجاً. في الطوارئ في الأردن اتصل بالرقم 911.", "Their information is for awareness, and neither of them diagnoses or prescribes. In an emergency in Jordan call 911.") + "</p></div></section>";

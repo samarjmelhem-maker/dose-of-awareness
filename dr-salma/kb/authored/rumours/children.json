@@ -1,0 +1,705 @@
+{
+  "group": "children",
+  "items": [
+    {
+      "id": "rm-children-01",
+      "verdict": "rumour",
+      "statement": {
+        "en": "In the hot summer, a baby under six months needs a little water or anise tea to quench thirst.",
+        "ar": "في حرّ الصيف، الرضيع اللي عمره أقل من 6 شهور بحاجة لشوية ماء أو يانسون حتى يرتوي."
+      },
+      "fact": {
+        "en": "A baby under six months does not need water, even on hot days. WHO explains that breast milk is more than 80% water, and that an extra breastfeed meets a thirsty baby's needs.",
+        "ar": "الرضيع دون 6 أشهر لا يحتاج إلى الماء، حتى في الأيام الحارّة. توضّح منظمة الصحة العالمية أن أكثر من 80% من حليب الأم ماء، وأن رضعة إضافية تكفي الطفل إذا بدا عطشان."
+      },
+      "why": {
+        "en": "Giving water in the heat comes from love and care, and many grandmothers did it. WHO says water at this age can cause diarrhoea and malnutrition, and can mean the baby drinks less breast milk.",
+        "ar": "إعطاء الماء في الحرّ نابع من المحبة والحرص، وكثير من الجدّات فعلن ذلك. لكن منظمة الصحة العالمية تقول إن الماء في هذا العمر قد يسبّب الإسهال وسوء التغذية، وقد يجعل الطفل يرضع أقل."
+      },
+      "step": {
+        "en": "On hot days, offer the breast more often. If you worry your baby is not drinking enough, ask your midwife, nurse or health centre to check.",
+        "ar": "في الأيام الحارّة، اعرضي الثدي على طفلك أكثر من المعتاد. وإذا قلقتِ أنه لا يأخذ كفايته، اطلبي من القابلة أو الممرضة أو المركز الصحي أن يفحصوه."
+      },
+      "topicId": "child-newborn-care",
+      "cardId": "",
+      "src": [
+        "H-WHO-BREASTFEEDING-QA"
+      ]
+    },
+    {
+      "id": "rm-children-02",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A little honey on the dummy or in the milk calms the baby and is natural.",
+        "ar": "شوية عسل على اللهّاية أو بالحليب بهدّي الطفل، وهو شي طبيعي."
+      },
+      "fact": {
+        "en": "Honey should not be given to a baby under 12 months in any form. The CDC in the United States warns it can cause botulism, a severe type of food poisoning, and advises not adding it to a baby's food, water, formula or dummy.",
+        "ar": "لا يُعطى العسل للطفل قبل عمر 12 شهراً بأي شكل. تحذّر مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) من أنه قد يسبّب التسمّم الوشيقي، وهو نوع شديد من التسمّم الغذائي، وتنصح بعدم إضافته إلى طعام الرضيع أو مائه أو حليبه الصناعي أو لهّايته."
+      },
+      "why": {
+        "en": "Honey is a valued food in our homes, so a little can seem harmless. The CDC sets the first birthday as the line because of the risk of botulism in babies.",
+        "ar": "العسل غذاء له مكانته في بيوتنا، فيبدو القليل منه بلا ضرر. لكن هذه المراكز تجعل السنة الأولى من العمر حدّاً فاصلاً بسبب خطر التسمّم الوشيقي عند الرضّع."
+      },
+      "step": {
+        "en": "Keep honey away from your baby until the first birthday, including on dummies and in drinks. Share this with grandparents and anyone who helps feed your baby.",
+        "ar": "أبعدي العسل عن طفلك حتى يتمّ سنته الأولى، ولا تضعيه على اللهّاية ولا في المشروبات. وأخبري الجدّات وكل من يساعد في إطعامه بذلك."
+      },
+      "topicId": "child-starting-solids",
+      "cardId": "",
+      "src": [
+        "H-CDC-FOODS-DRINKS-AVOID"
+      ]
+    },
+    {
+      "id": "rm-children-03",
+      "verdict": "partly",
+      "statement": {
+        "en": "My milk is weak and not enough for my baby, so I must add formula.",
+        "ar": "حليبي خفيف وما بكفّي الولد، لازم أزيد له حليب صناعي."
+      },
+      "fact": {
+        "en": "Whether a baby is getting enough milk shows in the baby. The NHS in the United Kingdom lists signs: from day 5, at least 6 heavy, wet nappies every 24 hours, swallowing you can see and hear, and a baby who seems content after most feeds.",
+        "ar": "كفاية الحليب تظهر على الطفل نفسه. تذكر هيئة الخدمات الصحية الوطنية في بريطانيا (NHS) علامات منها: من اليوم الخامس، 6 حفاضات مبلّلة وثقيلة على الأقل كل 24 ساعة، وبلع تسمعينه وترينه، وطفل يبدو راضياً بعد معظم الرضعات."
+      },
+      "why": {
+        "en": "Worry about milk is very common and comes from caring, and a baby who feeds often or cries can seem hungry. Some babies do need extra help, which is why the NHS advises talking to a midwife, health visitor or breastfeeding specialist when worried.",
+        "ar": "القلق على الحليب شائع جداً ونابع من الحرص، فالطفل الذي يرضع كثيراً أو يبكي قد يبدو جائعاً. وبعض الأطفال يحتاجون فعلاً إلى مساعدة إضافية، ولهذا تنصح الـNHS بالحديث مع القابلة أو الزائرة الصحية أو مختصة الرضاعة عند القلق."
+      },
+      "step": {
+        "en": "Count your baby's wet nappies today, and ask the midwife, nurse or health centre to weigh your baby and watch a feed before you add formula.",
+        "ar": "عدّي حفاضات طفلك المبلّلة اليوم، واطلبي من القابلة أو الممرضة أو المركز الصحي أن يزنوه ويراقبوا رضعة قبل أن تضيفي الحليب الصناعي."
+      },
+      "topicId": "child-newborn-care",
+      "cardId": "",
+      "src": [
+        "H-NHS-ENOUGH-MILK"
+      ]
+    },
+    {
+      "id": "rm-children-04",
+      "verdict": "fact",
+      "statement": {
+        "en": "Babies should sleep on their backs, even babies who spit up a lot.",
+        "ar": "الرضيع لازم ينام على ظهره، حتى لو كان يرجّع الحليب كثير."
+      },
+      "fact": {
+        "en": "True. The American Academy of Pediatrics advises placing babies on the back for every sleep, including babies who spit up. It says there is no evidence that choking is more frequent in babies lying on their backs.",
+        "ar": "صحيح. تنصح الأكاديمية الأمريكية لطب الأطفال بوضع الرضيع على ظهره في كل نومة، ومنهم الأطفال الذين يرجّعون الحليب. وتقول إنه لا يوجد دليل على أن الاختناق أكثر حدوثاً عند الأطفال النائمين على ظهورهم."
+      },
+      "why": {
+        "en": "Many families fear a baby on the back will choke on milk, so they lay the baby on the tummy or side. The AAP explains that the gag reflex makes babies cough up or swallow milk they bring up, and back sleeping lowers the risk of sudden infant death.",
+        "ar": "تخاف عائلات كثيرة أن يختنق الطفل بالحليب إذا نام على ظهره، فتنيمه على بطنه أو جنبه. توضّح الأكاديمية أن ردّة فعل طبيعية في الحلق تجعل الطفل يسعل الحليب الراجع أو يبلعه، وأن النوم على الظهر يقلّل خطر موت الرضيع المفاجئ."
+      },
+      "step": {
+        "en": "Lay your baby on the back for every sleep, on a flat mattress with no pillows, blankets or bumpers. If spit-up worries you, ask your baby's doctor.",
+        "ar": "ضعي طفلك على ظهره في كل نومة، على فرشة مستوية، بلا مخدّات ولا بطانيات ولا مصدّات حول السرير. وإذا أقلقك ترجيع الحليب، اسألي طبيب طفلك."
+      },
+      "topicId": "child-safe-sleep",
+      "cardId": "",
+      "src": [
+        "H-AAP-BACK-SLEEPING-CONCERNS",
+        "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP"
+      ]
+    },
+    {
+      "id": "rm-children-05",
+      "verdict": "partly",
+      "statement": {
+        "en": "Teething brings fever and diarrhoea, so there is no need to see a doctor.",
+        "ar": "التسنين بيجيب حرارة وإسهال، فما في داعي نروح على الدكتور."
+      },
+      "fact": {
+        "en": "Teething can cause a slightly raised temperature, below 38C, according to the NHS in the United Kingdom. The NHS says there is no evidence that teething causes diarrhoea, so a fever of 38C or more, or diarrhoea, may have another cause such as an infection.",
+        "ar": "قد يسبّب التسنين ارتفاعاً بسيطاً في الحرارة يبقى دون 38 درجة مئوية، بحسب هيئة الخدمات الصحية الوطنية في بريطانيا (NHS). وتقول إنه لا يوجد دليل على أن التسنين يسبّب الإسهال، فالحرارة 38 درجة أو أكثر، أو الإسهال، قد يكون لهما سبب آخر مثل العدوى."
+      },
+      "why": {
+        "en": "It is natural to link any change in a teething baby to the new tooth. But blaming the teeth can delay care for an illness that needs checking.",
+        "ar": "من الطبيعي أن نربط أي تغيّر عند الطفل بالسنّ الجديدة. لكن تحميل الأسنان المسؤولية قد يؤخّر علاج مرض يحتاج إلى فحص."
+      },
+      "step": {
+        "en": "If your teething baby has a temperature of 38C or more, has diarrhoea, or seems unwell, contact your doctor or health centre rather than waiting for the tooth.",
+        "ar": "إذا كانت حرارة طفلك 38 درجة أو أكثر، أو عنده إسهال، أو بدا متعباً على غير عادته، فتواصلي مع الطبيب أو المركز الصحي، ولا تنتظري ظهور السنّ."
+      },
+      "topicId": "child-teeth",
+      "cardId": "",
+      "src": [
+        "H-NHS-TEETHING-SYMPTOMS"
+      ]
+    },
+    {
+      "id": "rm-children-06",
+      "verdict": "fact",
+      "statement": {
+        "en": "A baby under three months with a temperature of 38C or more needs a doctor straight away.",
+        "ar": "الرضيع اللي عمره أقل من 3 شهور، إذا صارت حرارته 38 أو أكثر، لازم يشوفه دكتور فوراً."
+      },
+      "fact": {
+        "en": "True. In the United States, the American Academy of Pediatrics advises calling the doctor for a baby younger than 3 months with a temperature of 38.0C or higher. In the United Kingdom, the NHS advises urgent medical advice at this age.",
+        "ar": "صحيح. في الولايات المتحدة، تنصح الأكاديمية الأمريكية لطب الأطفال بالاتصال بالطبيب إذا كانت حرارة الرضيع دون 3 أشهر 38.0 درجة مئوية أو أعلى. وفي بريطانيا، تنصح هيئة الخدمات الصحية الوطنية (NHS) بطلب مشورة طبية عاجلة في هذا العمر."
+      },
+      "why": {
+        "en": "Some families wait a day to see whether a fever settles, as they might with an older child. Both authorities single out babies under 3 months, so at this age 38C or more is not a sign to wait on.",
+        "ar": "بعض العائلات تنتظر يوماً لترى هل تنزل الحرارة، كما تفعل مع طفل أكبر. لكن الجهتين تخصّان الرضّع دون 3 أشهر بالذكر، ففي هذا العمر لا تُعدّ حرارة 38 درجة أو أكثر علامة للانتظار."
+      },
+      "step": {
+        "en": "Keep a thermometer at home and learn how to use it. If your baby under 3 months measures 38C or more, contact a doctor or go to the health centre or hospital now.",
+        "ar": "احتفظي بميزان حرارة في البيت وتعلّمي طريقة استعماله. وإذا قاس 38 درجة أو أكثر لطفل دون 3 أشهر، فتواصلي مع طبيب أو توجّهي إلى المركز الصحي أو المستشفى الآن."
+      },
+      "topicId": "dis-fever-child",
+      "cardId": "",
+      "src": [
+        "H-AAP-FEVER-WHEN-TO-CALL",
+        "H-NHS-FEVER-CHILDREN"
+      ]
+    },
+    {
+      "id": "rm-children-07",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A child with a cold or fever needs an antibiotic to get better quickly.",
+        "ar": "الولد إذا رشح أو صار معه حرارة لازم ياخذ مضاد حيوي حتى يطيب بسرعة."
+      },
+      "fact": {
+        "en": "Colds are caused by viruses, and the CDC in the United States says antibiotics do not work against the viruses that cause colds. Whether an illness with fever needs an antibiotic is for a doctor to decide after examining the child.",
+        "ar": "الرشح سببه فيروسات، وتقول مراكز مكافحة الأمراض والوقاية منها في الولايات المتحدة (CDC) إن المضادات الحيوية لا تؤثّر في الفيروسات المسبّبة للرشح. أمّا هل يحتاج مرضٌ مع حرارة إلى مضاد حيوي، فهذا يقرّره الطبيب بعد فحص الطفل."
+      },
+      "why": {
+        "en": "Parents want their child well fast, and an antibiotic may once have seemed to help. In a study of 1,301 parents at the Jordan University Hospital, published in 2018, 72.4% believed a child with fever should be given an antibiotic, and nearly half believed antibiotics have no side effects.",
+        "ar": "يريد الأهل أن يتعافى طفلهم بسرعة، وربما بدا لهم المضاد الحيوي مفيداً في مرة سابقة. في دراسة شملت 1,301 من الأهالي في مستشفى الجامعة الأردنية ونُشرت عام 2018، رأى 72.4% أن الطفل المصاب بالحرارة يجب أن يُعطى مضاداً حيوياً، واعتقد نحو نصفهم أن المضادات الحيوية بلا آثار جانبية."
+      },
+      "step": {
+        "en": "Ask the doctor whether your child's illness needs an antibiotic, and do not give an antibiotic left over from an earlier illness without a new check.",
+        "ar": "اسألي الطبيب هل يحتاج مرض طفلك إلى مضاد حيوي، ولا تعطيه مضاداً حيوياً بقي من مرض سابق دون فحص جديد."
+      },
+      "topicId": "child-cough-cold",
+      "cardId": "",
+      "src": [
+        "H-CDC-MANAGE-COMMON-COLD",
+        "H-SPJ-JORDAN-PARENTS-ANTIBIOTICS"
+      ]
+    },
+    {
+      "id": "rm-children-08",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A spoon of cough syrup at night helps a small child sleep and stops the cough.",
+        "ar": "معلقة شراب كحّة بالليل بتنيّم الولد الصغير وبتوقّف الكحّة."
+      },
+      "fact": {
+        "en": "In the United States, the FDA does not recommend cough and cold medicines sold without a prescription for children under 2, because of serious, possibly life-threatening side effects. In the United Kingdom, the medicines regulator (MHRA) reports the expert conclusion that they should not be used under 6.",
+        "ar": "في الولايات المتحدة، لا توصي إدارة الغذاء والدواء (FDA) بأدوية السعال والزكام التي تُصرف دون وصفة للأطفال دون عمر سنتين، بسبب آثار جانبية خطيرة قد تهدّد الحياة. وفي بريطانيا، تنقل هيئة تنظيم الأدوية (MHRA) خلاصة الخبراء بألّا تُستعمل للأطفال دون 6 سنوات."
+      },
+      "why": {
+        "en": "Watching a little one cough at night is hard, and a syrup seems like a kind answer. But the FDA lists convulsions, rapid heart rates and death among the side effects reported with these products in children.",
+        "ar": "رؤية الصغير يكحّ في الليل صعبة، ويبدو الشراب حلاً لطيفاً. لكن إدارة الغذاء والدواء الأمريكية تذكر بين الآثار الجانبية التي سُجّلت مع هذه الأدوية عند الأطفال: التشنّجات، وتسارع ضربات القلب، والوفاة."
+      },
+      "step": {
+        "en": "Before giving any cough or cold medicine to a young child, ask the pharmacist or doctor whether it suits your child's age.",
+        "ar": "قبل أن تعطي طفلاً صغيراً أي دواء للسعال أو الزكام، اسألي الصيدلاني أو الطبيب هل يناسب عمره."
+      },
+      "topicId": "child-cough-cold",
+      "cardId": "",
+      "src": [
+        "H-FDA-CAUTION-COUGH-COLD-KIDS",
+        "H-FDA-FAQ-CHILDREN-COUGH-COLD",
+        "H-MHRA-PAR-CODEINE-COUGH-UNDER-18"
+      ]
+    },
+    {
+      "id": "rm-children-09",
+      "verdict": "rumour",
+      "statement": {
+        "en": "When a child has diarrhoea, stop the milk and food to let the tummy rest.",
+        "ar": "إذا صار مع الولد إسهال، وقّفوا الحليب والأكل حتى ترتاح معدته."
+      },
+      "fact": {
+        "en": "A child with diarrhoea should keep eating and, if breastfed, keep breastfeeding. WHO, and a 2022 national consensus endorsed by the Jordanian Paediatric Society, advise continued feeding together with oral rehydration solution.",
+        "ar": "الطفل المصاب بالإسهال يستمر في الأكل، وإن كان يرضع من الثدي يستمر في الرضاعة. توصي منظمة الصحة العالمية، ومعها إجماع وطني أردني صدر عام 2022 بتأييد الجمعية الأردنية لأطباء الأطفال، بمواصلة التغذية مع محلول الإرواء الفموي."
+      },
+      "why": {
+        "en": "Resting the stomach sounds sensible, and the idea has passed down for generations. WHO explains that continuing nutrient-rich foods, including breast milk, during diarrhoea helps break the cycle of diarrhoea and malnutrition.",
+        "ar": "فكرة إراحة المعدة تبدو منطقية، وقد توارثتها الأجيال. لكن منظمة الصحة العالمية توضّح أن الاستمرار في الأطعمة المغذّية، ومنها حليب الأم، أثناء الإسهال يساعد على كسر الحلقة بين الإسهال وسوء التغذية."
+      },
+      "step": {
+        "en": "Keep offering the breast or usual milk and the usual food, and ask the pharmacist or health centre about oral rehydration solution today.",
+        "ar": "استمرّي في إرضاع طفلك أو إعطائه حليبه وطعامه المعتاد، واسألي الصيدلاني أو المركز الصحي اليوم عن محلول الإرواء الفموي."
+      },
+      "topicId": "child-diarrhoea-vomiting",
+      "cardId": "",
+      "src": [
+        "H-WHO-DIARRHOEAL-DISEASE",
+        "H-JPS-PAEDIATRIC-GASTROENTERITIS-CONSENSUS-2022"
+      ]
+    },
+    {
+      "id": "rm-children-10",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Putting kohl in a newborn's eyes makes them big, beautiful and strong.",
+        "ar": "الكحل بعيون المولود بكبّرها وبحلّيها وبقوّيها."
+      },
+      "fact": {
+        "en": "Some traditional kohl contains a great deal of lead, which is poisonous. The FDA in the United States says lead sometimes makes up more than half the weight of kohl products, and it knows of lead poisoning in children linked to kohl.",
+        "ar": "بعض أنواع الكحل التقليدي تحتوي كمية كبيرة من الرصاص، وهو مادة سامّة. تقول إدارة الغذاء والدواء الأمريكية (FDA) إن الرصاص يشكّل أحياناً أكثر من نصف وزن منتجات الكحل، وإنها تعلم بحالات تسمّم بالرصاص عند أطفال مرتبطة بالكحل."
+      },
+      "why": {
+        "en": "Kohl has a long and respected place in our culture, and a 2025 Jordanian study lists kohl in newborns' eyes among traditional practices in rural Jordan. The problem is not the custom but what some powders contain: the FDA says long exposure to lead, even at low levels, may lead to learning and behaviour problems.",
+        "ar": "للكحل مكانة قديمة ومحترمة في ثقافتنا، وتذكر دراسة أردنية نُشرت عام 2025 وضع الكحل في عيون المولود بين الممارسات التقليدية في أرياف الأردن. المشكلة ليست في العادة، بل فيما تحتويه بعض المساحيق: تقول الإدارة إن التعرّض الطويل للرصاص، حتى بكميات قليلة، قد يؤدي إلى مشكلات في التعلّم والسلوك."
+      },
+      "step": {
+        "en": "Keep kohl away from your baby's eyes. If your child has had kohl often, ask your doctor or health centre whether a blood lead test is needed.",
+        "ar": "أبعدي الكحل عن عينَي طفلك. وإذا استُعمل له الكحل كثيراً، اسألي الطبيب أو المركز الصحي هل يحتاج إلى فحص الرصاص في الدم."
+      },
+      "topicId": "child-newborn-care",
+      "cardId": "",
+      "src": [
+        "H-FDA-KOHL-LEAD",
+        "H-HEALTHCARE-JORDAN-NEWBORN-PRACTICES"
+      ]
+    },
+    {
+      "id": "rm-children-11",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Anise, chamomile or a herbal mixture is the best cure for a baby's colic.",
+        "ar": "اليانسون والبابونج أو خلطة الأعشاب أحسن علاج لمغص الرضيع."
+      },
+      "fact": {
+        "en": "The NHS in the United Kingdom says anti-colic drops and herbal or probiotic supplements are not recommended for colic, because there is no evidence they help. Colic should get better by around 3 or 4 months of age.",
+        "ar": "تقول هيئة الخدمات الصحية الوطنية في بريطانيا (NHS) إن نقط المغص والمكمّلات العشبية أو مكمّلات البروبيوتيك غير موصى بها للمغص، لأنه لا دليل على أنها تفيد. ويُتوقّع أن يتحسّن المغص بحلول عمر 3 أو 4 أشهر تقريباً."
+      },
+      "why": {
+        "en": "Herbal drinks are a loving tradition passed between generations, and endless crying is exhausting. A 2025 study in northern Jordan heard of anise tea given to newborns to soothe the stomach. WHO advises only breast milk for the first six months, with no other food or drink.",
+        "ar": "مشروبات الأعشاب عادة محبّة تتناقلها الأجيال، والبكاء المتواصل مرهق. وقد سمعت دراسة أُجريت عام 2025 في شمال الأردن عن إعطاء المولود اليانسون لتهدئة بطنه. لكن منظمة الصحة العالمية توصي بحليب الأم وحده في الأشهر الستة الأولى، دون أي طعام أو شراب آخر."
+      },
+      "step": {
+        "en": "If the crying worries you, or your baby seems unwell, contact your doctor or health centre. Ask someone you trust to take turns with you so you can rest.",
+        "ar": "إذا أقلقك البكاء أو بدا طفلك مريضاً، تواصلي مع الطبيب أو المركز الصحي. واطلبي من شخص تثقين به أن يتناوب معك على حمل الطفل لترتاحي قليلاً."
+      },
+      "topicId": "child-newborn-care",
+      "cardId": "",
+      "src": [
+        "H-NHS-COLIC",
+        "H-HEALTHCARE-JORDAN-NEWBORN-PRACTICES",
+        "H-WHO-IYCF-FACT-SHEET"
+      ]
+    },
+    {
+      "id": "rm-children-12",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A yellow newborn just needs to be put in the sun by the window, and the jaundice will go.",
+        "ar": "المولود المصفرّ بس حطّوه بالشمس جنب الشبّاك، وبتروح الصفرة."
+      },
+      "fact": {
+        "en": "Putting a baby in sunlight is not a safe way to treat jaundice, says the American Academy of Pediatrics. When treatment is needed, babies are placed under special lights, called phototherapy, usually in hospital. A doctor decides whether this is needed.",
+        "ar": "وضع المولود في الشمس ليس طريقة آمنة لعلاج اليرقان (الصفرة)، بحسب الأكاديمية الأمريكية لطب الأطفال. وعندما يلزم العلاج، يوضع الطفل تحت أضواء خاصة تُسمّى العلاج الضوئي، وغالباً في المستشفى. والطبيب هو من يقرّر الحاجة إليه."
+      },
+      "why": {
+        "en": "Sun by the window is an old and gentle habit, and doctors do use light to treat jaundice, which is where the idea comes from. But relying on the sun can delay a check for jaundice that needs treatment.",
+        "ar": "الشمس عند الشبّاك عادة قديمة ولطيفة، والأطباء يستعملون الضوء فعلاً لعلاج اليرقان، ومن هنا جاءت الفكرة. لكن الاعتماد على الشمس قد يؤخّر فحص يرقان يحتاج إلى علاج."
+      },
+      "step": {
+        "en": "If your newborn looks yellow, contact your doctor, midwife or health centre today so they can check the baby. Yellowing that starts in the first 24 hours needs prompt contact.",
+        "ar": "إذا بدا مولودك مصفرّاً، تواصلي اليوم مع الطبيب أو القابلة أو المركز الصحي ليفحصوه. والصفرة التي تبدأ في أول 24 ساعة من العمر تستدعي التواصل معهم دون تأخير."
+      },
+      "topicId": "child-newborn-care",
+      "cardId": "",
+      "src": [
+        "H-AAP-JAUNDICE-NEWBORNS"
+      ]
+    },
+    {
+      "id": "rm-children-13",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A baby walker helps the baby learn to walk earlier.",
+        "ar": "المشّاية بتساعد الطفل يمشي بدري."
+      },
+      "fact": {
+        "en": "Baby walkers do not help babies learn to walk and can delay walking, says the American Academy of Pediatrics. Most children hurt in walkers roll down stairs, and the AAP has called for a ban on baby walkers.",
+        "ar": "المشّاية لا تساعد الطفل على تعلّم المشي، وقد تؤخّره، بحسب الأكاديمية الأمريكية لطب الأطفال. ومعظم الأطفال الذين يتأذّون في المشّاية يتدحرجون على الدرج، وقد دعت الأكاديمية إلى منع المشّايات."
+      },
+      "why": {
+        "en": "A walker seems to give a baby freedom and tired parents a break. But a baby in a walker moves fast and can reach stairs, things that burn, water and poisons before anyone can stop them.",
+        "ar": "تبدو المشّاية وكأنها تمنح الطفل حرية وتمنح الأهل المتعبين استراحة. لكن الطفل فيها يتحرّك بسرعة، وقد يصل إلى الدرج أو إلى ما يحرق أو إلى الماء أو المواد السامّة قبل أن يلحقه أحد."
+      },
+      "step": {
+        "en": "Give your baby safe time on the floor to roll, crawl and pull up, or use a play area without wheels. If you are worried about your baby's walking, ask your doctor or health centre.",
+        "ar": "امنحي طفلك وقتاً آمناً على الأرض ليتقلّب ويحبو ويقف مستنداً، أو استعملي مكان لعب بلا عجلات. وإذا قلقتِ على مشيه، اسألي الطبيب أو المركز الصحي."
+      },
+      "topicId": "child-home-safety",
+      "cardId": "",
+      "src": [
+        "H-AAP-BABY-WALKERS"
+      ]
+    },
+    {
+      "id": "rm-children-14",
+      "verdict": "partly",
+      "statement": {
+        "en": "A chubby baby is a healthy baby; the fatter the better.",
+        "ar": "الطفل المربرب صحته منيحة، وكل ما كان أسمن كان أحسن."
+      },
+      "fact": {
+        "en": "A healthy baby grows steadily along the growth chart, which is not the same as being as heavy as possible. WHO estimates that 35 million children under 5 were overweight worldwide in 2024.",
+        "ar": "الطفل السليم ينمو بثبات على منحنى النمو، وهذا يختلف عن أن يكون أثقل ما يمكن. وتقدّر منظمة الصحة العالمية أن 35 مليون طفل دون 5 سنوات كانوا يعانون زيادة الوزن حول العالم في عام 2024."
+      },
+      "why": {
+        "en": "Weight gain is a real sign that a baby is feeding well, and families rightly celebrate it. But a 2019 national survey in Jordan found 9% of preschool children overweight or obese, and 22.4% with iron deficiency, so size alone does not show how well a child is nourished.",
+        "ar": "زيادة الوزن علامة حقيقية على أن الطفل يرضع ويأكل جيداً، ومن حق العائلة أن تفرح بها. لكن مسحاً وطنياً في الأردن عام 2019 وجد أن 9% من الأطفال دون سن المدرسة لديهم زيادة وزن أو سمنة، وأن 22.4% لديهم نقص في الحديد، فالحجم وحده لا يكشف جودة التغذية."
+      },
+      "step": {
+        "en": "At each check, ask the health centre to plot your child's weight and length on the growth chart and explain what the line shows.",
+        "ar": "في كل زيارة، اطلبي من المركز الصحي أن يسجّل وزن طفلك وطوله على منحنى النمو، وأن يشرح لك ما يعنيه الخط."
+      },
+      "topicId": "child-growth-development",
+      "cardId": "",
+      "src": [
+        "H-WHO-OBESITY-OVERWEIGHT",
+        "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024",
+        "H-NHS-BABY-WEIGHT-HEIGHT"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "H-WHO-BREASTFEEDING-QA",
+      "title": "Breastfeeding",
+      "publisher": "World Health Organization (WHO), Questions and answers",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/breastfeeding",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-CDC-FOODS-DRINKS-AVOID",
+      "title": "Foods and Drinks to Avoid or Limit",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-ENOUGH-MILK",
+      "title": "Breastfeeding: is my baby getting enough milk? - NHS",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-problems/enough-milk/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-AAP-BACK-SLEEPING-CONCERNS",
+      "title": "Putting Back-Sleeping Concerns to Rest - HealthyChildren.org",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/putting-back-sleeping-concerns-to-rest.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP",
+      "title": "How to Keep Your Sleeping Baby Safe: AAP Policy Explained",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-NHS-TEETHING-SYMPTOMS",
+      "title": "Baby teething symptoms",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/babys-development/teething/baby-teething-symptoms/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-AAP-FEVER-WHEN-TO-CALL",
+      "title": "Fever: When to Call the Pediatrician",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-NHS-FEVER-CHILDREN",
+      "title": "High temperature (fever) in children",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/fever-in-children/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-MANAGE-COMMON-COLD",
+      "title": "Manage Common Cold",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/common-cold/treatment/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-SPJ-JORDAN-PARENTS-ANTIBIOTICS",
+      "title": "An exploration of parents' knowledge, attitudes and practices towards the use of antibiotics in childhood upper respiratory tract infections in a tertiary Jordanian Hospital",
+      "publisher": "Saudi Pharmaceutical Journal (Abu Hammour K et al.), doi:10.1016/j.jsps.2018.04.006",
+      "url": "https://doi.org/10.1016/j.jsps.2018.04.006",
+      "year": "2018",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-FDA-CAUTION-COUGH-COLD-KIDS",
+      "title": "Use Caution When Giving Cough and Cold Products to Kids",
+      "publisher": "U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-FDA-FAQ-CHILDREN-COUGH-COLD",
+      "title": "Frequently Asked Question on Children’s Cough and Cold Medicines",
+      "publisher": "U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/drugs/information-drug-class/frequently-asked-question-childrens-cough-and-cold-medicines",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-MHRA-PAR-CODEINE-COUGH-UNDER-18",
+      "title": "MHRA Public Assessment Report: Oral liquid cough medicines containing codeine should not be used in those aged less than 18 years",
+      "publisher": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+      "url": "https://assets.publishing.service.gov.uk/media/5df7610e40f0b60941ffefd8/Oral_liquid_cough_medicines_containing_codeine_should_not_be_used_in_those_aged_less_than_18_years.pdf",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-WHO-DIARRHOEAL-DISEASE",
+      "title": "Diarrhoeal disease",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-JPS-PAEDIATRIC-GASTROENTERITIS-CONSENSUS-2022",
+      "title": "National Consensus for the Management of Acute Gastroenteritis in Jordanian Children: Consensus Recommendations Endorsed by the Jordanian Paediatric Society",
+      "publisher": "International Journal of Pediatrics (Rawashdeh M and others; endorsed by the Jordanian Paediatric Society)",
+      "url": "https://doi.org/10.1155/2022/4456232",
+      "year": "2022",
+      "jurisdiction": "JO",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-FDA-KOHL-LEAD",
+      "title": "Kohl, Kajal, Al-Kahal, Surma, Tiro, Tozali, or Kwalli: By Any Name, Beware of Lead Poisoning",
+      "publisher": "U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/cosmetics/cosmetic-products/kohl-kajal-al-kahal-surma-tiro-tozali-or-kwalli-any-name-beware-lead-poisoning",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-HEALTHCARE-JORDAN-NEWBORN-PRACTICES",
+      "title": "Women's Perceptions on Newborn Care Practices, Knowledge Sources, Benefits, and Challenges in Rural Northern Jordan: A Qualitative Study",
+      "publisher": "Healthcare (Basel) (peer-reviewed journal; authors from Jordanian universities; PubMed record, doi 10.3390/healthcare14010052)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41516983/",
+      "year": "2025",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-NHS-COLIC",
+      "title": "Colic - NHS",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/conditions/colic/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-IYCF-FACT-SHEET",
+      "title": "Infant and young child feeding",
+      "publisher": "World Health Organization (WHO), fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-AAP-JAUNDICE-NEWBORNS",
+      "title": "Jaundice in Newborns - HealthyChildren.org",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/jaundice.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAP-BABY-WALKERS",
+      "title": "Baby Walkers: A Dangerous Choice - HealthyChildren.org",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/baby-walkers-a-dangerous-choice.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-WHO-OBESITY-OVERWEIGHT",
+      "title": "Obesity and overweight",
+      "publisher": "World Health Organization (WHO)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024",
+      "title": "Evaluation of micronutrient and nutritional status among preschool children in Jordan: results from a Nationwide survey",
+      "publisher": "Frontiers in Nutrition (Barham R and colleagues; Ministry of Health, Jordan, with WFP, UNICEF and WHO authors)",
+      "url": "https://doi.org/10.3389/fnut.2024.1423904",
+      "year": "2024",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-NHS-BABY-WEIGHT-HEIGHT",
+      "title": "Your baby's weight and height - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/baby/babys-development/height-weight-and-reviews/baby-height-and-weight/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole set: how the check was done",
+        "verdict": "confirmed",
+        "note": "Independent check on 2026-12-09 by a checker who did not write the draft. 10 web searches (the limit), each aimed at one authority: who.int (breastfeeding and water; diarrhoeal disease; obesity and overweight), fda.gov (children's cough and cold medicines; kohl), healthychildren.org (back sleeping and spit-up; baby walkers; jaundice and sunlight), nhs.uk (colic; teething). No page fetches; pages were seen as search results (title, address and passages). PubMed records were read for PMIDs 30202217, 39114127, 36082204 and 41516983 (full text of the last in PubMed Central). All 14 items kept; none removed."
+      },
+      {
+        "point": "rm-children-01",
+        "verdict": "adjusted",
+        "note": "WHO Q&A 'Breastfeeding' seen in a who.int search result: no water under six months even in hot weather, breast milk more than 80% water, extra breastfeed if thirsty, water can cause diarrhoea and malnutrition and may make the baby drink less breast milk. The draft's 'fills a small stomach' was not seen and was replaced by the WHO wording."
+      },
+      {
+        "point": "rm-children-02",
+        "verdict": "adjusted",
+        "note": "Honey on the CDC page 'Foods and Drinks to Avoid or Limit' is recorded as confirmed in child-starting-solids.json (not before 12 months; not in food, water, formula or on a dummy; botulism). 'Severe food poisoning' changed to 'a severe type of food poisoning', the CDC wording. The draft's lines that honey is good for older children and that a baby's gut cannot deal with spores were not seen in any source and were removed."
+      },
+      {
+        "point": "rm-children-03",
+        "verdict": "adjusted",
+        "note": "Rewritten on the NHS 'enough milk' passages recorded as seen in preg-breastfeeding.json (from day 5 at least 6 heavy, wet nappies every 24 hours; swallowing seen and heard; content after most feeds; talk to a midwife, health visitor or breastfeeding specialist if worried). Not seen and removed: 'most mothers can make enough milk', 'steady weight gain' as an NHS sign, and the NHS line that formula top-ups lower supply."
+      },
+      {
+        "point": "rm-children-04",
+        "verdict": "adjusted",
+        "note": "healthychildren.org search result (2026-12-09): back sleeping for babies who spit up or have reflux; 'no evidence that choking is more frequent among infants lying on their backs'; the gag reflex makes babies cough up or swallow fluid; keep the mattress flat; keep blankets, pillows and bumper pads out of the crib. Draft wording 'do not choke more ... because the airway and gag reflex protect them' changed to the seen phrases. Every sleep and lower sudden infant death risk rest on child-safe-sleep.json, whose whole-topic check is confirmed."
+      },
+      {
+        "point": "H-AAP-BACK-SLEEPING-CONCERNS",
+        "verdict": "unconfirmed",
+        "note": "Title and address seen in a healthychildren.org search result, 2026-12-09, but the result pooled several AAP pages ('Putting Back-Sleeping Concerns to Rest', 'Where We Stand: Back To Sleep', 'What is the safest sleep solution for my baby with reflux?', 'How to Keep Your Sleeping Baby Safe'). Which page carries the exact choking and gag reflex sentences is not settled; read the live page before release."
+      },
+      {
+        "point": "rm-children-05",
+        "verdict": "adjusted",
+        "note": "NHS 'Baby teething symptoms - NHS' seen in an nhs.uk search result, 2026-12-09: slightly raised temperature below 38C; no evidence teething causes diarrhoea; get medical advice for symptoms causing concern. Fact kept. The 'why' line that teeth come through at the same age as first infections was not seen and was replaced."
+      },
+      {
+        "point": "rm-children-06",
+        "verdict": "adjusted",
+        "note": "Both sources reused from dis-fever-child.json, where their checks are confirmed (AAP: younger than 3 months with 38.0C or higher; NHS: 38C or higher under 3 months at the urgent level). The draft's 'can become seriously ill quickly, fever may be the only early sign' was not in either recorded extract and was replaced by what both authorities say."
+      },
+      {
+        "point": "rm-children-07",
+        "verdict": "adjusted",
+        "note": "CDC 'Manage Common Cold': only 'antibiotics do not work against the viruses that cause colds' is recorded as seen (child-cough-cold.json). The draft's 'gets better on its own' and the green or yellow mucus line were not seen and were removed. PubMed record PMID 30202217 read: 1,301 parents, Jordanian University Hospital, 72.4% believed a child with fever should be given an antibiotic, nearly half believed antibiotics have no adverse effects. 'Side effects and resistance' removed as unsourced."
+      },
+      {
+        "point": "rm-children-08",
+        "verdict": "adjusted",
+        "note": "fda.gov search result, 2026-12-09: FDA does not recommend OTC cough and cold medicines for children under 2, serious and potentially life-threatening side effects; the FDA FAQ page lists convulsions, rapid heart rates and death as reported side effects, so that page was added as H-FDA-FAQ-CHILDREN-COUGH-COLD (new id, not used elsewhere). The UK position (not under 6) was added from the MHRA report reused from child-cough-cold.json, so the difference between countries is named. 'Not shown to help small children much' was not seen and was removed."
+      },
+      {
+        "point": "H-MHRA-PAR-CODEINE-COUGH-UNDER-18",
+        "verdict": "unconfirmed",
+        "note": "Reused unchanged from child-cough-cold.json, where a gov.uk search result showed the Commission on Human Medicines conclusion that OTC cough and cold medicines should not be used under 6. Its title was cut off in that result and its year was not seen; not searched again in this check."
+      },
+      {
+        "point": "rm-children-09",
+        "verdict": "adjusted",
+        "note": "WHO 'Diarrhoeal disease' seen in a who.int search result, 2026-12-09: ORS of clean water, sugar and salt; zinc course; continuing nutrient-rich foods including breast milk breaks the cycle of malnutrition and diarrhoea. PubMed record PMID 36082204 (Jordanian Paediatric Society consensus, 2022) read: ORS, continued feeding, avoiding routine antibiotics; source reused unchanged from child-diarrhoea-vomiting.json. Zinc dropped from the fact to avoid anything like a dose; 'the real danger is losing fluids' was not seen and was removed."
+      },
+      {
+        "point": "rm-children-10",
+        "verdict": "adjusted",
+        "note": "FDA kohl page seen in an fda.gov search result, 2026-12-09: lead sometimes more than half the weight; FDA aware of kohl-related lead poisoning in US children; ask a healthcare provider to test children; chronic low-level exposure may lead to learning and behaviour problems. 'Harm a growing brain, often without early signs' replaced with the FDA wording. Jordan evidence added: PubMed Central full text of PMID 41516983 lists kohl on newborns' eyes among traditional practices in rural Jordan (from earlier studies it cites)."
+      },
+      {
+        "point": "rm-children-11",
+        "verdict": "adjusted",
+        "note": "NHS 'Colic - NHS' seen in an nhs.uk search result, 2026-12-09: anti-colic drops, herbal or probiotic supplements not recommended and no evidence they help; better by around 3 or 4 months; see a GP if worried. Not seen and removed: 'holding, rocking and winding' as NHS advice, 'herbs not tested for safety in babies', and the urgent-help cry list. Added: the Jordanian study (anise tea given to newborns to soothe the stomach, PMID 41516983) and WHO's breast milk only for six months, from H-WHO-IYCF-FACT-SHEET reused from preg-breastfeeding.json, where it is recorded as seen."
+      },
+      {
+        "point": "H-WHO-IYCF-FACT-SHEET",
+        "verdict": "unconfirmed",
+        "note": "Reused unchanged. In preg-breastfeeding.json and med-breastfeeding.json its address and title were seen in who.int results, but the results did not say whether 'no other food or drink, not even water' sits on this fact sheet or on the WHO 'Breastfeeding' topic page. Not searched again in this check."
+      },
+      {
+        "point": "rm-children-12",
+        "verdict": "adjusted",
+        "note": "AAP 'Jaundice in Newborns' seen in a healthychildren.org search result, 2026-12-09: sunlight is not a safe way to treat jaundice; special lights, typically in hospital and sometimes at home; jaundice starting in the first 24 hours calls for prompt medical contact. 'Given in hospital' changed to 'usually in hospital'; 'sunlight cannot be measured or controlled' was not seen and was removed. The 24-hour sign was added to the step."
+      },
+      {
+        "point": "rm-children-13",
+        "verdict": "adjusted",
+        "note": "AAP 'Baby Walkers: A Dangerous Choice' seen in a healthychildren.org search result, 2026-12-09: walkers do not help and can delay walking; most children hurt in walkers roll down stairs; burns, drowning and poisoning; AAP call for a ban; stationary activity centres and play yards instead. 'Hot drinks and heaters' replaced with the hazards seen. The result did not say which AAP page carries the ban sentence, and 'wheeled' was dropped."
+      },
+      {
+        "point": "rm-children-14",
+        "verdict": "adjusted",
+        "note": "WHO 'Obesity and overweight' seen in a who.int search result, 2026-12-09: an estimated 35 million children under 5 overweight in 2024. PubMed record PMID 39114127 read: overweight or obesity 9% of preschool children; iron deficiency 22.4%. The abstract gives two different vitamin D figures (22.9% and 27.7%), so vitamin D was left out. The draft's 'a round child can still lack nutrients' implied a link the survey does not report and was reworded. Growth along the chart rests on H-NHS-BABY-WEIGHT-HEIGHT, confirmed in child-growth-development.json."
+      },
+      {
+        "point": "H-AAP-BABY-WALKERS, H-AAP-JAUNDICE-NEWBORNS, H-NHS-COLIC, H-FDA-KOHL-LEAD, H-WHO-OBESITY-OVERWEIGHT, H-FDA-FAQ-CHILDREN-COUGH-COLD",
+        "verdict": "confirmed",
+        "note": "New ids, not used elsewhere in health/ or rumours/. Each title and address was seen in a search result on 2026-12-09."
+      },
+      {
+        "point": "H-WHO-BREASTFEEDING-QA, H-WHO-DIARRHOEAL-DISEASE, H-FDA-CAUTION-COUGH-COLD-KIDS, H-NHS-TEETHING-SYMPTOMS, H-AAP-HEALTHYCHILDREN-SAFE-SLEEP",
+        "verdict": "confirmed",
+        "note": "Reused ids with the same address and title as in the library files; each was seen again in a search result on 2026-12-09."
+      },
+      {
+        "point": "H-CDC-FOODS-DRINKS-AVOID, H-NHS-ENOUGH-MILK, H-AAP-FEVER-WHEN-TO-CALL, H-NHS-FEVER-CHILDREN, H-CDC-MANAGE-COMMON-COLD, H-NHS-BABY-WEIGHT-HEIGHT",
+        "verdict": "confirmed",
+        "note": "Not searched again; reused unchanged from library topic files whose checks record the address, title and the passages used here as seen on 2026-12-09."
+      },
+      {
+        "point": "H-SPJ-JORDAN-PARENTS-ANTIBIOTICS, H-BARHAM-JORDAN-JNMNS-CHILDREN-2024, H-JPS-PAEDIATRIC-GASTROENTERITIS-CONSENSUS-2022, H-HEALTHCARE-JORDAN-NEWBORN-PRACTICES",
+        "verdict": "confirmed",
+        "note": "PubMed records seen on 2026-12-09 (PMIDs 30202217, 39114127, 36082204, 41516983); titles and DOIs match the entries, which are reused unchanged."
+      },
+      {
+        "point": "No Jordanian Ministry of Health page",
+        "verdict": "unconfirmed",
+        "note": "No Ministry of Health page on these beliefs was found by the researcher, and none was searched for in this check. Jordanian evidence comes from the Jordanian Paediatric Society consensus, the national nutrition survey (Ministry of Health authors) and two Jordanian studies."
+      }
+    ]
+  }
+}

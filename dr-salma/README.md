@@ -4,11 +4,29 @@ Dr Salma is the virtual health educator of the campaign "A Dose of Awareness" (�
 
 The app works entirely on the visitor's phone, from a knowledge base kept in this folder. It has no running cost as shipped: every paid part is optional and switched off.
 
+## The names
+
+The doctor is Dr Salma «د. سلمى». Her own app, this folder used on its own, is called **Mamadose «مامادوز»**. The project gives two more apps from the campaign site at the top of the repository:
+
+| App | Arabic | English | Store name | App id |
+|---|---|---|---|---|
+| Both doctors, the person picks one | ميغادوز | Megadose | Megadose: Dr Omar and Dr Salma / «ميغادوز: د. عمر ود. سلمى» | `jo.edu.ju.megadose` |
+| Dr Omar alone | جرعة وعي | A Dose of Awareness | A Dose of Awareness: Dr Omar / «جرعة وعي: د. عمر» | `jo.edu.ju.doseofawareness` |
+| Dr Salma alone (this folder) | مامادوز | Mamadose | Mamadose: Dr Salma / «مامادوز: د. سلمى» | `jo.edu.ju.mamadose` |
+
+The campaign itself keeps its name, «جرعة وعي» / "A Dose of Awareness", on its certificates, its checker, its About page and in every credit line.
+
+Each name is one setting. Her app's name is `appName` in `public/assets/js/config.js`: the page title, the About page, the text she shares and, after `npm run build`, the app's card for phones read it. The names of the other two apps are `names` in `assets/js/config.js` at the top of the repository. The phone projects carry the name and the id in their own files (`capacitor.config.json`, `android/app/build.gradle`, `android/app/src/main/res/values*/strings.xml`, `ios/App/App/Info.plist`, `ios/App/App/ar.lproj/InfoPlist.strings`, `ios/App/App.xcodeproj/project.pbxproj`), so a change of name there is a change in those files too.
+
+In pharmacy "megadose" means a dose far above the recommended amount, so a store reviewer may read the name that way; the owner chose it knowingly.
+
 ## The one action that makes it live
 
 Merge the pull request whose title begins with "Dr Salma" into the `main` branch of the repository (page **Pull requests**, button **Merge pull request**). Two minutes later the app opens at:
 
 `https://samarjmelhem-maker.github.io/dose-of-awareness/dr-salma/`
+
+Her own app, Mamadose, opens at the same address followed by `public/?solo=1`.
 
 The steps, with pictures of what to expect, are in [docs/guide-web.md](docs/guide-web.md).
 

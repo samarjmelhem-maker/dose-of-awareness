@@ -36,7 +36,7 @@ On Android (Chrome): open the address, press the three dots, then **Add to Home 
 
 On iPhone (Safari): open the address, press the share square, then **Add to Home Screen**, then **Add**.
 
-**You should see** Dr Salma's blue icon among the phone's apps. Opened from there, the app fills the screen and also opens without a connection.
+**You should see** Dr Salma's blue icon among the phone's apps, named «مامادوز» (Mamadose), the name of her own app. The name is the setting `appName` in the settings file. Opened from there, the app fills the screen and also opens without a connection.
 
 ## 4. The settings file
 

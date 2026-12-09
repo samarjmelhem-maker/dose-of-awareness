@@ -52,6 +52,8 @@
   var mf = document.querySelector('link[rel="manifest"]');
   if (mf) mf.setAttribute("href", "manifest-omar.webmanifest");
   Array.prototype.forEach.call(document.querySelectorAll("meta[data-omar]"), function (m) { m.setAttribute("content", m.getAttribute("data-omar")); });
+  var tt = document.querySelector("title[data-omar]");
+  if (tt) document.title = tt.getAttribute("data-omar");
 
   /* A last safeguard for links drawn by any script: the edition goes with the visitor. */
   if (carry) {

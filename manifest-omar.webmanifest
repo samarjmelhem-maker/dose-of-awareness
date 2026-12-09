@@ -1,6 +1,6 @@
 {
-  "name": "جرعة وعي · د. عمر",
-  "short_name": "جرعة وعي · د. عمر",
+  "name": "جرعة وعي",
+  "short_name": "جرعة وعي",
   "description": "ثمانية مطاعيم على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك د. عمر.",
   "lang": "ar",
   "dir": "rtl",
@@ -51,8 +51,8 @@
   ],
   "translations": {
     "en": {
-      "name": "Dose of Awareness: Dr Omar",
-      "short_name": "Dose of Awareness: Dr Omar",
+      "name": "A Dose of Awareness",
+      "short_name": "A Dose of Awareness",
       "description": "Eight vaccines through the year, two in each season. Trusted information from the Ministry of Health and WHO, explained by healthcare students, and Dr Omar answers your questions."
     }
   }

@@ -19,6 +19,11 @@
   /* The Dr Omar edition (edition.js): the site as it was before the second doctor joined. Pages of the merged app lead to his. */
   var solo = !!(DW.edition && DW.edition() === "omar"), ALIAS = solo ? { doctors: "omar", "about-salma": "about-omar" } : {};
   var carry = DW.edition && DW.edition.href ? DW.edition.href : function (u) { return u; };
+  /* The name of this app (config.js, names): the merged app's name, or the Dr Omar app's name in his edition. The campaign
+     keeps its own name on its own pages; the app's own pages (APP_PAGES) carry the app's name in their title. */
+  var NAMES = C.names || {}, appName = (solo ? NAMES.omar : NAMES.both) || C.campaign, campName = NAMES.campaign || C.campaign;
+  var ownName = !!(appName && campName && appName.ar !== campName.ar);
+  var APP_PAGES = ["home", "today", "doctors", "about-omar", "about-salma", "omar", "record", "play", "games", "myths", "videos"];
   var embed = /[?&]embed=1/.test(location.search);
   var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
   /* The full view: every season open, for presenting the whole site. It is entered through the page dr-samar-melhem/ and lasts for the browser tab. */
@@ -221,7 +226,7 @@
   function headerHTML(p) {
     var s = sections();
     return ribbonHTML() +
-      '<div class="top"><div class="wrap"><a class="brand" href="' + link(homeId()) + '">' + logosHTML("ulogo") + DROP + '<span class="bn"><b>' + T(C.campaign) + "</b><small>" + T(C.unit) + '</small></span></a><nav class="nav" aria-label="' + L("أقسام الموقع", "Site sections") + '">' +
+      '<div class="top"><div class="wrap"><a class="brand" href="' + link(homeId()) + '">' + logosHTML("ulogo") + DROP + '<span class="bn"><b>' + T(appName) + "</b><small>" + (ownName ? L("من حملة ", "from the ") + T(campName) + L("", " campaign") : T(C.unit)) + '</small></span></a><nav class="nav" aria-label="' + L("أقسام الموقع", "Site sections") + '">' +
       s.filter(function (i) { return !i[2]; }).slice(0, 6).map(function (i) { return navA(i, p, true); }).join("") + "</nav>" +
       '<button class="langbtn" data-act="lang" lang="' + (lang === "ar" ? "en" : "ar") + '">' + (lang === "ar" ? "English" : "العربية") + "</button>" +
       '<details class="menu"><summary aria-label="' + L("القائمة", "Menu") + '">' + icon("menu") + '</summary><div class="sheet">' + s.map(function (i) { return navA(i, p); }).join("") + "</div></details></div></div>";
@@ -537,7 +542,7 @@
     qsa("img[data-opt]").forEach(function (im) { im.addEventListener("error", function () { im.remove(); }); });
     wmFix();
     var v = vac(p);
-    document.title = (v ? short(T(v.vac)) : DW.titles[p] ? DW.titles[p]() : T(C.slogan)) + (p === "home" ? "" : " - " + T(C.campaign));
+    document.title = (v ? short(T(v.vac)) : DW.titles[p] ? DW.titles[p]() : T(C.slogan)) + (p === "home" ? (ownName ? " - " + T(appName) : "") : " - " + T(APP_PAGES.indexOf(p) >= 0 ? appName : C.campaign));
     if (DW.after[p]) DW.after[p]();
     if (!keep) window.scrollTo(0, 0);
     if (embed && framed) { try { window.parent.postMessage({ dwHeight: document.documentElement.scrollHeight }, "*"); } catch (e) {} }
@@ -547,7 +552,7 @@
   document.addEventListener("input", function (e) { var el = e.target.closest ? e.target.closest("[data-input]") : null; if (el && DW.acts[el.getAttribute("data-input")]) DW.acts[el.getAttribute("data-input")](el, e); });
   window.addEventListener("hashchange", function () { render(false); });
 
-  DW.app = { solo: solo, L: L, T: T, esc: esc, qs: qs, qsa: qsa, vac: vac, link: link, refs: refs, wmHTML: wmHTML, wmFix: wmFix, refNames: refNames, refText: refText, srcName: srcName, srcList: srcList, srcOf: srcOf, short: short, nameHTML: nameHTML, plainHTML: plainHTML, pict: pict, store: store, send: send, api: api, apiGet: apiGet, apiPost: apiPost, hasApi: hasApi, apiRoot: apiRoot, out: out, shuffle: shuffle, filmHTML: filmHTML, mythHTML: mythHTML, cardHTML: cardHTML, stamps: stamps, fmtDate: fmtDate, parseDate: parseDate, today: today, framed: framed, embed: embed, isApp: isApp, route: route, homeId: homeId, render: render, lang: function () { return lang; }, VIDS: VIDS, icon: icon, addMonths: addMonths, addDays: addDays, shareRow: shareRow,
+  DW.app = { solo: solo, appName: appName, L: L, T: T, esc: esc, qs: qs, qsa: qsa, vac: vac, link: link, refs: refs, wmHTML: wmHTML, wmFix: wmFix, refNames: refNames, refText: refText, srcName: srcName, srcList: srcList, srcOf: srcOf, short: short, nameHTML: nameHTML, plainHTML: plainHTML, pict: pict, store: store, send: send, api: api, apiGet: apiGet, apiPost: apiPost, hasApi: hasApi, apiRoot: apiRoot, out: out, shuffle: shuffle, filmHTML: filmHTML, mythHTML: mythHTML, cardHTML: cardHTML, stamps: stamps, fmtDate: fmtDate, parseDate: parseDate, today: today, framed: framed, embed: embed, isApp: isApp, route: route, homeId: homeId, render: render, lang: function () { return lang; }, VIDS: VIDS, icon: icon, addMonths: addMonths, addDays: addDays, shareRow: shareRow,
     QS: QS, seasonOf: seasonOf, seasonOpen: seasonOpen, isOpen: isOpen, openVids: openVids, currentSeason: currentSeason, nextSeason: nextSeason, clock: clock, daysTo: daysTo, fmtDay: fmtDay, fmtMonths: fmtMonths, lockNote: lockNote, lc: lc, launch: launch, pre: pre, previewOn: previewOn, full: full, review: review };
   DW.start = function () {
     var rb = qs('meta[name="robots"]'); if (rb && !previewOn) rb.setAttribute("content", "index, follow");

@@ -1,7 +1,7 @@
 {
-  "name": "جرعة وعي",
-  "short_name": "جرعة وعي",
-  "description": "ثمانية مطاعيم على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك طبيبان افتراضيان بالذكاء الاصطناعي: د. عمر عن المطاعيم، ود. سلمى عن صحة المرأة والطفل.",
+  "name": "ميغادوز",
+  "short_name": "ميغادوز",
+  "description": "«ميغادوز» من حملة جرعة وعي. ثمانية مطاعيم على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك طبيبان افتراضيان بالذكاء الاصطناعي: د. عمر عن المطاعيم، ود. سلمى عن صحة المرأة والطفل.",
   "lang": "ar",
   "dir": "rtl",
   "id": "./",
@@ -52,5 +52,12 @@
       "name": "العب وتعلّم",
       "url": "./index.html?app=1&edition=both#play"
     }
-  ]
+  ],
+  "translations": {
+    "en": {
+      "name": "Megadose",
+      "short_name": "Megadose",
+      "description": "Megadose, from the A Dose of Awareness campaign. Eight vaccines through the year, two in each season. Trusted information from the Ministry of Health and WHO, explained by healthcare students, and two virtual doctors run by AI answer your questions: Dr Omar on vaccines and Dr Salma on women's and children's health."
+    }
+  }
 }

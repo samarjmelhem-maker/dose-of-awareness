@@ -1,6 +1,6 @@
 {
-  "appId": "jo.edu.ju.doseofawareness.drsalma",
-  "appName": "Dr Salma",
+  "appId": "jo.edu.ju.mamadose",
+  "appName": "Mamadose",
   "webDir": "public",
   "android": {
     "backgroundColor": "#FBF6EE",

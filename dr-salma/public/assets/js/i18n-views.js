@@ -139,7 +139,7 @@ export const stringsViews = {
     "visit.print": "اطبع",
     "visit.privacy": "هذه الصفحة تبقى على هذا الجهاز فقط.",
     "visit.clear": "امسح المحادثة وهذه الصفحة",
-    "visit.copyTitle": "زيارتي القادمة (من د. سلمى، حملة «جرعة وعي»)",
+    "visit.copyTitle": "زيارتي القادمة (من د. سلمى في تطبيق «{app}»، من حملة «جرعة وعي»)",
     "visit.copyFoot": "معلومات عامة للتثقيف، ولا تغني عن استشارة الطبيب.",
 
     "sources.title": "المصادر",
@@ -167,6 +167,7 @@ export const stringsViews = {
     "about.evidence.pending": "معلوماتها مبنية على الأدلة العلمية ويراجعها مختصون.",
     "about.evidence.reviewed": "معلوماتها مبنية على الأدلة العلمية وراجعها مختصون.",
     "about.what3": "لا تشخّص، ولا تصف دواءً أو جرعة، ولا تقرّر علاجًا عن أحد. القرار دائمًا مع الطبيب أو الصيدلاني أو المركز الصحي.",
+    "about.app": "«{app}» تطبيق د. سلمى، من حملة «{campaign}» في الجامعة الأردنية.",
     "about.how": "كيف تُصنع الإجابة؟",
     "about.how1t": "علامات الخطر أولًا.",
     "about.how1": "يفحص التطبيق كل سؤال على الجهاز نفسه. إذا دلّ الكلام على حالة طارئة يظهر التنبيه فورًا، قبل أي شيء آخر.",
@@ -358,7 +359,7 @@ export const stringsViews = {
     "visit.print": "Print",
     "visit.privacy": "This page stays on this device only.",
     "visit.clear": "Clear the conversation and this page",
-    "visit.copyTitle": "My next visit (from Dr Salma, A Dose of Awareness)",
+    "visit.copyTitle": "My next visit (from Dr Salma in the {app} app, from the A Dose of Awareness campaign)",
     "visit.copyFoot": "General information for education. It does not replace a doctor's advice.",
 
     "sources.title": "Sources",
@@ -386,6 +387,7 @@ export const stringsViews = {
     "about.evidence.pending": "Her information is evidence-based and under review by specialists.",
     "about.evidence.reviewed": "Her information is evidence-based and reviewed by specialists.",
     "about.what3": "She does not diagnose, prescribe a medicine or a dose, or decide a treatment for anyone. That decision always rests with the doctor, the pharmacist or the health centre.",
+    "about.app": "{app} is Dr Salma's app, from the {campaign} campaign at The University of Jordan.",
     "about.how": "How an answer is made",
     "about.how1t": "Danger signs first.",
     "about.how1": "The app checks each question on the device itself. If the words point to an emergency, the alert appears at once, before anything else.",

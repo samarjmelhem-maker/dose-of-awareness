@@ -35,34 +35,32 @@ const HAIRLINE = [
   [180, -0.86],
 ];
 
-// Short hair (Dr Omar): full on top, close at the sides; it leaves the ears free, comes down in
-// front of them as sideburns that meet the beard, and ends at the nape.
+// Short hair (Dr Omar): full on top, cropped at the sides; it ends well above the ears (the
+// short fade and the sideburns down to the beard are painted on the face) and at the nape.
 const HAIRLINE_SHORT = [
-  [-180, -0.56],
-  [-140, -0.5],
-  [-114, -0.16],
-  [-102, 0.04],
-  [-94, 0.0],
-  [-88, -0.3],
-  [-82, -0.32],
-  [-77, 0.06],
-  [-68, 0.32],
-  [-52, 0.47],
-  [-32, 0.55],
-  [-10, 0.585],
-  [0, 0.59],
-  [10, 0.585],
-  [32, 0.55],
-  [52, 0.47],
-  [68, 0.32],
-  [77, 0.06],
-  [82, -0.32],
-  [88, -0.3],
-  [94, 0.0],
-  [102, 0.04],
-  [114, -0.16],
-  [140, -0.5],
-  [180, -0.56],
+  [-180, -0.52],
+  [-140, -0.46],
+  [-114, -0.1],
+  [-100, 0.12],
+  [-90, 0.1],
+  [-82, 0.07],
+  [-76, 0.12],
+  [-68, 0.33],
+  [-52, 0.5],
+  [-32, 0.6],
+  [-10, 0.635],
+  [0, 0.64],
+  [10, 0.635],
+  [32, 0.6],
+  [52, 0.5],
+  [68, 0.33],
+  [76, 0.12],
+  [82, 0.07],
+  [90, 0.1],
+  [100, 0.12],
+  [114, -0.1],
+  [140, -0.46],
+  [180, -0.52],
 ];
 
 function hairline(psiDeg, H = HAIRLINE) {
@@ -87,17 +85,22 @@ function hairline(psiDeg, H = HAIRLINE) {
 function shortCapPoint(S, ux, uy, uz, s, n, pos, uv, grad) {
   const p = skullPoint(ux, uy, uz, false, S);
   const side = smooth(0.45, 0.84, Math.abs(ux)) * smooth(0.78, 0.36, uy);
-  let T = 0.035 + 0.13 * smooth(0.15, 0.75, uy) * (1 - 0.7 * side);
-  // the quiff: fuller over the front of the crown, a little to one side, lifting off the forehead
-  T += 0.15 * gauss(ux + 0.1, uy - 0.7, 0.5, 0.26) * smooth(-0.2, 0.55, uz);
-  T += 0.07 * gauss(ux + 0.05, uz - 0.8, 0.5, 0.2) * smooth(0.42, 0.6, uy);
+  let T = 0.035 + 0.105 * smooth(0.15, 0.75, uy) * (1 - 0.7 * side);
+  // a little fuller at the temples, so that the top is rounded rather than tall
+  T += 0.03 * gauss(Math.abs(ux) - 0.7, uy - 0.42, 0.16, 0.16);
+  // the quiff: fuller over the front of the crown, a little to one side, lifting up and forward
+  // off the forehead
+  T += 0.1 * gauss(ux + 0.1, uy - 0.64, 0.46, 0.22) * smooth(-0.2, 0.55, uz);
+  T += 0.09 * gauss(ux + 0.06, uz - 0.86, 0.44, 0.17) * smooth(0.5, 0.68, uy);
   // close at the nape and the sideburns
   T *= 1 - 0.55 * smooth(0.0, -0.5, uy);
   const inHair = smooth(0.0, 0.06, s);
   const under = smooth(0.0, -0.04, s);
   const len = Math.hypot(p[0], p[1], p[2]) || 1;
   const k = 1 + (T * inHair) / len - 0.34 * under;
-  const q = headToChest([p[0] * k, p[1] * k, p[2] * k]);
+  // the front of the quiff lifts up and a little forward over the forehead
+  const lift = gauss(ux + 0.06, 0, 0.44, 1) * smooth(0.45, 0.85, uz) * smooth(0.5, 0.68, uy) * inHair;
+  const q = headToChest([p[0] * k, p[1] * k + 0.06 * lift, p[2] * k + 0.035 * lift]);
   pos[n * 3] = q[0];
   pos[n * 3 + 1] = q[1];
   pos[n * 3 + 2] = q[2];
@@ -457,6 +460,38 @@ export function paintHairTexture(colors) {
     x.globalAlpha = a;
     x.fillStyle = g;
     for (const off of [-c.width, 0, c.width]) x.fillRect(px - w + off, 0, w * 2, c.height);
+  }
+  x.globalAlpha = 1;
+  return c;
+}
+
+// Short hair: short, broken strokes that run from the front to the back, rather than long
+// unbroken streaks.
+export function paintShortHairTexture(colors) {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 128;
+  const x = c.getContext("2d");
+  x.fillStyle = colors.base;
+  x.fillRect(0, 0, c.width, c.height);
+  const rnd = makeRng(19);
+  x.lineCap = "round";
+  for (let i = 0; i < 1500; i++) {
+    const px = rnd() * c.width;
+    const py = rnd() * c.height;
+    const len = 6 + rnd() * 22;
+    const r = rnd();
+    const col = r < 0.45 ? colors.dark : r < 0.88 ? colors.mid : colors.light;
+    x.globalAlpha = r < 0.45 ? 0.25 + rnd() * 0.35 : 0.18 + rnd() * 0.3;
+    x.strokeStyle = col;
+    x.lineWidth = 1 + rnd() * 2.2;
+    const bend = (rnd() - 0.5) * 3;
+    for (const off of [-c.width, 0, c.width]) {
+      x.beginPath();
+      x.moveTo(px + off, py);
+      x.quadraticCurveTo(px + off + bend, py + len * 0.5, px + off + bend * 0.4, py + len);
+      x.stroke();
+    }
   }
   x.globalAlpha = 1;
   return c;

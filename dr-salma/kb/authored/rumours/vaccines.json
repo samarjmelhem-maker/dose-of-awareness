@@ -1,0 +1,575 @@
+{
+ "group": "vaccines",
+ "items": [
+  {
+   "id": "rm-vaccines-01",
+   "verdict": "rumour",
+   "statement": {
+    "en": "Too many vaccines at once overload a baby's immune system.",
+    "ar": "كثير مطاعيم بمرّة وحدة بتحمّل مناعة الطفل فوق طاقتها."
+   },
+   "fact": {
+    "en": "Giving several vaccines at the same visit does not overload a baby's immune system. WHO says the evidence shows no harmful effect. Every day a child meets several hundred foreign substances that the immune system responds to, and a common cold brings more of them than vaccines do.",
+    "ar": "إعطاء أكثر من مطعوم في الزيارة نفسها لا يُرهق مناعة الطفل. تقول منظمة الصحة العالمية إن الأدلة لا تُظهر أي ضرر لذلك. فالطفل يتعامل كل يوم مع مئات المواد الغريبة التي تستجيب لها مناعته، ونزلة البرد العادية وحدها تعرّضه لأكثر مما تعرّضه له المطاعيم."
+   },
+   "why": {
+    "en": "It is natural to worry when a small baby has several injections in one day. The American Academy of Pediatrics says the recommended vaccines do not interfere with each other and can be given safely together at one visit.",
+    "ar": "من الطبيعي أن تقلقي حين يأخذ طفلك الصغير أكثر من إبرة في يوم واحد. لكن الأكاديمية الأمريكية لطب الأطفال تقول إن المطاعيم الموصى بها لا تتعارض مع بعضها، ويمكن إعطاؤها معًا بأمان في الزيارة نفسها."
+   },
+   "step": {
+    "en": "At the next vaccine visit, ask the nurse which vaccines your baby is having and what each one protects against.",
+    "ar": "في موعد المطعوم القادم، اسألي الممرضة عن المطاعيم التي سيأخذها طفلك، ومن أي مرض يحمي كل واحد منها."
+   },
+   "topicId": "",
+   "cardId": "",
+   "src": [
+    "H-WHO-MYTHS-FACTS-IMMUNIZATION",
+    "H-AAP-MULTIPLE-VACCINES"
+   ]
+  },
+  {
+   "id": "rm-vaccines-02",
+   "verdict": "rumour",
+   "statement": {
+    "en": "The aluminium and other ingredients in vaccines poison children.",
+    "ar": "الألمنيوم والمواد اللي بالمطاعيم بتسمّم الأطفال."
+   },
+   "fact": {
+    "en": "Vaccines do not poison children. Aluminium salts have been used in some vaccines since the 1930s, and the amount a child gets from the recommended schedule is low and not readily absorbed, according to the US CDC.",
+    "ar": "المطاعيم لا تسمّم الأطفال. أملاح الألمنيوم مستخدمة في بعض المطاعيم منذ ثلاثينيات القرن الماضي، والكمية التي يأخذها الطفل من جدول المطاعيم الموصى به قليلة ولا يمتصّها الجسم بسهولة، بحسب مراكز مكافحة الأمراض والوقاية منها الأمريكية (CDC)."
+   },
+   "why": {
+    "en": "Long chemical names can sound frightening, and the worry is common: in a survey of 939 parents in Jordan in January and February 2024, 63.9% said they worried about side effects. Asking what an ingredient does, and how much of it is in the vaccine, is a fair question.",
+    "ar": "الأسماء الكيميائية الطويلة قد تخيف، وهذا القلق منتشر: في استطلاع شمل 939 من الآباء والأمهات في الأردن في كانون الثاني وشباط 2024، قال 63.9% منهم إنهم قلقون من الآثار الجانبية. والسؤال عن دور كل مادة وكميتها في المطعوم سؤال في محلّه."
+   },
+   "step": {
+    "en": "If an ingredient worries you, write down its name and ask the doctor or pharmacist at your health centre what it does and how much is in the vaccine.",
+    "ar": "إذا أقلقتك مادة معيّنة، اكتبي اسمها واسألي الطبيب أو الصيدلاني في المركز الصحي عن دورها وكميتها في المطعوم."
+   },
+   "topicId": "",
+   "cardId": "",
+   "src": [
+    "H-CDC-ADJUVANTS",
+    "H-IJEHR-JORDAN-PARENT-ATTITUDES-2024"
+   ]
+  },
+  {
+   "id": "rm-vaccines-03",
+   "verdict": "partly",
+   "statement": {
+    "en": "All vaccines contain pork, so they are forbidden for Muslims.",
+    "ar": "كل المطاعيم فيها خنزير، يعني حرام على المسلمين."
+   },
+   "fact": {
+    "en": "In the UK, most routine vaccines contain no pork. Porcine gelatine is used as a stabiliser in only a few, such as the nasal flu spray and one of the MMR vaccines, and a gelatine-free MMR vaccine is available. Muslim scholars differ on whether vaccines containing it are permissible.",
+    "ar": "في المملكة المتحدة، معظم المطاعيم الروتينية لا تحتوي على أي شيء من الخنزير. الجيلاتين المأخوذ من الخنزير يُستخدم مادةً مثبّتة في عدد قليل منها فقط، مثل مطعوم الإنفلونزا الذي يُرشّ في الأنف وأحد مطاعيم الحصبة والنكاف والحصبة الألمانية (MMR)، ويتوفّر مطعوم MMR خالٍ من الجيلاتين. ويختلف علماء المسلمين في حكم المطاعيم التي تحتويه."
+   },
+   "why": {
+    "en": "Caring about what goes into your child's body is part of faith and good parenting, and a few vaccines do contain gelatine. In the UK, the British Fatwa Council ruled in 2022 that the nasal flu vaccine is permissible, while UK health guidance notes that not all Muslim legal schools accept its reasoning.",
+    "ar": "الاهتمام بما يدخل جسم طفلك جزء من الدين ومن حسن التربية، وعدد قليل من المطاعيم فيه جيلاتين فعلًا. في المملكة المتحدة، أجاز المجلس البريطاني للفتوى مطعوم الإنفلونزا الذي يُرشّ في الأنف سنة 2022، وتذكر الإرشادات الصحية البريطانية أن الأساس الذي بُني عليه هذا الحكم (الاستحالة) لا تأخذ به كل المذاهب."
+   },
+   "step": {
+    "en": "Ask your health centre whether the vaccine your child is due contains gelatine and whether another version is available, and speak with a scholar you trust if you need a ruling.",
+    "ar": "اسألي المركز الصحي إن كان المطعوم المقرّر لطفلك يحتوي على جيلاتين، وهل يتوفّر نوع آخر بدونه، واسألي عالمًا تثقين به إذا احتجتِ إلى حكم شرعي."
+   },
+   "topicId": "",
+   "cardId": "",
+   "src": [
+    "H-UKHSA-PORCINE-GELATINE",
+    "H-BFC-FATWA-FLU-GELATINE-2022"
+   ]
+  },
+  {
+   "id": "rm-vaccines-04",
+   "verdict": "rumour",
+   "statement": {
+    "en": "A child with a runny nose or a cold cannot have his vaccine.",
+    "ar": "الطفل المرشّح أو اللي أنفه بسيل ما بصير ياخذ المطعوم."
+   },
+   "fact": {
+    "en": "A mild illness such as a cold, even with a low fever, is not a reason to delay a vaccine, according to the US CDC. A child with a moderate or severe illness has the vaccine once he is better. The nurse or doctor decides on the day.",
+    "ar": "المرض الخفيف مثل الرشح، حتى مع حرارة خفيفة، ليس سببًا لتأجيل المطعوم، بحسب مراكز مكافحة الأمراض والوقاية منها الأمريكية (CDC). أما الطفل المصاب بمرض متوسط أو شديد فيأخذ المطعوم بعد أن يتحسّن. والممرضة أو الطبيب يقرّران في يوم الموعد."
+   },
+   "why": {
+    "en": "Parents want to protect a child who already feels unwell, so waiting can feel safer. But small children catch colds often, and putting off a dose for every cold can leave them unprotected for a long time.",
+    "ar": "الأهل يريدون حماية طفل متعب أصلًا، فيبدو لهم التأجيل أكثر أمانًا. لكن الأطفال الصغار يصابون بالرشح كثيرًا، وتأجيل المطعوم مع كل رشح قد يتركهم بلا حماية مدة طويلة."
+   },
+   "step": {
+    "en": "Take your child to the vaccine appointment as planned, tell the nurse about the cold, and let the health worker check and decide.",
+    "ar": "خذي طفلك إلى موعد المطعوم كما هو مقرّر، وأخبري الممرضة عن الرشح، واتركي للعاملين الصحيين أن يفحصوه ويقرّروا."
+   },
+   "topicId": "child-cough-cold",
+   "cardId": "",
+   "src": [
+    "H-CDC-PINKBOOK-CH2"
+   ]
+  },
+  {
+   "id": "rm-vaccines-05",
+   "verdict": "rumour",
+   "statement": {
+    "en": "Delaying or spacing out a baby's vaccines is safer than giving them on time.",
+    "ar": "تأجيل مطاعيم الطفل أو التبعيد بينها أأمن من إنه ياخذها بوقتها."
+   },
+   "fact": {
+    "en": "There is no research showing that delaying or spacing out a baby's vaccines is safer, or that it protects as well, says the American Academy of Pediatrics. Any time without vaccines is a time without protection.",
+    "ar": "لا توجد أبحاث تُثبت أن تأجيل مطاعيم الطفل أو المباعدة بينها أكثر أمانًا، أو أنها تحميه بالقدر نفسه، كما تقول الأكاديمية الأمريكية لطب الأطفال. وكل فترة يقضيها الطفل بلا مطعوم هي فترة بلا حماية."
+   },
+   "why": {
+    "en": "Spreading the doses out can feel gentler, and some families hear this from people they trust. But a slower schedule leaves the baby open to serious infections while the body could already be building protection, and no one can tell in advance which child will become seriously ill.",
+    "ar": "قد يبدو توزيع الجرعات على فترات أطول ألطف على الطفل، وبعض العائلات تسمع هذه النصيحة من أشخاص تثق بهم. لكن الجدول الأبطأ يترك الطفل عرضة لعدوى خطيرة في وقت كان جسمه يستطيع فيه أن يبني حمايته، ولا أحد يعرف مسبقًا أي طفل سيمرض مرضًا شديدًا."
+   },
+   "step": {
+    "en": "Check your child's vaccination card today, and if a dose is late, ask your health centre when your child can catch up.",
+    "ar": "راجعي اليوم بطاقة مطاعيم طفلك، وإذا تأخّرت جرعة، اسألي المركز الصحي متى يمكن أن يأخذها."
+   },
+   "topicId": "",
+   "cardId": "",
+   "src": [
+    "H-AAP-IMMUNIZATION-SCHEDULE",
+    "H-AAP-MULTIPLE-VACCINES"
+   ]
+  },
+  {
+   "id": "rm-vaccines-06",
+   "verdict": "partly",
+   "statement": {
+    "en": "A child who has just been vaccinated passes the disease to other children.",
+    "ar": "الطفل اللي أخذ المطعوم جديد بنقل المرض للأولاد اللي حواليه."
+   },
+   "fact": {
+    "en": "A child cannot get polio from the oral polio drops themselves. The weakened virus in the drops can pass between children, and only where many children are not immunised can it circulate for a long time and, rarely, change into a form that causes paralysis.",
+    "ar": "الطفل لا يُصاب بشلل الأطفال من نقط المطعوم الفموي نفسها. الفيروس المُضعَف في النقط قد ينتقل بين الأطفال، ولا يبقى منتشرًا مدة طويلة إلا حيث يكثر الأطفال غير المطعّمين، وهناك قد يتحوّل في حالات نادرة إلى شكل يسبّب الشلل."
+   },
+   "why": {
+    "en": "The grain of truth comes from oral polio drops, and the Global Polio Eradication Initiative, led with WHO, explains it openly: the problem is low vaccination coverage, not the vaccine itself. So the answer is to immunise every child.",
+    "ar": "جزء الحقيقة في هذا الكلام مصدره نقط شلل الأطفال، والمبادرة العالمية للقضاء على شلل الأطفال، التي تشارك فيها منظمة الصحة العالمية، تشرح ذلك بوضوح: المشكلة في قلّة التطعيم، لا في المطعوم نفسه. لذلك الحل أن يأخذ كل طفل مطاعيمه."
+   },
+   "step": {
+    "en": "Make sure every child in your home, including older brothers and sisters, has had all their polio doses; your health centre can check the cards.",
+    "ar": "تأكّدي أن كل طفل في البيت، ومنهم الإخوة الأكبر، أخذ كل جرعات مطعوم شلل الأطفال، والمركز الصحي يقدر يراجع البطاقات."
+   },
+   "topicId": "",
+   "cardId": "",
+   "src": [
+    "H-GPEI-REPORTING-POLIO-OUTBREAKS-2022"
+   ]
+  },
+  {
+   "id": "rm-vaccines-07",
+   "verdict": "rumour",
+   "statement": {
+    "en": "Diseases went away because of clean water and hygiene, not because of vaccines.",
+    "ar": "الأمراض راحت بسبب النظافة والمي النظيفة، مش بسبب المطاعيم."
+   },
+   "fact": {
+    "en": "Clean water and handwashing help, but many infections spread however clean a home is. WHO says that without vaccination, diseases that have become uncommon, such as polio and measles, would quickly come back.",
+    "ar": "المياه النظيفة وغسل اليدين يساعدان، لكن كثيرًا من العدوى ينتشر مهما كان البيت نظيفًا. وتقول منظمة الصحة العالمية إنه من دون تطعيم ستعود بسرعة أمراض صارت نادرة، مثل شلل الأطفال والحصبة."
+   },
+   "why": {
+    "en": "Better living conditions did reduce many illnesses, so it is fair to give them credit. But some infections pass from person to person through the air, and hygiene alone does not stop them.",
+    "ar": "تحسّن ظروف المعيشة خفّف أمراضًا كثيرة فعلًا، ومن العدل أن نعترف بفضله. لكن بعض العدوى تنتقل من شخص لآخر عبر الهواء، والنظافة وحدها لا توقفها."
+   },
+   "step": {
+    "en": "Keep up the good hygiene in your home and keep your child's vaccines up to date as well; the two work together.",
+    "ar": "حافظي على النظافة في بيتك، وحافظي معها على مواعيد مطاعيم طفلك، فالاثنان يكمّلان بعضهما."
+   },
+   "topicId": "dis-measles",
+   "cardId": "",
+   "src": [
+    "H-WHO-MYTHS-FACTS-IMMUNIZATION"
+   ]
+  },
+  {
+   "id": "rm-vaccines-08",
+   "verdict": "rumour",
+   "statement": {
+    "en": "Childhood illnesses like measles and whooping cough are mild, so there is no need for vaccines.",
+    "ar": "أمراض الطفولة زي الحصبة والسعال الديكي خفيفة، وما في داعي للمطاعيم."
+   },
+   "fact": {
+    "en": "Measles and whooping cough can be serious, above all for young children. Whooping cough can cause pneumonia and brain damage, particularly in young babies, and most babies who catch it need hospital treatment, says the NHS in the UK.",
+    "ar": "الحصبة والسعال الديكي قد يكونان خطيرين، خاصة على الأطفال الصغار. تقول هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) إن السعال الديكي قد يسبّب التهابًا رئويًا وتلفًا في الدماغ، خاصة عند الرضّع الصغار، وإن معظم الرضّع المصابين به يحتاجون إلى علاج في المستشفى."
+   },
+   "why": {
+    "en": "Many parents had these illnesses as children and recovered, so they seem harmless. But no one can know in advance which child will become seriously ill. In Jordan, WHO and UNICEF reported a measles outbreak in April 2023, with 163 cases in seven governorates.",
+    "ar": "كثير من الأهل أصيبوا بهذه الأمراض في صغرهم وتعافوا، فتبدو لهم بسيطة. لكن لا أحد يعرف مسبقًا أي طفل سيمرض مرضًا شديدًا. وفي الأردن، ذكرت منظمة الصحة العالمية واليونيسف تفشّيًا للحصبة في نيسان 2023، سُجّلت فيه 163 إصابة في سبع محافظات."
+   },
+   "step": {
+    "en": "Ask your health centre whether your child has had all the measles and whooping cough doses due for his age.",
+    "ar": "اسألي المركز الصحي إن كان طفلك قد أخذ كل جرعات مطعوم الحصبة والسعال الديكي المقرّرة لعمره."
+   },
+   "topicId": "dis-measles",
+   "cardId": "",
+   "src": [
+    "H-NHS-WHOOPING-COUGH-PREGNANCY",
+    "H-CDC-ABOUT-MEASLES",
+    "H-WHO-EMRO-JORDAN-MR-VACCINE"
+   ]
+  },
+  {
+   "id": "rm-vaccines-09",
+   "verdict": "rumour",
+   "statement": {
+    "en": "Any vaccine a woman has while pregnant will harm her baby.",
+    "ar": "أي مطعوم بتاخذه الحامل بأذي الجنين."
+   },
+   "fact": {
+    "en": "Some vaccines are advised in pregnancy because they protect the baby. In the UK, the NHS says there is no evidence that the whooping cough vaccine is unsafe for the mother or unborn baby. It is not a live vaccine, and it protects the baby before he can have his own vaccines.",
+    "ar": "بعض المطاعيم يُنصح بها في الحمل لأنها تحمي الطفل. تقول هيئة الخدمات الصحية الوطنية في المملكة المتحدة (NHS) إنه لا يوجد دليل على أن مطعوم السعال الديكي غير آمن للأم أو للجنين. وهو مطعوم غير حيّ، ويحمي الطفل قبل أن يصل إلى عمر مطاعيمه."
+   },
+   "why": {
+    "en": "Wanting to keep anything unnecessary away from the baby is a loving instinct. In the UK, a study of about 20,000 vaccinated women found no sign of risk to the pregnancy or the baby, and a WHO expert review found no evidence of harm from non-live vaccines, such as tetanus, in pregnancy.",
+    "ar": "الرغبة في إبعاد كل ما لا داعي له عن الجنين نابعة من الحب. في المملكة المتحدة، لم تجد دراسة شملت نحو 20 ألف امرأة أخذن المطعوم أي خطر على الحمل أو الطفل، ولم تجد مراجعة لخبراء منظمة الصحة العالمية دليلًا على ضرر المطاعيم غير الحيّة، مثل مطعوم الكزاز، في الحمل."
+   },
+   "step": {
+    "en": "Ask your doctor or midwife at your next antenatal visit which vaccines are advised for you in this pregnancy, since this differs by country.",
+    "ar": "في زيارة متابعة الحمل القادمة، اسألي طبيبك أو القابلة عن المطاعيم الموصى بها لك في هذا الحمل، فهي تختلف من بلد لآخر."
+   },
+   "topicId": "preg-antenatal-visits",
+   "cardId": "",
+   "src": [
+    "H-NHS-WHOOPING-COUGH-PREGNANCY",
+    "H-WHO-SAFETY-IMMUNIZATION-PREGNANCY"
+   ]
+  },
+  {
+   "id": "rm-vaccines-10",
+   "verdict": "rumour",
+   "statement": {
+    "en": "The tetanus vaccine given to women is secretly meant to stop them having children.",
+    "ar": "مطعوم الكزاز اللي بيعطوه للنساء هدفه بالسرّ يمنعهن من الخلفة."
+   },
+   "fact": {
+    "en": "The tetanus vaccine does not stop women having children; WHO calls such rumours false. It protects a mother and her newborn baby from tetanus, and WHO reports that its wide use in pregnancy in many countries has shown no sign of harm to women or their unborn babies.",
+    "ar": "مطعوم الكزاز لا يمنع المرأة من الإنجاب، ومنظمة الصحة العالمية تصف هذه الإشاعات بأنها كاذبة. فهو يحمي الأم ومولودها من الكزاز، وتذكر المنظمة أن استخدامه الواسع في الحمل في بلدان كثيرة لم يُظهر أي علامة على ضرر للحوامل أو أجنّتهن."
+   },
+   "why": {
+    "en": "This rumour has followed tetanus campaigns aimed only at girls and women in some places, so the suspicion is understandable. WHO now advises vaccinating boys and girls alike, partly to stop such rumours, and because boys also risk tetanus from wounds and accidents.",
+    "ar": "هذه الإشاعة رافقت حملات مطعوم الكزاز التي استهدفت البنات والنساء فقط في بعض الأماكن، لذلك الشك مفهوم. واليوم تنصح منظمة الصحة العالمية بتطعيم الأولاد والبنات معًا، ومن أسباب ذلك وقف هذه الإشاعات، ولأن الأولاد أيضًا معرّضون للكزاز من الجروح والحوادث."
+   },
+   "step": {
+    "en": "If you are offered a tetanus vaccine, ask the nurse what it protects you and your baby from, and keep a record of it on your card.",
+    "ar": "إذا عُرض عليك مطعوم الكزاز، اسألي الممرضة من أي شيء يحميك ويحمي طفلك، واحرصي على تسجيله في بطاقتك."
+   },
+   "topicId": "",
+   "cardId": "",
+   "src": [
+    "H-WHO-PROTECTING-ALL-TETANUS",
+    "H-WHO-SAFETY-IMMUNIZATION-PREGNANCY"
+   ]
+  },
+  {
+   "id": "rm-vaccines-11",
+   "verdict": "fact",
+   "statement": {
+    "en": "A mild fever after a vaccine is normal and usually passes soon.",
+    "ar": "الحرارة الخفيفة بعد المطعوم طبيعية وبتروح بسرعة."
+   },
+   "fact": {
+    "en": "Mild reactions such as a fever are normal after vaccines and soon go away, according to the US CDC.",
+    "ar": "الأعراض الخفيفة مثل الحرارة أمر طبيعي بعد المطاعيم وتزول قريبًا، بحسب مراكز مكافحة الأمراض والوقاية منها الأمريكية (CDC)."
+   },
+   "why": {
+    "en": "Some parents fear any reaction after a vaccine, while others think it means something went wrong. A mild reaction is expected. If your child seems very unwell, or you are worried, contact your doctor or health centre.",
+    "ar": "بعض الأهل يخافون من أي عَرَض بعد المطعوم، وبعضهم يظن أن خطأً ما حدث. العرض الخفيف متوقّع. وإذا بدا طفلك متعبًا جدًا، أو شعرتِ بالقلق، تواصلي مع الطبيب أو المركز الصحي."
+   },
+   "step": {
+    "en": "After a vaccine, offer your child drinks more often, and ask the nurse what to watch for at home.",
+    "ar": "بعد المطعوم، قدّمي لطفلك السوائل أكثر من المعتاد، واسألي الممرضة عمّا تنتبهين له في البيت."
+   },
+   "topicId": "dis-fever-child",
+   "cardId": "",
+   "src": [
+    "H-CDC-AFTER-SHOTS"
+   ]
+  },
+  {
+   "id": "rm-vaccines-12",
+   "verdict": "fact",
+   "statement": {
+    "en": "Jordan's national vaccination programme serves all children, whatever their nationality.",
+    "ar": "مطاعيم البرنامج الوطني بالأردن لكل الأطفال، شو ما كانت جنسيتهم."
+   },
+   "fact": {
+    "en": "Jordan's national immunisation programme serves all children in the country, whatever their citizenship, and protects against 12 diseases, according to WHO's Jordan office.",
+    "ar": "البرنامج الوطني للتطعيم في الأردن يخدم كل الأطفال في البلد، مهما كانت جنسيتهم، ويحمي من 12 مرضًا، بحسب مكتب منظمة الصحة العالمية في الأردن."
+   },
+   "why": {
+    "en": "Some families, especially newcomers, think the government programme is only for citizens and so stay away. WHO describes the programme as open to every child, irrespective of citizenship.",
+    "ar": "بعض العائلات، خصوصًا القادمة حديثًا، تظن أن البرنامج الحكومي للمواطنين فقط، فلا تراجع المراكز. لكن منظمة الصحة العالمية تصف البرنامج بأنه يخدم كل طفل بغض النظر عن جنسيته."
+   },
+   "step": {
+    "en": "Visit your nearest maternal and child health centre with your child's card, or ask for one if your child has none.",
+    "ar": "زوري أقرب مركز للأمومة والطفولة ومعك بطاقة مطاعيم طفلك، أو اطلبي بطاقة إن لم تكن لديه واحدة."
+   },
+   "topicId": "dis-hepatitis-b",
+   "cardId": "",
+   "src": [
+    "H-WHO-EMRO-JORDAN-IMMUNIZATION"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "H-WHO-MYTHS-FACTS-IMMUNIZATION",
+   "title": "Myths and facts about immunization",
+   "publisher": "World Health Organization",
+   "url": "https://iris.who.int/server/api/core/bitstreams/f9276601-cecd-4282-b27b-8e049559d282/content",
+   "year": "",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-AAP-MULTIPLE-VACCINES",
+   "title": "Multiple Vaccines at One Time - HealthyChildren.org",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/safety-prevention/immunizations/Pages/Multiple-Vaccinations-at-One-Time.aspx",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-CDC-ADJUVANTS",
+   "title": "Adjuvants and Vaccines",
+   "publisher": "Centers for Disease Control and Prevention (CDC)",
+   "url": "https://www.cdc.gov/vaccine-safety/about/adjuvants.html",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-IJEHR-JORDAN-PARENT-ATTITUDES-2024",
+   "title": "Navigating parental attitudes on childhood vaccination in Jordan: a cross-sectional study",
+   "publisher": "International Journal of Environmental Health Research",
+   "url": "https://doi.org/10.1080/09603123.2024.2342018",
+   "year": "2024",
+   "jurisdiction": "JO",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-UKHSA-PORCINE-GELATINE",
+   "title": "Vaccines and porcine gelatine",
+   "publisher": "UK Health Security Agency (GOV.UK)",
+   "url": "https://assets.publishing.service.gov.uk/media/6879337ff5eb08157f36396c/UKHSA_13060_Vaccines_and_Porcine_gelatine_A4_flyer.pdf",
+   "year": "",
+   "jurisdiction": "UK",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-BFC-FATWA-FLU-GELATINE-2022",
+   "title": "Fatwa on Flu vaccine containing Porcine gelatine",
+   "publisher": "British Fatwa Council (published by NHS England)",
+   "url": "https://www.england.nhs.uk/south/wp-content/uploads/sites/6/2022/10/Fatwa_FluVaccine_BritishFatwaCouncil_20220923.pdf",
+   "year": "2022",
+   "jurisdiction": "UK",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-CDC-PINKBOOK-CH2",
+   "title": "Chapter 2: General Best Practice Guidance for Immunization",
+   "publisher": "Centers for Disease Control and Prevention (CDC)",
+   "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-2-general-best-practice-guidance.html",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-AAP-IMMUNIZATION-SCHEDULE",
+   "title": "All About the AAP Recommended Immunization Schedule",
+   "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/safety-prevention/immunizations/Pages/Recommended-Immunization-Schedules.aspx",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-GPEI-REPORTING-POLIO-OUTBREAKS-2022",
+   "title": "Recommendations for Reporting on Poliovirus Outbreaks",
+   "publisher": "Global Polio Eradication Initiative (WHO and partners)",
+   "url": "https://polioeradication.org/wp-content/uploads/2022/09/GPEI-Recommendations-for-Reporting-on-Poliovirus-Outbreaks-20220901.pdf",
+   "year": "2022",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-NHS-WHOOPING-COUGH-PREGNANCY",
+   "title": "Whooping cough vaccination in pregnancy - NHS",
+   "publisher": "NHS",
+   "url": "https://www.nhs.uk/pregnancy/keeping-well/whooping-cough-vaccination/",
+   "year": "",
+   "jurisdiction": "UK",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-CDC-ABOUT-MEASLES",
+   "title": "About Measles",
+   "publisher": "Centers for Disease Control and Prevention (CDC)",
+   "url": "https://www.cdc.gov/measles/about/index.html",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-WHO-EMRO-JORDAN-MR-VACCINE",
+   "title": "Measles-rubella vaccine in Jordan is safe and effective at saving children’s lives",
+   "publisher": "World Health Organization Regional Office for the Eastern Mediterranean (WHO EMRO), Jordan country office, with UNICEF",
+   "url": "https://www.emro.who.int/jor/jordan-news/measles-rubella-vaccine-in-jordan-is-safe-and-effective-at-saving-childrens-lives-who-and-unicef.html",
+   "year": "2023",
+   "jurisdiction": "JO",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-WHO-SAFETY-IMMUNIZATION-PREGNANCY",
+   "title": "Safety of Immunization during Pregnancy",
+   "publisher": "World Health Organization",
+   "url": "https://iris.who.int/server/api/core/bitstreams/927855e0-87b3-4883-bc07-de49e908c9b0/content",
+   "year": "",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-WHO-PROTECTING-ALL-TETANUS",
+   "title": "Protecting all against tetanus",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/docs/default-source/tetanus/9789241515610-eng.pdf",
+   "year": "",
+   "jurisdiction": "GLOBAL",
+   "kind": "who-guidance"
+  },
+  {
+   "id": "H-CDC-AFTER-SHOTS",
+   "title": "Before, During, and After Shots",
+   "publisher": "Centers for Disease Control and Prevention (CDC)",
+   "url": "https://www.cdc.gov/vaccines-children/before-during-after-shots/index.html",
+   "year": "",
+   "jurisdiction": "US",
+   "kind": "other-country-guidance"
+  },
+  {
+   "id": "H-WHO-EMRO-JORDAN-IMMUNIZATION",
+   "title": "Immunization",
+   "publisher": "World Health Organization, Jordan country office",
+   "url": "https://www.emro.who.int/jordan/priority-areas/immunization.html",
+   "year": "",
+   "jurisdiction": "JO",
+   "kind": "who-guidance"
+  }
+ ],
+ "review": {
+  "status": "pending",
+  "gathered": "2026-12-09",
+  "checks": [
+   {
+    "point": "Search record",
+    "verdict": "confirmed",
+    "note": "Fact check of the researcher's draft, 2026-12-09. 10 web searches used (the allowance: who.int 3, cdc.gov 3, gov.uk/nhs.uk 2, healthychildren.org 1, polioeradication.org 1) and two free PubMed records; no page was fetched. Every listed source had its address and title seen in a search result or PubMed record in this check, or is reused exactly from a library topic whose review.checks records it as seen (H-CDC-AFTER-SHOTS from dis-fever-child; H-WHO-EMRO-JORDAN-IMMUNIZATION from dis-hepatitis-b; H-CDC-ABOUT-MEASLES and H-WHO-EMRO-JORDAN-MR-VACCINE from dis-measles). Statements rest on search extracts, not full pages. Arabic written for every field; 'basis' fields removed."
+   },
+   {
+    "point": "rm-vaccines-01",
+    "verdict": "adjusted",
+    "note": "WHO 'Myths and facts about immunization' seen in a who.int search result, 2026-12-09: several vaccines at once have no adverse effect; children meet several hundred foreign substances that trigger an immune response every day; a cold or sore throat brings more antigens than vaccines. CDC 'Multiple Vaccines at Once' did not appear (the search said no such page was found) and was replaced by AAP 'Multiple Vaccines at One Time' (healthychildren.org search result): recommended vaccines do not interfere with each other and can be given safely together at one visit. 'Fewer visits and earlier protection' removed (seen only in a different WHO commentary)."
+   },
+   {
+    "point": "rm-vaccines-02",
+    "verdict": "adjusted",
+    "note": "CDC 'Adjuvants and Vaccines' seen in a cdc.gov search result, 2026-12-09: aluminium salts used for several decades, earliest in the 1930s and 1940s; the amount from the recommended schedule is low and not readily absorbed. 'More than 70 years' changed to 'since the 1930s'; 'checked for safety' and 'tested before approval and watched after' not seen and removed. Jordan figures confirmed on the PubMed record of Abu-Farha et al. (PMID 38620051): 939 parents, January to February 2024, 63.9% worried about side effects. For the reviewer: the same CDC page mentions an observational study linking vaccine aluminium to later asthma and says CDC is not changing recommendations on one study; ACIP slides of December 2025 question aluminium dosing in infants. These are discussion, not policy, and are not put in the text."
+   },
+   {
+    "point": "rm-vaccines-03",
+    "verdict": "adjusted",
+    "note": "UKHSA leaflet and British Fatwa Council fatwa seen in a gov.uk/england.nhs.uk search result, 2026-12-09: porcine gelatine is a stabiliser in three UK routine vaccines (nasal flu spray, one MMR vaccine, shingles vaccine); a non-gelatine MMR exists; the Council ruled the nasal flu vaccine permissible on necessity and istihala; istihala for porcine products is not accepted by all Muslim legal schools. 'Highly purified and broken into very small molecules' not seen and removed; fact now names the UK. The same search said that in 2013 the Muslim Council of Scotland ruled against the nasal flu vaccine; not added because the extract did not show which UK page says it. No Jordan Ministry of Health or Jordanian scholarly ruling on gelatine was found by the researcher."
+   },
+   {
+    "point": "rm-vaccines-04",
+    "verdict": "confirmed",
+    "note": "CDC Pink Book chapter 2 seen in a cdc.gov search result, 2026-12-09: children with mild illness such as low-grade fever or colds should still be vaccinated on schedule; low-grade fever is not a contraindication; moderate or severe acute illness is a precaution and vaccines are deferred until it improves. Light wording change; topicId set to child-cough-cold. The Pink Book 14th edition dates from August 2021."
+   },
+   {
+    "point": "rm-vaccines-05",
+    "verdict": "adjusted",
+    "note": "AAP 'All About the AAP Recommended Immunization Schedule' seen in a healthychildren.org search result, 2026-12-09: no research shows a different schedule protects equally or that spreading out shots is safer; any time without immunisations is a time without protection. A second AAP page (the extract did not say which; most likely 'Multiple Vaccines at One Time') says slower schedules leave the child vulnerable while the body could be building immunity and no one can tell which child will become seriously ill. 'Timed to the ages when diseases are most dangerous' not seen and removed. For the reviewer: the AAP page notes that in August 2026 more than 210 groups, including the AAP, opposed a US federal order to reduce and space out routine childhood vaccines; US federal policy may now differ from the AAP and this item cites only the AAP."
+   },
+   {
+    "point": "rm-vaccines-06",
+    "verdict": "adjusted",
+    "note": "GPEI 'Vaccine Derived Polioviruses' page did not appear in the polioeradication.org search of 2026-12-09; replaced by GPEI 'Recommendations for Reporting on Poliovirus Outbreaks' (2022), seen in that search. The extract (pooled from this guidance, the nOPV2 FAQ and a 2025 factsheet) said: cVDPVs are rare and arise only if the weakened oral vaccine strain circulates in under-immunised populations for a long time; a child cannot get variant polio from receiving OPV; the primary issue is low coverage, not OPV itself. 'Vaccinated children protect the children around them' removed as not seen."
+   },
+   {
+    "point": "rm-vaccines-07",
+    "verdict": "confirmed",
+    "note": "WHO 'Myths and facts about immunization' seen in a who.int search result, 2026-12-09: hygiene helps but many infections spread regardless of how clean we are; without vaccination, uncommon diseases such as polio and measles will quickly reappear. 'Only vaccination has kept them down' softened to 'hygiene alone does not stop them'."
+   },
+   {
+    "point": "rm-vaccines-08",
+    "verdict": "adjusted",
+    "note": "CDC 'Diseases that Vaccines Help Protect Against' did not appear in the cdc.gov search of 2026-12-09 and no CDC extract mentioned pneumonia, seizures or brain damage; removed. Whooping cough now rests on NHS 'Whooping cough vaccination in pregnancy' (nhs.uk search result, 2026-12-09): pneumonia and brain damage, particularly in young babies; most babies with whooping cough need hospital treatment. 'Seizures' dropped. Jordan outbreak now from WHO and UNICEF (reused from dis-measles: April 2023, 163 cases in seven governorates); measles risk in young children from CDC 'About Measles' (reused from dis-measles). Statement changed from chickenpox to measles, which is in the Jordan programme story. Barakat et al. (PubMed record PMID 38006004 seen, confirms a 2023 measles outbreak in Jordan) no longer needed and removed from the sources."
+   },
+   {
+    "point": "rm-vaccines-09",
+    "verdict": "adjusted",
+    "note": "NHS 'Whooping cough vaccination in pregnancy' seen in an nhs.uk search result, 2026-12-09: no evidence the vaccine is unsafe for mother or unborn baby; a UK study of about 20,000 vaccinated women found no evidence of risk to pregnancy or babies (wording changed from 'no rise in birth defects or stillbirth', which was not seen); all parts inactivated; protects babies before their first vaccinations. WHO 'Safety of Immunization during Pregnancy' seen in a who.int search result: no evidence of adverse pregnancy outcomes from inactivated virus, bacterial or toxoid vaccines; added to the why. The country difference moved to the step. Live vaccines in pregnancy not covered (no source seen)."
+   },
+   {
+    "point": "rm-vaccines-10",
+    "verdict": "adjusted",
+    "note": "WHO 'Protecting all against tetanus' seen in a who.int search result, 2026-12-09: vaccinating boys and girls helps counter false rumours about female sterilisation and contraception that followed campaigns targeting only girls and women; boys are also at risk from wounds and accidents. WHO 'Safety of Immunization during Pregnancy' seen: protection against neonatal tetanus well established; widespread use of TT-containing vaccines in many countries has given no signal of harm to pregnant women and foetuses. UNICEF Papua New Guinea story did not appear in any search and was removed; the WHO guide itself documents the rumour."
+   },
+   {
+    "point": "rm-vaccines-11",
+    "verdict": "adjusted",
+    "note": "CDC 'Before, During, and After Shots' reused from dis-fever-child (confirmed there, 2026-12-09): mild reactions such as fever are normal and will soon go away; offer liquids more often. 'Sore arm' and 'not a sign the vaccine has harmed the child' were not in the confirmed extract and were removed; statement now speaks of a mild fever only."
+   },
+   {
+    "point": "rm-vaccines-12",
+    "verdict": "confirmed",
+    "note": "WHO EMRO Jordan 'Immunization' page reused from dis-hepatitis-b (confirmed there, 2026-12-09): the programme protects against 12 diseases and serves all children irrespective of citizenship."
+   },
+   {
+    "point": "H-CDC-MULTIPLE-VACCINES",
+    "verdict": "removed",
+    "note": "Not seen in the cdc.gov search of 2026-12-09; replaced by H-AAP-MULTIPLE-VACCINES (address and title seen in a healthychildren.org search result)."
+   },
+   {
+    "point": "H-AAP-SCHEDULE-DIFFERENCE",
+    "verdict": "removed",
+    "note": "Not seen in the healthychildren.org search of 2026-12-09."
+   },
+   {
+    "point": "H-GPEI-VACCINE-DERIVED-POLIOVIRUS",
+    "verdict": "removed",
+    "note": "Not seen in the polioeradication.org search of 2026-12-09; replaced by H-GPEI-REPORTING-POLIO-OUTBREAKS-2022 (address and title seen)."
+   },
+   {
+    "point": "H-CDC-DISEASES-VACCINES-PROTECT",
+    "verdict": "removed",
+    "note": "Not seen in the cdc.gov search of 2026-12-09."
+   },
+   {
+    "point": "H-UNICEF-PNG-TT-CAMPAIGN",
+    "verdict": "removed",
+    "note": "Not searched within the allowance and not seen in any result; the WHO tetanus guide covers the rumour."
+   },
+   {
+    "point": "H-VACCINES-JORDAN-MR-HESITANCY-2023",
+    "verdict": "removed",
+    "note": "PubMed record seen (PMID 38006004, doi 10.3390/vaccines11111672), but no longer cited after item 08 was rebuilt on the WHO and UNICEF Jordan statement."
+   },
+   {
+    "point": "H-UKHSA-PORCINE-GELATINE",
+    "verdict": "adjusted",
+    "note": "The draft's gov.uk HTML address was not seen. Address changed to the UKHSA leaflet 'Vaccines and porcine gelatine' on assets.publishing.service.gov.uk, seen in a search result, 2026-12-09."
+   },
+   {
+    "point": "H-IJEHR-JORDAN-PARENT-ATTITUDES-2024",
+    "verdict": "confirmed",
+    "note": "PubMed record PMID 38620051 seen, 2026-12-09: title and doi match; published online April 2024, in print 2025 (vol 35, issue 1). Year kept as 2024 (online date)."
+   },
+   {
+    "point": "H-WHO-MYTHS-FACTS-IMMUNIZATION",
+    "verdict": "adjusted",
+    "note": "Address seen in a who.int search result, 2026-12-09, with the title 'Myths and facts about immunization - eng'; title kept without the file suffix. The search noted the document is several years old (WHO Europe)."
+   }
+  ]
+ }
+}

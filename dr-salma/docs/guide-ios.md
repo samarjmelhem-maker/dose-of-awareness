@@ -1,6 +1,6 @@
 # The iPhone and iPad app
 
-The iPhone app is the same app as the web app, wrapped so that it installs through TestFlight and the App Store. Its project is in the folder `dr-salma/ios/`. Its identifier is `jo.edu.ju.doseofawareness.drsalma`.
+The iPhone app, Mamadose «مامادوز» (Dr Salma's own app), is the same app as the web app, wrapped so that it installs through TestFlight and the App Store. Its project is in the folder `dr-salma/ios/`. Its identifier is `jo.edu.ju.mamadose`.
 
 Store rules and fees in this guide were checked on 9 December 2026. They change: confirm them on Apple's developer site before paying or submitting.
 
@@ -9,7 +9,7 @@ Store rules and fees in this guide were checked on 9 December 2026. They change:
 - **The web app on an iPhone.** Open the address in Safari, press the share square, then **Add to Home Screen**. The app then opens full screen and without a connection. For a campaign this is often enough, and it costs nothing.
 - **A proof that the iPhone project builds.** The repository can build the app for the iPhone simulator on one of its own Mac computers:
   1. Open the repository on github.com and press **Actions**.
-  2. Press **Build Dr Salma's iPhone test app**, then **Run workflow**, then the green **Run workflow** button.
+  2. Press **Build Mamadose (Dr Salma) iPhone test app**, then **Run workflow**, then the green **Run workflow** button.
   3. Wait about fifteen minutes.
 
   **You should see** a green tick and a summary that begins "The iPhone project builds". The file under **Artifacts** runs only in the simulator on a Mac. It does not install on a real iPhone, because Apple requires every app on a real iPhone to be signed by a registered developer.
@@ -38,13 +38,13 @@ TestFlight is Apple's way to give a test version to invited people (up to 100 te
 
 **You should see** no red text under "Signing".
 
-5. In a browser open `appstoreconnect.apple.com`, press **Apps**, the **+** button, **New App**. Platform: iOS. Name: `Dr Salma`. Primary language: Arabic. Bundle ID: `jo.edu.ju.doseofawareness.drsalma`. SKU: `drsalma`.
+5. In a browser open `appstoreconnect.apple.com`, press **Apps**, the **+** button, **New App**. Platform: iOS. Name: `مامادوز: د. سلمى` (in English `Mamadose: Dr Salma`, see [guide-stores.md](guide-stores.md)). Primary language: Arabic. Bundle ID: `jo.edu.ju.mamadose`. SKU: `mamadose`.
 6. Back in Xcode, choose **Any iOS Device** in the bar at the top, then menu **Product**, **Archive**.
 7. When the Organizer window opens press **Distribute App**, choose **App Store Connect**, then **Upload**.
 8. In App Store Connect open the app, tab **TestFlight**. After about fifteen minutes the build appears. Answer the export question ("None of the algorithms mentioned above": the app uses only the encryption built into the system).
 9. Under **Internal Testing** press **+**, make a group, add the testers' Apple e-mail addresses.
 
-**You should see** each tester receive an e-mail "You're invited to test Dr Salma". They install the free TestFlight app, press the link, and the app installs.
+**You should see** each tester receive an e-mail "You're invited to test Mamadose". They install the free TestFlight app, press the link, and the app installs.
 
 ## Steps to the App Store
 

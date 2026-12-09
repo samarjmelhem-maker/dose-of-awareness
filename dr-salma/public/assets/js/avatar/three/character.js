@@ -8,7 +8,7 @@ import { mixHex } from "./util.js";
 import { softMat, canvasTexture, makeShared, useShared } from "./shading.js";
 import { createFacePainter } from "./face-paint.js";
 import { HEAD, buildHeadGeometry, buildEarGeometry, buildNeckGeometry } from "./head.js";
-import { buildHairGeometry, paintHairTexture, hairlineFront } from "./hair.js";
+import { buildHairGeometry, paintHairTexture, paintShortHairTexture, hairlineFront } from "./hair.js";
 import { buildBody } from "./body.js";
 import { buildArm, armMaterials, skinMaterial } from "./arms.js";
 import { shapeOf } from "./build.js";
@@ -58,7 +58,7 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
   root.add(upper);
 
   // ---- head
-  const style = man ? { liner: S.liner, blush: S.blush, brows: "straight", beard: S.beard > 0, lips: { w: 0.95, upper: 0.78, lower: 0.8 } } : null;
+  const style = man ? { liner: S.liner, blush: S.blush, brows: "straight", beard: S.beard > 0, lips: { w: 0.95, upper: 0.78, lower: 0.8, drop: 0.6 } } : null;
   const face = createFacePainter({ size: faceSize || (quality === "low" ? 512 : 1024), palette: facePalette(look), hairline: hairlineFront(S), style });
   const faceTex = canvasTexture(face.canvas);
   await rest();
@@ -100,8 +100,8 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
   // ---- hair and neck follow the head through soft skinning
   const hairTex = canvasTexture(
     man
-      ? // his short hair: a touch lighter at the base, so that the swept streaks and the quiff read
-        paintHairTexture({ base: mixHex(look.hair, look.hairMid, 0.6), dark: mixHex(look.hair, "#0c0504", 0.5), mid: mixHex(look.hairMid, look.hairLight, 0.4), light: mixHex(look.hairLight, "#a87850", 0.3) })
+      ? // his short hair: a touch lighter at the base, so that the strokes and the quiff read
+        paintShortHairTexture({ base: mixHex(look.hair, look.hairMid, 0.6), dark: mixHex(look.hair, "#0c0504", 0.5), mid: mixHex(look.hairMid, look.hairLight, 0.4), light: mixHex(look.hairLight, "#a87850", 0.3) })
       : paintHairTexture({ base: look.hair, dark: mixHex(look.hair, "#0c0504", 0.55), mid: look.hairMid, light: look.hairLight })
   );
   hairTex.wrapS = THREE.RepeatWrapping;
@@ -132,7 +132,9 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
   const hair = new THREE.Mesh(hairGeo, hairMat);
   hair.frustumCulled = false;
   upper.add(hair);
-  const neck = new THREE.Mesh(buildNeckGeometry(S), skinMaterial(look, { softSkin: true }));
+  // his neck sits a little deeper in shade under the beard, and a touch less saturated
+  const neckLook = man ? Object.assign({}, look, { skin: mixHex(mixHex(look.skin, look.skinShade, 0.08), "#b39a8a", 0.08) }) : look;
+  const neck = new THREE.Mesh(buildNeckGeometry(S), skinMaterial(neckLook, { softSkin: true }));
   neck.frustumCulled = false;
   upper.add(neck);
   await rest();

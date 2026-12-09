@@ -1,6 +1,8 @@
 // Prepares the web app in public/ for publishing. Run with: npm run build
 //
 // What it does, in order:
+//   0. Writes the name of Dr Salma's own app ("appName" in public/assets/js/config.js) into the app's card for
+//      phones (public/manifest.webmanifest) and into the title lines of public/index.html.
 //   1. Checks the app's card for phones (public/manifest.webmanifest) and that every icon it names exists
 //      at the size it states.
 //   2. While the pre-launch preview is on, asks search engines not to list the app; after launch, removes
@@ -18,7 +20,7 @@
 
 import { createHash } from "node:crypto";
 import { readFile, writeFile, readdir, stat } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -101,6 +103,51 @@ function setting(source, key) {
 function todayInJordan() {
   if (/^\d{4}-\d{2}-\d{2}$/.test(options.today || "")) return options.today;
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Amman", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// 0. The name of her own app, from the settings file, into the phone card and the page's title lines
+
+async function writeAppName() {
+  const settings = path.join(pub, "assets", "js", "config.js");
+  const cardFile = path.join(pub, "manifest.webmanifest");
+  const page = path.join(pub, "index.html");
+  if (!(await exists(settings)) || !(await exists(cardFile)) || !(await exists(page))) return;
+  let config;
+  try {
+    ({ config } = await import(pathToFileURL(settings).href + "?t=" + Date.now()));
+  } catch (error) {
+    problems.push("public/assets/js/config.js could not be read: " + error.message);
+    return;
+  }
+  const app = config.appName || {};
+  const who = (config.salma && config.salma.name) || { ar: "د. سلمى", en: "Dr Salma" };
+  const camp = config.campaign || { ar: "جرعة وعي", en: "A Dose of Awareness" };
+  if (!app.ar || !app.en) {
+    problems.push('config.js: "appName" needs an Arabic and an English name, for example { ar: "مامادوز", en: "Mamadose" }.');
+    return;
+  }
+  const esc = (text) => String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  let card;
+  try { card = JSON.parse(await readFile(cardFile, "utf8")); } catch (error) { return; }
+  const body = String(card.description || "").replace(/^«[^»]*»:\s*/, "");
+  const next = { ...card, name: app.ar, short_name: app.ar, description: `«${app.ar}»: ${body}` };
+  next.translations = { ...(card.translations || {}), en: {
+    name: app.en, short_name: app.en,
+    description: `${app.en}: ${who.en}, an AI health educator from the ${camp.en} campaign at The University of Jordan. She answers questions on vaccines and on women's and children's health in Arabic and English, and shows the source of every fact.`
+  } };
+  const cardText = JSON.stringify(next, null, 2) + "\n";
+  if (cardText !== (await readFile(cardFile, "utf8"))) await writeFile(cardFile, cardText);
+
+  const title = `${app.ar} · ${who.ar}`;
+  const before = await readFile(page, "utf8");
+  const after = before
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+    .replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*(")/, `$1${esc(app.ar)}$2`)
+    .replace(/(<meta name="application-name" content=")[^"]*(")/, `$1${esc(app.ar)}$2`);
+  if (after !== before) await writeFile(page, after);
+  notes.push(`The app's name is ${app.ar} / ${app.en} (config.js, appName): written into the phone card and the page's title lines.`);
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -522,6 +569,7 @@ async function report(savedSet) {
   console.log(`${`Total: ${files.length} files`.padEnd(wide)}  ${kilobytes(total).padStart(10)}`);
 }
 
+await writeAppName();
 await checkManifest();
 await previewLine();
 const savedSet = await writeOfflineFile();

@@ -1,0 +1,645 @@
+{
+  "group": "gyn",
+  "items": [
+    {
+      "id": "rm-gyn-01",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Period pain is something every woman must put up with quietly; there is no point seeing a doctor.",
+        "ar": "وجع الدورة لازم كل بنت تتحمّله وتسكت، وما في داعي تروح عالدكتور."
+      },
+      "fact": {
+        "en": "Period pain is common, but it does not have to be endured in silence. The WHO says it can often be eased, for example with a hot water bottle or pain relief, and NHS inform in Scotland advises seeing a doctor if the pain disrupts daily life.",
+        "ar": "ألم الدورة شائع، لكن لا داعي لتحمّله بصمت. تقول منظمة الصحة العالمية إنه يمكن تخفيفه في الغالب، مثلًا بقربة ماء دافئ أو بمسكّن للألم. وتنصح هيئة NHS inform في اسكتلندا بمراجعة الطبيب إذا كان الألم يعطّل الحياة اليومية."
+      },
+      "why": {
+        "en": "Many girls learn from their mothers and grandmothers that bearing pain is part of being a woman. But the WHO says pain and heavy bleeding are valid reasons to seek care. In a 2025 survey of 492 students at Mutah University in Jordan, 43.3% had missed a lecture because of period pain.",
+        "ar": "تتعلّم بنات كثيرات من أمهاتهن وجدّاتهن أن تحمّل الألم جزء من حياة المرأة. لكن منظمة الصحة العالمية تقول إن الألم والنزف الغزير سببان وجيهان لطلب الرعاية الصحية. وفي استبيان عام 2025 شمل 492 طالبة في جامعة مؤتة في الأردن، تغيّبت 43.3% منهن عن محاضرة بسبب ألم الدورة."
+      },
+      "step": {
+        "en": "Write down your period dates and how strong the pain is, and show the note to a doctor, pharmacist or health centre if the pain stops you doing daily things.",
+        "ar": "سجّلي مواعيد دورتك وشدّة الألم كل شهر، واعرضي ملاحظاتك على الطبيب أو الصيدلاني أو المركز الصحي إذا كان الألم يمنعك من أعمالك اليومية."
+      },
+      "topicId": "gyn-period-pain",
+      "cardId": "",
+      "src": [
+        "H-WHO-MENSTRUAL-HEALTH",
+        "H-NHSINFORM-PERIOD-PAIN",
+        "H-FRONTIERS-JORDAN-DYSMENORRHEA"
+      ]
+    },
+    {
+      "id": "rm-gyn-02",
+      "verdict": "rumour",
+      "statement": {
+        "en": "During her period a woman should not shower, wash her hair or do sport, or she will fall ill.",
+        "ar": "وقت الدورة ما لازم البنت تتحمّم أو تغسل شعرها أو تلعب رياضة، لأنها رح تمرض."
+      },
+      "fact": {
+        "en": "Washing and gentle exercise during a period do not make a woman ill. In the United Kingdom, NHS advice suggests a warm bath or shower, a hot water bottle on the tummy and gentle exercise such as walking or swimming to ease period pain.",
+        "ar": "الاستحمام والرياضة الخفيفة أثناء الدورة لا يسبّبان المرض. ففي المملكة المتحدة، تنصح هيئة الخدمات الصحية NHS بحمّام أو دُشّ دافئ، وبقربة ماء دافئ على البطن، وبرياضة خفيفة مثل المشي أو السباحة لتخفيف ألم الدورة."
+      },
+      "why": {
+        "en": "This advice usually comes from wanting to protect girls, and from times when washing meant cold water and little privacy. Warmth and gentle movement are now known to ease cramps, not cause illness.",
+        "ar": "هذه النصيحة تأتي غالبًا من حرص الأهل على بناتهم، ومن أيام كان فيها الاستحمام بماء بارد وفي ظروف صعبة. واليوم نعرف أن الدفء والحركة الخفيفة يخفّفان التقلّصات، ولا يسبّبان المرض."
+      },
+      "step": {
+        "en": "If cramps bother you today, try a warm shower or a hot water bottle on your tummy, and a short gentle walk.",
+        "ar": "إذا ضايقتك التقلّصات اليوم، جرّبي دُشًّا دافئًا أو قربة ماء دافئ على بطنك، ومشيًا خفيفًا لوقت قصير."
+      },
+      "topicId": "gyn-period-pain",
+      "cardId": "",
+      "src": [
+        "H-NHS-PERIOD-PAIN",
+        "H-NHSINFORM-PERIOD-PAIN"
+      ]
+    },
+    {
+      "id": "rm-gyn-03",
+      "verdict": "partly",
+      "statement": {
+        "en": "If a girl's periods are irregular, she will never be able to have children.",
+        "ar": "البنت اللي دورتها مش منتظمة ما رح تقدر تخلّف أبدًا."
+      },
+      "fact": {
+        "en": "Irregular periods do not mean a girl cannot have children. In the first year after the first period, irregular cycles are normal. Later, irregular periods can have causes such as polycystic ovary syndrome (PCOS), which can make pregnancy harder, and treatment can help.",
+        "ar": "عدم انتظام الدورة لا يعني أن البنت لن تنجب. ففي السنة الأولى بعد أول دورة، يكون عدم الانتظام أمرًا طبيعيًا. وبعد ذلك قد يكون له أسباب، مثل متلازمة تكيّس المبايض (PCOS) التي قد تجعل الحمل أصعب، والعلاج يمكن أن يساعد."
+      },
+      "why": {
+        "en": "There is a grain of truth: when eggs are not released regularly, conceiving can take longer, and the WHO names PCOS as a leading cause of infertility. But harder is not the same as impossible, and this fear can weigh heavily on girls and their families.",
+        "ar": "في هذا الكلام جزء من الحقيقة: حين لا تخرج البويضة بانتظام، قد يتأخّر الحمل، وتذكر منظمة الصحة العالمية تكيّس المبايض بين الأسباب الرئيسية للعقم. لكن «أصعب» لا تعني «مستحيل»، وهذا الخوف قد يثقل على البنت وأهلها بلا داعٍ."
+      },
+      "step": {
+        "en": "If periods are still irregular well after the first year, or a woman has been trying for a baby, book a check with a doctor or health centre.",
+        "ar": "إذا بقيت الدورة غير منتظمة بعد السنة الأولى بوقت، أو كانت المرأة تحاول الحمل، فاحجزي موعدًا للفحص عند الطبيب أو في المركز الصحي."
+      },
+      "topicId": "gyn-pcos",
+      "cardId": "",
+      "src": [
+        "H-INTL-PCOS-GUIDELINE-2023",
+        "H-WHO-PCOS"
+      ]
+    },
+    {
+      "id": "rm-gyn-04",
+      "verdict": "rumour",
+      "statement": {
+        "en": "A woman with polycystic ovaries (PCOS) can never get pregnant.",
+        "ar": "اللي عندها تكيّس مبايض عمرها ما بتحمل."
+      },
+      "fact": {
+        "en": "Polycystic ovary syndrome does not mean a woman can never become pregnant. The American College of Obstetricians and Gynecologists (ACOG) says it can make getting pregnant harder, but not impossible, and the WHO says lifestyle changes, medicines and fertility treatments can improve fertility.",
+        "ar": "متلازمة تكيّس المبايض لا تعني أن المرأة لن تحمل أبدًا. تقول الكلية الأمريكية لأطباء النساء والتوليد (ACOG) إنها قد تجعل الحمل أصعب، لكنها لا تجعله مستحيلًا. وتقول منظمة الصحة العالمية إن تغيير نمط الحياة والأدوية وعلاجات الخصوبة يمكن أن تحسّن فرص الإنجاب."
+      },
+      "why": {
+        "en": "The condition does affect the release of eggs, so it is often found when a couple is waiting for a pregnancy. That link is real, but hearing 'never' can lead a woman to give up on care that could help her.",
+        "ar": "هذه الحالة تؤثّر فعلًا في خروج البويضة، ولذلك تُكتشف كثيرًا حين ينتظر الزوجان الحمل. الصلة حقيقية، لكن كلمة «أبدًا» قد تجعل المرأة تتخلّى عن علاج كان يمكن أن يساعدها."
+      },
+      "step": {
+        "en": "If you have been told you have PCOS and hope to become pregnant, ask your doctor which treatment options could suit you.",
+        "ar": "إذا قيل لك إن عندك تكيّس مبايض وتتمنّين الحمل، اسألي طبيبك عن خيارات العلاج التي قد تناسبك."
+      },
+      "topicId": "gyn-pcos",
+      "cardId": "",
+      "src": [
+        "H-ACOG-PCOS-FIVE-THINGS",
+        "H-WHO-PCOS"
+      ]
+    },
+    {
+      "id": "rm-gyn-05",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Washing inside the vagina, or using perfumed intimate washes, keeps a woman clean and prevents infections.",
+        "ar": "غسل المهبل من جوّا والغسول المعطّر بيحافظوا على نظافة المرأة وبيمنعوا الالتهابات."
+      },
+      "fact": {
+        "en": "Washing inside the vagina, called douching, is not recommended. The US CDC says it might raise the risk of vaginal infections. The UK NHS advises washing the outer area gently with warm water and mild, unperfumed soap, and avoiding perfumed products.",
+        "ar": "غسل المهبل من الداخل، ويُسمّى الدُّشّ المهبلي، غير منصوح به. تقول مراكز CDC الأمريكية إنه قد يزيد خطر الالتهابات المهبلية. وتنصح هيئة NHS البريطانية بغسل المنطقة الخارجية بلطف بماء دافئ وصابون لطيف غير معطّر، وبتجنّب المنتجات المعطّرة."
+      },
+      "why": {
+        "en": "Wanting to feel clean is natural, and these products are often sold as hygiene. But the vagina normally holds helpful bacteria. The CDC links douching with bacterial vaginosis, an infection in which these helpful bacteria are replaced by others.",
+        "ar": "الرغبة في النظافة طبيعية، وهذه المنتجات تُباع غالبًا على أنها للنظافة. لكن في المهبل بكتيريا نافعة تعيش فيه عادةً. وتربط مراكز CDC الدُّشّ المهبلي بالتهاب المهبل البكتيري، وفيه تحلّ بكتيريا أخرى محلّ هذه البكتيريا النافعة."
+      },
+      "step": {
+        "en": "Today, wash only the outer area with warm water and a mild, unperfumed soap, and leave the inside alone.",
+        "ar": "اغسلي اليوم المنطقة الخارجية فقط بماء دافئ وصابون لطيف غير معطّر، واتركي الداخل على طبيعته."
+      },
+      "topicId": "gyn-vaginal-infections",
+      "cardId": "",
+      "src": [
+        "H-CDC-STI-TREATMENT-GUIDELINES-2021",
+        "H-NHS-VAGINAL-DISCHARGE"
+      ]
+    },
+    {
+      "id": "rm-gyn-06",
+      "verdict": "fact",
+      "statement": {
+        "en": "A vaginal yeast infection (thrush) is usually not caught from the husband.",
+        "ar": "الالتهاب الفطري بالمهبل في الغالب ما بيجي من الزوج."
+      },
+      "fact": {
+        "en": "This is true. The US CDC says a vaginal yeast infection is usually not passed on through intercourse, and the WHO does not generally consider it a sexually transmitted infection. Most healthy women who get one have no clear trigger.",
+        "ar": "هذا صحيح. تقول مراكز CDC الأمريكية إن الالتهاب الفطري المهبلي لا ينتقل عادةً عن طريق العلاقة الزوجية، ولا تعدّه منظمة الصحة العالمية بشكل عام عدوى منقولة جنسيًا. ومعظم النساء السليمات اللواتي يُصبن به لا يوجد عندهن سبب واضح."
+      },
+      "why": {
+        "en": "Many women feel ashamed, or fear blame in the marriage, when they have itching or discharge. Some infections, such as trichomoniasis, do pass between partners, and the signs look alike, so only an examination or test can show which infection it is.",
+        "ar": "تشعر نساء كثيرات بالحرج، أو يخشين اللوم داخل الزواج، عند الحكّة أو الإفرازات. وبعض الالتهابات، مثل داء المشعّرات، تنتقل فعلًا بين الزوجين، والأعراض متشابهة، لذلك لا يحدّد نوع الالتهاب إلا الفحص أو التحليل."
+      },
+      "step": {
+        "en": "If you notice itching, soreness or a change in discharge, ask a pharmacist or doctor for advice instead of treating yourself in secret.",
+        "ar": "إذا لاحظتِ حكّة أو ألمًا أو تغيّرًا في الإفرازات، اطلبي النصيحة من الصيدلاني أو الطبيب بدل أن تعالجي نفسك بالسرّ."
+      },
+      "topicId": "gyn-vaginal-infections",
+      "cardId": "",
+      "src": [
+        "H-CDC-STI-TREATMENT-GUIDELINES-2021",
+        "H-WHO-CANDIDIASIS"
+      ]
+    },
+    {
+      "id": "rm-gyn-07",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Cervical screening is only for older women, or for women who already have pain or bleeding.",
+        "ar": "فحص عنق الرحم بس للستات الكبار، أو للي عندها وجع أو نزيف."
+      },
+      "fact": {
+        "en": "Cervical screening is for women who feel well, because precancer rarely causes symptoms. The WHO advises screening from age 30 for most women; in England the NHS invites women from age 25. In Jordan, a 2026 study reports that a smear is free at primary health centres when a doctor requests it.",
+        "ar": "فحص عنق الرحم مخصّص للنساء اللواتي يشعرن بصحة جيدة، لأن التغيّرات التي تسبق السرطان نادرًا ما تسبّب أعراضًا. تنصح منظمة الصحة العالمية بالفحص من عمر 30 لمعظم النساء، بينما تدعو هيئة NHS في إنجلترا النساء من عمر 25. وفي الأردن، تذكر دراسة من عام 2026 أن المسحة مجانية في مراكز الرعاية الصحية الأولية عندما يطلبها الطبيب."
+      },
+      "why": {
+        "en": "It is natural to think a test is needed only when something feels wrong. But screening finds changes early, so they can be treated before cancer develops. Symptoms such as unusual bleeding need a prompt check, which is a different path from screening.",
+        "ar": "من الطبيعي أن نظنّ أن الفحص لا يلزم إلا عند الشعور بشيء غير طبيعي. لكن الفحص يكشف التغيّرات مبكرًا، فتُعالج قبل أن تتحوّل إلى سرطان. أما الأعراض مثل النزيف غير المعتاد، فتحتاج إلى مراجعة سريعة، وهذا طريق آخر غير الفحص الدوري."
+      },
+      "step": {
+        "en": "At your next visit to a health centre or maternal and child health clinic, ask the doctor or midwife whether a cervical screening test suits you and when.",
+        "ar": "في زيارتك القادمة للمركز الصحي أو لمركز الأمومة والطفولة، اسألي الطبيب أو القابلة إن كان فحص عنق الرحم مناسبًا لك، ومتى."
+      },
+      "topicId": "gyn-cervical-screening",
+      "cardId": "",
+      "src": [
+        "H-WHO-FS-CERVICAL-CANCER",
+        "H-NHS-CERVICAL-SCREENING-INVITED",
+        "H-JEGH-JORDAN-SCREENING-2023"
+      ]
+    },
+    {
+      "id": "rm-gyn-08",
+      "verdict": "rumour",
+      "statement": {
+        "en": "The HPV vaccine makes girls infertile later.",
+        "ar": "مطعوم HPV بيسبّب عقم للبنات لما يكبروا."
+      },
+      "fact": {
+        "en": "The HPV vaccine has not been found to harm fertility. The International Federation of Gynecology and Obstetrics (FIGO) reported in 2025 that HPV vaccines have been found safe and that concerns about infertility are unfounded. The WHO recommends the vaccine mainly for girls aged 9 to 14.",
+        "ar": "لم يثبت أن مطعوم فيروس الورم الحليمي البشري (HPV) يضرّ بالخصوبة. فقد ذكر الاتحاد الدولي لأمراض النساء والتوليد (FIGO) عام 2025 أن مطاعيم HPV ثبت أنها آمنة، وأن المخاوف من العقم لا أساس لها. وتوصي منظمة الصحة العالمية بالمطعوم أساسًا للبنات من عمر 9 إلى 14 سنة."
+      },
+      "why": {
+        "en": "Parents want to protect a daughter's future, and messages about vaccines for girls spread quickly. FIGO says the safety of HPV vaccines is reviewed continuously. A Swedish follow-up of girls and women from 2006 to 2017, cited by FIGO, found an 88% lower risk of cervical cancer in those vaccinated before age 17.",
+        "ar": "يريد الأهل حماية مستقبل بناتهم، والرسائل عن مطاعيم البنات تنتشر بسرعة. ويذكر FIGO أن سلامة مطاعيم HPV تُراجع باستمرار. وفي متابعة سويدية لفتيات وسيدات بين عامَي 2006 و2017، أشار إليها FIGO، كان خطر سرطان عنق الرحم أقل بنسبة 88% عند من أخذن المطعوم قبل عمر 17 سنة."
+      },
+      "step": {
+        "en": "If you have questions about the HPV vaccine for your daughter, ask your health centre what is offered in Jordan now and talk it through with the doctor.",
+        "ar": "إذا كان عندك أسئلة عن مطعوم HPV لابنتك، اسألي المركز الصحي عمّا هو متوفّر في الأردن حاليًا، وناقشي الأمر مع الطبيب."
+      },
+      "topicId": "gyn-cervical-screening",
+      "cardId": "",
+      "src": [
+        "H-FIGO-CERVIX-CANCER-REPORT-2025",
+        "H-WHO-FS-CERVICAL-CANCER"
+      ]
+    },
+    {
+      "id": "rm-gyn-09",
+      "verdict": "partly",
+      "statement": {
+        "en": "Using contraception before the first baby damages the womb and makes it hard to get pregnant later.",
+        "ar": "منع الحمل قبل أول ولد بيخرّب الرحم وبيصعّب الحمل بعدين."
+      },
+      "fact": {
+        "en": "For most methods, the ability to get pregnant comes back soon after stopping. The WHO says fertility returns quickly after stopping the pill, with no delay, and immediately after an IUD is removed. After the contraceptive injection it can take longer: the UK NHS says from a few months to over a year.",
+        "ar": "مع معظم وسائل منع الحمل، تعود القدرة على الحمل بعد التوقّف عنها بوقت قصير. تقول منظمة الصحة العالمية إن الخصوبة تعود بسرعة ودون تأخير بعد التوقّف عن الحبوب، وتعود فورًا بعد إزالة اللولب. أما بعد إبرة منع الحمل فقد يطول الأمر: تقول هيئة NHS البريطانية إنه قد يستغرق من بضعة أشهر إلى أكثر من سنة."
+      },
+      "why": {
+        "en": "The worry is understandable, especially for newly married couples who want children. The grain of truth is the injection, which can delay the return of fertility. The WHO says IUDs do not cause infertility, and the NHS says fertility should come back after the injection in time.",
+        "ar": "هذا القلق مفهوم، خاصة عند الأزواج الجدد الذين ينتظرون الأطفال. وجزء الحقيقة فيه هو الإبرة، لأنها قد تؤخّر عودة الخصوبة. وتقول منظمة الصحة العالمية إن اللولب لا يسبّب العقم، وتقول هيئة NHS إن الخصوبة تعود بعد الإبرة مع الوقت."
+      },
+      "step": {
+        "en": "If you are thinking about family planning, ask a doctor or the family planning clinic at a health centre how quickly fertility returns with each method.",
+        "ar": "إذا كنتِ تفكّرين في تنظيم الأسرة، اسألي الطبيب أو عيادة تنظيم الأسرة في المركز الصحي عن سرعة عودة الخصوبة مع كل وسيلة."
+      },
+      "topicId": "",
+      "cardId": "",
+      "src": [
+        "H-WHO-ORAL-CONTRACEPTIVES",
+        "H-WHO-IUD",
+        "H-NHS-MEDROXYPROGESTERONE-INJECTION"
+      ]
+    },
+    {
+      "id": "rm-gyn-10",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Any lump in the breast means cancer, so it is better not to look or know.",
+        "ar": "أي كتلة بالثدي يعني سرطان، فالأحسن ما تفحصي وما تعرفي."
+      },
+      "fact": {
+        "en": "A breast lump is not always cancer. The UK NHS says lumps are often caused by a non-cancerous growth, a fluid-filled cyst or an abscess. Any new lump or change still needs a doctor's check, because the WHO says breast cancer found and treated early leads to fewer deaths.",
+        "ar": "ليست كل كتلة في الثدي سرطانًا. تقول هيئة NHS البريطانية إن الكتل تنتج كثيرًا عن نموّ غير سرطاني، أو كيس فيه سائل، أو خُرّاج. ومع ذلك تحتاج أي كتلة جديدة أو أي تغيّر إلى فحص الطبيب، لأن منظمة الصحة العالمية تقول إن اكتشاف سرطان الثدي وعلاجه مبكرًا يقلّل الوفيات."
+      },
+      "why": {
+        "en": "Fear is a very human reason to avoid looking. In a 2015 study of 507 women aged 40 to 69 in six governorates of Jordan, fear of the result was the barrier most often named by those who had never had a mammogram (63.8%). Knowing that many lumps are harmless can help.",
+        "ar": "الخوف سبب إنساني قوي لتجنّب الفحص. ففي دراسة أُجريت عام 2015 على 507 نساء بين 40 و69 سنة في ست محافظات أردنية، كان الخوف من النتيجة أكثر عائق ذكرته من لم تُجرِ صورة الثدي الشعاعية (الماموغرام) قطّ، بنسبة 63.8%. ومعرفة أن كثيرًا من الكتل غير خطيرة قد تساعد."
+      },
+      "step": {
+        "en": "Get to know how your breasts normally look and feel, and if you notice a new lump or change, book an appointment with a doctor or health centre.",
+        "ar": "تعرّفي على شكل ثدييك وملمسهما في العادة، وإذا لاحظتِ كتلة جديدة أو أي تغيّر، احجزي موعدًا عند الطبيب أو في المركز الصحي."
+      },
+      "topicId": "",
+      "cardId": "",
+      "src": [
+        "H-NHS-BREAST-LUMPS",
+        "H-WHO-BREAST-CANCER",
+        "H-APJCP-JORDAN-MAMMOGRAPHY-2015"
+      ]
+    },
+    {
+      "id": "rm-gyn-11",
+      "verdict": "fact",
+      "statement": {
+        "en": "A woman can still get pregnant when her periods become irregular before the menopause.",
+        "ar": "المرأة ممكن تحمل حتى لو صارت دورتها متقطّعة قبل سن اليأس."
+      },
+      "fact": {
+        "en": "This is true. The WHO says pregnancy is still possible in the years before the menopause, and advises contraception for women who want to avoid pregnancy until they have gone 12 months in a row without a period.",
+        "ar": "هذا صحيح. تقول منظمة الصحة العالمية إن الحمل يبقى ممكنًا في السنوات التي تسبق انقطاع الطمث، وتنصح من لا ترغب في الحمل باستعمال وسيلة لمنعه حتى تمرّ 12 شهرًا متتالية دون دورة."
+      },
+      "why": {
+        "en": "Many women believe that once periods become rare, pregnancy is no longer possible. But the WHO counts the menopause only after 12 months in a row without a period. Until then, an unplanned pregnancy can still happen and come as a surprise.",
+        "ar": "تظنّ نساء كثيرات أن الحمل لم يعد ممكنًا حين تقلّ الدورة. لكن منظمة الصحة العالمية لا تعدّ انقطاع الطمث قد حدث إلا بعد 12 شهرًا متتالية دون دورة. وقبل ذلك قد يحدث حمل غير مخطّط له، فيأتي مفاجأة."
+      },
+      "step": {
+        "en": "If your periods are changing in your 40s and you do not plan a pregnancy, ask your doctor about family planning and about any menopause symptoms that trouble you.",
+        "ar": "إذا بدأت دورتك تتغيّر في الأربعينات ولا تخطّطين للحمل، اسألي طبيبك عن تنظيم الأسرة وعن أي أعراض لانقطاع الطمث تزعجك."
+      },
+      "topicId": "",
+      "cardId": "",
+      "src": [
+        "H-WHO-MENOPAUSE"
+      ]
+    },
+    {
+      "id": "rm-gyn-12",
+      "verdict": "rumour",
+      "statement": {
+        "en": "Feeling tired and pale is normal for women; every woman has a little anaemia because of her periods.",
+        "ar": "التعب والاصفرار شي طبيعي عند الستات، كل وحدة عندها شوية فقر دم من الدورة."
+      },
+      "fact": {
+        "en": "Anaemia is not a normal part of being a woman, and it can be found and treated. The UK NHS lists heavy periods among the common causes of iron deficiency anaemia, and the WHO says people with heavy periods should see their doctor.",
+        "ar": "فقر الدم ليس جزءًا طبيعيًا من حياة المرأة، ويمكن اكتشافه وعلاجه. تذكر هيئة NHS البريطانية الدورة الغزيرة بين الأسباب الشائعة لفقر الدم الناتج عن نقص الحديد، وتقول منظمة الصحة العالمية إن من تكون دورتها غزيرة عليها مراجعة الطبيب."
+      },
+      "why": {
+        "en": "Because so many mothers, sisters and friends feel tired, it can seem like part of being a woman. But the NHS lists tiredness, shortness of breath and paler skin than usual as signs of iron deficiency anaemia, and a blood test can find it.",
+        "ar": "لأن أمهات وأخوات وصديقات كثيرات يشعرن بالتعب، قد يبدو التعب جزءًا من حياة المرأة. لكن هيئة NHS تذكر التعب وضيق النفس وشحوب الجلد أكثر من المعتاد بين علامات فقر الدم الناتج عن نقص الحديد، ويمكن لفحص دم أن يكشفه."
+      },
+      "step": {
+        "en": "If you often feel tired or breathless, or your periods are heavy, ask a doctor or health centre whether you need a blood test.",
+        "ar": "إذا كنتِ تشعرين بالتعب أو ضيق النفس كثيرًا، أو كانت دورتك غزيرة، اسألي الطبيب أو المركز الصحي إن كنتِ تحتاجين إلى فحص دم."
+      },
+      "topicId": "",
+      "cardId": "",
+      "src": [
+        "H-NHS-IRON-DEFICIENCY-ANAEMIA",
+        "H-WHO-ANAEMIA-FACT-SHEET"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "H-WHO-MENSTRUAL-HEALTH",
+      "title": "Menstrual health",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/menstrual-health",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NHSINFORM-PERIOD-PAIN",
+      "title": "Period pain (dysmenorrhoea)",
+      "publisher": "NHS inform (NHS Scotland)",
+      "url": "https://www.nhsinform.scot/healthy-living/womens-health/girls-and-young-women-puberty-to-around-25/periods-and-menstrual-health/period-pain-dysmenorrhoea/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-FRONTIERS-JORDAN-DYSMENORRHEA",
+      "title": "The impact of dysmenorrhea on psychological wellbeing and academic achievement among Jordanian female university students",
+      "publisher": "Frontiers in Global Women's Health (peer-reviewed journal; first author from Mutah University, Jordan)",
+      "url": "https://doi.org/10.3389/fgwh.2026.1776436",
+      "year": "2026",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-NHS-PERIOD-PAIN",
+      "title": "Period pain",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/symptoms/period-pain/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-INTL-PCOS-GUIDELINE-2023",
+      "title": "Recommendations From the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome",
+      "publisher": "International PCOS guideline network of professional and patient organisations; published in The Journal of Clinical Endocrinology & Metabolism (PubMed Central record)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10505534/",
+      "year": "2023",
+      "jurisdiction": "GLOBAL",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-WHO-PCOS",
+      "title": "Polycystic ovary syndrome",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-ACOG-PCOS-FIVE-THINGS",
+      "title": "5 Things You Need to Know About PCOS",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/womens-health/experts-and-stories/the-latest/5-things-you-need-to-know-about-pcos",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-CDC-STI-TREATMENT-GUIDELINES-2021",
+      "title": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States, published in MMWR Recommendations and Reports",
+      "url": "https://doi.org/10.15585/mmwr.rr7004a1",
+      "year": "2021",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-VAGINAL-DISCHARGE",
+      "title": "Vaginal discharge - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/symptoms/vaginal-discharge/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-CANDIDIASIS",
+      "title": "Candidiasis (yeast infection)",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/candidiasis-(yeast-infection)",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-FS-CERVICAL-CANCER",
+      "title": "Cervical cancer",
+      "publisher": "World Health Organization (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NHS-CERVICAL-SCREENING-INVITED",
+      "title": "When you'll be invited for cervical screening",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/tests-and-treatments/cervical-screening/when-youll-be-invited/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-JEGH-JORDAN-SCREENING-2023",
+      "title": "Sociodemographic Determinants of Cervical Cancer Screening among Ever-Married Women in Jordan: Insights from the 2023 Jordan Population and Family Health Survey",
+      "publisher": "Journal of Epidemiology and Global Health (peer-reviewed)",
+      "url": "https://doi.org/10.1007/s44197-025-00481-z",
+      "year": "2026",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-FIGO-CERVIX-CANCER-REPORT-2025",
+      "title": "Cancer of the cervix uteri: 2025 update",
+      "publisher": "International Federation of Gynecology and Obstetrics (FIGO) Cancer Report, published in International Journal of Gynecology & Obstetrics",
+      "url": "https://doi.org/10.1002/ijgo.70277",
+      "year": "2025",
+      "jurisdiction": "GLOBAL",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-WHO-ORAL-CONTRACEPTIVES",
+      "title": "Oral contraceptives",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/oral-contraceptives",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-IUD",
+      "title": "Intrauterine devices (IUDs)",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/intrauterine-devices",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NHS-MEDROXYPROGESTERONE-INJECTION",
+      "title": "About medroxyprogesterone contraceptive injections - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/medicines/contraceptive-injections-medroxyprogesterone/about-medroxyprogesterone-contraceptive-injections/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-BREAST-LUMPS",
+      "title": "Breast lumps - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/symptoms/breast-lump/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-BREAST-CANCER",
+      "title": "Breast cancer",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/breast-cancer",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-APJCP-JORDAN-MAMMOGRAPHY-2015",
+      "title": "Knowledge, barriers and attitudes towards breast cancer mammography screening in jordan",
+      "publisher": "Asian Pacific Journal of Cancer Prevention (peer-reviewed; first author from Mutah University, Jordan)",
+      "url": "https://doi.org/10.7314/apjcp.2015.16.9.3981",
+      "year": "2015",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-WHO-MENOPAUSE",
+      "title": "Menopause",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/menopause",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NHS-IRON-DEFICIENCY-ANAEMIA",
+      "title": "Iron deficiency anaemia - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-ANAEMIA-FACT-SHEET",
+      "title": "Anaemia",
+      "publisher": "World Health Organization (WHO), fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "rm-gyn-01",
+        "verdict": "adjusted",
+        "note": "The claim that WHO says social beliefs downplay period pain was not in any result seen; replaced by what the WHO 'Menstrual health' fact sheet was seen to say (eased with pain medicines or a hot water bottle; pain and heavy bleeding are valid reasons to seek care), as recorded confirmed in gyn-period-pain.json. Added the Mutah University figure (492 students, 43.3% missed a lecture) from the same file's confirmed PubMed record, so the Jordan source supports a sentence. 2026-12-09."
+      },
+      {
+        "point": "rm-gyn-02",
+        "verdict": "adjusted",
+        "note": "nhs.uk search result, 2026-12-09: 'Period pain - NHS' (nhs.uk/symptoms/period-pain/) listed first; result text gave NHS advice of a warm bath or shower, a heat pad or hot water bottle on the tummy, and walking, swimming or yoga, though not quoted line by line from that page. NHS inform (hot water bottle, gentle exercise) is confirmed in gyn-period-pain.json. ACOG removed from this item: its warm-bath and exercise wording is marked unconfirmed in gyn-period-pain.json. 'Safe' replaced by 'do not make a woman ill'."
+      },
+      {
+        "point": "rm-gyn-03",
+        "verdict": "confirmed",
+        "note": "Rests on the 2023 international PCOS guideline (rec. 1.1.1, PubMed full text recorded in gyn-pcos.json) and the WHO PCOS fact sheet (who.int result recorded confirmed in gyn-pcos.json). Step reworded slightly; 'Ministry of Health' dropped from the step as no MoH page was seen. 2026-12-09."
+      },
+      {
+        "point": "rm-gyn-04",
+        "verdict": "adjusted",
+        "note": "'Harder but not impossible' is on ACOG's '5 Things You Need to Know About PCOS' page, not the ACOG PCOS FAQ (gyn-pcos.json check of 2026-12-09). Source changed to H-ACOG-PCOS-FIVE-THINGS, reused exactly from gyn-pcos.json; H-ACOG-PCOS-FAQ removed. Opening line changed from 'Many women ... do become pregnant' (not in a source) to 'does not mean a woman can never become pregnant'."
+      },
+      {
+        "point": "rm-gyn-05",
+        "verdict": "adjusted",
+        "note": "'The vagina cleans itself' was not in any confirmed source; replaced by the CDC description recorded in gyn-vaginal-infections.json (helpful lactobacilli; douching linked with bacterial vaginosis). 2026-12-09."
+      },
+      {
+        "point": "rm-gyn-06",
+        "verdict": "adjusted",
+        "note": "Statement narrowed to transmission: 'not a sign of being unclean' was not stated by any source seen. Fact now uses CDC (usually not passed on through intercourse; most healthy women have no identifiable trigger) and WHO (not generally an STI), both confirmed in gyn-vaginal-infections.json. The bacterial vaginosis sentence and H-NHS-BACTERIAL-VAGINOSIS removed to keep the fact on thrush; trichomoniasis moved to 'why' (CDC). 2026-12-09."
+      },
+      {
+        "point": "rm-gyn-07",
+        "verdict": "adjusted",
+        "note": "Free smear now attributed to the 2026 Jordan study (primary health centres, on a doctor's request), as in gyn-cervical-screening.json; 'years before cancer' and 'treatment is simple' removed as not stated in a confirmed source. WHO from 30 and NHS England from 25 as confirmed in that file. 2026-12-09."
+      },
+      {
+        "point": "rm-gyn-08",
+        "verdict": "adjusted",
+        "note": "Swedish figure given with place and years (2006 to 2017) as FIGO 2025 reports it (full text recorded in gyn-cervical-screening.json); 'premature ovarian insufficiency' left out for plain language; WHO age group worded 'mainly' (primary target group 9 to 14). 2026-12-09."
+      },
+      {
+        "point": "rm-gyn-09",
+        "verdict": "adjusted",
+        "note": "who.int search results, 2026-12-09: 'Oral contraceptives' fact sheet (fertility returns quickly after stopping the pill or mini-pill, no delay) and 'Intrauterine devices (IUDs)' fact sheet (fertility returns immediately after removal; IUDs do not cause infertility). The NHS 'Which method of contraception suits me?' page did not appear in an nhs.uk search; the NHS medicines page 'About medroxyprogesterone contraceptive injections - NHS' did, saying return of fertility varies from a few months to over a year. 'Up to a year' changed to 'from a few months to over a year'; source replaced. A WHO eligibility document seen in the same results gives a delay of up to one year in return of ovulation after injectables: the two authorities word it differently."
+      },
+      {
+        "point": "rm-gyn-10",
+        "verdict": "adjusted",
+        "note": "nhs.uk search result, 2026-12-09: 'Breast lumps - NHS' (nhs.uk/symptoms/breast-lump/) says lumps are often caused by a non-cancerous growth (fibroadenoma), a cyst or an abscess, and to see a GP about a new lump or change; 'most are harmless' was not quoted from the NHS page, so softened to 'not always cancer' and 'often'. who.int result, 2026-12-09: 'Breast cancer' fact sheet says mortality falls when cases are detected and treated early, and defines early diagnosis as awareness of signs and seeking advice. The 'How to check your breasts or chest' NHS page did not appear and was removed. Abu-Helalah 2015 confirmed in PubMed record 25987073 (507 women aged 40 to 69, six governorates, fear of results 63.8%)."
+      },
+      {
+        "point": "rm-gyn-11",
+        "verdict": "adjusted",
+        "note": "who.int search result, 2026-12-09: 'Menopause' fact sheet says contraception is recommended until after 12 consecutive months without menstruation and that perimenopause ends one year after the final period; 'perimenopause can last several years' and 'eggs may still be released' not seen and removed. Fact reworded to the WHO wording."
+      },
+      {
+        "point": "rm-gyn-12",
+        "verdict": "adjusted",
+        "note": "who.int search result, 2026-12-09: 'Anaemia' fact sheet says people with heavy menstrual bleeding should see their doctor. nhs.uk search result, 2026-12-09: 'Iron deficiency anaemia - NHS' lists tiredness, shortness of breath and paler skin than usual; heavy periods appeared in the results as a common cause, so 'very common' became 'among the common causes'. H-WHO-MENSTRUAL-HEALTH taken off this item, as its sentence was not in the text. Step reworded to ask whether a blood test is needed."
+      },
+      {
+        "point": "H-NHS-PERIOD-PAIN",
+        "verdict": "unconfirmed",
+        "note": "Address and title seen in an nhs.uk search result, 2026-12-09, but the bath, shower and exercise wording in the result text was given as NHS advice in general and not quoted from this page; a reviewer should read the page."
+      },
+      {
+        "point": "H-NHS-IRON-DEFICIENCY-ANAEMIA",
+        "verdict": "confirmed",
+        "note": "Address and title seen in an nhs.uk search result, 2026-12-09. The phrase 'common causes' for heavy periods should be checked against the page text."
+      },
+      {
+        "point": "H-WHO-BREAST-CANCER",
+        "verdict": "adjusted",
+        "note": "Address and title seen in a who.int search result, 2026-12-09; the year 2026 in the draft was not seen and was left empty."
+      },
+      {
+        "point": "H-WHO-MENOPAUSE",
+        "verdict": "adjusted",
+        "note": "Address and title seen in a who.int search result, 2026-12-09; the year 2024 in the draft was not seen and was left empty."
+      },
+      {
+        "point": "H-NHS-MEDROXYPROGESTERONE-INJECTION",
+        "verdict": "confirmed",
+        "note": "New id, checked against both folders with no clash. Address and title seen in an nhs.uk search result, 2026-12-09."
+      },
+      {
+        "point": "H-NHS-CONTRACEPTION-WHICH-METHOD",
+        "verdict": "removed",
+        "note": "Did not appear in the nhs.uk search of 2026-12-09; replaced by H-NHS-MEDROXYPROGESTERONE-INJECTION."
+      },
+      {
+        "point": "H-NHS-CHECK-BREASTS",
+        "verdict": "removed",
+        "note": "Did not appear in the nhs.uk search of 2026-12-09; the step rests on the NHS breast lumps page and the WHO early-diagnosis wording."
+      },
+      {
+        "point": "H-ACOG-DYSMENORRHEA",
+        "verdict": "removed",
+        "note": "Its warm-bath and exercise wording is marked unconfirmed in gyn-period-pain.json; no other item used it."
+      },
+      {
+        "point": "H-ACOG-PCOS-FAQ",
+        "verdict": "removed",
+        "note": "Replaced by H-ACOG-PCOS-FIVE-THINGS, which carries the 'harder but not impossible' wording (gyn-pcos.json, 2026-12-09)."
+      },
+      {
+        "point": "H-NHS-BACTERIAL-VAGINOSIS",
+        "verdict": "removed",
+        "note": "Its sentence was taken out of item 06; no other item used it."
+      }
+    ]
+  }
+}

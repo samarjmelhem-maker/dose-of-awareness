@@ -1716,6 +1716,11 @@ if (kb) {
   const fxReady = { ...retrievalModule, createIndex: () => fxIndex, createIndexSteps: () => ({ index: fxIndex, done: () => true, step: () => true, finish: () => fxIndex }) };
   const withFixture = (extra = {}) => real({ health: fxHealth, videos: films, ...extra, env: { retrieval: fxReady, server: null, ...(extra.env || {}) } });
   const itemOf = (id) => fxHealth.rumours.find((r) => r.id === id);
+  // the shipped library with its rumour sets taken out: how the app behaves with zero sets
+  const noHealth = health ? { ...health, rumours: [] } : null;
+  const noIndex = retrievalModule.createIndex(kb, noHealth || undefined);
+  const noReady = { ...retrievalModule, createIndex: () => noIndex, createIndexSteps: () => ({ index: noIndex, done: () => true, step: () => true, finish: () => noIndex }) };
+  const withoutSets = (extra = {}) => real({ health: noHealth, ...extra, env: { retrieval: noReady, server: null, ...(extra.env || {}) } });
   const CORR = {
     en: { rumour: "A common rumour says:", again: "So, to be clear:", fact: "This is a fact:", partly: "Only part of it is true." },
     ar: { rumour: "شائعة متداولة تقول:", again: "والخلاصة:", fact: "هذه حقيقة:", partly: "وفيه جزء صحيح فقط." }
@@ -1882,7 +1887,7 @@ if (kb) {
     const opened = await say(topic, chip.label, { via: "chip", rumourId: chip.rumourId });
     correctionShape(opened, "rm-children-02", "en");
     // with zero rumour sets nothing of the kind appears
-    const plainSleep = await talk();
+    const plainSleep = await withoutSets();
     ok(!(await timed(plainSleep, "how do I lower the risk of sudden infant death?")).followUps.some((f) => f.rumourId));
   });
 
@@ -1941,7 +1946,7 @@ if (kb) {
   });
 
   test("zero rumour sets: the older statements still correct, a claim of a missing set gets no correction, and nothing breaks", async () => {
-    const t = await talk();
+    const t = await withoutSets();
     const older = await timed(t, "is it true that vaccination causes autism?");
     ok(older.rumour && older.rumour.id === "mf12", "the older statement is still found");
     const missing = await timed(t, "is it true that teething causes a high fever in babies?");

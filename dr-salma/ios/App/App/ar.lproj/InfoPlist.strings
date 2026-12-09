@@ -1,0 +1,2 @@
+/* The name under the icon on an iPhone set to Arabic. Elsewhere the phone shows "Mamadose" (Info.plist). */
+"CFBundleDisplayName" = "مامادوز";

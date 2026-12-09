@@ -1,6 +1,6 @@
 # The Android app
 
-The Android app is the same app as the web app, wrapped so that it installs from a file or from Google Play. Its project is in the folder `dr-salma/android/`. Its identifier is `jo.edu.ju.doseofawareness.drsalma`.
+The Android app, Mamadose «مامادوز» (Dr Salma's own app), is the same app as the web app, wrapped so that it installs from a file or from Google Play. Its project is in the folder `dr-salma/android/`. Its identifier is `jo.edu.ju.mamadose`.
 
 There are two routes:
 
@@ -14,23 +14,23 @@ Store rules and fees in this guide were checked on 9 December 2026. They change:
 ### Build it
 
 1. Open the repository on github.com and press the tab **Actions**.
-2. In the left list press **Build Dr Salma's Android test app**.
+2. In the left list press **Build Mamadose (Dr Salma) Android test app**.
 3. Press **Run workflow** (right side), then the green **Run workflow** button.
 4. Wait about ten minutes. Reload the page until the run shows a green tick, then open the run.
 
-**You should see** a summary that begins "The Android test app is ready", and lower down a section **Artifacts** with one item: `dr-salma-debug-apk`.
+**You should see** a summary that begins "The Android test app is ready", and lower down a section **Artifacts** with one item: `mamadose-debug-apk`.
 
 The same build also runs by itself whenever the app's pages change on the main branch, so the newest run always holds the newest app.
 
 ### Put it on a phone
 
 1. On the Android phone, open the same run page in Chrome, signed in to github.com. (Downloading an artifact needs a signed-in account.)
-2. Press `dr-salma-debug-apk`. A zip file downloads.
+2. Press `mamadose-debug-apk`. A zip file downloads.
 3. Open the phone's **Files** app, open **Downloads**, press the zip file and choose **Extract**.
 4. Press the file `app-debug.apk`.
 5. The phone asks whether to allow installing from this source. Press **Settings**, switch on **Allow from this source**, go back, and press **Install**.
 
-**You should see** the app "Dr Salma" among the phone's apps, with her blue icon. It opens to her greeting, and it works without a connection.
+**You should see** the app "Mamadose" (on a phone set to Arabic, «مامادوز») among the phone's apps, with her blue icon. It opens to her greeting, and it works without a connection.
 
 To pass the test app to a colleague, send the file `app-debug.apk` itself (by e-mail or a shared drive). They repeat steps 4 and 5.
 
@@ -56,7 +56,7 @@ A test app is signed with a test key. It cannot be uploaded to Google Play, and 
 4. In Android Studio: menu **Build**, **Generate Signed App Bundle or APK…**, choose **Android App Bundle**, press **Next**.
 5. Press **Create new…** to make the signing key. Choose a file location outside the project, two passwords and the institution's name. Keep the key file and the passwords in the institution's safe storage: every later update needs the same key.
 6. Choose **release**, press **Create**. The file `app-release.aab` appears under `android/app/release/`.
-7. In the Play Console press **Create app**. Name: `Dr Salma`. Default language: Arabic. Type: App. Free.
+7. In the Play Console press **Create app**. Name: `مامادوز: د. سلمى` (in English `Mamadose: Dr Salma`, see [guide-stores.md](guide-stores.md)). Default language: Arabic. Type: App. Free.
 8. Complete the pages under **Policy and programs**, **App content**: privacy policy, ads (none), app access (no sign-in), content rating, target audience (adults; the app is written for parents and caregivers, not for children to use), data safety, and the **Health apps** declaration. The answers are prepared in [guide-stores.md](guide-stores.md).
 9. Complete **Store presence**, **Main store listing** with the texts and pictures from [guide-stores.md](guide-stores.md).
 10. Open **Testing**, **Internal testing**, **Create new release**, upload `app-release.aab`, add the testers' e-mail addresses, and press **Start rollout**.

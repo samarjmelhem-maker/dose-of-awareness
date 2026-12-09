@@ -22,11 +22,30 @@ Not verified on the day: the country list of Apple's fee waiver (Apple's page do
 
 The number after each text is its length. Arabic comes first because Arabic is the app's first language; add English as a second language of the listing.
 
-### Name
+### The three apps and their names
+
+One project gives three apps. The names are settings: `names` in `assets/js/config.js` at the top of the project, and `appName` in `public/assets/js/config.js` for this app. The store name below is the app's name followed by its doctor, which keeps it apart from unrelated listings with a similar word. Every name is within the 30-character limit.
+
+| App | Store name, Arabic | Store name, English | App id |
+|---|---|---|---|
+| Megadose (the merged app: the person picks Dr Omar or Dr Salma) | ميغادوز: د. عمر ود. سلمى (24) | Megadose: Dr Omar and Dr Salma (30) | `jo.edu.ju.megadose` |
+| A Dose of Awareness (Dr Omar alone) | جرعة وعي: د. عمر (16) | A Dose of Awareness: Dr Omar (28) | `jo.edu.ju.doseofawareness` |
+| Mamadose (Dr Salma alone, this folder) | مامادوز: د. سلمى (16) | Mamadose: Dr Salma (18) | `jo.edu.ju.mamadose` |
+
+The campaign keeps its own name, «جرعة وعي» / "A Dose of Awareness", on its own pages (certificates, the vaccine checker, about the campaign) and in the credit line of each app.
+
+Short descriptions of the two other apps (Google Play, 80 characters). The rest of this guide is the full listing of Mamadose; the listings of the other two follow the same pattern when they are prepared.
+
+| App | Arabic | English |
+|---|---|---|
+| Megadose | طبيبان افتراضيان بالذكاء الاصطناعي: د. عمر للمطاعيم ود. سلمى لصحة المرأة والطفل. (80) | Two virtual AI doctors: Dr Omar for vaccines, Dr Salma for women and children. (78) |
+| A Dose of Awareness | د. عمر شخصية افتراضية بالذكاء الاصطناعي يجيب عن أسئلة المطاعيم لكل الأعمار. (75) | Dr Omar, a virtual AI character, answers vaccine questions with sources. (72) |
+
+### Name of this app
 
 | Store field | Limit | Arabic | English |
 |---|---|---|---|
-| Google Play "App name", App Store "Name" | 30 characters | د. سلمى: صحة المرأة والطفل (26) | Dr Salma: Women & Child Health (30) |
+| Google Play "App name", App Store "Name" | 30 characters | مامادوز: د. سلمى (16) | Mamadose: Dr Salma (18) |
 | App Store "Subtitle" | 30 characters | مثقِّفة صحية بالذكاء الاصطناعي (30) | Your AI health educator (23) |
 
 ### Short texts
@@ -42,10 +61,10 @@ The number after each text is its length. Arabic comes first because Arabic is t
 
 ### Full description, Arabic
 
-Limit: 4,000 characters in both stores. Length: 1,261.
+Limit: 4,000 characters in both stores. Length: 1,278.
 
 ```
-د. سلمى مثقِّفة صحية افتراضية تعمل بالذكاء الاصطناعي، من حملة «جرعة وعي» في مركز الأمراض المعدية والمطاعيم في الجامعة الأردنية. تجيب عن أسئلة المطاعيم وصحة المرأة والطفل بالعربية والإنجليزية، وتعرض مصدر كل معلومة.
+«مامادوز» تطبيق د. سلمى، مثقِّفة صحية افتراضية تعمل بالذكاء الاصطناعي، من حملة «جرعة وعي» في مركز الأمراض المعدية والمطاعيم في الجامعة الأردنية. تجيب عن أسئلة المطاعيم وصحة المرأة والطفل بالعربية والإنجليزية، وتعرض مصدر كل معلومة.
 
 ماذا تجدين في التطبيق؟
 • تحدّثي معها: اكتبي سؤالك أو اختاري سؤالًا جاهزًا، واقرئي الإجابة ومصادرها.
@@ -68,10 +87,10 @@ Limit: 4,000 characters in both stores. Length: 1,261.
 
 ### Full description, English
 
-Limit: 4,000 characters in both stores. Length: 1,652.
+Limit: 4,000 characters in both stores. Length: 1,672.
 
 ```
-Dr Salma is a virtual health educator, powered by AI, from the campaign "A Dose of Awareness" of the Infectious Disease and Vaccine Center at The University of Jordan. She answers questions about vaccines and about the health of women and children, in Arabic and English, and shows the source behind every answer.
+Mamadose is the app of Dr Salma, a virtual health educator powered by AI, from the campaign "A Dose of Awareness" of the Infectious Disease and Vaccine Center at The University of Jordan. She answers questions about vaccines and about the health of women and children, in Arabic and English, and shows the source behind every answer.
 
 What is inside
 • Talk: type a question or choose a ready one, then read the answer and its sources.
