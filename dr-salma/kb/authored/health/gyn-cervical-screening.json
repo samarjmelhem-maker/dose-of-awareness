@@ -1,0 +1,783 @@
+{
+  "id": "gyn-cervical-screening",
+  "group": "gyn",
+  "title": {
+    "en": "Cervical screening and preventing cervical cancer",
+    "ar": "فحص عنق الرحم والوقاية من سرطانه"
+  },
+  "summary": {
+    "en": "Cervical cancer is largely preventable. It is almost always caused by a long-lasting infection with a very common virus called HPV. Screening with an HPV test or a smear finds early changes so they can be treated before they become cancer, and HPV vaccination adds protection. Jordan has no national screening programme, so a doctor or health centre confirms whether and when a test suits each woman.",
+    "ar": "سرطان عنق الرحم مرض يمكن الوقاية منه في أغلب الحالات. وسببه في كل الحالات تقريبًا فيروس شائع جدًا اسمه فيروس الورم الحليمي البشري (HPV)، حين تبقى العدوى به مدة طويلة. فحص هذا الفيروس أو المسحة يكشف التغيّرات المبكرة لتُعالَج قبل أن تصير سرطانًا، والمطعوم يزيد الحماية. ولا يوجد في الأردن برنامج وطني للفحص، لذلك يحدّد الطبيب أو المركز الصحي لكل سيدة إن كان الفحص مناسبًا لها ومتى."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "What is cervical cancer, and how is HPV involved?",
+        "ar": "ما هو سرطان عنق الرحم، وما علاقته بفيروس HPV؟"
+      },
+      "points": [
+        {
+          "en": "The cervix is the lowest part of the womb, where it meets the vagina. Cervical cancer is cancer that starts there. Doctors describe it as a largely preventable disease.",
+          "ar": "عنق الرحم (Cervix) هو الجزء السفلي من الرحم، وهو الذي يتّصل بالمهبل. وسرطان عنق الرحم هو السرطان الذي يبدأ في هذا الجزء. ويصفه الأطباء بأنه مرض يمكن الوقاية منه في أغلب الحالات.",
+          "src": [
+            "H-FIGO-CERVIX-CANCER-REPORT-2025",
+            "H-LANCET-CERVICAL-CANCER"
+          ]
+        },
+        {
+          "en": "Almost all cervical cancers are caused by a long-lasting infection with certain types of human papillomavirus, known as HPV. HPV is a very common infection that is passed on through sexual contact.",
+          "ar": "تنتج حالات سرطان عنق الرحم كلها تقريبًا عن عدوى تبقى مدة طويلة بأنواع معيّنة من فيروس الورم الحليمي البشري (HPV). والعدوى بهذا الفيروس شائعة جدًا، وتنتقل بالاتصال الجنسي.",
+          "src": [
+            "H-JAMA-CERVICAL-SCREENING-REVIEW",
+            "H-CDC-ACIP-HPV-VACCINATION-2019"
+          ]
+        },
+        {
+          "en": "Most HPV infections cause no symptoms and no problems, and go away on their own. The International Federation of Gynecology and Obstetrics (FIGO) reports that about 90% of new infections clear within 2 years.",
+          "ar": "معظم حالات العدوى بفيروس HPV لا تسبّب أعراضًا ولا مشكلات، وتزول من تلقاء نفسها. ويذكر الاتحاد الدولي لأمراض النساء والتوليد (FIGO) أن نحو 90% من حالات العدوى الجديدة تزول خلال سنتين.",
+          "src": [
+            "H-CDC-ACIP-HPV-VACCINATION-2019",
+            "H-FIGO-CERVIX-CANCER-REPORT-2025"
+          ]
+        },
+        {
+          "en": "When the infection stays, it can change the cells of the cervix. Doctors call high-grade changes precancer. Precancer is not cancer, but can become cancer if untreated. From infection to cancer usually takes several decades.",
+          "ar": "إذا بقيت العدوى، فقد تغيّر خلايا عنق الرحم. ويسمّي الأطباء التغيّرات الشديدة، أي العالية الدرجة، «ما قبل السرطان» (Precancer). هذه التغيّرات ليست سرطانًا، لكنها قد تتحوّل إلى سرطان إذا لم تُعالَج. والمدة بين العدوى وظهور السرطان تكون في العادة عشرات السنين.",
+          "src": [
+            "H-JAMA-CERVICAL-SCREENING-REVIEW",
+            "H-CDC-ACIP-HPV-VACCINATION-2019"
+          ]
+        },
+        {
+          "en": "A 2026 study of women in Jordan describes smoking as a well-established risk factor for cervical cancer. It explains that smoking helps HPV to persist in the body and adds to the risk.",
+          "ar": "تصف دراسة عن السيدات في الأردن نُشرت عام 2026 التدخين بأنه عامل خطر ثابت علميًا لسرطان عنق الرحم. وتوضّح أنه يساعد فيروس HPV على البقاء في الجسم ويزيد الخطر.",
+          "src": [
+            "H-JEGH-JORDAN-SCREENING-2023"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "What is cervical screening?",
+        "ar": "ما هو فحص الكشف المبكر عن سرطان عنق الرحم؟"
+      },
+      "points": [
+        {
+          "en": "Screening means testing women who feel well and have no symptoms. The aim is to find precancer early and treat it, so that cancer does not develop.",
+          "ar": "فحص الكشف المبكر يُجرى لسيدات يشعرن أنهن بخير وليس لديهن أي أعراض. والهدف منه اكتشاف تغيّرات ما قبل السرطان مبكرًا وعلاجها، حتى لا يتكوّن السرطان.",
+          "src": [
+            "H-BMJGH-EMR-PRIMARY-CARE",
+            "H-JAMA-CERVICAL-SCREENING-REVIEW"
+          ]
+        },
+        {
+          "en": "There are two main tests. The HPV test looks for the virus. The smear, also called the Pap test or cytology, looks for changed cells. For both, a health professional usually takes a small sample from the cervix.",
+          "ar": "هناك فحصان رئيسيان. فحص فيروس HPV يبحث عن الفيروس نفسه. والمسحة، وتُسمّى أيضًا فحص باب (Pap test) أو الفحص الخلوي، تبحث عن خلايا متغيّرة. وفي الفحصين يأخذ أحد العاملين الصحيين في العادة عيّنة صغيرة من عنق الرحم.",
+          "src": [
+            "H-USPSTF-CERVICAL-SCREENING",
+            "H-JAMA-CERVICAL-SCREENING-REVIEW",
+            "H-ACS-SELF-COLLECTION-2026"
+          ]
+        },
+        {
+          "en": "The World Health Organization prefers the HPV test as the first screening test. Other tests may then be added to decide who needs further care.",
+          "ar": "تفضّل منظمة الصحة العالمية أن يكون فحص فيروس HPV هو الفحص الأول. وقد تُضاف بعده فحوص أخرى لتحديد من تحتاج إلى رعاية إضافية.",
+          "src": [
+            "H-WHO-SCREENING-GUIDELINE-SUMMARY"
+          ]
+        },
+        {
+          "en": "A 2023 review from the United States reports that the HPV test picks up 90% of precancers. After a negative HPV test, a woman in the general population has a risk of precancer below 0.15% over the next 5 years.",
+          "ar": "تذكر مراجعة علمية أمريكية صدرت عام 2023 أن فحص فيروس HPV يكشف 90% من حالات ما قبل السرطان. وإذا جاءت نتيجته سلبية، فإن احتمال ظهور ما قبل السرطان عند عموم النساء خلال السنوات الخمس التالية يقلّ عن 0.15%.",
+          "src": [
+            "H-JAMA-CERVICAL-SCREENING-REVIEW"
+          ]
+        },
+        {
+          "en": "In the United States, the American Cancer Society accepts an HPV test on a vaginal sample the woman collects herself with an approved kit, though it prefers a clinician-taken sample. World Health Organization regional authors note self-collection can raise uptake.",
+          "ar": "في الولايات المتحدة، تقبل جمعية السرطان الأمريكية إجراء فحص فيروس HPV على عيّنة تأخذها السيدة بنفسها من المهبل بأدوات معتمدة، وإن كانت تفضّل العيّنة التي يأخذها مختصّ صحي. ويذكر خبراء من المكتب الإقليمي لمنظمة الصحة العالمية أن أخذ العيّنة ذاتيًا قد يزيد الإقبال على الفحص.",
+          "src": [
+            "H-ACS-SELF-COLLECTION-2026",
+            "H-BMJGH-EMR-PRIMARY-CARE"
+          ]
+        },
+        {
+          "en": "In high-income countries, new cases of cervical cancer and deaths from it have more than halved over 30 years since formal screening programmes began, a 2019 review reported.",
+          "ar": "في الدول المرتفعة الدخل، انخفضت الإصابات الجديدة بسرطان عنق الرحم والوفيات بسببه إلى أقل من النصف خلال 30 سنة منذ بدء برامج الفحص المنظّمة، بحسب مراجعة علمية صدرت عام 2019.",
+          "src": [
+            "H-LANCET-CERVICAL-CANCER"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "Who is offered screening, and how often?",
+        "ar": "لمن يُقدَّم الفحص، وكل كم سنة؟"
+      },
+      "points": [
+        {
+          "en": "The World Health Organization advises screening women in the general population from age 30, every five to ten years. For women living with HIV, it advises starting at 25, every three to five years.",
+          "ar": "تنصح منظمة الصحة العالمية بفحص عموم النساء ابتداءً من عمر 30 سنة، مرة كل خمس إلى عشر سنوات. أما السيدات المتعايشات مع فيروس نقص المناعة البشري (HIV) فتنصح بأن يبدأ فحصهن من عمر 25 سنة، مرة كل ثلاث إلى خمس سنوات.",
+          "src": [
+            "H-WHO-SCREENING-GUIDELINE-SUMMARY"
+          ]
+        },
+        {
+          "en": "The United States Preventive Services Task Force advised in 2018 a smear every 3 years from 21 to 29. From 30 to 65: a smear every 3 years, or an HPV test every 5 years with or without a smear.",
+          "ar": "في الولايات المتحدة، نصحت فرقة العمل للخدمات الوقائية (USPSTF) عام 2018 بمسحة كل 3 سنوات من عمر 21 إلى 29 سنة. ومن عمر 30 إلى 65 سنة: مسحة كل 3 سنوات، أو فحص فيروس HPV كل 5 سنوات، وحده أو مع المسحة.",
+          "src": [
+            "H-USPSTF-CERVICAL-SCREENING"
+          ]
+        },
+        {
+          "en": "The same task force advises against screening women under 21, women over 65 who were adequately screened before and are not at high risk, and women whose cervix was removed and who never had high-grade precancer or cervical cancer.",
+          "ar": "ولا تنصح الفرقة نفسها بالفحص لمن هنّ دون 21 سنة، ولا لمن تجاوزن 65 سنة وكانت فحوصهن السابقة كافية ولسن في خطر مرتفع، ولا لمن استُؤصل عنق الرحم لديهن ولم يسبق أن أُصبن بما قبل السرطان العالي الدرجة أو بسرطان عنق الرحم.",
+          "src": [
+            "H-USPSTF-CERVICAL-SCREENING"
+          ]
+        },
+        {
+          "en": "Also in the United States, the American Cancer Society advises starting at age 25, with an HPV test every 5 years up to age 65. So two respected bodies in one country give different starting ages.",
+          "ar": "وفي الولايات المتحدة أيضًا، تنصح جمعية السرطان الأمريكية بأن يبدأ الفحص من عمر 25 سنة، بفحص فيروس HPV كل 5 سنوات حتى عمر 65 سنة. أي أن جهتين موثوقتين في البلد نفسه تختلفان في عمر البدء.",
+          "src": [
+            "H-ACS-CERVICAL-SCREENING-2020",
+            "H-USPSTF-CERVICAL-SCREENING"
+          ]
+        },
+        {
+          "en": "In England, a 2013 paper noted that routine screening was not offered to women under 25, because it had not been shown to lower cancer rates at that age and could lead to unnecessary treatment.",
+          "ar": "في إنجلترا، ذكرت ورقة علمية نُشرت عام 2013 أن الفحص الدوري لا يُقدَّم لمن هنّ دون 25 سنة، لأنه لم يثبت أنه يقلّل الإصابة بالسرطان في هذا العمر، وقد يؤدّي إلى علاج لا حاجة إليه.",
+          "src": [
+            "H-BMCWH-CERVICAL-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "Jordan has no national schedule. The age to start and the time between tests are therefore confirmed for each woman by her doctor or health centre.",
+          "ar": "لا يوجد في الأردن جدول وطني موحّد للفحص. لذلك يحدّد الطبيب أو المركز الصحي لكل سيدة العمر المناسب للبدء والمدة بين فحص وآخر.",
+          "src": [
+            "H-JEGH-JORDAN-SCREENING-2023"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "after",
+      "title": {
+        "en": "What does an abnormal result mean?",
+        "ar": "ماذا تعني النتيجة غير الطبيعية؟"
+      },
+      "points": [
+        {
+          "en": "A positive HPV test means the virus was found. It is not a diagnosis of cancer, and most HPV infections clear on their own. Further tests, such as a smear, show how likely precancer is.",
+          "ar": "النتيجة الإيجابية لفحص فيروس HPV تعني أن الفيروس موجود. وهي ليست تشخيصًا للسرطان، ومعظم حالات العدوى بهذا الفيروس تزول من تلقاء نفسها. وتبيّن فحوص أخرى، مثل المسحة، مدى احتمال وجود ما قبل السرطان.",
+          "src": [
+            "H-JAMA-CERVICAL-SCREENING-REVIEW",
+            "H-CDC-ACIP-HPV-VACCINATION-2019"
+          ]
+        },
+        {
+          "en": "When the risk is low, guidance in the United States advises repeating the HPV test after 1, 3 or 5 years, depending on the level of risk.",
+          "ar": "إذا كان الاحتمال منخفضًا، تنصح الإرشادات في الولايات المتحدة بإعادة فحص فيروس HPV بعد سنة أو 3 سنوات أو 5 سنوات، بحسب درجة الاحتمال.",
+          "src": [
+            "H-JAMA-CERVICAL-SCREENING-REVIEW"
+          ]
+        },
+        {
+          "en": "When the risk is higher, colposcopy is advised. This is a closer examination of the cervix, sometimes with a biopsy, which means taking a tiny sample of tissue.",
+          "ar": "وإذا كان الاحتمال أعلى، يُنصح بتنظير عنق الرحم (Colposcopy)، وهو فحص أدقّ لعنق الرحم. وقد تؤخذ معه أحيانًا خزعة (Biopsy)، أي عيّنة صغيرة جدًا من النسيج.",
+          "src": [
+            "H-JAMA-CERVICAL-SCREENING-REVIEW"
+          ]
+        },
+        {
+          "en": "Mild changes can be watched with repeat checks instead of being treated straight away. This avoids side effects of treatment, including a possible link with early labour in a later pregnancy.",
+          "ar": "التغيّرات الخفيفة يمكن أن تُتابَع بفحوص متكرّرة بدل علاجها فورًا. وبذلك تُتجنَّب الآثار الجانبية للعلاج، ومنها ارتباط محتمل بولادة مبكرة في حمل لاحق.",
+          "src": [
+            "H-JAMA-CERVICAL-SCREENING-REVIEW"
+          ]
+        },
+        {
+          "en": "High-grade precancer is treated by removing the affected area of the cervix, or in some settings by destroying it with cold or heat. Treating precancer is how screening prevents cancer.",
+          "ar": "أما ما قبل السرطان العالي الدرجة فيُعالَج بإزالة الجزء المصاب من عنق الرحم، أو بإتلافه بالتبريد أو بالحرارة في بعض الأماكن. وبعلاج ما قبل السرطان يمنع الفحص حدوث السرطان.",
+          "src": [
+            "H-JAMA-CERVICAL-SCREENING-REVIEW",
+            "H-FIGO-CERVIX-CANCER-REPORT-2025"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "vaccine",
+      "title": {
+        "en": "How do vaccination and screening work together?",
+        "ar": "كيف يعمل المطعوم والفحص معًا؟"
+      },
+      "points": [
+        {
+          "en": "Trials and population studies show clearly that HPV vaccination lowers cervical precancers. A 2023 United States review estimated that vaccination at ages 9 to 12 will likely prevent more than 90% of cervical precancers and cancers.",
+          "ar": "تُظهر التجارب والدراسات السكانية بوضوح أن مطعوم فيروس الورم الحليمي البشري (HPV vaccine) يقلّل حالات ما قبل سرطان عنق الرحم. وقدّرت مراجعة أمريكية عام 2023 أن إعطاءه بين عمر 9 و12 سنة سيمنع على الأرجح أكثر من 90% من حالات ما قبل السرطان والسرطان في عنق الرحم.",
+          "src": [
+            "H-BMJ-HPV-VACCINATION",
+            "H-JAMA-CERVICAL-SCREENING-REVIEW"
+          ]
+        },
+        {
+          "en": "In a Swedish follow-up of 1,672,983 girls and women between 2006 and 2017, the risk of cervical cancer was 88% lower in those vaccinated before age 17, the FIGO report notes.",
+          "ar": "في متابعة سويدية شملت 1,672,983 فتاة وسيدة بين عامي 2006 و2017، كان خطر سرطان عنق الرحم أقل بنسبة 88% عند من أخذن المطعوم قبل عمر 17 سنة، كما يذكر تقرير FIGO.",
+          "src": [
+            "H-FIGO-CERVIX-CANCER-REPORT-2025"
+          ]
+        },
+        {
+          "en": "The World Health Organization's main target group is girls aged 9 to 14. In the United States, the CDC's advisory committee (2019) advises routine vaccination at 11 or 12, possible from 9, with catch-up through age 26.",
+          "ar": "الفئة الأساسية التي تستهدفها منظمة الصحة العالمية بالمطعوم هي الفتيات من عمر 9 إلى 14 سنة. وفي الولايات المتحدة، تنصح اللجنة الاستشارية للمطاعيم في مراكز CDC (2019) بإعطائه ضمن المطاعيم المعتادة في عمر 11 أو 12 سنة، ويمكن البدء من عمر 9 سنوات، مع تطعيم استدراكي حتى عمر 26 سنة.",
+          "src": [
+            "H-FIGO-CERVIX-CANCER-REPORT-2025",
+            "H-CDC-ACIP-HPV-VACCINATION-2019"
+          ]
+        },
+        {
+          "en": "HPV vaccines prevent new infections and work best before any exposure to the virus. They do not treat an infection or cell changes already present, the CDC explains. So vaccinated women are still advised to follow cervical screening.",
+          "ar": "مطاعيم فيروس HPV تمنع العدوى الجديدة، وأفضل مفعول لها يكون قبل أي تعرّض للفيروس. وتوضّح مراكز CDC أنها لا تعالج عدوى موجودة ولا تغيّرات حدثت في الخلايا. لذلك تبقى النصيحة لمن أخذن المطعوم أن يواصلن فحص عنق الرحم.",
+          "src": [
+            "H-CDC-ACIP-HPV-VACCINATION-2019",
+            "H-ACS-CERVICAL-SCREENING-2020"
+          ]
+        },
+        {
+          "en": "Safety is reviewed continuously. The FIGO report says HPV vaccines have been found to be safe, and that worries about infertility or early loss of ovarian function are unfounded.",
+          "ar": "سلامة هذه المطاعيم تُراجَع باستمرار. ويذكر تقرير FIGO أنها آمنة، وأن المخاوف من العقم أو من توقّف عمل المبيضين مبكرًا لا أساس لها.",
+          "src": [
+            "H-FIGO-CERVIX-CANCER-REPORT-2025"
+          ]
+        },
+        {
+          "en": "For pregnancy, the CDC's advisory committee advises delaying HPV vaccination until after the pregnancy, and says breastfeeding women can receive it. A woman who is or may be pregnant tells the health worker before vaccination.",
+          "ar": "في الحمل، تنصح اللجنة الاستشارية في مراكز CDC بتأجيل مطعوم فيروس HPV إلى ما بعد انتهاء الحمل، وتقول إن المرضعات يمكن أن يأخذنه. ومن كانت حاملًا أو تظنّ أنها حامل تخبر العامل الصحي قبل أخذ المطعوم.",
+          "src": [
+            "H-CDC-ACIP-HPV-VACCINATION-2019"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "Which symptoms need a check?",
+        "ar": "ما الأعراض التي تستحق مراجعة الطبيب؟"
+      },
+      "points": [
+        {
+          "en": "Doctors in the United Kingdom describe these symptoms in young women later found to have cervical cancer: bleeding between periods, bleeding after intercourse, unusual vaginal discharge, pain during intercourse and tummy pain.",
+          "ar": "يصف أطباء في المملكة المتحدة هذه الأعراض عند شابّات تبيّن لاحقًا أنهن مصابات بسرطان عنق الرحم: نزيف بين دورة وأخرى، ونزيف بعد الجماع، وإفرازات مهبلية غير معتادة، وألم عند الجماع، وألم في البطن.",
+          "src": [
+            "H-BMCWH-CERVICAL-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "These symptoms are common in young women. They are far more often caused by something else, such as an infection or a side effect of contraception. Only an examination or a test can tell the cause.",
+          "ar": "هذه الأعراض شائعة عند الشابّات. وسببها في معظم الحالات شيء آخر غير السرطان، مثل التهاب أو أثر جانبي لوسيلة منع الحمل. ولا يحدّد السبب إلا الفحص عند الطبيب أو التحليل.",
+          "src": [
+            "H-BMCWH-CERVICAL-SYMPTOMS"
+          ]
+        },
+        {
+          "en": "Finding cervical cancer early matters. Authors from the World Health Organization's regional office note that nearly 90% of women diagnosed at the earliest stages are alive five years later, and far fewer when it is found late.",
+          "ar": "اكتشاف سرطان عنق الرحم مبكرًا مهمّ جدًا. يذكر خبراء من المكتب الإقليمي لمنظمة الصحة العالمية أن قرابة 90% ممن يُشخَّص المرض لديهن في أولى مراحله يبقين على قيد الحياة بعد خمس سنوات، وأن هذه النسبة تقلّ كثيرًا إذا اكتُشف متأخرًا.",
+          "src": [
+            "H-BMJGH-EMR-PRIMARY-CARE"
+          ]
+        },
+        {
+          "en": "Screening is meant for women without symptoms. For a woman with symptoms, health services use a different path called early diagnosis, which means a prompt examination and referral.",
+          "ar": "فحص الكشف المبكر مخصّص لمن ليس لديهن أعراض. أما من لديها أعراض فتسلك الخدمات الصحية معها طريقًا آخر اسمه التشخيص المبكر، أي فحصها عند الطبيب دون تأخير وتحويلها إلى المختصّ.",
+          "src": [
+            "H-BMJGH-EMR-PRIMARY-CARE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "numbers",
+      "title": {
+        "en": "What is known about Jordan and the region?",
+        "ar": "ماذا نعرف عن الأردن والمنطقة؟"
+      },
+      "points": [
+        {
+          "en": "Jordan has no national cervical screening programme, a 2026 study reports. A smear can be done free of charge at primary health centres when a doctor requests it. Other facilities charge a fee.",
+          "ar": "لا يوجد في الأردن برنامج وطني لفحص عنق الرحم، بحسب دراسة نُشرت عام 2026. وتُجرى المسحة مجانًا في مراكز الرعاية الصحية الأولية إذا طلبها الطبيب، أما الجهات الصحية الأخرى فتُجريها مقابل رسوم.",
+          "src": [
+            "H-JEGH-JORDAN-SCREENING-2023"
+          ]
+        },
+        {
+          "en": "In the 2023 Jordan Population and Family Health Survey, 16.4% of ever-married women aged 20 to 49 said they had ever been tested for cervical cancer.",
+          "ar": "في مسح السكان والصحة الأسرية في الأردن لعام 2023، قالت 16.4% من السيدات اللواتي سبق لهن الزواج وأعمارهن بين 20 و49 سنة إنهن أجرين فحصًا لسرطان عنق الرحم مرة واحدة على الأقل.",
+          "src": [
+            "H-JEGH-JORDAN-SCREENING-2023"
+          ]
+        },
+        {
+          "en": "The same study describes cervical cancer as relatively uncommon in Jordan. In most countries of the Eastern Mediterranean Region, fewer than 10 women in every 100,000 develop it each year, World Health Organization regional authors reported in 2025.",
+          "ar": "تصف الدراسة نفسها سرطان عنق الرحم بأنه غير شائع نسبيًا في الأردن. وفي معظم دول إقليم شرق المتوسط، يُصاب به أقل من 10 سيدات من كل 100,000 سيدة في السنة، بحسب ما نشره خبراء من المكتب الإقليمي لمنظمة الصحة العالمية عام 2025.",
+          "src": [
+            "H-JEGH-JORDAN-SCREENING-2023",
+            "H-BMJGH-EMR-PRIMARY-CARE"
+          ]
+        },
+        {
+          "en": "One study in Jordan, cited by the 2026 paper, found that 81% of women saw the smear as embarrassing and 82% avoided it because no female doctor was available.",
+          "ar": "وجدت دراسة أردنية تستشهد بها ورقة عام 2026 أن 81% من السيدات يشعرن بالحرج من المسحة، وأن 82% تجنّبنها لعدم وجود طبيبة.",
+          "src": [
+            "H-JEGH-JORDAN-SCREENING-2023"
+          ]
+        },
+        {
+          "en": "A 2026 study led by staff of the Jordanian Ministry of Health modelled HPV vaccination of girls aged 12 from 2026 to 2035. It estimated that this could prevent at least 2200 cervical cancers and 1200 deaths over their lifetimes.",
+          "ar": "قدّرت دراسة نُشرت عام 2026، قادها مسؤولون في وزارة الصحة الأردنية، بنموذج حسابي ما قد يحقّقه إعطاء مطعوم فيروس HPV للفتيات في عمر 12 سنة بين عامي 2026 و2035. وخلصت إلى أنه قد يمنع 2200 إصابة بسرطان عنق الرحم و1200 وفاة على الأقل على مدى أعمارهن.",
+          "src": [
+            "H-VACCINE-JORDAN-HPV-MODEL"
+          ]
+        },
+        {
+          "en": "Of the 22 countries of the Eastern Mediterranean Region, a 2026 review found that only eight have national HPV vaccination programmes and seven offer cervical screening.",
+          "ar": "من بين 22 دولة في إقليم شرق المتوسط، وجدت مراجعة علمية عام 2026 أن ثماني دول فقط لديها برامج وطنية لمطعوم فيروس HPV، وأن سبع دول تقدّم فحص عنق الرحم.",
+          "src": [
+            "H-PREVMED-EMR-PREVENTION"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should I see a doctor?",
+        "ar": "متى أراجع الطبيب؟"
+      },
+      "points": [
+        {
+          "en": "Bleeding between periods, bleeding after intercourse or unusual discharge that does not settle is a reason to see a doctor, at a Ministry of Health health centre, a maternal and child health clinic or elsewhere.",
+          "ar": "النزيف بين دورة وأخرى، أو النزيف بعد الجماع، أو الإفرازات غير المعتادة التي لا تزول، كلها أسباب لمراجعة الطبيب، في مركز صحي تابع لوزارة الصحة أو في عيادة الأمومة والطفولة أو في أي مكان آخر.",
+          "src": [
+            "H-BMCWH-CERVICAL-SYMPTOMS",
+            "H-BMJGH-EMR-PRIMARY-CARE"
+          ]
+        },
+        {
+          "en": "In Jordan, screening depends on a doctor's request, not on an organised programme that invites every woman. Women can ask the doctor or midwife at any routine visit whether a test is suitable and when.",
+          "ar": "في الأردن، يعتمد إجراء الفحص على طلب الطبيب، لا على دعوة منظّمة تصل إلى كل سيدة. ويمكن أن تسأل السيدة الطبيب أو القابلة في أي زيارة عادية إن كان الفحص مناسبًا لها ومتى.",
+          "src": [
+            "H-JEGH-JORDAN-SCREENING-2023"
+          ]
+        },
+        {
+          "en": "The authors of the 2026 Jordan study recommend linking cervical screening with routine maternal care visits. Such a visit is one place where a woman can ask about the test.",
+          "ar": "يوصي مؤلفو دراسة الأردن لعام 2026 بربط فحص عنق الرحم بزيارات رعاية الأمومة المعتادة. وهذه الزيارات فرصة لتسأل فيها السيدة عن الفحص.",
+          "src": [
+            "H-JEGH-JORDAN-SCREENING-2023"
+          ]
+        },
+        {
+          "en": "Research in Jordan shows that many women prefer a female doctor for this test. A woman can ask the health centre or clinic whether a female doctor or midwife is available.",
+          "ar": "تُظهر الأبحاث في الأردن أن كثيرًا من السيدات يفضّلن أن تُجري الفحص طبيبة. ويمكن أن تسأل السيدة المركز الصحي أو العيادة إن كانت هناك طبيبة أو قابلة تُجريه.",
+          "src": [
+            "H-JEGH-JORDAN-SCREENING-2023"
+          ]
+        },
+        {
+          "en": "After an abnormal result, the doctor who ordered the test explains the next step, because the right care depends on each woman's own level of risk.",
+          "ar": "إذا جاءت النتيجة غير طبيعية، يشرح الطبيب الذي طلب الفحص الخطوة التالية، لأن الرعاية المناسبة تختلف بحسب درجة الاحتمال عند كل سيدة.",
+          "src": [
+            "H-JAMA-CERVICAL-SCREENING-REVIEW"
+          ]
+        },
+        {
+          "en": "A 2023 World Health Organization regional analysis listed seven countries in the region with national HPV vaccination programmes, and Jordan was not among them. The health centre or doctor can say what is offered in Jordan now.",
+          "ar": "ذكر تحليل إقليمي لمنظمة الصحة العالمية أُجري عام 2023 سبع دول في الإقليم لديها برامج وطنية لمطعوم فيروس HPV، ولم يكن الأردن من بينها. والمركز الصحي أو الطبيب يوضّح ما هو متوفّر في الأردن الآن.",
+          "src": [
+            "H-BMJGH-EMR-PRIMARY-CARE"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "cervical screening",
+      "cervical cancer",
+      "smear test",
+      "pap smear",
+      "pap test",
+      "papsmear",
+      "HPV",
+      "HPV test",
+      "HPV vaccine",
+      "human papillomavirus",
+      "neck of the womb",
+      "cervix check",
+      "womb cancer test",
+      "abnormal smear",
+      "positive HPV",
+      "colposcopy",
+      "bleeding after intercourse",
+      "bleeding between periods",
+      "cervical cancer Jordan"
+    ],
+    "ar": [
+      "فحص عنق الرحم",
+      "سرطان عنق الرحم",
+      "سرطان الرحم",
+      "مسحة عنق الرحم",
+      "مسحه عنق الرحم",
+      "المسحة",
+      "فحص المسحة",
+      "باب سمير",
+      "بابسمير",
+      "فحص باب",
+      "فيروس الورم الحليمي",
+      "فيروس HPV",
+      "مطعوم HPV",
+      "مطعوم سرطان عنق الرحم",
+      "لقاح سرطان عنق الرحم",
+      "نتيجة المسحة مش طبيعية",
+      "تنظير عنق الرحم",
+      "خزعة من عنق الرحم",
+      "نزيف بعد الجماع",
+      "نزول دم بين الدورتين"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": []
+  },
+  "sources": [
+    {
+      "id": "H-WHO-SCREENING-GUIDELINE-SUMMARY",
+      "title": "WHO Guideline for Screening and Treatment of Cervical Pre-Cancerous Lesions for Cervical Cancer Prevention (Second Edition)",
+      "publisher": "World Health Organization guideline; executive summary translated by Austria's WHO Collaborating Centre and published in Das Gesundheitswesen (German, English abstract)",
+      "url": "https://doi.org/10.1055/a-2052-6652",
+      "year": "2023",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-USPSTF-CERVICAL-SCREENING",
+      "title": "Screening for Cervical Cancer: US Preventive Services Task Force Recommendation Statement",
+      "publisher": "US Preventive Services Task Force (USPSTF), published in JAMA",
+      "url": "https://doi.org/10.1001/jama.2018.10897",
+      "year": "2018",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-ACIP-HPV-VACCINATION-2019",
+      "title": "Human Papillomavirus Vaccination for Adults: Updated Recommendations of the Advisory Committee on Immunization Practices",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States, published in MMWR Morbidity and Mortality Weekly Report",
+      "url": "https://doi.org/10.15585/mmwr.mm6832a3",
+      "year": "2019",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-ACS-CERVICAL-SCREENING-2020",
+      "title": "Cervical cancer screening for individuals at average risk: 2020 guideline update from the American Cancer Society",
+      "publisher": "American Cancer Society, published in CA: A Cancer Journal for Clinicians",
+      "url": "https://doi.org/10.3322/caac.21628",
+      "year": "2020",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACS-SELF-COLLECTION-2026",
+      "title": "Self-collected vaginal specimens for human papillomavirus testing and guidance on screening exit: An update to the American Cancer Society cervical cancer screening guideline",
+      "publisher": "American Cancer Society, published in CA: A Cancer Journal for Clinicians",
+      "url": "https://doi.org/10.3322/caac.70041",
+      "year": "2026",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-FIGO-CERVIX-CANCER-REPORT-2025",
+      "title": "Cancer of the cervix uteri: 2025 update",
+      "publisher": "International Federation of Gynecology and Obstetrics (FIGO) Cancer Report, published in International Journal of Gynecology & Obstetrics",
+      "url": "https://doi.org/10.1002/ijgo.70277",
+      "year": "2025",
+      "jurisdiction": "GLOBAL",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-JAMA-CERVICAL-SCREENING-REVIEW",
+      "title": "Cervical Cancer Screening: A Review",
+      "publisher": "JAMA (peer-reviewed review; authors include the US National Cancer Institute)",
+      "url": "https://doi.org/10.1001/jama.2023.13174",
+      "year": "2023",
+      "jurisdiction": "US",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-BMJ-HPV-VACCINATION",
+      "title": "Human papillomavirus vaccination and cervical cancer risk",
+      "publisher": "The BMJ (peer-reviewed review)",
+      "url": "https://doi.org/10.1136/bmj-2022-070115",
+      "year": "2022",
+      "jurisdiction": "GLOBAL",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-LANCET-CERVICAL-CANCER",
+      "title": "Cervical cancer",
+      "publisher": "The Lancet (peer-reviewed seminar)",
+      "url": "https://doi.org/10.1016/S0140-6736(18)32470-X",
+      "year": "2019",
+      "jurisdiction": "GLOBAL",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-BMCWH-CERVICAL-SYMPTOMS",
+      "title": "Measuring the nature and duration of symptoms of cervical cancer in young women: developing an interview-based approach",
+      "publisher": "BMC Women's Health (peer-reviewed; authors from King's College London)",
+      "url": "https://doi.org/10.1186/1472-6874-13-45",
+      "year": "2013",
+      "jurisdiction": "UK",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-BMJGH-EMR-PRIMARY-CARE",
+      "title": "Harnessing primary healthcare to reduce the burden of cervical cancer in the Eastern Mediterranean Region",
+      "publisher": "BMJ Global Health (peer-reviewed; authors from the World Health Organization Regional Office for the Eastern Mediterranean)",
+      "url": "https://doi.org/10.1136/bmjgh-2024-017622",
+      "year": "2025",
+      "jurisdiction": "OTHER",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-PREVMED-EMR-PREVENTION",
+      "title": "Toward cervical cancer prevention and elimination in the Eastern Mediterranean Region: Current landscape and opportunities for evidence-based action",
+      "publisher": "Preventive Medicine (peer-reviewed review)",
+      "url": "https://doi.org/10.1016/j.ypmed.2026.108549",
+      "year": "2026",
+      "jurisdiction": "OTHER",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-JEGH-JORDAN-SCREENING-2023",
+      "title": "Sociodemographic Determinants of Cervical Cancer Screening among Ever-Married Women in Jordan: Insights from the 2023 Jordan Population and Family Health Survey",
+      "publisher": "Journal of Epidemiology and Global Health (peer-reviewed)",
+      "url": "https://doi.org/10.1007/s44197-025-00481-z",
+      "year": "2026",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-VACCINE-JORDAN-HPV-MODEL",
+      "title": "Cost-effectiveness of human papillomavirus vaccination in Jordan: A modelling study",
+      "publisher": "Vaccine (peer-reviewed; authors from the Ministry of Health, Jordan)",
+      "url": "https://doi.org/10.1016/j.vaccine.2026.128640",
+      "year": "2026",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how far the check went",
+        "verdict": "adjusted",
+        "note": "LIMIT. The checker's own web searches could not be run: every search was refused because the session's search budget was already used up, and www.who.int could not be opened (outside the allowed network). So no page of the Jordanian Ministry of Health, WHO, NHS, CDC website, NICE, ACOG or RCOG was seen, and no link was confirmed in web search results. What was done instead: all 13 of the researcher's sources were found again in PubMed by their DOI, with matching title and journal, and every point was checked against the PubMed abstract or the PubMed Central full text (full text read for the Jordan 2026 study, the WHO regional office paper in BMJ Global Health, the 2013 UK symptom study, the CDC/ACIP 2019 report and the FIGO 2025 report). Links are DOI links returned by PubMed. Two authority documents were added from PubMed Central (CDC/ACIP 2019 in MMWR; FIGO Cancer Report 2025) and one trial report was dropped. Before release a reviewer should read the live WHO cervical cancer fact sheet, the NHS cervical screening pages and any Jordanian Ministry of Health page, and replace the journal sources where an authority page says the same."
+      },
+      {
+        "point": "Gaps left open on purpose",
+        "verdict": "adjusted",
+        "note": "No 'urgent' section: no authority list of emergency warning signs could be read in this session. The symptom list rests on a small UK study (BMC Women's Health 2013) and should be replaced by the WHO or NHS list; bleeding after the menopause is not mentioned because no source read here lists it. Waterpipe smoking: no source found in PubMed linking it to cervical cancer, so only smoking in general is mentioned. Current NHS ages and intervals: not found, so only the dated 2013 statement about England is given. Whether HPV vaccination is now in Jordan's national schedule: not found; the text says who confirms it."
+      },
+      {
+        "point": "The cervix is the neck of the womb. Cervical cancer is cancer that starts there...",
+        "verdict": "adjusted",
+        "note": "The plain definition had no source. Reworded from the FIGO Cancer Report 2025 ('The cervix is the lowermost part of the uterus'; the ectocervix 'projects into the vagina'). 'Largely preventable' is from the Lancet 2019 seminar abstract, as drafted."
+      },
+      {
+        "point": "HPV is a common infection, passed on mainly through sexual contact",
+        "verdict": "adjusted",
+        "note": "Wording aligned with CDC/ACIP 2019 (MMWR): 'HPV is a very common sexually transmitted infection'. 'Mainly' was not in a source. Source changed from the Jordan paper to the CDC report; the JAMA 2023 review still supports the cause."
+      },
+      {
+        "point": "In a United Kingdom study, about three-quarters of women with HPV and a normal smear had cleared the infection within about 3 years",
+        "verdict": "adjusted",
+        "note": "Replaced a single trial figure with authority statements: FIGO 2025, 'Approximately 90% of incident HPV infections are cleared within 2 years', and CDC/ACIP 2019, 'Most HPV infections are transient and asymptomatic and cause no clinical problems'. The ARTISTIC trial source (Health Technology Assessment 2019) was dropped from the list."
+      },
+      {
+        "point": "Precancer is not cancer, but it can become cancer if it is not treated",
+        "verdict": "adjusted",
+        "note": "Added the time scale from CDC/ACIP 2019: persistent infections 'can lead to development of cervical ... cancers, usually after several decades'. The rest is the JAMA 2023 review, as drafted."
+      },
+      {
+        "point": "Smoking is described as a well-established risk factor",
+        "verdict": "adjusted",
+        "note": "Now says who describes it (the 2026 study of women in Jordan, full text read: 'Persistent HPV infection and smoking are well-established risk factors'; smoking as 'a cofactor in HPV persistence and cervical carcinogenesis')."
+      },
+      {
+        "point": "There are two main tests. The HPV test looks for the virus. The smear...",
+        "verdict": "adjusted",
+        "note": "Added how the sample is taken, from the American Cancer Society 2026 update ('clinician-collected cervical specimens')."
+      },
+      {
+        "point": "the HPV test detects about 90 in 100 precancers",
+        "verdict": "adjusted",
+        "note": "Rule 6: the JAMA 2023 review says '90% sensitive', without 'about'. Now '90% of precancers', and 'in the general population' added to the 0.15% figure as in the source."
+      },
+      {
+        "point": "the American Cancer Society accepts an HPV test on a sample the woman collects herself",
+        "verdict": "adjusted",
+        "note": "Checked against the 2026 ACS update abstract. Added one sentence from the WHO regional office paper (BMJ Global Health 2025, full text): self-collection 'particularly in resource-constrained or culturally conservative communities, can increase uptake and accessibility'."
+      },
+      {
+        "point": "The World Health Organization advises ... from the age of 30 / For women living with HIV ... at the age of 25",
+        "verdict": "adjusted",
+        "note": "Both statements confirmed in the abstract of the published WHO guideline summary (ages 30 and 25; every five to ten and every three to five years). Merged into one point to make room; nothing changed in substance."
+      },
+      {
+        "point": "The United States Preventive Services Task Force advises a smear every 3 years from age 21 to 29",
+        "verdict": "adjusted",
+        "note": "Confirmed in the USPSTF 2018 statement. The year was added because the recommendation dates from 2018 and no newer final statement was found in PubMed."
+      },
+      {
+        "point": "The same task force advises against screening women under 21, women over 65 who were adequately screened...",
+        "verdict": "added",
+        "note": "From the USPSTF 2018 statement (D recommendations): under 21; over 65 with adequate prior screening and not otherwise at high risk; hysterectomy with removal of the cervix and no history of a high-grade precancerous lesion or cervical cancer."
+      },
+      {
+        "point": "In England, a 2013 report noted that women under 25 are not offered routine screening",
+        "verdict": "adjusted",
+        "note": "Put in the past tense with its date: the only source is a 2013 paper (full text read), and the current NHS programme page could not be opened."
+      },
+      {
+        "point": "A positive HPV test means the virus was found. It is not a diagnosis of cancer",
+        "verdict": "adjusted",
+        "note": "The ARTISTIC trial figure was removed with its source. 'Most HPV infections clear on their own' added from CDC/ACIP 2019."
+      },
+      {
+        "point": "Mild changes are often watched with repeat checks",
+        "verdict": "adjusted",
+        "note": "'Often' was not in the source. The JAMA 2023 review says adverse effects 'can be reduced by repeating colposcopy to monitor for precancer and avoiding excisional treatment', so the text now says 'can be watched'. The pregnancy wording stays 'possible link', as in the source."
+      },
+      {
+        "point": "High-grade precancer is treated, usually by removing the affected area of the cervix",
+        "verdict": "adjusted",
+        "note": "'Usually' reflected United States practice only. FIGO 2025 lists cryotherapy and thermal ablation beside excision (LLETZ/LEEP), so the text now gives both: removing, or in some settings destroying with cold or heat."
+      },
+      {
+        "point": "colposcopy ... a closer examination of the cervix, sometimes with a biopsy",
+        "verdict": "adjusted",
+        "note": "Kept. Note for the reviewer: the few plain words explaining 'colposcopy' and 'biopsy' are term explanations required by the style rule, not statements taken from a source."
+      },
+      {
+        "point": "Trials and studies of whole populations show clearly that HPV vaccination lowers the number of cervical precancers / A 2023 review ... more than 90%",
+        "verdict": "adjusted",
+        "note": "Both confirmed (BMJ 2022 abstract; JAMA 2023 abstract) and merged into one point to make room for the CDC and FIGO points."
+      },
+      {
+        "point": "Experts describe the near elimination of cervical cancer as achievable",
+        "verdict": "removed",
+        "note": "Supported by the BMJ 2022 abstract, but taken out to keep the section within six points once the CDC and FIGO vaccine facts were added."
+      },
+      {
+        "point": "In a Swedish follow-up of 1,672,983 girls and women between 2006 and 2017 ... 88% lower",
+        "verdict": "added",
+        "note": "FIGO Cancer Report 2025 (full text): cervical cancer in 19 vaccinated and 538 unvaccinated women, 'with the highest reduction (88%) in girls vaccinated before the age of 17'."
+      },
+      {
+        "point": "The World Health Organization's main target group is girls aged 9 to 14. In the United States, the CDC's advisory committee (2019)...",
+        "verdict": "added",
+        "note": "FIGO 2025 reporting the WHO December 2022 recommendations ('primary target group aged 9-14 years'); CDC/ACIP 2019: 'routinely recommended at age 11 or 12 years; vaccination can be given starting at age 9 years', catch-up through age 26. The two are named separately, not blended. No number of doses is given (rule 3)."
+      },
+      {
+        "point": "Vaccination does not replace screening. In the United States, the American Cancer Society...",
+        "verdict": "adjusted",
+        "note": "Kept the message and added the CDC/ACIP 2019 reasons: vaccines 'are prophylactic', 'do not ... treat HPV-related disease', are 'most effective when given before exposure to any HPV', and 'Cervical cancer screening guidelines and recommendations should be followed'."
+      },
+      {
+        "point": "Safety is reviewed continuously. The FIGO report says HPV vaccines have been found to be safe...",
+        "verdict": "added",
+        "note": "FIGO 2025: 'Safety of the HPV vaccines is reviewed on an ongoing basis, and the vaccines have been found to be safe'; 'Concerns regarding infertility and premature ovarian insufficiency have been expressed but are unfounded.'"
+      },
+      {
+        "point": "For pregnancy, the CDC's advisory committee advises delaying HPV vaccination until after the pregnancy",
+        "verdict": "added",
+        "note": "CDC/ACIP 2019: 'For persons who are pregnant, HPV vaccination should be delayed until after pregnancy'; 'Persons who are breastfeeding or lactating can receive HPV vaccine.' The last sentence (tell the health worker about a pregnancy) is the app's own protective rule, not a quotation."
+      },
+      {
+        "point": "Countries differ in the ages and number of doses they offer",
+        "verdict": "removed",
+        "note": "Replaced by a more exact point in the 'doctor' section: the WHO regional analysis of 2023 names seven countries of the region with national programmes, Jordan not among them, and the health centre or doctor says what is offered now."
+      },
+      {
+        "point": "Doctors describe these symptoms in women later found to have cervical cancer ... pain in the lower tummy",
+        "verdict": "adjusted",
+        "note": "The source is a UK study of women aged 18 to 40, so the text now says 'young women' and 'in the United Kingdom'. The paper says 'abdominal pain', not lower abdominal pain, so 'lower' was removed."
+      },
+      {
+        "point": "These symptoms are common. They are far more often caused by something else",
+        "verdict": "adjusted",
+        "note": "The paper's statement is about young women ('far more likely to be due to contraceptive side-effects or other conditions such as infections or cervical ectopy than cancer'), so 'in young women' was added."
+      },
+      {
+        "point": "5 of the 12 women who went to a doctor with symptoms had waited three months or more",
+        "verdict": "removed",
+        "note": "A pilot of 12 women is too small to give the public as a figure. Replaced by a statement on why early detection matters, from the WHO regional office paper: five-year survival 'nearly 90% in early stages (0-I)' and far lower at stage IV."
+      },
+      {
+        "point": "The same study describes cervical cancer as relatively uncommon in Jordan",
+        "verdict": "adjusted",
+        "note": "Confirmed in the full text. Added the regional figure from the WHO regional office paper: 'In most EMR countries, fewer than 10 women out of every 100 000 develop cervical cancer each year.' The paper's '1.6%' stays out, as its meaning is unclear."
+      },
+      {
+        "point": "Research in Jordan finds that many women feel embarrassed by the smear ... 82% of women avoided the test",
+        "verdict": "adjusted",
+        "note": "Given exactly as the 2026 paper cites it from one earlier study: '81% of women perceived the Pap smear test as embarrassing, and 82% avoided screening due to the absence of female doctors'."
+      },
+      {
+        "point": "It estimated at least 2200 cervical cancers and 1200 deaths prevented",
+        "verdict": "adjusted",
+        "note": "The Vaccine 2026 abstract says the programme 'could prevent at least 2200 cervical cancer cases and 1200 deaths', so 'could prevent' is used. It is a model of a planned programme, not a report of vaccination already under way."
+      },
+      {
+        "point": "In Jordan, screening depends on a doctor's request, not on an invitation letter",
+        "verdict": "adjusted",
+        "note": "'Invitation letter' is not in the source. The paper says access depends on 'provider recommendation rather than on an organized, population-wide program', so the text now says 'not on an organised programme that invites every woman'."
+      },
+      {
+        "point": "Visits during and after pregnancy are a good time to ask",
+        "verdict": "adjusted",
+        "note": "Reworded so it reports the authors' recommendation ('Integrating cervical cancer screening into routine maternal healthcare visits') and does not tell the reader what to do."
+      },
+      {
+        "point": "A pharmacist can be a first point of advice on where to go",
+        "verdict": "removed",
+        "note": "Rule 1: no source read in this session supports a pharmacist's role in cervical screening, as the researcher also noted. The section heading is therefore 'When should I see a doctor?'."
+      },
+      {
+        "point": "Research in Jordan shows that many women prefer a female doctor for this test",
+        "verdict": "added",
+        "note": "Jordan 2026 paper: 'strong preference for female healthcare providers for intimate procedures like Pap smears'. The second sentence only says a woman can ask whether a female doctor or midwife is available."
+      },
+      {
+        "point": "A 2023 World Health Organization regional analysis listed seven countries ... Jordan was not among them",
+        "verdict": "added",
+        "note": "WHO regional office paper (BMJ Global Health 2025, full text): at the time of data collection, April to November 2023, 'seven EMR countries (Bahrain, Kuwait, Libya, Morocco, Qatar, Saudi Arabia and UAE)' had nationwide HPV vaccination programmes. The 2026 review that counts eight is given separately in the 'numbers' section; the two are not blended."
+      },
+      {
+        "point": "Sources",
+        "verdict": "adjusted",
+        "note": "Dropped: H-HTA-ARTISTIC-HPV-TESTING (a trial report, no longer needed). Added: H-CDC-ACIP-HPV-VACCINATION-2019 (CDC, MMWR, PMC6818701) and H-FIGO-CERVIX-CANCER-REPORT-2025 (FIGO Cancer Report, PMC12411820), both read in full. The WHO source is the journal publication of the WHO guideline's executive summary, in German with an English abstract; the who.int guideline page should replace it once it can be opened."
+      }
+    ]
+  }
+}
