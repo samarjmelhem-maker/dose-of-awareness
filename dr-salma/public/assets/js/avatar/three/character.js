@@ -34,7 +34,7 @@ function facePalette(look) {
   };
 }
 
-export function buildCharacter(look, { quality = "high", lang = "ar", alive = () => true } = {}) {
+export function buildCharacter(look, { quality = "high", faceSize = 0, lang = "ar", alive = () => true } = {}) {
   const shared = makeShared();
   useShared(shared);
   const root = new THREE.Group(); // the whole figure: weight shifts and turning
@@ -42,7 +42,7 @@ export function buildCharacter(look, { quality = "high", lang = "ar", alive = ()
   root.add(upper);
 
   // ---- head
-  const face = createFacePainter({ size: quality === "low" ? 512 : 1024, palette: facePalette(look), hairline: hairlineFront() });
+  const face = createFacePainter({ size: faceSize || (quality === "low" ? 512 : 1024), palette: facePalette(look), hairline: hairlineFront() });
   const faceTex = canvasTexture(face.canvas);
   const headPivot = new THREE.Group();
   headPivot.position.set(HEAD.pivot[0], HEAD.pivot[1], HEAD.pivot[2]);

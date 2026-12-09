@@ -1,0 +1,29 @@
+/* The bench page of the character (avatar-lab.html). Not used by the app. */
+@font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-arabic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+:root { --font: "Alexandria", system-ui, sans-serif; }
+.lab { margin: 0; font-family: var(--font); color: #16264F; background: #FFFDF9; }
+.lab-main { max-width: 860px; margin: 0 auto; padding: 12px; }
+.lab-title { font-size: 20px; margin: 0 0 2px; }
+.lab-lead { margin: 0 0 10px; color: #51607F; font-size: 14px; }
+.lab-stages { display: flex; gap: 10px; justify-content: center; }
+.lab-stage { position: relative; flex: 0 1 640px; min-width: 0; height: min(640px, 118vw); border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #F6EFE6 0%, #F6EFE6 55%, #EADCCB 100%); }
+.lab-stages[data-size="phone"] .lab-stage { flex-basis: 390px; height: 360px; }
+.lab-stages[data-size="dock"] .lab-stage { flex-basis: 390px; height: 200px; }
+.lab-stages[data-size="face"] .lab-stage { flex-basis: 400px; height: 440px; }
+.lab-stages[data-pair] .lab-stage { flex: 1 1 0; height: min(440px, 55vw); }
+.lab-note { min-height: 1.5em; margin: 8px 0; text-align: center; font-size: 13px; color: #51607F; }
+.lab-panel { display: grid; gap: 10px; }
+.lab-group { border: 1px solid #D9E2EE; border-radius: 12px; padding: 8px 10px 10px; margin: 0; min-width: 0; }
+.lab-group legend { font-size: 13px; font-weight: 700; padding: 0 6px; }
+.lab-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lab-row + .lab-row { margin-top: 8px; }
+.lab-hint { margin: 0 0 8px; font-size: 13px; color: #51607F; }
+.lab-label { flex: 1 1 100%; font-size: 13px; color: #51607F; }
+.lab-btn { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid #0B67B2; background: #fff; color: #0B67B2; cursor: pointer; }
+.lab-btn:hover { background: #EAF4FC; }
+.lab-btn:focus-visible { outline: 3px solid #FFC533; outline-offset: 2px; }
+.lab-btn[aria-pressed="true"] { background: #0B67B2; color: #fff; }
+.lab-btn:disabled { opacity: 0.45; cursor: default; }
+.lab-text { font: inherit; font-size: 14px; flex: 1 1 100%; min-width: 0; box-sizing: border-box; padding: 8px 10px; border-radius: 10px; border: 1px solid #D9E2EE; }
+.lab-shot { display: block; max-width: 240px; max-height: 280px; border: 1px solid #D9E2EE; border-radius: 12px; margin-top: 8px; background: linear-gradient(#F6EFE6, #EADCCB); }

@@ -232,7 +232,7 @@ export function setColor(mat, name, value) {
 }
 
 // A canvas used as a texture, shown exactly as painted.
-export function canvasTexture(canvas, { mip = true } = {}) {
+export function canvasTexture(canvas, { mip = true, aniso = 4 } = {}) {
   const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = THREE.NoColorSpace;
   t.generateMipmaps = mip;
@@ -240,6 +240,6 @@ export function canvasTexture(canvas, { mip = true } = {}) {
   t.magFilter = THREE.LinearFilter;
   t.wrapS = THREE.ClampToEdgeWrapping;
   t.wrapT = THREE.ClampToEdgeWrapping;
-  t.anisotropy = 4;
+  t.anisotropy = aniso;
   return t;
 }

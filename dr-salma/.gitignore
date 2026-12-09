@@ -4,3 +4,6 @@ node_modules/
 shots/
 data/
 .env
+
+# working drafts of health topics (the checked files have no ".draft" in their name)
+kb/authored/health/*.draft.*

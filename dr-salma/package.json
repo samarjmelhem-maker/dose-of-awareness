@@ -15,7 +15,8 @@
     "icons": "node tools/make-icons.mjs",
     "test:health": "node tools/test-health.mjs",
     "start": "node --disable-warning=ExperimentalWarning server/server.js",
-    "test:api": "node --disable-warning=ExperimentalWarning tools/test-api.mjs"
+    "test:api": "node --disable-warning=ExperimentalWarning tools/test-api.mjs",
+    "test:views": "node tools/test-views.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "^9.1.1",

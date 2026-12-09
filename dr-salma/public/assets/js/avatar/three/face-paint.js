@@ -171,6 +171,10 @@ function blob(ctx, x, y, rx, ry, color, alpha, rot = 0) {
   ctx.restore();
 }
 
+// The face is redrawn while she speaks and handed to the 3D drawing each time, so both canvases
+// stay in ordinary memory: the hand-over then costs the same on every device.
+const CPU = { willReadFrequently: true };
+
 // hairline: optional list of [x, y] points (face units, from her right to her left) below
 // which there is skin and above which there is hair; it is painted on the forehead so that
 // the edge of the hair is soft.
@@ -188,7 +192,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
 
   // ---- the part that never changes: skin, blush and the soft painted modelling ----
   function paintBase() {
-    const c = base.getContext("2d");
+    const c = base.getContext("2d", CPU);
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.fillStyle = pal.skin;
     c.fillRect(0, 0, base.width, base.height);
@@ -288,7 +292,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     k = n / (FACE.x1 - FACE.x0);
     canvas.width = base.width = n;
     canvas.height = base.height = Math.round(k * (FACE.y1 - FACE.y0));
-    ctx = canvas.getContext("2d");
+    ctx = canvas.getContext("2d", CPU);
     paintBase();
     lastSig = "";
   }

@@ -469,7 +469,7 @@ const CONTEXT = {
   german: re([`german measles|rubella`], [`حصب${W} (?:ال)?الماني${W}`], ""),
   hepPositive: re(
     [
-      `(?:have|has|got|with|carrier of|carry|carries|positive for|diagnosed with|infected with) ${g(2)}hep|hep[a-z]* ?b ${g(3)}(?:positive|carrier|infected)|(?:hbsag|surface antigen) ${g(3)}positive|positive ${g(3)}(?:hep|hbsag|surface antigen)`,
+      `(?:have|has|got|with|carrier of|carry|carries|positive for|diagnosed with|infected with) ${g(2)}(?:hep[a-z]*|hbv)|hep[a-z]* ?b ${g(3)}(?:positive|carrier|infected)|(?:hbsag|surface antigen) ${g(3)}positive|positive ${g(3)}(?:hep[a-z]*|hbsag|hbv|surface antigen)`,
     ],
     [
       `(?:معي|عندي|عندها|معها|مصاب${W}|مريض${W}|حامل${W} (?:لل?)?(?:ال)?(?:فيروس|مرض)) ${g(2)}${P}(?:التهاب |فيروس )?(?:ال)?كبد|كبد${W} ${g(4)}(?:ايجابي|موجب)${W}|(?:ايجابي|موجب)${W} ${g(3)}${P}كبد|(?:فحص|تحليل|نتيج)${W} ${g(4)}(?:ايجابي|موجب)${W}`,
@@ -477,7 +477,7 @@ const CONTEXT = {
     ""
   ),
   hepNegative: re(
-    [`negative|(?:dont|do not|doesnt|never) (?:have|had|carry) ${g(1)}hep`],
+    [`negative|(?:dont|do not|doesnt|never) (?:have|had|carry) ${g(1)}hep[a-z]*`],
     [`سلبي${W}|(?:ما|مش|مو|لا|ليس) (?:(?:معي|عندي|مصاب${W}|حامل${W}) )`],
     ""
   ),
@@ -630,10 +630,26 @@ const HYPOTHETICAL = cue(
     `قرات|قريت|صحيح (?:انه|انو|ان)|اشاع${W}|احتمال${W}|اعراض جانبيه|علامات (?:ال)?خطر|ما ?هي|شو هي|(?:شو|ايش|وش) (?:ال)?(?:علامات|اعراض)`,
   ]
 );
-// "Is it normal ...?" asks for information unless the person then describes themselves.
+// "Is it normal ...?" and "the neighbours said ..." ask about something heard or
+// imagined, unless the person then speaks of themselves or of someone of theirs.
 const HYPOTHETICAL_SOFT = cue(
-  [`is it (?:normal|common|dangerous|rare|expected|usual|likely|ok|okay)|is (?:that|this) (?:normal|common|possible|true|expected)`],
-  [`هل (?:من )?(?:ال)?(?:طبيعي|معقول|وارد|خطير|عادي)|(?:طبيعي|عادي|معقول) (?:انه|انو|ان|اني|انها)?`]
+  [
+    `is it (?:normal|common|dangerous|rare|expected|usual|likely|ok|okay)|is (?:that|this) (?:normal|common|possible|true|expected)`,
+    `(?:neighbou?rs?|people|someone|somebody|a friend|facebook|tiktok|the internet|online|a post|a video) ${g(1)}(?:said|says|say|told me|posted|wrote|claims?|shows?)`,
+  ],
+  [
+    `هل (?:من )?(?:ال)?(?:طبيعي|معقول|وارد|خطير|عادي)|(?:طبيعي|عادي|معقول) (?:انه|انو|ان|اني|انها)?`,
+    `(?:جيران|ناس|جارتي|جارنا|حماتي|صاحبتي|واحده|وحده|في ناس|نت|انترنت|فيس|فيسبوك|تيك توك|فيديو|منشور|بوست) ${g(1)}(?:قال|قالت|قالو${W}|[بت]{1,2}قول${W}|حك[تو]${W}|[بت]{1,2}حك[يو]${W}|كاتب${W}|ناشر${W})`,
+  ]
+);
+const SPEAKS_OF_OWN = cue(
+  [`i|im|ive|id|me|my|mine|myself|we|our|he|hes|she|shes|his|her|him`],
+  [
+    `(?:ابن|بنت|ابنت|طفل|طفلت|ولد|زوج|زوجت|جوز|ام|اب|ابو|اخ|اخو|اخت|جد|جدت|ست|حفيد|رضيع|مرت)(?:ي|تي|نا)`,
+    `(?:لسان|نفس|صدر|وجه|شفايف|شفاف|راس|بطن|قلب|ايد|رجل|عيون|حلق|جسم|تم|فم|حرارت|عمر|لون)(?:ي|ه|ها|و|نا)`,
+    `انا|اني|احنا|نحن|عندي|عنده|عندها|عندنا|معي|معه|معها|حاسس|حاسه|حاس|اشعر|بحس|عم|هلق`,
+  ],
+  ""
 );
 const BUT = cue([`but|however|though`], [`بس|لكن`]);
 const QUESTION_START = cue(
@@ -754,7 +770,7 @@ function tenseOf(flat, m) {
   const hyp = find(HYPOTHETICAL, clauseBefore);
   if (hyp.length && !find(BUT, clauseBefore.slice(hyp[hyp.length - 1].e)).length) return { tense: "hypothetical" };
   const soft = find(HYPOTHETICAL_SOFT, clauseBefore);
-  if (soft.length && !PERSONAL.test(` ${clauseBefore.slice(soft[soft.length - 1].e)} ${text} `)) return { tense: "hypothetical" };
+  if (soft.length && !SPEAKS_OF_OWN.test(` ${clauseBefore.slice(soft[soft.length - 1].e)} ${text} `)) return { tense: "hypothetical" };
   const clause = (clauseBefore + text).trim();
   const personal = PERSONAL.test(` ${clause} `);
   const startsHere = words(clauseBefore).length === 0;
@@ -1107,10 +1123,10 @@ export function assess(text, opts = {}) {
 }
 
 function legClause(flat) {
-  const hit = find(CONTEXT.leg.global ? CONTEXT.leg : new RegExp(CONTEXT.leg.source, "g"), flat)[0];
+  const hit = CONTEXT.leg.exec(flat);
   if (!hit) return "";
-  const a = Math.max(flat.lastIndexOf("||", hit.s) + 2, 0);
-  const end = flat.indexOf("||", hit.e);
+  const a = Math.max(flat.lastIndexOf("||", hit.index) + 2, 0);
+  const end = flat.indexOf("||", hit.index + hit[0].length);
   return flat.slice(a, end < 0 ? flat.length : end);
 }
 

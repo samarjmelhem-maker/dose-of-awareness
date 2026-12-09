@@ -54,7 +54,11 @@ export async function createThree(container, { look, quality = "auto", reducedMo
   let alive = true;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 20);
-  const ch = buildCharacter(colours, { quality: q, lang, alive: () => alive });
+  // The painted face is redrawn while she speaks; its size follows the stage so that a small
+  // stage does not pay for detail nobody can see.
+  const stagePx = Math.max(container.clientWidth || 0, container.clientHeight || 0) * Math.min(window.devicePixelRatio || 1, maxRatio);
+  const faceSize = q === "low" ? 512 : stagePx > 1100 ? 1024 : 768;
+  const ch = buildCharacter(colours, { quality: q, faceSize, lang, alive: () => alive });
   scene.add(ch.root);
   const motion = createMotion(ch, { reducedMotion });
   container.appendChild(el);

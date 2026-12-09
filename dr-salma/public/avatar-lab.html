@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dr Salma · character bench</title>
+<link rel="stylesheet" href="avatar-lab.css">
+</head>
+<body class="lab">
+<main class="lab-main">
+  <h1 class="lab-title">Dr Salma · character bench</h1>
+  <p class="lab-lead">A test page for the character in both forms. It is not part of the app.</p>
+  <div class="lab-stages" id="stages"></div>
+  <p class="lab-note" id="note" role="status">Loading…</p>
+  <section class="lab-panel" aria-label="Controls">
+    <fieldset class="lab-group"><legend>Form</legend><div class="lab-row" id="row-mode"></div></fieldset>
+    <fieldset class="lab-group"><legend>Appearance</legend><div class="lab-row" id="row-entrance"></div></fieldset>
+    <fieldset class="lab-group"><legend>States</legend><div class="lab-row" id="row-states"></div></fieldset>
+    <fieldset class="lab-group"><legend>Gestures</legend><div class="lab-row" id="row-gestures"></div></fieldset>
+    <fieldset class="lab-group"><legend>Expressions</legend><div class="lab-row" id="row-expressions"></div></fieldset>
+    <fieldset class="lab-group"><legend>Mouth shapes</legend><div class="lab-row" id="row-mouth"></div></fieldset>
+    <fieldset class="lab-group">
+      <legend>Speech from text</legend>
+      <div class="lab-row">
+        <label class="lab-label" for="say-text">Text to mouth (Arabic or English)</label>
+        <textarea class="lab-text" id="say-text" rows="2" dir="auto"></textarea>
+      </div>
+      <div class="lab-row" id="row-say"></div>
+    </fieldset>
+    <fieldset class="lab-group">
+      <legend>Speech from sound</legend>
+      <p class="lab-hint">A test tone sweeps through the voice range; no microphone is used.</p>
+      <div class="lab-row" id="row-sound"></div>
+    </fieldset>
+    <fieldset class="lab-group"><legend>View</legend><div class="lab-row" id="row-view"></div></fieldset>
+    <fieldset class="lab-group"><legend>Stage size</legend><div class="lab-row" id="row-size"></div></fieldset>
+    <fieldset class="lab-group">
+      <legend>Still picture</legend>
+      <div class="lab-row" id="row-shot"></div>
+      <img class="lab-shot" id="shot" alt="The still picture appears here" hidden>
+    </fieldset>
+  </section>
+</main>
+<script type="module" src="avatar-lab.js"></script>
+</body>
+</html>

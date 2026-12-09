@@ -1,0 +1,927 @@
+// Checks the library, topic, rumours, journey, visit, sources and about screens in a real browser.
+// What it does: mounts each screen on a bare page with a small toolbox built here (the same seam the app's frame
+//   offers) and with the test-only sample topics of tools/fixtures/health-fixture.js. It tries both languages,
+//   looks for errors and for sideways scrolling at 320, 360, 390 and 412 px, plays the rumour game, opens the folds
+//   of a topic, filters the sources, measures colour contrast, and saves pictures in shots/views/.
+//   A last pass opens the same screens inside the real app.
+// What it costs: nothing. It runs on this computer only and contacts no other address.
+// Use: node tools/test-views.mjs      (add --only=myths to run the checks of one screen)
+
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { startServer } from "./serve.mjs";
+
+let chromium;
+try {
+  ({ chromium } = await import("playwright"));
+} catch (error) {
+  try {
+    ({ chromium } = createRequire(import.meta.url)("playwright"));
+  } catch (again) {
+    console.error("The browser is not installed. Run: npm install --no-save playwright   then: npx playwright install chromium");
+    process.exit(2);
+  }
+}
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, "..");
+const pub = path.join(root, "public");
+const shots = path.join(root, "shots", "views");
+const fixtureFile = path.join(here, "fixtures", "health-fixture.js");
+const only = (process.argv.find((arg) => arg.startsWith("--only=")) || "").slice(7);
+
+const VIEWS = ["learn", "topic", "myths", "journey", "visit", "sources", "about"];
+const WIDTHS = [320, 360, 390, 412];
+const LANGS = ["ar", "en"];
+const TOPIC = "sample-first-visit";
+
+let passed = 0;
+const failures = [];
+function check(name, ok, detail) {
+  if (ok) { passed++; return; }
+  failures.push(name + (detail ? "  [" + detail + "]" : ""));
+  console.log("  FAIL " + name + (detail ? "  [" + detail + "]" : ""));
+}
+const want = (view) => !only || only === view;
+
+/* ───────────── the bare page and its toolbox (test only; served from memory, never written under public/) ───────────── */
+
+const HARNESS_HTML = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screens under test</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/views.css">
+</head>
+<body>
+<main id="main"><div id="view-other" class="view view--page"></div></main>
+<script type="module" src="__views-harness.js"></script>
+</body>
+</html>`;
+
+const HARNESS_JS = `
+import { kb } from "./assets/data/kb.js";
+import { health as fixture } from "./__health-fixture.js";
+import { config as shipped } from "./assets/js/config.js";
+import { store } from "./assets/js/core/store.js";
+import { translate, loadViewStrings, formatDate } from "./assets/js/i18n.js";
+
+const params = new URLSearchParams(location.search);
+const health = params.get("health") === "empty" ? { groups: fixture.groups, topics: [], sources: {} } : fixture;
+const config = JSON.parse(JSON.stringify(shipped));
+if (params.get("health-review")) config.review = { health: params.get("health-review") };
+let lang = "ar";
+const calls = [];
+const listeners = new Set();
+const convo = {
+  state: { lang, country: "", turns: [], visit: { questions: [], steps: [] } },
+  on(event, fn) { if (event !== "state") return () => {}; listeners.add(fn); return () => listeners.delete(fn); }
+};
+const L = (pair) => (pair && typeof pair === "object" ? (pair[lang] || pair.ar || pair.en || "") : (pair || ""));
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const key of Object.keys(attrs || {})) {
+    const value = attrs[key];
+    if (value == null || value === false) continue;
+    if (key === "class") node.className = value;
+    else if (key === "text") node.textContent = value;
+    else if (key === "dataset") Object.assign(node.dataset, value);
+    else if (key.startsWith("on") && typeof value === "function") node.addEventListener(key.slice(2).toLowerCase(), value);
+    else if (value === true) node.setAttribute(key, "");
+    else node.setAttribute(key, String(value));
+  }
+  const add = (list) => { for (const child of list) { if (child == null || child === false) continue; if (Array.isArray(child)) add(child); else node.appendChild(child instanceof Node ? child : document.createTextNode(String(child))); } };
+  add(children);
+  return node;
+}
+function findSource(id) {
+  const raw = (kb.sources && kb.sources[id]) || (health.sources && health.sources[id]);
+  if (!raw) return null;
+  return { id, title: raw.title || id, url: raw.url || "", who: L(raw.authority) || raw.publisher || raw.site || "", jurisdiction: raw.jurisdiction || "OTHER", kind: raw.kind || "" };
+}
+function sourceChips(ids) {
+  const row = el("div", { class: "srcs" });
+  const seen = new Set();
+  for (const id of ids || []) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const item = findSource(id);
+    if (!item) continue;
+    const code = ["JO", "GLOBAL", "US", "UK"].includes(item.jurisdiction) ? item.jurisdiction : "OTHER";
+    row.appendChild(el("button", { class: "src", type: "button", dataset: { j: item.jurisdiction, id }, onClick: () => calls.push(["openSources", [id]]) },
+      el("span", { class: "src__where", text: translate(lang, "src.j." + code) }),
+      el("span", { class: "src__who", text: item.who || item.title })));
+  }
+  if (!row.children.length) row.hidden = true;
+  return row;
+}
+
+// The seam, and nothing more. "full=1" adds the extras the app's frame also offers.
+const ctx = {
+  kb, health, config, convo, store,
+  lang: () => lang,
+  t: (key, vars) => translate(lang, key, vars),
+  L,
+  go: (hash) => { calls.push(["go", hash]); },
+  el,
+  ask: (x, opts) => { calls.push(["ask", x, opts || null]); return Promise.resolve(null); },
+  explain: (passage) => { calls.push(["explain", passage]); return Promise.resolve(null); },
+  sourceChips,
+  openSources: (ids) => { calls.push(["openSources", ids]); },
+  avatarGesture: (name) => { calls.push(["gesture", name]); },
+  announce: (text) => { calls.push(["announce", text]); }
+};
+if (params.get("full") === "1") {
+  ctx.env = { canShare: true, canPrint: true };
+  ctx.toast = (text) => { calls.push(["toast", text]); };
+  ctx.confirmClear = () => { calls.push(["confirmClear"]); };
+  ctx.formatDate = (iso) => formatDate(iso, lang);
+  ctx.findSource = (id) => findSource(id) || (id === "H-CDC-HEARHER" ? { id, title: "Urgent Maternal Warning Signs", url: "https://www.cdc.gov/hearher/maternal-warning-signs/index.html", who: "CDC Hear Her campaign", jurisdiction: "US", kind: "other-country-guidance" } : null);
+  ctx.hasServer = () => false;
+}
+
+const rootEl = document.getElementById("view-other");
+let current = null;
+function applyLang(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+}
+window.__calls = calls;
+window.__kb = kb;
+window.__health = health;
+window.__config = config;
+window.__setState = (patch) => { convo.state = Object.assign({}, convo.state, patch); for (const fn of Array.from(listeners)) fn(convo.state); };
+window.__mount = async (name, nextLang, hash) => {
+  applyLang(nextLang || "ar");
+  if (hash) location.hash = hash;
+  await loadViewStrings();
+  if (current && current.unmount) current.unmount();
+  rootEl.replaceChildren();
+  rootEl.dataset.view = name;
+  const mod = await import("./assets/js/views/" + name + ".js");
+  current = mod.mount(rootEl, ctx) || {};
+  await document.fonts.ready;
+  return Object.keys(current);
+};
+window.__lang = (next) => { applyLang(next); if (current && current.onLang) current.onLang(next); };
+window.__unmount = () => { if (current && current.unmount) current.unmount(); current = null; rootEl.replaceChildren(); return listeners.size; };
+window.__ready = true;
+`;
+
+/* ───────────── measurements run inside the page ───────────── */
+
+const overflow = () => {
+  const w = document.documentElement.clientWidth;
+  const bad = [];
+  if (document.documentElement.scrollWidth > w + 1) bad.push("page is " + document.documentElement.scrollWidth + " wide");
+  const host = document.getElementById("view-other") || document.body;
+  for (const node of host.querySelectorAll("*")) {
+    if (node.closest(".sr-only") || node.closest("[hidden]")) continue;
+    const r = node.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    if (r.right > w + 1.5 || r.left < -1.5) bad.push((node.className && node.className.baseVal !== undefined ? node.className.baseVal : node.className || node.tagName) + " " + Math.round(r.left) + ".." + Math.round(r.right));
+  }
+  return bad.slice(0, 4);
+};
+
+const smallTargets = () => {
+  const bad = [];
+  const host = document.getElementById("view-other");
+  for (const node of host.querySelectorAll(".btn, .chip, .ftab, .hit, .fold__btn, .qa__q, .stop__btn, .jruler__age, .mbtn, .sgroup__btn, .vseg button, .vcheck__item, .topiclink, .vsearch__input")) {
+    if (node.closest("[hidden]")) continue;
+    const r = node.getBoundingClientRect();
+    if (!r.width) continue;
+    if (r.height < 43.5) bad.push(node.className + " " + Math.round(r.height));
+  }
+  return bad.slice(0, 4);
+};
+
+const rawKeys = () => {
+  const host = document.getElementById("view-other");
+  const text = host.innerText + " " + Array.from(host.querySelectorAll("[aria-label],[placeholder],[data-tab]")).map((n) => [n.getAttribute("aria-label"), n.getAttribute("placeholder"), n.dataset.tab].join(" ")).join(" ");
+  return (text.match(/\b(?:learn|topic|myths|journey|visit|sources|about|src|nav|emergency)\.[a-zA-Z0-9]+(?:\.[a-zA-Z0-9-]+)*/g) || []).filter((hit) => !/\.(org|com|gov|int|jo|net|html|uk)\b/.test(hit)).slice(0, 4);
+};
+
+// Lowest contrast between a text and the colour behind it. Returns { ratio, where }.
+const contrast = () => {
+  const parse = (value) => { const m = /rgba?\(([^)]+)\)/.exec(value); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+  const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 });
+  const behind = (node) => {
+    const layers = [];
+    for (let n = node; n && n.nodeType === 1; n = n.parentElement) {
+      const c = parse(getComputedStyle(n).backgroundColor);
+      if (c && c.a > 0) { layers.push(c); if (c.a >= 1) break; }
+    }
+    let colour = { r: 255, g: 255, b: 255, a: 1 };
+    for (let i = layers.length - 1; i >= 0; i--) colour = over(layers[i], colour);
+    return colour;
+  };
+  let worst = { ratio: 99, where: "" };
+  const host = document.getElementById("view-other");
+  const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const textNode = walker.currentNode;
+    if (!textNode.nodeValue.trim()) continue;
+    const node = textNode.parentElement;
+    if (!node || node.closest("[hidden]") || node.closest(".sr-only")) continue;
+    const style = getComputedStyle(node);
+    if (style.visibility === "hidden" || style.display === "none" || +style.opacity < 0.6) continue;
+    if (node.closest("[disabled]")) continue;
+    const r = node.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const fg = parse(style.color);
+    if (!fg) continue;
+    const bg = behind(node);
+    const seen = over(fg, bg);
+    const a = lum(seen), b = lum(bg);
+    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const size = parseFloat(style.fontSize);
+    const large = size >= 24 || (size >= 18.66 && +style.fontWeight >= 700);
+    const scaled = large ? ratio * 1.5 : ratio;   // large text needs 3:1, so it is put on the same scale as 4.5:1
+    if (scaled < worst.ratio) worst = { ratio: Math.round(scaled * 100) / 100, where: (node.className || node.tagName) + ": " + textNode.nodeValue.trim().slice(0, 30) };
+  }
+  return worst;
+};
+
+/* ───────────── run ───────────── */
+
+fs.mkdirSync(shots, { recursive: true });
+for (const file of fs.readdirSync(shots)) if (file.endsWith(".png")) fs.unlinkSync(path.join(shots, file));
+
+const fixture = (await import(pathToFileURL(fixtureFile).href)).health;
+const { stringsViews } = await import(pathToFileURL(path.join(pub, "assets", "js", "i18n-views.js")).href);
+const { strings } = await import(pathToFileURL(path.join(pub, "assets", "js", "i18n.js")).href);
+const { kb } = await import(pathToFileURL(path.join(pub, "assets", "data", "kb.js")).href);
+const { checkTopic } = await import(pathToFileURL(path.join(here, "test-health.mjs")).href);
+
+// 1. Words: every label used by the screens exists in both languages.
+{
+  const used = new Set();
+  const families = new Set();
+  for (const view of VIEWS) {
+    const source = fs.readFileSync(path.join(pub, "assets", "js", "views", view + ".js"), "utf8");
+    for (const m of source.matchAll(/\bt\(\s*"([a-zA-Z0-9.-]+)"\s*[,)]/g)) used.add(m[1]);
+    for (const m of source.matchAll(/"((?:learn|topic|myths|journey|visit|sources|about)\.[a-zA-Z0-9.]+)"/g)) { if (m[1].endsWith(".")) families.add(m[1]); else used.add(m[1]); }
+  }
+  const has = (lang, key) => (stringsViews[lang] && key in stringsViews[lang]) || (strings[lang] && key in strings[lang]);
+  const missing = [];
+  for (const key of used) for (const lang of LANGS) if (!has(lang, key)) missing.push(lang + ":" + key);
+  check("every label used by the screens exists in Arabic and English", missing.length === 0, missing.slice(0, 8).join(" "));
+  const arKeys = Object.keys(stringsViews.ar), enKeys = Object.keys(stringsViews.en);
+  check("the two languages hold the same labels", arKeys.length === enKeys.length && arKeys.every((key) => key in stringsViews.en), arKeys.filter((k) => !(k in stringsViews.en)).concat(enKeys.filter((k) => !(k in stringsViews.ar))).slice(0, 6).join(" "));
+  check("Arabic labels are written in Arabic", arKeys.every((key) => /[؀-ۿ]/.test(stringsViews.ar[key]) || /^\{[a-z]+\}$/.test(stringsViews.ar[key])), arKeys.filter((key) => !/[؀-ۿ]/.test(stringsViews.ar[key])).join(" "));
+  check("English labels hold no Arabic letters", enKeys.every((key) => !/[؀-ۿ]/.test(stringsViews.en[key])));
+  check("Arabic labels use Western digits and «مطعوم»", arKeys.every((key) => !/[٠-٩]/.test(stringsViews.ar[key]) && !/لقاح/.test(stringsViews.ar[key])));
+  for (const family of families) {
+    const some = arKeys.some((key) => key.startsWith(family));
+    check("label family " + family + "* is defined", some);
+  }
+  for (const id of ["winter", "pregnancy", "children", "cancer", "after", "access"]) check("module tab label " + id, has("ar", "learn.m." + id) && has("en", "learn.m." + id));
+  for (const visit of kb.schedule.visits) check("short age label " + visit.id, has("ar", "journey.age." + visit.id) && has("en", "journey.age." + visit.id));
+}
+
+// 2. The sample topics follow the rules of real topics.
+for (const topic of fixture.topics) {
+  const problems = checkTopic(topic, topic.id);
+  check("sample topic " + topic.id + " follows the topic rules", problems.length === 0, problems.slice(0, 3).join("; "));
+  check("sample topic " + topic.id + " is marked as a sample", /^sample-/.test(topic.id) && /Sample/.test(topic.title.en) && /تجريبي/.test(topic.title.ar));
+}
+check("the sample library is not under public/", !fixtureFile.startsWith(pub + path.sep) && !fs.existsSync(path.join(pub, "assets", "data", "health-fixture.js")));
+
+const server = await startServer({ port: 0 });
+const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"] });
+const base = server.url;
+const lowest = { ratio: 99, where: "" };
+
+async function newPage(width, height, query) {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, permissions: ["clipboard-read", "clipboard-write"] });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
+  page.on("pageerror", (error) => errors.push("uncaught: " + error.message));
+  await page.route("**/__views-harness.html*", (route) => route.fulfill({ contentType: "text/html; charset=utf-8", body: HARNESS_HTML }));
+  await page.route("**/__views-harness.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: HARNESS_JS }));
+  await page.route("**/__health-fixture.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: fs.readFileSync(fixtureFile, "utf8") }));
+  await page.goto(base + "__views-harness.html" + (query || ""));
+  await page.waitForFunction(() => window.__ready === true);
+  return { page, context, errors };
+}
+async function mount(page, view, lang) {
+  return page.evaluate(([name, l, hash]) => window.__mount(name, l, hash), [view, lang, view === "topic" ? "#topic-" + TOPIC : "#" + view]);
+}
+async function shot(page, name) {
+  await page.screenshot({ path: path.join(shots, name + ".png"), fullPage: true });
+}
+async function widths(page, label) {
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 780 });
+    await page.waitForTimeout(40);
+    const bad = await page.evaluate(overflow);
+    check(label + ": no sideways scroll at " + width + " px", bad.length === 0, bad.join(" | "));
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+}
+async function quality(page, label) {
+  const keys = await page.evaluate(rawKeys);
+  check(label + ": no label is missing its words", keys.length === 0, keys.join(" "));
+  const small = await page.evaluate(smallTargets);
+  check(label + ": touch targets are at least 44 px high", small.length === 0, small.join(" | "));
+  const worst = await page.evaluate(contrast);
+  check(label + ": text contrast is at least 4.5:1", worst.ratio >= 4.5, worst.ratio + " at " + worst.where);
+  if (worst.ratio < lowest.ratio) { lowest.ratio = worst.ratio; lowest.where = label + " " + worst.where; }
+}
+const calls = (page, kind) => page.evaluate((k) => window.__calls.filter((c) => c[0] === k).map((c) => c.slice(1)), kind);
+const clearCalls = (page) => page.evaluate(() => { window.__calls.length = 0; });
+
+/* ───── library ───── */
+if (want("learn")) {
+  for (const lang of LANGS) {
+    const { page, context, errors } = await newPage(390, 844, "?date=2026-12-09");
+    const label = "library (" + lang + ")";
+    await mount(page, "learn", lang);
+    check(label + ": mounts with a title", (await page.locator("#view-other h1").count()) === 1);
+    check(label + ": five index tabs with the sample topics", (await page.locator(".ftab").count()) === 5);
+    check(label + ": six vaccine modules", (await page.locator(".module").count()) === 6);
+    const chips = await page.locator(".module .qchip").count();
+    check(label + ": each module starts with a few questions", chips > 6 && chips <= 24, String(chips));
+    const tip = await page.evaluate((l) => { const node = document.querySelector(".tip"); const card = window.__kb.cards.find((c) => c.id === node.dataset.card); return { ok: !!card && node.querySelector(".tip__q").textContent === card.chip[l] && node.querySelector(".tip__a").textContent === card[l], routine: card && card.urgency === "routine", srcs: node.querySelectorAll(".src").length, id: card && card.id }; }, lang);
+    check(label + ": the tip of the day is a reviewed answer, word for word, with sources", tip.ok && tip.routine && tip.srcs > 0, JSON.stringify(tip));
+    await quality(page, label);
+    await shot(page, "learn-" + lang + "-390");
+    await widths(page, label);
+
+    // every question of a module
+    const before = await page.locator('.module[data-module="winter"] .qchip').count();
+    await page.locator('.module[data-module="winter"] .module__more').click();
+    const after = await page.locator('.module[data-module="winter"] .qchip').count();
+    const winter = kb.cards.filter((card) => card.module === "winter").length;
+    check(label + ": 'all questions' shows the whole module", before === 4 && after === winter, before + " then " + after);
+    const total = await page.evaluate(() => { for (const b of document.querySelectorAll('.module__more[aria-expanded="false"]')) b.click(); return document.querySelectorAll(".module .qchip").length; });
+    check(label + ": all 60 questions can be reached", total === kb.cards.length, String(total));
+    await widths(page, label + ", all questions open");
+
+    await clearCalls(page);
+    await page.locator('.module[data-module="winter"] .qchip').first().click();
+    const asked = await calls(page, "ask");
+    check(label + ": a question button asks Dr Salma with its answer id", asked.length === 1 && asked[0][0] && /^[RA]\d\d$/.test(asked[0][0].cardId || ""), JSON.stringify(asked));
+
+    // tabs
+    for (const group of ["pregnancy", "medicines", "gyn", "diseases"]) {
+      await page.locator('.ftab[data-group="' + group + '"]').click();
+      const n = await page.locator(".fpanel .topiclink").count();
+      const expected = fixture.topics.filter((topic) => topic.group === group).length;
+      check(label + ": tab " + group + " lists its topics", n === expected && (await page.locator('.ftab[data-group="' + group + '"]').getAttribute("aria-selected")) === "true", n + " of " + expected);
+    }
+    check(label + ": a topic shows the awaiting-review label", (await page.locator(".fpanel .topiclink .pill--pending").count()) > 0);
+    check(label + ": a topic links to its page", (await page.locator(".fpanel .topiclink").first().getAttribute("href")).startsWith("#topic-sample-"));
+    await shot(page, "learn-" + lang + "-390-topics");
+    await page.locator('.ftab[data-group="diseases"]').focus();
+    await page.keyboard.press("Home");
+    check(label + ": the tabs work from the keyboard", (await page.locator('.ftab[data-group="vaccines"]').getAttribute("aria-selected")) === "true");
+
+    // search
+    const word = lang === "ar" ? "الإنفلونزا والحمل" : "flu shot in pregnancy";
+    await page.locator("#learn-q").fill(word);
+    await page.waitForFunction(() => document.querySelectorAll(".hits .hit").length > 0);
+    await page.waitForTimeout(250);
+    const hits = await page.evaluate(() => Array.from(document.querySelectorAll(".hits .hit")).map((n) => n.dataset.card || n.dataset.topic));
+    check(label + ": search finds vaccine answers", hits.length >= 2 && hits.some((id) => /^[RA]\d\d$/.test(id)), hits.join(","));
+    check(label + ": search finds the pregnancy flu answer", hits.includes("R07"), hits.join(","));
+    check(label + ": the browsing part hides while results show", await page.locator(".learn__browse").isHidden());
+    await shot(page, "learn-" + lang + "-390-search");
+    await widths(page, label + ", search results");
+    await clearCalls(page);
+    await page.locator(".hits .hit[data-card]").first().click();
+    check(label + ": a result asks Dr Salma", (await calls(page, "ask")).length === 1);
+    await page.locator("#learn-q").fill(fixture.topics[0].keywords[lang][0]);
+    await page.waitForTimeout(250);
+    const topicHits = await page.evaluate(() => Array.from(document.querySelectorAll(".hits .hit[data-topic]")).map((n) => n.getAttribute("href")));
+    check(label + ": search finds a health topic", topicHits.includes("#topic-" + fixture.topics[0].id), topicHits.join(","));
+    await page.locator("#learn-q").fill("qqqqzzzz");
+    await page.waitForTimeout(150);
+    check(label + ": an empty search says so and offers to ask", (await page.locator(".hits .hit").count()) === 0 && (await page.locator('[data-act="ask-typed"]').count()) === 1);
+    await clearCalls(page);
+    await page.locator('[data-act="ask-typed"]').click();
+    const typed = await calls(page, "ask");
+    check(label + ": the typed question goes to Dr Salma as text", typed.length === 1 && typed[0][0] === "qqqqzzzz", JSON.stringify(typed));
+    await page.locator(".vsearch__clear").click();
+    check(label + ": clearing the search brings the library back", await page.locator(".learn__browse").isVisible());
+
+    // language change in place
+    await page.evaluate((l) => window.__lang(l), lang === "ar" ? "en" : "ar");
+    const other = await page.locator("#view-other h1").textContent();
+    check(label + ": changes language in place", other === (lang === "ar" ? stringsViews.en["learn.title"] : stringsViews.ar["learn.title"]), other);
+    check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
+  }
+  // other days, and a library with no health topics
+  {
+    const a = await newPage(390, 844, "?date=2026-12-09&health=empty");
+    await mount(a.page, "learn", "ar");
+    const first = await a.page.locator(".tip").getAttribute("data-card");
+    check("library with no health topics: only the vaccines tab", (await a.page.locator(".ftab").count()) === 1);
+    check("library with no health topics: no errors", a.errors.length === 0, a.errors.join(" | "));
+    await a.context.close();
+    const b = await newPage(390, 844, "?date=2026-12-10");
+    await mount(b.page, "learn", "ar");
+    const second = await b.page.locator(".tip").getAttribute("data-card");
+    check("the tip changes with the date", !!first && !!second && first !== second, first + " " + second);
+    await shot(b.page, "learn-ar-390-nextday");
+    await b.page.setViewportSize({ width: 1280, height: 800 });
+    await shot(b.page, "learn-ar-1280");
+    await b.page.setViewportSize({ width: 320, height: 780 });
+    await shot(b.page, "learn-ar-320");
+    await b.context.close();
+  }
+}
+
+/* ───── a topic ───── */
+if (want("topic")) {
+  const topic = fixture.topics.find((item) => item.id === TOPIC);
+  for (const lang of LANGS) {
+    const { page, context, errors } = await newPage(390, 844, "");
+    const label = "topic (" + lang + ")";
+    await mount(page, "topic", lang);
+    check(label + ": shows the title and the summary word for word", (await page.locator(".topic__title").textContent()) === topic.title[lang] && (await page.locator(".topic__summary").textContent()) === topic.summary[lang]);
+    check(label + ": carries the awaiting-review stamp", (await page.locator('.stamp--pending[data-stamp="pending"]').textContent()) === stringsViews[lang]["topic.pending"]);
+    const cautionKeys = await page.evaluate(() => Array.from(document.querySelectorAll(".caution")).map((n) => n.dataset.key + ":" + n.querySelectorAll(".point").length + ":" + (n.getBoundingClientRect().height > 0)));
+    check(label + ": the caution sections are always open, urgent first", cautionKeys.join(",") === "urgent:2:true,doctor:3:true", cautionKeys.join(","));
+    const folds = await page.locator(".fold").count();
+    check(label + ": the other sections are folds", folds === topic.sections.filter((s) => !["urgent", "doctor"].includes(s.key)).length, String(folds));
+    check(label + ": the first fold starts open", (await page.locator(".fold__btn").first().getAttribute("aria-expanded")) === "true" && await page.locator(".fold__panel").first().isVisible());
+    await quality(page, label);
+    await shot(page, "topic-" + lang + "-390");
+    // open every fold
+    const count = await page.locator(".fold__btn").count();
+    for (let i = 0; i < count; i++) {
+      const button = page.locator(".fold__btn").nth(i);
+      if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+      check(label + ": fold " + (i + 1) + " opens", (await page.locator(".fold__btn").nth(i).getAttribute("aria-expanded")) === "true" && await page.locator(".fold__panel").nth(i).isVisible());
+    }
+    const points = await page.evaluate(() => Array.from(document.querySelectorAll(".point")).map((n) => ({ text: n.querySelector(".point__text").textContent, srcs: n.querySelectorAll(".src").length })));
+    const all = topic.sections.flatMap((s) => s.points);
+    check(label + ": every point is shown word for word", points.length === all.length && all.every((p) => points.some((q) => q.text === p[lang])), points.length + " of " + all.length);
+    check(label + ": every point carries a source chip", points.every((p) => p.srcs >= 1));
+    await page.locator(".fold__btn").first().click();
+    check(label + ": a fold closes again", (await page.locator(".fold__btn").first().getAttribute("aria-expanded")) === "false" && await page.locator(".fold__panel").first().isHidden());
+    await page.locator(".fold__btn").first().click();
+    await quality(page, label + ", folds open");
+    await shot(page, "topic-" + lang + "-390-open");
+    await widths(page, label + ", folds open");
+
+    await clearCalls(page);
+    await page.locator('[data-act="ask-topic"]').click();
+    await page.locator('[data-act="ask-section"]').first().click();
+    const asked = await calls(page, "ask");
+    check(label + ": 'Ask Dr Salma about this' passes the topic", asked.length === 2 && asked[0][0].topicId === TOPIC && !asked[0][0].sectionKey, JSON.stringify(asked[0]));
+    check(label + ": a section passes its key", asked[1] && asked[1][0].topicId === TOPIC && asked[1][0].sectionKey === "what", JSON.stringify(asked[1]));
+
+    // teach-back: built from the topic's own points only
+    const lines = await page.evaluate(() => Array.from(document.querySelectorAll(".check__quote")).map((n) => n.textContent));
+    check(label + ": the check uses two or three of the topic's own points", lines.length >= 2 && lines.length <= 3 && lines.every((line) => all.some((p) => p[lang] === line)), JSON.stringify(lines));
+    const cautionTexts = topic.sections.filter((s) => ["urgent", "doctor"].includes(s.key)).flatMap((s) => s.points.map((p) => p[lang]));
+    for (let i = 0; i < lines.length; i++) {
+      const truth = cautionTexts.includes(lines[i]);
+      const say = i === 1 ? !truth : truth;      // the second line is answered wrongly on purpose
+      await page.locator('.check__item[data-n="' + i + '"] [data-say="' + (say ? "yes" : "no") + '"]').click();
+      const right = await page.locator('.check__item[data-n="' + i + '"] .check__result').getAttribute("data-right");
+      check(label + ": check line " + (i + 1) + " is marked " + (say === truth ? "right" : "wrong"), right === String(say === truth), right);
+    }
+    check(label + ": the check shows the source of each line", (await page.locator(".check__item .src").count()) >= lines.length);
+    await shot(page, "topic-" + lang + "-390-check");
+    await widths(page, label + ", check answered");
+    check(label + ": lists the topic's sources", (await page.locator(".topic__sources .src").count()) === topic.sources.length);
+    check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
+  }
+  {
+    const a = await newPage(390, 844, "?health-review=reviewed");
+    await mount(a.page, "topic", "ar");
+    check("topic, library reviewed: no stamp", (await a.page.locator(".stamp--pending").count()) === 0 && (await a.page.locator(".topic__title").count()) === 1);
+    await a.page.evaluate(() => window.__mount("topic", "ar", "#topic-not-there"));
+    check("topic that does not exist: says so and links back", (await a.page.locator(".vempty a[href='#learn']").count()) === 1);
+    await a.page.evaluate(() => window.__mount("topic", "en", "#topic-sample-winter-cough"));
+    await shot(a.page, "topic-en-390-other");
+    await a.page.setViewportSize({ width: 320, height: 780 });
+    await a.page.evaluate(() => window.__mount("topic", "ar", "#topic-sample-asking-the-pharmacist"));
+    await shot(a.page, "topic-ar-320");
+    const bad = await a.page.evaluate(overflow);
+    check("topic with a long group name at 320 px: no sideways scroll", bad.length === 0, bad.join(" | "));
+    check("topic variants: no errors", a.errors.length === 0, a.errors.join(" | "));
+    await a.context.close();
+  }
+}
+
+/* ───── rumour or fact ───── */
+if (want("myths")) {
+  for (const lang of LANGS) {
+    const { page, context, errors } = await newPage(390, 844, "");
+    const label = "rumours (" + lang + ")";
+    await mount(page, "myths", lang);
+    check(label + ": mounts with a statement and two buttons", (await page.locator(".mcard__statement").count()) === 1 && (await page.locator(".mbtn").count()) === 2);
+    await quality(page, label);
+    await shot(page, "myths-" + lang + "-390");
+    await widths(page, label);
+    const rounds = await page.evaluate(() => document.querySelectorAll(".mbar__dots i").length);
+    check(label + ": a round has 8 statements", rounds === 8, String(rounds));
+    let right = 0;
+    for (let step = 0; step < rounds; step++) {
+      const id = await page.locator(".mcard").getAttribute("data-id");
+      const item = kb.mythfact.find((entry) => entry.id === id);
+      const card = kb.cards.find((entry) => entry.id === item.cardId);
+      check(label + ": statement " + id + " is shown word for word", (await page.locator(".mcard__statement").textContent()) === item.statement[lang]);
+      const wrongOnPurpose = step === 2;
+      const say = wrongOnPurpose ? (item.verdict === "fact" ? "rumour" : "fact") : item.verdict;
+      if (!wrongOnPurpose) right++;
+      await clearCalls(page);
+      await page.locator('.mbtn[data-say="' + say + '"]').click();
+      const seen = await page.evaluate(() => ({
+        stamp: document.querySelector(".mcard__stamp") && document.querySelector(".mcard__stamp").dataset.stamp,
+        stampClass: document.querySelector(".mcard__stamp") && document.querySelector(".mcard__stamp").className,
+        right: document.querySelector(".mresult").dataset.right,
+        text: document.querySelector(".mresult__text").textContent,
+        srcs: Array.from(document.querySelectorAll(".mresult .src")).map((n) => n.dataset.id),
+        buttons: document.querySelectorAll(".mbtn").length,
+        mood: document.querySelector(".mface").dataset.mood
+      }));
+      check(label + ": " + id + " gets the " + item.verdict + " stamp", seen.stamp === item.verdict && seen.stampClass.includes("stamp--" + item.verdict), JSON.stringify(seen.stamp));
+      check(label + ": " + id + " is marked " + (wrongOnPurpose ? "wrong" : "right"), seen.right === String(!wrongOnPurpose));
+      check(label + ": " + id + " explains with the reviewed answer, word for word", seen.text === card[lang]);
+      check(label + ": " + id + " shows the answer's sources", seen.srcs.length > 0 && seen.srcs.every((sid) => card.sources.includes(sid)), seen.srcs.join(","));
+      check(label + ": " + id + " cannot be answered twice", seen.buttons === 0);
+      const gesture = await calls(page, "gesture");
+      check(label + ": Dr Salma " + (item.verdict === "fact" ? "nods" : "shakes her head") + " at " + id, gesture.length === 1 && gesture[0][0] === (item.verdict === "fact" ? "nod" : "shake") && seen.mood === gesture[0][0], JSON.stringify(gesture));
+      if (step === 0) {
+        await page.waitForTimeout(400);
+        await quality(page, label + ", answered");
+        await shot(page, "myths-" + lang + "-390-answered");
+        await widths(page, label + ", answered");
+        await clearCalls(page);
+        await page.locator('[data-act="explain"]').click();
+        const told = await calls(page, "explain");
+        check(label + ": 'let Dr Salma explain' hands over the reviewed answer and its sources", told.length === 1 && told[0][0].text === card[lang] && told[0][0].title === item.statement[lang] && told[0][0].sources.join() === card.sources.join());
+        // the round survives leaving the screen and coming back
+        await page.evaluate(() => window.__unmount());
+        await mount(page, "myths", lang);
+        check(label + ": the round is still there after leaving and coming back", (await page.locator(".mcard").getAttribute("data-id")) === id && (await page.locator(".mresult").count()) === 1);
+      }
+      if (step === 2) { await page.waitForTimeout(400); await shot(page, "myths-" + lang + "-390-wrong"); }
+      await page.locator('[data-act="next"]').click();
+    }
+    const end = await page.evaluate(() => ({ num: document.querySelector(".mend__num") && document.querySelector(".mend__num").textContent, stored: JSON.parse(localStorage.getItem("drsalma.myths") || "null") }));
+    check(label + ": the round ends with the score", end.num === String(right), JSON.stringify(end));
+    check(label + ": the score is kept on the device", !!end.stored && end.stored.best === right && end.stored.total === rounds && end.stored.rounds === 1, JSON.stringify(end.stored));
+    await quality(page, label + ", score");
+    await shot(page, "myths-" + lang + "-390-score");
+    await widths(page, label + ", score");
+    const firstRound = await page.evaluate(() => JSON.parse(localStorage.getItem("drsalma.mythsSeen") || "[]"));
+    await page.locator('[data-act="again"]').click();
+    const again = await page.locator(".mcard").getAttribute("data-id");
+    check(label + ": another round starts with a statement not yet seen", !!again && !firstRound.includes(again), again);
+    check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
+  }
+  {
+    const a = await newPage(320, 780, "");
+    await mount(a.page, "myths", "ar");
+    await a.page.locator(".mbtn").first().click();
+    await a.page.waitForTimeout(400);
+    await shot(a.page, "myths-ar-320-answered");
+    await a.context.close();
+  }
+}
+
+/* ───── journey ───── */
+if (want("journey")) {
+  for (const lang of LANGS) {
+    const { page, context, errors } = await newPage(390, 844, "");
+    const label = "journey (" + lang + ")";
+    await mount(page, "journey", lang);
+    const visits = kb.schedule.visits;
+    check(label + ": eight childhood visits on the chart", (await page.locator(".stops .stop").count()) === visits.length && (await page.locator(".jruler__age").count()) === visits.length && (await page.locator(".jchart__dot").count()) === visits.length);
+    const caution = await page.evaluate(() => { const n = document.querySelector('[data-note="dated"]'); return { text: Array.from(n.querySelectorAll("p")).map((p) => p.textContent), srcs: n.querySelectorAll(".src").length, draft: !!n.querySelector(".draft") }; });
+    check(label + ": the dated-schedule caution is shown word for word with its sources", caution.text.includes(kb.schedule.caution[lang]) && caution.srcs > 0);
+    check(label + ": the first-translation label " + (lang === "ar" ? "is shown" : "is not shown in English"), caution.draft === (lang === "ar"));
+    check(label + ": says that no age is kept", (await page.locator(".jchart .label").textContent()) === stringsViews[lang]["journey.notKept"]);
+    await quality(page, label);
+    await shot(page, "journey-" + lang + "-390");
+    await widths(page, label);
+
+    await clearCalls(page);
+    await page.locator('.jruler__age[data-age="m4"]').click();
+    await page.waitForTimeout(500);
+    const m4 = visits.find((v) => v.id === "m4");
+    const seen = await page.evaluate(() => ({
+      on: Array.from(document.querySelectorAll('.stop[data-on="true"]')).map((n) => n.dataset.id),
+      pressed: Array.from(document.querySelectorAll('.jruler__age[aria-pressed="true"]')).map((n) => n.dataset.age),
+      dot: Array.from(document.querySelectorAll('.jchart__dot[data-on="true"]')).map((n) => n.dataset.id),
+      text: document.querySelector('.stop[data-on="true"] .stop__text') && document.querySelector('.stop[data-on="true"] .stop__text').textContent,
+      srcs: Array.from(document.querySelectorAll('.stop[data-on="true"] .srcs')).length && Array.from(document.querySelectorAll('.stop[data-on="true"] .stop__panel > .srcs .src')).map((n) => n.dataset.id),
+      draft: !!document.querySelector('.stop[data-on="true"] .draft'),
+      inView: (() => { const r = document.querySelector('.stop[data-on="true"]').getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight; })()
+    }));
+    check(label + ": tapping an age marks its visit and only that one", seen.on.join() === "m4" && seen.pressed.join() === "m4" && seen.dot.join() === "m4", JSON.stringify(seen.on));
+    check(label + ": the visit text is word for word", seen.text === m4.text[lang]);
+    check(label + ": the visit shows its sources", Array.isArray(seen.srcs) && seen.srcs.join() === m4.sources.join(), JSON.stringify(seen.srcs));
+    check(label + ": the visit is brought into view", seen.inView);
+    check(label + ": the Arabic visit text carries the first-translation label", seen.draft === (lang === "ar"));
+    check(label + ": the change is announced", (await calls(page, "announce")).length === 1);
+    await quality(page, label + ", visit open");
+    await shot(page, "journey-" + lang + "-390-visit");
+    await widths(page, label + ", visit open");
+    await clearCalls(page);
+    await page.locator('.stop[data-on="true"] [data-act="explain"]').click();
+    const told = await calls(page, "explain");
+    check(label + ": 'Dr Salma explains this visit' hands over the reviewed text and sources", told.length === 1 && told[0][0].text === m4.text[lang] && told[0][0].sources.join() === m4.sources.join() && told[0][0].title === m4.age[lang]);
+    await page.locator('.stop[data-on="true"] .stop__chips .chip').first().click();
+    const asked = await calls(page, "ask");
+    check(label + ": a question at the stop asks Dr Salma", asked.length === 1 && asked[0][0].cardId === m4.cardIds[0], JSON.stringify(asked));
+    await page.locator('.stop[data-id="m9"] .stop__btn').click();
+    check(label + ": opening another visit closes the first", (await page.evaluate(() => Array.from(document.querySelectorAll('.stop[data-on="true"]')).map((n) => n.dataset.id).join())) === "m9");
+    await page.locator('.stop[data-id="m9"] .stop__btn').click();
+    check(label + ": a visit closes on a second tap", (await page.locator('.stop[data-on="true"]').count()) === 0);
+
+    // what each vaccine protects against
+    check(label + ": lists the eleven vaccines", (await page.locator(".vaccines .qa").count()) === kb.schedule.vaccines.length);
+    await page.locator('.vaccines .qa[data-vaccine="rota"] .qa__q').click();
+    const rota = kb.schedule.vaccines.find((v) => v.id === "rota");
+    check(label + ": a vaccine opens with its text word for word", (await page.locator('.vaccines .qa[data-vaccine="rota"] .qa__a p').textContent()) === rota.text[lang]);
+
+    // another country
+    await page.evaluate(() => window.__setState({ country: "OTHER" }));
+    check(label + ": says the schedule is Jordan's when care is elsewhere", (await page.locator('[data-note="other-country"]').count()) === 1);
+
+    // a woman's life stages
+    await page.locator('.vseg [data-track="life"]').click();
+    const stages = kb.schedule.lifeStages;
+    check(label + ": five life stages", (await page.locator(".stops--life .stop").count()) === stages.length);
+    await shot(page, "journey-" + lang + "-390-life");
+    await page.locator('.stop[data-id="pregnancy"] .stop__btn').click();
+    const stage = stages.find((s) => s.id === "pregnancy");
+    check(label + ": a stage lists its questions", (await page.locator('.stop[data-id="pregnancy"] .qa').count()) === stage.cardIds.length);
+    await page.locator('.stop[data-id="pregnancy"] .qa').first().locator(".qa__q").click();
+    const firstCard = kb.cards.find((card) => card.id === stage.cardIds[0]);
+    const qa = await page.evaluate(() => { const n = document.querySelector('.stop[data-id="pregnancy"] .qa[data-open="true"]'); return { q: n.querySelector(".qa__q").textContent, a: n.querySelector(".qa__a p").textContent, srcs: n.querySelectorAll(".src").length }; });
+    check(label + ": a question opens the reviewed answer word for word with sources", qa.q === firstCard.chip[lang] && qa.a === firstCard[lang] && qa.srcs > 0);
+    await quality(page, label + ", life stage open");
+    await shot(page, "journey-" + lang + "-390-stage");
+    await widths(page, label + ", life stage open");
+    check(label + ": remembers the chosen journey, not an age", (await page.evaluate(() => [localStorage.getItem("drsalma.journeyTrack"), Object.keys(localStorage).filter((k) => /age|birth|chosen/i.test(k)).length].join())) === '"life",0');
+    check(label + ": stops listening when it leaves", (await page.evaluate(() => window.__unmount())) === 0);
+    check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
+  }
+  {
+    const a = await newPage(320, 780, "");
+    await mount(a.page, "journey", "ar");
+    await a.page.locator('.jruler__age[data-age="m18"]').click();
+    await a.page.waitForTimeout(500);
+    await a.page.evaluate(() => window.scrollTo(0, 0));
+    await shot(a.page, "journey-ar-320-visit");
+    await a.page.setViewportSize({ width: 1280, height: 800 });
+    await shot(a.page, "journey-ar-1280");
+    await a.context.close();
+  }
+}
+
+/* ───── my next visit ───── */
+if (want("visit")) {
+  const items = kb.visit.groups.flatMap((group) => group.items);
+  for (const lang of LANGS) {
+    const { page, context, errors } = await newPage(390, 844, "");
+    const label = "visit (" + lang + ")";
+    await mount(page, "visit", lang);
+    check(label + ": starts with an invitation to talk", (await page.locator(".visit__start a[href='#talk']").count()) === 1 && (await page.locator(".vnotes").count()) === 0);
+    const shown = await page.evaluate(() => Array.from(document.querySelectorAll(".vcheck__item span")).map((n) => n.textContent));
+    check(label + ": the checklist is word for word", shown.length === items.length && items.every((item, i) => shown[i] === item[lang]), shown.length + " of " + items.length);
+    check(label + ": each checklist group shows its sources", (await page.evaluate(() => Array.from(document.querySelectorAll(".vcheck__group")).every((n) => n.querySelectorAll(".src").length > 0))));
+    check(label + ": the Arabic checklist carries the first-translation label", ((await page.locator(".vcheck > .pill--pending").count()) === 1) === (lang === "ar"));
+    check(label + ": no share or print button where the browser offers none", (await page.locator('[data-act="share"]').count()) === 0);
+    await quality(page, label + ", empty");
+    await shot(page, "visit-" + lang + "-390-empty");
+
+    const q1 = lang === "ar" ? "هل مطعوم الإنفلونزا آمن في الحمل؟" : "Is the flu vaccine safe in pregnancy?";
+    const q2 = lang === "ar" ? "متى موعد الجرعة القادمة لطفلي وما الذي أحضره معي إلى المركز الصحي؟" : "When is my child's next dose and what should I bring to the health centre?";
+    const s1 = lang === "ar" ? "اسألي في عيادة الحوامل عن موعد المطعوم." : "Ask at the antenatal clinic when the vaccine is offered.";
+    await page.evaluate((v) => window.__setState({ visit: v }), { questions: [q1, q2], steps: [s1] });
+    const lists = await page.evaluate(() => ({ q: Array.from(document.querySelectorAll('[data-list="questions"] li')).map((n) => n.textContent), s: Array.from(document.querySelectorAll('[data-list="steps"] li')).map((n) => n.textContent) }));
+    check(label + ": the questions and steps of the conversation appear", lists.q.join("|") === [q1, q2].join("|") && lists.s.join("|") === s1, JSON.stringify(lists));
+    await page.locator("#vc-" + items[0].id).check();
+    await page.locator("#vc-" + items[3].id).check();
+    check(label + ": ticks are kept on the device", (await page.evaluate(() => localStorage.getItem("drsalma.visitChecks"))) === JSON.stringify([items[0].id, items[3].id]));
+    await quality(page, label);
+    await shot(page, "visit-" + lang + "-390");
+    await widths(page, label);
+
+    await clearCalls(page);
+    await page.locator('[data-act="copy"]').click();
+    await page.waitForTimeout(200);
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    check(label + ": 'copy this page' puts the questions, steps and checklist on the clipboard", copied.includes(q1) && copied.includes(s1) && copied.includes("✓ " + items[0][lang]) && copied.includes("- " + items[1][lang]) && copied.startsWith(stringsViews[lang]["visit.copyTitle"]), copied.slice(0, 80));
+    check(label + ": the copy is confirmed", (await calls(page, "announce")).some((c) => c[0] === stringsViews[lang]["visit.copied"]));
+    // where copying is refused, the text is offered for copying by hand
+    await page.evaluate(() => { Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: () => Promise.reject(new Error("refused")) } }); });
+    await page.locator('[data-act="copy"]').click();
+    await page.waitForTimeout(150);
+    const area = await page.evaluate(() => { const n = document.querySelector(".visit__copyarea"); return n ? { value: n.value, visible: n.getBoundingClientRect().height > 0, selected: n.selectionEnd - n.selectionStart } : null; });
+    check(label + ": when copying is refused the text is shown, selected", !!area && area.visible && area.value.includes(q1) && area.selected === area.value.length, JSON.stringify(area && area.selected));
+    await shot(page, "visit-" + lang + "-390-copyhelp");
+    await widths(page, label + ", copy by hand");
+
+    await page.locator('[data-act="reset-ticks"]').click();
+    check(label + ": the ticks can be removed", (await page.evaluate(() => localStorage.getItem("drsalma.visitChecks"))) === null && (await page.locator(".vcheck__item input:checked").count()) === 0);
+    await page.locator("#vc-" + items[1].id).check();
+    await page.evaluate(() => window.__setState({ visit: { questions: [], steps: [] } }));
+    check(label + ": clearing the conversation also clears the page and its ticks", (await page.locator(".visit__start").count()) === 1 && (await page.evaluate(() => localStorage.getItem("drsalma.visitChecks"))) === null);
+    check(label + ": stops listening when it leaves", (await page.evaluate(() => window.__unmount())) === 0);
+    check(label + ": no errors", errors.filter((e) => !/refused/.test(e)).length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
+  }
+  {
+    const a = await newPage(390, 844, "?full=1");
+    await mount(a.page, "visit", "en");
+    await a.page.evaluate(() => window.__setState({ visit: { questions: ["A question"], steps: [] } }));
+    check("visit where sharing and printing exist: both buttons are offered", (await a.page.locator('[data-act="share"]').count()) === 1 && (await a.page.locator('[data-act="print"]').count()) === 1);
+    await a.page.locator('[data-act="clear"]').click();
+    check("visit: 'clear' asks the frame to confirm", (await calls(a.page, "confirmClear")).length === 1);
+    await a.page.setViewportSize({ width: 320, height: 780 });
+    await shot(a.page, "visit-en-320-full");
+    const bad = await a.page.evaluate(overflow);
+    check("visit with three action buttons at 320 px: no sideways scroll", bad.length === 0, bad.join(" | "));
+    await a.context.close();
+  }
+}
+
+/* ───── sources ───── */
+if (want("sources")) {
+  const total = Object.keys(kb.sources).length + Object.keys(fixture.sources).length;
+  for (const lang of LANGS) {
+    const { page, context, errors } = await newPage(390, 844, "");
+    const label = "sources (" + lang + ")";
+    await mount(page, "sources", lang);
+    const count = await page.locator(".sources__count").textContent();
+    check(label + ": counts every source of the knowledge and the library", count.includes(String(total)), count);
+    const checked = await page.locator(".sources__checked").innerText();
+    check(label + ": shows the date the references were checked", checked.includes(lang === "ar" ? "8 كانون الأول 2026" : "8 December 2026"), checked);
+    const groups = await page.evaluate(() => Array.from(document.querySelectorAll(".sgroup")).map((n) => n.dataset.j));
+    const rank = { JO: 0, GLOBAL: 1, US: 2, UK: 3, OTHER: 4 };
+    check(label + ": grouped by authority, Jordan first", groups.length > 10 && groups[0] === "JO" && groups.every((j, i) => i === 0 || rank[groups[i - 1]] <= rank[j]), groups.slice(0, 6).join(","));
+    check(label + ": each group carries a country label", await page.evaluate(() => Array.from(document.querySelectorAll(".sgroup")).every((n) => (n.dataset.tab || "").length > 1)));
+    await quality(page, label);
+    await shot(page, "sources-" + lang + "-390");
+    await widths(page, label);
+
+    // open every group and check every entry
+    await page.evaluate(() => { for (let guard = 0; guard < 80; guard++) { const b = document.querySelector('.sgroup__btn[aria-expanded="false"]'); if (!b) break; b.click(); } });
+    const entries = await page.evaluate(() => Array.from(document.querySelectorAll(".reg__item")).map((n) => { const a = n.querySelector("a.reg__title"); return { id: n.dataset.id, href: a && a.getAttribute("href"), target: a && a.target, rel: a && a.rel, title: n.querySelector(".reg__title").textContent, kind: n.querySelector(".reg__kind").textContent }; }));
+    check(label + ": every source is listed once", entries.length === total && new Set(entries.map((e) => e.id)).size === total, entries.length + " of " + total);
+    check(label + ": every link is complete and opens outside the app", entries.every((e) => /^https?:\/\//.test(e.href || "") && e.target === "_blank" && /noopener/.test(e.rel)));
+    check(label + ": every source shows its title and kind", entries.every((e) => e.kind.length > 2 && (kb.sources[e.id] ? e.title === kb.sources[e.id].title : e.title === fixture.sources[e.id].title)));
+    await widths(page, label + ", every group open");
+    await shot(page, "sources-" + lang + "-390-open");
+
+    await page.locator("#sources-q").fill("cochrane");
+    await page.waitForTimeout(100);
+    const found = await page.evaluate(() => Array.from(document.querySelectorAll(".reg__item")).map((n) => n.dataset.id));
+    const expected = Object.values(kb.sources).filter((s) => /cochrane/i.test([s.title, s.authority.en, s.site, s.id].join(" "))).map((s) => s.id).sort();
+    check(label + ": the search narrows the list", found.length > 0 && found.length < 10 && found.slice().sort().join() === expected.join(), found.join(","));
+    check(label + ": the count follows the search", (await page.locator(".sources__count").textContent()).includes(String(found.length)));
+    await shot(page, "sources-" + lang + "-390-search");
+    await page.locator("#sources-q").fill("J06");
+    await page.waitForTimeout(100);
+    check(label + ": a source code finds its source", (await page.evaluate(() => Array.from(document.querySelectorAll(".reg__item")).map((n) => n.dataset.id).join())) === "J06");
+    await page.locator("#sources-q").fill("zzzzqqq");
+    await page.waitForTimeout(100);
+    check(label + ": no match says so", (await page.locator(".sources__none").count()) === 1);
+    await page.locator('[data-act="reset"]').click();
+    check(label + ": 'show all sources' brings the list back", (await page.locator(".sgroup").count()) === groups.length);
+    await page.locator('.sfilter [data-place="JO"]').click();
+    const places = await page.evaluate(() => Array.from(document.querySelectorAll(".sgroup")).map((n) => n.dataset.j));
+    const jo = Object.values(kb.sources).filter((s) => s.jurisdiction === "JO").length + Object.values(fixture.sources).filter((s) => s.jurisdiction === "JO").length;
+    check(label + ": the country button keeps only that country", places.length > 0 && places.every((j) => j === "JO") && (await page.locator(".reg__item").count()) === jo, places.join(","));
+    check(label + ": sample library sources are labelled as awaiting review", (await page.locator('.reg__item[data-id="H-TEST-JORDAN"] .pill--pending').count()) === 1);
+    check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
+  }
+  {
+    const a = await newPage(390, 844, "?full=1");
+    await mount(a.page, "sources", "en");
+    await a.page.locator("#sources-q").fill("maternal warning");
+    await a.page.waitForTimeout(100);
+    check("sources: the maternal warning-signs source is in the register when the frame knows it", (await a.page.locator('.reg__item[data-id="H-CDC-HEARHER"]').count()) === 1);
+    await a.context.close();
+  }
+}
+
+/* ───── about ───── */
+if (want("about")) {
+  const { config } = await import(pathToFileURL(path.join(pub, "assets", "js", "config.js")).href);
+  for (const lang of LANGS) {
+    const { page, context, errors } = await newPage(390, 844, "");
+    const label = "about (" + lang + ")";
+    await mount(page, "about", lang);
+    const text = await page.locator("#view-other").innerText();
+    check(label + ": says she is an AI and not a doctor", text.includes(stringsViews[lang]["about.what1"]) && text.includes(stringsViews[lang]["about.what3"]) && (await page.locator(".idcard__stamp").textContent()) === stringsViews[lang]["about.aiStamp"]);
+    check(label + ": explains how an answer is made, in four steps", (await page.locator(".about__steps li").count()) === 4);
+    const rows = await page.evaluate(() => Array.from(document.querySelectorAll(".rtable__row")).map((n) => n.dataset.state));
+    check(label + ": states the review status of each part, with nothing marked reviewed that is not", rows.length === 6 && rows[0] === (/draft|review/i.test(kb.meta.status) ? "waiting" : "reviewed") && rows[1] === "draft" && rows[3] === "waiting" && rows[4] === "waiting" && rows[5] === "live", rows.join(","));
+    check(label + ": the people of the campaign are named", config.people.every((person) => text.includes(person.name[lang]) && text.includes(person.role[lang])));
+    check(label + ": the rights line is the campaign's", (await page.locator(".about__rights").textContent()) === config.copyright[lang]);
+    check(label + ": shows the version", text.includes(config.version));
+    check(label + ": no emergency number while the country is not known", (await page.locator('a[href="tel:911"]').count()) === 0 && !/911/.test(await page.locator(".about__emergency").innerText()));
+    await page.evaluate(() => window.__setState({ country: "JO" }));
+    const emergency = await page.locator(".about__emergency").innerText();
+    check(label + ": in Jordan, 911 is shown as a link and as text", (await page.locator('a[href="tel:911"]').count()) === 1 && /911/.test(emergency));
+    check(label + ": privacy is told in six plain lines", (await page.locator(".about__list li").count()) === 6);
+    await quality(page, label);
+    await shot(page, "about-" + lang + "-390");
+    await widths(page, label);
+    check(label + ": stops listening when it leaves", (await page.evaluate(() => window.__unmount())) === 0);
+    check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await context.close();
+  }
+  {
+    const a = await newPage(390, 844, "?health=empty&full=1");
+    await mount(a.page, "about", "ar");
+    check("about with no health topics: says they are not added yet", (await a.page.evaluate(() => document.querySelectorAll(".rtable__row")[3].dataset.state)) === "none");
+    await a.page.locator('[data-act="clear"]').click();
+    check("about: 'clear the conversation' asks the frame to confirm", (await calls(a.page, "confirmClear")).length === 1);
+    await a.page.setViewportSize({ width: 320, height: 780 });
+    await shot(a.page, "about-ar-320");
+    await a.context.close();
+  }
+}
+
+/* ───── the same screens inside the real app ───── */
+if (!only && fs.existsSync(path.join(pub, "index.html")) && fs.existsSync(path.join(pub, "assets", "js", "app.js"))) {
+  for (const lang of LANGS) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("console", (msg) => { if (msg.type() === "error" && !/Failed to load resource/.test(msg.text())) errors.push(msg.text()); });
+    page.on("pageerror", (error) => errors.push("uncaught: " + error.message));
+    await page.route("**/assets/data/health.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: fs.readFileSync(fixtureFile, "utf8") }));
+    await page.route("**/api/**", (route) => route.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
+    const label = "in the app (" + lang + ")";
+    await page.goto(base + "index.html?lang=" + lang + "#learn");
+    let ready = true;
+    try { await page.waitForFunction(() => document.documentElement.dataset.ready === "1", null, { timeout: 15000 }); } catch (e) { ready = false; }
+    check(label + ": the app starts", ready);
+    if (ready) {
+      for (const route of ["learn", "topic-" + TOPIC, "myths", "journey", "visit", "sources", "about", "topics"]) {
+        await page.evaluate((hash) => { location.hash = hash; }, "#" + route);
+        let shown = true;
+        try { await page.waitForFunction(() => { const h = document.querySelector("#view-other .vhead__title, #view-other .topic__title"); return !!h && !document.querySelector("#view-other .soon"); }, null, { timeout: 8000 }); } catch (e) { shown = false; }
+        check(label + ": #" + route + " opens", shown);
+        if (!shown) continue;
+        await page.waitForTimeout(120);
+        const bad = await page.evaluate(overflow);
+        check(label + ": #" + route + " has no sideways scroll at 390 px", bad.length === 0, bad.join(" | "));
+        const keys = await page.evaluate(rawKeys);
+        check(label + ": #" + route + " has all its words", keys.length === 0, keys.join(" "));
+        if (lang === "ar" || route === "learn") await page.screenshot({ path: path.join(shots, "app-" + lang + "-" + route.replace(/-.*/, "") + ".png"), fullPage: true });
+      }
+      await page.setViewportSize({ width: 320, height: 700 });
+      for (const route of ["learn", "journey", "myths"]) {
+        await page.evaluate((hash) => { location.hash = hash; }, "#" + route);
+        await page.waitForTimeout(250);
+        const bad = await page.evaluate(overflow);
+        check(label + ": #" + route + " has no sideways scroll at 320 px", bad.length === 0, bad.join(" | "));
+      }
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.evaluate(() => { location.hash = "#sources"; });
+      await page.waitForSelector("#sources-q");
+      await page.locator("#sources-q").fill("maternal warning");
+      await page.waitForTimeout(150);
+      check(label + ": the register holds the maternal warning-signs source", (await page.locator('.reg__item[data-id="H-CDC-HEARHER"]').count()) === 1);
+      await page.evaluate(() => { location.hash = "#learn"; });
+      await page.waitForSelector(".module .qchip");
+      await page.locator(".tip .src").first().click();
+      check(label + ": a source chip opens the stamped source cards", (await page.locator(".sheet .srccard").count()) > 0);
+      await page.keyboard.press("Escape");
+      await page.locator('.module[data-module="winter"] .qchip').first().click();
+      await page.waitForTimeout(600);
+      check(label + ": a question button goes to the conversation", (await page.evaluate(() => location.hash)) === "#talk");
+      check(label + ": no errors from the screens", errors.length === 0, errors.slice(0, 3).join(" | "));
+    }
+    await context.close();
+  }
+}
+
+await browser.close();
+await server.close();
+
+const pictures = fs.readdirSync(shots).filter((file) => file.endsWith(".png")).length;
+console.log(`Screens: ${passed + failures.length} checks: ${passed} passed, ${failures.length} failed. Lowest text contrast ${lowest.ratio}:1 (${lowest.where}). ${pictures} pictures in shots/views/.`);
+if (failures.length) {
+  console.log("Failed:");
+  for (const line of failures) console.log(" - " + line);
+  process.exit(1);
+}

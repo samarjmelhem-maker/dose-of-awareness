@@ -40,8 +40,8 @@ function palmGeometry() {
     const y = p.getY(i);
     const z = p.getZ(i);
     const narrow = 0.74 + 0.26 * smooth(-1, 0.1, y);
-    const px = Math.sign(x) * Math.pow(Math.abs(x), 0.72) * 0.0385 * narrow;
-    const py = 0.047 + Math.sign(y) * Math.pow(Math.abs(y), 0.7) * 0.05;
+    const px = Math.sign(x) * Math.pow(Math.abs(x), 0.6) * 0.0385 * narrow;
+    const py = 0.047 + Math.sign(y) * Math.pow(Math.abs(y), y > 0 ? 0.5 : 0.7) * 0.05;
     let pz = z * 0.0128;
     // the cushion at the base of the thumb, and a flatter back of the hand
     if (z > 0) pz += 0.0035 * gauss(px + 0.02, py - 0.03, 0.016, 0.022);
@@ -52,13 +52,13 @@ function palmGeometry() {
 }
 
 const FINGERS = [
-  { base: [-0.0262, 0.089, 0], len: 0.066, rz: 0.075, r: 1 },
-  { base: [-0.0088, 0.0935, 0], len: 0.073, rz: 0.015, r: 1.02 },
-  { base: [0.0085, 0.0905, 0], len: 0.067, rz: -0.05, r: 0.97 },
-  { base: [0.0248, 0.0815, 0], len: 0.053, rz: -0.13, r: 0.86 },
+  { base: [-0.0262, 0.086, 0], len: 0.066, rz: 0.075, r: 1 },
+  { base: [-0.0088, 0.09, 0], len: 0.073, rz: 0.015, r: 1.02 },
+  { base: [0.0085, 0.0875, 0], len: 0.067, rz: -0.05, r: 0.97 },
+  { base: [0.0248, 0.079, 0], len: 0.053, rz: -0.13, r: 0.86 },
 ];
 const PH = [0.46, 0.3, 0.24];
-const PR = [0.0076, 0.0068, 0.006, 0.0052];
+const PR = [0.0087, 0.0079, 0.007, 0.006];
 
 // Named hand shapes: how far each finger is curled (index, middle, ring, little), the thumb,
 // and how far the fingers fan apart.
@@ -78,10 +78,11 @@ function buildHand(side, skinMat) {
   const inner = new THREE.Group();
   inner.scale.set(side * HAND_SIZE, HAND_SIZE, HAND_SIZE);
   root.add(inner);
-  const wrist = new THREE.Mesh(limb(0.0225, 0.0235, 0.07, 16), skinMat);
-  wrist.position.y = 0.014;
-  wrist.scale.z = 0.8;
-  inner.add(wrist);
+  // the heel of the hand; the wrist itself belongs to the forearm, so that it bends there
+  const heel = new THREE.Mesh(new THREE.SphereGeometry(0.0215, 16, 12), skinMat);
+  heel.position.y = 0.006;
+  heel.scale.set(1.1, 1, 0.7);
+  inner.add(heel);
   inner.add(new THREE.Mesh(palmGeometry(), skinMat));
   const fingers = FINGERS.map((f) => {
     const joints = [];
@@ -106,8 +107,8 @@ function buildHand(side, skinMat) {
   {
     let parent = inner;
     let offset = [-0.027, 0.03, 0.006];
-    const lens = [0.035, 0.028, 0.022];
-    const rad = [0.0104, 0.0088, 0.0076, 0.0064];
+    const lens = [0.031, 0.025, 0.02];
+    const rad = [0.0116, 0.01, 0.0088, 0.0074];
     for (let k = 0; k < 3; k++) {
       const j = new THREE.Group();
       j.rotation.order = "ZXY";
@@ -162,6 +163,12 @@ export function buildArm(side, look, mats) {
   const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.0338, 0.0332, 0.034, 22, 1, false), mats.coat);
   cuff.position.y = -sleeveLen + 0.006;
   fore.add(cuff);
+  // the wrist shows between the cuff and the hand
+  const wristLen = 0.05;
+  const wrist = new THREE.Mesh(limb(0.0215, 0.0205, wristLen, 16), mats.skin);
+  wrist.position.y = -(ARM.fore - wristLen);
+  wrist.scale.z = 0.86;
+  fore.add(wrist);
   const hand = buildHand(side, mats.skin);
   group.add(upper, fore, hand.root);
 

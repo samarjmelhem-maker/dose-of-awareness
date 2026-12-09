@@ -1,0 +1,115 @@
+// Dr Salma: about (#about).
+// What it does: says plainly what Dr Salma is (an AI educator, not a doctor), how an answer is made, which parts have
+// been reviewed and which are still waiting, what is kept on the device, what to do in an emergency, and who is behind
+// the campaign. The review table is read from the knowledge and the settings, so it changes when they change.
+// What it costs: nothing.
+
+// Dates in the house style (Western digits, Levantine month names in Arabic), for when the frame offers no formatter.
+function plainDate(iso, lang) {
+  const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!parts) return iso || "";
+  try {
+    return new Intl.DateTimeFormat(lang === "ar" ? "ar-JO-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+      .format(new Date(Date.UTC(+parts[1], +parts[2] - 1, +parts[3], 12)));
+  } catch (e) { return iso; }
+}
+
+export function mount(root, ctx) {
+  const { el, t, L, kb, config } = ctx;
+  let off = null;
+
+  const date = (iso) => (iso ? (typeof ctx.formatDate === "function" ? ctx.formatDate(iso) : plainDate(iso, ctx.lang())) : "");
+
+  function reviewRows() {
+    const meta = kb.meta || {};
+    const counts = meta.counts || {};
+    const review = config.review || {};
+    const cardsReviewed = review.vaccines === "reviewed" || (review.vaccines !== "pending" && meta.status && !/draft|review/i.test(meta.status));
+    const topics = ((ctx.health && ctx.health.topics) || []).length;
+    const healthReviewed = review.health === "reviewed";
+    const rows = [
+      { part: t("about.r.cards", { n: counts.cards || (kb.cards || []).length }), state: cardsReviewed ? "reviewed" : "waiting", body: t(cardsReviewed ? "about.r.cardsDone" : "about.r.cardsBody", { d: date(meta.evidenceChecked || config.reviewed) }) },
+      { part: t("about.r.schedule"), state: kb.schedule && kb.schedule.arDraft ? "draft" : "reviewed", body: t(kb.schedule && kb.schedule.arDraft ? "about.r.scheduleBody" : "about.r.scheduleDone") },
+      { part: t("about.r.words"), state: "waiting", body: t("about.r.wordsBody") },
+      { part: t("about.r.health"), state: !topics ? "none" : healthReviewed ? "reviewed" : "waiting", body: !topics ? t("about.r.healthNone") : t(healthReviewed ? "about.r.healthDone" : "about.r.healthBody", { n: topics }) },
+      { part: t("about.r.maternal"), state: "waiting", body: t("about.r.maternalBody") },
+      { part: t("about.r.ai"), state: "live", body: t("about.r.aiBody") }
+    ];
+    return rows;
+  }
+
+  function section(id, title, ...children) {
+    return el("section", { class: "about__sec", "aria-labelledby": "about-" + id },
+      el("h2", { id: "about-" + id, text: title }), children);
+  }
+
+  function render() {
+    const inJordan = ((ctx.convo && ctx.convo.state && ctx.convo.state.country) || config.country || "") === "JO";
+    const meta = kb.meta || {};
+
+    const badge = el("div", { class: "tabcard idcard", dataset: { tab: L(config.campaign) } },
+      el("img", { class: "idcard__mark", src: "assets/img/icons/icon.svg", alt: "", width: "72", height: "72" }),
+      el("div", { class: "idcard__text" },
+        el("p", { class: "idcard__name", text: L(config.salma.name) }),
+        el("p", { class: "idcard__role", text: t("about.role") })),
+      el("span", { class: "stamp idcard__stamp", text: t("about.aiStamp") }));
+    badge.style.setProperty("--tab", "var(--blue)");
+
+    const states = { reviewed: "about.s.reviewed", waiting: "about.s.waiting", draft: "about.s.draft", none: "about.s.none", live: "about.s.live" };
+
+    root.replaceChildren(el("section", { class: "vpage about" },
+      el("header", { class: "vhead" },
+        el("h1", { class: "vhead__title", text: t("about.title") })),
+      badge,
+      section("what", t("about.what"),
+        el("p", { text: t("about.what1") }),
+        el("p", { text: t("about.what2") }),
+        el("p", { class: "note", text: t("about.what3") })),
+      section("how", t("about.how"),
+        el("ol", { class: "about__steps" },
+          ["about.how1", "about.how2", "about.how3", "about.how4"].map((key) => el("li", null, el("strong", { text: t(key + "t") }), " ", el("span", { text: t(key) }))))),
+      section("review", t("about.review"),
+        el("p", { text: t("about.reviewLead") }),
+        el("ul", { class: "rtable" }, reviewRows().map((row) => el("li", { class: "rtable__row", dataset: { state: row.state } },
+          el("div", { class: "rtable__top" },
+            el("span", { class: "rtable__part", text: row.part }),
+            el("span", { class: "pill rtable__state", dataset: { state: row.state }, text: t(states[row.state]) })),
+          el("p", { class: "rtable__body", text: row.body })))),
+        el("a", { class: "linkbtn", href: "#sources" }, t("about.toSources"))),
+      section("privacy", t("about.privacy"),
+        el("ul", { class: "about__list" }, ["about.p1", "about.p2", "about.p3", "about.p4", "about.p5", "about.p6"].map((key) => el("li", { text: t(key) }))),
+        typeof ctx.confirmClear === "function" ? el("button", { class: "btn", type: "button", dataset: { act: "clear" }, onClick: () => ctx.confirmClear() }, ctx.icon ? ctx.icon("trash") : null, t("about.clear")) : null),
+      section("emergency", t("about.emergency"),
+        el("div", { class: "note note--danger about__emergency" },
+          el("p", { text: t(inJordan ? "about.emergencyJO" : "about.emergencyOther") }),
+          inJordan ? el("p", { class: "row" },
+            el("a", { class: "btn btn--danger", href: "tel:911" }, ctx.icon ? ctx.icon("phone") : null, t("emergency.call", { n: "911" })),
+            el("strong", { text: t("emergency.number", { n: "911" }) })) : null,
+          el("p", { text: t("about.emergency2") }))),
+      section("people", t("about.people"),
+        el("p", { class: "about__unit", text: L(config.unit) }),
+        el("ul", { class: "people" }, (config.people || []).map((person) => el("li", { class: "people__item" },
+          el("span", { class: "people__role", text: L(person.role) }),
+          el("span", { class: "people__name", text: L(person.name) }),
+          el("span", { class: "people__title", text: L(person.title) })))),
+        config.campaignUrl ? el("a", { class: "linkbtn", href: config.campaignUrl, target: "_blank", rel: "noopener noreferrer" }, t("about.campaign", { name: L(config.campaign) }), ctx.icon ? ctx.icon("external") : null) : null),
+      el("footer", { class: "about__foot" },
+        el("p", { class: "about__rights", text: L(config.copyright) }),
+        el("p", { class: "label", text: t("about.version", { v: config.version || "1.0.0", e: date(meta.edition) || meta.edition || "" }) }))));
+  }
+
+  render();
+  let seenCountry = (ctx.convo && ctx.convo.state && ctx.convo.state.country) || "";
+  try {
+    off = ctx.convo.on("state", (state) => {
+      const now = (state && state.country) || "";
+      if (now === seenCountry) return;
+      seenCountry = now;
+      render();
+    });
+  } catch (e) { off = null; }
+  return {
+    onLang() { render(); },
+    unmount() { if (typeof off === "function") off(); }
+  };
+}
