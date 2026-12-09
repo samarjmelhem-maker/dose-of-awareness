@@ -4,7 +4,7 @@
 // The score stays on this device only.
 // What it costs: nothing.
 
-import { chipsFor } from "./sources.js";
+import { chipsFor, cardStamp } from "./sources.js";
 
 const ROUND = 8;
 
@@ -135,6 +135,7 @@ export function mount(root, ctx) {
             el("p", { class: "mresult__verdict", text: (right ? t("myths.right") : t("myths.wrong")) + " " + t("myths.is." + item.verdict) }),
             el("p", { class: "label", text: t("myths.explains") }))),
         el("p", { class: "mresult__text", text }),
+        cardStamp(ctx, card && card.id),
         chipsFor(ctx, sources),
         el("div", { class: "row mresult__btns" },
           el("button", { class: "btn btn--primary", type: "button", dataset: { act: "next" }, onClick: next }, t(kept.at + 1 >= n ? "myths.finish" : "myths.next")),

@@ -58,14 +58,14 @@ export function buildCharacter(look, { quality = "high", faceSize = 0, lang = "a
   const pearlGeo = new THREE.SphereGeometry(0.04, 16, 12);
   for (const s of [-1, 1]) {
     const ear = new THREE.Mesh(earGeo, skin);
-    ear.position.set(s * 0.824, -0.2, -0.1);
+    ear.position.set(s * 0.8, -0.2, -0.1);
     ear.scale.x = s;
     ear.rotation.y = s * 0.28;
     skull.add(ear);
     // the pearl shows on the side where the hair is tucked behind the ear; the other is under the hair
     if (s < 0) {
       const pearl = new THREE.Mesh(pearlGeo, pearlMat);
-      pearl.position.set(s * 0.842, -0.4, -0.075);
+      pearl.position.set(s * 0.818, -0.4, -0.075);
       skull.add(pearl);
     }
   }

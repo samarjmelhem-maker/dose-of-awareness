@@ -12,16 +12,26 @@ const pick = (lang) => (lang === "en" ? "en" : "ar");
 
 /* ------------------------------------------------ greeting ------------------------------------------------ */
 
-export const GREETING = {
-  ar: "أهلًا وسهلًا! أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة جرعة وعي. معلوماتي مبنية على الأدلة العلمية وراجعها مختصون، وأعرض مصدر كل معلومة. عن أي مطعوم نتحدّث اليوم؟",
-  // Used only when the person has said herself that the question is about her own pregnancy.
-  arFeminine: "أهلًا وسهلًا! أنا د. سلمى، مثقِّفتكِ الصحية بالذكاء الاصطناعي في حملة جرعة وعي. معلوماتي مبنية على الأدلة العلمية وراجعها مختصون، وأعرض لكِ مصدر كل معلومة. عن أي مطعوم تحبّين أن نتحدّث؟",
-  en: "Hello! I'm Dr Salma, an AI vaccine educator from A Dose of Awareness. My information is evidence-based and reviewed by specialists, and I show the source behind every answer. Which vaccine would you like to talk about?"
+// The sentence about the review follows the truth: while the specialists' review is still under way she says so in
+// the present tense; once it is signed (review.vaccines: "reviewed" in config.js) she says it is done.
+const REVIEW_LINE = {
+  ar: { pending: "معلوماتي مبنية على الأدلة العلمية ويراجعها مختصون", reviewed: "معلوماتي مبنية على الأدلة العلمية وراجعها مختصون" },
+  en: { pending: "My information is evidence-based and under review by specialists", reviewed: "My information is evidence-based and reviewed by specialists" }
 };
+const greetingLines = (state) => ({
+  ar: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة جرعة وعي. ${REVIEW_LINE.ar[state]}، وأعرض مصدر كل معلومة. عن أي مطعوم نتحدّث اليوم؟`,
+  // Used only when the person has said herself that the question is about her own pregnancy.
+  arFeminine: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفتكِ الصحية بالذكاء الاصطناعي في حملة جرعة وعي. ${REVIEW_LINE.ar[state]}، وأعرض لكِ مصدر كل معلومة. عن أي مطعوم تحبّين أن نتحدّث؟`,
+  en: `Hello! I'm Dr Salma, an AI vaccine educator from A Dose of Awareness. ${REVIEW_LINE.en[state]}, and I show the source behind every answer. Which vaccine would you like to talk about?`
+});
+export const GREETING = greetingLines("reviewed");
+export const GREETING_PENDING = greetingLines("pending");
 
-export function greeting(lang, about = "") {
-  if (pick(lang) === "en") return GREETING.en;
-  return about === "pregnant" ? GREETING.arFeminine : GREETING.ar;
+// review: "reviewed" once the specialists have signed; anything else is read as still under review.
+export function greeting(lang, about = "", review = "pending") {
+  const lines = review === "reviewed" ? GREETING : GREETING_PENDING;
+  if (pick(lang) === "en") return lines.en;
+  return about === "pregnant" ? lines.arFeminine : lines.ar;
 }
 
 /* ------------------------------------- when a fact still needs confirming ------------------------------------- */
@@ -41,7 +51,7 @@ const BRIDGE = {
     OTHER: "والجهة الصحية في بلدك تدلّك على أقرب مركز."
   },
   en: {
-    close: "To the best of my verified information, the closest reviewed answers to your question are the ones below. What still needs confirming is how this applies to your own situation, and your health centre, antenatal clinic or pharmacist can confirm that.",
+    close: "To the best of my verified information, the closest answers to your question are the ones below. What still needs confirming is how this applies to your own situation, and your health centre, antenatal clinic or pharmacist can confirm that.",
     bare: "To the best of my verified information, what I can explain with confidence is vaccines and women's and children's health. For this question, your health centre or pharmacist is the right place to confirm. We can also try the question in other words.",
     JO: "The Ministry of Health's directory lists the health centres near you.",
     unknown: "In Jordan, the Ministry of Health's directory lists the health centres.",
@@ -97,7 +107,8 @@ const NEGATION = {
 // Which feeling, if any, shows in the person's words: "fear", "worry", "guilt", "tiredness", "confusion" or null.
 export function feeling(text, lang) {
   const l = pick(lang);
-  const s = " " + (l === "ar" ? normalizeAr(text) : normalizeEn(text)) + " ";
+  // Full stops survive the folding of the spelling: they are taken out here, so that "I'm scared." counts like "I'm scared,".
+  const s = " " + (l === "ar" ? normalizeAr(text) : normalizeEn(text)).replace(/\.+/g, " ").replace(/\s+/g, " ").trim() + " ";
   if (s.trim().length < 2) return null;
   for (const name of FEELING_ORDER) {
     for (const raw of FEELING_WORDS[name][l]) {
@@ -250,16 +261,16 @@ export const TOPIC_LABEL = { ar: "الموضوع كاملًا", en: "Open the fu
 
 const NOTICES = {
   offline: {
-    ar: "ما في اتصال بالإنترنت هلّق. بجاوب من الإجابات المراجَعة المحفوظة على هذا الجهاز.",
-    en: "No internet connection right now. I'm answering from the reviewed answers kept on this device."
+    ar: "ما في اتصال بالإنترنت هلّق. بجاوب من الإجابات الموثّقة المحفوظة على هذا الجهاز.",
+    en: "No internet connection right now. I'm answering from the sourced answers kept on this device."
   },
   limit: {
-    ar: "الخدمة مشغولة هلّق، فهذا الجواب من الإجابات المراجَعة.",
-    en: "The service is busy right now, so this answer comes from the reviewed answers."
+    ar: "الخدمة مشغولة هلّق، فهذا الجواب من الإجابات الموثّقة المحفوظة على هذا الجهاز.",
+    en: "The service is busy right now, so this answer comes from the sourced answers kept on this device."
   },
   slow: {
-    ar: "تأخّر الرد المباشر، فهذا الجواب من الإجابات المراجَعة.",
-    en: "The live reply took too long, so this answer comes from the reviewed answers."
+    ar: "تأخّر الرد المباشر، فهذا الجواب من الإجابات الموثّقة المحفوظة على هذا الجهاز.",
+    en: "The live reply took too long, so this answer comes from the sourced answers kept on this device."
   },
   "mic-denied": {
     ar: "الميكروفون غير مسموح لهذه الصفحة. ممكن السماح به من إعدادات المتصفّح، والكتابة متاحة دائمًا.",
@@ -332,8 +343,8 @@ export function consentLines(lang, country = "") {
           "الرجاء عدم ذكر الاسم أو رقم الهاتف.",
           emergency
         ],
-        accept: "تمام، لنبدأ",
-        decline: "لا شكرًا، الجواب من هذا الجهاز"
+        accept: "موافق، ابدأ",
+        decline: "لا شكراً، أجبني من هذا الجهاز"
       }
     : {
         title: "Before the live conversation",
@@ -344,7 +355,7 @@ export function consentLines(lang, country = "") {
           "Please do not give your name or phone number.",
           emergency
         ],
-        accept: "OK, start",
+        accept: "I agree, start",
         decline: "No thanks, answer from this device"
       };
 }

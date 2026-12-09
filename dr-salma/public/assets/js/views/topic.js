@@ -41,6 +41,7 @@ export function mount(root, ctx) {
   function pending(topic) {
     if (approved) return false;
     if (topic.review && topic.review.status === "approved") return false;
+    if (typeof ctx.isSignedOff === "function" && ctx.isSignedOff(topic.id)) return false;
     return (ctx.config.review && ctx.config.review.health) === "pending";
   }
 

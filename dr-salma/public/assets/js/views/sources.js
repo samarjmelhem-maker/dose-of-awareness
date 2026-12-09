@@ -9,6 +9,12 @@ const ORDER = ["JO", "GLOBAL", "US", "UK", "OTHER"];
 // A tidy row of source chips for the other screens: one chip for each authority instead of one for each reference,
 // so the same name is not repeated. When references were folded together, a small button says how many there are,
 // and any chip in the row opens the full list.
+// The small stamp for a vaccine answer shown outside the conversation, while the specialists have not signed it.
+export function cardStamp(ctx, id) {
+  if (!id || typeof ctx.awaitingReview !== "function" || !ctx.awaitingReview("vaccines", id)) return null;
+  return ctx.el("span", { class: "pill pill--pending", dataset: { review: "pending" }, text: ctx.t("topic.pending") });
+}
+
 export function chipsFor(ctx, ids) {
   const all = Array.from(new Set((ids || []).filter(Boolean)));
   const seen = new Set();

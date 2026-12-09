@@ -278,7 +278,7 @@ try {
     await context.close();
   }
 
-  // ---- both forms side by side: rest, every mouth shape, a smile and a wave
+  // ---- both forms side by side: rest, every mouth shape, a smile, a look aside, and gestures
   if (want("pair")) {
     const { context, page } = await open(browser, { width: 884, height: 620 }, "?pair=1");
     await shoot(page, "pair-rest");
@@ -294,6 +294,25 @@ try {
       await lab.sleep(500);
     });
     await shoot(page, "pair-smile");
+    await calm(page);
+    // both forms asked to look up and to the viewer's right, and to think
+    await page.evaluate(async () => {
+      const lab = window.__lab;
+      lab.all((a) => a.lookAt(1, 0.6));
+      lab.step(1.6);
+      await lab.sleep(700);
+    });
+    await shoot(page, "pair-look");
+    await page.evaluate(async () => {
+      const lab = window.__lab;
+      lab.all((a) => {
+        a.lookAt(0, 0);
+        a.setState("thinking");
+      });
+      lab.step(1.8);
+      await lab.sleep(900);
+    });
+    await shoot(page, "pair-thinking");
     await calm(page);
     for (const g of ["wave", "explain", "heart", "stop"]) {
       await page.evaluate(

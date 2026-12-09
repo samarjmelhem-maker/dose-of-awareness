@@ -7,11 +7,8 @@
 // Part 2 runs the same conversation over the real knowledge base, search and danger-sign check.
 
 import { existsSync } from "node:fs";
-import { register } from "node:module";
 
 const core = new URL("../public/assets/js/core/", import.meta.url);
-const realSafety = existsSync(new URL("safety.js", core));
-if (!realSafety) register("./mocks/stub-loader.mjs", import.meta.url);
 
 await import("./mocks/sandbox-mock.js");
 await import("./mocks/live-mock.js");
@@ -23,6 +20,7 @@ const { createDeviceEngine, fingerprint } = await import(new URL("engine-device.
 const { createLiveEngine } = await import(new URL("engine-live.js", core));
 const { plain } = await import(new URL("engine-artifact.js", core));
 const persona = await import(new URL("persona.js", core));
+const safetyModule = await import(new URL("safety.js", core));
 
 /* ------------------------------------------------- a tiny test bench ------------------------------------------------- */
 
@@ -309,7 +307,7 @@ test("with no AI, an unknown question gets the closest verified information (nev
 });
 
 test('"off" never asks the AI; "always" asks it first', async () => {
-  const off = await make({ sandbox: true, live: true, config: { ai: { mode: "off" } } });
+  const off = await make({ sandbox: true, live: true, config: { ai: { mode: "off", preview: false } } });
   off.convo.consent("live", true);
   eq(off.convo.state.can.ai, false);
   eq(off.convo.state.engine, "device");
@@ -329,6 +327,41 @@ test('"off" never asks the AI; "always" asks it first', async () => {
   const d = await always.convo.ask("", { via: "chip", cardId: "C1" });
   eq(d.engine, "device", "a question button never uses the AI");
   eq(always.sampleCalls().length, 1);
+});
+
+test('the shipped setting (paid AI "off", preview on): the server and the live assistant are never asked; the frame\'s own AI may be', async () => {
+  const generated = { kind: "answer", engine: "generated", reply: "A paid answer.", lead: "", source_ids: ["S1"], card_ids: [], topic_ids: [], follow_up: [], pending: false };
+  // outside the preview frame: nothing but the device, even with a server and a live assistant that could write
+  const srv = fakeServer({ ok: true, ai: true, voice: false }, generated);
+  const plain = await make({ live: true, env: { server: srv }, config: { ai: { mode: "off", preview: true } } });
+  plain.convo.consent("live", true);
+  eq(plain.convo.state.can.ai, false);
+  eq(plain.convo.state.engine, "device");
+  const a = await plain.convo.ask("something nobody reviewed");
+  eq(a.engine, "device");
+  eq(a.kind, "bridge");
+  eq(srv.asked.length, 0, "the campaign server's AI is never asked");
+  eq(MOCK.live.sessions.length, 0, "the live written assistant is never asked");
+
+  // inside the preview frame: its own AI is used when no reviewed answer fits, and only then
+  const srv2 = fakeServer({ ok: true, ai: true, voice: false }, generated);
+  const framed = await make({ sandbox: true, live: true, env: { server: srv2 }, config: { ai: { mode: "off", preview: true } } });
+  framed.convo.consent("live", true);
+  eq(framed.convo.state.can.ai, true);
+  eq(framed.convo.state.engine, "artifact");
+  MOCK.sandbox.reply = { reply: "The frame's own AI answers.", source_ids: ["S1"], card_ids: [], follow_up: "" };
+  const b = await framed.convo.ask("something nobody reviewed");
+  eq(b.engine, "artifact");
+  eq(framed.sampleCalls().length, 1);
+  const c = await framed.convo.ask("Why a flu vaccine every year?");
+  eq(c.engine, "device", "a reviewed answer that fits is still given from the device");
+  eq(framed.sampleCalls().length, 1);
+  eq(srv2.asked.length, 0);
+  eq(MOCK.live.sessions.length, 0);
+
+  // with no "preview" word in the settings the frame's AI is allowed (the shipped default)
+  const bare = await make({ sandbox: true, config: { ai: { mode: "off" } } });
+  eq(bare.convo.state.can.ai, true);
 });
 
 test("clarify: one short question, then the chosen meaning is answered", async () => {
@@ -416,6 +449,16 @@ test("a caring opening line for a worried message, and none otherwise", async ()
   eq(L("أنا خايفة على ابني", "ar", "child"), "خوفك على طفلك مفهوم تمامًا.");
   eq(L("I'm afraid for my baby", "en", "child"), "Being afraid for your child is completely understandable.");
   eq(persona.feeling("I am terrified", "en"), "fear");
+  // a feeling word followed by a full stop, a question mark or an exclamation mark counts like any other
+  eq(persona.feeling("I'm scared. Is the vaccine needed every year?", "en"), "fear");
+  eq(persona.feeling("I am worried.", "en"), "worry");
+  eq(persona.feeling("I'm exhausted... what now", "en"), "tiredness");
+  eq(persona.feeling("I feel guilty! I forgot.", "en"), "guilt");
+  eq(persona.feeling("أنا خايفة. هل المطعوم ضروري؟", "ar"), "fear");
+  eq(persona.feeling("أنا قلقانة.", "ar"), "worry");
+  eq(persona.feeling("محتارة... شو أعمل", "ar"), "confusion");
+  eq(persona.feeling("I'm not scared. Just asking.", "en"), null);
+  ok(L("I'm scared. Why a flu vaccine every year?", "en").length > 0 && L("أنا خايفة. ليش مطعوم الإنفلونزا كل سنة؟", "ar").length > 0);
   eq(persona.feeling("بالي مشغول", "ar"), "worry");
   for (const text of ["I'm worried", "I'm scared", "I feel guilty", "I'm exhausted", "I'm confused", "أنا قلقانة", "أنا خايفة", "ذنبي", "مرهقة", "محتارة"]) {
     for (const about of ["", "self", "pregnant", "child", "elder"]) {
@@ -601,6 +644,20 @@ test("clear() wipes the turns, the visit notes and what was kept on the device",
   eq(t.store.get("about"), null);
   eq(t.store.get("country"), null);
   eq(t.tabStore.get("consent.live"), null);
+
+  // every other personal trace the screens keep on the device goes too; only the language and the 3D/2D choice stay
+  const all = await make({});
+  all.convo.setSound(false);
+  await all.convo.ask("Why a flu vaccine every year?");
+  const kept = { lang: "en", avatarMode: "2d" };
+  const traces = { visitChecks: { card: true }, myths: { best: 7, played: 3 }, mythsSeen: ["m1"], learnTab: "pregnancy", journeyTrack: "woman", dictationNoted: true, somethingNew: "a trace a later screen might add" };
+  for (const [k, v] of Object.entries({ ...kept, ...traces })) all.store.set(k, v);
+  all.convo.clear();
+  for (const k of Object.keys(traces)) eq(all.store.get(k), null, "wiped: " + k);
+  for (const k of ["visit", "about", "country", "sound"]) eq(all.store.get(k), null, "wiped: " + k);
+  for (const [k, v] of Object.entries(kept)) eq(all.store.get(k), v, "kept: " + k);
+  eq([...all.store.map.keys()].sort(), ["avatarMode", "lang"], "nothing else is left on the device");
+  eq(all.convo.state.sound, true, "sound returns to its starting value");
   ok(t.of("notice").some((n) => n.code === "cleared"));
   ok(t.convo.greet().kind === "greeting", "a fresh greeting can follow");
 });
@@ -915,7 +972,7 @@ test("who the question is about tailors the suggestions; the greeting is said on
   const t = await make({});
   const g = t.convo.greet();
   eq(g.kind, "greeting");
-  eq(g.text, persona.GREETING.en);
+  eq(g.text, persona.GREETING_PENDING.en);
   ok(/an AI vaccine educator/.test(g.text));
   eq(t.convo.greet().id, g.id, "greeting once only");
   eq(salma(t.convo).length, 1);
@@ -931,8 +988,36 @@ test("who the question is about tailors the suggestions; the greeting is said on
   eq(t.store.get("about"), "");
   t.convo.setLang("ar");
   ok(t.of("suggest").pop().every((s) => /[؀-ۿ]/.test(s.label)));
-  eq(persona.greeting("ar"), persona.GREETING.ar);
   ok(/مثقِّفة صحية بالذكاء الاصطناعي/.test(persona.GREETING.ar));
+
+  // the sentence about the review follows the settings: present tense while pending, done once signed
+  eq(persona.greeting("ar"), persona.GREETING_PENDING.ar);
+  eq(persona.greeting("ar", "", "reviewed"), persona.GREETING.ar);
+  eq(persona.greeting("ar", "pregnant", "pending"), persona.GREETING_PENDING.arFeminine);
+  ok(persona.GREETING_PENDING.ar.includes("معلوماتي مبنية على الأدلة العلمية ويراجعها مختصون") && !persona.GREETING_PENDING.ar.includes("وراجعها"));
+  ok(persona.GREETING_PENDING.arFeminine.includes("ويراجعها مختصون"));
+  ok(persona.GREETING_PENDING.en.includes("My information is evidence-based and under review by specialists") && !/reviewed by specialists/.test(persona.GREETING_PENDING.en));
+  ok(persona.GREETING.ar.includes("وراجعها مختصون") && persona.GREETING.en.includes("My information is evidence-based and reviewed by specialists"));
+  for (const [review, lines] of [[{ vaccines: "pending", health: "pending" }, persona.GREETING_PENDING], [{ vaccines: "reviewed", health: "pending" }, persona.GREETING], [undefined, persona.GREETING_PENDING]]) {
+    const g = await make({ config: { review } });
+    eq(g.convo.greet().text, lines.en);
+    g.convo.clear();
+    g.convo.setLang("ar");
+    eq(g.convo.greet().text, lines.ar);
+  }
+  // a vaccine answer is marked as awaiting sign-off while the review is pending, and not once it is signed
+  const pend = await make({ config: { review: { vaccines: "pending", health: "pending" } } });
+  eq((await pend.convo.ask("Why a flu vaccine every year?")).awaiting, true);
+  const done = await make({ config: { review: { vaccines: "reviewed", health: "pending" } } });
+  eq((await done.convo.ask("Why a flu vaccine every year?")).awaiting, false);
+  const signedCard = fakeServer({ ok: true, ai: false, voice: false }, null);
+  signedCard.signed = { C1: { status: "approved", reviewer: "A reviewer", at: "2026-12-09" }, C2: { status: "changes" } };
+  const one = await make({ env: { server: signedCard }, config: { review: { vaccines: "pending", health: "pending" } } });
+  const seen = [];
+  one.convo.on("review", (map) => seen.push(map));
+  await wait(12);
+  eq((await one.convo.ask("Why a flu vaccine every year?")).awaiting, false, "an approved sign-off from the server removes the mark for that card");
+  eq(one.convo.signedOff().C1.status, "approved");
 });
 
 test("a schedule answer names the country; explain() reads a passage with no AI", async () => {
@@ -1061,7 +1146,74 @@ if (kb) {
     }
   });
 
-  test(`real danger-sign check${realSafety ? "" : " (STAND-IN: core/safety.js is not on disk yet)"}: an emergency in each language calls no engine; denied and past ones do not alarm`, async () => {
+  test("real knowledge: clarify options that carry a visit or a vaccine (no card) are answered from the schedule entry", async () => {
+    const lookFor = [["the year vaccine", "en"], ["مطعوم السنة", "ar"], ["stomach flu vaccine", "en"], ["انفلونزا المعدة", "ar"]];
+    let tried = 0;
+    for (const [phrase, lang] of lookFor) {
+      const t = await real({ sandbox: true });
+      t.convo.setLang(lang);
+      const q = await t.convo.ask(phrase);
+      eq(q.kind, "clarify", phrase);
+      for (const o of t.of("clarify")[0].options.filter((x) => !x.cardId && (x.visitId || x.vaccineId))) {
+        tried++;
+        await t.convo.ask(phrase);
+        const a = await t.convo.answerClarify(o.value);
+        const entry = o.visitId ? kb.schedule.visits.find((v) => v.id === o.visitId) : kb.schedule.vaccines.find((v) => v.id === o.vaccineId);
+        ok(entry, "the schedule holds " + (o.visitId || o.vaccineId));
+        eq(a.text, entry.text[lang], "the schedule entry is given word for word");
+        eq(a.sources, entry.sources.filter((id) => kb.sources[id]));
+        eq(a.engine, "device");
+        eq(a.kind, "answer");
+        eq(!!a.arDraft, lang === "ar" && !!entry.arDraft, "the Arabic draft label follows the entry");
+        ok(a.nextStep, "a next step is given");
+        eq(t.convo.state.turns.at(-2).text, o.label, "the person's choice is shown in her own words");
+      }
+      eq(t.sampleCalls().length, 0, "no AI for a schedule answer");
+    }
+    ok(tried >= 4, "at least one visit and one vaccine option were tried in each language (" + tried + ")");
+    // the answer comes in the language of the question, whatever language the app is set to
+    const mixed = await real({});
+    mixed.convo.setLang("ar");
+    await mixed.convo.ask("the year vaccine");
+    const en = await mixed.convo.answerClarify(mixed.of("clarify")[0].options.find((x) => x.visitId).value);
+    eq(en.text, kb.schedule.visits.find((v) => v.id === "m12").text.en);
+  });
+
+  test("real danger-sign check: \"can not\" in two words and its Arabic twins are emergencies; an urgency with no rule still shows a calm banner", async () => {
+    const t = await real({ sandbox: true, live: true });
+    t.convo.consent("live", true);
+    const phrases = ["I can not breathe", "she can not breathe right now", "can not breath", "cant breathe", "ما عم بقدر اتنفس", "ماعم بقدر اتنفس", "مش قادره اتنفس", "مشقادره اتنفس", "مو قادر يتنفس", "موقادر يتنفس"];
+    for (const p of phrases) {
+      const turn = await t.convo.ask(p);
+      eq(turn.kind, "emergency", p);
+      eq(turn.engine, null, p);
+    }
+    eq(t.of("emergency").length, phrases.length);
+    eq(t.sampleCalls().length, 0);
+    eq(MOCK.live.sessions.length, 0);
+
+    // urgency raised another way (the live assistant's flag, with nothing matched on the device)
+    for (const [level, lang, country] of [["emergency", "en", ""], ["urgent", "ar", "JO"], ["emergency", "ar", "JO"], ["urgent", "en", "OTHER"]]) {
+      const c = await real({ live: true });
+      c.convo.consent("live", true);
+      c.convo.setLang(lang);
+      c.convo.setCountry(country);
+      c.convo.startListening();
+      await wait(30);
+      const session = MOCK.live.sessions[0];
+      ok(session && typeof session.options.clientTools.flag_urgency === "function", "the live session offers the urgency flag");
+      await session.options.clientTools.flag_urgency({ level });
+      const banner = c.of("emergency").at(-1);
+      ok(banner && banner.level === level && banner.reply && banner.reply.text.length > 20, `a ${level} flag with no rule shows a banner (${lang})`);
+      eq(banner.reply.number, country === "JO" ? "911" : null);
+      const turn = c.convo.state.turns.at(-1);
+      eq(turn.kind, level);
+      eq(turn.text, banner.reply.text);
+      ok(turn.sources.every((id) => kb.sources[id] || safetyModule.SAFETY_SOURCES[id]), "its sources resolve");
+    }
+  });
+
+  test("real danger-sign check: an emergency in each language calls no engine; denied and past ones do not alarm", async () => {
     const t = await real({ sandbox: true, live: true });
     t.convo.consent("live", true);
     const en = await t.convo.ask("I can't breathe and my tongue is swelling");
@@ -1108,5 +1260,5 @@ for (const { name, fn } of queue) {
     }
   }
 }
-console.log(`\n${passed} of ${queue.length} checks pass.` + (realSafety ? "" : "\nNote: core/safety.js was not on disk, so a small stand-in (tools/mocks/stub-safety.js) answered for it."));
+console.log(`\n${passed} of ${queue.length} checks pass.`);
 process.exit(failures.length ? 1 : 0);

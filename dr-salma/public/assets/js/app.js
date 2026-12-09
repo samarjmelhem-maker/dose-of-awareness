@@ -195,13 +195,12 @@ function sheet({ title, body, actions, onClose, closable = true, name = "" }) {
 
 let health = { groups: [], topics: [], sources: {} };
 
-// A source that the safety rules name and that the health library may not hold yet.
-const EXTRA_SOURCES = {
-  "H-CDC-HEARHER": { id: "H-CDC-HEARHER", title: "Urgent Maternal Warning Signs", publisher: "CDC Hear Her campaign", url: "https://www.cdc.gov/hearher/maternal-warning-signs/index.html", jurisdiction: "US", kind: "other-country-guidance" }
-};
+// Sources that only the danger-sign rules name (the maternal warning signs). They are read from the safety part itself,
+// so that a source shown under a danger notice always opens, like any other.
+let safetySources = {};
 
 function findSource(id) {
-  const raw = (kb.sources && kb.sources[id]) || (health.sources && health.sources[id]) || EXTRA_SOURCES[id];
+  const raw = (kb.sources && kb.sources[id]) || (health.sources && health.sources[id]) || safetySources[id];
   if (!raw) return null;
   const url = typeof raw.url === "string" && /^https?:\/\//i.test(raw.url) ? raw.url : "";
   return {
@@ -240,6 +239,32 @@ function sourceChips(ids) {
     ));
   }
   if (!list.length) row.hidden = true;
+  return row;
+}
+
+// The same row, tidied: one chip for each authority instead of one for each reference, so that a name is not repeated.
+// When references were folded together a small button says how many there are; any chip then opens the full list.
+function sourceChipsFolded(ids) {
+  const all = Array.from(new Set((ids || []).filter(Boolean))).filter((id) => findSource(id));
+  const seen = new Set();
+  const first = [];
+  for (const id of all) {
+    const found = findSource(id);
+    const key = found.jurisdiction + "|" + (found.who || found.title || id);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    first.push(id);
+  }
+  const row = sourceChips(first);
+  row.dataset.all = all.join(" ");
+  if (first.length < all.length && row.querySelector(".src")) {
+    row.appendChild(el("button", { class: "srcs__more", type: "button", text: t("src.more", { n: all.length }) }));
+    row.addEventListener("click", (event) => {
+      if (!event.target.closest("button")) return;
+      event.stopPropagation();
+      openSources(all);
+    }, true);
+  }
   return row;
 }
 
@@ -282,16 +307,31 @@ function quietConversation() {
 }
 let convo = quietConversation();
 
-// The campaign server, when there is one: anonymous counts of the screens opened, and the "did this help?" replies.
-// Nothing is sent when no server answers, and never a name, an address or anything that identifies a person.
+// The campaign server, when there is one: anonymous counts (the app was opened; a screen was opened) and the
+// "did this help?" replies. Nothing is sent when no server answers, and never a name, an address or anything that
+// identifies a person: only the event's name, the language and the screen.
 let serverOn = false;
-function countView(route) {
+function count(name, route) {
   if (!serverOn || !convo.server || typeof convo.server.event !== "function") return;
-  try { convo.server.event("view", { lang, route }); } catch (e) { /* counting is a courtesy */ }
+  try { convo.server.event(name, { lang, route: String(route || "").replace(/^#/, "") }); } catch (e) { /* counting is a courtesy */ }
 }
 function sendFeedback(data) {
   if (!serverOn || !convo.server || typeof convo.server.feedback !== "function") return Promise.resolve(false);
   return Promise.resolve().then(() => convo.server.feedback(data)).catch(() => false);
+}
+
+// The specialists' review. "vaccines" and "health" in config.js say whether each part is signed; with the campaign
+// server, a sign-off recorded there for one answer or topic counts for that one.
+let signedOff = {};
+function isSignedOff(id) {
+  const entry = id && signedOff ? signedOff[id] : null;
+  return !!(entry && entry.status === "approved");
+}
+// Does this answer (kind "vaccines") or topic (kind "health") still carry the stamp "Awaiting specialist review"?
+function awaitingReview(kind, id) {
+  const part = kind === "health" ? "health" : "vaccines";
+  if (config.review && config.review[part] === "reviewed") return false;
+  return !isSignedOff(id);
 }
 
 /* ───────────── moving between screens ───────────── */
@@ -369,7 +409,7 @@ async function showRoute(opts) {
     try { mainEl.focus({ preventScroll: true }); } catch (e) { /* focus is a courtesy */ }
     const key = "nav." + (route.name === "topic" ? "learn" : route.name);
     announce(t(key));
-    countView(route.hash);
+    count("route", route.hash);
   }
 }
 
@@ -470,6 +510,7 @@ function confirmClear() {
         opened.close();
         quietly(() => { try { convo.clear(); } catch (e) { /* nothing was kept */ } });
         if (talk) talk.reset();
+        if (page.key) remountPage(); // the open screen forgets its notes, ticks and score too
         toast(t("talk.cleared"));
         announce(t("talk.cleared"));
       } }, t("talk.clearYes")),
@@ -555,8 +596,11 @@ const ctx = {
   ask: askSalma,
   explain,
   sourceChips,
+  sourceChipsFolded,
   openSources,
   findSource,
+  isSignedOff,
+  awaitingReview,
   avatarGesture: (name) => { if (talk) talk.gesture(name); },
   announce,
   toast,
@@ -579,11 +623,13 @@ async function start() {
   document.body.classList.toggle("is-framed", env.inFrame);
   paintFrame();
 
-  const [core, lib] = await Promise.all([
+  const [core, lib, safe] = await Promise.all([
     import("./core/conversation.js").catch(() => null),
-    import("../data/health.js").catch(() => null)
+    import("../data/health.js").catch(() => null),
+    import("./core/safety.js").catch(() => null)
   ]);
   if (lib && lib.health && Array.isArray(lib.health.topics)) health = lib.health;
+  if (safe && safe.SAFETY_SOURCES && typeof safe.SAFETY_SOURCES === "object") safetySources = safe.SAFETY_SOURCES;
   if (core && typeof core.createConversation === "function") {
     try {
       convo = core.createConversation({ kb, health, config, env: { inFrame: env.inFrame } }) || convo;
@@ -602,9 +648,33 @@ async function start() {
     });
   } catch (e) { /* no notices */ }
 
+  // The sign-off list arrives a moment after the start: the screen that is open is drawn again without its stamps.
+  try {
+    convo.on("review", (table) => {
+      signedOff = table && typeof table === "object" ? table : {};
+      if (!Object.keys(signedOff).length) return;
+      if (page.key) remountPage();
+      if (talk && typeof talk.refresh === "function") talk.refresh();
+    });
+  } catch (e) { /* the stamps simply follow config.js */ }
+
   if (convo.server && typeof convo.server.probe === "function") {
-    Promise.resolve().then(() => convo.server.probe()).then((found) => { serverOn = !!(found && found.ok); if (serverOn) countView(readRoute().hash); }).catch(() => {});
+    Promise.resolve().then(() => convo.server.probe()).then((found) => {
+      serverOn = !!(found && found.ok);
+      if (!serverOn) return;
+      count("open", readRoute().hash); // once for each start of the app
+      if (talk && typeof talk.refresh === "function") talk.refresh(); // the quiet "did this help?" control may now show
+    }).catch(() => {});
   }
+
+  // The first tap or key press lets sound play on phones that need it.
+  const firstTouch = () => {
+    window.removeEventListener("pointerdown", firstTouch, true);
+    window.removeEventListener("keydown", firstTouch, true);
+    try { if (typeof convo.unlock === "function") convo.unlock(); } catch (e) { /* sound stays as it is */ }
+  };
+  window.addEventListener("pointerdown", firstTouch, true);
+  window.addEventListener("keydown", firstTouch, true);
 
   talk = mountTalk(talkRoot, ctx);
   window.addEventListener("hashchange", () => showRoute());

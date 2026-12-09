@@ -3,6 +3,8 @@
 // finished answer its record card with the "Source" tab. It also holds the danger banner, the notice shown before a
 // live conversation, the question buttons, the text box and the microphone.
 // It never decides what she says: every word comes from the conversation part through its events.
+// Her drawn (2D) form is on screen at once and is her everyday form. The 3D form is fetched only for a moment that
+// earns it: her entrance on a first visit when the device can afford it, or when the person presses "3D".
 // What it costs: nothing by itself.
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -36,8 +38,9 @@ export function mount(root, ctx) {
   const { el, icon, t, L, config, store, env } = ctx;
   const convo = ctx.convo;
   const offs = [];
-  const avatarPlan = Object.assign({ first: "3d", then: "2d" }, (config.salma && config.salma.avatar) || {});
+  const avatarPlan = Object.assign({ first: "3d", then: "2d", backTo2dMs: 20000 }, (config.salma && config.salma.avatar) || {});
   const only2d = avatarPlan.first === "2d" && avatarPlan.then === "2d";
+  const stay3d = avatarPlan.first === "3d" && avatarPlan.then === "3d";
 
   // What this screen remembers between events
   let state = convo.state || {};
@@ -49,7 +52,13 @@ export function mount(root, ctx) {
   let clarify = null;       // the options she offered
   let suggested = null;     // question buttons from the conversation
   let asked = 0;            // questions in this visit
-  let settled = false;      // her greeting is over
+  let can3d = false;        // this device can draw her 3D form
+  let entering = false;     // her 3D entrance is still to come, or is playing
+  let rested = false;       // she went back to the drawn form to rest, although the person chose 3D
+  let presenceDue = false;  // she has loaded while this screen was hidden: her first appearance waits for it
+  let gone = false;         // this screen was closed
+  let restTimer = 0;
+  let reactions = 0;
   let closing = false;      // the closing summary card is showing
   let wasInCall = false;
   let avatar = null;
@@ -92,9 +101,10 @@ export function mount(root, ctx) {
   const tabLabel = el("span");
   const tabBtn = el("button", { class: "answer__tab", type: "button", hidden: true, dataset: { act: "sources" }, onClick: () => { if (latest) ctx.openSources(latest.sources || []); } }, icon("source"), tabLabel, tabCount);
   const lead = el("p", { class: "answer__lead", dir: "auto", hidden: true });
+  const heading = el("h2", { class: "answer__title", dir: "auto", hidden: true });
   const words = el("p", { class: "answer__text", dir: "auto" });
   const foot = el("div", { class: "answer__foot" });
-  const answer = el("article", { class: "answer tabcard no-tab", hidden: true }, tabBtn, el("div", { class: "answer__words" }, lead, words), foot);
+  const answer = el("article", { class: "answer tabcard no-tab", hidden: true }, tabBtn, el("div", { class: "answer__words" }, heading, lead, words), foot);
 
   const clarifyBox = el("div", { class: "clarify", hidden: true });
   const followBox = el("div", { class: "chips chips--follow", hidden: true });
@@ -153,73 +163,165 @@ export function mount(root, ctx) {
   function currentMode() {
     return avatar && avatar.mode === "3d" ? "3d" : "2d";
   }
+  const keptMode = () => { const kept = store.get("avatarMode", null); return kept === "3d" || kept === "2d" ? kept : ""; };
+
+  // Her 3D entrance is for a first visit on a device that can afford it: no "reduce motion" setting, no data saver,
+  // no form already chosen by the person, and not a device that was found too slow for 3D before.
+  function entrancePlanned() {
+    if (only2d || avatarPlan.first !== "3d" || env.reducedMotion) return false;
+    if (keptMode() || store.get("avatarSlow", false) || store.get("met", false)) return false;
+    const link = navigator.connection;
+    if (link && link.saveData) return false;
+    return (state.turns || []).every((turn) => turn.role !== "user");
+  }
+
   function paintDock() {
-    const started = asked > 0 || settled;
-    const flat = avatar ? currentMode() === "2d" : false;
-    const dock = !started ? (flat ? "mid" : "full") : (flat || !avatar ? "docked" : "mid");
+    const flat = currentMode() === "2d";
+    // Large for her entrance, smaller once a question was asked so that the answer has room.
+    const dock = entering ? "full" : (asked > 0 && flat ? "docked" : "mid");
     if (screen.dataset.dock !== dock) {
       screen.dataset.dock = dock;
       window.setTimeout(resizeAvatar, 620);
     }
+    screen.dataset.form = flat ? "2d" : "3d";
     mode3d.setAttribute("aria-pressed", String(!flat));
     mode2d.setAttribute("aria-pressed", String(flat));
   }
   function resizeAvatar() {
     if (avatar && typeof avatar.resize === "function") { try { avatar.resize(); } catch (e) { /* she keeps her size */ } }
   }
+
+  // Changes her form. When 3D cannot be drawn after all she stays drawn and the switch is taken away.
+  function switchForm(mode, how) {
+    if (!avatar || typeof avatar.setMode !== "function") return Promise.resolve();
+    let asked3d = null;
+    try { asked3d = avatar.setMode(mode, how || {}); } catch (e) { asked3d = null; }
+    return Promise.resolve(asked3d).catch(() => {}).then(() => {
+      if (gone || !avatar) return;
+      if (mode === "3d" && avatar.mode !== "3d") { can3d = false; modeSeg.hidden = true; }
+      paintDock();
+      armRest();
+    });
+  }
+
+  // The end of her entrance: she goes back to her everyday drawn form, and the 3D drawing is released.
+  // This is not stored as the person's choice.
   function settle() {
     window.clearTimeout(settleTimer);
-    if (settled) return;
-    settled = true;
-    const kept = store.get("avatarMode", null);
-    if (avatar && typeof avatar.setMode === "function" && !kept && avatarPlan.then === "2d" && avatar.mode === "3d") {
-      Promise.resolve(avatar.setMode("2d")).catch(() => {}).then(paintDock);
-    }
+    if (!entering) return;
+    entering = false;
+    if (avatar && !stay3d && !keptMode()) switchForm("2d");
     paintDock();
   }
   function chooseMode(mode) {
     if (!avatar || typeof avatar.setMode !== "function") return;
+    window.clearTimeout(settleTimer);
+    entering = false;
+    rested = false;
     store.set("avatarMode", mode);
-    Promise.resolve(avatar.setMode(mode)).catch(() => {}).then(paintDock);
+    switchForm(mode);
+  }
+
+  // 3D costs battery and heat. After a while with nobody touching the page she rests in the drawn form;
+  // the same happens when the page or this screen is hidden.
+  function armRest() {
+    window.clearTimeout(restTimer);
+    const wait = Number(avatarPlan.backTo2dMs) || 0;
+    if (!avatar || stay3d || entering || wait <= 0 || currentMode() !== "3d") return;
+    restTimer = window.setTimeout(() => {
+      if ((state.voice || "off") !== "off" || state.busy) { armRest(); return; }
+      rest(true);
+    }, wait);
+  }
+  function rest(animate) {
+    window.clearTimeout(restTimer);
+    if (!avatar || stay3d || currentMode() !== "3d") return;
+    window.clearTimeout(settleTimer);
+    entering = false;
+    rested = keptMode() === "3d";
+    switchForm("2d", { animate: !!animate });
+  }
+  function wake() {
+    if (!rested || !can3d || !visible || document.hidden) return;
+    rested = false;
+    switchForm("3d");
+  }
+
+  // The first second of her 3D form is timed. A device that draws it too slowly keeps the drawn form from then on
+  // (the person can still press "3D").
+  function timeFrames() {
+    if (typeof window.requestAnimationFrame !== "function" || typeof performance === "undefined") return;
+    let from = 0, frames = 0;
+    const step = (now) => {
+      if (gone || !avatar || !visible || document.hidden || currentMode() !== "3d") return;
+      if (!from) from = now + 400;            // the first moments are spent preparing the drawing
+      else if (now >= from) frames++;
+      if (now - from < 1200) { window.requestAnimationFrame(step); return; }
+      if (frames < 20) { store.set("avatarSlow", true); if (entering) settle(); else if (!keptMode()) rest(true); }
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  function greetWave() {
+    if (asked === 0 && avatar && typeof avatar.gesture === "function") { try { avatar.gesture("wave"); } catch (e) { /* no wave */ } }
+  }
+
+  async function playEntrance() {
+    await switchForm("3d");
+    if (gone || !avatar) return;
+    if (avatar.mode !== "3d") { entering = false; paintDock(); greetWave(); return; }
+    store.set("met", true);
+    if (!entering) { if (!stay3d && !keptMode()) switchForm("2d"); return; } // a question came while she was loading
+    timeFrames();
+    if (typeof avatar.entrance === "function") { try { await avatar.entrance(); } catch (e) { /* she is simply there */ } }
+    // Her greeting takes a few seconds to read; then she settles so that the conversation has room.
+    if (entering) settleTimer = window.setTimeout(settle, 6000);
+  }
+
+  // Her first appearance on this screen.
+  function appear() {
+    presenceDue = false;
+    if (!avatar) return;
+    if (entering && can3d) { playEntrance(); return; }
+    entering = false;
+    paintDock();
+    if (can3d && (keptMode() === "3d" || (stay3d && !keptMode() && !store.get("avatarSlow", false)))) switchForm("3d").then(greetWave);
+    else greetWave();
   }
 
   async function loadAvatar() {
-    let mod = null;
-    try { mod = await import("../avatar/index.js"); } catch (e) { mod = null; }
-    if (!mod || typeof mod.createAvatar !== "function") { settleTimer = window.setTimeout(settle, 7000); return; }
-    const kept = store.get("avatarMode", null);
-    const mode = only2d || kept === "2d" || (!kept && avatarPlan.first === "2d") ? "2d" : "auto";
     let made = null;
     try {
+      const mod = await import("../avatar/index.js");
+      // Always the drawn form first: it is on screen at once, and the 3D library is not fetched for it.
       made = await mod.createAvatar(avatarHost, {
-        lang: ctx.lang(), reducedMotion: !!env.reducedMotion, quality: "auto", mode,
+        lang: ctx.lang(), reducedMotion: !!env.reducedMotion, quality: "auto", mode: "2d",
         look: (config.salma && config.salma.look) || {}, modelUrl: (config.salma && config.salma.modelUrl) || ""
       });
     } catch (e) { made = null; }
-    if (!made) { settleTimer = window.setTimeout(settle, 7000); return; }
+    if (gone) { if (made && typeof made.destroy === "function") { try { made.destroy(); } catch (e) { /* already gone */ } } return; }
+    if (!made) { entering = false; paintDock(); return; }
     avatar = made;
     stage.classList.add("has-avatar");
     try { convo.setAvatar(avatar); } catch (e) { /* she still shows */ }
     if (typeof avatar.onMode === "function") { try { avatar.onMode(() => paintDock()); } catch (e) { /* the switch still works */ } }
-    modeSeg.hidden = !(typeof avatar.setMode === "function" && !only2d && avatar.isWebGL !== false);
+    can3d = !only2d && typeof avatar.setMode === "function" && avatar.isWebGL !== false;
+    modeSeg.hidden = !can3d;
+    if (!can3d) entering = false;
     paintDock();
-    if (!visible && typeof avatar.pause === "function") avatar.pause();
     if ("ResizeObserver" in window) {
       const watch = new ResizeObserver(() => resizeAvatar());
       watch.observe(avatarHost);
       offs.push(() => watch.disconnect());
     }
-    const firstVisit = !kept && asked === 0;
-    if (avatar.mode === "3d" && firstVisit && typeof avatar.entrance === "function") {
-      try { await avatar.entrance(); } catch (e) { /* she is simply there */ }
-    } else if (asked === 0 && typeof avatar.gesture === "function") {
-      try { avatar.gesture("wave"); } catch (e) { /* no wave */ }
-    }
+    if (!visible || document.hidden) {
+      presenceDue = true;
+      if (!visible && typeof avatar.pause === "function") avatar.pause();
+    } else appear();
     if (pendingGesture && visible) { const name = pendingGesture; pendingGesture = ""; gesture(name); }
-    // Her greeting takes a few seconds to read; then she settles so that the conversation has room.
-    if (!settled) settleTimer = window.setTimeout(settle, asked > 0 ? 0 : 9000);
   }
 
+  // Her eyes and head follow the finger or the pointer.
   let lookFrame = 0;
   function onPointer(event) {
     if (!avatar || !visible || lookFrame || typeof avatar.lookAt !== "function") return;
@@ -232,8 +334,27 @@ export function mount(root, ctx) {
       try { avatar.lookAt(x, y); } catch (e) { /* she looks ahead */ }
     });
   }
+  function onTouch(event) { onPointer(event); armRest(); }
   window.addEventListener("pointermove", onPointer, { passive: true });
-  offs.push(() => window.removeEventListener("pointermove", onPointer));
+  window.addEventListener("pointerdown", onTouch, { passive: true });
+  window.addEventListener("keydown", armRest);
+  offs.push(() => { window.removeEventListener("pointermove", onPointer); window.removeEventListener("pointerdown", onTouch); window.removeEventListener("keydown", armRest); });
+
+  // A tap on her: she reacts, and never the same way twice in a row. Not during a danger notice.
+  const REACTIONS = [["wave", "smile"], ["nod", "warm"], ["heart", "smile"], ["tilt", "warm"]];
+  function react() {
+    if (!avatar || emergency) return;
+    if (rested) { wake(); return; }
+    const pair = REACTIONS[reactions % REACTIONS.length];
+    reactions++;
+    stage.dataset.reaction = pair[0];
+    try { avatar.setExpression(pair[1]); avatar.gesture(pair[0]); } catch (e) { /* she stays as she is */ }
+  }
+  avatarHost.addEventListener("click", react);
+
+  const onHidden = () => { if (document.hidden) rest(false); else if (visible) { if (presenceDue) appear(); else wake(); } };
+  document.addEventListener("visibilitychange", onHidden);
+  offs.push(() => document.removeEventListener("visibilitychange", onHidden));
 
   function gesture(name) {
     if (!name) return;
@@ -314,6 +435,7 @@ export function mount(root, ctx) {
   }
 
   function showClosing() {
+    if (!closing) gesture("wave"); // her closing wave
     closing = true;
     closingBox.hidden = false;
     closingBox.dataset.tab = t("nav.visit");
@@ -355,11 +477,32 @@ export function mount(root, ctx) {
             el("a", { href: "tel:" + safeNumber }, icon("phone"), t("emergency.call", { n: safeNumber })),
             el("span", { class: "emergency__num" }, t("emergency.number", { n: "" }), el("b", { text: safeNumber, dir: "ltr" })))
         : (level === "emergency" && !String(reply.text || "").trim() ? el("p", { class: "emergency__num", text: t("emergency.local") }) : null),
-      ctx.sourceChips(reply.sources || [])
+      reply.pending && reviewPending("health") ? el("span", { class: "pill pill--pending", text: t("talk.pending") }) : null,
+      chipsOf(reply.sources || [])
     );
   }
 
   /* ───────────── her words and the record card ───────────── */
+
+  // One chip for each authority; the full list opens from any of them.
+  function chipsOf(ids) {
+    return typeof ctx.sourceChipsFolded === "function" ? ctx.sourceChipsFolded(ids) : ctx.sourceChips(ids);
+  }
+  const reviewPending = (part) => !(config.review && config.review[part] === "reviewed");
+  // Is this answer still waiting for the specialists? A health-library answer while that library is under review, or
+  // a vaccine answer until the specialists sign it (in config.js, or for this one answer on the campaign server).
+  function awaiting(turn) {
+    if (!turn || turn.role === "user") return false;
+    return !!((turn.pending && reviewPending("health")) || turn.awaiting);
+  }
+  // Small honest labels under an answer.
+  function notesFor(turn) {
+    const notes = [];
+    if (awaiting(turn)) notes.push(el("span", { class: "pill pill--pending", text: t("talk.pending") }));
+    if (turn.arDraft) notes.push(el("span", { class: "pill pill--pending", dataset: { note: "draft" }, text: t("talk.arDraft") }));
+    if (["server", "artifact", "live"].includes(turn.engine) && ["answer", "bridge"].includes(turn.kind)) notes.push(el("span", { class: "pill", dataset: { note: "ai" }, text: t("talk.byAI") }));
+    return notes.length ? el("div", { class: "answer__notes" }, notes) : null;
+  }
 
   function paintAsked() {
     if (heard && heard.text && !(lastUser && heard.final && lastUser.text === heard.text)) {
@@ -406,17 +549,23 @@ export function mount(root, ctx) {
     const leadText = turn && turn.lead ? String(turn.lead) : "";
     lead.hidden = !leadText;
     if (lead.textContent !== leadText) lead.textContent = leadText;
+    const titleText = turn && turn.title ? String(turn.title) : "";
+    heading.hidden = !titleText;
+    heading.lang = turnLang;
+    if (heading.textContent !== titleText) heading.textContent = titleText;
     if (words.textContent !== text) words.textContent = text || "";
 
     const sources = done && turn ? (turn.sources || []) : [];
-    const chips = ctx.sourceChips(sources);
-    const count = chips.children.length;
+    const chips = chipsOf(sources);
+    const count = (chips.dataset.all ? chips.dataset.all.split(" ").filter(Boolean).length : 0) || chips.querySelectorAll(".src").length;
     tabBtn.hidden = !count;
     tabCount.textContent = String(count);
     answer.classList.toggle("no-tab", !count);
 
     const parts = [];
-    if (done && turn.pending && (!config.review || config.review.health !== "reviewed")) parts.push(el("span", { class: "pill pill--pending", text: t("talk.pending") }));
+    const notes = done ? notesFor(turn) : null;
+    if (notes) parts.push(notes);
+    if (count && turn.inferred) parts.push(el("p", { class: "answer__hint", text: t("talk.inferred") }));
     if (count) parts.push(chips);
     if (done && turn.nextStep) parts.push(el("p", { class: "answer__step", dir: "auto" }, el("b", { text: t("talk.nextStep") }), stepParts(turn.nextStep)));
     const helped = done ? helpfulRow(turn) : null;
@@ -567,11 +716,13 @@ export function mount(root, ctx) {
         continue;
       }
       const box = el("div", { class: "log__turn log__turn--salma", dataset: { kind: turn.kind || "answer" } }, el("span", { class: "log__who", text: L(config.salma.name) }));
+      if (turn.title) box.appendChild(el("p", { class: "log__lead", text: turn.title, dir: "auto" }));
       if (turn.lead) box.appendChild(el("p", { class: "log__lead", text: turn.lead, dir: "auto" }));
       box.appendChild(el("p", { class: "log__text", text: turn.text || "", dir: "auto", lang: turn.lang || ctx.lang() }));
-      if (turn.pending && (!config.review || config.review.health !== "reviewed")) box.appendChild(el("span", { class: "pill pill--pending", text: t("talk.pending") }));
+      const notes = notesFor(turn);
+      if (notes) box.appendChild(notes);
       if (turn.nextStep) box.appendChild(el("p", { class: "answer__step", dir: "auto" }, el("b", { text: t("talk.nextStep") }), stepParts(turn.nextStep)));
-      box.appendChild(ctx.sourceChips(turn.sources || []));
+      box.appendChild(chipsOf(turn.sources || []));
       list.appendChild(box);
     }
     ctx.sheet({ title: t("talk.transcript"), body: list, name: "transcript" });
@@ -587,14 +738,17 @@ export function mount(root, ctx) {
       if (opened) opened.close("answered");
     };
     const inJordan = state.country === "JO";
+    // The conversation part words the notice itself when it can (it knows what is really sent, and where).
+    const lines = request.lines && typeof request.lines === "object" ? request.lines : {};
+    const own = Array.isArray(lines.points) ? lines.points.map((line) => String(line || "").trim()).filter(Boolean) : [];
+    const points = own.length ? own : [t("consent.1"), t("consent.2"), t("consent.3"), t((inJordan ? "consent.4JO" : "consent.4") + (reviewPending("vaccines") ? ".pending" : ""))];
     opened = ctx.sheet({
-      title: t("consent.title"),
+      title: String(lines.title || "").trim() || t("consent.title"),
       name: "consent",
-      body: el("ul", { class: "stack" },
-        el("li", { text: t("consent.1") }), el("li", { text: t("consent.2") }), el("li", { text: t("consent.3") }), el("li", { text: t(inJordan ? "consent.4JO" : "consent.4") })),
+      body: el("ul", { class: "stack" }, points.map((line) => el("li", { text: line }))),
       actions: [
-        el("button", { class: "btn btn--primary", type: "button", dataset: { act: "consent-yes" }, onClick: () => reply(true) }, t("consent.yes")),
-        el("button", { class: "btn btn--ghost", type: "button", dataset: { act: "consent-no" }, onClick: () => reply(false) }, t("consent.no"))
+        el("button", { class: "btn btn--primary", type: "button", dataset: { act: "consent-yes" }, onClick: () => reply(true) }, String(lines.accept || "").trim() || t("consent.yes")),
+        el("button", { class: "btn btn--ghost", type: "button", dataset: { act: "consent-no" }, onClick: () => reply(false) }, String(lines.decline || "").trim() || t("consent.no"))
       ],
       onClose: () => reply(false)
     });
@@ -604,7 +758,7 @@ export function mount(root, ctx) {
 
   function beforeAsk() {
     hideClosing();
-    if (!settled) settle();
+    settle();
     try { window.scrollTo({ top: 0, behavior: env.reducedMotion ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, 0); }
   }
   form.addEventListener("submit", (event) => {
@@ -619,7 +773,7 @@ export function mount(root, ctx) {
   input.addEventListener("input", () => { sendBtn.disabled = !input.value.trim(); });
   micBtn.addEventListener("click", () => {
     // Called straight from the tap, with nothing awaited first: browsers allow the microphone only that way.
-    if ((state.voice || "off") === "off") { hideClosing(); convo.startListening(); if (!settled) settle(); }
+    if ((state.voice || "off") === "off") { hideClosing(); convo.startListening(); settle(); }
     else convo.stopListening();
   });
 
@@ -649,7 +803,7 @@ export function mount(root, ctx) {
     if (turn.role === "user") {
       lastUser = turn; asked++; partial = null; heard = null; emergency = null; clarify = null;
       hideClosing();
-      if (!settled) settle();
+      settle();
       paintEmergency(); paintAsked(); paintDock();
       return;
     }
@@ -666,6 +820,7 @@ export function mount(root, ctx) {
   offs.push(convo.on("heard", (said) => { heard = said && said.text ? { text: said.text, final: !!said.final } : null; paintAsked(); }));
   offs.push(convo.on("emergency", (alarm) => {
     emergency = alarm || null;
+    if (emergency) settle();
     paintEmergency();
     paintAnswer();
     if (emergency) window.scrollTo(0, 0);
@@ -697,6 +852,7 @@ export function mount(root, ctx) {
   /* ───────────── start ───────────── */
 
   syncTurns();
+  entering = entrancePlanned();
   paintAll();
   greetIfEmpty();
   loadAvatar();
@@ -706,44 +862,50 @@ export function mount(root, ctx) {
       visible = true;
       if (avatar && typeof avatar.resume === "function") { try { avatar.resume(); } catch (e) { /* she stays still */ } }
       resizeAvatar();
+      if (presenceDue && !document.hidden) appear(); else wake();
       if (pendingGesture && avatar) { const name = pendingGesture; pendingGesture = ""; window.setTimeout(() => gesture(name), 300); }
     },
     hide() {
       visible = false;
+      rest(false);
       if (avatar && typeof avatar.pause === "function") { try { avatar.pause(); } catch (e) { /* nothing to pause */ } }
     },
+    // The conversation part says her greeting again in the new language by itself; this screen only redraws.
     onLang(lang) {
       aboutShown = null;
       suggested = null;
-      // Only her greeting so far: it is said again in the new language, and what the person chose stays.
-      const onlyGreeting = (state.turns || []).every((turn) => turn.role !== "user");
-      if (onlyGreeting && (state.turns || []).length) {
-        const keep = { country: state.country || "", about: state.about || "" };
-        ctx.quietly(() => {
-          try { convo.clear(); } catch (e) { /* the old greeting stays */ }
-          try { convo.setCountry(keep.country); if (typeof convo.setAbout === "function") convo.setAbout(keep.about); } catch (e) { /* asked again later */ }
-        });
-        latest = null; partial = null; emergency = null; clarify = null;
-      }
       state = convo.state || state;
+      syncTurns();
+      partial = null;
+      clarify = null;
       paintAll();
-      if (onlyGreeting) greetIfEmpty();
+      greetIfEmpty();
       return lang;
+    },
+    // Something outside changed what an answer may show (the campaign server answered, a sign-off arrived).
+    refresh() {
+      state = convo.state || state;
+      paintAnswer();
     },
     reset() {
       latest = null; lastUser = null; partial = null; heard = null; emergency = null; clarify = null; suggested = null; asked = 0; announced = "";
+      rated.clear();
       hideClosing();
       state = convo.state || state;
+      aboutShown = null;
       paintAll();
       greetIfEmpty();
     },
     beforeAsk,
     gesture,
     unmount() {
+      gone = true;
       window.clearTimeout(settleTimer);
+      window.clearTimeout(restTimer);
       for (const off of offs) { try { if (typeof off === "function") off(); } catch (e) { /* already gone */ } }
       try { convo.setAvatar(null); } catch (e) { /* nothing attached */ }
       if (avatar && typeof avatar.destroy === "function") { try { avatar.destroy(); } catch (e) { /* already gone */ } }
+      avatar = null;
       root.replaceChildren();
     }
   };

@@ -509,6 +509,13 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
     express.static(adminDir, { index: "index.html", redirect: true })
   );
 
+  // The app asks this small file whether a server is beside its pages. The copy on disk says "false" (a plain file
+  // host); this server answers the same address itself and says "true", so only pages served from here call the API.
+  app.get("/assets/js/server-flag.js", (req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.type("text/javascript; charset=utf-8").send("// Answered by the campaign server: it is here.\nexport const serverHere = true;\n");
+  });
+
   const FRESH = /\.(html|js|mjs|css|json|webmanifest)$/i;
   app.use(
     express.static(publicDir, {

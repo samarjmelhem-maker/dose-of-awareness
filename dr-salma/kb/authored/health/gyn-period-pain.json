@@ -1,0 +1,616 @@
+{
+  "id": "gyn-period-pain",
+  "group": "gyn",
+  "title": {
+    "en": "Period pain: what is usual and when to get checked",
+    "ar": "ألم الدورة الشهرية: ما المعتاد، ومتى يلزم الفحص؟"
+  },
+  "summary": {
+    "en": "Period pain is common and usually comes from the womb tightening during the monthly bleeding. Warmth, gentle movement and common pain relief medicines help many women. Pain that stops daily life, gets worse, or comes with heavier bleeding, or with bleeding or pain between periods, is a reason to see a doctor, because a condition such as endometriosis or fibroids is sometimes behind it.",
+    "ar": "ألم الدورة الشهرية شائع، وسببه في الغالب انقباض الرحم في أيام الدورة. الدفء والحركة الخفيفة ومسكّنات الألم المعروفة تريح كثيرًا من النساء. أما الألم الذي يعطّل الحياة اليومية، أو يشتدّ، أو يرافقه نزف أغزر، أو نزف أو ألم بين دورة وأخرى، فيستحق مراجعة الطبيب، لأن وراءه أحيانًا حالة مثل بطانة الرحم المهاجرة أو ألياف الرحم."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "What is period pain and why does it happen?",
+        "ar": "ما هو ألم الدورة، ولماذا يحدث؟"
+      },
+      "points": [
+        {
+          "en": "Period pain is pain or cramps low in the tummy around the days of the monthly bleeding. Doctors call it dysmenorrhoea. It is common, and it is often a normal part of the monthly cycle.",
+          "ar": "ألم الدورة الشهرية ألم أو تقلّصات أسفل البطن في أيام الدورة. يسمّيه الأطباء عسر الطمث (Dysmenorrhoea). وهو شائع، وكثيرًا ما يكون جزءًا طبيعيًا من الدورة الشهرية.",
+          "src": [
+            "H-NHS-PERIOD-PAIN",
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "The wall of the womb is muscle. During a period this muscle tightens, and the tightening is what is usually felt as cramps.",
+          "ar": "جدار الرحم عضلة. في أيام الدورة تنقبض هذه العضلة، وهذا الانقباض هو ما تشعر به المرأة غالبًا على شكل تقلّصات.",
+          "src": [
+            "H-NHS-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "The lining of the womb makes natural substances called prostaglandins, which cause the cramps. The American College of Obstetricians and Gynecologists (ACOG) says their level is high on the first day and falls as the bleeding continues.",
+          "ar": "تصنع بطانة الرحم مواد طبيعية اسمها البروستاغلاندينات (Prostaglandins)، وهي التي تسبّب التقلّصات. تقول الكلية الأمريكية لأطباء النساء والتوليد (ACOG) إن مستواها يكون مرتفعًا في اليوم الأول، ثم ينخفض مع استمرار نزول الدم.",
+          "src": [
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "Doctors describe two kinds. Primary period pain has no other condition behind it and is the most common kind. Secondary period pain is caused by a condition in the womb or the organs near it.",
+          "ar": "يصف الأطباء نوعين. الألم الأوّلي لا تقف وراءه حالة مرضية، وهو الأكثر شيوعًا. والألم الثانوي سببه حالة في الرحم أو في الأعضاء القريبة منه.",
+          "src": [
+            "H-ACOG-DYSMENORRHEA",
+            "H-ACOG-CO760-ADOLESCENT-DYSMENORRHEA",
+            "H-MEDLINEPLUS-PERIOD-PAIN",
+            "H-NHSINFORM-PERIOD-PAIN"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "What is usual with period pain?",
+        "ar": "ما المعتاد في ألم الدورة؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the National Health Service (NHS) describes painful cramps in the tummy that can spread to the back and thighs. The pain can be sharp or a dull ache.",
+          "ar": "في المملكة المتحدة، تصفه هيئة الخدمات الصحية البريطانية (NHS) بأنه تقلّصات مؤلمة في البطن قد تمتدّ إلى الظهر والفخذين. وقد يكون الألم حادًّا، وقد يكون وجعًا مكتومًا.",
+          "src": [
+            "H-NHS-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "The NHS says period pain usually starts when the period begins and can last up to 3 days.",
+          "ar": "وتقول الهيئة إن الألم يبدأ عادةً مع بداية الدورة، وقد يستمرّ حتى 3 أيام.",
+          "src": [
+            "H-NHS-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "NHS inform, the health information service of Scotland, notes that some women also feel tired or bloated, or have loose stools, headaches or changes in mood in the same days.",
+          "ar": "ويذكر موقع NHS inform، وهو خدمة المعلومات الصحية في اسكتلندا، أن بعض النساء يشعرن في هذه الأيام أيضًا بتعب أو انتفاخ، أو يُصبن بإسهال أو صداع أو تقلّب في المزاج.",
+          "src": [
+            "H-NHSINFORM-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "In the United States, ACOG says primary period pain often begins soon after a girl's first periods. For many women it becomes less painful with age, and it may improve after giving birth.",
+          "ar": "في الولايات المتحدة، تقول كلية ACOG إن الألم الأوّلي يبدأ غالبًا بعد وقت قصير من أول دورة عند الفتاة. وعند كثير من النساء يخفّ مع التقدّم في العمر، وقد يتحسّن بعد الولادة.",
+          "src": [
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "What can help at home?",
+        "ar": "ما الذي يخفّف الألم في البيت؟"
+      },
+      "points": [
+        {
+          "en": "Warmth helps many women. Both the NHS and ACOG suggest a warm bath, or a heat pad or hot water bottle on the tummy.",
+          "ar": "الدفء يريح كثيرًا من النساء. تقترح هيئة NHS وكلية ACOG حمّامًا دافئًا، أو وضع كمّادة دافئة أو قربة ماء ساخن على البطن.",
+          "src": [
+            "H-NHS-PERIOD-PAIN",
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "Gentle movement can ease the pain. The NHS suggests gentle exercise such as walking or yoga, and ACOG advises regular exercise.",
+          "ar": "الحركة الخفيفة قد تخفّف الألم. تقترح هيئة NHS رياضة خفيفة مثل المشي أو اليوغا، وتنصح كلية ACOG بممارسة الرياضة بانتظام.",
+          "src": [
+            "H-NHS-PERIOD-PAIN",
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "ACOG also suggests getting enough sleep, and relaxing practices such as meditation or yoga.",
+          "ar": "وتذكر كلية ACOG أيضًا النوم الكافي، وتمارين الاسترخاء مثل التأمّل أو اليوغا.",
+          "src": [
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "The World Health Organization (WHO) says period pain is often manageable with pain medicines and simple measures such as a hot water bottle or heat pads.",
+          "ar": "تقول منظمة الصحة العالمية إن ألم الدورة يمكن التعامل معه في كثير من الأحيان بمسكّنات الألم وبوسائل بسيطة، مثل قربة الماء الساخن أو الكمّادات الدافئة.",
+          "src": [
+            "H-WHO-MENSTRUAL-HEALTH"
+          ]
+        },
+        {
+          "en": "Keeping a note of period dates and symptoms, on a calendar or a phone, helps a doctor understand the pattern later.",
+          "ar": "تدوين مواعيد الدورة وأعراضها، على تقويم أو على الهاتف، يساعد الطبيب لاحقًا على فهم ما يتكرّر كل شهر.",
+          "src": [
+            "H-NHSINFORM-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "ACOG says vitamin B1 or magnesium supplements may help, but there is not enough research to recommend them as treatments for period pain. A pharmacist can advise before any supplement is used.",
+          "ar": "تقول كلية ACOG إن مكمّلات فيتامين ب1 أو المغنيسيوم قد تفيد، لكنّ الأبحاث لا تكفي للتوصية بها علاجًا لألم الدورة. والصيدلاني يعطي المشورة قبل استعمال أي مكمّل غذائي.",
+          "src": [
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "What do authorities say about pain relief medicines?",
+        "ar": "ماذا تقول الجهات الصحية عن مسكّنات الألم؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS says common pain relief medicines such as paracetamol or ibuprofen can help. A pharmacist can advise which one is suitable and the amount to take.",
+          "ar": "في المملكة المتحدة، تقول هيئة NHS إن مسكّنات الألم المعروفة، مثل الباراسيتامول أو الإيبوبروفين، قد تساعد. والصيدلاني يوضّح أيّها يناسب، والكمية التي تؤخذ.",
+          "src": [
+            "H-NHS-PERIOD-PAIN",
+            "H-NHSINFORM-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "In the United States, ACOG explains that anti-inflammatory pain medicines, the group that includes ibuprofen, work on prostaglandins. They lower the amount the body makes and lessen its effect.",
+          "ar": "في الولايات المتحدة، توضّح كلية ACOG أن مسكّنات الألم المضادة للالتهاب، وهي المجموعة التي منها الإيبوبروفين، تعمل على البروستاغلاندينات. فهي تقلّل ما يصنعه الجسم منها وتخفّف أثرها.",
+          "src": [
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "These medicines do not suit everyone. The NHS says ibuprofen and aspirin are not for people with asthma or with stomach, kidney or liver problems, and that aspirin is not for anyone under 16.",
+          "ar": "هذه الأدوية لا تناسب الجميع. تقول هيئة NHS إن الإيبوبروفين والأسبرين لا يؤخذان عند وجود ربو أو مشكلات في المعدة أو الكلى أو الكبد، وإن الأسبرين لا يؤخذ قبل سنّ 16.",
+          "src": [
+            "H-NHS-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "ACOG says women with bleeding disorders, asthma, aspirin allergy, liver damage, stomach disorders or ulcers should not take anti-inflammatory pain medicines.",
+          "ar": "وتقول كلية ACOG إن المسكّنات المضادة للالتهاب لا تؤخذ عند وجود اضطرابات في النزف، أو ربو، أو حساسية من الأسبرين، أو تلف في الكبد، أو اضطرابات في المعدة، أو قرحة.",
+          "src": [
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "If the pain stays strong, a doctor may prescribe a different anti-inflammatory medicine or a hormone medicine, the kind also used for contraception. The doctor chooses what fits each woman.",
+          "ar": "إذا بقي الألم شديدًا، قد يصف الطبيب مسكّنًا آخر مضادًّا للالتهاب، أو دواءً هرمونيًا من النوع الذي يُستعمل أيضًا لمنع الحمل. والطبيب هو من يختار ما يناسب كل امرأة.",
+          "src": [
+            "H-NHS-PERIOD-PAIN",
+            "H-ACOG-DYSMENORRHEA",
+            "H-ACOG-CO760-ADOLESCENT-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "Tell every doctor and pharmacist about pregnancy or planned pregnancy, and never start or stop a medicine on your own. America's medicines regulator (FDA) warns against anti-inflammatory pain medicines from 20 weeks of pregnancy unless a health professional advises them.",
+          "ar": "أخبري كل طبيب وصيدلاني إذا كنتِ حاملًا أو تخططين للحمل، ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك. وتحذّر إدارة الغذاء والدواء الأمريكية (FDA) من المسكّنات المضادة للالتهاب ابتداءً من الأسبوع 20 من الحمل، إلا إذا نصح بها مختص صحي.",
+          "src": [
+            "H-FDA-NSAIDS-PREGNANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "Can another condition be behind the pain?",
+        "ar": "هل يمكن أن تكون وراء الألم حالة أخرى؟"
+      },
+      "points": [
+        {
+          "en": "Sometimes, yes. The WHO says very painful, heavy or unpredictable periods can suggest a condition such as endometriosis, adenomyosis or fibroids. Only an examination or tests can tell the cause.",
+          "ar": "أحيانًا، نعم. تقول منظمة الصحة العالمية إن الدورة الشديدة الألم، أو الغزيرة، أو التي لا يُعرف موعدها، قد تشير إلى حالة مثل بطانة الرحم المهاجرة أو العضال الغدّي أو ألياف الرحم. والفحص أو التحاليل وحدها تحدّد السبب.",
+          "src": [
+            "H-WHO-MENSTRUAL-HEALTH"
+          ]
+        },
+        {
+          "en": "Endometriosis means tissue like the womb lining grows outside the womb. The WHO says it can cause severe pain during periods, heavy bleeding, long-lasting pain low in the tummy, and difficulty getting pregnant.",
+          "ar": "بطانة الرحم المهاجرة (Endometriosis) تعني أن نسيجًا يشبه بطانة الرحم ينمو خارج الرحم. تقول منظمة الصحة العالمية إنها قد تسبّب ألمًا شديدًا في أيام الدورة، ونزفًا غزيرًا، وألمًا مزمنًا أسفل البطن، وصعوبة في حدوث الحمل.",
+          "src": [
+            "H-WHO-ENDOMETRIOSIS",
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "The NHS lists severe period pain that stops normal activities, and heavy periods, among the symptoms of endometriosis. It advises seeing a doctor when endometriosis is suspected.",
+          "ar": "وتذكر هيئة NHS من أعراضها ألم الدورة الشديد الذي يمنع من الأنشطة المعتادة، والدورة الغزيرة. وتنصح بمراجعة الطبيب عند الشكّ في وجودها.",
+          "src": [
+            "H-NHS-ENDOMETRIOSIS"
+          ]
+        },
+        {
+          "en": "Other causes the NHS lists are adenomyosis, where womb lining tissue grows into the muscle wall of the womb, and an infection of the womb, tubes and ovaries.",
+          "ar": "ومن الأسباب الأخرى التي تذكرها هيئة NHS العضال الغدّي (Adenomyosis)، وفيه ينمو نسيج بطانة الرحم داخل جداره العضلي، والتهاب يصيب الرحم وقناتي فالوب والمبيضين.",
+          "src": [
+            "H-NHS-PERIOD-PAIN",
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "Fibroids are growths in or around the womb. The NHS says they can cause heavy or painful periods, tummy pain and lower back pain. When they cause no symptoms, treatment is not always needed.",
+          "ar": "ألياف الرحم (Fibroids) كتل تنمو في الرحم أو حوله. تقول هيئة NHS إنها قد تسبّب دورة غزيرة أو مؤلمة، وألمًا في البطن، وألمًا أسفل الظهر. وإذا لم تسبّب أعراضًا فلا تحتاج دائمًا إلى علاج.",
+          "src": [
+            "H-NHS-FIBROIDS",
+            "H-NHS-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "Pain from another condition often gets worse over time and lasts longer than usual cramps. It may begin before the period starts and continue after it ends.",
+          "ar": "الألم الذي سببه حالة أخرى يشتدّ غالبًا مع مرور الوقت، ويطول أكثر من التقلّصات المعتادة. وقد يبدأ قبل نزول الدورة ويستمرّ بعد انتهائها.",
+          "src": [
+            "H-ACOG-DYSMENORRHEA",
+            "H-MEDLINEPLUS-PERIOD-PAIN"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should I see a doctor or pharmacist?",
+        "ar": "متى أراجع الطبيب أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "A pharmacist is a good first person to ask about pain relief. For a check-up, you can visit a doctor or a Ministry of Health health centre.",
+          "ar": "الصيدلاني أول من يمكن سؤاله عن مسكّنات الألم. وللفحص، يمكنك مراجعة الطبيب أو أحد المراكز الصحية التابعة لوزارة الصحة.",
+          "src": [
+            "H-NHSINFORM-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "The NHS advises seeing a doctor if the pain stops you doing your usual daily activities, such as going to school or work.",
+          "ar": "تنصح هيئة NHS بمراجعة الطبيب إذا كان الألم يمنع من الأنشطة اليومية المعتادة، مثل الذهاب إلى المدرسة أو العمل.",
+          "src": [
+            "H-NHS-PERIOD-PAIN",
+            "H-NHSINFORM-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "The NHS also advises a visit if periods become more painful, heavier or irregular, if there is bleeding between periods, or if there is pain during sex or when passing urine or stools.",
+          "ar": "وتنصح بها أيضًا إذا صارت الدورة أشدّ ألمًا أو أغزر أو غير منتظمة، أو ظهر نزف بين دورة وأخرى، أو كان هناك ألم أثناء العلاقة الحميمة أو عند التبوّل أو التبرّز.",
+          "src": [
+            "H-NHS-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "In the United States, MedlinePlus, a National Library of Medicine site, advises contacting a doctor if cramps suddenly get worse, if severe cramps first appear after age 25, or if there is fever with the pain, or pain between periods.",
+          "ar": "في الولايات المتحدة، ينصح موقع MedlinePlus التابع للمكتبة الوطنية الأمريكية للطب بمراجعة الطبيب إذا اشتدّت التقلّصات فجأة، أو ظهرت تقلّصات شديدة لأول مرة بعد سنّ 25، أو رافقت الألمَ حرارة، أو وُجد ألم في غير أيام الدورة.",
+          "src": [
+            "H-MEDLINEPLUS-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "The NHS advises asking for an urgent doctor's appointment if period pain, or pain low in the tummy, is severe or worse than usual and pain relief medicines have not helped.",
+          "ar": "وتنصح هيئة NHS بطلب موعد عاجل عند الطبيب إذا كان ألم الدورة أو ألم أسفل البطن شديدًا أو أسوأ من المعتاد، ولم تنفع معه مسكّنات الألم.",
+          "src": [
+            "H-NHS-PERIOD-PAIN"
+          ]
+        },
+        {
+          "en": "A doctor usually asks about the pain and the cycle. An examination or an ultrasound scan may be offered to look for a cause.",
+          "ar": "يسأل الطبيب عادةً عن الألم وعن الدورة. وقد يقترح فحصًا سريريًا أو تصويرًا بالأمواج فوق الصوتية (Ultrasound) للبحث عن السبب.",
+          "src": [
+            "H-ACOG-DYSMENORRHEA",
+            "H-ACOG-CO760-ADOLESCENT-DYSMENORRHEA",
+            "H-MEDLINEPLUS-PERIOD-PAIN"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "numbers",
+      "title": {
+        "en": "How common is period pain?",
+        "ar": "ما مدى انتشار ألم الدورة؟"
+      },
+      "points": [
+        {
+          "en": "In the United States, ACOG says more than half of women who have periods have some pain for 1 to 2 days each month. Its page was last reviewed in 2022.",
+          "ar": "في الولايات المتحدة، تقول كلية ACOG إن أكثر من نصف النساء اللواتي تأتيهن الدورة يشعرن بشيء من الألم يومًا أو يومين كل شهر. وآخر مراجعة لصفحتها كانت عام 2022.",
+          "src": [
+            "H-ACOG-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "In Jordan, an online survey of 492 female students at Mutah University, run from August to November 2025, found that 43.3% had missed a lecture because of period pain. It covered one university and may not reflect all women.",
+          "ar": "في الأردن، شمل استبيان إلكتروني 492 طالبة في جامعة مؤتة بين آب وتشرين الثاني 2025، وذكرت 43.3% منهن أنهن تغيّبن عن محاضرة بسبب ألم الدورة. الاستبيان من جامعة واحدة، وقد لا يمثّل كل النساء.",
+          "src": [
+            "H-FRONTIERS-JORDAN-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "In the same survey, 73.8% said their pain lasted 1 to 2 days, 51.6% used pain relief medicines for it, and 3.5% had visited a gynaecologist because of period pain.",
+          "ar": "وفي الاستبيان نفسه، قالت 73.8% إن الألم يستمرّ عندهن يومًا إلى يومين، وقالت 51.6% إنهن يستعملن مسكّنات الألم، وراجعت 3.5% طبيب أمراض نسائية بسبب ألم الدورة.",
+          "src": [
+            "H-FRONTIERS-JORDAN-DYSMENORRHEA"
+          ]
+        },
+        {
+          "en": "The WHO notes that period symptoms are sometimes dismissed, which can delay finding a condition. It says pain and heavy bleeding are valid reasons to seek care.",
+          "ar": "تشير منظمة الصحة العالمية إلى أن أعراض الدورة يُستهان بها أحيانًا، وقد يؤخّر ذلك اكتشاف حالة مرضية. وتقول إن الألم والنزف الغزير سببان وجيهان لطلب الرعاية.",
+          "src": [
+            "H-WHO-MENSTRUAL-HEALTH"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "period pain",
+      "period cramps",
+      "menstrual cramps",
+      "painful periods",
+      "dysmenorrhoea",
+      "dysmenorrhea",
+      "severe period pain",
+      "period pain relief",
+      "stomach pain during period",
+      "back pain during period",
+      "cramps",
+      "period pain medicine",
+      "hot water bottle for cramps",
+      "endometriosis",
+      "fibroids",
+      "heavy painful periods",
+      "pain between periods",
+      "menstral cramps",
+      "peroid pain"
+    ],
+    "ar": [
+      "ألم الدورة الشهرية",
+      "الم الدورة",
+      "وجع الدورة",
+      "وجع الدوره",
+      "مغص الدورة",
+      "مغص الدوره",
+      "تقلصات الدورة",
+      "عسر الطمث",
+      "الام الطمث",
+      "وجع بطن مع الدورة",
+      "وجع ظهر مع الدورة",
+      "الدورة بتوجعني كتير",
+      "شو باخد لوجع الدورة",
+      "مسكن لوجع الدورة",
+      "قربة مي سخنة للدورة",
+      "بطانة الرحم المهاجرة",
+      "ألياف الرحم",
+      "تليف الرحم",
+      "وجع البيريود",
+      "العادة الشهرية مؤلمة"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": []
+  },
+  "sources": [
+    {
+      "id": "H-NHS-PERIOD-PAIN",
+      "title": "Period pain",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/symptoms/period-pain/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHSINFORM-PERIOD-PAIN",
+      "title": "Period pain (dysmenorrhoea)",
+      "publisher": "NHS inform (NHS Scotland)",
+      "url": "https://www.nhsinform.scot/healthy-living/womens-health/girls-and-young-women-puberty-to-around-25/periods-and-menstrual-health/period-pain-dysmenorrhoea/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-ACOG-DYSMENORRHEA",
+      "title": "Dysmenorrhea: Painful Periods",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods",
+      "year": "2022",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-CO760-ADOLESCENT-DYSMENORRHEA",
+      "title": "ACOG Committee Opinion No. 760: Dysmenorrhea and Endometriosis in the Adolescent",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG), published in Obstetrics & Gynecology",
+      "url": "https://doi.org/10.1097/AOG.0000000000002978",
+      "year": "2018",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-WHO-MENSTRUAL-HEALTH",
+      "title": "Menstrual health",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/menstrual-health",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-ENDOMETRIOSIS",
+      "title": "Endometriosis",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/endometriosis",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NHS-ENDOMETRIOSIS",
+      "title": "Endometriosis",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/conditions/endometriosis/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-FIBROIDS",
+      "title": "Fibroids",
+      "publisher": "NHS (National Health Service, England)",
+      "url": "https://www.nhs.uk/conditions/fibroids/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-MEDLINEPLUS-PERIOD-PAIN",
+      "title": "Period Pain",
+      "publisher": "MedlinePlus, United States National Library of Medicine",
+      "url": "https://medlineplus.gov/periodpain.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-FDA-NSAIDS-PREGNANCY",
+      "title": "FDA recommends avoiding use of NSAIDs in pregnancy at 20 weeks or later because they can result in low amniotic fluid",
+      "publisher": "United States Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic",
+      "year": "2020",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-FRONTIERS-JORDAN-DYSMENORRHEA",
+      "title": "The impact of dysmenorrhea on psychological wellbeing and academic achievement among Jordanian female university students",
+      "publisher": "Frontiers in Global Women's Health (peer-reviewed journal; authors from Mutah University, Jordan)",
+      "url": "https://doi.org/10.3389/fgwh.2026.1776436",
+      "year": "2026",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how far the check went",
+        "verdict": "adjusted",
+        "note": "LIMIT. The checker's own web searches could not be run (the session's search budget was already used up) and page fetching was blocked (www.nhs.uk, www.acog.org, www.who.int and medlineplus.gov are outside the allowed network). Checked in this session through PubMed only: the Jordanian study against its full text (doi 10.3389/fgwh.2026.1776436) and the ACOG Committee Opinion No. 760 abstract (doi 10.1097/AOG.0000000000002978). NOT re-checked on a live page: the NHS, NHS inform, ACOG FAQ, WHO, MedlinePlus and FDA pages. Those points rest on the researcher's search extracts and need a read of the live pages before release. Apart from the Jordanian figures read in the paper itself, the changes below only make the wording more cautious or attribute it more exactly; no new claim was added without a source read in this session."
+      },
+      {
+        "point": "The WHO says more than 2 out of 3 people who have periods experience period pain",
+        "verdict": "removed",
+        "note": "Rule 6: a number needs its year and place. The researcher's WHO extract showed no year and the WHO Menstrual health fact sheet could not be opened to find one, so the figure was taken out. It can return once the page and its date are confirmed."
+      },
+      {
+        "point": "In the same survey, 73.8% said their pain lasted 1 to 2 days",
+        "verdict": "added",
+        "note": "Jordanian facts read in the full text of Alsaraireh et al. 2026 (Table 5, N = 492): pain lasting 1 to 2 days 73.8%, use of painkillers 51.6%, visited a gynaecologist due to menstrual pain 3.5%."
+      },
+      {
+        "point": "In Jordan, a 2025 survey of 492 women students at Mutah University found that 43.3% had missed classes",
+        "verdict": "adjusted",
+        "note": "Brought to the paper's own words (Table 2: missed a lecture due to menstrual pain, 213 of 492, 43.3%; online survey August to November 2025; one university, convenience sample). Source link changed to the article's DOI, confirmed in PubMed (PMID 42358334, PMC13290844)."
+      },
+      {
+        "point": "The womb is a muscle. During a period it tightens to shed its lining",
+        "verdict": "adjusted",
+        "note": "The researcher's NHS extract supports only that the womb tightens during a period. Reworded to the wall of the womb is muscle and it tightens; the purpose clause was dropped."
+      },
+      {
+        "point": "Their level is highest on the first day of bleeding and falls as the lining is shed",
+        "verdict": "adjusted",
+        "note": "Attributed to ACOG by name and softened from highest to high on the first day, falling as bleeding continues; the exact ACOG wording is to be confirmed on the live page. ACOG is now written out in full at its first mention."
+      },
+      {
+        "point": "Doctors describe two kinds. Primary period pain ... Secondary period pain",
+        "verdict": "adjusted",
+        "note": "Text unchanged. Extra source added: ACOG Committee Opinion No. 760 (2018), whose abstract, read in PubMed, defines primary dysmenorrhoea as painful periods without pelvic disease and secondary dysmenorrhoea as pain due to pelvic disease or a recognised condition."
+      },
+      {
+        "point": "Some women also feel tired or bloated, or have loose stools, headaches or changes in mood",
+        "verdict": "adjusted",
+        "note": "Now attributed to NHS inform (Scotland) by name, because it rests on that page alone and the page was not re-read."
+      },
+      {
+        "point": "Primary period pain often begins soon after a girl's first periods",
+        "verdict": "adjusted",
+        "note": "Attributed to ACOG with the country named; may ease changed to may improve after giving birth, the ACOG wording the researcher flagged."
+      },
+      {
+        "point": "The NHS and ACOG both suggest a warm bath or shower",
+        "verdict": "adjusted",
+        "note": "Shower is in the NHS list only; the shared advice is a warm bath, or a heat pad or hot water bottle on the tummy."
+      },
+      {
+        "point": "ACOG says there is not enough research to recommend vitamin B1 or magnesium ... Ask a pharmacist before buying any supplement",
+        "verdict": "adjusted",
+        "note": "Full ACOG position restored (may help, but not enough research to recommend them). The instruction to the reader was changed to a general statement that a pharmacist can advise (rule 4)."
+      },
+      {
+        "point": "ACOG describes anti-inflammatory pain medicines ... as the usual first medicines",
+        "verdict": "adjusted",
+        "note": "The ranking as usual first medicines could not be confirmed on the ACOG FAQ. Kept to what the FAQ explains: these medicines act on prostaglandins, lower the amount the body makes and lessen its effect."
+      },
+      {
+        "point": "The NHS says not to take ibuprofen or aspirin with asthma, or with stomach, kidney or liver problems",
+        "verdict": "adjusted",
+        "note": "Same NHS list, reworded as a general statement about who these medicines are not for, so it does not read as an instruction to this reader. The NHS list (without heart) is kept as the researcher found it on nhs.uk; to confirm on the live page."
+      },
+      {
+        "point": "If pain stays strong, a doctor may prescribe ... a hormone medicine",
+        "verdict": "adjusted",
+        "note": "Text unchanged. ACOG Committee Opinion No. 760 added as a source: its abstract names hormonal agents and anti-inflammatory medicines and says therapy must be individualised."
+      },
+      {
+        "point": "The United States FDA warns against anti-inflammatory pain medicines from 20 weeks of pregnancy",
+        "verdict": "adjusted",
+        "note": "FDA explained as the medicines regulator at first mention. Content unchanged: FDA Drug Safety Communication, 2020."
+      },
+      {
+        "point": "Endometriosis means tissue like the womb lining grows in other places in the body",
+        "verdict": "adjusted",
+        "note": "Reworded to grows outside the womb, the plain meaning of the WHO and ACOG definitions."
+      },
+      {
+        "point": "The NHS describes period pain so severe that it stops normal activities ... that a doctor should check",
+        "verdict": "adjusted",
+        "note": "Reworded so that it reports the NHS symptom list and the NHS advice to see a doctor when endometriosis is suspected, without telling the reader what she has."
+      },
+      {
+        "point": "See a doctor the same day if the pain is severe or worse than usual",
+        "verdict": "adjusted",
+        "note": "The NHS wording is ask for an urgent GP appointment; it does not say the same day. Rewritten as what the NHS advises, with pain low in the tummy (pelvic pain) included as in the NHS line."
+      },
+      {
+        "point": "In the United States, MedlinePlus advises seeing a doctor if cramps suddenly get worse",
+        "verdict": "adjusted",
+        "note": "MedlinePlus explained at first mention as a National Library of Medicine site; the four reasons are unchanged."
+      },
+      {
+        "point": "The doctor will ask about the pain and the cycle. An examination or an ultrasound scan may be offered",
+        "verdict": "adjusted",
+        "note": "NHS Fibroids page dropped as a source for this point and ACOG Committee Opinion No. 760 added (history, physical examination and pelvic ultrasonography)."
+      },
+      {
+        "point": "In the United States, ACOG says more than half of women who have periods have some pain",
+        "verdict": "adjusted",
+        "note": "Year added for rule 6: the ACOG FAQ was last reviewed in 2022 according to the researcher's extract; to confirm on the live page."
+      },
+      {
+        "point": "Summary",
+        "verdict": "adjusted",
+        "note": "should be checked by a doctor changed to is a reason to see a doctor; heavier bleeding and bleeding between periods follow the NHS list, pain between periods follows MedlinePlus."
+      },
+      {
+        "point": "Fibroids are growths in or around the womb",
+        "verdict": "adjusted",
+        "note": "Text unchanged. To add after the live NHS Fibroids page is read: the NHS describes fibroids as non-cancerous growths; this reassuring word was not in the researcher's extract, so it was not added."
+      }
+    ]
+  }
+}

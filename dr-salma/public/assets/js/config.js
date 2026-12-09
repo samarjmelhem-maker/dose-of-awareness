@@ -4,8 +4,9 @@
 
   How to edit: change the text between the quotation marks, or change true / false.
   Keep the commas and the quotation marks as they are. An empty value ("") hides the matching feature.
-  What it costs: nothing by default. The app answers from the reviewed answers kept on the phone.
-  The live conversation is the only part that may cost money, and it stays off until its two ids are filled in below.
+  What it costs: nothing as it ships. The app answers from the reviewed answers kept on the phone.
+  Two parts may cost money, and both are switched off below: the written AI answers ("ai") and the live
+  conversation ("live"). Nothing a person types leaves the phone while they are off.
 */
 export const config = {
   // Names shown in the header and on the About page
@@ -68,37 +69,42 @@ export const config = {
     modelUrl: ""
   },
 
-  // When the AI writes an answer.
-  //   "smart"   a reviewed answer from the phone when one fits (free, instant); the AI only when none fits
-  //   "always"  the AI first whenever it is available
-  //   "off"     never: reviewed answers only
-  ai: { mode: "smart" },
+  // The paid AI (written answers from the campaign server or from the live assistant). OFF as shipped: no running cost.
+  //   mode: "off"     never: Dr Salma answers from the reviewed answers kept on the phone (free, instant)
+  //   mode: "smart"   a reviewed answer when one fits; the paid AI only when none fits
+  //   mode: "always"  the paid AI first whenever it is available
+  //   preview: true   inside a preview frame that offers its own AI and voice at no cost to the campaign, Dr Salma may
+  //                   use them when a reviewed answer does not fit. false = never, even there.
+  ai: { mode: "off", preview: true },
 
-  // The live conversation (her live voice and her written AI replies). This is the only part that may cost money.
-  //   on           true = for everyone;  "review" = only for reviewers who open the app with ?review=CODE;  false = off
+  // The live conversation (her live voice and her written AI replies). This part may cost money. OFF as shipped.
+  //   on           false = off;  "review" = only for reviewers who open the app with ?review=CODE;  true = for everyone
   //   reviewCode   the code reviewers add to the address, for example: .../index.html?review=jo2027
   //   voice, chat  the two ids given by the voice service. While they are empty the live conversation stays off.
   //   sdk          the service's browser library, kept inside the app so that nothing is loaded from another address
   live: {
-    on: "review",
+    on: false,
     reviewCode: "jo2027",
     voice: "",
     chat: "",
     sdk: "assets/vendor/voice/"
   },
 
-  // The campaign server (written AI answers, her spoken voice, anonymous counts, the specialists' sign-off).
+  // The campaign server (anonymous counts, the specialists' sign-off, and, if switched on there, AI answers and voice).
   // The app works without it: it then answers from the reviewed answers kept on the phone.
-  //   "auto"         the app looks for the server beside its own page (use this when the server hosts the app);
-  //                  the phone apps look for it at siteUrl
-  //   "https://..."  the full address of the server, when the pages are hosted somewhere else (a static copy, the phone apps)
-  //   ""             no server at all. Choose this for a static copy with no server, so that the app does not look for one.
+  //   "auto"         the app uses the server only when the server itself hosts these pages. On a plain file host
+  //                  (a static copy, the phone apps) it looks for nothing, so no request ever fails.
+  //   "https://..."  the full address of the server, for a static copy or a phone app that should use it
+  //   ""             never
   api: { base: "auto" },
 
-  // Review of the health library (pregnancy care, medicines, women's health, infections).
-  //   "pending"   every health topic carries the stamp "Awaiting specialist review"
-  //   "reviewed"  removes the stamps, once the specialists have signed the review form
-  review: { health: "pending" },
+  // The specialists' review. Dr Salma's greeting, the About page and the stamps all follow these two words.
+  //   vaccines   the 60 vaccine answers and the schedule
+  //   health     the health library (pregnancy care, medicines, women's health, infections)
+  //   "pending"   she says her information is "under review by specialists" and the stamp "Awaiting specialist review" shows
+  //   "reviewed"  she says "reviewed by specialists" and the stamps go. Change the word only after the review form is signed.
+  // With the campaign server, a sign-off recorded in the supervisor's logbook removes the stamp for that answer or topic.
+  review: { vaccines: "pending", health: "pending" },
 
   // Where most visitors receive care. "" = the app does not assume; the person may say it herself.
   //   "JO" = Jordan (the emergency number 911 is shown);  "OTHER" = another country

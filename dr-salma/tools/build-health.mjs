@@ -60,6 +60,7 @@ function withoutNotes(value) {
 
 export function buildHealth(dir = TOPICS_DIR) {
   const problems = [];
+  const notes = [];
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json") && !f.includes(".draft.")).sort() : [];
   const topics = [];
   const sources = {};
@@ -83,8 +84,12 @@ export function buildHealth(dir = TOPICS_DIR) {
     for (const s of topic.sources) {
       const entry = { id: s.id, title: s.title, publisher: s.publisher, url: s.url, year: s.year ?? null, jurisdiction: s.jurisdiction, kind: s.kind };
       const before = sources[s.id];
-      if (before && (before.url !== entry.url || before.title !== entry.title)) {
-        problems.push(`${file}: source ${s.id} is described differently in another topic`);
+      // The same id must lead to the same address. A title worded a little differently for the same address is
+      // only noted: the first wording is kept, so that one reference always shows one name.
+      if (before && before.url !== entry.url) {
+        problems.push(`${file}: source ${s.id} has a different address in another topic`);
+      } else if (before && before.title !== entry.title) {
+        notes.push(`${file}: source ${s.id} is titled "${entry.title}" here and "${before.title}" in another topic; the first title is used`);
       }
       sources[s.id] = before || entry;
     }
@@ -93,7 +98,7 @@ export function buildHealth(dir = TOPICS_DIR) {
   const order = GROUPS.map((g) => g.id);
   topics.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || (a.order ?? 999) - (b.order ?? 999) || a.id.localeCompare(b.id));
   const sortedSources = Object.fromEntries(Object.keys(sources).sort().map((id) => [id, sources[id]]));
-  return { health: { groups: GROUPS, topics, sources: sortedSources }, problems, files };
+  return { health: { groups: GROUPS, topics, sources: sortedSources }, problems, notes, files };
 }
 
 export function healthModule(health) {
@@ -104,7 +109,7 @@ export function healthModule(health) {
 }
 
 function main() {
-  const { health, problems, files } = buildHealth();
+  const { health, problems, notes, files } = buildHealth();
   if (problems.length) {
     console.error(`The health library was not written: ${problems.length} problem(s).`);
     for (const p of problems) console.error(` - ${p}`);
@@ -116,6 +121,7 @@ function main() {
   console.log(`Health library written: ${health.topics.length} topic(s) from ${files.length} file(s), ${points} points, ${Object.keys(health.sources).length} sources.`);
   if (!health.topics.length) console.log(" No topics yet: the app hides the health groups until topics are added.");
   console.log(" file: public/assets/data/health.js");
+  for (const n of notes) console.log(` note: ${n}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

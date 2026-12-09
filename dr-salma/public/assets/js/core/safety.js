@@ -95,6 +95,9 @@ const LINES = {
     careJo: "Please call 911 now or go to the nearest emergency department, and stay close to someone you trust.",
     careLocal:
       "Please call your local emergency number now or go to the nearest emergency department, and stay close to someone you trust.",
+    generalJo: "Please call 911 now or go to the nearest emergency department.",
+    generalLocal: "Please call your local emergency number now or go to the nearest emergency department.",
+    generalUrgent: "Please contact a doctor or your health centre now. If you cannot reach one, go to the nearest emergency department.",
   },
   ar: {
     callJo: { m: "اتصل بالطوارئ الآن على ٩١١.", f: "اتصلي بالطوارئ الآن على ٩١١." },
@@ -112,6 +115,9 @@ const LINES = {
     careLine: "ألمك مهم، ولست وحدك في هذا.",
     careJo: "الرجاء الاتصال بالطوارئ الآن على ٩١١ أو التوجّه إلى أقرب قسم طوارئ، والبقاء قرب شخص قريب منك.",
     careLocal: "الرجاء الاتصال برقم الطوارئ المحلي الآن أو التوجّه إلى أقرب قسم طوارئ، والبقاء قرب شخص قريب منك.",
+    generalJo: "الرجاء الاتصال بالطوارئ الآن على ٩١١ أو التوجّه إلى أقرب قسم طوارئ.",
+    generalLocal: "الرجاء الاتصال برقم الطوارئ المحلي الآن أو التوجّه إلى أقرب قسم طوارئ.",
+    generalUrgent: "الرجاء التواصل مع طبيب أو مع المركز الصحي الآن. وإذا تعذّر ذلك فالتوجّه إلى أقرب قسم طوارئ.",
   },
 };
 
@@ -161,6 +167,10 @@ function cue(en = [], ar = [], flags = "g") {
 
 const V = "[ابيتن]{0,3}"; // prefixes of an Arabic present-tense verb, with the dialect "b"
 const NOT_AR = "(?:مش|مو|ما|مب|لا|لم|ماني|مني|مانو|مانه|مانها)";
+// "Able to" words that may stand between the denial and the verb: «مش قادر أتنفس», «ما عم بقدر», «ما فيني».
+const ABLE_AR = `(?:عم|عاد|عدت|قادر${W}|قدران${W}|[ابيت]{0,2}قدر${W}|[ايتن]ستطيع${W}|عارف${W}|طالع|راضي|في(?:ني|ي|ه|ها|نا|و))`;
+// The same denial typed without its space: «ماعم بقدر», «مشقادر», «موقادرة», «مابقدر», «مافيني».
+const NOT_GLUED_AR = `(?:مش|مو|ما|مب)(?=عم${E}|قادر|قدران|[بيت]{1,2}قدر|في(?:ني|ي)${E})`;
 const SWELL_EN = `(?:swell${W}|swollen|swole|swelled|puff${W}|ballooning|blowing up|blown up|getting (?:big|bigger|huge)|enlarged)`;
 const SWELL_AR = `(?:${V}نتفخ${W}|منتفخ${W}|انتفخ${W}|انتفاخ${W}|${V}نفخ${W}|منفوخ${W}|منفخ${W}|نافخ${W}|${V}تورم${W}|[بيت]{1,2}ورم${W}|وارم${W}|متورم${W}|مورم${W}|ورمان${W}|ورم${W}|[بيت]{1,2}كبر${E})`;
 const AIRWAY_PART_EN = "(?:tongue|throat|lips?|mouth|uvula)";
@@ -183,13 +193,13 @@ const swellOf = (en, ar) =>
 const SIGNS = {
   breath: re(
     [
-      `(?:cant|cannot|can not|couldnt|could not|unable to|not able to|can barely|can hardly|barely|hardly|not|isnt|arent|aint|stopped|stops|stop|no longer|struggling to|struggles to|struggling for|fighting to|fighting for|hard to|difficult to|difficulty|difficulties|trouble|troubles|problems?|hard time|gasping for) (?:(?:really|even|properly|with|in|my|his|her|the|catch|catching|get|getting|take|a|able|to) ){0,3}breath${W}`,
+      `(?:cant|cannot|can not|cannt|canot|can t|couldnt|could not|unable to|not able to|can barely|can hardly|barely|hardly|not|isnt|arent|aint|stopped|stops|stop|no longer|struggling to|struggles to|struggling for|fighting to|fighting for|hard to|difficult to|difficulty|difficulties|trouble|troubles|problems?|hard time|gasping for) (?:(?:really|even|properly|with|in|my|his|her|the|catch|catching|get|getting|take|a|able|to) ){0,3}breath${W}`,
       `breath${W} ${g(1)}(?:difficult${W}|problems?|troubles?|issues?|is hard|is difficult|is labou?red|fast|rapid${W}|heavily|noisy|shallow)`,
       `short(?:ness)? of breath|out of breath|breathless${W}|gasping|choking|chok(?:e|es|ed)|suffocat${W}|wheez${W}|anaphyla${W}`,
       `(?:fast|rapid|labou?red|noisy|shallow) breathing|throat ${g(3)}(?:closing|closed|tight${W}|closes)|cant (?:get|catch) (?:any |enough )?(?:air|breath)`,
     ],
     [
-      `${NOT_AR} (?:(?:عم|عاد|عدت|قادر${W}|قدران${W}|[ابيت]{0,2}قدر${W}|[ايتن]ستطيع${W}|عارف${W}|طالع|راضي) )*(?:ان${W} )?(?:${V}تنفس${W}|(?:ال)?تنفس|[ابيت]{0,2}ا?خ[ذد]${W} (?:ال)?نفس${W}|[ابيت]{0,2}لقط${W} (?:ال)?نفس${W})`,
+      `(?:${NOT_AR} |${NOT_GLUED_AR})(?:${ABLE_AR} )*(?:ان${W} )?(?:${V}تنفس${W}|(?:ال)?تنفس|[ابيت]{0,2}ا?خ[ذد]${W} (?:ال)?نفس${W}|[ابيت]{0,2}لقط${W} (?:ال)?نفس${W})`,
       `(?:ضيق|ضيقه|ضيقت|صعوبه|صعوبات|مشكله|مشاكل|كتمه|كرشه|قصر|انقطاع|توقف|ضيقان) (?:(?:شديد${W}|قوي${W}|كبير${W}|حاد${W}|في|ب) )?(?:بال|ال|ب)?(?:نفس|تنفس)${W}`,
       `نفس(?:ي|ه|ها|و|نا|هم)? (?:(?:عم|كتير|كثير|صار|صاير|شوي|جدا) )*(?:مقطوع${W}|[بي]{0,2}نقطع|انقطع|ضيق|ضايق|ضيقان|تقيل|ثقيل|مكتوم|مخنوق|[بي]{1,2}ضيق|قصير|مش طالع|مو طالع|واقف|وقف)${E}`,
       `${V}ختنق${W}|مخنوق${W}|اختناق|مختنق${W}|[ابيت]{1,2}نخنق${W}|انخنق${W}`,
@@ -1155,10 +1165,26 @@ function resolveCountry(assessment, opts) {
 // The short reply shown at once. Leads with what to do; the reviewed sentences follow.
 // Returns null for an ordinary question.
 export function emergencyReply(assessment, opts = {}) {
-  if (!assessment || assessment.level === "routine" || !assessment.rule) return null;
+  if (!assessment || (assessment.level !== "emergency" && assessment.level !== "urgent")) return null;
   const lang = opts.lang === "ar" || opts.lang === "en" ? opts.lang : assessment.lang === "en" ? "en" : "ar";
   const jordan = resolveCountry(assessment, opts) === "JO";
   const t = LINES[lang];
+  // Urgency raised another way (no sign was matched on the device): a calm general line that only says whom to reach.
+  if (!assessment.rule) {
+    const urgent = assessment.level === "urgent";
+    const general = [...(assessment.sources || [])];
+    if (jordan && !general.includes(JORDAN_NUMBER_SOURCE)) general.push(JORDAN_NUMBER_SOURCE);
+    return {
+      text: urgent ? t.generalUrgent : jordan ? t.generalJo : t.generalLocal,
+      number: jordan ? JORDAN_NUMBER : null,
+      sources: general,
+      action: urgent ? "call-clinician" : "call-emergency",
+      level: assessment.level,
+      lang,
+      cardIds: [...(assessment.cardIds || [])],
+      pending: !!assessment.pending,
+    };
+  }
   const d = assessment.detail || {};
   const rule = assessment.rule;
   const feminine = d.maternal || d.infant || rule === "intussusception" || rule.startsWith("hepb") || rule === "measles-pregnancy";

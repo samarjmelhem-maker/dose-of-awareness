@@ -1,7 +1,8 @@
 // Dr Salma: about (#about).
 // What it does: says plainly what Dr Salma is (an AI educator, not a doctor), how an answer is made, which parts have
 // been reviewed and which are still waiting, what is kept on the device, what to do in an emergency, and who is behind
-// the campaign. The review table is read from the knowledge and the settings, so it changes when they change.
+// the campaign. The review table and the privacy lines are read from the knowledge and the settings, so they say what
+// this copy of the app really does, and they change when the settings change.
 // What it costs: nothing.
 
 // Dates in the house style (Western digits, Levantine month names in Arabic), for when the frame offers no formatter.
@@ -33,9 +34,28 @@ export function mount(root, ctx) {
       { part: t("about.r.words"), state: "waiting", body: t("about.r.wordsBody") },
       { part: t("about.r.health"), state: !topics ? "none" : healthReviewed ? "reviewed" : "waiting", body: !topics ? t("about.r.healthNone") : t(healthReviewed ? "about.r.healthDone" : "about.r.healthBody", { n: topics }) },
       { part: t("about.r.maternal"), state: "waiting", body: t("about.r.maternalBody") },
-      { part: t("about.r.ai"), state: "live", body: t("about.r.aiBody") }
+      { part: t("about.r.ai"), state: paidAI() || framedAI() ? "live" : "off", body: t(paidAI() || framedAI() ? "about.r.aiBody" : "about.r.aiOff") }
     ];
     return rows;
+  }
+
+  // What is switched on in this copy (config.js), and where it is open.
+  const paidAI = () => !!(config.ai && config.ai.mode && config.ai.mode !== "off");
+  const liveOn = () => !!(config.live && (config.live.on === true || config.live.on === "review"));
+  const framedAI = () => !!(ctx.env && ctx.env.inFrame && !(config.ai && config.ai.preview === false));
+  const withServer = () => typeof ctx.hasServer === "function" && !!ctx.hasServer();
+
+  // The privacy lines say only what really happens with the settings as they are.
+  function privacyLines() {
+    const lines = ["about.p1", "about.p2", "about.p3"];
+    lines.push(!paidAI() && !liveOn() ? "about.pLocal" : "about.pSome");
+    if (framedAI()) lines.push("about.pFrame");
+    lines.push("about.pMic");
+    if (liveOn()) lines.push("about.p4");
+    if (paidAI()) lines.push("about.p6");
+    if (withServer()) lines.push("about.pServer");
+    lines.push("about.p5");
+    return lines;
   }
 
   function section(id, title, ...children) {
@@ -46,6 +66,7 @@ export function mount(root, ctx) {
   function render() {
     const inJordan = ((ctx.convo && ctx.convo.state && ctx.convo.state.country) || config.country || "") === "JO";
     const meta = kb.meta || {};
+    const reviewedAll = !!(config.review && config.review.vaccines === "reviewed");
 
     const badge = el("div", { class: "tabcard idcard", dataset: { tab: L(config.campaign) } },
       el("img", { class: "idcard__mark", src: "assets/img/icons/icon.svg", alt: "", width: "72", height: "72" }),
@@ -55,7 +76,7 @@ export function mount(root, ctx) {
       el("span", { class: "stamp idcard__stamp", text: t("about.aiStamp") }));
     badge.style.setProperty("--tab", "var(--blue)");
 
-    const states = { reviewed: "about.s.reviewed", waiting: "about.s.waiting", draft: "about.s.draft", none: "about.s.none", live: "about.s.live" };
+    const states = { reviewed: "about.s.reviewed", waiting: "about.s.waiting", draft: "about.s.draft", none: "about.s.none", live: "about.s.live", off: "about.s.off" };
 
     root.replaceChildren(el("section", { class: "vpage about" },
       el("header", { class: "vhead" },
@@ -64,6 +85,7 @@ export function mount(root, ctx) {
       section("what", t("about.what"),
         el("p", { text: t("about.what1") }),
         el("p", { text: t("about.what2") }),
+        el("p", { dataset: { review: reviewedAll ? "reviewed" : "pending" }, text: t(reviewedAll ? "about.evidence.reviewed" : "about.evidence.pending") }),
         el("p", { class: "note", text: t("about.what3") })),
       section("how", t("about.how"),
         el("ol", { class: "about__steps" },
@@ -77,7 +99,7 @@ export function mount(root, ctx) {
           el("p", { class: "rtable__body", text: row.body })))),
         el("a", { class: "linkbtn", href: "#sources" }, t("about.toSources"))),
       section("privacy", t("about.privacy"),
-        el("ul", { class: "about__list" }, ["about.p1", "about.p2", "about.p3", "about.p4", "about.p5", "about.p6"].map((key) => el("li", { text: t(key) }))),
+        el("ul", { class: "about__list" }, privacyLines().map((key) => el("li", { dataset: { line: key.slice(6) }, text: t(key) }))),
         typeof ctx.confirmClear === "function" ? el("button", { class: "btn", type: "button", dataset: { act: "clear" }, onClick: () => ctx.confirmClear() }, ctx.icon ? ctx.icon("trash") : null, t("about.clear")) : null),
       section("emergency", t("about.emergency"),
         el("div", { class: "note note--danger about__emergency" },

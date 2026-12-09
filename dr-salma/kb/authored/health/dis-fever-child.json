@@ -1,0 +1,724 @@
+{
+  "id": "dis-fever-child",
+  "group": "diseases",
+  "title": {
+    "en": "Fever in babies and children",
+    "ar": "ارتفاع الحرارة عند الرضّع والأطفال"
+  },
+  "summary": {
+    "en": "Fever is common in children and is usually the body's natural response to an infection. Most children can be cared for at home with fluids, comfort and watchful attention. A baby under 3 months with a temperature of 38C or higher needs a doctor straight away, and some danger signs at any age need emergency care now.",
+    "ar": "ارتفاع الحرارة شائع عند الأطفال، وهو في الغالب ردّ طبيعي من الجسم على العدوى. معظم الأطفال يمكن رعايتهم في البيت بالسوائل والراحة والمراقبة. أما الرضيع دون 3 أشهر فيحتاج طبيبًا فورًا إذا بلغت حرارته 38 درجة مئوية أو أكثر، وهناك علامات خطر في أي عمر تحتاج رعاية طارئة الآن."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "What counts as a fever?",
+        "ar": "متى نقول إن حرارة الطفل مرتفعة؟"
+      },
+      "points": [
+        {
+          "en": "A fever is a body temperature that is higher than normal. In the United Kingdom, the NHS says a normal temperature in babies and children is about 36.4C, and that 38C or above is usually counted as a fever.",
+          "ar": "الحمّى (Fever)، أو السخونة كما نسمّيها، هي ارتفاع حرارة الجسم عن الطبيعي. في المملكة المتحدة، تقول هيئة الخدمات الصحية البريطانية (NHS) إن الحرارة الطبيعية عند الرضّع والأطفال نحو 36.4 درجة مئوية، وإن 38 درجة أو أكثر تُعدّ عادةً حمّى.",
+          "src": [
+            "H-NHS-BABY-TEMPERATURE",
+            "H-NHS-FEVER-CHILDREN"
+          ]
+        },
+        {
+          "en": "In the United States, the American Academy of Pediatrics (AAP) uses the same line of 38.0C (100.4F) or higher for a reading taken in the bottom (rectal), in the ear or on the forehead.",
+          "ar": "وفي الولايات المتحدة، تعتمد الأكاديمية الأمريكية لطب الأطفال (AAP) الحدّ نفسه، أي 38.0 درجة مئوية (100.4 فهرنهايت) أو أكثر، حين تُقاس الحرارة من الشرج أو من الأذن أو على الجبين.",
+          "src": [
+            "H-AAP-TAKE-TEMPERATURE"
+          ]
+        },
+        {
+          "en": "Fever is the body's natural response to an infection. Only an examination, and sometimes a test, can tell what is causing it.",
+          "ar": "الحمّى ردّ طبيعي من الجسم على العدوى. ولا يُعرف سببها إلا بفحص الطبيب، وأحيانًا بتحليل.",
+          "src": [
+            "H-NHS-FEVER-CHILDREN",
+            "H-NHS-BABY-TEMPERATURE"
+          ]
+        },
+        {
+          "en": "The NHS says a child's temperature usually returns to normal within a few days, and that most children with a fever can be looked after at home.",
+          "ar": "تقول NHS إن حرارة الطفل تعود عادةً إلى طبيعتها خلال أيام قليلة، وإن معظم الأطفال المصابين بالحمّى يمكن رعايتهم في البيت.",
+          "src": [
+            "H-NHS-FEVER-CHILDREN"
+          ]
+        },
+        {
+          "en": "A longer fever needs medical advice, and the limit differs. In the United Kingdom, the NHS and NICE say 5 days or more. In the United States, the AAP says more than 24 hours for a child under 2.",
+          "ar": "أما الحمّى التي تطول فتحتاج مشورة طبية، والمدة تختلف من بلد إلى آخر. في المملكة المتحدة، تقول NHS وNICE: 5 أيام أو أكثر. وفي الولايات المتحدة، تقول AAP: أكثر من 24 ساعة عند طفل دون السنتين.",
+          "src": [
+            "H-NHS-FEVER-CHILDREN",
+            "H-NICE-NG143-RECOMMENDATIONS",
+            "H-AAP-FEVER-WHEN-TO-CALL"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "How do I measure my child's temperature?",
+        "ar": "كيف أقيس حرارة طفلي؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS advises a digital thermometer in the armpit for children under 5, holding the arm gently but firmly against the body for the time the maker's instructions say.",
+          "ar": "في المملكة المتحدة، تنصح NHS بميزان حرارة رقمي يوضع تحت الإبط للأطفال دون 5 سنوات، مع ضمّ ذراع الطفل إلى جسمه برفق وثبات طوال المدة المذكورة في تعليمات الميزان.",
+          "src": [
+            "H-NHS-BABY-TEMPERATURE"
+          ]
+        },
+        {
+          "en": "In the United States, the AAP says a rectal reading (taken in the bottom) is the most accurate, especially for babies under 3 months. It calls the armpit the least accurate, though usable as a first check at any age.",
+          "ar": "وفي الولايات المتحدة، تقول AAP إن القياس من الشرج هو الأدق، خصوصًا للرضّع دون 3 أشهر. وتصف القياس تحت الإبط بأنه الأقل دقة، لكنه يصلح فحصًا أوليًّا في أي عمر.",
+          "src": [
+            "H-AAP-TAKE-TEMPERATURE"
+          ]
+        },
+        {
+          "en": "The AAP says ear thermometers are for children aged 6 months and older, and that forehead (temporal artery) thermometers can be used at any age.",
+          "ar": "وتقول AAP إن ميزان الأذن يُستعمل من عمر 6 أشهر فما فوق، وإن ميزان الجبين (ميزان الشريان الصدغي) يصلح لكل الأعمار.",
+          "src": [
+            "H-AAP-TAKE-TEMPERATURE"
+          ]
+        },
+        {
+          "en": "The NHS and the AAP both say forehead strip thermometers are not accurate. The NHS explains that they show the temperature of the skin, not of the body.",
+          "ar": "تتفق NHS وAAP على أن شرائط الحرارة التي توضع على الجبين غير دقيقة. وتوضّح NHS أنها تقيس حرارة الجلد لا حرارة الجسم.",
+          "src": [
+            "H-NHS-BABY-TEMPERATURE",
+            "H-AAP-TAKE-TEMPERATURE"
+          ]
+        },
+        {
+          "en": "A bath, a blanket or a warm room can raise the reading for a short time. The NHS suggests waiting a few minutes and then measuring again.",
+          "ar": "الحمّام أو البطانية أو الغرفة الدافئة قد ترفع القراءة لوقت قصير. تقترح NHS الانتظار بضع دقائق ثم إعادة القياس.",
+          "src": [
+            "H-NHS-BABY-TEMPERATURE"
+          ]
+        },
+        {
+          "en": "Because the advised method differs between countries, your pharmacist or the nurse at your health centre can show you how to use the thermometer you have.",
+          "ar": "ولأن الطريقة التي يُنصح بها تختلف من بلد إلى آخر، يمكن للصيدلاني أو للممرضة في المركز الصحي أن يريكِ كيف تستعملين الميزان الذي عندك.",
+          "src": [
+            "H-NHS-BABY-TEMPERATURE",
+            "H-AAP-TAKE-TEMPERATURE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "How can I care for my child at home?",
+        "ar": "كيف أعتني بطفلي في البيت؟"
+      },
+      "points": [
+        {
+          "en": "Offer drinks often. In the United Kingdom, NICE advises regular fluids for a child with fever, and says breast milk is the most suitable fluid for a breastfed baby.",
+          "ar": "قدّمي له ما يشربه مرّة بعد مرّة. في المملكة المتحدة، ينصح المعهد الوطني البريطاني للصحة وجودة الرعاية (NICE) بتقديم السوائل بانتظام للطفل المصاب بالحمّى، ويقول إن حليب الأم هو السائل الأنسب للرضيع الذي يرضع من أمه.",
+          "src": [
+            "H-NICE-NG143-RECOMMENDATIONS",
+            "H-NHS-FEVER-CHILDREN"
+          ]
+        },
+        {
+          "en": "Watch for dehydration, when the body is short of water. NICE lists a sunken soft spot on a baby's head, a dry mouth, sunken eyes, no tears and looking poorly overall. The NHS advises medical advice for a dehydrated child.",
+          "ar": "انتبهي لعلامات الجفاف (Dehydration)، أي نقص الماء في الجسم. يذكر NICE منها انخفاض اليافوخ، وهو المنطقة الليّنة في أعلى رأس الرضيع، وجفاف الفم، وغور العينين، والبكاء بلا دموع، وأن يبدو الطفل مريضًا في مظهره العام. وتنصح NHS بطلب المشورة الطبية إذا ظهر الجفاف على الطفل.",
+          "src": [
+            "H-NICE-NG143-RECOMMENDATIONS",
+            "H-NICE-NG143-PUBLIC",
+            "H-NHS-FEVER-CHILDREN"
+          ]
+        },
+        {
+          "en": "The NHS and NICE advise not undressing or sponging a child to bring a fever down, and not covering the child in too many clothes or bedclothes.",
+          "ar": "تنصح NHS وNICE بعدم نزع ملابس الطفل أو مسح جسمه بإسفنجة أو قماشة مبلولة لخفض حرارته، وبعدم تغطيته بملابس أو أغطية كثيرة.",
+          "src": [
+            "H-NHS-FEVER-CHILDREN",
+            "H-NICE-NG143-RECOMMENDATIONS"
+          ]
+        },
+        {
+          "en": "NICE advises checking on the child during the night. It also advises keeping the child away from nursery or school while the fever lasts, and telling the nursery or school about the illness.",
+          "ar": "وينصح NICE بتفقّد الطفل في الليل. وينصح كذلك بإبقائه بعيدًا عن الحضانة أو المدرسة ما دامت الحمّى، مع إبلاغ الحضانة أو المدرسة بمرضه.",
+          "src": [
+            "H-NICE-NG143-RECOMMENDATIONS"
+          ]
+        },
+        {
+          "en": "Advice on sponging differs. In the United States, the CDC mentions a sponge bath for fever after vaccines. In the United Kingdom, the NHS and NICE advise against sponging a child who has a fever.",
+          "ar": "تختلف النصائح في مسح جسم الطفل بالماء. في الولايات المتحدة، تذكر مراكز مكافحة الأمراض والوقاية منها (CDC) مسح الجسم بإسفنجة مبلولة عند الحمّى بعد المطاعيم. أما في المملكة المتحدة، فتنصح NHS وNICE بعدم مسح جسم الطفل المحموم بالماء.",
+          "src": [
+            "H-CDC-AFTER-SHOTS",
+            "H-NHS-FEVER-CHILDREN",
+            "H-NICE-NG143-RECOMMENDATIONS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "What about fever medicines?",
+        "ar": "وماذا عن أدوية الحمّى؟"
+      },
+      "points": [
+        {
+          "en": "The usual fever medicines for children are paracetamol (also called acetaminophen) and ibuprofen. In the United Kingdom, NICE says to consider one of them when a child with fever seems distressed, not just to bring the number down.",
+          "ar": "أدوية الحمّى المعتادة للأطفال هي الباراسيتامول (Paracetamol)، ويسمّى أيضًا الأسيتامينوفين (Acetaminophen)، والإيبوبروفين (Ibuprofen). في المملكة المتحدة، يقول NICE إن أحدهما قد يُعطى حين يبدو الطفل المحموم متضايقًا، لا لمجرّد إنزال رقم الحرارة.",
+          "src": [
+            "H-NICE-NG143-RECOMMENDATIONS"
+          ]
+        },
+        {
+          "en": "NICE advises against giving both medicines at the same time, and says to continue only for as long as the child seems distressed.",
+          "ar": "وينصح NICE بعدم إعطاء الدواءين معًا في الوقت نفسه، وبأن يستمر الدواء ما دام الطفل متضايقًا فقط.",
+          "src": [
+            "H-NICE-NG143-RECOMMENDATIONS"
+          ]
+        },
+        {
+          "en": "Give only the amount your doctor or pharmacist advises for your child's age and weight, and always follow the instructions on the packet or bottle.",
+          "ar": "لا تعطي طفلك إلا الكمية التي ينصح بها الطبيب أو الصيدلاني لعمره ووزنه، واتبعي دائمًا التعليمات المكتوبة على العلبة أو الزجاجة.",
+          "src": [
+            "H-NICE-NG143-PUBLIC"
+          ]
+        },
+        {
+          "en": "Aspirin is not a fever medicine for children. In the United Kingdom, the NHS says not to give aspirin to anyone under 16.",
+          "ar": "الأسبرين (Aspirin) ليس دواءً لحمّى الأطفال. في المملكة المتحدة، تقول NHS إن الأسبرين لا يُعطى لمن هم دون 16 سنة.",
+          "src": [
+            "H-NHS-FEVER-CHILDREN"
+          ]
+        },
+        {
+          "en": "Very young babies need extra care. In the United States, the AAP advises calling the doctor before giving any fever medicine to a baby in the first months of life. Under 3 months, a fever always needs a doctor first.",
+          "ar": "الرضّع الصغار جدًّا يحتاجون عناية خاصة. في الولايات المتحدة، تنصح AAP بالاتصال بالطبيب قبل إعطاء أي دواء للحمّى لرضيع في أشهره الأولى. والرضيع دون 3 أشهر يحتاج الطبيب أولًا كلما أصابته حمّى.",
+          "src": [
+            "H-AAP-FEVER-AND-BABY",
+            "H-AAP-FEVER-WHEN-TO-CALL"
+          ]
+        },
+        {
+          "en": "Fever medicines can help a child feel more comfortable. The AAP says they do not prevent febrile seizures, which are fits that can come with a fever.",
+          "ar": "أدوية الحمّى تساعد الطفل على أن يرتاح. لكنّ AAP تقول إنها لا تمنع التشنّج الحراري (Febrile seizure)، وهو نوبة تشنّج قد تأتي مع الحمّى.",
+          "src": [
+            "H-AAP-FEBRILE-SEIZURES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "vaccine",
+      "title": {
+        "en": "Is fever after a vaccine normal?",
+        "ar": "هل الحرارة بعد المطعوم أمر طبيعي؟"
+      },
+      "points": [
+        {
+          "en": "In the United States, the CDC says mild reactions after a vaccine, such as a fever, are normal and soon go away.",
+          "ar": "في الولايات المتحدة، تقول CDC إن ردود الفعل الخفيفة بعد المطعوم، ومنها الحرارة، طبيعية وتزول سريعًا.",
+          "src": [
+            "H-CDC-AFTER-SHOTS"
+          ]
+        },
+        {
+          "en": "The CDC suggests offering fluids more often, and asking the child's doctor whether a non-aspirin pain reliever is suitable.",
+          "ar": "وتقترح CDC تقديم السوائل للطفل أكثر من المعتاد، وسؤال طبيبه إن كان يناسبه مسكّن للألم غير الأسبرين.",
+          "src": [
+            "H-CDC-AFTER-SHOTS"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS advises not putting too many layers of clothes or blankets on a child who has a fever after a vaccine, and giving drinks.",
+          "ar": "وفي المملكة المتحدة، تنصح NHS بألّا يُلبَّس الطفل الذي ارتفعت حرارته بعد المطعوم طبقات كثيرة من الملابس أو الأغطية، وبأن يُقدَّم له ما يشربه.",
+          "src": [
+            "H-NHS-VACCINATION-TIPS"
+          ]
+        },
+        {
+          "en": "Febrile seizures are uncommon after vaccination, the CDC says. Vaccines also prevent illnesses that cause fever, such as measles, flu and chickenpox, so they may prevent some febrile seizures.",
+          "ar": "تقول CDC إن التشنّج الحراري غير شائع بعد المطاعيم. والمطاعيم تقي من أمراض تسبّب الحمّى، مثل الحصبة والإنفلونزا وجدري الماء، ولذلك قد تمنع بعض حالات التشنّج الحراري.",
+          "src": [
+            "H-CDC-FEBRILE-SEIZURES-VACCINES"
+          ]
+        },
+        {
+          "en": "In Jordan, the Ministry of Health's national vaccination programme says a child with a severe illness and a high temperature has the vaccine postponed until recovery. The staff at your health centre decide this.",
+          "ar": "في الأردن، يذكر برنامج التطعيم الوطني في وزارة الصحة أن الطفل المصاب بمرض شديد مع حرارة عالية يؤجَّل مطعومه حتى يشفى. والقرار في ذلك للكادر الصحي في مركزك الصحي.",
+          "src": [
+            "H-MOHJO-VACCINATION-PROGRAMME"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "title": {
+        "en": "What is a febrile seizure?",
+        "ar": "ما هو التشنّج الحراري؟"
+      },
+      "points": [
+        {
+          "en": "A febrile seizure is a fit that can happen when a child has a fever. Doctors describe it in young children: the AAP guideline in the United States covers ages 6 months to 5 years.",
+          "ar": "التشنّج الحراري نوبة تشنّج قد تصيب الطفل حين ترتفع حرارته. يصفه الأطباء عند الأطفال الصغار، ودليل AAP في الولايات المتحدة يتناول الأعمار من 6 أشهر إلى 5 سنوات.",
+          "src": [
+            "H-NHS-FEBRILE-SEIZURES",
+            "H-AAP-FEBRILE-SEIZURE-GUIDELINE"
+          ]
+        },
+        {
+          "en": "It can be frightening to watch. The NHS says febrile seizures usually last less than 5 minutes, and it is rare for them to last more than 10 minutes.",
+          "ar": "قد يكون منظره مخيفًا. تقول NHS إن التشنّج الحراري يستمر عادةً أقل من 5 دقائق، ومن النادر أن يتجاوز 10 دقائق.",
+          "src": [
+            "H-NHS-FEBRILE-SEIZURES"
+          ]
+        },
+        {
+          "en": "The AAP says most febrile seizures are short and do not cause brain damage or long-term health problems. It still advises calling the child's doctor after one.",
+          "ar": "وتقول AAP إن معظم التشنّجات الحرارية قصيرة، ولا تسبّب تلفًا في الدماغ ولا مشكلات صحية على المدى البعيد. ومع ذلك تنصح بالاتصال بطبيب الطفل بعد النوبة.",
+          "src": [
+            "H-AAP-FEBRILE-SEIZURES"
+          ]
+        },
+        {
+          "en": "During a seizure, the AAP advises placing the child on the floor or a bed, away from hard or sharp objects, and turning the head to the side so saliva can drain.",
+          "ar": "في أثناء النوبة، تنصح AAP بوضع الطفل على الأرض أو على السرير بعيدًا عن الأشياء الصلبة أو الحادّة، وإدارة رأسه إلى الجانب ليسيل اللعاب من فمه.",
+          "src": [
+            "H-AAP-FEBRILE-SEIZURES"
+          ]
+        },
+        {
+          "en": "Do not put anything in the child's mouth. The AAP explains that the child will not swallow the tongue.",
+          "ar": "لا تضعي شيئًا في فم الطفل. توضّح AAP أنه لن يبلع لسانه.",
+          "src": [
+            "H-AAP-FEBRILE-SEIZURES"
+          ]
+        },
+        {
+          "en": "In a study of 84 mothers at two public hospitals in northern Jordan in 2021, 61.9% said they panicked during their child's febrile seizure and 32.1% put something in the child's mouth. Mothers who knew more managed it more safely.",
+          "ar": "في دراسة شملت 84 أمًّا في مستشفيين حكوميين شمال الأردن عام 2021، قالت 61.9% منهن إن الهلع أصابهن عند تشنّج الطفل، ووضعت 32.1% شيئًا في فمه. وكلما زادت معرفة الأم كان تصرّفها أسلم.",
+          "src": [
+            "H-PLOSONE-JORDAN-FEBRILE-SEIZURES"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should I see a doctor?",
+        "ar": "متى أراجع الطبيب؟"
+      },
+      "points": [
+        {
+          "en": "A baby under 3 months with a temperature of 38C or higher always needs a doctor straight away, even with no other symptoms. The NHS, NICE and the AAP all advise this.",
+          "ar": "الرضيع دون 3 أشهر إذا بلغت حرارته 38 درجة مئوية أو أكثر يحتاج طبيبًا فورًا، حتى لو لم تظهر عليه أعراض أخرى. بهذا تنصح NHS وNICE وAAP جميعًا.",
+          "src": [
+            "H-NHS-FEVER-CHILDREN",
+            "H-NICE-NG143-RECOMMENDATIONS",
+            "H-AAP-FEVER-WHEN-TO-CALL"
+          ]
+        },
+        {
+          "en": "For older babies the numbers differ by country. In the United Kingdom, the NHS advises urgent medical advice for a baby aged 3 to 6 months with a temperature of 39C or higher.",
+          "ar": "للرضّع الأكبر تختلف الأرقام من بلد إلى آخر. في المملكة المتحدة، تنصح NHS بطلب مشورة طبية عاجلة للرضيع بين 3 و6 أشهر إذا بلغت حرارته 39 درجة مئوية أو أكثر.",
+          "src": [
+            "H-NHS-FEVER-CHILDREN"
+          ]
+        },
+        {
+          "en": "In the United States, the AAP advises telling the doctor about 38.3C (101F) or higher at 3 to 6 months of age, and 39.4C (103F) or higher after 6 months.",
+          "ar": "وفي الولايات المتحدة، تنصح AAP بإبلاغ الطبيب إذا بلغت الحرارة 38.3 درجة مئوية (101 فهرنهايت) أو أكثر بين 3 و6 أشهر من العمر، أو 39.4 درجة مئوية (103 فهرنهايت) أو أكثر بعد 6 أشهر.",
+          "src": [
+            "H-AAP-FEVER-WHEN-TO-CALL"
+          ]
+        },
+        {
+          "en": "The AAP advises calling the doctor right away for a child with a fever who looks very ill, is unusually drowsy or is very fussy.",
+          "ar": "وتنصح AAP بالاتصال بالطبيب فورًا إذا بدا الطفل المحموم مريضًا جدًّا، أو نعسان على غير عادته، أو شديد التهيّج.",
+          "src": [
+            "H-AAP-FEVER-WHEN-TO-CALL"
+          ]
+        },
+        {
+          "en": "The AAP list for calling right away also has a stiff neck, a severe headache, a severe sore throat, severe ear pain, trouble breathing, an unexplained rash, and repeated vomiting or diarrhoea.",
+          "ar": "وتضمّ قائمة AAP للاتصال الفوري بالطبيب كذلك تيبّس الرقبة، والصداع الشديد، وألم الحلق الشديد، وألم الأذن الشديد، وصعوبة التنفّس، والطفح الجلدي بلا سبب واضح، والقيء أو الإسهال المتكرّر.",
+          "src": [
+            "H-AAP-FEVER-WHEN-TO-CALL"
+          ]
+        },
+        {
+          "en": "NICE says to seek advice again if the child seems less well, or you are more worried, than before. A children's doctor, a Ministry of Health health centre, a maternal and child health clinic or your pharmacist can guide you.",
+          "ar": "ينصح NICE بطلب المشورة من جديد إذا بدا الطفل أسوأ حالًا، أو زاد قلقك عليه، عمّا كان في المرة السابقة. ويمكن أن يرشدك طبيب الأطفال، أو المركز الصحي التابع لوزارة الصحة، أو عيادة الأمومة والطفولة، أو الصيدلاني.",
+          "src": [
+            "H-NICE-NG143-RECOMMENDATIONS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "Which signs need emergency care now?",
+        "ar": "أي العلامات تحتاج رعاية طارئة الآن؟"
+      },
+      "points": [
+        {
+          "en": "Seek emergency care now if a child with a fever has any of the signs in this section. Go to the nearest hospital emergency department or call for an ambulance.",
+          "ar": "اطلبي الرعاية الطارئة الآن إذا ظهرت على الطفل المحموم أي علامة من علامات هذا القسم. توجّهي إلى أقرب قسم طوارئ في مستشفى، أو اطلبي سيارة إسعاف.",
+          "src": [
+            "H-NHS-FEVER-CHILDREN",
+            "H-WHO-IMCI-CHART-BOOKLET"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the NHS list for calling an ambulance includes a stiff neck, a rash that does not fade when a glass is pressed against it, and being bothered by light.",
+          "ar": "في المملكة المتحدة، تضمّ قائمة NHS لطلب الإسعاف تيبّس الرقبة، والطفح الجلدي الذي لا يختفي عند ضغط كأس زجاجي عليه، وانزعاج الطفل من الضوء.",
+          "src": [
+            "H-NHS-FEVER-CHILDREN"
+          ]
+        },
+        {
+          "en": "The NHS list also includes a fit for the first time, being drowsy and hard to wake, and finding it hard to breathe.",
+          "ar": "وتضمّ القائمة أيضًا نوبة التشنّج التي تحدث لأول مرة، والنعاس الذي يصعب معه إيقاظ الطفل، وصعوبة التنفّس.",
+          "src": [
+            "H-NHS-FEVER-CHILDREN"
+          ]
+        },
+        {
+          "en": "The World Health Organization lists general danger signs in a sick child: not able to drink or breastfeed, vomiting everything, convulsions (fits), and being lethargic (unusually sleepy and hard to wake) or unconscious. Such a child needs hospital care urgently.",
+          "ar": "وتذكر منظمة الصحة العالمية علامات خطر عامة عند الطفل المريض، هي ألّا يستطيع الشرب أو الرضاعة، وأن يتقيّأ كل ما يتناوله، والتشنّجات، والخمول، أي نعاس غير معتاد يصعب معه إيقاظه، أو فقدان الوعي. وهذا الطفل يحتاج رعاية المستشفى على وجه السرعة.",
+          "src": [
+            "H-WHO-IMCI-CHART-BOOKLET"
+          ]
+        },
+        {
+          "en": "NHS reasons to call an ambulance for a seizure include a first seizure, one lasting more than 5 minutes, or another within 24 hours. In the United States, the AAP says to call if it lasts beyond 5 minutes.",
+          "ar": "عند التشنّج، تضمّ أسباب طلب الإسعاف لدى NHS أن تكون النوبة الأولى، أو أن تستمر أكثر من 5 دقائق، أو أن تتكرّر خلال 24 ساعة. وفي الولايات المتحدة، تنصح AAP بطلب الإسعاف إذا تجاوزت النوبة 5 دقائق.",
+          "src": [
+            "H-NHS-FEBRILE-SEIZURES",
+            "H-AAP-FEBRILE-SEIZURES"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "fever",
+      "child fever",
+      "baby fever",
+      "high temperature",
+      "temperature 38",
+      "baby has a temperature",
+      "hot baby",
+      "thermometer",
+      "how to take temperature",
+      "fever after vaccine",
+      "febrile seizure",
+      "fever fit",
+      "convulsion",
+      "paracetamol",
+      "ibuprofen",
+      "fever medicine",
+      "feaver",
+      "temprature",
+      "when to see doctor fever",
+      "newborn fever"
+    ],
+    "ar": [
+      "حرارة الطفل",
+      "حمى الاطفال",
+      "سخونة",
+      "سخونة الطفل",
+      "ابني مسخن",
+      "بنتي مسخنة",
+      "حرارة الرضيع",
+      "حراره البيبي",
+      "حرارة 38",
+      "حرارته ما بتنزل",
+      "ميزان حرارة",
+      "كيف اقيس حرارة ابني",
+      "حرارة بعد المطعوم",
+      "سخونة بعد الطعم",
+      "تشنج حراري",
+      "تشنجات من الحرارة",
+      "خافض حرارة للاطفال",
+      "دوا سخونة",
+      "كمادات",
+      "متى اوديه عالدكتور"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": []
+  },
+  "sources": [
+    {
+      "id": "H-NHS-FEVER-CHILDREN",
+      "title": "High temperature (fever) in children",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/fever-in-children/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-BABY-TEMPERATURE",
+      "title": "How to take your baby's temperature",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/health/how-to-take-your-babys-temperature/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-FEBRILE-SEIZURES",
+      "title": "Febrile seizures",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/febrile-seizures/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-VACCINATION-TIPS",
+      "title": "Vaccination tips for parents",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/vaccinations/vaccination-tips-for-parents/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NICE-NG143-RECOMMENDATIONS",
+      "title": "Fever in under 5s: assessment and initial management (NICE guideline NG143): Recommendations",
+      "publisher": "National Institute for Health and Care Excellence (NICE)",
+      "url": "https://www.nice.org.uk/guidance/ng143/chapter/recommendations",
+      "year": "2019",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NICE-NG143-PUBLIC",
+      "title": "Fever in under 5s: assessment and initial management (NICE guideline NG143): Information for the public",
+      "publisher": "National Institute for Health and Care Excellence (NICE)",
+      "url": "https://www.nice.org.uk/guidance/ng143/informationforpublic",
+      "year": "2019",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-AAP-FEVER-WHEN-TO-CALL",
+      "title": "Fever: When to Call the Pediatrician",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAP-TAKE-TEMPERATURE",
+      "title": "How to Take Your Child's Temperature",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/How-to-Take-a-Childs-Temperature.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAP-FEBRILE-SEIZURES",
+      "title": "Febrile Seizures in Children",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Febrile-Seizures.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAP-FEVER-AND-BABY",
+      "title": "Fever and Your Baby",
+      "publisher": "American Academy of Pediatrics (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-and-Your-Baby.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-AAP-FEBRILE-SEIZURE-GUIDELINE",
+      "title": "Neurodiagnostic Evaluation of the Child With a Simple Febrile Seizure",
+      "publisher": "American Academy of Pediatrics, Subcommittee on Febrile Seizures (clinical practice guideline, Pediatrics 2011;127(2):389-394)",
+      "url": "https://doi.org/10.1542/peds.2010-3318",
+      "year": "2011",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-CDC-AFTER-SHOTS",
+      "title": "Before, During, and After Shots",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/vaccines-children/before-during-after-shots/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-FEBRILE-SEIZURES-VACCINES",
+      "title": "Febrile Seizures and Vaccines",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/vaccine-safety/about/febrile-seizures.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-WHO-IMCI-CHART-BOOKLET",
+      "title": "Integrated Management of Childhood Illness: Chart Booklet",
+      "publisher": "World Health Organization",
+      "url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf",
+      "year": "2014",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-MOHJO-VACCINATION-PROGRAMME",
+      "title": "برنامج التطعيم الوطني",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://moh.gov.jo/EBV4.0/Root_Storage/AR/IT/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC_%D8%A7%D9%84%D8%AA%D8%B7%D8%B9%D9%8A%D9%85_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A.pdf",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    },
+    {
+      "id": "H-PLOSONE-JORDAN-FEBRILE-SEIZURES",
+      "title": "Mothers' home management practices during febrile seizures in children under six years of age in Jordan",
+      "publisher": "PLoS One (peer-reviewed journal), doi:10.1371/journal.pone.0355159",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13450764/",
+      "year": "2026",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how far the check went",
+        "verdict": "adjusted",
+        "note": "LIMIT. The checker's own web searches could not be run (the session's search budget was already used up) and page fetching was blocked (nhs.uk and ncbi.nlm.nih.gov are outside the session's allowed network). Checked in this session through PubMed only: the Jordan study in full text (PubMed Central PMC13450764, doi 10.1371/journal.pone.0355159); the age range of febrile seizures against the abstract of the AAP guideline (doi 10.1542/peds.2010-3318); three of the WHO IMCI general danger signs and the need for immediate referral, as quoted in a paper on IMCI (doi 10.1186/s12913-020-05444-7). NOT re-checked on a live page: the four NHS pages, the two NICE pages, the four HealthyChildren (AAP) pages, the two CDC pages, the WHO chart booklet and the Ministry of Health vaccination document. Those points rest on the researcher's search extracts and need a read of the live pages before release."
+      },
+      {
+        "point": "All source links, titles and years",
+        "verdict": "adjusted",
+        "note": "LIMIT. Links and titles could not be confirmed again in a live search. Confirmed: the PLoS One paper and its PubMed Central number, and the added AAP guideline. All other links are kept as the researcher found them in search results. Review dates of the NHS, AAP and CDC pages stay empty."
+      },
+      {
+        "point": "68.4% of mothers managed a febrile seizure at home properly, and 61.9% said they panicked",
+        "verdict": "adjusted",
+        "note": "PLoS One full text: 68.4% is the share of correct answers (689 of 1,008 across 84 mothers and 12 items), not a share of mothers, so it was taken out. Kept figures that are per mother: 61.9% panicked, 32.1% put something in the child's mouth, N = 84, and better knowledge went with better practice scores."
+      },
+      {
+        "point": "The NHS says it usually affects children between 6 months and 5 years old",
+        "verdict": "adjusted",
+        "note": "The researcher could not confirm the NHS age range (regional NHS pages say up to 6 years). Restated on the AAP clinical practice guideline, whose abstract (PubMed) covers simple febrile seizures in children 6 through 60 months; that guideline was added as a source."
+      },
+      {
+        "point": "The NHS also lists a fit for the first time, drowsiness, and difficulty breathing",
+        "verdict": "adjusted",
+        "note": "Drowsiness alone is too wide for an emergency sign in a feverish child; narrowed to drowsy and hard to wake, which is how the checker knows the NHS item, to be confirmed on the live page. Both NHS points now say the list includes these signs, because only six items of the NHS 999 list were seen; the full list must be copied from the live page before release."
+      },
+      {
+        "point": "The AAP advises calling the doctor right away for a child who looks very ill ...",
+        "verdict": "adjusted",
+        "note": "Moved from the urgent section to the doctor section: the AAP wording is call the doctor right away, not emergency care, and the urgent section opens by saying every sign in it needs emergency care now. The items the draft left out of the researcher's own AAP extract (severe sore throat, severe ear pain, diarrhoea) were put back, and the list was split into two points to stay readable."
+      },
+      {
+        "point": "The NHS says to call an ambulance if it is the first one, lasts more than 5 minutes, or happens again within 24 hours",
+        "verdict": "adjusted",
+        "note": "Reworded to say the NHS reasons include these three, since the researcher saw further items on the NHS febrile seizures page (twitching on one side, long drowsiness) whose wording could not be confirmed. AAP 5 minute rule kept with the country named."
+      },
+      {
+        "point": "the CDC mentions a lukewarm sponge bath for fever after vaccines",
+        "verdict": "adjusted",
+        "note": "The word lukewarm could not be tied to the CDC page (the checker knows the CDC line as a cool sponge bath). The temperature word was dropped; the difference between the CDC and the NHS and NICE on sponging is kept."
+      },
+      {
+        "point": "the AAP advises calling the doctor before giving any fever medicine to a baby under 2 months",
+        "verdict": "adjusted",
+        "note": "AAP pages differ on the age (2 months on one, 12 weeks on another) and the researcher could not tie the sentence to one page. The number was dropped (first months of life) and the point now ends on the rule all three authorities share: under 3 months, a fever needs a doctor first. Exact age to be read on the live AAP pages."
+      },
+      {
+        "point": "the NHS advises keeping the child cool after a vaccine ... and offering cool drinks",
+        "verdict": "adjusted",
+        "note": "The extract did not name the exact NHS page. Reworded to what the NHS vaccination tips page is known to say (not too many layers of clothes or blankets, give drinks); keep cool and cool drinks were dropped. To be confirmed on the live page."
+      },
+      {
+        "point": "NICE lists a sunken soft spot on a baby's head, a dry mouth, sunken eyes and no tears",
+        "verdict": "adjusted",
+        "note": "The NICE list in the researcher's extract has a fifth item, poor overall appearance; added. The NHS advice to get medical advice for a dehydrated child was moved here from the doctor section."
+      },
+      {
+        "point": "NICE advises checking on the child during the night",
+        "verdict": "removed",
+        "note": "Not deleted: merged with the NICE advice on nursery and school into one point (same recommendation, NICE NG143 home care advice)."
+      },
+      {
+        "point": "The AAP advises calling the doctor when a child younger than 2 years has a fever that lasts more than 24 hours",
+        "verdict": "removed",
+        "note": "Not deleted: merged with the NHS and NICE 5 day advice into one point that names both countries, so the two durations are read side by side and not blended. The merged point now follows the NHS line on how long a fever usually lasts, in the first section."
+      },
+      {
+        "point": "The AAP says most febrile seizures are short and do not cause brain damage",
+        "verdict": "adjusted",
+        "note": "Added the AAP step to call the child's doctor after a febrile seizure, which the researcher found on the AAP febrile seizures page but had left out of the points."
+      },
+      {
+        "point": "38.0C (100.4F) or higher ... is a true fever",
+        "verdict": "adjusted",
+        "note": "Reworded so the AAP figure is clearly tied to rectal, ear and forehead readings only; the words true fever were dropped."
+      },
+      {
+        "point": "The NHS and the AAP both say forehead strip thermometers are not accurate. They show the temperature of the skin",
+        "verdict": "adjusted",
+        "note": "The reason (skin, not body temperature) comes from the NHS page only; now attributed to the NHS."
+      },
+      {
+        "point": "NICE says to consider one of them when a child with fever seems distressed",
+        "verdict": "adjusted",
+        "note": "Country added (United Kingdom) for the NICE advice on paracetamol and ibuprofen; no dose given."
+      },
+      {
+        "point": "The AAP says they do not prevent febrile seizures",
+        "verdict": "adjusted",
+        "note": "A few words added to explain febrile seizure at its first mention."
+      },
+      {
+        "point": "A mild fever after a vaccine is a normal reaction",
+        "verdict": "adjusted",
+        "note": "Brought closer to the CDC extract: mild reactions such as fever are normal and soon go away."
+      },
+      {
+        "point": "The World Health Organization lists general danger signs in a sick child",
+        "verdict": "adjusted",
+        "note": "Added the WHO IMCI action for a child with a general danger sign (urgent hospital care) and a plainer explanation of lethargic."
+      },
+      {
+        "point": "NICE says to seek help again ... A children's doctor, a Ministry of Health health centre or your pharmacist",
+        "verdict": "adjusted",
+        "note": "Maternal and child health clinics added to the local signposting (Jordan fit)."
+      },
+      {
+        "point": "Not included: pregnancy medicine rules, Jordan emergency number",
+        "verdict": "adjusted",
+        "note": "The two standing rules on medicines in pregnancy are not in this child fever topic: no source found for them here, and the reader's own medicines are covered in the medicines topics. No sourced emergency number was found, so the urgent section names the emergency department and the ambulance without a number. Both are for the owner to decide."
+      }
+    ]
+  }
+}

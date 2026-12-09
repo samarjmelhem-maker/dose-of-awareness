@@ -7,12 +7,18 @@
 //      const answer = await server.ask({ text, lang, country, about, history });     // null when it did not work
 //      const audio = await server.speak(text, lang);                                // a Blob, or null
 // Where the server is (config.api.base):
-//   "auto"            on a web address: "api/" beside the page; inside the phone apps: config.siteUrl + "/api/"
-//   "https://…"       a full address, for the static copy and the phone apps
+//   "auto"            "api/" beside the page, and only when the server itself says it is there: the small file
+//                     assets/js/server-flag.js says "false" on a plain file host and "true" when the campaign server
+//                     serves it. A static copy therefore never sends a request that fails.
+//   "https://…"       a full address, for a static copy or a phone app that uses a server somewhere else
 //   ""                no server: every call returns quietly with nothing
 // Every failure is silent: the app then answers from the phone as it always can.
-// env (all optional, for the conversation and for the checks): { fetch, location, storage, preview, inFrame }
-//   Inside the preview frame, where requests to other addresses are blocked, nothing is called at all.
+// env (all optional, for the conversation and for the checks): { fetch, location, storage, preview, inFrame, serverHere }
+//   preview: true     the conversation says that this is the preview frame, where requests to other addresses are
+//                     blocked: nothing is called at all.
+//   serverHere        overrides the flag file (used by the checks).
+
+import { serverHere as flagFile } from "../server-flag.js";
 
 const PROBE_MS = 4000;
 const ASK_MS = 20000;
@@ -36,9 +42,7 @@ export function createServerEngine({ config = {}, env = {} } = {}) {
   // A frame that cannot reach its own server: the preview frame, or a framed page with no web address of its own.
   // A page framed by the institution's site (?embed=1) has its own address and may call its server as usual.
   function blockedFrame() {
-    // The preview frame hands the conversation a capability object (the only thing with a use() function).
-    const preview = env.preview === true || Object.keys(env).some((k) => env[k] && typeof env[k] === "object" && typeof env[k].use === "function");
-    if (preview) return true;
+    if (env.preview === true) return true;
     let framed = false;
     if (typeof env.inFrame === "boolean") framed = env.inFrame;
     else {
@@ -61,13 +65,10 @@ export function createServerEngine({ config = {}, env = {} } = {}) {
     const full = (address) => address.replace(/\/+$/, "") + "/api/";
     if (/^https?:\/\//i.test(setting)) return full(setting);
     if (setting !== "auto") return "";
+    // "auto": only when the campaign server itself serves these pages (it then answers the flag file with "true").
+    const here = typeof env.serverHere === "boolean" ? env.serverHere : flagFile === true;
+    if (!here) return "";
     const protocol = (loc && loc.protocol) || "";
-    // Inside the phone apps the pages are packed with the app, so the server is at the public address.
-    const packed = Boolean(g.Capacitor) || /^(capacitor|ionic):$/.test(protocol);
-    if (packed) {
-      const site = typeof config.siteUrl === "string" ? config.siteUrl.trim() : "";
-      return /^https?:\/\//i.test(site) ? full(site) : "";
-    }
     if (!/^https?:$/.test(protocol)) return "";
     try {
       return new URL("api/", (g.document && g.document.baseURI) || loc.href).href;

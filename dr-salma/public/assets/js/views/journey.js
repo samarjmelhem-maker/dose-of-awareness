@@ -6,7 +6,7 @@
 // always shown. No age and no date of birth is kept.
 // What it costs: nothing.
 
-import { chipsFor } from "./sources.js";
+import { chipsFor, cardStamp } from "./sources.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -103,6 +103,7 @@ export function mount(root, ctx) {
       } }, el("span", { text: (card.chip && card.chip[lang]) || card.title }), el("span", { class: "fold__mark", "aria-hidden": "true" })),
       el("div", { class: "qa__a", id: pid, role: "region", "aria-labelledby": pid + "-b", hidden: !isOpen },
         el("p", { text: card[lang] || card.en || "" }),
+        cardStamp(ctx, card.id),
         chipsFor(ctx, card.sources),
         el("button", { class: "linkbtn", type: "button", dataset: { act: "ask-card" }, onClick: () => ctx.ask({ cardId: card.id }) }, ctx.icon ? ctx.icon("talk") : null, t("journey.askThis"))));
   }

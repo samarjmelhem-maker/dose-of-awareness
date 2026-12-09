@@ -485,8 +485,8 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null }
     const by = eyeY + 0.262 + raise * 0.055;
     const P0 = [side * 0.162, by - 0.016 + inner * 0.055];
     const C1 = [side * 0.3, by + 0.056 + inner * 0.024 + raise * 0.01];
-    const C2 = [side * 0.54, by + 0.114 + raise * 0.016];
-    const P3 = [side * 0.69, by + 0.012 - inner * 0.014];
+    const C2 = [side * 0.51, by + 0.112 + raise * 0.016];
+    const P3 = [side * 0.645, by + 0.02 - inner * 0.014];
     const N = 18;
     const topPts = [];
     const botPts = [];

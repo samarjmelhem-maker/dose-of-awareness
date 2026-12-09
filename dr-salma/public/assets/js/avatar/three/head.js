@@ -7,7 +7,7 @@ import { FACE } from "./face-paint.js";
 
 // Size and place of the head inside the upper body (metres, chest space).
 export const HEAD = {
-  scale: 0.118,
+  scale: 0.121,
   centre: [0, 1.638, 0.012], // centre of the skull
   pivot: [0, 1.494, -0.012], // where the head turns on the neck
 };
@@ -43,7 +43,7 @@ export function skullPoint(ux, uy, uz, features = true) {
   // below the eyes the outline is fuller than a ball: a soft oval that keeps its cheeks
   const side = Math.hypot(ux, uz) || 1e-6;
   const full = Math.pow(side, -0.17 * smooth(0.0, -0.45, uy));
-  let x = ux * 0.815 * full;
+  let x = ux * 0.79 * full;
   let y = uy;
   let z = uz * (uz > 0 ? 0.94 : 1.03);
   const low = smooth(0.02, -1.0, uy);

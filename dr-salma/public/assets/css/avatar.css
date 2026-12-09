@@ -1,4 +1,6 @@
 /* Dr Salma: the look and the movements of her 2D drawn form.
+   The drawing is turned over left to right inside the picture (see figure.js), so a
+   positive x or a clockwise turn in these rules shows the other way round on screen.
    The drawing itself is built by assets/js/avatar/flat/; this sheet shows the
    right mouth shape, lids and hands and holds every movement. The script only
    sets data attributes on .s-fig (data-state, data-expr, data-g, data-m,
@@ -61,7 +63,7 @@
 /* ---------------------------------------------------------------- head */
 .s-hp { transform-origin: 200px 300px; transform: rotate(calc(var(--s-lx, 0) * 1.4deg)); transition: transform 0.5s cubic-bezier(0.3, 1.1, 0.5, 1); }
 .s-fig[data-state="listening"] .s-hp { transform: rotate(-3.2deg); }
-.s-fig[data-state="thinking"] .s-hp { transform: rotate(2.4deg) translateY(-1px); }
+.s-fig[data-state="thinking"] .s-hp { transform: rotate(-2.4deg) translateY(-1px); }
 .s-fig[data-state="concerned"] .s-hp { transform: translateY(1.5px); }
 .s-hs { transform-origin: 200px 300px; animation: s-sway 7s ease-in-out infinite; }
 @keyframes s-sway { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(1deg) translateY(1px); } }

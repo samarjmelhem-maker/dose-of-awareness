@@ -133,7 +133,8 @@ export function createFlat(container, opts = {}) {
     let x = -look2.x * 4.4 + drift.x;
     let y = look2.y * 3 + drift.y;
     if (state === "thinking") {
-      x += 4.2;
+      // up and to the viewer's right, as in her 3D form
+      x -= 4.2;
       y -= 3.4;
     }
     setVar("--s-gx", clamp(x, -5.4, 5.4).toFixed(2));
@@ -166,7 +167,8 @@ export function createFlat(container, opts = {}) {
       drift.y = 0;
       eyeTimer = later(wander, 1700 + Math.random() * 2600);
     } else {
-      const wide = state === "thinking" ? 1.8 : 1;
+      // while thinking the eyes stay up and to one side, so they wander less
+      const wide = state === "thinking" ? 0.7 : 1;
       drift.x = (Math.random() * 2 - 1) * 2 * wide;
       drift.y = (Math.random() * 2 - 1) * 1.1;
       eyeTimer = later(wander, 320 + Math.random() * 700);

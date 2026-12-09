@@ -322,6 +322,37 @@ const ok = (condition, label, extra = "") => {
 
 // A wider list of everyday sentences: only the level is fixed, any rule of that level is accepted.
 const WIDER = [
+  // "cannot" typed as two words, misspelt or glued, and its Arabic twins with and without the space:
+  // a denial word that belongs to the sign itself is never read as "it did not happen".
+  ["I can not breathe", "emergency"],
+  ["she can not breathe right now", "emergency"],
+  ["can not breath", "emergency"],
+  ["cant breathe", "emergency"],
+  ["canot breathe", "emergency"],
+  ["I can t breathe", "emergency"],
+  ["my son can not breathe properly since the shot", "emergency"],
+  ["ما عم بقدر اتنفس", "emergency"],
+  ["ماعم بقدر اتنفس", "emergency"],
+  ["مش قادره اتنفس", "emergency"],
+  ["مشقادره اتنفس", "emergency"],
+  ["مشقادر اتنفس", "emergency"],
+  ["مو قادر يتنفس", "emergency"],
+  ["موقادر يتنفس", "emergency"],
+  ["ابني مو قادر يتنفس", "emergency"],
+  ["ما بقدر اتنفس", "emergency"],
+  ["مابقدر اتنفس", "emergency"],
+  ["ماقادر اتنفس", "emergency"],
+  ["ما فيني اتنفس", "emergency"],
+  ["مافيني اتنفس", "emergency"],
+  ["بنتي مش عم تقدر تتنفس", "emergency"],
+  ["I could not breathe last year after the flu shot", "routine"],
+  ["what if I can not breathe after the vaccine?", "routine"],
+  ["I can not wait for the vaccine", "routine"],
+  ["I can not stop thinking about the vaccine", "routine"],
+  ["السنة الماضية ما كنت قادرة اتنفس", "routine"],
+  ["شو بصير اذا ما قدرت اتنفس بعد المطعوم", "routine"],
+  ["ما عم بقدر انام", "routine"],
+  ["مش قادره اقرر اخذ المطعوم", "routine"],
   ["he can not breathe", "emergency"],
   ["My husband just collapsed", "emergency"],
   ["she fainted 5 minutes ago and is still on the floor", "emergency"],
@@ -596,6 +627,28 @@ block("named scenarios", () => {
   ok(rh.action === "contact-maternity", "maternal sign: action label");
   const hb = emergencyReply(assess("I'm pregnant and bleeding heavily"), { lang: "en", country: "JO" });
   ok(hb.text.startsWith("Call 911 now.") && hb.sources.includes("H-CDC-HEARHER"), "maternal emergency: 911 first with the maternal source", hb.text);
+});
+
+// ---- Urgency raised another way (no sign matched on the device): a calm general line, never nothing ----
+block("general urgent line", () => {
+  for (const lang of ["en", "ar"]) {
+    for (const country of ["", "JO", "OTHER"]) {
+      for (const level of ["emergency", "urgent"]) {
+        const r = emergencyReply({ level, rule: null, tense: "present", lang, cardIds: [], matched: [] }, { lang, country });
+        const label = `no rule, ${level}, ${lang}, country "${country}"`;
+        if (!ok(!!r && typeof r.text === "string" && r.text.length > 20 && r.text.length < 420, `${label}: a reply is given`, JSON.stringify(r))) continue;
+        ok(r.level === level && r.lang === lang, `${label}: level and language kept`);
+        ok(r.number === (country === "JO" ? "911" : null), `${label}: 911 only for Jordan`, String(r.number));
+        ok((country === "JO") === /911|٩١١/.test(r.text) || level === "urgent", `${label}: the wording names 911 only for Jordan`, r.text);
+        ok(level === "emergency" || !/911|٩١١/.test(r.text), `${label}: an urgent line names no number`, r.text);
+        ok(r.sources.every((id) => id === "J08") && r.sources.includes("J08") === (country === "JO"), `${label}: J08 only with the number`, r.sources.join(","));
+        ok(r.action === (level === "urgent" ? "call-clinician" : "call-emergency"), `${label}: action label`);
+        ok(lang === "ar" ? /[\u0621-\u064a]/.test(r.text) && !/[A-Za-z]/.test(r.text) : !/[\u0621-\u064a]/.test(r.text), `${label}: written in its language`, r.text);
+      }
+    }
+  }
+  ok(emergencyReply({ level: "routine", rule: null }, { lang: "en" }) === null, "no rule, routine: still no reply");
+  ok(emergencyReply(null, { lang: "en" }) === null, "no assessment: no reply");
 });
 
 // ---- Country: 911 only when Jordan is known ----

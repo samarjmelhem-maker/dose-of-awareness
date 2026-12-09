@@ -121,14 +121,17 @@ async function startFake() {
 
 // The safety check, the search, the wording and the data: the very files the app loads.
 const realSafety = true;
-const shared = await loadShared(root);
+const shipped = await loadShared(root);
+// The settings file ships with the paid AI switched off. These checks exercise the server with the owner's switch on
+// ("smart"); section 7 checks the shipped setting itself.
+const shared = { ...shipped, config: { ...shipped.config, ai: { ...(shipped.config.ai || {}), mode: "smart" } } };
 const { kb, health, modules } = shared;
 const hasTopics = (health.topics || []).length > 0;
 
 const running = [];
-async function startApp(env) {
+async function startApp(env, use = shared) {
   const dir = await mkdtemp(path.join(tmpdir(), "salma-api-"));
-  const built = await createApp({ env: { DATA_DIR: dir, TRUST_PROXY: "1", ...env }, appRoot: root, shared });
+  const built = await createApp({ env: { DATA_DIR: dir, TRUST_PROXY: "1", ...env }, appRoot: root, shared: use });
   const server = await new Promise((resolve) => {
     const s = built.app.listen(0, "127.0.0.1", () => resolve(s));
   });
@@ -486,6 +489,17 @@ section("7. With no AI, no speech and no password");
   check("no password set: the logbook data is closed", sum.status === 503);
   const gaps = B.database.listGaps(10);
   check("LOG_UNANSWERED off: the unanswered question is counted, its wording is not kept", gaps.length === 1 && gaps[0].question === "" && gaps[0].n === 1);
+
+  // The settings file as it ships: the paid AI is off even when the server holds a key, until the owner switches it on.
+  check("the shipped settings keep the paid AI off", (shipped.config.ai || {}).mode === "off" && shipped.config.live && shipped.config.live.on === false);
+  const S = await startApp({ AI_API_URL: fake.url + "/chat", AI_API_KEY: "test-key-chat", AI_MODEL: "test-model" }, shipped);
+  const hs = await call(S, "/api/health");
+  check("shipped settings: health reports the AI off although a key is set", hs.data?.ok === true && hs.data.ai === false);
+  const calls = fake.aiCalls;
+  const rs = await ask(S, { text: unknownQuestion("en", 1), lang: "en" });
+  check("shipped settings: an unknown question gets the careful answer and the AI is never called", rs.data?.engine === "bridge" && fake.aiCalls === calls);
+  const cs = await ask(S, { text: kb.cards[2].chip.en, lang: "en" });
+  check("shipped settings: reviewed answers are given as usual", cs.data?.engine === "reviewed" && fake.aiCalls === calls);
 }
 
 section("8. Spoken answers and the disk store");
@@ -692,16 +706,39 @@ section("12. The browser's side of the API (engine-server.js)");
   };
   const framed = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: counting, inFrame: true, location: { protocol: "about:", origin: "null", href: "about:srcdoc" } } });
   check("inside a frame with no address of its own nothing is called", framed.base === "" && (await framed.probe()).ok === false && reached === 0);
-  const preview = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: counting, inFrame: true, sandbox: { use() {} }, location: { protocol: "https:", origin: "https://preview.example", hostname: "preview.example", href: "https://preview.example/a" } } });
+  const preview = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: counting, inFrame: true, preview: true, location: { protocol: "https:", origin: "https://preview.example", hostname: "preview.example", href: "https://preview.example/a" } } });
   check("inside the preview frame nothing is called", preview.base === "" && (await preview.ask({ text: "x" })) === null && reached === 0);
   const embedded = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: counting, inFrame: true, location: { protocol: "https:", origin: "https://www.example.edu.jo", hostname: "www.example.edu.jo", href: "https://www.example.edu.jo/app/?embed=1" } } });
   check("embedded in the institution's page the server is still used", (await embedded.probe()).ok === true && reached === 1);
+  const quietHelper = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: counting, inFrame: false, helper: { use() {} }, location: { protocol: "https:", origin: "https://app.example", href: "https://app.example/a" } } });
+  check("the preview frame is known from the flag alone, never guessed from an object", quietHelper.base === A.url + "/api/");
+  const here = { protocol: "https:", origin: "https://app.example", hostname: "app.example", href: "https://app.example/dr-salma/index.html?lang=en#talk" };
+  const before = reached;
+  const staticCopy = createServerEngine({ config: { api: { base: "auto" } }, env: { storage: null, fetch: counting, inFrame: false, location: here } });
+  check("a static copy (flag file says false): no server is looked for, no request is sent", staticCopy.base === "" && (await staticCopy.probe()).ok === false && (await staticCopy.ask({ text: "x" })) === null && reached === before);
+  staticCopy.event("open", { lang: "ar", route: "talk" });
+  await new Promise((r) => setTimeout(r, 60));
+  check("a static copy sends no counts either", reached === before);
+  const unset = createServerEngine({ config: {}, env: { storage: null, fetch: counting, inFrame: false, location: here } });
+  check("with no setting at all a static copy stays quiet", unset.base === "" && reached === before);
+  const web = createServerEngine({ config: { api: { base: "auto" } }, env: { storage: null, fetch: counting, inFrame: false, serverHere: true, location: here } });
+  check("served by the campaign server (flag true): the server is beside the page", web.base === "https://app.example/dr-salma/api/");
   const phone = createServerEngine({ config: { siteUrl: A.url, api: { base: "auto" } }, env: { storage: null, fetch: counting, inFrame: false, location: { protocol: "capacitor:", origin: "capacitor://localhost", hostname: "localhost", href: "capacitor://localhost/index.html" } } });
-  check("inside the phone app the public address is the server", phone.base === A.url + "/api/" && (await phone.probe()).ok === true);
-  const web = createServerEngine({ config: {}, env: { storage: null, fetch: counting, inFrame: false, location: { protocol: "https:", origin: "https://app.example", hostname: "app.example", href: "https://app.example/dr-salma/index.html?lang=en#talk" } } });
-  check("on a web address the server is looked for beside the page", web.base === "https://app.example/dr-salma/api/");
-  const auto = createServerEngine({ config: {}, env: { storage: null, fetch: withVisitor, location: { protocol: "file:", href: "file:///x/index.html" } } });
+  check("inside the phone app \"auto\" looks for no server", phone.base === "" && reached === before);
+  const phoneFull = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: counting, inFrame: false, location: { protocol: "capacitor:", origin: "capacitor://localhost", hostname: "localhost", href: "capacitor://localhost/index.html" } } });
+  check("inside the phone app a full address is the server", phoneFull.base === A.url + "/api/" && (await phoneFull.probe()).ok === true);
+  const auto = createServerEngine({ config: { api: { base: "auto" } }, env: { storage: null, fetch: withVisitor, serverHere: true, location: { protocol: "file:", href: "file:///x/index.html" } } });
   check("opened as a file: no server is looked for", auto.base === "");
+
+  // The flag file itself: "false" on disk, "true" from the server, the same address.
+  const disk = await readFile(path.join(root, "public", "assets", "js", "server-flag.js"), "utf8");
+  check("the flag file on disk says false", /export const serverHere = false;/.test(disk) && !/serverHere = true/.test(disk));
+  const served = await fetch(A.url + "/assets/js/server-flag.js");
+  const servedText = await served.text();
+  check("the server answers the flag file with true", served.status === 200 && /javascript/.test(served.headers.get("content-type") || "") && /export const serverHere = true;/.test(servedText) && !/serverHere = false/.test(servedText), servedText);
+  check("the flag file is never kept by the browser", /no-store/.test(served.headers.get("cache-control") || ""));
+  const flagModule = await import("data:text/javascript," + encodeURIComponent(servedText));
+  check("the served flag file is a module that exports true", flagModule.serverHere === true);
 }
 
 section("13. Nothing about the visitor is stored");

@@ -4,7 +4,7 @@
 // groups that have topics. A question button goes to the conversation, where Dr Salma answers. A topic opens its page.
 // What it costs: nothing. Everything is read from the knowledge kept inside the app.
 
-import { chipsFor } from "./sources.js";
+import { chipsFor, cardStamp } from "./sources.js";
 
 const VACCINES = "vaccines";
 const MODULES = ["winter", "pregnancy", "children", "cancer", "after", "access"];
@@ -106,7 +106,9 @@ export function mount(root, ctx) {
   }
 
   function isPending(topic) {
-    return (ctx.config.review && ctx.config.review.health) === "pending" && !(topic.review && topic.review.status === "approved");
+    if (topic.review && topic.review.status === "approved") return false;
+    if (typeof ctx.isSignedOff === "function" && ctx.isSignedOff(topic.id)) return false; // signed on the campaign server
+    return (ctx.config.review && ctx.config.review.health) === "pending";
   }
 
   function paintResults() {
@@ -153,6 +155,7 @@ export function mount(root, ctx) {
     const tip = el("article", { class: "tabcard tip", dataset: { tab: t("learn.tip"), card: card.id } },
       el("h2", { class: "tip__q", text: card.chip[lang] }),
       el("p", { class: "tip__a", text: card[lang] }),
+      cardStamp(ctx, card.id),
       chipsFor(ctx, card.sources),
       el("div", { class: "row" },
         el("button", { class: "btn btn--primary", type: "button", dataset: { act: "tip-ask" }, onClick: () => ctx.ask({ cardId: card.id }) }, ctx.icon ? ctx.icon("talk") : null, t("learn.tipAsk"))));

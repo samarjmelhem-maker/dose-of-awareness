@@ -483,7 +483,7 @@ export function buildBody(look, { lang = "ar", alive = () => true } = {}) {
   // badge on the breast pocket
   const badge = paintBadge(look, lang);
   const badgeTex = canvasTexture(badge.canvas);
-  const bx = -0.08;
+  const bx = -0.087;
   const by = 1.236;
   const bz = torsoFront(bx, by);
   const slope = (torsoFront(bx + 0.01, by) - torsoFront(bx - 0.01, by)) / 0.02;

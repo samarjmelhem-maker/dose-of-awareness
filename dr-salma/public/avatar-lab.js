@@ -57,8 +57,9 @@ function press(made, name) {
 }
 
 // ---------------------------------------------------------------- speech from sound
-// A test tone in place of a voice: a buzzing note whose colour sweeps from dark to bright and
-// whose loudness pulses like syllables. Her mouth is driven from its live spectrum.
+// A test tone in place of a voice: a buzzing note whose colour sweeps from dark (rounded
+// vowels) through open and bright ones, then a hiss (as in "s"), while its loudness pulses
+// like syllables. Her mouth is driven from the live spectrum of this sound.
 function sweep(audible) {
   stopSound();
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -66,31 +67,72 @@ function sweep(audible) {
   const ctx = new AC();
   const analyser = ctx.createAnalyser();
   analyser.fftSize = 1024;
-  analyser.smoothingTimeConstant = 0.55;
+  analyser.smoothingTimeConstant = 0.5;
+  const t = ctx.currentTime;
+  // the buzz and its colour
   const buzz = ctx.createOscillator();
   buzz.type = "sawtooth";
-  buzz.frequency.value = 190;
+  buzz.frequency.value = 125;
   const colour = ctx.createBiquadFilter();
   colour.type = "bandpass";
-  colour.Q.value = 2.2;
-  const t = ctx.currentTime;
-  colour.frequency.setValueAtTime(320, t);
-  colour.frequency.exponentialRampToValueAtTime(900, t + 1.6);
-  colour.frequency.exponentialRampToValueAtTime(2600, t + 3.4);
-  colour.frequency.exponentialRampToValueAtTime(6500, t + 5);
-  colour.frequency.exponentialRampToValueAtTime(420, t + 7);
+  colour.Q.value = 5;
+  colour.frequency.setValueAtTime(230, t);
+  colour.frequency.setValueAtTime(230, t + 1.2);
+  colour.frequency.exponentialRampToValueAtTime(820, t + 1.7);
+  colour.frequency.setValueAtTime(820, t + 2.7);
+  colour.frequency.exponentialRampToValueAtTime(2500, t + 3.2);
+  colour.frequency.setValueAtTime(2500, t + 4.2);
+  colour.frequency.exponentialRampToValueAtTime(500, t + 5.9);
+  // while the tone is dark everything above it is cut away, as with rounded lips
+  const lips = ctx.createBiquadFilter();
+  lips.type = "lowpass";
+  lips.Q.value = 0.7;
+  lips.frequency.setValueAtTime(300, t);
+  lips.frequency.setValueAtTime(300, t + 1.2);
+  lips.frequency.exponentialRampToValueAtTime(12000, t + 1.7);
+  const lips2 = ctx.createBiquadFilter();
+  lips2.type = "lowpass";
+  lips2.frequency.setValueAtTime(300, t);
+  lips2.frequency.setValueAtTime(300, t + 1.2);
+  lips2.frequency.exponentialRampToValueAtTime(12000, t + 1.7);
+  const voiced = ctx.createGain();
+  voiced.gain.setValueAtTime(1, t);
+  voiced.gain.setValueAtTime(1, t + 4.2);
+  voiced.gain.linearRampToValueAtTime(0, t + 4.35);
+  voiced.gain.setValueAtTime(0, t + 5.3);
+  voiced.gain.linearRampToValueAtTime(1, t + 5.45);
+  // the hiss
+  const noise = ctx.createBufferSource();
+  const samples = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const fill = samples.getChannelData(0);
+  for (let i = 0; i < fill.length; i++) fill[i] = Math.random() * 2 - 1;
+  noise.buffer = samples;
+  noise.loop = true;
+  const sharp = ctx.createBiquadFilter();
+  sharp.type = "highpass";
+  sharp.frequency.value = 4800;
+  const hiss = ctx.createGain();
+  hiss.gain.setValueAtTime(0, t);
+  hiss.gain.setValueAtTime(0, t + 4.25);
+  hiss.gain.linearRampToValueAtTime(0.5, t + 4.4);
+  hiss.gain.setValueAtTime(0.5, t + 5.25);
+  hiss.gain.linearRampToValueAtTime(0, t + 5.4);
+  // syllables
   const syllables = ctx.createGain();
-  syllables.gain.value = 0.55;
+  syllables.gain.value = 0.6;
   const pulse = ctx.createOscillator();
-  pulse.frequency.value = 3.6;
+  pulse.frequency.value = 3.4;
   const depth = ctx.createGain();
-  depth.gain.value = 0.55;
+  depth.gain.value = 0.5;
   pulse.connect(depth).connect(syllables.gain);
   const out = ctx.createGain();
   out.gain.value = audible ? 0.06 : 0;
-  buzz.connect(colour).connect(syllables).connect(analyser);
+  buzz.connect(colour).connect(lips).connect(lips2).connect(voiced).connect(syllables);
+  noise.connect(sharp).connect(hiss).connect(syllables);
+  syllables.connect(analyser);
   analyser.connect(out).connect(ctx.destination);
   buzz.start();
+  noise.start();
   pulse.start();
   const data = new Uint8Array(analyser.frequencyBinCount);
   const read = () => {
@@ -106,9 +148,7 @@ function sweep(audible) {
   say(audible ? "Test tone playing…" : "Silent test tone running…");
 }
 function stopSound() {
-  if (lab.level) {
-    lab.level = null;
-  }
+  lab.level = null;
   if (lab.tone) {
     clearTimeout(lab.tone.timer);
     try {

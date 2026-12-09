@@ -65,7 +65,8 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
   const live = createLiveEngine({ config, env: E, tools: { onSources: toolSources, onUrgency: toolUrgency } });
   const artifact = createArtifactEngine({ kb, health, index, retrieval, config, env: E, onChange: () => refresh() });
   // The campaign's own server, when the app is served by one. Asked once whether it is there and what it offers.
-  const server = env.server !== undefined ? env.server : safeMake(() => createServerEngine({ config, env: E }));
+  // (the server part is told through a flag whether this is the preview frame, where no server can be reached)
+  const server = env.server !== undefined ? env.server : safeMake(() => createServerEngine({ config, env: { ...E, preview: !!artifact.available } }));
   let serverHas = { ok: false, ai: false, voice: false };
   let signedOff = {}; // the specialists' sign-off by card or topic id, read from the server
   function safeMake(fn) {
@@ -76,7 +77,12 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     }
   }
 
+  // "ai.mode" governs the routes that may cost the owner money (the campaign server's AI, the live written assistant).
   const aiMode = () => (["smart", "always", "off"].includes(config.ai?.mode) ? config.ai.mode : "smart");
+  // The preview frame's own AI costs the owner nothing: it may be used when the frame offers it, unless ai.preview is false.
+  const previewAI = () => config.ai?.preview !== false && artifact.canAsk();
+  const reviewOf = (what) => (config.review?.[what] === "reviewed" ? "reviewed" : "pending");
+  const approved = (ids) => ids.length > 0 && ids.every((id) => signedOff?.[id]?.status === "approved");
   const FIRST_MS = Number(config.ai?.firstTextMs) > 0 ? Number(config.ai.firstTextMs) : 10000; // to the first words
   const TOTAL_MS = Number(config.ai?.totalMs) > 0 ? Number(config.ai.totalMs) : 20000; // for the whole answer
   const knownSource = (id) => !!(kb?.sources?.[id] || health?.sources?.[id]);
@@ -142,18 +148,19 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     if (dead) return;
     const mode = aiMode();
     const agreed = S.consent.live !== false; // "No thanks, answer from this device" also keeps the server's AI away
-    const liveChat = online && agreed && live.canChat();
+    const liveChat = mode !== "off" && online && agreed && live.canChat();
     const liveVoice = online && agreed && live.canVoice();
-    const serverAI = online && agreed && serverHas.ai;
+    const serverAI = mode !== "off" && online && agreed && serverHas.ai;
+    const frameAI = online && previewAI();
     const can = {
-      ai: mode !== "off" && (serverAI || artifact.canAsk() || liveChat),
+      ai: serverAI || frameAI || liveChat,
       listen: liveVoice || artifact.can.dictation || !!browserSpeech(),
       speak: artifact.can.tts || device.hasClips() || device.canDeviceVoice() || liveVoice || (online && agreed && serverHas.voice),
       liveVoice,
       openOwnPage: false
     };
     can.openOwnPage = inFrame && !can.listen && !!config.siteUrl;
-    const engine = live.inCall() ? "live" : mode === "off" ? "device" : serverAI ? "server" : artifact.canAsk() ? "artifact" : liveChat ? "live" : "device";
+    const engine = live.inCall() ? "live" : serverAI ? "server" : frameAI ? "artifact" : liveChat ? "live" : "device";
     const same = engine === S.engine && Object.keys(can).every((k) => can[k] === S.can[k]);
     if (!same) set({ can, engine });
   }
@@ -437,7 +444,9 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
       cardIds: uniq(ans.cardIds),
       topicIds: uniq(ans.topicIds),
       sources,
-      pending: (!!ans.pending || healthPending(sources)) && !(uniq(ans.topicIds).length && uniq(ans.topicIds).every((id) => signedOff?.[id]?.status === "approved")),
+      pending: (!!ans.pending || healthPending(sources)) && !approved(uniq(ans.topicIds)),
+      // the vaccine answers: under review until the specialists sign (review.vaccines), or until this card is signed off on the server
+      awaiting: reviewOf("vaccines") !== "reviewed" && uniq(ans.cardIds).length > 0 && !approved(uniq(ans.cardIds)),
       done: true,
       followUps: ans.followUps || [],
       nextStep: ans.nextStep || null
@@ -466,13 +475,15 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
   }
 
   // The AIs that may write this answer, in order: the campaign's server, the preview frame, the live written assistant.
+  // With ai.mode "off" only the preview frame's own AI remains (it costs the owner nothing), and only where it is offered.
   function aiRoutes() {
-    if (!online || aiMode() === "off") return [];
+    if (!online) return [];
+    const paid = aiMode() !== "off";
     const agreed = S.consent.live !== false;
     const list = [];
-    if (agreed && serverHas.ai && server) list.push("server");
-    if (artifact.canAsk()) list.push("artifact");
-    if (agreed && live.canChat()) list.push("live");
+    if (paid && agreed && serverHas.ai && server) list.push("server");
+    if (previewAI()) list.push("artifact");
+    if (paid && agreed && live.canChat()) list.push("live");
     return list;
   }
 
@@ -619,7 +630,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
         c = null;
       }
       if (c && c.question && Array.isArray(c.options) && c.options.length) {
-        pendingClarify = { text: q, options: c.options, via };
+        pendingClarify = { text: q, options: c.options, via, lang };
         const followUps = c.options.map((o) => ({ label: o.label, value: o.value }));
         const turn = addTurn({ text: c.question, lang, via, kind: "clarify", engine: "device", followUps });
         emit("clarify", { question: c.question, options: c.options });
@@ -634,7 +645,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     const prepared = device.answer({ text: query, lang, country: S.country, cardId: card?.id, topicId: topic?.id, sectionKey: opts.sectionKey });
     const lead = persona.leadIn(q, lang, S.about);
     const mode = aiMode();
-    const wantAI = !button && mode !== "off" && (mode === "always" || !prepared.confident);
+    const wantAI = !button && (mode === "always" || !prepared.confident);
     const fromDevice = () => {
       const t = deliver(null, prepared, { engine: "device", lang, via, lead, clipId: prepared.clipId });
       if (live.inCall() && t) live.tell(`The page has just shown this reviewed answer in writing, for the question "${q}": ${prepared.text.slice(0, 600)} Do not repeat it in full; offer to explain any part of it.`);
@@ -741,7 +752,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     const opt = p.options.find((o) => o === value || o.value === value || o.label === value) || { label: String(value), value: String(value) };
     pendingClarify = null;
     touch();
-    const lang = S.lang;
+    const lang = p.lang === "en" || p.lang === "ar" ? p.lang : S.lang; // the language the question was asked in
     if (opt.cardId && device.card(opt.cardId)) return ask(opt.label, { via: "chip", cardId: opt.cardId });
     if (device.card(opt.value)) return ask(opt.label, { via: "chip", cardId: opt.value });
     if (device.topic(opt.value)) return ask(opt.label, { via: "chip", topicId: opt.value });
@@ -782,7 +793,7 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     const had = S.turns.find((t) => t.kind === "greeting");
     if (had) return had;
     const followUps = device.starters(S.lang, S.about);
-    const turn = addTurn({ text: persona.greeting(S.lang, S.about), lang: S.lang, via: "text", kind: "greeting", engine: "device", followUps });
+    const turn = addTurn({ text: persona.greeting(S.lang, S.about, reviewOf("vaccines")), lang: S.lang, via: "text", kind: "greeting", engine: "device", followUps });
     emit("suggest", followUps);
     av.face("smile");
     av.auto(turn.text, S.lang);
@@ -1096,9 +1107,12 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     live.stopChat();
     stopSpeech();
     pendingClarify = null;
-    set({ lang: l });
+    // Only her greeting so far: it is said again in the new language. A conversation under way keeps its turns.
+    const onlyGreeting = S.turns.length > 0 && S.turns.every((t) => t.role === "salma" && t.kind === "greeting");
+    set(onlyGreeting ? { lang: l, turns: [] } : { lang: l });
     if (inCall) emit("notice", { code: "lang-changed", text: persona.notice("lang-changed", l) });
     emit("suggest", device.starters(l, S.about));
+    if (onlyGreeting) greet();
   }
 
   function setCountry(country) {
@@ -1141,9 +1155,14 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     stash = { sources: [], cardIds: [] };
     lastLive = { id: null, at: 0 };
     lastUserText = "";
-    for (const key of ["visit", "about", "country"]) store.remove(key);
+    // Every personal trace kept on this device goes: the questions, "My visit" notes and ticks, the game score, who the
+    // questions were about, the place of care. Only the language and the 3D/2D choice stay.
+    const keep = ["lang", "avatarMode"].map((key) => [key, store.get(key, null)]);
+    if (typeof store.clearAll === "function") safe(() => store.clearAll());
+    for (const key of ["visit", "visitChecks", "about", "country", "myths", "mythsSeen", "learnTab", "journeyTrack", "sound", "dictationNoted"]) store.remove(key);
+    for (const [key, value] of keep) if (value !== null && value !== undefined) store.set(key, value);
     tabStore.remove("consent.live");
-    set({ turns: [], visit: { questions: [], steps: [] }, about: "", country: config.country || "", consent: { live: null }, busy: inflight > 0, voice: "off", sessionMs: 0 });
+    set({ turns: [], visit: { questions: [], steps: [] }, about: "", country: config.country || "", sound: true, consent: { live: null }, busy: inflight > 0, voice: "off", sessionMs: 0 });
     refresh();
     av.face("neutral");
     av.state("idle");
@@ -1193,7 +1212,12 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
         if (dead || !has) return;
         serverHas = { ok: !!has.ok, ai: !!has.ai, voice: !!has.voice };
         refresh();
-        if (serverHas.ok && typeof server.review === "function") return Promise.resolve(server.review()).then((map) => (signedOff = map && typeof map === "object" ? map : {}));
+        if (serverHas.ok && typeof server.review === "function") {
+          return Promise.resolve(server.review()).then((map) => {
+            signedOff = map && typeof map === "object" ? map : {};
+            emit("review", signedOff); // the page takes the "awaiting review" stamp off what the specialists signed
+          });
+        }
       })
       .catch(() => {});
   }
@@ -1223,6 +1247,8 @@ export function createConversation({ kb, health = null, config = {}, env = {} } 
     unlock: touch,
     server, // for the page's own use: anonymous counts, feedback, the sign-off list (null when there is no server)
     suggestions: () => device.starters(S.lang, S.about),
+    // the specialists' sign-off read from the server: { "<card or topic id>": { status, reviewer, at } } ({} with no server)
+    signedOff: () => signedOff,
     get state() {
       return S;
     }
