@@ -76,6 +76,8 @@ const SUBJECT_WINDOW = 0.15;
 const CLAIM_NAMED = { plain: 0.5, heard: 0.3 };
 const CORE_SHARE = 0.75;
 // Ideas that never name a subject ("take", an age).
+// how many items a subject word held by none counts as, when its rarity is weighed
+const UNHELD = 0.5;
 const SUBJECT_SKIP = new Set(["take", "age"]);
 const RUMOUR_LIFT = 1.15;
 const HEARSAY_LIFT = 1.2;
@@ -409,12 +411,14 @@ function subjectKey(index, t, lang) {
 function ofSubject(index, doc, keys, lang) {
   const df = index.subjectDf[lang];
   const n = index.rumourDocs[lang].length || 1;
+  const titled = index.near[lang] && index.near[lang].titled;
   let top = 0;
   let all = 0;
   let held = 0;
   const known = [];
   for (const k of keys) {
-    const count = df.get(k);
+    // a word that names what an answer or a topic is about, held by no item, is the rarest subject of all
+    const count = df.get(k) || (titled && titled.has(k) ? UNHELD : 0);
     if (!count) continue;
     const w = Math.log(1 + n / count);
     known.push([k, w]);
@@ -697,7 +701,7 @@ function* build(index) {
   // question buttons, titles and keywords of the answers and topics. Kept apart from the scoring of answers and topics.
   for (const lang of ["en", "ar"]) {
     if (!index.rumourDocs[lang].length) continue;
-    const near = { n: 0, df: new Map(), others: [], subjects: new Map() };
+    const near = { n: 0, df: new Map(), others: [], subjects: new Map(), titled: new Set() };
     const made = [];
     for (const doc of index.docs[lang]) {
       const texts = doc.type === "card" ? [doc.card.chip && doc.card.chip[lang], ...((doc.card.keywords && doc.card.keywords[lang]) || [])] : [doc.topic.title && doc.topic.title[lang], ...((doc.topic.keywords && doc.topic.keywords[lang]) || [])];
@@ -707,6 +711,8 @@ function* build(index) {
         const f = nearFeatures(index, endStops(text), lang);
         made.push([doc, f]);
         for (const k of f.keys) subject.add(k);
+        // the words of question buttons and titles: what the answers and topics are about (see UNHELD)
+        if (text === texts[0]) for (const k of f.keys) near.titled.add(k);
       }
       near.subjects.set(doc.id, { subject });
       if (made.length % NEAR_SLICE < texts.length) yield;

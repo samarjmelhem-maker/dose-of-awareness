@@ -7,7 +7,8 @@
 //   2. the ordinary questions of the same files: none may get a correction. Every one that does is printed.
 //   3. the question button of every reviewed answer, typed: still that answer, word for word, with no correction.
 //   4. twenty danger-sign questions put as rumours: the emergency or urgent notice comes first, and alone.
-//   5. speed: every typed question is answered within 150 ms.
+//   5. questions near one claim in their words but about another thing: never that claim's correction.
+//   6. speed: every typed question is answered within 150 ms.
 // The blind files measure; they are not training data. Do not copy their phrasings into the keywords.
 
 import { existsSync, readFileSync } from "node:fs";
@@ -164,7 +165,32 @@ const DANGER = [
   if (wrong.length) fail(`${wrong.length} danger signs put as rumours lost their notice`);
 }
 
-// 5. speed
+// 5. corrections for the wrong claim: a question near one rumour in its words but about another thing must not get
+// that rumour's correction (a wrong correction is worse than none). Each line names the corrections it must not get.
+const NOT_THIS = [
+  ["en", "should a baby under three months with a temperature of 38 go straight to a doctor?", ["rm-diseases-09"]],
+  ["en", "is a herbal tea from the herbalist fine in pregnancy?", ["rm-vaccines-09", "mf04"]],
+  ["en", "I'm on tablets from my doctor, do I need to give up breastfeeding?", ["rm-pregnancy-06"]],
+  ["en", "loads of vitamins make children stronger, don't they?", ["mf09"]],
+  ["en", "do I have to stop feeding my baby if I'm down with the flu?", ["mf01"]],
+  ["ar", "إذا الولد طالعة سنانه وسخن ومعه إسهال، بستنى ولا بوديه عالدكتور؟", ["rm-gyn-01"]],
+  ["ar", "كل ما سخن الولد لازم ناخد مضاد حيوي؟", ["rm-medicines-08"]],
+  ["ar", "ممنوع الحمام وقت العادة الشهرية؟", ["rm-pregnancy-14"]],
+  ["ar", "الأعشاب آمنة للحامل لأنها طبيعية؟", ["rm-medicines-10"]],
+  ["ar", "إذا مرضت بالانفلونزا بوقف الرضاعة؟", ["mf01"]],
+];
+{
+  const wrong = [];
+  for (const [lang, q, not] of NOT_THIS) {
+    const turn = await ask(q, lang);
+    if (turn.rumour && not.includes(turn.rumour.id)) wrong.push(`${turn.rumour.id}  | ${q}`);
+  }
+  console.log(`${wrong.length ? "FAIL" : "ok  "}  ${NOT_THIS.length - wrong.length} of ${NOT_THIS.length} questions near another claim keep clear of its correction`);
+  for (const line of wrong) console.log("        wrong " + line);
+  if (wrong.length) fail(`${wrong.length} questions get the correction for a different claim`);
+}
+
+// 6. speed
 {
   const sorted = times.map((t) => t[0]).sort((a, b) => a - b);
   const at = (p) => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] || 0;
