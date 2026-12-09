@@ -1,0 +1,857 @@
+{
+ "id": "preg-breastfeeding",
+ "group": "pregnancy",
+ "title": {
+  "en": "Breastfeeding: getting started and common problems",
+  "ar": "الرضاعة الطبيعية: البداية والمشكلات الشائعة"
+ },
+ "summary": {
+  "en": "Health authorities advise breast milk alone for about the first six months, then breastfeeding alongside other foods for two years or beyond, as long as mother and child wish. The first weeks can be hard: sore nipples, very full breasts and worry about milk supply are common, and good positioning and skilled support help. A fever with a painful, red area of the breast needs a doctor's examination.",
+  "ar": "توصي الجهات الصحية بحليب الأم وحده في نحو الأشهر الستة الأولى، ثم بمواصلة الرضاعة مع أطعمة أخرى حتى عمر سنتين أو أكثر، ما دامت الأم وطفلها يرغبان في ذلك. الأسابيع الأولى قد تكون صعبة: ألم الحلمتين وامتلاء الثديين والقلق من قلة الحليب أمور شائعة، وتساعد فيها الوضعية الجيدة والمساندة من شخص مدرَّب. أما الحرارة مع منطقة مؤلمة حمراء في الثدي فتحتاج إلى فحص الطبيب."
+ },
+ "sections": [
+  {
+   "key": "what",
+   "title": {
+    "en": "What do health authorities recommend?",
+    "ar": "بماذا توصي الجهات الصحية؟"
+   },
+   "points": [
+    {
+     "en": "In the United States, the American Academy of Pediatrics (AAP) recommends exclusive breastfeeding, meaning breast milk only, for about 6 months after birth. It says this matches the advice of the World Health Organization (WHO).",
+     "ar": "في الولايات المتحدة، توصي الأكاديمية الأمريكية لطب الأطفال (AAP) بالرضاعة الطبيعية الحصرية (exclusive breastfeeding)، أي حليب الأم وحده، في نحو الأشهر الستة الأولى بعد الولادة. وتقول إن توصيتها تتفق مع توصية منظمة الصحة العالمية (WHO).",
+     "src": [
+      "H-AAP-BREASTFEEDING-POLICY"
+     ]
+    },
+    {
+     "en": "After that, the AAP supports continued breastfeeding together with suitable foods started at about 6 months, for 2 years or beyond, for as long as mother and child both wish.",
+     "ar": "وبعد ذلك تدعم الأكاديمية مواصلة الرضاعة مع أطعمة مناسبة تبدأ في نحو الشهر السادس، حتى عمر سنتين أو أكثر، ما دامت الأم وطفلها يرغبان في ذلك.",
+     "src": [
+      "H-AAP-BREASTFEEDING-POLICY"
+     ]
+    },
+    {
+     "en": "Advice on how long to continue differs. A 2018 review for family doctors in the United States says most organisations recommend breastfeeding for at least one year, while WHO recommends at least two years.",
+     "ar": "تختلف التوصيات في مدة الاستمرار. تذكر مراجعة موجّهة لأطباء الأسرة في الولايات المتحدة (2018) أن معظم الهيئات توصي بالرضاعة سنة واحدة على الأقل، وأن منظمة الصحة العالمية توصي بسنتين على الأقل.",
+     "src": [
+      "H-AFP-BREASTFEEDING-QUESTIONS"
+     ]
+    },
+    {
+     "en": "For children, a 2016 analysis in The Lancet, written with WHO researchers, found that breastfeeding protects against childhood infections and probably lowers the chance of overweight and diabetes later.",
+     "ar": "للطفل: وجد تحليل نُشر عام 2016 في مجلة «ذا لانسيت»، شارك فيه باحثون من منظمة الصحة العالمية، أن الرضاعة الطبيعية تحمي الأطفال من أمراض العدوى، وأنها على الأرجح تقلّل احتمال زيادة الوزن والسكري لاحقاً.",
+     "src": [
+      "H-LANCET-BREASTFEEDING-21ST-CENTURY"
+     ]
+    },
+    {
+     "en": "For mothers, the American College of Obstetricians and Gynecologists (ACOG) says breastfeeding is linked with a lower risk of breast cancer, ovarian cancer, diabetes and heart disease caused by high blood pressure.",
+     "ar": "للأم: تقول الكلية الأمريكية لأطباء النساء والتوليد (ACOG) إن الرضاعة الطبيعية ترتبط بانخفاض خطر سرطان الثدي وسرطان المبيض والسكري ومرض القلب الناتج عن ارتفاع ضغط الدم.",
+     "src": [
+      "H-ACOG-BREASTFEEDING-CHALLENGES"
+     ]
+    },
+    {
+     "en": "The AAP says medical reasons not to breastfeed are rare. A doctor confirms what applies to each mother and baby.",
+     "ar": "وتقول الأكاديمية الأمريكية لطب الأطفال إن الأسباب الطبية التي تمنع الرضاعة الطبيعية نادرة. والطبيب هو من يؤكد ما يناسب كل أم وطفلها.",
+     "src": [
+      "H-AAP-BREASTFEEDING-POLICY"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "feeding",
+   "title": {
+    "en": "How does breastfeeding get off to a good start?",
+    "ar": "كيف تبدأ الرضاعة بداية جيدة؟"
+   },
+   "points": [
+    {
+     "en": "WHO and the United Nations Children's Fund (UNICEF) recommend skin-to-skin contact straight after birth, without interruption: the baby's skin rests against the mother's skin.",
+     "ar": "توصي منظمة الصحة العالمية ومنظمة اليونيسف (UNICEF) بملامسة الجلد للجلد (skin-to-skin contact) بعد الولادة مباشرة ودون انقطاع، أي أن يلامس جلد المولود جلد أمه.",
+     "src": [
+      "H-COCHRANE-SKIN-TO-SKIN"
+     ]
+    },
+    {
+     "en": "A 2025 Cochrane review, a careful summary of 69 trials with 7290 mothers and babies, found that this contact probably increases exclusive breastfeeding in the first months. It supports it for healthy babies after any type of birth, including caesarean.",
+     "ar": "وجدت مراجعة «كوكرين» عام 2025، وهي تلخيص دقيق لـ69 تجربة شملت 7290 أماً مع مواليدهن، أن هذه الملامسة تزيد على الأرجح الرضاعة الحصرية في الأشهر الأولى. وتؤيدها المراجعة للمواليد الأصحاء أياً كانت طريقة الولادة، ومنها القيصرية.",
+     "src": [
+      "H-COCHRANE-SKIN-TO-SKIN"
+     ]
+    },
+    {
+     "en": "A study funded through WHO followed 99,632 babies in Ghana, India and Tanzania (2016). Babies who began breastfeeding in the first hour of life were more likely to survive the first month than those who began later.",
+     "ar": "وتابعت دراسة مموَّلة عبر منظمة الصحة العالمية (2016) عدد 99,632 مولوداً في غانا والهند وتنزانيا. فكانت فرص النجاة في الشهر الأول أعلى عند المواليد الذين بدأوا الرضاعة في الساعة الأولى من العمر ممن بدأوا بعدها.",
+     "src": [
+      "H-LANCETGH-EARLY-INITIATION"
+     ]
+    },
+    {
+     "en": "Good positioning helps the baby latch, that is, take the breast well into the mouth, and reduces nipple pain, says the 2018 United States review.",
+     "ar": "تقول المراجعة الأمريكية (2018) إن الوضعية الصحيحة تساعد الطفل على التقام الثدي (latch)، أي أخذ الثدي جيداً في فمه، وتخفف ألم الحلمة.",
+     "src": [
+      "H-AFP-BREASTFEEDING-QUESTIONS"
+     ]
+    },
+    {
+     "en": "A 2021 analysis of 12 studies found that the laid-back position, with the mother reclining, was linked with less nipple pain and nipple injury than traditional positions. Its authors ask for more studies.",
+     "ar": "ووجد تحليل لـ12 دراسة (2021) أن وضعية الاستلقاء المائل (laid-back)، حيث تميل الأم بظهرها إلى الخلف، ارتبطت بألم وجروح أقل في الحلمة مقارنة بالوضعيات المعتادة. ويطلب مؤلفوه دراسات إضافية.",
+     "src": [
+      "H-BMC-LAID-BACK-POSITION"
+     ]
+    },
+    {
+     "en": "In the United States, the AAP recommends waiting to offer a dummy (pacifier) until breastfeeding is well established.",
+     "ar": "في الولايات المتحدة، توصي الأكاديمية الأمريكية لطب الأطفال بتأجيل إعطاء اللهّاية (المصّاصة) إلى أن تستقر الرضاعة الطبيعية جيداً.",
+     "src": [
+      "H-AFP-PACIFIERS"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "signs",
+   "title": {
+    "en": "Is my baby getting enough milk?",
+    "ar": "هل يحصل طفلي على حليب كافٍ؟"
+   },
+   "points": [
+    {
+     "en": "Worry about milk supply is common. In a 2017 study of 500 mothers in Irbid, in the north of Jordan, not enough breast milk was one of the two main reasons mothers gave for adding other feeds.",
+     "ar": "القلق من قلة الحليب شائع. في دراسة عام 2017 شملت 500 أم في إربد شمال الأردن، كانت «قلة حليب الأم» أحد السببين الرئيسيين اللذين ذكرتهما الأمهات لإضافة تغذية أخرى.",
+     "src": [
+      "H-IBJ-NORTH-JORDAN-BARRIERS"
+     ]
+    },
+    {
+     "en": "The 2018 United States review says the best way to judge milk supply is to follow the baby's weight and stools, meaning dirty nappies, at check-up visits.",
+     "ar": "تقول المراجعة الأمريكية (2018) إن أفضل طريقة لتقدير كفاية الحليب هي متابعة وزن الطفل وبرازه، أي الحفاضات المتسخة، في زيارات المتابعة.",
+     "src": [
+      "H-AFP-BREASTFEEDING-QUESTIONS"
+     ]
+    },
+    {
+     "en": "A 2020 review in the United States journal Pediatrics says getting breastfeeding established in the first week can be challenging. Health professionals look at how milk passes to the baby, the baby's weight, and wet and dirty nappies.",
+     "ar": "وتقول مراجعة نُشرت عام 2020 في مجلة «بيدياتريكس» الأمريكية إن تثبيت الرضاعة في الأسبوع الأول قد يكون صعباً. وينظر الكادر الصحي إلى وصول الحليب إلى الطفل، وإلى وزنه، وإلى حفاضاته المبللة والمتسخة.",
+     "src": [
+      "H-PEDIATRICS-FIRST-WEEK"
+     ]
+    },
+    {
+     "en": "Only weighing and an examination can tell whether a baby is feeding enough. This can be checked at a maternal and child health clinic or with the baby's doctor.",
+     "ar": "الوزن والفحص وحدهما يبيّنان هل يرضع الطفل ما يكفيه. ويمكن التأكد من ذلك في عيادة الأمومة والطفولة أو عند طبيب الطفل.",
+     "src": [
+      "H-AFP-BREASTFEEDING-QUESTIONS",
+      "H-PEDIATRICS-FIRST-WEEK"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "care",
+   "title": {
+    "en": "What about sore nipples and very full breasts?",
+    "ar": "ماذا عن ألم الحلمتين واحتقان الثديين؟"
+   },
+   "points": [
+    {
+     "en": "Sore nipples are one of the most common difficulties. A 2014 Cochrane review says research has identified the baby's position or latch as a common cause.",
+     "ar": "ألم الحلمتين من أكثر الصعوبات شيوعاً. وتذكر مراجعة «كوكرين» (2014) أن الأبحاث بيّنت أن وضعية الطفل أو طريقة التقامه للثدي سبب شائع له.",
+     "src": [
+      "H-COCHRANE-PAINFUL-NIPPLES"
+     ]
+    },
+    {
+     "en": "In that review, nipple pain eased to mild levels for most women about 7 to 10 days after the birth, whichever treatment was used.",
+     "ar": "وفي هذه المراجعة خفّ ألم الحلمة إلى درجة خفيفة عند معظم النساء بعد نحو 7 إلى 10 أيام من الولادة، أياً كان العلاج المستعمل.",
+     "src": [
+      "H-COCHRANE-PAINFUL-NIPPLES"
+     ]
+    },
+    {
+     "en": "The review of 4 trials with 656 women did not find enough evidence that any ointment or dressing works best. Applying nothing, or a little expressed breast milk, may do as well as lanolin ointment in the short term.",
+     "ar": "ولم تجد المراجعة، وقد شملت 4 تجارب و656 امرأة، دليلاً كافياً على أن مرهماً أو ضماداً بعينه هو الأفضل. وقد يكون ترك الحلمة بلا شيء، أو دهنها بقليل من حليب الأم، بمثل فائدة مرهم اللانولين (lanolin) على المدى القصير.",
+     "src": [
+      "H-COCHRANE-PAINFUL-NIPPLES"
+     ]
+    },
+    {
+     "en": "When pain goes on, ACOG says an examination is needed to find the cause. The 2018 United States review lists possible causes such as the latch, features of the mother's or baby's anatomy, infections and skin conditions.",
+     "ar": "إذا استمر الألم، تقول الكلية الأمريكية لأطباء النساء والتوليد إن الفحص ضروري لمعرفة السبب. وتذكر المراجعة الأمريكية (2018) أسباباً محتملة، منها طريقة الالتقام، وشكل الثدي أو فم الطفل، والعدوى، وأمراض الجلد.",
+     "src": [
+      "H-ACOG-BREASTFEEDING-CHALLENGES",
+      "H-AFP-BREASTFEEDING-QUESTIONS"
+     ]
+    },
+    {
+     "en": "Engorgement is the overfilling of the breasts with milk, often in the first days after birth. A 2020 Cochrane review describes swollen, hard, painful breasts.",
+     "ar": "احتقان الثدي (engorgement) هو امتلاء الثديين الزائد بالحليب، ويحدث غالباً في الأيام الأولى بعد الولادة. وتصفه مراجعة «كوكرين» (2020) بثديين متورمين قاسيين مؤلمين.",
+     "src": [
+      "H-COCHRANE-ENGORGEMENT"
+     ]
+    },
+    {
+     "en": "That review of 21 studies with 2170 women found that cold cabbage leaves, cold gel packs, herbal compresses and massage may help, but the evidence is weak and no firm conclusion could be drawn.",
+     "ar": "ووجدت هذه المراجعة، وقد شملت 21 دراسة و2170 امرأة، أن أوراق الملفوف الباردة وكمادات الجل الباردة وكمادات الأعشاب والتدليك قد تفيد، لكن الدليل ضعيف ولا يسمح باستنتاج مؤكد.",
+     "src": [
+      "H-COCHRANE-ENGORGEMENT"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "doctor",
+   "title": {
+    "en": "When should I see a doctor about my breast?",
+    "ar": "متى أراجع الطبيب بسبب الثدي؟"
+   },
+   "points": [
+    {
+     "en": "Mastitis is inflammation of the breast. A 2024 review for family doctors in the United States says it affects about 10% of breastfeeding mothers there, usually in the first 3 months after birth.",
+     "ar": "التهاب الثدي (mastitis) حالة تصيب الثدي أثناء الرضاعة. تقول مراجعة موجّهة لأطباء الأسرة في الولايات المتحدة (2024) إنه يصيب نحو 10% من المرضعات هناك، وغالباً في الأشهر الثلاثة الأولى بعد الولادة.",
+     "src": [
+      "H-AFP-MASTITIS-REVIEW"
+     ]
+    },
+    {
+     "en": "Doctors describe fever, feeling unwell, a tender area in one breast and redness or darker skin over it. Only an examination can tell the cause, so these signs need a doctor's visit.",
+     "ar": "يصف الأطباء حرارة، وشعوراً بالتعب العام، ومنطقة مؤلمة عند اللمس في أحد الثديين، مع احمرار الجلد فوقها أو اغمقاق لونه. الفحص وحده يحدد السبب، لذلك تحتاج هذه العلامات إلى مراجعة الطبيب.",
+     "src": [
+      "H-AFP-MASTITIS-REVIEW",
+      "H-AFP-MASTITIS-MANAGEMENT"
+     ]
+    },
+    {
+     "en": "The 2024 review says most cases are inflammation and not a true infection. So doctors often start with 1 to 2 days of simple measures: an anti-inflammatory pain reliever, cold on the breast, feeding the baby directly and little pumping.",
+     "ar": "تقول مراجعة 2024 إن معظم الحالات التهاب وليست عدوى حقيقية. لذلك يبدأ الأطباء غالباً بيوم إلى يومين من إجراءات بسيطة: مسكّن مضاد للالتهاب، وكمادات باردة على الثدي، وإرضاع الطفل من الثدي مباشرة، وتقليل الشفط.",
+     "src": [
+      "H-AFP-MASTITIS-REVIEW"
+     ]
+    },
+    {
+     "en": "If there is no improvement, the doctor may prescribe an antibiotic. Most women are treated at home with tablets. If the condition worsens, hospital treatment may be needed.",
+     "ar": "إذا لم تتحسن الحالة فقد يصف الطبيب مضاداً حيوياً. وتُعالَج معظم النساء في البيت بالحبوب. وإذا ساءت الحالة فقد يلزم العلاج في المستشفى.",
+     "src": [
+      "H-AFP-MASTITIS-REVIEW"
+     ]
+    },
+    {
+     "en": "Older advice has changed. The 2024 review says very frequent feeding, heavy pumping to empty the breast, heat and breast massage are no longer recommended in mastitis, because they may make it worse.",
+     "ar": "تغيّرت نصائح قديمة. تقول مراجعة 2024 إن الإرضاع الزائد، والشفط الكثير لتفريغ الثدي، والكمادات الساخنة، وتدليك الثدي لم تعد موصى بها في التهاب الثدي، لأنها قد تزيده سوءاً.",
+     "src": [
+      "H-AFP-MASTITIS-REVIEW"
+     ]
+    },
+    {
+     "en": "A breast abscess, a pocket of pus, is the most common complication of mastitis. A 2008 United States review says it needs drainage by a doctor, and that breastfeeding can usually continue during mastitis and with a treated abscess.",
+     "ar": "خُرّاج الثدي (breast abscess)، أي تجمّع صديد، هو أكثر مضاعفات التهاب الثدي شيوعاً. تقول مراجعة أمريكية (2008) إنه يحتاج إلى تصريف على يد الطبيب، وإن الرضاعة تستمر عادةً أثناء التهاب الثدي ومع الخرّاج المعالَج.",
+     "src": [
+      "H-AFP-MASTITIS-MANAGEMENT"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "medicines",
+   "title": {
+    "en": "Medicines, smoking and breastfeeding",
+    "ar": "الأدوية والتدخين والرضاعة"
+   },
+   "points": [
+    {
+     "en": "ACOG notes that worry about medicines leads some women not to start breastfeeding, to stop sooner than they intended, or to leave a prescribed treatment unfinished.",
+     "ar": "تلاحظ الكلية الأمريكية لأطباء النساء والتوليد أن القلق من الأدوية يجعل بعض النساء لا يبدأن الرضاعة، أو يوقفنها أبكر مما نوين، أو لا يكملن علاجاً وُصف لهن.",
+     "src": [
+      "H-ACOG-BREASTFEEDING-CHALLENGES"
+     ]
+    },
+    {
+     "en": "ACOG advises health professionals to base their advice on accurate, up-to-date sources such as LactMed, a database on medicines and breastfeeding. The pharmacist is a good first person to ask.",
+     "ar": "وتنصح الكلية الكادر الصحي بأن يستند في مشورته إلى مصادر دقيقة ومحدَّثة، مثل قاعدة بيانات الأدوية والرضاعة «لاكت مد» (LactMed). والصيدلاني أول من يمكنكِ سؤاله.",
+     "src": [
+      "H-ACOG-BREASTFEEDING-CHALLENGES"
+     ]
+    },
+    {
+     "en": "Two rules protect you and your baby: tell every doctor and pharmacist about a pregnancy or a planned pregnancy, and that you are breastfeeding, and never start or stop a medicine on your own.",
+     "ar": "قاعدتان تحميانكِ وتحميان طفلك: أخبري كل طبيب وصيدلاني بأي حمل أو تخطيط للحمل وبأنكِ ترضعين، ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك.",
+     "src": [
+      "H-ACOG-BREASTFEEDING-CHALLENGES"
+     ]
+    },
+    {
+     "en": "For mastitis, the doctor or pharmacist confirms which pain reliever suits you and in what amount. The 2024 review adds that good evidence does not support probiotics for treating or preventing mastitis.",
+     "ar": "في التهاب الثدي، يؤكد الطبيب أو الصيدلاني أي مسكّن يناسبكِ وبأي كمية. وتضيف مراجعة 2024 أن الأدلة الجيدة لا تدعم استعمال البروبيوتيك (probiotics) لعلاج التهاب الثدي أو الوقاية منه.",
+     "src": [
+      "H-AFP-MASTITIS-REVIEW"
+     ]
+    },
+    {
+     "en": "In Jordan's Population and Family Health Survey of 2017, 9.3% of breastfeeding mothers smoked cigarettes and 10.8% smoked waterpipe, up from 5.8% and 8.4% in 2012.",
+     "ar": "في مسح السكان والصحة الأسرية في الأردن لعام 2017، كانت 9.3% من المرضعات يدخنّ السجائر و10.8% يدخنّ الأرجيلة، بعد أن كانت النسبتان 5.8% و8.4% عام 2012.",
+     "src": [
+      "H-IBJ-JORDAN-SURVEYS-SMOKING"
+     ]
+    },
+    {
+     "en": "An analysis of these surveys found that mothers who smoked cigarettes were less likely to still be breastfeeding. It did not find the same for waterpipe, yet its authors stress that both are linked with harm to mother and baby.",
+     "ar": "ووجد تحليل لهذين المسحين أن الأمهات المدخنات للسجائر كنّ أقل استمراراً في الرضاعة. ولم يجد التحليل الأمر نفسه مع الأرجيلة، لكن مؤلفيه يؤكدون أن السجائر والأرجيلة كلتيهما ترتبطان بضرر على صحة الأم والطفل.",
+     "src": [
+      "H-IBJ-JORDAN-SURVEYS-SMOKING"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "numbers",
+   "title": {
+    "en": "Breastfeeding in Jordan in numbers",
+    "ar": "الرضاعة الطبيعية في الأردن بالأرقام"
+   },
+   "points": [
+    {
+     "en": "An analysis of Jordan's national surveys of 2012 and 2017-18 covered 6726 breastfed children under 25 months. 46.6% of them had started breastfeeding within one hour of birth.",
+     "ar": "شمل تحليل للمسحين الوطنيين في الأردن لعامي 2012 و2017-2018 عدد 6726 طفلاً رضعوا من أمهاتهم وأعمارهم دون 25 شهراً. وكان 46.6% منهم قد بدأوا الرضاعة خلال الساعة الأولى بعد الولادة.",
+     "src": [
+      "H-IBJ-JORDAN-SURVEYS-SMOKING"
+     ]
+    },
+    {
+     "en": "In the same analysis, 87% of babies aged 0 to 6 months were being breastfed, 43.9% of those aged 12 to 17 months, and 19.4% of those aged 18 to 24 months.",
+     "ar": "وفي التحليل نفسه كان 87% من الأطفال بعمر 0 إلى 6 أشهر يرضعون من أمهاتهم، و43.9% ممن أعمارهم 12 إلى 17 شهراً، و19.4% ممن أعمارهم 18 إلى 24 شهراً.",
+     "src": [
+      "H-IBJ-JORDAN-SURVEYS-SMOKING"
+     ]
+    },
+    {
+     "en": "In Irbid, in the north of Jordan, a 2017 study of 500 mothers found that 76% were still breastfeeding at six months and 33% were breastfeeding exclusively.",
+     "ar": "في إربد شمال الأردن، وجدت دراسة عام 2017 شملت 500 أم أن 76% منهن كنّ يواصلن الرضاعة عند عمر ستة أشهر، وأن 33% كنّ يرضعن رضاعة حصرية.",
+     "src": [
+      "H-IBJ-NORTH-JORDAN-BARRIERS"
+     ]
+    },
+    {
+     "en": "In that study, mothers with earlier breastfeeding experience were more likely to breastfeed exclusively. Paid work, caesarean birth and a baby's stay in hospital made it harder.",
+     "ar": "وفي هذه الدراسة كانت الأمهات صاحبات التجربة السابقة في الرضاعة أكثر التزاماً بالرضاعة الحصرية. أما عمل الأم، والولادة القيصرية، ودخول الطفل المستشفى فجعلتها أصعب.",
+     "src": [
+      "H-IBJ-NORTH-JORDAN-BARRIERS"
+     ]
+    },
+    {
+     "en": "Jordan is not alone. ACOG says only 25% of women in the United States breastfeed exclusively at 6 months. The 2016 Lancet analysis found only 37% of babies under 6 months in low- and middle-income countries were exclusively breastfed.",
+     "ar": "الأردن ليس استثناءً. تقول الكلية الأمريكية لأطباء النساء والتوليد إن 25% فقط من النساء في الولايات المتحدة يرضعن رضاعة حصرية عند عمر 6 أشهر. ووجد تحليل «ذا لانسيت» (2016) أن 37% فقط من الأطفال دون 6 أشهر في البلدان المنخفضة والمتوسطة الدخل يرضعون رضاعة حصرية.",
+     "src": [
+      "H-ACOG-BREASTFEEDING-CHALLENGES",
+      "H-LANCET-BREASTFEEDING-21ST-CENTURY"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ask",
+   "title": {
+    "en": "Who can help me with breastfeeding?",
+    "ar": "من يساعدني في الرضاعة؟"
+   },
+   "points": [
+    {
+     "en": "Support works. A 2022 Cochrane review of 116 trials found that mothers given extra breastfeeding support were less likely to stop early. Support came from health professionals or other trained people, face to face or by phone.",
+     "ar": "المساندة تنفع. وجدت مراجعة «كوكرين» (2022)، شملت 116 تجربة، أن الأمهات اللواتي حصلن على مساندة إضافية في الرضاعة كنّ أقل توقفاً عنها مبكراً. وجاءت المساندة من كادر صحي أو من أشخاص مدرَّبين آخرين، وجهاً لوجه أو بالهاتف.",
+     "src": [
+      "H-COCHRANE-BREASTFEEDING-SUPPORT"
+     ]
+    },
+    {
+     "en": "In a 2019 study of 660 women at three hospitals in the north of Jordan, fewer than 20% had received any breastfeeding counselling from their pregnancy care providers. So it is worth asking, before and after the birth.",
+     "ar": "في دراسة عام 2019 شملت 660 امرأة في ثلاثة مستشفيات شمال الأردن، حصلت أقل من 20% منهن على مشورة عن الرضاعة ممن يتابعون حملهن. لذلك يستحق الأمر أن تسألي، قبل الولادة وبعدها.",
+     "src": [
+      "H-IBJ-JORDAN-KNOWLEDGE-PLANNING"
+     ]
+    },
+    {
+     "en": "Questions about positioning, pain or milk supply can be taken to a midwife, a doctor, or the maternal and child health clinic at a Ministry of Health health centre.",
+     "ar": "أسئلة الوضعية والألم وكفاية الحليب يمكن طرحها على القابلة أو الطبيب، أو في عيادة الأمومة والطفولة في مركز صحي تابع لوزارة الصحة.",
+     "src": [
+      "H-COCHRANE-BREASTFEEDING-SUPPORT",
+      "H-ACOG-BREASTFEEDING-CHALLENGES"
+     ]
+    },
+    {
+     "en": "ACOG notes that pain with breastfeeding can go together with low mood after birth (postnatal depression), so doctors also ask how the mother herself is feeling.",
+     "ar": "وتلاحظ الكلية الأمريكية لأطباء النساء والتوليد أن ألم الرضاعة قد يترافق مع اكتئاب ما بعد الولادة (postnatal depression)، لذلك يسأل الأطباء أيضاً عن حال الأم نفسها.",
+     "src": [
+      "H-ACOG-BREASTFEEDING-CHALLENGES"
+     ]
+    },
+    {
+     "en": "In the same Jordanian study, more than half of the women had their husband's support to breastfeed, and that support was linked with planning to breastfeed exclusively.",
+     "ar": "وفي الدراسة الأردنية نفسها كان أكثر من نصف النساء يجدن دعماً من أزواجهن للرضاعة، وارتبط هذا الدعم بنيّة الرضاعة الحصرية.",
+     "src": [
+      "H-IBJ-JORDAN-KNOWLEDGE-PLANNING"
+     ]
+    }
+   ]
+  }
+ ],
+ "keywords": {
+  "en": [
+   "breastfeeding",
+   "breast feeding",
+   "brestfeeding",
+   "how to breastfeed",
+   "breastfeeding positions",
+   "latch",
+   "first feed after birth",
+   "skin to skin",
+   "exclusive breastfeeding",
+   "sore nipples",
+   "cracked nipples",
+   "breastfeeding pain",
+   "engorged breasts",
+   "not enough milk",
+   "low milk supply",
+   "is my baby getting enough milk",
+   "mastitis",
+   "breast abscess",
+   "smoking and breastfeeding",
+   "pacifier and breastfeeding"
+  ],
+  "ar": [
+   "الرضاعة الطبيعية",
+   "الرضاعه الطبيعيه",
+   "رضاعة طبيعية",
+   "كيف أرضع طفلي",
+   "كيف ارضع ابني",
+   "وضعيات الرضاعة",
+   "اول رضعة بعد الولادة",
+   "الرضاعة الحصرية",
+   "وجع الحلمة",
+   "حلمتي بتوجعني",
+   "تشقق الحلمات",
+   "احتقان الثدي",
+   "تحجر الصدر",
+   "صدري محجّر",
+   "حليبي قليل",
+   "حليبي ما بكفي",
+   "هل ابني بشبع",
+   "التهاب الثدي",
+   "خراج الثدي",
+   "الأرجيلة والرضاعة"
+  ]
+ },
+ "related": {
+  "cards": [],
+  "topics": [
+   "med-breastfeeding"
+  ]
+ },
+ "sources": [
+  {
+   "id": "H-AAP-BREASTFEEDING-POLICY",
+   "title": "Policy Statement: Breastfeeding and the Use of Human Milk",
+   "publisher": "American Academy of Pediatrics, Section on Breastfeeding; published in Pediatrics (PubMed record, doi 10.1542/peds.2022-057988)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35921640/",
+   "year": "2022",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-AFP-BREASTFEEDING-QUESTIONS",
+   "title": "Breastfeeding: Common Questions and Answers",
+   "publisher": "American Family Physician (Westerfield KL, Koenig K, Oh R; PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30215910/",
+   "year": "2018",
+   "jurisdiction": "US",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-LANCET-BREASTFEEDING-21ST-CENTURY",
+   "title": "Breastfeeding in the 21st century: epidemiology, mechanisms, and lifelong effect",
+   "publisher": "The Lancet (Victora CG and colleagues, with authors from WHO and UNICEF; PubMed record, doi 10.1016/S0140-6736(15)01024-7)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26869575/",
+   "year": "2016",
+   "jurisdiction": "GLOBAL",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-ACOG-BREASTFEEDING-CHALLENGES",
+   "title": "Breastfeeding Challenges: ACOG Committee Opinion, Number 820",
+   "publisher": "American College of Obstetricians and Gynecologists (ACOG); published in Obstetrics and Gynecology (PubMed record, doi 10.1097/AOG.0000000000004253)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33481531/",
+   "year": "2021",
+   "jurisdiction": "US",
+   "kind": "professional-body"
+  },
+  {
+   "id": "H-COCHRANE-SKIN-TO-SKIN",
+   "title": "Immediate or early skin-to-skin contact for mothers and their healthy newborn infants",
+   "publisher": "Cochrane Database of Systematic Reviews (Moore ER and colleagues; PubMed record, doi 10.1002/14651858.CD003519.pub5)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41120189/",
+   "year": "2025",
+   "jurisdiction": "GLOBAL",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-LANCETGH-EARLY-INITIATION",
+   "title": "Timing of initiation, patterns of breastfeeding, and infant survival: prospective analysis of pooled data from three randomised trials",
+   "publisher": "The Lancet Global Health (NEOVITA Study Group, funded through a grant to WHO; PubMed record, doi 10.1016/S2214-109X(16)00040-1)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27013313/",
+   "year": "2016",
+   "jurisdiction": "GLOBAL",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-BMC-LAID-BACK-POSITION",
+   "title": "The effectiveness of the laid-back position on lactation-related nipple problems and comfort: a meta-analysis",
+   "publisher": "BMC Pregnancy and Childbirth (Wang Z and colleagues; PubMed record, doi 10.1186/s12884-021-03714-8)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33761882/",
+   "year": "2021",
+   "jurisdiction": "OTHER",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-AFP-PACIFIERS",
+   "title": "Pacifiers: Common Questions and Answers",
+   "publisher": "American Family Physician (Garcia DS, Garcia KW; PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40106289/",
+   "year": "2025",
+   "jurisdiction": "US",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-IBJ-NORTH-JORDAN-BARRIERS",
+   "title": "Predictors and barriers to breastfeeding in north of Jordan: could we do better?",
+   "publisher": "International Breastfeeding Journal (Khasawneh W, Khasawneh AA; Jordan University of Science and Technology; PubMed record, doi 10.1186/s13006-017-0140-y)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29234457/",
+   "year": "2017",
+   "jurisdiction": "JO",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-PEDIATRICS-FIRST-WEEK",
+   "title": "Evidence-Based Updates on the First Week of Exclusive Breastfeeding Among Infants ≥35 Weeks",
+   "publisher": "Pediatrics, journal of the American Academy of Pediatrics (Feldman-Winter L and colleagues; PubMed record, doi 10.1542/peds.2018-3696)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32161111/",
+   "year": "2020",
+   "jurisdiction": "US",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-COCHRANE-PAINFUL-NIPPLES",
+   "title": "Interventions for treating painful nipples among breastfeeding women",
+   "publisher": "Cochrane Database of Systematic Reviews (Dennis CL, Jackson K, Watson J; PubMed record, doi 10.1002/14651858.CD007366.pub2)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25506813/",
+   "year": "2014",
+   "jurisdiction": "GLOBAL",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-COCHRANE-ENGORGEMENT",
+   "title": "Treatments for breast engorgement during lactation",
+   "publisher": "Cochrane Database of Systematic Reviews (Zakarija-Grkovic I, Stewart F; PubMed record, doi 10.1002/14651858.CD006946.pub4)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32944940/",
+   "year": "2020",
+   "jurisdiction": "GLOBAL",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-AFP-MASTITIS-REVIEW",
+   "title": "Mastitis: Rapid Evidence Review",
+   "publisher": "American Family Physician (Morcomb EF, Dargel CM, Anderson SA; PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39172675/",
+   "year": "2024",
+   "jurisdiction": "US",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-AFP-MASTITIS-MANAGEMENT",
+   "title": "Management of mastitis in breastfeeding women",
+   "publisher": "American Family Physician (Spencer JP; PubMed record)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18819238/",
+   "year": "2008",
+   "jurisdiction": "US",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-IBJ-JORDAN-SURVEYS-SMOKING",
+   "title": "Is maternal cigarette or water pipe use associated with stopping breastfeeding? Evidence from the Jordan population and family health surveys 2012 and 2017-18",
+   "publisher": "International Breastfeeding Journal (Can Özalp E, Yalçın SS; analysis of Jordan's Population and Family Health Surveys; PubMed record, doi 10.1186/s13006-021-00387-z)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34053454/",
+   "year": "2021",
+   "jurisdiction": "JO",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-COCHRANE-BREASTFEEDING-SUPPORT",
+   "title": "Support for healthy breastfeeding mothers with healthy term babies",
+   "publisher": "Cochrane Database of Systematic Reviews (Gavine A and colleagues; PubMed record, doi 10.1002/14651858.CD001141.pub6)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36282618/",
+   "year": "2022",
+   "jurisdiction": "GLOBAL",
+   "kind": "clinical-evidence"
+  },
+  {
+   "id": "H-IBJ-JORDAN-KNOWLEDGE-PLANNING",
+   "title": "Knowledge, attitude, motivation and planning of breastfeeding: a cross-sectional study among Jordanian women",
+   "publisher": "International Breastfeeding Journal (Khasawneh W and colleagues; Jordan University of Science and Technology; PubMed record, doi 10.1186/s13006-020-00303-x)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32611353/",
+   "year": "2020",
+   "jurisdiction": "JO",
+   "kind": "clinical-evidence"
+  }
+ ],
+ "review": {
+  "status": "pending",
+  "gathered": "2026-12-09",
+  "checks": [
+   {
+    "point": "Whole topic: how it was built and how far the check went",
+    "verdict": "added",
+    "note": "LIMIT. No English draft existed: the researcher wrote none because the session's shared web search budget was used up. The checker's own web searches were refused for the same reason, and page fetching is blocked (www.who.int did not resolve). So no page of the Jordanian Ministry of Health, WHO, UNICEF, the NHS, the CDC or LactMed was opened. Every point in this file was written by the checker from PubMed records found and read in this session, each cited by its PubMed link, with the DOI in the publisher field. Abstracts only were read for 16 of the 17 sources; the full text was read (PubMed Central) only for the analysis of Jordan's Population and Family Health Surveys. WHO and UNICEF positions are given as reported by the American Academy of Pediatrics, American Family Physician and Cochrane, not from WHO pages. Because the checker also wrote the points, there has been no independent second check. Before release the owner should (1) read the live WHO and UNICEF pages and add the WHO wording on starting within the first hour, (2) add the NHS or CDC signs that a baby is feeding well, with any numbers of wet and dirty nappies, and the authorities' list of urgent signs for mother and baby, (3) add points on blocked ducts and on vaccines while breastfeeding, and (4) add what the Jordanian Ministry of Health and the latest Population and Family Health Survey report publish."
+   },
+   {
+    "point": "No 'urgent' section",
+    "verdict": "removed",
+    "note": "None of the records read lists emergency warning signs as an authority gives them (the only statement found is that worsening mastitis or concern for sepsis may need hospital care, which is in the doctor section). An urgent section should be added from the NHS or CDC lists once the pages can be read; nothing was invented."
+   },
+   {
+    "point": "Vaccines while breastfeeding",
+    "verdict": "removed",
+    "note": "Planned by the researcher, but no authority statement on vaccines during breastfeeding was found through PubMed in this session, so no point was written."
+   },
+   {
+    "point": "Blocked ducts",
+    "verdict": "removed",
+    "note": "No authority source was found: the Academy of Breastfeeding Medicine protocol on the mastitis spectrum (2022, doi 10.1089/bfm.2022.29207.kbm) has no usable abstract and its full text could not be read. No point was written."
+   },
+   {
+    "point": "Number of wet and dirty nappies per day",
+    "verdict": "removed",
+    "note": "Commonly given by the NHS and others, but the pages could not be opened; only what the 2018 and 2020 reviews state (weight and output are followed) is given."
+   },
+   {
+    "point": "exclusive breastfeeding ... for about 6 months after birth",
+    "verdict": "added",
+    "note": "AAP policy statement 2022, abstract: 'recommends exclusive breastfeeding for approximately 6 months after birth ... These recommendations are consistent with those of the World Health Organization (WHO).' The WHO page itself could not be opened. (https://doi.org/10.1542/peds.2022-057988)"
+   },
+   {
+    "point": "continued breastfeeding ... for 2 years or beyond",
+    "verdict": "added",
+    "note": "AAP policy statement 2022, abstract: 'supports continued breastfeeding, along with appropriate complementary foods introduced at about 6 months, as long as mutually desired by mother and child for 2 years or beyond.' (https://doi.org/10.1542/peds.2022-057988)"
+   },
+   {
+    "point": "most organisations recommend breastfeeding for at least one year, while WHO recommends at least two years",
+    "verdict": "added",
+    "note": "American Family Physician 2018, abstract: 'Most organizations recommend breastfeeding for at least one year, and the World Health Organization recommends a minimum of two years.' The two positions are kept apart, not blended. (PubMed 30215910, no DOI on the record)"
+   },
+   {
+    "point": "breastfeeding protects against childhood infections",
+    "verdict": "added",
+    "note": "Lancet 2016, abstract: 'Our meta-analyses indicate protection against child infections and malocclusion, increases in intelligence, and probable reductions in overweight and diabetes.' Two authors are listed at WHO, Geneva. (https://doi.org/10.1016/S0140-6736(15)01024-7)"
+   },
+   {
+    "point": "linked with a lower risk of breast cancer, ovarian cancer, diabetes",
+    "verdict": "added",
+    "note": "ACOG Committee Opinion 820 (2021), abstract: 'Breastfeeding is associated with a decrease in a woman's risk of breast cancer, ovarian cancer, diabetes mellitus, and hypertensive heart disease.' (https://doi.org/10.1097/AOG.0000000000004253)"
+   },
+   {
+    "point": "medical reasons not to breastfeed are rare",
+    "verdict": "added",
+    "note": "AAP policy statement 2022, abstract: 'Medical contraindications to breastfeeding are rare.' The second sentence names who confirms for her case. (https://doi.org/10.1542/peds.2022-057988)"
+   },
+   {
+    "point": "WHO and UNICEF recommend skin-to-skin contact straight after birth",
+    "verdict": "added",
+    "note": "Cochrane review 2025, abstract: 'the World Health Organization (WHO) and the United Nations Children's Fund (UNICEF) recommend immediate, continuous, uninterrupted SSC after birth'. The WHO wording on starting breastfeeding within the first hour could not be read on a WHO page, so it is not quoted as a WHO recommendation. (https://doi.org/10.1002/14651858.CD003519.pub5)"
+   },
+   {
+    "point": "69 trials with 7290 mothers and babies",
+    "verdict": "added",
+    "note": "Cochrane review 2025, abstract: '69 trials (7290 mother-infant pairs)'; 'probably increases rates of exclusive breastfeeding at hospital discharge to one month ... and at six weeks to six months'; 'supports immediate SSC after birth, regardless of mode of birth, for mothers and their healthy full-term and late preterm infants'. (https://doi.org/10.1002/14651858.CD003519.pub5)"
+   },
+   {
+    "point": "99,632 babies in Ghana, India and Tanzania",
+    "verdict": "added",
+    "note": "Lancet Global Health 2016, abstract: '99 632 babies initiated breastfeeding by 96 h'; 'Compared with infants initiating breastfeeding within the first hour of life, neonatal mortality between enrolment and 28 days was higher in infants initiating at 2-23 h ... and in those initiating at 24-96 h'; funding 'through a grant to the WHO'. Written without the risk figures, in calm wording. (https://doi.org/10.1016/S2214-109X(16)00040-1)"
+   },
+   {
+    "point": "Good positioning helps the baby latch",
+    "verdict": "added",
+    "note": "American Family Physician 2018, abstract: 'Proper positioning improves latch and reduces nipple pain.' (PubMed 30215910, no DOI on the record)"
+   },
+   {
+    "point": "the laid-back position ... less nipple pain and nipple injury",
+    "verdict": "added",
+    "note": "BMC Pregnancy and Childbirth 2021, abstract: '12 studies'; 'the laid-back position has been proven to be related to a decreased incidence of nipple pain and nipple trauma'; 'further studies are still needed'. No difference in comfort was found, so comfort is not claimed. Peer-reviewed analysis used to fill a gap; no authority page on positions could be opened. (https://doi.org/10.1186/s12884-021-03714-8)"
+   },
+   {
+    "point": "waiting to offer a dummy (pacifier)",
+    "verdict": "added",
+    "note": "American Family Physician 2025, abstract: 'The American Academy of Pediatrics also recommends delaying pacifier use until breastfeeding is well established'. (PubMed 40106289, no DOI on the record)"
+   },
+   {
+    "point": "not enough breast milk was one of the two main reasons",
+    "verdict": "added",
+    "note": "International Breastfeeding Journal 2017, abstract: 'Five hundred women were included'; 'Inadequate breastmilk supply and short maternity leave were the main reported reasons for non-exclusive breastfeeding.' (https://doi.org/10.1186/s13006-017-0140-y)"
+   },
+   {
+    "point": "follow the baby's weight and stools",
+    "verdict": "added",
+    "note": "American Family Physician 2018, abstract: 'The best way to assess milk supply is by monitoring infant weight and stool output during wellness visits.' No numbers of nappies per day are given, because no authority page listing them could be opened. (PubMed 30215910, no DOI on the record)"
+   },
+   {
+    "point": "getting breastfeeding established in the first week can be challenging",
+    "verdict": "added",
+    "note": "Pediatrics 2020, abstract: 'establishing lactation can be challenging'; topics reviewed include 'milk production and transfer, neonatal weight and output assessment'. (https://doi.org/10.1542/peds.2018-3696)"
+   },
+   {
+    "point": "Only weighing and an examination can tell",
+    "verdict": "added",
+    "note": "Follows from the two reviews above (weight and output are assessed by clinicians). Names who confirms for her case; no Ministry of Health page on clinic services could be opened. (PubMed 30215910, no DOI on the record; https://doi.org/10.1542/peds.2018-3696)"
+   },
+   {
+    "point": "Sore nipples are one of the most common difficulties",
+    "verdict": "added",
+    "note": "Cochrane review 2014, abstract: 'One common breastfeeding difficulty is painful nipples. Research has identified poor infant positioning or latch as a common cause of painful nipples'; 'one of the most frequent difficulties encountered by breastfeeding women'. (https://doi.org/10.1002/14651858.CD007366.pub2)"
+   },
+   {
+    "point": "about 7 to 10 days after the birth",
+    "verdict": "added",
+    "note": "Cochrane review 2014, abstract: 'regardless of the treatment used, for most women nipple pain reduced to mild levels after approximately seven to 10 days' postpartum.' (https://doi.org/10.1002/14651858.CD007366.pub2)"
+   },
+   {
+    "point": "4 trials with 656 women",
+    "verdict": "added",
+    "note": "Cochrane review 2014, abstract: 'four trials ... involving 656 women'; 'insufficient evidence to recommend any intervention'; 'applying nothing or just expressed breast milk may be equally or more beneficial in the short-term experience of nipple pain than the application of an ointment such as lanolin'. Lanolin is a substance name, not a brand. (https://doi.org/10.1002/14651858.CD007366.pub2)"
+   },
+   {
+    "point": "an examination is needed to find the cause",
+    "verdict": "added",
+    "note": "ACOG 820, abstract: 'A focused history and physical examination are essential ... to distinguish the specific cause of their patients' pain'. American Family Physician 2018, abstract: 'evaluating an infant's latch ...; identifying maternal and infant anatomic variations that can lead to pain ...; treating common breastfeeding-related infections, dermatologic conditions'. (https://doi.org/10.1097/AOG.0000000000004253; PubMed 30215910, no DOI on the record)"
+   },
+   {
+    "point": "Engorgement is the overfilling of the breasts with milk",
+    "verdict": "added",
+    "note": "Cochrane review 2020, abstract: 'Engorgement is the overfilling of breasts with milk, often occurring in the early days postpartum. It results in swollen, hard, painful breasts'. (https://doi.org/10.1002/14651858.CD006946.pub4)"
+   },
+   {
+    "point": "21 studies with 2170 women",
+    "verdict": "added",
+    "note": "Cochrane review 2020, abstract: '21 studies (2170 women randomised)'; 'some interventions may be promising ..., such as cabbage leaves, cold gel packs, herbal compresses, and massage, the certainty of evidence is low and we cannot draw robust conclusions'. Note for the reviewer: the 2024 mastitis review no longer recommends breast massage in mastitis; that is stated in the doctor section. (https://doi.org/10.1002/14651858.CD006946.pub4)"
+   },
+   {
+    "point": "about 10% of breastfeeding mothers there",
+    "verdict": "added",
+    "note": "American Family Physician 2024, abstract: 'Lactational mastitis is the most common, with an approximate incidence of 10% in the United States, and it usually occurs in the first 3 months postpartum.' (PubMed 39172675, no DOI on the record)"
+   },
+   {
+    "point": "fever, feeling unwell, a tender area in one breast",
+    "verdict": "added",
+    "note": "American Family Physician 2024, abstract: 'Diagnosis is made clinically based on the presence of symptoms such as fever, malaise, focal breast tenderness, and overlying skin erythema or hyperpigmentation'. 2008 review: 'focal tenderness in one breast accompanied by fever and malaise'. (PubMed 39172675, no DOI on the record; PubMed 18819238, no DOI on the record)"
+   },
+   {
+    "point": "1 to 2 days of simple measures",
+    "verdict": "added",
+    "note": "American Family Physician 2024, abstract: 'Because most cases of mastitis are caused by inflammation and not a true infection, a 1- to 2-day trial of conservative measures (i.e., nonsteroidal anti-inflammatory drugs, ice application, feeding the infant directly from the breast, and minimizing pumping) is often sufficient'. Medicine named by class only, no dose; the medicines section says who confirms the choice. (PubMed 39172675, no DOI on the record)"
+   },
+   {
+    "point": "the doctor may prescribe an antibiotic",
+    "verdict": "added",
+    "note": "American Family Physician 2024, abstract: 'If there is no improvement in symptoms, narrow-spectrum antibiotics may be prescribed ... Most patients can be treated as outpatients with oral antibiotics; however, if the condition worsens or there is a concern for sepsis, intravenous antibiotics and hospital admission may be required.' No antibiotic is named. (PubMed 39172675, no DOI on the record)"
+   },
+   {
+    "point": "Older advice has changed",
+    "verdict": "added",
+    "note": "American Family Physician 2024, abstract: 'frequent overfeeding, excessive pumping to empty the breast, heat application, and breast massage are no longer recommended because they may worsen the condition.' The 2008 review still advised 'frequent, complete emptying of the breast'; the newer position is the one given. (PubMed 39172675, no DOI on the record)"
+   },
+   {
+    "point": "A breast abscess ... is the most common complication of mastitis",
+    "verdict": "added",
+    "note": "American Family Physician 2008, abstract: 'Continued breastfeeding should be encouraged in the presence of mastitis and generally does not pose a risk to the infant. Breast abscess is the most common complication of mastitis ... surgical drainage or needle aspiration is needed. Breastfeeding can usually continue in the presence of a treated abscess.' (PubMed 18819238, no DOI on the record)"
+   },
+   {
+    "point": "worry about medicines leads some women not to start breastfeeding",
+    "verdict": "added",
+    "note": "ACOG 820, abstract: 'Some women choose not to initiate breastfeeding, stop breastfeeding sooner than intended, or are unable to complete treatment with prescribed medications because they may have concerns regarding medication use during lactation.' (https://doi.org/10.1097/AOG.0000000000004253)"
+   },
+   {
+    "point": "sources such as LactMed",
+    "verdict": "added",
+    "note": "ACOG 820, abstract: 'should base their counseling on accurate, current information from resources such as the National Center for Biotechnology Information's Drugs and Lactation database (known as LactMed).' The LactMed records themselves could not be read here. (https://doi.org/10.1097/AOG.0000000000004253)"
+   },
+   {
+    "point": "Two rules protect you and your baby",
+    "verdict": "added",
+    "note": "The two protective rules required by the content rules for every medicine section; in line with ACOG 820 on counselling about medicines during breastfeeding. (https://doi.org/10.1097/AOG.0000000000004253)"
+   },
+   {
+    "point": "good evidence does not support probiotics",
+    "verdict": "added",
+    "note": "American Family Physician 2024, abstract: 'Use of probiotics for treatment or prevention is not supported by good evidence.' No dose and no product is named. (PubMed 39172675, no DOI on the record)"
+   },
+   {
+    "point": "9.3% of breastfeeding mothers smoked cigarettes and 10.8% smoked waterpipe",
+    "verdict": "added",
+    "note": "International Breastfeeding Journal 2021, full text read in PubMed Central: 'According to the Jordan Population and Family Health Survey (JPFHS), the respective rates for cigarette smoking and water pipe use in breastfeeding mothers were 5.8 and 8.4% in 2012, increasing to 9.3 and 10.8% in 2017'. The survey report itself (dhsprogram.com) could not be opened. (https://doi.org/10.1186/s13006-021-00387-z)"
+   },
+   {
+    "point": "mothers who smoked cigarettes were less likely to still be breastfeeding",
+    "verdict": "added",
+    "note": "Same paper: 'maternal cigarette smoking was associated with a lower odds ratio for current breastfeeding'; 'no statistical difference ... between mothers who used and mothers who did not use a water pipe'; conclusion: 'The smoking of cigarettes and water pipes is associated with negative effects on the health of both mother and infant.' Worded so that waterpipe is not presented as safe. (https://doi.org/10.1186/s13006-021-00387-z)"
+   },
+   {
+    "point": "46.6% of them had started breastfeeding within one hour",
+    "verdict": "added",
+    "note": "International Breastfeeding Journal 2021, full text, Table 1: 'Early initiation of breastfeeding, within 1 h', weighted 46.6% (unweighted 47.8%) of 6726 last-born, ever-breastfed children under 25 months. This is the figure of this analysis, not the headline figure of the survey report, which could not be opened. (https://doi.org/10.1186/s13006-021-00387-z)"
+   },
+   {
+    "point": "87% of babies aged 0 to 6 months were being breastfed",
+    "verdict": "added",
+    "note": "Same paper, abstract: 'The current breastfeeding rate in infants aged 0-6 months was 87%, compared with 43.9% in infants aged 12-17 months and 19.4% in infants aged 18-24 months.' These are rates among children who were ever breastfed. (https://doi.org/10.1186/s13006-021-00387-z)"
+   },
+   {
+    "point": "76% were still breastfeeding at six months and 33% were breastfeeding exclusively",
+    "verdict": "added",
+    "note": "International Breastfeeding Journal 2017, abstract: 'The proportion of women with any breastfeeding and exclusive breastfeeding at six months was 76 and 33%.' Two hospitals in Irbid, December 2016 to March 2017; not a national figure. (https://doi.org/10.1186/s13006-017-0140-y)"
+   },
+   {
+    "point": "Paid work, caesarean birth and a baby's stay in hospital made it harder",
+    "verdict": "added",
+    "note": "Same abstract: 'predictors of exclusive breastfeeding at six months include the mother's previous experience ... while barriers include maternal employment ..., Cesarean delivery ... and infant's hospitalization'. (https://doi.org/10.1186/s13006-017-0140-y)"
+   },
+   {
+    "point": "only 25% of women in the United States breastfeed exclusively at 6 months",
+    "verdict": "added",
+    "note": "ACOG 820 (2021), abstract: 'only 25% of women in the United States are breastfeeding exclusively at 6 months'. Lancet 2016, abstract: 'In low-income and middle-income countries, only 37% of children younger than 6 months of age are exclusively breastfed.' The two figures are kept separate. (https://doi.org/10.1097/AOG.0000000000004253; https://doi.org/10.1016/S0140-6736(15)01024-7)"
+   },
+   {
+    "point": "A 2022 Cochrane review of 116 trials",
+    "verdict": "added",
+    "note": "Cochrane review 2022, abstract: '116 trials'; ''breastfeeding only' support probably reduced the number of women stopping breastfeeding'; 'Support may be offered either by professional or lay/peer supporters ... face-to-face, via telephone or digital technologies'. (https://doi.org/10.1002/14651858.CD001141.pub6)"
+   },
+   {
+    "point": "fewer than 20% had received any breastfeeding counselling",
+    "verdict": "added",
+    "note": "International Breastfeeding Journal 2020, abstract: '660 women'; 'three hospitals in Northern Jordan during the period August 2019 to December 2019'; 'less than 20% received any counseling from their obstetric providers'. (https://doi.org/10.1186/s13006-020-00303-x)"
+   },
+   {
+    "point": "a midwife, a doctor, or the maternal and child health clinic",
+    "verdict": "added",
+    "note": "Signpost for Jordan, resting on the Cochrane 2022 finding that professional support helps and on ACOG 820: obstetric care professionals 'are uniquely positioned to support women in these situations'. No Ministry of Health page on its breastfeeding services could be opened; the owner should confirm what the clinics offer. (https://doi.org/10.1002/14651858.CD001141.pub6; https://doi.org/10.1097/AOG.0000000000004253)"
+   },
+   {
+    "point": "pain with breastfeeding can go together with low mood after birth",
+    "verdict": "added",
+    "note": "ACOG 820, abstract: 'Studies have shown that pain with breastfeeding may be associated with postpartum depression; therefore, postpartum depression screening is an important part of the medical history'. (https://doi.org/10.1097/AOG.0000000000004253)"
+   },
+   {
+    "point": "more than half of the women had their husband's support",
+    "verdict": "added",
+    "note": "International Breastfeeding Journal 2020, abstract: 'More than half received support from their husbands to breastfeed their infants'; predictors of planning exclusive breastfeeding include 'positive husband's support (AOR 1.92)'. Reported as the study's finding, not as an assumption about the reader. (https://doi.org/10.1186/s13006-020-00303-x)"
+   }
+  ]
+ }
+}
