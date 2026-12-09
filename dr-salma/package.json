@@ -29,6 +29,7 @@
     "@capacitor/cli": "^9.1.1",
     "@capacitor/core": "^9.1.1",
     "@capacitor/ios": "^9.1.1",
+    "docx": "^9.16.2",
     "esbuild": "^0.25.12",
     "three": "0.187.0"
   },

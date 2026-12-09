@@ -198,7 +198,7 @@ const READING = [en, ar, report, read("kb/kb.json")];
 check("no first-person or missing-answer wording is shown", !kb.cards.some((c) => /not in my (file|documents|knowledge)/i.test(c.en)));
 check("health library file exists", existsSync(join(ROOT, "public/assets/data/health.js")));
 const health = (await import(pathToFileURL(join(ROOT, "public/assets/data/health.js")).href)).health;
-check("health library shape", Array.isArray(health.groups) && health.groups.length === 4 && Array.isArray(health.topics) && typeof health.sources === "object");
+check("health library shape", Array.isArray(health.groups) && health.groups.length === 5 && health.groups[0].id === "children" && Array.isArray(health.topics) && typeof health.sources === "object");
 check("health groups in both languages", health.groups.every((g) => g.title.en && AR.test(g.title.ar) && g.blurb.en && AR.test(g.blurb.ar)));
 for (const t of health.topics) for (const s of t.sections) for (const p of s.points) for (const id of p.src) check(`health source ${id} resolves`, Boolean(health.sources[id]));
 check("reading files are not empty", READING.every((s) => s.length > 1000));

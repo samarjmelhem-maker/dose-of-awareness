@@ -4,12 +4,15 @@
 // Use: createDeviceEngine({ kb, health, index, retrieval, config, env }) gives
 //   answer(), bridge(), related(), starters(), clipFor(), play(), unlock(), stop(), and, for a whole conversation,
 //   compose() with a thread from createThread(): listen() reads who the talk is about, remember() notes what was said.
+//   A rumour-or-fact item is answered as a correction (the fact first, the rumour labelled, why, the fact again,
+//   one step); followUps() adds the related film and the related rumours to the buttons under an answer.
 // A recording is played only when its fingerprint equals the fingerprint of the exact text on the screen,
 //   so the sound can never say something different from the reviewed words.
 
 import * as persona from "./persona.js";
 import { normalizeAr, normalizeEn, readAge, readPregnancy, sentences } from "./text.js";
 import { resolveFollowUp, followIntent } from "./grounding.js";
+import { rumours as listRumours } from "./retrieval.js";
 
 // FNV-1a, 32 bits, over the UTF-16 units of the exact text, as 8 hex digits.
 // The recording tool computes the same value; a changed text stops playing until it is recorded again.
@@ -52,7 +55,11 @@ const SILENCE = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfA
 export function createDeviceEngine({ kb, health = null, index = null, retrieval = null, config = {}, env = {} }) {
   const cards = new Map((kb?.cards || []).map((c) => [c.id, c]));
   const topics = new Map((health?.topics || []).map((t) => [t.id, t]));
+  // every rumour-or-fact item by id: the sets of health.rumours and the older vaccine statements of kb.mythfact
+  const rumourItems = new Map(listRumours(kb, health).map((r) => [r.id, r]));
   const pendingHealth = () => (config.review?.health || "pending") !== "reviewed";
+  // the reviewed films, handed over by the page when its list has loaded (see setVideos)
+  let films = [];
 
   /* ------------------------------------------- reviewed answers ------------------------------------------- */
 
@@ -135,20 +142,28 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
   }
 
   // The "to the best of my verified information" answer with the closest reviewed questions.
-  function bridge({ text, lang, country = "" }) {
-    const l = pick(lang);
-    const followUps = [];
+  // The closest reviewed questions and topics. When the talk is about a child, the child-care topics come first.
+  function nearest(text, l, max = 3, about = "") {
+    const found = search(text, l);
+    const ordered = about === "child" ? [...found.filter((r) => r.topic?.group === "children"), ...found.filter((r) => r.topic?.group !== "children")] : found;
+    const out = [];
     const seen = new Set();
-    for (const r of search(text, l)) {
-      if (followUps.length >= 3) break;
+    for (const r of ordered) {
+      if (out.length >= max) break;
       if (r.card && chipOf(r.card, l) && !seen.has(r.card.id)) {
         seen.add(r.card.id);
-        followUps.push({ label: chipOf(r.card, l), cardId: r.card.id });
+        out.push({ label: chipOf(r.card, l), cardId: r.card.id });
       } else if (r.topic && r.topic.title?.[l] && !seen.has(r.topic.id)) {
         seen.add(r.topic.id);
-        followUps.push({ label: r.topic.title[l], topicId: r.topic.id });
+        out.push({ label: r.topic.title[l], topicId: r.topic.id });
       }
     }
+    return out;
+  }
+
+  function bridge({ text, lang, country = "", about = "" }) {
+    const l = pick(lang);
+    const followUps = nearest(text, l, 3, about);
     const b = persona.bridge(l, country, followUps.length > 0);
     return {
       kind: "bridge",
@@ -180,8 +195,9 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
 
   // The device answer for a question, a question button (cardId) or a library topic (topicId).
   // Returns the answer and whether it is a confident reviewed answer.
-  function answer({ text = "", lang, country = "", cardId, topicId, sectionKey, hit } = {}) {
+  function answer({ text = "", lang, country = "", cardId, topicId, rumourId, sectionKey, hit } = {}) {
     if (cardId && cards.has(cardId)) return { ...fromCard(cards.get(cardId), lang, country), confident: true };
+    if (rumourId && rumourItems.has(rumourId)) return { ...correctionAnswer(rumourItems.get(rumourId), lang, country, createThread()), confident: true };
     if (topicId && topics.has(topicId)) return { ...fromTopic(topics.get(topicId), sectionKey, lang), confident: true };
     const m = hit === undefined ? match(text, lang) : hit;
     if (m && m.confident) {
@@ -202,7 +218,7 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     elder: ["winter", "access", "after"],
     "": ["winter", "pregnancy", "children", "cancer", "after", "access"]
   };
-  const GROUPS_FOR = { self: ["gyn"], pregnant: ["pregnancy", "medicines"], child: ["diseases"], elder: ["diseases"], "": [] };
+  const GROUPS_FOR = { self: ["gyn"], pregnant: ["pregnancy", "medicines"], child: ["children", "diseases"], elder: ["diseases"], "": [] };
 
   function starters(lang, about = "", max = 5) {
     const l = pick(lang);
@@ -220,6 +236,16 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
         }
       }
       if (!added) break;
+    }
+    // "My child": caring for the child comes first. A child-care topic and a vaccine question take turns.
+    const care = about === "child" ? [...topics.values()].filter((t) => t.group === "children" && t.title?.[l]).slice(0, 3) : [];
+    if (care.length) {
+      const mixed = [];
+      for (let i = 0; i < Math.max(care.length, out.length) && mixed.length < max + 1; i++) {
+        if (care[i]) mixed.push({ label: care[i].title[l], topicId: care[i].id });
+        if (out[i] && mixed.length < max + 1) mixed.push(out[i]);
+      }
+      return mixed;
     }
     const groups = GROUPS_FOR[about] || [];
     for (const t of topics.values()) {
@@ -370,10 +396,12 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
   }
 
   // The health topic that goes deepest into a reviewed answer's subject, when one clearly does.
-  function topicFor(card, l) {
-    for (const r of search(chipOf(card, l) || "", l, { limit: 6 })) if (r.topic && r.strong >= 1 && r.coverage >= 0.5 && r.topic.title?.[l]) return r.topic;
+  // group: only a topic of that shelf of the library (the child-care shelf when the talk is about a child).
+  function topicFor(card, l, group = "") {
+    for (const r of search(chipOf(card, l) || "", l, { limit: 6 })) if (r.topic && r.strong >= 1 && r.coverage >= 0.5 && r.topic.title?.[l] && (!group || r.topic.group === group)) return r.topic;
     return null;
   }
+  const fullTopicChip = (topic, l) => ({ label: `${persona.TOPIC_LABEL[l]}: ${topic.title?.[l] || topic.id}`, topicId: topic.id, route: "#topic-" + topic.id });
 
   const moreChip = (l) => ({ label: persona.CHIPS.more[l], text: persona.CHIPS.more[l] });
   const journeyChip = (l) => ({ label: persona.CHIPS.journey[l], route: "#journey" });
@@ -398,9 +426,16 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     if (next.length) chips.push(moreChip(l));
     for (const c of next.slice(1, 3)) chips.push(cardChip(c, l));
     if (chips.length < 2 && next.length === 1) for (const f of base.followUps) if (f.cardId !== next[0].id && chips.length < 3) chips.push(f);
-    const topic = card.module === "children" ? null : topicFor(card, l);
-    if (card.module === "children") chips.push(journeyChip(l));
-    else if (topic) chips.push({ label: `${persona.TOPIC_LABEL[l]}: ${topic.title[l]}`, topicId: topic.id, route: "#topic-" + topic.id });
+    // an answer about a child, or a talk about a child, leans towards the child-care shelf when a topic there fits
+    const care = card.module === "children" || t.about === "child" ? topicFor(card, l, "children") : null;
+    const topic = card.module === "children" ? null : care || topicFor(card, l);
+    if (card.module === "children") {
+      if (care) {
+        chips.length = Math.min(chips.length, 2);
+        chips.push(fullTopicChip(care, l));
+      }
+      chips.push(journeyChip(l));
+    } else if (topic) chips.push(fullTopicChip(topic, l));
     a.followUps = chips.length ? chips.slice(0, 4) : base.followUps;
     Object.assign(a, stepFor(card.module || "default", l, country, t, mentionsJordan(card)));
     return a;
@@ -429,6 +464,130 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
       units: [...(first.units || []), ...(second.units || [])],
       clipId: null
     };
+  }
+
+  /* rumour corrections */
+
+  const say = (pair, l) => String((pair && pair[l]) || "").trim();
+  const rumourChip = (item, l) => ({ label: persona.rumourChip(l, say(item.statement, l)), rumourId: item.id });
+
+  // The correction of one rumour-or-fact item, in the campaign's order: the fact first; then the rumour, labelled
+  // as a rumour; then why it is wrong; then the fact again in a few words; then one step. Every sentence is the
+  // item's own; persona.js gives only the framing words. A statement that is true is confirmed as a fact, and one
+  // that is partly true says what holds and what does not.
+  // An older vaccine statement has no text of its own: the reviewed answer it is tied to is its correction, whole.
+  function correctionAnswer(item, lang, country, t, given = null) {
+    const l = pick(lang);
+    const card = item.cardId ? cards.get(item.cardId) : null;
+    const topic = item.topicId ? topics.get(item.topicId) : null;
+    const statement = say(item.statement, l);
+    if (item.fromCard && card) {
+      const base = given || cardAnswer(card, l, country, t);
+      return {
+        ...base,
+        text: persona.correction(item.verdict, l, { statement, fact: base.text }),
+        rumour: { id: item.id, group: item.group, verdict: item.verdict, statement, fact: base.text, why: "", step: "" },
+        clipId: null,
+        units: [...(base.units || []), "rumour:" + item.id]
+      };
+    }
+    const fact = say(item.fact, l);
+    const why = say(item.why, l);
+    const step = say(item.step, l);
+    const chips = [];
+    if (card && chipOf(card, l)) chips.push(cardChip(card, l));
+    // one more correction on the same subject, when there is one that was not given yet
+    const sameSubject = (other) => (item.topicId ? other.topicId === item.topicId : other.group === item.group);
+    const other = [...rumourItems.values()].find((r) => r.id !== item.id && !r.fromCard && sameSubject(r) && !t.said.has("rumour:" + r.id) && say(r.statement, l));
+    if (other) chips.push(rumourChip(other, l));
+    if (topic) chips.push(fullTopicChip(topic, l));
+    return {
+      kind: "answer",
+      text: persona.correction(item.verdict, l, { statement, fact, why, brief: sentences(fact)[0] || fact }),
+      rumour: { id: item.id, group: item.group, verdict: item.verdict, statement, fact, why, step },
+      cardIds: [],
+      topicIds: [],
+      linked: { cardIds: card ? [card.id] : [], topicIds: topic ? [topic.id] : [] },
+      sources: uniq(item.src).filter(known),
+      pending: !!item.pending,
+      followUps: chips,
+      nextStep: step ? `${persona.STEP_OPENING[l]} ${step}` : persona.nextStep(l, "default", t.step),
+      askCountry: false,
+      clipId: null,
+      urgency: "routine",
+      units: ["rumour:" + item.id],
+      last: topic ? { type: "topic", id: topic.id, sectionKey: null } : card ? { type: "card", id: card.id } : null
+    };
+  }
+
+  // The rumour-or-fact item a typed sentence states ("is it true that…", «سمعت أن…», or the claim itself), when it
+  // fits clearly better than any reviewed answer or topic. A reviewed vaccine answer that fits equally well wins.
+  function rumourMatch(text, l) {
+    if (!rumourItems.size || !retrieval?.best || !index) return null;
+    let hit = null;
+    try {
+      hit = retrieval.best(index, text, { lang: l, rumours: true });
+    } catch {
+      hit = null;
+    }
+    return hit && hit.type === "rumour" && hit.rumour && hit.confident && rumourItems.has(hit.rumour.id) ? hit : null;
+  }
+
+  // The older vaccine statement a question states, when its reviewed answer is the one being given.
+  function statedAbout(card, text, l) {
+    if (!rumourItems.size || !retrieval?.search || !index) return null;
+    let found = [];
+    try {
+      found = retrieval.search(index, text, { lang: l, rumours: true, limit: 8 }) || [];
+    } catch {
+      found = [];
+    }
+    const hit = found.find((r) => r.type === "rumour" && r.rumour?.fromCard && r.rumour.cardId === card.id);
+    return hit ? hit.rumour : null;
+  }
+
+  /* related films and rumours under an answer */
+
+  // The page hands over its list of films when it has loaded: the module of videos.js or its items.
+  function setVideos(list) {
+    const items = Array.isArray(list) ? list : Array.isArray(list?.items) ? list.items : [];
+    films = items.filter((v) => v && v.id && v.reviewed === true);
+  }
+  function filmFor(cardIds, topicIds, l) {
+    const fits = films.filter((v) => (v.cards || []).some((id) => cardIds.includes(id)) || (v.topics || []).some((id) => topicIds.includes(id)));
+    return fits.find((v) => v.lang === l || v.lang === "both") || fits[0] || null;
+  }
+
+  // The buttons under an answer: its own, then the related rumour-or-fact items (those tied to the topic or the
+  // answer just given) and at most one related reviewed film. Never more than four in all.
+  function followUps(ans, lang, t = null, about = "") {
+    const l = pick(lang);
+    const base = (ans?.followUps || []).slice();
+    if (!ans || ans.small || ans.kind === "bridge") return base;
+    const cardIds = uniq(ans.linked?.cardIds || ans.cardIds);
+    const topicIds = uniq(ans.linked?.topicIds || ans.topicIds);
+    if (!cardIds.length && !topicIds.length) return base;
+    const said = t?.said || new Set();
+    const extras = [];
+    if (!ans.rumour) {
+      for (const item of rumourItems.values()) {
+        if (extras.length >= 2) break;
+        if (item.fromCard || said.has("rumour:" + item.id) || !say(item.statement, l)) continue;
+        const ofTopic = !!item.topicId && topicIds.includes(item.topicId);
+        const ofCard = !!item.cardId && cardIds.includes(item.cardId) && !extras.length;
+        if (ofTopic || ofCard) extras.push(rumourChip(item, l));
+      }
+    }
+    const film = filmFor(cardIds, topicIds, l);
+    if (film) {
+      extras.length = Math.min(extras.length, 1);
+      extras.push({ label: l === "ar" && about === "pregnant" ? persona.CHIPS.video.arFeminine : persona.CHIPS.video[l], videoId: film.id });
+    }
+    if (!extras.length) return base;
+    // room is made from the middle: the first button ("more detail") and the last (the full topic) stay
+    const room = 4 - extras.length;
+    while (base.length > room && base.length > 1) base.splice(base.length - 2, 1);
+    return [...base.slice(0, room), ...extras];
   }
 
   /* health topics */
@@ -736,21 +895,7 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     };
   }
 
-  function nearChips(text, l, max = 3) {
-    const out = [];
-    const seen = new Set();
-    for (const r of search(text, l)) {
-      if (out.length >= max) break;
-      if (r.card && chipOf(r.card, l) && !seen.has(r.card.id)) {
-        seen.add(r.card.id);
-        out.push(cardChip(r.card, l));
-      } else if (r.topic && r.topic.title?.[l] && !seen.has(r.topic.id)) {
-        seen.add(r.topic.id);
-        out.push({ label: r.topic.title[l], topicId: r.topic.id });
-      }
-    }
-    return out;
-  }
+  const nearChips = (text, l, max = 3, about = "") => nearest(text, l, max, about);
 
   // A request for a diagnosis, a personal dose or a treatment decision: what she cannot do, what she can, and where to go.
   function limitAnswer(kind, text, l, country, t) {
@@ -763,7 +908,7 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
       topicIds: [],
       sources: uniq(r.sources).filter(known),
       pending: false,
-      followUps: nearChips(text, l, 3),
+      followUps: nearChips(text, l, 3, t.about),
       nextStep: persona.nextStep(l, "limit", t.step),
       askCountry: false,
       clipId: null,
@@ -774,7 +919,7 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
   }
 
   function bridgeAnswer(text, l, country, t) {
-    const b = bridge({ text, lang: l, country });
+    const b = bridge({ text, lang: l, country, about: t.about });
     return { ...b, nextStep: persona.nextStep(l, "bridge", t.step), units: [], last: null };
   }
 
@@ -1034,7 +1179,7 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
   //   canAsk: an AI route is open, so two close candidates go to it and no clarifying question is asked
   // The result is an answer as above, plus: through (how it was reached), confident, lead, and, when one short
   // question should be asked first, clarify { question, options }.
-  function compose({ text = "", lang, country = "", thread = null, about = "", cardId, topicId, sectionKey, canAsk = false, noClose = false } = {}) {
+  function compose({ text = "", lang, country = "", thread = null, about = "", cardId, topicId, rumourId, sectionKey, canAsk = false, noClose = false } = {}) {
     const l = pick(lang);
     const t = thread || createThread();
     const who = t.about || about || "";
@@ -1042,6 +1187,7 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
 
     if (cardId && cards.has(cardId)) return done(cardAnswer(cards.get(cardId), l, country, t), "button");
     if (topicId && topics.has(topicId)) return done(topicButton(topics.get(topicId), sectionKey, l, t), "button");
+    if (rumourId && rumourItems.has(rumourId)) return done(correctionAnswer(rumourItems.get(rumourId), l, country, t), "button");
     if (!smart) {
       const a = answer({ text, lang: l, country, sectionKey });
       const last = a.cardIds?.[0] ? { type: "card", id: a.cardIds[0] } : a.topicIds?.[0] ? { type: "topic", id: a.topicIds[0], sectionKey: a.sectionKey || null } : null;
@@ -1055,13 +1201,20 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     const whole = match(text, l);
     if (whole && whole.card && whole.score >= 1000) return done({ ...cardAnswer(whole.card, l, country, t), lead: leadFor(text, l, t, whole.card, who) }, "exact");
 
+    // a typed rumour ("is it true that…", «هل صحيح أن…», «سمعت أن…», or the claim itself) is answered as a correction
+    const limit = persona.limitOf(text, l);
+    const heard = !limit && t.awaiting !== "age" ? rumourMatch(text, l) : null;
+    if (heard) {
+      const ownCard = heard.rumour.fromCard ? cards.get(heard.rumour.cardId) : null;
+      return done({ ...correctionAnswer(heard.rumour, l, country, t), lead: leadFor(text, l, t, ownCard, who) }, "rumour");
+    }
+
     const byAge = readAge(text, l) || t.awaiting === "age" ? scheduleAnswer(text, l, country, t, whole, who) : null;
     if (byAge && !byAge.clarify) return done(byAge, "visit");
 
     const follow = followUp(t, text, l, country);
     if (follow) return done(follow, "follow");
 
-    const limit = persona.limitOf(text, l);
     const planned = scheduleAnswer(text, l, country, t, whole, who);
     if (planned) return done({ ...planned, confident: !planned.clarify }, planned.clarify ? "ask-age" : "visit");
 
@@ -1083,10 +1236,17 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
 
     if (m && m.confident) {
       let a = m.card ? cardAnswer(m.card, l, country, t) : topicAnswer(m.topic, askedSection(m.topic, text, l) || m.section, text, l, t);
+      let joined = false;
       if (m.card && who) {
         const extra = angleCard(m.card, who, l, t);
-        if (extra) a = join(a, cardAnswer(extra, l, country, t), who, l);
+        if (extra) {
+          a = join(a, cardAnswer(extra, l, country, t), who, l);
+          joined = true;
+        }
       }
+      // the question states one of the older vaccine statements: its reviewed answer is given as the correction
+      const stated = m.card && !joined && !limit ? statedAbout(m.card, text, l) : null;
+      if (stated) a = correctionAnswer(stated, l, country, t, a);
       if (!limit) return done({ ...a, lead: leadFor(text, l, t, m.card, who) }, "match");
       // After the kind line, general information follows only when it clearly belongs to the question: a reviewed
       // answer on the very medicine or situation asked about, or, for "do I have …?", the health topic on that illness.
@@ -1344,6 +1504,9 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     answer,
     compose,
     scheduled,
+    followUps,
+    setVideos,
+    rumour: (id) => rumourItems.get(id) || null,
     listen,
     remember,
     snapshot,

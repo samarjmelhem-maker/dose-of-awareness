@@ -41,7 +41,7 @@ const FIGURES = {
     chinShade: 0.78,
   },
   man: {
-    headBox: { x: 127, y: 56, w: 146, h: 204 },
+    headBox: { x: 127, y: 63, w: 146, h: 197 },
     face: MAN_FACE,
     brow: MAN_BROW,
     eye: 1,
