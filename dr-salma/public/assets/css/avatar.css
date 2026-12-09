@@ -39,10 +39,10 @@
 .s-fig[data-lid="1"] .s-lash, .s-fig[data-lid="2"] .s-lash { display: none; }
 .s-iris { transform: translate(calc(var(--s-gx, 0) * 1px), calc(var(--s-gy, 0) * 1px)); transition: transform 0.16s ease-out; }
 .s-squint { opacity: 0; transition: opacity 0.25s; }
-.s-fig[data-expr="smile"] .s-squint, .s-fig[data-expr="warm"] .s-squint, .s-fig[data-g="wave"] .s-squint, .s-fig[data-g="celebrate"] .s-squint, .s-fig[data-enter] .s-squint { opacity: 1; }
+.s-fig[data-expr="smile"] .s-squint, .s-fig[data-expr="warm"] .s-squint, .s-fig[data-g="wave"] .s-squint, .s-fig[data-g="celebrate"] .s-squint, .s-fig[data-g="smile"] .s-squint, .s-fig[data-g="tuck"] .s-squint, .s-fig[data-enter] .s-squint { opacity: 1; }
 .s-fig[data-state="concerned"] .s-squint, .s-fig[data-expr="surprised"] .s-squint { opacity: 0; }
 .s-blush { opacity: 0.8; transition: opacity 0.3s; }
-.s-fig[data-expr="smile"] .s-blush, .s-fig[data-expr="warm"] .s-blush, .s-fig[data-g="heart"] .s-blush { opacity: 1; }
+.s-fig[data-expr="smile"] .s-blush, .s-fig[data-expr="warm"] .s-blush, .s-fig[data-g="heart"] .s-blush, .s-fig[data-g="smile"] .s-blush, .s-fig[data-g="tuck"] .s-blush { opacity: 1; }
 .s-fig[data-state="concerned"] .s-blush, .s-fig[data-expr="serious"] .s-blush { opacity: 0.55; }
 
 /* ---------------------------------------------------------------- brows */
