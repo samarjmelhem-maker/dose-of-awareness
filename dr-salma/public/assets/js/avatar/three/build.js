@@ -21,6 +21,7 @@ export const FIGURES = {
     beard: 0, // volume of a beard on the jaw and the chin
     // the neck and the body (metres)
     neck: 1, // thickness of the neck
+    neckTop: 1, // and of its upper part only (under the jaw)
     wide: 1, // width of the shoulders and the chest
     arm: 1, // thickness of the sleeves and the size of the hands
     ears: "one", // one ear shows; the other is under the hair
@@ -39,6 +40,7 @@ export const FIGURES = {
     nose: 1.14,
     beard: 1,
     neck: 1.2,
+    neckTop: 1.2,
     wide: 1.1,
     arm: 1.08,
     ears: "both",

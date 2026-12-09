@@ -46,7 +46,7 @@ Short descriptions of the two other apps (Google Play, 80 characters). The rest 
 | Store field | Limit | Arabic | English |
 |---|---|---|---|
 | Google Play "App name", App Store "Name" | 30 characters | مامادوز: د. سلمى (16) | Mamadose: Dr Salma (18) |
-| App Store "Subtitle" | 30 characters | مثقِّفة صحية بالذكاء الاصطناعي (30) | Your AI health educator (23) |
+| App Store "Subtitle" | 30 characters | نصائح صحية تعليمية موثّقة (25) | Evidence-based health advice (28) |
 
 ### Short texts
 
@@ -61,10 +61,10 @@ Short descriptions of the two other apps (Google Play, 80 characters). The rest 
 
 ### Full description, Arabic
 
-Limit: 4,000 characters in both stores. Length: 1,278.
+Limit: 4,000 characters in both stores. Length: 1,337.
 
 ```
-«مامادوز» تطبيق د. سلمى، مثقِّفة صحية افتراضية تعمل بالذكاء الاصطناعي، من حملة «جرعة وعي» في مركز الأمراض المعدية والمطاعيم في الجامعة الأردنية. تجيب عن أسئلة المطاعيم وصحة المرأة والطفل بالعربية والإنجليزية، وتعرض مصدر كل معلومة.
+«مامادوز» تطبيق د. سلمى، مثقِّفة صحية افتراضية تعمل بالذكاء الاصطناعي، من حملة «جرعة وعي» في مركز الأمراض المعدية والمطاعيم في الجامعة الأردنية. تقدّم نصائح تعليمية مسندة بالأدلة العلمية يراجعها مختصون، وتجيب عن أسئلة المطاعيم وصحة المرأة والطفل بالعربية والإنجليزية، وتعرض مصدر كل معلومة.
 
 ماذا تجدين في التطبيق؟
 • تحدّثي معها: اكتبي سؤالك أو اختاري سؤالًا جاهزًا، واقرئي الإجابة ومصادرها.
@@ -87,10 +87,10 @@ Limit: 4,000 characters in both stores. Length: 1,278.
 
 ### Full description, English
 
-Limit: 4,000 characters in both stores. Length: 1,672.
+Limit: 4,000 characters in both stores. Length: 1,778.
 
 ```
-Mamadose is the app of Dr Salma, a virtual health educator powered by AI, from the campaign "A Dose of Awareness" of the Infectious Disease and Vaccine Center at The University of Jordan. She answers questions about vaccines and about the health of women and children, in Arabic and English, and shows the source behind every answer.
+Mamadose is the app of Dr Salma, a virtual health educator who works with artificial intelligence, from the campaign "A Dose of Awareness" of the Infectious Disease and Vaccine Center at The University of Jordan. She gives educational advice that is evidence-based and that specialists review. She answers questions about vaccines and about the health of women and children, in Arabic and English, and shows the source behind every answer.
 
 What is inside
 • Talk: type a question or choose a ready one, then read the answer and its sources.
@@ -217,8 +217,8 @@ Declare audio: "Voice or sound recordings", collected, not linked, purpose app f
 ## 6. Review notes to paste (App Store "App Review Information", and Play if asked)
 
 ```
-Dr Salma is a health education app of the Infectious Disease and Vaccine Center, The University of Jordan
-(campaign "A Dose of Awareness"). It is not a medical device and gives no diagnosis, dose or individual
+Mamadose (with the virtual educator Dr Salma) is a health education app of the Infectious Disease and
+Vaccine Center, The University of Jordan (campaign "A Dose of Awareness"). It is not a medical device and gives no diagnosis, dose or individual
 treatment advice. Every answer is a prepared text with its published source, and the app reminds users to
 check with a doctor.
 

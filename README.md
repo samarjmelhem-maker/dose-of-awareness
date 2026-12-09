@@ -71,7 +71,7 @@ It is the page `dr-samar-melhem/`, written by the page builder. Anyone who opens
 
 ## Dr Omar
 
-One drawn character, labelled as virtual and as AI wherever he appears: "Your virtual healthcare provider (AI)". He answers every question himself. There is no second character.
+One drawn character, shown as virtual wherever he appears ("Your virtual healthcare provider"); his own page says that he runs on AI and does not diagnose. He answers every question himself. There is no second character.
 
 He has three ways of answering, behind one page:
 

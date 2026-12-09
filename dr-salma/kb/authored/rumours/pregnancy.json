@@ -24,7 +24,34 @@
       "cardId": "",
       "src": [
         "H-NHS-HEALTHY-EATING-PREGNANCY"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "pregnant women should eat for two",
+          "they say you have to eat for two when pregnant",
+          "do I need to eat double when pregnant?",
+          "eating for two in pregnancy",
+          "pregnant woman must eat double portions",
+          "should a pregnant woman eat twice as much?",
+          "you need to eat for 2 now you are pregnant",
+          "eat for two pregnancy is it true",
+          "eatting for two while pregnent"
+        ],
+        "ar": [
+          "الحامل لازم تاكل عن اثنين",
+          "بقولوا الحامل بتاكل عن تنين",
+          "الحامل لازم تاكل ضعف أكلها",
+          "هل لازم الحامل تاكل أكل شخصين؟",
+          "الحامل بتاكل لحالها وللجنين يعني دبل",
+          "كلي منيح انتي بتاكلي عن 2",
+          "الحامل تأكل عن اثنين",
+          "صحيح الحامل لازم تضاعف أكلها؟",
+          "الحامل لازم توكل كثير عشان البيبي",
+          "بقولوا الحبلى لازم تاكل عن 2",
+          "الحامل بتحتاج ضعف الأكل",
+          "لازم الحامل تاكل كميات مضاعفة"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-02",
@@ -49,7 +76,33 @@
       "cardId": "",
       "src": [
         "H-NHS-HAIR-DYE-PREGNANCY"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "hair dye while pregnant harms the baby",
+          "they say dyeing your hair in pregnancy hurts the baby",
+          "is it safe to dye my hair when pregnant?",
+          "can hair colour harm my baby in pregnancy?",
+          "hair dye causes problems for the unborn baby",
+          "no hair dye during pregnancy because of the baby",
+          "does colouring hair while pregnant affect the baby?",
+          "hair dye pregnant bad for baby",
+          "henna or hair dye harmful in pregnancy"
+        ],
+        "ar": [
+          "صبغة الشعر بتضر الجنين",
+          "بقولوا الحامل ممنوع تصبغ شعرها",
+          "هل صبغ الشعر في الحمل بيأذي البيبي؟",
+          "الصبغة بتضر الحامل والجنين",
+          "صبغ الشعر أثناء الحمل يضر الجنين",
+          "ممنوع الصبغة بالحمل عشان الجنين",
+          "الحامل ما بتصبغ شعرها لأنه بيضر",
+          "هل صبغة الشعر خطيرة على الحمل؟",
+          "الميش والصبغة ممنوعين على الحامل",
+          "الصبغة بتنزل على الجنين",
+          "صبغ الشعر بالشهور الأولى بيضر البيبي"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-03",
@@ -74,7 +127,31 @@
       "cardId": "",
       "src": [
         "H-ACOG-SEX-DURING-PREGNANCY"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "sex during pregnancy harms the baby",
+          "they say intimacy in pregnancy causes miscarriage",
+          "is sex safe when pregnant or will it hurt the baby?",
+          "having sex while pregnant can cause a miscarriage",
+          "intercourse in pregnancy hurts the baby",
+          "can sex in pregnancy make me lose the baby?",
+          "no sex when pregnant because of the baby",
+          "does making love while pregnant harm the baby?"
+        ],
+        "ar": [
+          "العلاقة الزوجية بالحمل بتضر الجنين",
+          "بقولوا الجماع بالحمل بيسبب إجهاض",
+          "هل العلاقة الزوجية أثناء الحمل بتأذي البيبي؟",
+          "الجماع في الحمل يسبب الإجهاض",
+          "ممنوع العلاقة مع الزوج وانتي حامل",
+          "العلاقة بالحمل بتنزّل الجنين",
+          "الجماع بيضر الجنين بالشهور الأولى",
+          "هل الجماع خطر على الحمل؟",
+          "العلاقة الحميمة في الحمل تؤذي الجنين",
+          "بقولوا لازم توقفي العلاقة طول الحمل"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-04",
@@ -100,7 +177,31 @@
       "src": [
         "H-NHS-SWOLLEN-ANKLES",
         "H-CDC-MATERNAL-WARNING-SIGNS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "swollen feet in pregnancy are always normal",
+          "they say swelling in pregnancy is nothing to worry about",
+          "swollen hands and feet when pregnant are just normal",
+          "no need to tell the doctor about swelling in pregnancy",
+          "is swelling in pregnancy always normal?",
+          "all pregnant women get swollen legs it is fine",
+          "puffy feet pregnancy just ignore it",
+          "swelling in pregnancy does not need checking"
+        ],
+        "ar": [
+          "انتفاخ الرجلين بالحمل طبيعي دايمًا",
+          "بقولوا تورم الرجلين في الحمل عادي",
+          "كل الحوامل بتنفخ إجريهم عادي",
+          "ما في داعي تحكي للدكتور عن الانتفاخ",
+          "هل تورم اليدين والرجلين في الحمل طبيعي دائمًا؟",
+          "الورم بالحمل عادي ما بدو مراجعة",
+          "نفخة الرجلين بالحمل شي طبيعي",
+          "تورم القدمين في الحمل طبيعي ولا يحتاج طبيب",
+          "انتفاخ الإيدين والرجلين بالحمل مش مشكلة",
+          "الحامل لازم تنفخ عادي"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-05",
@@ -125,7 +226,31 @@
       "cardId": "",
       "src": [
         "H-RCOG-BIRTH-AFTER-CAESAREAN"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "once a caesarean always a caesarean",
+          "they say after a c-section every birth must be a c-section",
+          "can I have a normal birth after a caesarean?",
+          "after one c section you cannot give birth naturally",
+          "is a vaginal birth possible after a cesarean?",
+          "previous caesarean means next baby is caesarean too",
+          "once you have a section you need one every time",
+          "no normal delivery after caesarian"
+        ],
+        "ar": [
+          "اللي بتولد قيصري بتضل تولد قيصري",
+          "بقولوا بعد القيصرية ما في ولادة طبيعية",
+          "هل بقدر أولد طبيعي بعد قيصرية؟",
+          "مرة قيصرية يعني كل مرة قيصرية",
+          "بعد العملية القيصرية لازم كل الولادات عمليات",
+          "الولادة الطبيعية بعد القيصرية ممنوعة",
+          "من ولدت بعملية ما بتولد طبيعي",
+          "هل ممكن ولادة طبيعية بعد القيصري؟",
+          "بعد القيصرية الأولى لازم قيصرية دايمًا",
+          "بقولوا الرحم بعد العملية ما بيتحمل ولادة طبيعية"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-06",
@@ -152,7 +277,31 @@
         "H-WHO-IRON-FOLIC-PREGNANCY",
         "H-MOH-JO-JNMNS-2019",
         "H-NHS-COMMON-HEALTH-PROBLEMS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "iron tablets in pregnancy harm the baby",
+          "they say iron pills are bad for the baby",
+          "should I stop iron tablets while pregnant?",
+          "iron supplements in pregnancy hurt the baby",
+          "iron pills make the baby too big or unwell",
+          "is it better to stop iron in pregnancy?",
+          "iron tablets pregnant dangerous for baby",
+          "stop taking iron when pregnant"
+        ],
+        "ar": [
+          "حبوب الحديد بتضر الجنين",
+          "بقولوا حبوب الحديد بالحمل مش منيحة للبيبي",
+          "هل لازم أوقف حبوب الحديد وأنا حامل؟",
+          "الحديد بالحمل بيأذي الجنين",
+          "حبوب الحديد للحامل ضارة",
+          "الأحسن الحامل تترك حبوب الحديد",
+          "حبة الحديد بتكبّر الجنين وبتضره",
+          "مكملات الحديد في الحمل تضر الجنين",
+          "هل حبوب الحديد خطيرة على الحمل؟",
+          "بقولوا وقفي الحديد عشان الجنين"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-07",
@@ -178,7 +327,31 @@
       "src": [
         "H-FDA-ULTRASOUND-IMAGING",
         "H-FDA-KEEPSAKE-IMAGES"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "ultrasound scans harm the baby",
+          "they say scans are bad for the baby in pregnancy",
+          "is ultrasound safe for my baby?",
+          "too many scans hurt the unborn baby",
+          "avoid ultrasound in pregnancy",
+          "does the pregnancy scan harm the baby?",
+          "ultrasound radiation hurts the foetus",
+          "sonar scan bad for baby"
+        ],
+        "ar": [
+          "السونار بيضر الجنين",
+          "بقولوا صور السونار مش منيحة للبيبي",
+          "هل السونار بيأذي الجنين؟",
+          "كثرة السونار بتضر الحمل",
+          "الأحسن تبعدي عن السونار وانتي حامل",
+          "التصوير بالأمواج فوق الصوتية يضر الجنين",
+          "الالتراساوند بيضر الجنين",
+          "السونار فيه أشعة بتضر البيبي",
+          "هل صورة السونار خطيرة على الحمل؟",
+          "السونار بيسخن الجنين وبيضره"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-08",
@@ -205,7 +378,31 @@
         "H-WHO-EARLY-BREASTFEEDING",
         "H-WHO-IYCF-FACT-SHEET",
         "H-MCN-JORDAN-COLOSTRUM-2014"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "the first yellow milk is dirty",
+          "they say throw away the first milk after birth",
+          "colostrum is bad for the baby",
+          "should I throw away the yellow milk before breastfeeding?",
+          "the first breast milk is heavy and not good",
+          "yellow milk after birth should be squeezed out",
+          "is the first thick yellow milk dirty?",
+          "colustrum is dirty milk"
+        ],
+        "ar": [
+          "أول حليب أصفر وسخ",
+          "بقولوا لازم ترمي أول حليب بعد الولادة",
+          "حليب اللبأ ثقيل ومش منيح للبيبي",
+          "هل لازم أكب الحليب الأصفر قبل ما أرضع؟",
+          "الحليب الأصفر أول أيام بيضر المولود",
+          "أول حليب بعد الولادة لازم يتعصر ويترمى",
+          "اللبا وسخ ما بيرضعوه للبيبي",
+          "الحليب الأول ثقيل على الرضيع",
+          "هل أول حليب الأم الأصفر نظيف؟",
+          "بقولوا الحليب الأصفر خربان"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-09",
@@ -231,7 +428,29 @@
       "src": [
         "H-NHS-DERBYSHIRE-BREASTFEEDING",
         "H-NHS-ENOUGH-MILK"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "small breasts cannot make enough milk",
+          "they say women with small breasts do not have enough milk",
+          "can I breastfeed with small breasts?",
+          "breast size decides how much milk you make",
+          "small boobs means not enough breast milk",
+          "is my milk not enough because my breasts are small?",
+          "little breasts little milk"
+        ],
+        "ar": [
+          "الصدر الصغير حليبه ما بيكفي",
+          "بقولوا صاحبة الصدر الصغير ما عندها حليب",
+          "هل الثدي الصغير بيعطي حليب أقل؟",
+          "حجم الصدر بيحدد كمية الحليب",
+          "صدري صغير يعني حليبي مش كافي",
+          "الثدي الصغير لا ينتج حليبًا كافيًا",
+          "اللي صدرها صغير ما بتقدر ترضع",
+          "هل حجم الثدي بأثر على الرضاعة؟",
+          "صاحبة الصدر الصغير حليبها قليل"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-10",
@@ -258,7 +477,29 @@
         "H-CDC-FLU-BREASTFEEDING",
         "H-NHS-BREAST-PAIN-BREASTFEEDING",
         "H-NHS-BREASTFEEDING-MEDICINES"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "a mother with flu can keep breastfeeding",
+          "can I breastfeed when I have the flu?",
+          "is it OK to breastfeed with a cold or flu?",
+          "can I keep nursing my baby while sick with flu?",
+          "breastfeeding with influenza is it safe?",
+          "should I keep breastfeeding when I have a fever and flu?",
+          "mum has flu can she still breastfeed"
+        ],
+        "ar": [
+          "الأم المريضة بالإنفلونزا بتقدر ترضع",
+          "هل بقدر أرضع وأنا مرشحة؟",
+          "ممكن أرضع البيبي وأنا معي إنفلونزا؟",
+          "الرضاعة مع الرشح والإنفلونزا مسموحة؟",
+          "هل الأم المصابة بالإنفلونزا تكمل الرضاعة؟",
+          "معي كريب بقدر أضل أرضع؟",
+          "الأم المريضة بالرشح بتكمل رضاعة",
+          "هل حليب الأم المريضة بالإنفلونزا آمن؟",
+          "ممكن أرضّع وأنا معي حرارة وإنفلونزا؟"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-11",
@@ -285,7 +526,31 @@
         "H-NHS-POSTNATAL-DEPRESSION",
         "H-NHS-WALES-POSTNATAL-DEPRESSION",
         "H-CDC-MATERNAL-WARNING-SIGNS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "feeling low after birth is just weakness",
+          "they say a strong mum gets over baby blues alone",
+          "postnatal sadness is weakness",
+          "a good mother should not feel sad after the baby",
+          "should I just deal with feeling down after birth on my own?",
+          "postpartum depression is just being weak",
+          "new mums should toughen up and get over it",
+          "feeling down after having a baby is all in your head"
+        ],
+        "ar": [
+          "الحزن بعد الولادة ضعف",
+          "بقولوا الأم القوية بتتغلب على الحزن لحالها",
+          "اكتئاب ما بعد الولادة دلع",
+          "الزعل بعد الولادة ضعف شخصية",
+          "الأم لازم تتحمل الحزن بعد الولادة لحالها",
+          "هل الحزن بعد الولادة مجرد ضعف؟",
+          "النفاس والحزن شي عادي بتطلعي منه لحالك",
+          "اكتئاب النفاس دلع وقلة إيمان",
+          "الأم القوية ما بتزعل بعد الولادة",
+          "بقولوا كآبة الولادة بس تعب نفسي وبيروح لحاله لو كنتي قوية"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-12",
@@ -312,7 +577,31 @@
         "H-WHO-BREASTFEEDING-TOPIC",
         "H-WHO-IYCF-FACT-SHEET",
         "H-MCN-JORDAN-COLOSTRUM-2014"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "a breastfed baby does not need water",
+          "does my breastfed baby need water in hot weather?",
+          "breastfed babies need no water until 6 months",
+          "no water for a baby on breast milk only",
+          "is it true babies under six months do not need water?",
+          "do newborns need water in summer if breastfed?",
+          "exclusively breastfed baby water in the heat",
+          "baby only on breast milk no water even in summer"
+        ],
+        "ar": [
+          "الرضيع على حليب الأم ما بيحتاج مي",
+          "هل البيبي بحاجة لمي بالصيف إذا رضاعته طبيعية؟",
+          "الرضيع ما بيشرب ماي قبل 6 شهور",
+          "المولود اللي برضع من أمه ما بدو ميّ",
+          "هل لازم أعطي الرضيع ماء بالحر؟",
+          "الرضاعة الطبيعية بتكفي البيبي بدون مي",
+          "الطفل الرضيع لا يحتاج الماء في أول ستة أشهر",
+          "بقولوا ما في داعي للمي للرضيع حتى بالشوب",
+          "هل الرضيع تحت الست شهور بيشرب مي؟",
+          "حليب الأم بيغني عن المي للبيبي"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-13",
@@ -339,7 +628,31 @@
         "H-NHS-ENOUGH-MILK",
         "H-NHS-MPFT-BREASTFEEDING",
         "H-IBJ-NORTH-JORDAN-BARRIERS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "baby cries after feeds so my milk is not enough",
+          "they say if the baby cries after breastfeeding you need formula",
+          "should I add formula if my baby cries after feeding?",
+          "crying after a feed means not enough breast milk",
+          "my milk is not enough because the baby keeps crying",
+          "give formula just in case the baby is hungry",
+          "is my baby crying because my milk is not enough?",
+          "top up with formula when the baby cries"
+        ],
+        "ar": [
+          "البيبي بيبكي بعد الرضعة يعني حليبي ما بيكفي",
+          "بقولوا إذا الطفل بكى بعد الرضاعة لازم حليب صناعي",
+          "هل لازم أزيد حليب صناعي إذا الرضيع بيبكي؟",
+          "بكاء الرضيع بعد الرضاعة معناه جوعان",
+          "حليبي مش كافي لأنه البيبي ما بيسكت",
+          "أعطيه حليب علبة احتياط",
+          "الطفل يبكي بعد الرضعة إذن الحليب لا يكفيه",
+          "هل بكاء البيبي بعد الرضعة يعني حليبي قليل؟",
+          "زيدي الحليب الصناعي احتياطًا للمولود",
+          "بقولوا حليبك خفيف ما بيشبع الولد"
+        ]
+      }
     },
     {
       "id": "rm-pregnancy-14",
@@ -364,7 +677,32 @@
       "cardId": "",
       "src": [
         "H-NHS-BODY-AFTER-BIRTH"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "new mothers must not shower for forty days",
+          "they say no bath for 40 days after giving birth",
+          "can I shower after giving birth?",
+          "no showering after birth until the forty days are over",
+          "is it bad to bathe after delivery?",
+          "new mum must not wash for 40 days",
+          "when can I have a shower after having a baby?",
+          "bathing after childbirth is harmful"
+        ],
+        "ar": [
+          "النفسا ممنوع تتحمم أربعين يوم",
+          "بقولوا ما بتتحممي إلا بعد الأربعين",
+          "هل بقدر أتحمم بعد الولادة؟",
+          "ممنوع الحمام بعد الولادة 40 يوم",
+          "النفساء لا تستحم قبل الأربعين",
+          "الحمام بعد الولادة بيضر الوالدة",
+          "متى بقدر أتحمم بعد الولادة؟",
+          "الوالدة ما بتتحمم بالأربعين عشان البرد",
+          "بقولوا المي بتضر النفسا",
+          "النفاس ممنوع فيه الاستحمام",
+          "ممنوع تغسلي راسك بالأربعين"
+        ]
+      }
     }
   ],
   "sources": [

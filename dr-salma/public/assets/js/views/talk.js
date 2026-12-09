@@ -74,7 +74,6 @@ export function mount(root, ctx) {
 
   const avatarHost = el("div", { class: "stage__avatar" });
   const holder = el("div", { class: "stage__ph", "aria-hidden": "true" }, placeholderFigure());
-  const aiChip = el("span", { class: "pill pill--ai stage__ai" });
   const liveChip = el("span", { class: "stage__live" });
   const mode3d = el("button", { type: "button", text: "3D", dataset: { mode: "3d" }, onClick: () => chooseMode("3d") });
   const mode2d = el("button", { type: "button", text: "2D", dataset: { mode: "2d" }, onClick: () => chooseMode("2d") });
@@ -85,7 +84,7 @@ export function mount(root, ctx) {
   const who = el("header", { class: "who" }, whoName, whoRole);
   const stage = el("div", { class: "stage", role: "group" },
     el("div", { class: "stage__arch" }), el("div", { class: "stage__sill" }),
-    holder, avatarHost, aiChip, liveChip,
+    holder, avatarHost, liveChip,
     el("div", { class: "stage__tools" }, modeSeg, soundBtn),
     who
   );
@@ -145,7 +144,6 @@ export function mount(root, ctx) {
     // Her control (a tap, Enter or Space makes her react) carries her name in the language of the page.
     if (avatar && typeof avatar.setLabel === "function") avatar.setLabel(t("talk.avatarControl"));
     stage.setAttribute("aria-label", t("talk.stageLabel"));
-    aiChip.textContent = t("talk.aiChip");
     liveChip.textContent = t("talk.live");
     modeSeg.setAttribute("aria-label", t("talk.mode.label"));
     mode3d.setAttribute("aria-label", t("talk.mode.3d"));
@@ -400,7 +398,7 @@ export function mount(root, ctx) {
     peekBox.classList.remove("is-on");
     const back = () => {
       if (peeking || gone) return;
-      stage.insertBefore(avatarHost, aiChip);
+      stage.insertBefore(avatarHost, liveChip);
       peekBox.hidden = true;
       if (!visible && avatar && typeof avatar.pause === "function") { try { avatar.pause(); } catch (e) { /* nothing to pause */ } }
       resizeAvatar();

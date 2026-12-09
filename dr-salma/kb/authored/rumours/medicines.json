@@ -25,7 +25,34 @@
       "src": [
         "H-CDC-MEDICINE-PREGNANCY",
         "H-NHS-MEDICINES-PREGNANCY"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "every medicine harms the baby in the womb",
+          "they say all medicines hurt the unborn baby",
+          "should I stop all my medicines now I'm pregnant?",
+          "pregnant women should stop taking all medicines",
+          "any medicine is bad for the baby when pregnant",
+          "no tablets at all during pregnancy",
+          "is it true every medicine harms the fetus?",
+          "stop all medication when you are pregnant",
+          "pills in pregnancy damage the baby"
+        ],
+        "ar": [
+          "كل دوا بيضر الجنين",
+          "بقولوا الحامل لازم توقف كل الأدوية",
+          "الحامل ممنوع تاخذ أي دوا",
+          "هل كل الأدوية بتضر الجنين؟",
+          "الحبوب بالحمل بتأذي البيبي",
+          "لازم أوقف كل أدويتي لأني حامل؟",
+          "أي دوا بالحمل بيعمل تشوهات",
+          "الحامل ما لازم تاخذ ولا حبة",
+          "جميع الأدوية تضر الجنين",
+          "بيقولوا الأدوية بتضر الولد اللي ببطني",
+          "الحامل توقف الدوا كله",
+          "ادويه الحمل بتضر الجنين"
+        ]
+      }
     },
     {
       "id": "rm-medicines-02",
@@ -52,7 +79,32 @@
         "H-NHS-EPILEPSY-PREGNANCY",
         "H-ACOG-HIGH-BLOOD-PRESSURE",
         "H-NHS-MEDICINES-PREGNANCY"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "stop your medicines as soon as you are pregnant",
+          "they say stop regular medicines after a positive pregnancy test",
+          "should I stop my tablets once the test is positive?",
+          "positive pregnancy test means stop all your pills",
+          "stop epilepsy medicine when you find out you're pregnant",
+          "stop thyroid pills straight away when pregnant",
+          "I just found out I'm pregnant, should I stop my medication?",
+          "stop your daily meds to protect the baby"
+        ],
+        "ar": [
+          "أول ما يطلع الفحص إيجابي وقفي أدويتك",
+          "بقولوا وقفي الدوا الدائم أول ما تحملي",
+          "طلع فحص الحمل positive لازم أوقف حبوبي؟",
+          "لازم أوقف دوا الصرع لما أحمل؟",
+          "وقفي حبوب الغدة أول ما تعرفي إنك حامل",
+          "أول ما عرفت إني حامل وقفت أدويتي",
+          "بيقولوا الحامل توقف أدوية الضغط والسكري فورًا",
+          "هل أوقف أدويتي المزمنة لما يطلع الحمل إيجابي؟",
+          "يجب إيقاف الأدوية الدائمة فور تأكد الحمل",
+          "وقفي الدوا حتى تحمي البيبي",
+          "لما يطلع الحمل لازم أوقف حبوب الاكتئاب؟"
+        ]
+      }
     },
     {
       "id": "rm-medicines-03",
@@ -80,7 +132,33 @@
         "H-MOTHERTOBABY-HERBAL-PRODUCTS",
         "H-PRP-JORDAN-SELF-MEDICATION",
         "H-PHARMBIOL-JORDAN-HERBS-GYN"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "herbs are natural so they are safe in pregnancy",
+          "they say herbal tea is fine for pregnant women",
+          "is herbal tea safe when pregnant?",
+          "herbalist mixtures are safe because they are natural",
+          "natural remedies can't hurt the baby",
+          "can I drink sage or anise tea while pregnant?",
+          "herbs have no side effects in pregnancy",
+          "pregnant women can take any herbs"
+        ],
+        "ar": [
+          "الأعشاب طبيعية فهي آمنة على الحامل",
+          "بقولوا شاي الأعشاب ما بيضر الحامل",
+          "خلطات العطار آمنة بالحمل",
+          "هل الميرمية آمنة للحامل؟",
+          "بقدر أشرب يانسون وأنا حامل؟",
+          "الأعشاب طبيعية ما إلها أضرار",
+          "الحامل بتقدر تشرب أي أعشاب",
+          "الكمون والبابونج ما بيضروا الحامل",
+          "بيقولوا اشربي ميرمية بالحمل عادي",
+          "شي طبيعي يعني ما بيضر الجنين",
+          "وصفة العطار للحامل آمنة؟",
+          "الأعشاب الطبيعية آمنة أثناء الحمل"
+        ]
+      }
     },
     {
       "id": "rm-medicines-04",
@@ -108,7 +186,34 @@
         "H-MHRA-PARACETAMOL-PREGNANCY",
         "H-ACOG-ACETAMINOPHEN-ADVISORY",
         "H-EXCLI-PARACETAMOL-PREGNANCY-REVIEW-2026"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "paracetamol in pregnancy causes autism",
+          "they say Tylenol when pregnant gives the baby autism",
+          "does paracetamol cause autism in babies?",
+          "panadol in pregnancy causes autism",
+          "acetaminophen during pregnancy and autism",
+          "better to bear the fever than take paracetamol when pregnant",
+          "is it true paracetamol in pregnancy leads to autism?",
+          "pregnant women should not take paracetamol because of autism",
+          "paracetemol autism pregnancy"
+        ],
+        "ar": [
+          "الباراسيتامول بالحمل بيسبب توحد",
+          "بقولوا البنادول للحامل بيعمل توحد للولد",
+          "هل الباراسيتامول بيسبب التوحد؟",
+          "البنادول بالحمل والتوحد",
+          "الأحسن أتحمل الوجع ولا آخذ بنادول وأنا حامل",
+          "تايلينول بالحمل بيسبب توحد للطفل",
+          "الحامل ما تاخذ باراسيتامول عشان التوحد",
+          "سمعت إنو البنادول بيعمل توحد للجنين",
+          "هل تناول الباراسيتامول أثناء الحمل يسبب التوحد؟",
+          "اتحملي الحرارة أحسن من البنادول",
+          "الأسيتامينوفين بالحمل والتوحد",
+          "البراسيتامول بيعمل توحد"
+        ]
+      }
     },
     {
       "id": "rm-medicines-05",
@@ -135,7 +240,38 @@
         "H-FDA-NSAIDS-PREGNANCY",
         "H-UKTIS-IBUPROFEN",
         "H-UKTIS-COLDS-FLU"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "avoid ibuprofen in the second half of pregnancy",
+          "is ibuprofen safe after 20 weeks pregnant?",
+          "they say no Brufen in late pregnancy",
+          "can I take ibuprofen when I'm 6 months pregnant?",
+          "Advil and Nurofen should be avoided in pregnancy",
+          "pregnant women should not take anti-inflammatory painkillers after 20 weeks",
+          "no NSAIDs after twenty weeks of pregnancy",
+          "ibuprofen bad for the baby later in pregnancy",
+          "is diclofenac safe in pregnancy?",
+          "is Brufen all right near the end of pregnancy?",
+          "ibuprofen in the third trimester"
+        ],
+        "ar": [
+          "الإيبوبروفين ممنوع بالنص الثاني من الحمل",
+          "بقولوا البروفين ممنوع للحامل",
+          "هل البروفين آمن بعد الأسبوع 20؟",
+          "بقدر آخذ بروفين وأنا بالشهر السادس؟",
+          "الحامل ما تاخذ مسكنات مضادة للالتهاب",
+          "الأدفيل والنوروفين ممنوعات بالحمل",
+          "هل الفولتارين بيضر الحامل؟",
+          "بعد 20 أسبوع حمل ممنوع الإيبوبروفين",
+          "بعد ٢٠ أسبوع الحامل ما تاخذ بروفين",
+          "يجب تجنب مضادات الالتهاب غير الستيرويدية في الحمل",
+          "مسكنات الالتهاب بتضر الجنين بآخر الحمل",
+          "هل الايبوبروفين بيضر الحامل؟",
+          "البروفين بالشهور الأخيرة من الحمل بيضر؟",
+          "مسكن الالتهاب بالثلث الأخير من الحمل"
+        ]
+      }
     },
     {
       "id": "rm-medicines-06",
@@ -162,7 +298,32 @@
         "H-WHO-BREASTFEEDING-QA",
         "H-AAP-DRUGS-BREAST-MILK",
         "H-CDC-BREASTFEEDING-PRESCRIPTIONS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "you must stop breastfeeding if you take any medicine",
+          "they say stop nursing while on medication",
+          "can I breastfeed while taking medicine?",
+          "breastfeeding mothers can't take medicines",
+          "stop breastfeeding when you're on tablets",
+          "any medicine passes into milk so stop breastfeeding",
+          "do I have to stop breastfeeding to take antibiotics?",
+          "no breastfeeding while taking pills"
+        ],
+        "ar": [
+          "المرضعة إذا أخذت دوا لازم توقف الرضاعة",
+          "بقولوا وقفي الرضاعة طول ما إنتِ على الدوا",
+          "هل بقدر أرضع وأنا باخذ دوا؟",
+          "المرضعة ممنوع تاخذ أدوية",
+          "الدكتور كتبلي دوا، لازم أوقف رضاعة؟",
+          "أي دوا بيروح للحليب فوقفي الرضاعة",
+          "بيقولوا الرضاعة مع الحبوب بتضر البيبي",
+          "لازم أفطم الولد إذا بدي آخذ دوا؟",
+          "يجب إيقاف الرضاعة عند تناول الأدوية",
+          "وقفت الرضاعة عشان باخذ مضاد حيوي",
+          "المرضعة ما بتاخذ حبوب"
+        ]
+      }
     },
     {
       "id": "rm-medicines-07",
@@ -189,7 +350,32 @@
         "H-AAP-DRUGS-BREAST-MILK",
         "H-ANAESTHETISTS-BREASTFEEDING-2026",
         "H-WHO-BREASTFEEDING-QA"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "pump and dump after taking medicine",
+          "they say throw away breast milk after any medicine",
+          "do I need to pump and dump after a painkiller?",
+          "after medicine you must discard your breast milk",
+          "express and throw the milk before feeding the baby",
+          "should I throw away my milk after taking a tablet?",
+          "pump and dump after the dentist injection",
+          "the milk is spoiled after medicine so pour it out"
+        ],
+        "ar": [
+          "بعد الدوا لازم تشفطي الحليب وتكبيه",
+          "بقولوا اشفطي وكبي الحليب بعد الحبة",
+          "هل لازم أكب حليبي بعد ما آخذ دوا؟",
+          "الحليب بعد الدوا ما بينفع للولد",
+          "بعد البنج عند دكتور الأسنان لازم أكب الحليب؟",
+          "اشفطي الحليب الأول وارميه وبعدين رضعي",
+          "بعد المسكن لازم أشفط وأكب",
+          "بيقولوا الحليب بصير مسموم بعد الدوا",
+          "يجب التخلص من حليب الأم بعد تناول الدواء",
+          "لازم أرمي الحليب المشفوط بعد المضاد الحيوي؟",
+          "بعد الإبرة لازم أكب الحليب"
+        ]
+      }
     },
     {
       "id": "rm-medicines-08",
@@ -215,7 +401,29 @@
       "src": [
         "H-NHS-BEST-START-MEDICATION",
         "H-BFM-JORDAN-MEDICATION-USE"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "most antibiotics are fine while breastfeeding",
+          "can I take antibiotics while breastfeeding?",
+          "is amoxicillin safe when nursing?",
+          "they say you can take antibiotics and keep breastfeeding",
+          "antibiotics are OK for breastfeeding mums",
+          "is it safe to breastfeed on antibiotics?",
+          "can a nursing mother take an antibiotic course?"
+        ],
+        "ar": [
+          "المرضعة بتقدر تاخذ مضاد حيوي",
+          "هل المضاد الحيوي آمن للمرضعة؟",
+          "بقدر آخذ أموكسيسيلين وأنا برضع؟",
+          "بقولوا أغلب المضادات الحيوية ما بتضر الرضيع",
+          "هل بقدر أرضع وأنا على أنتيبيوتك؟",
+          "المضاد الحيوي مع الرضاعة عادي؟",
+          "هل يجوز للمرضعة تناول المضادات الحيوية؟",
+          "المرضعة تاخذ أوجمنتين وتضل ترضع؟",
+          "المضادات الحيويه للمرضع"
+        ]
+      }
     },
     {
       "id": "rm-medicines-09",
@@ -243,7 +451,32 @@
         "H-SPJ-JORDAN-PARENTS-ANTIBIOTICS",
         "H-WHO-AMR-SURVEY-2015",
         "H-MOH-JO-AMR-AWARENESS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "keep leftover antibiotics for next time",
+          "they say give the leftover antibiotic to the brother",
+          "can I give my son's antibiotic to his sister?",
+          "save the leftover antibiotic for the next illness",
+          "same illness, same antibiotic, so share it",
+          "use the old antibiotic bottle for the other child",
+          "is it OK to reuse leftover amoxicillin?",
+          "give the siblings the antibiotic left from last time"
+        ],
+        "ar": [
+          "خلي باقي المضاد الحيوي للمرة الجاي",
+          "بقولوا أعطي أخوه من نفس المضاد الحيوي",
+          "بقدر أعطي البنت من دوا أخوها؟",
+          "نفس المرض فبنعطيه نفس المضاد",
+          "خليت باقي قنينة المضاد للولد الثاني",
+          "هل بقدر أستعمل المضاد الحيوي اللي ضل من قبل؟",
+          "المضاد اللي ضل بالثلاجة بنعطيه لأخته",
+          "بقولوا ما في داعي نروح للدكتور، عنا مضاد من قبل",
+          "يمكن إعطاء باقي المضاد الحيوي للإخوة",
+          "باقي الأموكسيل بنعطيه للصغير",
+          "احتفظي بالمضاد الحيوي للمرض الجاي"
+        ]
+      }
     },
     {
       "id": "rm-medicines-10",
@@ -269,7 +502,34 @@
       "src": [
         "H-NHS-PREGNANCY-VITAMINS",
         "H-NHS-KINGSTON-MULTIVITAMINS-CHILDREN"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "vitamins are harmless so take as many as you like",
+          "the more vitamins the stronger you get",
+          "they say extra vitamins make children stronger",
+          "can you take too many vitamins?",
+          "more vitamins are better in pregnancy",
+          "give the kids lots of vitamins to make them strong",
+          "vitamin pills can't hurt you",
+          "double the vitamins for a healthier baby",
+          "cod liver oil is good for pregnant women"
+        ],
+        "ar": [
+          "الفيتامينات ما بتضر",
+          "كل ما أخذتي فيتامينات أكثر بتصيري أقوى",
+          "بقولوا كثري الفيتامينات للولاد",
+          "هل الفيتامينات بتضر إذا أخذت كثير؟",
+          "الحامل تاخذ فيتامينات قد ما بدها",
+          "زيت كبد الحوت مفيد للحامل",
+          "كثرة الفيتامينات بتقوي الأولاد",
+          "الفيتامين ما إله ضرر",
+          "بعطي ولادي حبتين فيتامين بدل وحدة",
+          "الإفراط في الفيتامينات لا يضر",
+          "فيتامين أ للحامل مفيد",
+          "كل ما زادت الفيتامينات أحسن"
+        ]
+      }
     },
     {
       "id": "rm-medicines-11",
@@ -294,7 +554,33 @@
       "cardId": "",
       "src": [
         "H-WHO-SMART-SYRINGES-2015"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "an injection works faster than tablets",
+          "they say a jab is stronger than pills",
+          "ask the doctor for an injection instead of tablets",
+          "is an injection better than medicine by mouth?",
+          "injections cure you quicker",
+          "give me a shot, it works faster",
+          "the needle is stronger than the syrup",
+          "why won't the doctor give an injection?"
+        ],
+        "ar": [
+          "الإبرة أقوى من الحبوب",
+          "بقولوا الإبرة أسرع من الدوا",
+          "اطلبي من الدكتور يعطيكِ إبرة",
+          "هل الإبرة أحسن من الحبوب؟",
+          "الإبرة بتشفي أسرع",
+          "بدي إبرة مش حبوب",
+          "الإبرة أقوى من الشراب للولد",
+          "إبرة الحرارة أسرع من التحميلة",
+          "بيقولوا الحقنة مفعولها أقوى",
+          "الحقن أقوى وأسرع من الأقراص",
+          "ليش الدكتور ما بيعطي إبرة؟ هي أسرع",
+          "الابره بتنزل الحرارة أسرع"
+        ]
+      }
     },
     {
       "id": "rm-medicines-12",
@@ -321,7 +607,33 @@
         "H-NLM-LACTMED-FENUGREEK",
         "H-SQUMJ-HAIL-HERBAL-PREGNANCY",
         "H-MOH-JO-WOMEN-CHILD-DIRECTORATE"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "fenugreek increases breast milk",
+          "they say hilbeh brings in the milk",
+          "does fenugreek boost milk supply?",
+          "herbal drinks make more breast milk",
+          "drink fenugreek tea for more milk",
+          "lactation tea will surely increase my milk",
+          "is helba good for breastfeeding?",
+          "anise and fennel drinks increase milk"
+        ],
+        "ar": [
+          "الحلبة بتدر الحليب",
+          "بقولوا اشربي حلبة عشان يزيد الحليب",
+          "هل الحلبة بتزيد حليب الأم؟",
+          "مشروبات الأعشاب بتزيد الحليب",
+          "اليانسون والشومر بيدروا الحليب",
+          "شاي الرضاعة أكيد بيزيد الحليب",
+          "المرضعة لازم تشرب حلبة",
+          "الحلبة للمرضع بتكثر الحليب",
+          "هل يزيد الحلبة إدرار الحليب؟",
+          "حليبي قليل بشرب حلبة؟",
+          "الكراوية والحلبة بتدر الحليب",
+          "الحلبه بتزيد الحليب للرضاعه"
+        ]
+      }
     }
   ],
   "sources": [

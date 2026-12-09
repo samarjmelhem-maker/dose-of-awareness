@@ -269,7 +269,7 @@ A website can show her in a frame:
 
 ```html
 <iframe src="https://samarjmelhem-maker.github.io/dose-of-awareness/dr-salma/public/index.html?embed=1"
-        title="Dr Salma, AI health educator" width="100%" height="720"
+        title="Dr Salma, health educator" width="100%" height="720"
         style="border:0;max-width:480px" loading="lazy"></iframe>
 ```
 

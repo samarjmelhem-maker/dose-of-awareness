@@ -43,6 +43,7 @@ export function createFlat(container, opts = {}) {
   el.className = "s-fig" + (reduced ? " s-reduced" : "") + (opts.backdrop === false ? " s-fig--bare" : "");
   el.setAttribute("data-character", who.id);
   const { svg, headBox: HEAD_BOX } = buildFigure({ look, label: who.label[lang], character: who });
+  const hasWarm = !!svg.querySelector(".s-m-warm");
   el.appendChild(svg);
   container.appendChild(el);
 
@@ -92,6 +93,8 @@ export function createFlat(container, opts = {}) {
     if (entering || gestureName === "wave" || gestureName === "celebrate") return "grin";
     if (expression === "smile" || gestureName === "smile" || gestureName === "tuck") return "smile";
     if (expression === "surprised") return "uw";
+    // a character drawn with its own warm smile shows it; otherwise the resting mouth serves
+    if (expression === "warm" && hasWarm) return "warm";
     return "rest";
   }
   function showMouth() {

@@ -1,11 +1,11 @@
 {
   "name": "مامادوز",
   "short_name": "مامادوز",
-  "description": "«مامادوز»: د. سلمى مثقِّفة صحية بالذكاء الاصطناعي من حملة «جرعة وعي» في الجامعة الأردنية: تجيب عن أسئلة المطاعيم وصحة المرأة والطفل بالعربية والإنجليزية، وتعرض مصدر كل معلومة.",
+  "description": "«مامادوز» تطبيق د. سلمى، مثقِّفة صحية تعمل بالذكاء الاصطناعي من حملة «جرعة وعي» في الجامعة الأردنية، تقدّم نصائح تعليمية مسندة بالأدلة العلمية عن المطاعيم وصحة المرأة والطفل بالعربية والإنجليزية، وتعرض مصدر كل معلومة.",
   "lang": "ar",
   "dir": "rtl",
   "id": "./",
-  "start_url": "./index.html?app=1",
+  "start_url": "./index.html?app=1&solo=1",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
@@ -57,7 +57,7 @@
     {
       "name": "الحديث مع د. سلمى",
       "short_name": "الحديث",
-      "url": "./index.html?app=1#talk",
+      "url": "./index.html?app=1&solo=1#talk",
       "icons": [
         {
           "src": "assets/img/icons/icon-192.png",
@@ -69,7 +69,7 @@
     {
       "name": "إشاعة أم حقيقة؟",
       "short_name": "إشاعة أم حقيقة؟",
-      "url": "./index.html?app=1#myths",
+      "url": "./index.html?app=1&solo=1#myths",
       "icons": [
         {
           "src": "assets/img/icons/icon-192.png",
@@ -81,7 +81,7 @@
     {
       "name": "رحلة المطاعيم",
       "short_name": "الرحلة",
-      "url": "./index.html?app=1#journey",
+      "url": "./index.html?app=1&solo=1#journey",
       "icons": [
         {
           "src": "assets/img/icons/icon-192.png",
@@ -95,7 +95,7 @@
     "en": {
       "name": "Mamadose",
       "short_name": "Mamadose",
-      "description": "Mamadose: Dr Salma, an AI health educator from the A Dose of Awareness campaign at The University of Jordan. She answers questions on vaccines and on women's and children's health in Arabic and English, and shows the source of every fact."
+      "description": "Mamadose: Dr Salma, a health educator from the A Dose of Awareness campaign at The University of Jordan who works with artificial intelligence. She gives evidence-based educational advice on vaccines and on women's and children's health in Arabic and English, and shows the source of every fact."
     }
   }
 }

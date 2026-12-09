@@ -58,8 +58,10 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
   root.add(upper);
 
   // ---- head
-  const style = man ? { liner: S.liner, blush: S.blush, brows: "straight", beard: S.beard > 0, lips: { w: 0.95, upper: 0.78, lower: 0.8, drop: 0.6 } } : null;
-  const face = createFacePainter({ size: faceSize || (quality === "low" ? 512 : 1024), palette: facePalette(look), hairline: hairlineFront(S), style });
+  const style = man ? { liner: S.liner, blush: S.blush, brows: "straight", beard: S.beard > 0, lips: { w: 0.95, upper: 0.78, lower: 0.8, drop: 0.85 } } : null;
+  const face = createFacePainter({ size: faceSize || (quality === "low" ? 512 : 1024), palette: facePalette(look), hairline: hairlineFront(S), style, later: !!pace });
+  await rest(true);
+  await face.prepare(rest);
   const faceTex = canvasTexture(face.canvas);
   await rest();
   const headPivot = new THREE.Group();
@@ -82,9 +84,10 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
     ear.scale.x = s;
     ear.rotation.y = s * 0.28;
     if (man) {
-      // both of his ears show under the short hair: a little larger, set a touch further out
-      ear.scale.set(s * 1.12, 1.1, 1.08);
-      ear.position.set(s * 0.81, -0.22, -0.11);
+      // both of his ears show under the short hair: larger, the top in line with the brow and
+      // the lobe with the base of the nose
+      ear.scale.set(s * 1.24, 1.3, 1.1);
+      ear.position.set(s * 0.8, -0.15, -0.11);
     }
     skull.add(ear);
     // the pearl shows on the side where the hair is tucked behind the ear; the other is under the hair
@@ -101,10 +104,11 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
   const hairTex = canvasTexture(
     man
       ? // his short hair: a touch lighter at the base, so that the strokes and the quiff read
-        paintShortHairTexture({ base: mixHex(look.hair, look.hairMid, 0.6), dark: mixHex(look.hair, "#0c0504", 0.5), mid: mixHex(look.hairMid, look.hairLight, 0.4), light: mixHex(look.hairLight, "#a87850", 0.3) })
+        await paintShortHairTexture({ base: mixHex(look.hair, look.hairMid, 0.6), dark: mixHex(look.hair, "#0c0504", 0.5), mid: mixHex(look.hairMid, look.hairLight, 0.4), light: mixHex(look.hairLight, "#a87850", 0.3) }, rest)
       : paintHairTexture({ base: look.hair, dark: mixHex(look.hair, "#0c0504", 0.55), mid: look.hairMid, light: look.hairLight })
   );
   hairTex.wrapS = THREE.RepeatWrapping;
+  if (man) hairTex.wrapT = THREE.RepeatWrapping;
   const hairGeo = await buildHairGeometry(rest, S);
   await rest();
   const hairMat = softMat({
@@ -114,13 +118,14 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
     hair: true,
     softSkin: true,
     double: true,
-    spec: man ? 0.32 : 0.24,
+    spec: man ? 0.2 : 0.24,
     gloss: 40,
     glow: mixHex(look.hairLight, "#ffd9b0", 0.35),
     rim: mixHex(look.hairLight, "#ffcf9e", 0.4),
     rimAmt: 0.4,
     rimPow: 2.4,
-    band: 0.44,
+    // (on his short hair the silky band would read as a ridge across the head)
+    band: man ? 0.14 : 0.44,
     soft: 0.26,
     fill: 0.3,
   });
@@ -132,8 +137,8 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
   const hair = new THREE.Mesh(hairGeo, hairMat);
   hair.frustumCulled = false;
   upper.add(hair);
-  // his neck sits a little deeper in shade under the beard, and a touch less saturated
-  const neckLook = man ? Object.assign({}, look, { skin: mixHex(mixHex(look.skin, look.skinShade, 0.08), "#b39a8a", 0.08) }) : look;
+  // his neck: the tone of his face, a little less saturated, so that it does not read orange
+  const neckLook = man ? Object.assign({}, look, { skin: mixHex(look.skin, "#b8a89c", 0.2), skinShade: mixHex(look.skinShade, "#a09088", 0.35) }) : look;
   const neck = new THREE.Mesh(buildNeckGeometry(S), skinMaterial(neckLook, { softSkin: true }));
   neck.frustumCulled = false;
   upper.add(neck);

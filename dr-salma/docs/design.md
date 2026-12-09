@@ -21,12 +21,12 @@ Dr Salma is a woman doctor in her thirties, Middle Eastern, warm and credible. S
 | Face | Soft oval, defined jaw and chin, warm olive-wheat skin, a gentle resting smile |
 | Eyes | Large, almond, dark brown, with catchlights and a defined upper lash line; soft arched brows |
 | Hair | Long, dark brown with warm highlights, side-parted, in soft waves over the shoulders, one side tucked behind the ear. No head covering. Small pearl earrings |
-| Dress | White doctor's coat with lapels over a teal top, a stethoscope, a badge that reads "د. سلمى" and "AI" |
+| Dress | White doctor's coat with lapels over a teal top, a stethoscope, a badge that reads "د. سلمى" (her name alone) |
 | Framing | From the waist up, so that her hands can speak |
 
 Her colours live in one file, `public/assets/js/avatar/look.js`, shared by both of her forms, so that they are always the same person. The settings file can adjust single colours (`salma.look`).
 
-She is always labelled as an AI: on her badge, in the line under her name ("Your virtual health educator (AI)"), in her greeting and on the About page.
+She carries no "AI" or "not a doctor" label, beside her or on her: the badge on her coat shows her name alone, and the description a screen reader gives of her figure is "Dr Salma, health educator". She introduces herself instead: her greeting says, in this order, her name, that she works with artificial intelligence, and that she gives educational advice that is evidence-based and reviewed by specialists ("being reviewed" while the review is under way). The About page and the notice before a live conversation say the same, and add that she does not diagnose. The line under her name is "Health educator · women's and children's health, and caring for children".
 
 ### How she behaves
 

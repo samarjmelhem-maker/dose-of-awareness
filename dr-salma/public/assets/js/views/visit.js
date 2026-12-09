@@ -29,9 +29,9 @@ export function mount(root, ctx) {
     const lang = ctx.lang();
     const { questions, steps } = notes();
     const done = ticks();
-    // The name of her own app (config.js, appName) goes with the text she shares.
-    const app = (ctx.config && ctx.config.appName) ? L(ctx.config.appName) : "";
-    const lines = [app ? t("visit.copyTitle", { app }) : t("visit.copyTitle").replace(/ في تطبيق «\{app\}»| in the \{app\} app/, ""), ""];
+    // The name of her own app (config.js, appName) goes with the text she shares, when she is used as her own app.
+    const app = (ctx.config && ctx.config.appName && ctx.env && ctx.env.alone) ? L(ctx.config.appName) : "";
+    const lines = [app ? t("visit.copyTitle", { app }) : t("visit.copyTitleShort"), ""];
     if (questions.length) { lines.push(t("visit.questions") + ":"); for (const q of questions) lines.push("- " + q); lines.push(""); }
     if (steps.length) { lines.push(t("visit.steps") + ":"); for (const s of steps) lines.push("- " + s); lines.push(""); }
     for (const group of groups()) {

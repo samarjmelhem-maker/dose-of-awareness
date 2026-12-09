@@ -43,6 +43,22 @@ function detectEnv() {
 }
 const env = detectEnv();
 
+/* Is this page her own app (Mamadose), or her room inside the merged app (Megadose)?
+   She is on her own when the address has no "/dr-salma/" (her own phone app, her own server, a copy of this folder
+   alone) or when the page was opened once with ?solo=1 (kept for this visit, and used by her installed app). Opened from
+   the merged app's "Choose your doctor" page (its links carry ?solo=0) she is inside it: the name of her own app is then
+   not shown, even if the same tab opened her own app before. */
+function isAlone() {
+  let kept = false;
+  try {
+    if (params.get("solo") === "1") window.sessionStorage.setItem("dw.solo", "1");
+    else if (params.get("solo") === "0") window.sessionStorage.removeItem("dw.solo");
+    kept = window.sessionStorage.getItem("dw.solo") === "1";
+  } catch (e) { kept = params.get("solo") === "1"; }
+  return kept || !/\/dr-salma\//.test(location.pathname);
+}
+env.alone = isAlone();
+
 /* ───────────── small DOM helpers (data always goes in as text) ───────────── */
 
 export function el(tag, attrs, ...children) {
@@ -124,8 +140,9 @@ function applyLang() {
   const root = document.documentElement;
   root.lang = lang;
   root.dir = lang === "ar" ? "rtl" : "ltr";
-  // The name of her own app (config.js, appName) and her own name, as in the page's title line.
-  document.title = config.appName ? L(config.appName) + " · " + L(config.salma.name) : (lang === "ar" ? "د. سلمى · Dr Salma" : "Dr Salma · د. سلمى");
+  // The name of her own app (config.js, appName) and her own name, as in the page's title line. Inside the merged app
+  // the title is her name alone, since the merged app has a name of its own.
+  document.title = (config.appName && env.alone) ? L(config.appName) + " · " + L(config.salma.name) : (lang === "ar" ? "د. سلمى · Dr Salma" : "Dr Salma · د. سلمى");
 }
 
 /* ───────────── announcements, toast, sheets ───────────── */

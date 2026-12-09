@@ -1,6 +1,6 @@
 # Dr Salma (د. سلمى)
 
-Dr Salma is the virtual health educator of the campaign "A Dose of Awareness" (جرعة وعي) of the Infectious Disease and Vaccine Center, The University of Jordan. She is an animated doctor character who answers questions about vaccines and about the health of women and children, in Arabic and English, and shows the source behind every answer. She is an AI educator. She does not diagnose, and she does not give doses or personal treatment decisions.
+Dr Salma is the virtual health educator of the campaign "A Dose of Awareness" (جرعة وعي) of the Infectious Disease and Vaccine Center, The University of Jordan. She is an animated doctor character who answers questions about vaccines and about the health of women and children, in Arabic and English, and shows the source behind every answer. She works with artificial intelligence and gives educational advice that is evidence-based and reviewed by specialists, and she says so herself when she greets you. She does not diagnose, and she does not give doses or personal treatment decisions.
 
 The app works entirely on the visitor's phone, from a knowledge base kept in this folder. It has no running cost as shipped: every paid part is optional and switched off.
 

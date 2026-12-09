@@ -55,7 +55,9 @@ const FIGURES = {
       upper: 0.16,
       // his resting mouth is a closed smile with thinner lips; his smile opens on his teeth
       shapes: {
-        rest: { hw: 20.6, lift: 6.5, ut: 3.6, lt: 5.4, dip: 1.6 },
+        rest: { hw: 18.4, lift: 4.6, ut: 3, lt: 4.3, dip: 0.8, thin: 1 },
+        // warm: the same closed smile, its corners a little higher
+        warm: { hw: 18.8, lift: 5.6, ut: 3, lt: 4.3, dip: 0.9, thin: 1 },
         smile: { hw: 21, lift: 6.4, ut: 4.4, lt: 5.8, top: 1.2, bot: 3.8, teeth: 3.3 },
       },
       crease: true,
@@ -65,8 +67,8 @@ const FIGURES = {
     coatL: "M162 296L170 372L190 440L22 440C24 362 74 318 148 302C153 300.6 158 299 162 296Z",
     coatR: "M238 296L230 372L210 440L378 440C376 362 326 318 252 302C247 300.6 242 299 238 296Z",
     fold: "M88 346C97 372 99 404 95 440",
-    neck: "M173 232L173 280C172 291 166 298 154 304L152 346L248 346L246 304C234 298 228 291 227 280L227 232Z",
-    chin: "M173 258C184 282 216 282 227 258L227 232L173 232Z",
+    neck: "M166 232L166 280C165 291 160 298 150 304L148 346L252 346L250 304C240 298 235 291 234 280L234 232Z",
+    chin: "M166 258C178 284 222 284 234 258L234 232L166 232Z",
     chinShade: 0.85,
   },
 };
@@ -199,17 +201,21 @@ export function buildFigure({ look, label, character }) {
   steth.appendChild(S("circle", { cx: 235.6, cy: 344.6, r: 2, fill: light, opacity: 0.8 }));
   body.appendChild(steth);
 
-  // badge: the name and "AI"
+  // badge: the name, and under it a small tag in a pill only when the character has one
+  // (Dr Salma's badge carries her name alone)
+  const tag = who.badge.tag || "";
   const badge = S("g", { cls: "s-badge", transform: "translate(530 0) scale(-1 1)" });
   badge.appendChild(S("rect", { x: 262, y: 361, width: 5, height: 9, rx: 1.5, fill: K.stethMetal }));
   badge.appendChild(S("rect", { x: 238, y: 367, width: 54, height: 34, rx: 5, fill: K.badge }));
-  const name = S("text", { cls: "s-badge-name", x: 265, y: 382.5, "text-anchor": "middle", direction: "rtl", "font-size": 11.5, "font-weight": 700, fill: K.badgeText });
+  const name = S("text", { cls: "s-badge-name", x: 265, y: tag ? 382.5 : 388, "text-anchor": "middle", direction: "rtl", "font-size": tag ? 11.5 : 12.5, "font-weight": 700, fill: K.badgeText });
   name.textContent = who.badge.name;
   badge.appendChild(name);
-  badge.appendChild(S("rect", { x: 254, y: 386.5, width: 22, height: 10.5, rx: 5.2, fill: K.badgeText }));
-  const ai = S("text", { cls: "s-badge-ai", x: 265, y: 395.2, "text-anchor": "middle", "font-size": 8.6, "font-weight": 700, "letter-spacing": 0.6, fill: K.badge });
-  ai.textContent = who.badge.tag;
-  badge.appendChild(ai);
+  if (tag) {
+    badge.appendChild(S("rect", { x: 254, y: 386.5, width: 22, height: 10.5, rx: 5.2, fill: K.badgeText }));
+    const ai = S("text", { cls: "s-badge-ai", x: 265, y: 395.2, "text-anchor": "middle", "font-size": 8.6, "font-weight": 700, "letter-spacing": 0.6, fill: K.badge });
+    ai.textContent = tag;
+    badge.appendChild(ai);
+  }
   body.appendChild(badge);
 
   // ------------------------------------------------------------ locks on the shoulders

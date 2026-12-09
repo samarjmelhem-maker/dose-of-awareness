@@ -96,7 +96,7 @@ async function startFake() {
       fake.last = { url: req.url, headers: req.headers, body: json };
       if (json && json.model) fake.byModel[json.model] = (fake.byModel[json.model] || 0) + 1;
       if (fake.mode === "error") return send(500, { error: "down" });
-      if (fake.mode === "slow") await new Promise((r) => setTimeout(r, 1600));
+      if (fake.mode === "slow") await new Promise((r) => setTimeout(r, 3000));
       if (req.url === "/chat") {
         if (req.headers.authorization !== "Bearer test-key-chat") return send(401, { error: "key" });
         const user = json.messages.find((m) => m.role === "user").content;
@@ -462,11 +462,12 @@ section("6. Limits: long input, empty input, daily budget, rate, slow service");
   // A service that answers too late.
   const E = await startApp({ AI_API_URL: fake.url + "/chat", AI_API_KEY: "test-key-chat", AI_MODEL: "test-model-slow", AI_TIMEOUT_MS: "1000" });
   fake.mode = "slow";
+  const slowText = unknownQuestion("en", 0); // chosen before the clock starts: choosing it builds a search index
   const t0 = Date.now();
-  const slow = await ask(E, { text: unknownQuestion("en", 0), lang: "en" });
-  check("a slow AI service: the bridge answer arrives instead", slow.data?.kind === "bridge" && Date.now() - t0 < 1500, `${Date.now() - t0} ms`);
+  const slow = await ask(E, { text: slowText, lang: "en" });
+  check("a slow AI service: the bridge answer arrives instead", slow.data?.kind === "bridge" && Date.now() - t0 < 2500, `${Date.now() - t0} ms`); // the service takes 3000 ms; the limit leaves room for a busy machine
   fake.mode = "good";
-  await new Promise((r) => setTimeout(r, 700));
+  await new Promise((r) => setTimeout(r, 2100));
 }
 
 section("7. With no AI, no speech and no password");

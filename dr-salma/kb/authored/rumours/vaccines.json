@@ -25,7 +25,32 @@
    "src": [
     "H-WHO-MYTHS-FACTS-IMMUNIZATION",
     "H-AAP-MULTIPLE-VACCINES"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "too many vaccines at once overload a baby's immune system",
+     "they say too many jabs in one day are too much for a baby",
+     "is it too much for my baby to have 3 vaccines at once?",
+     "several injections at one visit weaken the baby's immunity",
+     "babies get too many vaccines too soon",
+     "can a newborn's immune system cope with so many shots together?",
+     "too many vaccines in one go overwhelm the little one",
+     "multiple vacines at the same time are too much for babies",
+     "giving 2 or 3 jabs together overloads the immune system"
+    ],
+    "ar": [
+     "كثير مطاعيم بمرّة وحدة بتحمّل مناعة الطفل فوق طاقتها",
+     "بقولوا كثرة المطاعيم بيوم واحد بتتعب مناعة البيبي",
+     "مش كثير على الرضيع ياخذ 3 إبر بمرة وحدة؟",
+     "المطاعيم الكثيرة مع بعض بتضعّف مناعة المولود",
+     "لازم ما ياخذ الطفل أكثر من مطعوم بنفس اليوم لأنه بيضر مناعته",
+     "اكثر من ابرة بنفس الزيارة بتحمّل جسم الطفل فوق طاقته",
+     "بيعطوا الأطفال تطعيمات كثير مع بعض وهيك بتتعب المناعة",
+     "هل كثرة اللقاحات في وقت واحد ترهق جهاز المناعة عند الرضيع؟",
+     "٣ مطاعيم بيوم واحد كثير على البيبي",
+     "بقولوا المطاعيم المجتمعة بتخرّب مناعة الولد"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-02",
@@ -51,7 +76,32 @@
    "src": [
     "H-CDC-ADJUVANTS",
     "H-IJEHR-JORDAN-PARENT-ATTITUDES-2024"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "the aluminium in vaccines poisons children",
+     "they say vaccines are full of toxins",
+     "is the aluminum in baby vaccines poisonous?",
+     "vaccine ingredients are toxic for kids",
+     "vaccines have mercury and metals that poison babies",
+     "the chemicals in jabs build up and poison the little one",
+     "aluminium adjuvant in vaccines is dangerous for my baby",
+     "vacines contain poison",
+     "do vaccine ingredients poison children?"
+    ],
+    "ar": [
+     "الألمنيوم اللي بالمطاعيم بيسمّم الأطفال",
+     "بقولوا المطاعيم فيها مواد سامة",
+     "المواد اللي بالتطعيم بتسمّم البيبي؟",
+     "في زئبق ومعادن بالمطاعيم بتضر الولاد",
+     "الالمنيوم بالإبرة بيتجمّع بجسم الطفل وبيسمّمه",
+     "المطاعيم كلها كيماويات بتضر الرضيع",
+     "هل مكونات اللقاحات سامة للأطفال؟",
+     "اللقاح فيه سموم بتأذي المولود",
+     "بقولوا الألومنيوم بالمطعوم بيأثر على دماغ الطفل",
+     "مكونات التطعيمات بتسمم الأطفال"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-03",
@@ -77,7 +127,31 @@
    "src": [
     "H-UKHSA-PORCINE-GELATINE",
     "H-BFC-FATWA-FLU-GELATINE-2022"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "all vaccines contain pork so they are haram",
+     "they say vaccines have pig in them",
+     "do vaccines have pork gelatine in them?",
+     "vaccines are forbidden for Muslims because of pork",
+     "is the baby vaccine haram?",
+     "there is pig gelatin in every jab",
+     "the vaccines are made from pigs",
+     "Muslims should not take vaccines because they contain pork"
+    ],
+    "ar": [
+     "كل المطاعيم فيها خنزير يعني حرام",
+     "بقولوا المطاعيم فيها جيلاتين خنزير",
+     "المطعوم حرام لأنه فيه خنزير؟",
+     "التطعيم حرام على المسلمين",
+     "هل كل اللقاحات تحتوي على مشتقات الخنزير؟",
+     "الإبرة فيها شحم خنزير",
+     "مطاعيم الأطفال معمولة من الخنزير",
+     "بقولوا ما بيجوز نطعّم الولاد لأنه المطاعيم فيها خنزير",
+     "اللقاحات محرّمة شرعًا لأنها من الخنزير",
+     "في جيلاتين خنزير بكل مطعوم"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-04",
@@ -102,7 +176,31 @@
    "cardId": "",
    "src": [
     "H-CDC-PINKBOOK-CH2"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "a child with a cold cannot have his vaccine",
+     "they say you must not vaccinate a baby with a runny nose",
+     "can my baby have his jab if he has a cold?",
+     "postpone the vaccine if the child has a blocked nose",
+     "no vaccines when the little one has a cough and cold",
+     "a sniffly baby should skip the vaccine appointment",
+     "is it ok to vaccinate with a runny nose?",
+     "wait until the cold goes before the baby's injection"
+    ],
+    "ar": [
+     "الطفل المرشّح ما بصير ياخذ المطعوم",
+     "بقولوا إذا أنف البيبي بسيل لازم نأجل المطعوم",
+     "ابني مرشّح بقدر ياخذ الإبرة؟",
+     "لما يكون الطفل مزكّم ما بيطعّموه",
+     "الرشح بيمنع التطعيم",
+     "لازم نستنى لحتى يروح الرشح قبل المطعوم",
+     "هل يجوز تطعيم الطفل وهو مصاب بالزكام؟",
+     "البيبي عنده سيلان أنف وكحة خفيفة لازم يتأجل اللقاح",
+     "ما بيعطوا المطعوم للولد المنشول",
+     "انفه مسكّر يعني بلاش مطعوم هالمرة"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-05",
@@ -128,7 +226,32 @@
    "src": [
     "H-AAP-IMMUNIZATION-SCHEDULE",
     "H-AAP-MULTIPLE-VACCINES"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "delaying a baby's vaccines is safer",
+     "spacing out the vaccines is better for babies",
+     "they say it is safer to give the jabs later",
+     "should I delay my baby's vaccines to be safe?",
+     "an alternative vaccine schedule is safer",
+     "wait until the little one is bigger before vaccines",
+     "give one vaccine at a time with gaps between them",
+     "is it better to space out baby vaccinations?",
+     "late vaccines are gentler on the baby"
+    ],
+    "ar": [
+     "تأجيل مطاعيم الطفل أأمن",
+     "بقولوا التبعيد بين المطاعيم أحسن للبيبي",
+     "الأحسن نأخّر التطعيم لحتى يكبر الولد",
+     "لازم نوخذ مطعوم واحد كل مرة مش كلهم مع بعض",
+     "هل تأخير اللقاحات أكثر أمانًا للرضيع؟",
+     "بقدر أأجل مطاعيم ابني شوي عشان يكون أأمن؟",
+     "المطعوم المتأخر أخف على المولود",
+     "نبعّد بين الإبر شهر شهر أحسن",
+     "بقولوا جدول المطاعيم سريع ولازم نبطّأه",
+     "تأخير التطعيمات ما بيضر بالعكس أأمن"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-06",
@@ -153,7 +276,31 @@
    "cardId": "",
    "src": [
     "H-GPEI-REPORTING-POLIO-OUTBREAKS-2022"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "a newly vaccinated child passes the disease to others",
+     "they say keep away from a baby who just had his vaccine",
+     "can my vaccinated child infect other kids?",
+     "vaccinated children spread the disease",
+     "after the jab the little one is contagious",
+     "a child who had the vaccine can give it to his siblings",
+     "is a baby contagious after vaccines?",
+     "do vaccinated kids shed the virus?"
+    ],
+    "ar": [
+     "الطفل اللي أخذ المطعوم جديد بنقل المرض للأولاد",
+     "بقولوا بعد التطعيم الولد بيعدي غيره",
+     "البيبي بعد الإبرة بيصير معدي؟",
+     "لازم نبعّد الطفل المطعّم عن إخوته",
+     "المطعوم بيخلي الطفل ينقل العدوى",
+     "هل ينقل الطفل الملقّح المرض لغيره؟",
+     "ابني أخذ مطعوم الشلل بيعدي أخوه الصغير؟",
+     "بعد اللقاح الولد بينشر الفيروس",
+     "الطفل المطعّم حديثًا معدي",
+     "بقولوا ما تحملوا البيبي اللي لسا مطعّم"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-07",
@@ -178,7 +325,31 @@
    "cardId": "",
    "src": [
     "H-WHO-MYTHS-FACTS-IMMUNIZATION"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "diseases went away because of clean water, not vaccines",
+     "hygiene got rid of diseases, not vaccines",
+     "they say sanitation ended polio, not the vaccine",
+     "did diseases go away because of cleanliness and not vaccines?",
+     "better living conditions stopped measles, vaccines did nothing",
+     "clean water and hygiene are enough, no need for vaccines",
+     "vaccines get the credit but hygiene did the work",
+     "diseases were already disappearing before vaccines"
+    ],
+    "ar": [
+     "الأمراض راحت بسبب النظافة مش بسبب المطاعيم",
+     "المي النظيفة هي اللي خلّصتنا من الأمراض",
+     "بقولوا النظافة مش المطعوم اللي أنهى الشلل",
+     "هل اختفت الأمراض بسبب النظافة وليس اللقاحات؟",
+     "تحسّن المعيشة هو اللي وقّف الحصبة مش التطعيم",
+     "إذا في نظافة وماي نظيفة ما في داعي للمطاعيم",
+     "الأمراض كانت بتختفي قبل ما يطلعوا المطاعيم",
+     "بقولوا المطاعيم أخذت الفضل والنظافة هي السبب",
+     "الصرف الصحي والمي الحلوة هم اللي قضوا على الأمراض",
+     "مش المطاعيم اللي خلّصت الأمراض، النظافة"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-08",
@@ -205,7 +376,31 @@
     "H-NHS-WHOOPING-COUGH-PREGNANCY",
     "H-CDC-ABOUT-MEASLES",
     "H-WHO-EMRO-JORDAN-MR-VACCINE"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "measles is mild so there is no need for the vaccine",
+     "childhood illnesses are harmless, kids get over them",
+     "they say whooping cough is just a cough",
+     "is measles really serious enough to vaccinate for?",
+     "chickenpox and measles are normal, no need for jabs",
+     "every child gets measles, it is no big deal",
+     "childhood diseases are mild so why vaccinate?",
+     "whooping cough and measles are not dangerous"
+    ],
+    "ar": [
+     "الحصبة مرض خفيف وما في داعي للمطعوم",
+     "أمراض الطفولة خفيفة وكل الولاد بيمرضوها",
+     "بقولوا السعال الديكي مجرد كحة",
+     "هل الحصبة خطيرة لدرجة نطعّم ضدها؟",
+     "الحصبة والجدري عادي ما بدها مطاعيم",
+     "كلنا أخذنا حصبة وطلعنا منها منيح",
+     "ليش نطعّم لأمراض خفيفة زي الحصبة؟",
+     "أمراض الطفولة مش خطيرة ولا بدها تطعيم",
+     "الشهقة والحصبة بتروح لحالها",
+     "بقولوا الحصبة بتقوّي مناعة الطفل وما بدها لقاح"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-09",
@@ -231,7 +426,32 @@
    "src": [
     "H-NHS-WHOOPING-COUGH-PREGNANCY",
     "H-WHO-SAFETY-IMMUNIZATION-PREGNANCY"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "any vaccine in pregnancy harms the baby",
+     "they say pregnant women should not have any jabs",
+     "is it safe to have a vaccine while pregnant?",
+     "vaccines during pregnancy hurt the unborn baby",
+     "a pregnant woman must avoid all vaccines",
+     "the flu jab in pregnancy will harm my baby",
+     "getting vaccinated while pregnant causes birth defects",
+     "can vaccines in pregnancy damage the foetus?",
+     "no vaccines for the pregnant lady"
+    ],
+    "ar": [
+     "أي مطعوم بتاخذه الحامل بأذي الجنين",
+     "بقولوا الحامل ما لازم تاخذ ولا إبرة",
+     "المطعوم بالحمل بيضر البيبي؟",
+     "التطعيم أثناء الحمل بيسبب تشوهات",
+     "الحامل لازم تبعد عن كل المطاعيم",
+     "هل اللقاحات خطيرة على الجنين؟",
+     "إذا أخذت مطعوم وأنا حامل ابني بيتأذى",
+     "مطعوم الانفلونزا للحامل بيضر الجنين",
+     "بقولوا الإبر بالحمل بتسبب إجهاض",
+     "ما بصير الحامل تتطعّم"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-10",
@@ -257,7 +477,31 @@
    "src": [
     "H-WHO-PROTECTING-ALL-TETANUS",
     "H-WHO-SAFETY-IMMUNIZATION-PREGNANCY"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "the tetanus vaccine for women is secretly to stop them having children",
+     "they say the tetanus jab makes women infertile",
+     "is the tetanus shot a hidden birth control?",
+     "the tetanus vaccine causes infertility in women",
+     "they give women tetanus jabs to sterilise them",
+     "will the tetanus injection stop me getting pregnant?",
+     "tetanus vaccine is a secret plan to reduce births",
+     "tetnus vaccine makes women unable to have babies"
+    ],
+    "ar": [
+     "مطعوم الكزاز للنساء هدفه يمنعهن من الخلفة",
+     "بقولوا إبرة الكزاز بتعمل عقم",
+     "مطعوم التيتانوس بيمنع الحمل؟",
+     "بيعطوا الستات مطعوم الكزاز عشان ما يخلّفوا",
+     "إبرة التيتانوس مانع حمل بالسر",
+     "هل لقاح الكزاز يسبب العقم عند النساء؟",
+     "مطعوم الكزاز مؤامرة لتقليل الإنجاب",
+     "إذا أخذت مطعوم الكزاز ما رح أحمل",
+     "بقولوا مطعوم الكزاز فيه هرمون بيمنع الحمل",
+     "التطعيم ضد الكزاز بيسبب عقم للبنات"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-11",
@@ -282,7 +526,31 @@
    "cardId": "",
    "src": [
     "H-CDC-AFTER-SHOTS"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "a mild fever after a vaccine is normal",
+     "is it normal for my baby to get a temperature after the jab?",
+     "they say babies get a slight fever after vaccines",
+     "my little one is a bit warm after the injection, is that normal?",
+     "a low fever after the vaccine goes away by itself",
+     "does a fever after vaccination pass quickly?",
+     "slight temperature after baby shots is expected",
+     "is a small fever after the 2 month vaccines normal?"
+    ],
+    "ar": [
+     "الحرارة الخفيفة بعد المطعوم طبيعية",
+     "طبيعي البيبي يسخن شوي بعد الإبرة؟",
+     "بقولوا بعد التطعيم الطفل بيعمل حرارة خفيفة",
+     "ابني دافي شوي بعد المطعوم هل هذا عادي؟",
+     "السخونة بعد المطعوم بتروح لحالها",
+     "هل ارتفاع الحرارة البسيط بعد اللقاح أمر طبيعي؟",
+     "حرارة خفيفة بعد مطعوم الشهرين عادي؟",
+     "بعد الإبرة الرضيع بيسخن يوم وبيروح",
+     "الحرارة بعد التطعيم بتخف بسرعة",
+     "الطفل بيعمل حمى خفيفة بعد المطاعيم طبيعي"
+    ]
+   }
   },
   {
    "id": "rm-vaccines-12",
@@ -307,7 +575,31 @@
    "cardId": "",
    "src": [
     "H-WHO-EMRO-JORDAN-IMMUNIZATION"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "vaccines in Jordan are for all children whatever their nationality",
+     "can a non-Jordanian child get vaccinated in Jordan?",
+     "do refugee children get the national vaccines in Jordan?",
+     "they say the health centre vaccinates every child, not only Jordanians",
+     "is the vaccine free for Syrian children in Jordan?",
+     "my child is not Jordanian, can he have his jabs at the health centre?",
+     "Jordan's vaccination programme covers foreign children too",
+     "any child in Jordan can get the national vaccines"
+    ],
+    "ar": [
+     "مطاعيم البرنامج الوطني بالأردن لكل الأطفال شو ما كانت جنسيتهم",
+     "ابني مش أردني بقدر يطعّم بالمركز الصحي؟",
+     "بقولوا المطاعيم بالأردن لكل الولاد حتى غير الأردنيين",
+     "هل يحق للطفل السوري أخذ المطاعيم في الأردن؟",
+     "المطعوم ببلاش لكل طفل بالأردن؟",
+     "أولاد اللاجئين بيطعّموهم بالمراكز الصحية؟",
+     "التطعيم بالأردن مش بس للأردنيين",
+     "هل البرنامج الوطني للتطعيم يشمل الأطفال غير الأردنيين؟",
+     "الطفل الوافد بياخذ مطاعيمه بالمركز الصحي؟",
+     "أي طفل بالأردن بياخذ مطاعيمه شو ما كانت جنسيته"
+    ]
+   }
   }
  ],
  "sources": [

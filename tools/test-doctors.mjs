@@ -150,14 +150,15 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     let page = await open(ctx, "doctors.html?lang=" + lang, "chooser " + lang);
     const cards = await page.evaluate(() => Array.from(document.querySelectorAll(".docs-grid .doc")).map(c => ({
-      id: c.id, name: (c.querySelector("h2") || {}).textContent || "", pill: (c.querySelector(".doc-ai") || {}).textContent || "", scope: (c.querySelector(".doc-scope") || {}).textContent || "",
+      id: c.id, name: (c.querySelector("h2") || {}).textContent || "", pill: !!c.querySelector(".doc-ai"), text: c.textContent, scope: (c.querySelector(".doc-scope") || {}).textContent || "",
       pic: (() => { const i = c.querySelector(".doc-face img"); return !!i && i.complete && i.naturalWidth > 0; })(), qs: Array.from(c.querySelectorAll(".doc-q")).map(a => a.getAttribute("href")),
       go: (c.querySelector(".doc-btn") || {}).getAttribute ? c.querySelector(".doc-btn").getAttribute("href") : "", more: (c.querySelector(".doc-more") || {}).getAttribute ? c.querySelector(".doc-more").getAttribute("href") : "",
       last: !!c.querySelector(".doc-last"), h: Math.round(c.getBoundingClientRect().height) })));
     ok(cards.length === 2 && cards[0].id === "doc-omar" && cards[1].id === "doc-salma", "chooser " + lang + ": two cards, Dr Omar and Dr Salma");
     for (const c of cards) {
       ok(c.pic, "chooser " + lang + " " + c.id + ": the portrait is shown");
-      ok(c.name.trim().length > 2 && /AI|ذكاء اصطناعي/.test(c.pill) && /virtual|افتراضي/i.test(c.pill), "chooser " + lang + " " + c.id + ": name and the label virtual, AI", c.pill);
+      ok(c.name.trim().length > 2, "chooser " + lang + " " + c.id + ": her or his name is shown", c.name);
+      ok(!c.pill && !/\bAI\b|ذكاء اصطناعي|ليست طبيبة|not a doctor/.test(c.text), "chooser " + lang + " " + c.id + ": no AI pill and no AI or not-a-doctor label on the card", c.text.slice(0, 120));
       ok(c.scope.trim().length > 20 && c.qs.length === 3, "chooser " + lang + " " + c.id + ": scope line and three example questions");
       ok(!c.last, "chooser " + lang + " " + c.id + ": no last-visited mark before any visit");
     }
@@ -197,6 +198,23 @@ try {
     ok(resp.status() === 200 && resp.url().startsWith(base + SALMA), "chooser " + lang + ": Dr Salma's button opens " + SALMA + " from the same server", resp.status() + " " + resp.url());
     const drawn = await page.waitForFunction(() => { const v = document.querySelector("#view-talk"); return !!v && v.children.length > 0; }, null, { timeout: 15000 }).then(() => true, () => false);
     ok(drawn, "chooser " + lang + ": Dr Salma's page draws its first screen");
+    /* inside the merged app her page does not name her own app (ADDENDUM 12); opened with ?solo=1 it does, for the whole visit */
+    {
+      const t1 = await page.evaluate(() => document.title);
+      ok(!t1.includes(C.names.salma.ar) && !t1.includes(C.names.salma.en) && /د\. سلمى/.test(t1) && /Dr Salma/.test(t1), "chooser " + lang + ": inside the merged app her page title is her name, without her own app's name", t1);
+      const solo = await browser.newContext({ viewport: { width: 390, height: 844 } }), sp = await solo.newPage();
+      await sp.goto(base + SALMA + "?solo=1&lang=" + lang); await sp.waitForFunction(() => { const v = document.querySelector("#view-talk"); return !!v && v.children.length > 0; }, null, { timeout: 15000 });
+      const t2 = await sp.evaluate(() => document.title);
+      await sp.goto(base + SALMA + "?lang=" + lang); await sp.waitForFunction(() => { const v = document.querySelector("#view-talk"); return !!v && v.children.length > 0; }, null, { timeout: 15000 });
+      const t3 = await sp.evaluate(() => document.title);
+      ok(t2.startsWith(C.names.salma[lang] + " · ") && t3 === t2, "chooser " + lang + ": opened with ?solo=1 her page is " + C.names.salma[lang] + ", and stays so for the visit", t2 + " | " + t3);
+      await sp.goto(base + "doctors.html?lang=" + lang); await sp.waitForSelector("#doc-salma .doc-btn", { timeout: 15000 });
+      await Promise.all([sp.waitForURL(u => u.pathname.endsWith("/" + SALMA)), sp.click("#doc-salma .doc-btn")]);
+      await sp.waitForFunction(() => { const v = document.querySelector("#view-talk"); return !!v && v.children.length > 0; }, null, { timeout: 15000 });
+      const t4 = await sp.evaluate(() => document.title);
+      ok(!t4.includes(C.names.salma.ar) && !t4.includes(C.names.salma.en), "chooser " + lang + ": in the same tab, picked from the chooser she is inside the merged app again", t4);
+      await solo.close();
+    }
     ok(await page.evaluate(() => localStorage.getItem("dw.doctor")) === "salma", "chooser " + lang + ': "dw.doctor" is written as salma');
     await page.close();
     page = await open(ctx, "doctors.html?lang=" + lang, "chooser " + lang + " return");
@@ -230,12 +248,13 @@ try {
       let page = await open(ctx, "about-" + id + ".html?lang=" + lang, label);
       const a = await page.evaluate(() => ({
         secs: ["who", "ask", "not", "how", "limits", "languages", "behind"].filter(s => { const e = document.querySelector(".dgrid #" + s); return e && e.textContent.trim().length > 30; }).length,
-        t: document.querySelector("#app").textContent, pill: (document.querySelector(".dhero .doc-ai") || {}).textContent || "", pic: (() => { const i = document.querySelector(".dhero .doc-face img"); return !!i && i.complete && i.naturalWidth > 0; })(),
+        t: document.querySelector("#app").textContent, pill: !!document.querySelector(".dhero .doc-ai"), labels: /\((AI|ذكاء اصطناعي)\)|Virtual, AI|افتراضية?، ذكاء اصطناعي|ليست طبيبة|not a doctor/.test(document.body.textContent), pic: (() => { const i = document.querySelector(".dhero .doc-face img"); return !!i && i.complete && i.naturalWidth > 0; })(),
         go: Array.from(document.querySelectorAll(".dhero .doc-btn, .dend .doc-btn")).map(x => x.getAttribute("href")), back: Array.from(document.querySelectorAll('.dabout a[href="#doctors"]')).length,
         people: document.querySelectorAll(".dabout .person").length, follow: !!document.querySelector("#follow"), cls: document.querySelector(".dabout").className,
         accent: getComputedStyle(document.querySelector(".dhero .doc-btn")).backgroundColor, soft: getComputedStyle(document.querySelector(".dhero")).backgroundColor }));
       ok(a.secs === 7, label + ": who, what to ask, what not to ask, how answers are made, limits, languages, who stands behind", String(a.secs));
-      ok(a.pic && /AI|ذكاء اصطناعي/.test(a.pill), label + ": portrait and the label virtual, AI");
+      ok(a.pic, label + ": the portrait is shown");
+      ok(!a.pill && !a.labels, label + ": no AI pill and no (AI) or not-a-doctor label on the page or in the footer");
       ok(/911/.test(a.t), label + ": the emergency number 911 is given");
       ok(a.go.length === 2 && a.go.every(h => h.startsWith((id === "omar" ? OMAR : SALMA) + "?lang=" + lang)), label + ": the buttons open the doctor's page", a.go.join(" "));
       ok(a.back >= 2, label + ": links back to the choice of doctor");

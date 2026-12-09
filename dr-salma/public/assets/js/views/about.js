@@ -1,5 +1,6 @@
 // Dr Salma: about (#about).
-// What it does: says plainly what Dr Salma is (an AI educator, not a doctor), how an answer is made, which parts have
+// What it does: says plainly what Dr Salma is (a virtual health educator who works with artificial intelligence and
+//   does not diagnose), how an answer is made, which parts have
 // been reviewed and which are still waiting, what is kept on the device, what to do in an emergency, and who is behind
 // the campaign. The review table and the privacy lines are read from the knowledge and the settings, so they say what
 // this copy of the app really does, and they change when the settings change.
@@ -72,8 +73,7 @@ export function mount(root, ctx) {
       el("img", { class: "idcard__mark", src: "assets/img/icons/icon.svg", alt: "", width: "72", height: "72" }),
       el("div", { class: "idcard__text" },
         el("p", { class: "idcard__name", text: L(config.salma.name) }),
-        el("p", { class: "idcard__role", text: t("about.role") })),
-      el("span", { class: "stamp idcard__stamp", text: t("about.aiStamp") }));
+        el("p", { class: "idcard__role", text: t("about.role") })));
     badge.style.setProperty("--tab", "var(--blue)");
 
     const states = { reviewed: "about.s.reviewed", waiting: "about.s.waiting", draft: "about.s.draft", none: "about.s.none", live: "about.s.live", off: "about.s.off" };
@@ -87,7 +87,7 @@ export function mount(root, ctx) {
         el("p", { text: t("about.what2") }),
         el("p", { dataset: { review: reviewedAll ? "reviewed" : "pending" }, text: t(reviewedAll ? "about.evidence.reviewed" : "about.evidence.pending") }),
         el("p", { class: "note", text: t("about.what3") }),
-        config.appName ? el("p", { class: "about__app", text: t("about.app", { app: L(config.appName), campaign: L(config.campaign) }) }) : null),
+        (config.appName && ctx.env && ctx.env.alone) ? el("p", { class: "about__app", text: t("about.app", { app: L(config.appName), campaign: L(config.campaign) }) }) : null),
       section("how", t("about.how"),
         el("ol", { class: "about__steps" },
           ["about.how1", "about.how2", "about.how3", "about.how4"].map((key) => el("li", null, el("strong", { text: t(key + "t") }), " ", el("span", { text: t(key) }))))),

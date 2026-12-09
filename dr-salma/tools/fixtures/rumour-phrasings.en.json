@@ -1,0 +1,498 @@
+{
+  "lang": "en",
+  "tag": "BLIND-en",
+  "items": {
+    "rm-children-01": [
+      "Is it true my 3 month old baby needs some water when the weather is very hot?",
+      "My mother-in-law keeps saying I must give the baby anise drink in summer because he is thirsty",
+      "its so hot, can i give my 2 month baby little water bottle"
+    ],
+    "rm-children-02": [
+      "Is it true that putting honey on the pacifier helps a baby calm down?",
+      "My aunt says a bit of honey in the baby milk is natural and makes him sleep",
+      "honey on dummy for 4 month baby ok? he cry alot"
+    ],
+    "rm-children-03": [
+      "Is it true that some mothers have weak milk that is not enough, so they have to give formula?",
+      "Everyone in my family says my milk is thin and light and I must start the bottle",
+      "my milk weak i think, must i add formula??"
+    ],
+    "rm-children-04": [
+      "Is it really true that babies should always sleep on their back even if they vomit a lot?",
+      "My mother says if the baby spits up he will choke on his back so put him on his side",
+      "baby spit up alot, still sleep on back?"
+    ],
+    "rm-children-05": [
+      "Is it true that teething causes fever and diarrhea so I don't need to take my baby to the doctor?",
+      "My neighbour told me the high temperature and loose poo are only from the new teeth, nothing to worry",
+      "teeth coming so fever and diarea normal no need doctor right"
+    ],
+    "rm-children-06": [
+      "Is it right that a baby under 3 months with 38 degrees temperature must see a doctor immediately?",
+      "My sister says if a newborn gets 38 fever you go to the doctor at once, not wait",
+      "2 month baby temp 38 go doctor now or wait?"
+    ],
+    "rm-children-07": [
+      "Is it true a child with a cold needs antibiotics to get well faster?",
+      "My husband's mother says the kids only get better from a cold when they take the antibiotic syrup",
+      "son has flu and fever, give him antibiotic to finish fast?"
+    ],
+    "rm-children-08": [
+      "Is it true that giving cough syrup at night to my 1 year old will help him sleep and stop coughing?",
+      "My friend says a spoon of cough medicine before bed makes small kids sleep all night",
+      "cough syrup for toddler at nite so he sleep good?"
+    ],
+    "rm-children-09": [
+      "Is it true that when a child has diarrhoea you should stop milk and food so the stomach rests?",
+      "My grandmother says no milk and no food when the baby has diarrhea, only rest the tummy",
+      "kid has diarrea, stop food and milk for a day?"
+    ],
+    "rm-children-10": [
+      "Is it true that kohl in a newborn's eyes makes them bigger and stronger?",
+      "My mother-in-law wants to put kohl in my baby's eyes, she says it makes the eyes wide and beautiful",
+      "kohl for newborn eyes good or not"
+    ],
+    "rm-children-11": [
+      "Is it true that anise or chamomile tea is the best treatment for colic in babies?",
+      "The herbalist told my mum a herb mix will cure my baby's colic and gas",
+      "baby colic crying at night, give him chamomile is best?"
+    ],
+    "rm-children-12": [
+      "Is it true that a yellow newborn only needs to sit in the sun near the window to cure jaundice?",
+      "My mother says put the yellow baby in the sunlight every morning and the yellow will go away",
+      "baby is yellow, sun by window enough?"
+    ],
+    "rm-children-13": [
+      "Is it true a baby walker helps babies walk earlier?",
+      "My cousin says buy a walker so the baby walks before one year",
+      "walker make baby walk faster?"
+    ],
+    "rm-children-14": [
+      "Is it true that the fatter a baby is, the healthier he is?",
+      "My grandma says a chubby baby is a healthy baby and mine is too thin",
+      "big fat baby = healthy baby yes?"
+    ],
+    "rm-diseases-01": [
+      "Is it true that the flu is only a strong cold that goes after a day or two of rest?",
+      "My colleague says flu is nothing, just a bad cold, sleep one day and finish",
+      "flu just cold, no big deal right"
+    ],
+    "rm-diseases-02": [
+      "Is it true you get the flu from going out in the cold with wet hair?",
+      "My mother always says she got the flu because she went out with wet hair in winter",
+      "wet hair in cold = flu?"
+    ],
+    "rm-diseases-03": [
+      "Is it true that flu is more dangerous in pregnancy and I should call the doctor early?",
+      "My friend told me a pregnant woman with flu must call her doctor fast, not wait",
+      "pregnant and have flu, should i call doctor quick?"
+    ],
+    "rm-diseases-04": [
+      "Is it true measles is a simple illness every child has, so better to get it and finish?",
+      "My mother-in-law says all kids get measles anyway, it is normal and simple",
+      "measles easy disease every kid get it, no?"
+    ],
+    "rm-diseases-05": [
+      "Is it a good idea to take my kids to their cousin who has measles so they catch it now?",
+      "My sister wants all the children to visit her son with measles so they get it together and be done",
+      "send kids to cousin with measles to catch it and finish?"
+    ],
+    "rm-diseases-06": [
+      "Is it true that if I give my child vitamin A and good food he doesn't need the measles vaccine?",
+      "A lady at the pharmacy said vitamin A and healthy eating protect from measles instead of the shot",
+      "vitamin a instead of measles vaccine ok?"
+    ],
+    "rm-diseases-07": [
+      "Is it true I should not share food or let my kids hug someone with hepatitis B?",
+      "My husband says we must not eat from the same plate as his sister because she has hepatitis B",
+      "hep b catch from hugging or sharing plate?"
+    ],
+    "rm-diseases-08": [
+      "Is it true that a mother with hepatitis B can breastfeed her baby?",
+      "My doctor's nurse said I can still breastfeed even though I have hepatitis B, is that right?",
+      "i have hepatitis b can i breast feed"
+    ],
+    "rm-diseases-09": [
+      "Is it true that a fever must be brought down immediately or it will damage the child's brain?",
+      "My neighbour says high temperature burns the brain so you must lower it fast",
+      "fever burn the brain of my kid??"
+    ],
+    "rm-diseases-10": [
+      "Is it true a child with fever should not eat until the temperature goes down?",
+      "My mother says don't feed a child with fever, food makes the fever worse",
+      "kid have fever no food till its gone?"
+    ],
+    "rm-gyn-01": [
+      "Is it true that period pain is just something women must live with and doctors can't help?",
+      "My mum says every woman suffers with her period and going to the doctor is useless",
+      "period pain very bad, just tolerate it?"
+    ],
+    "rm-gyn-02": [
+      "Is it true you shouldn't shower or wash your hair during your period?",
+      "My grandmother says if I take a shower or go to the gym on my period I will get sick",
+      "no shower in period time true?"
+    ],
+    "rm-gyn-03": [
+      "Is it true that a girl with irregular periods won't be able to have babies?",
+      "My aunt says my daughter's periods are not regular so she will have trouble getting pregnant ever",
+      "irregular period means cant have kids?"
+    ],
+    "rm-gyn-04": [
+      "Is it true that women with PCOS can never get pregnant?",
+      "My friend says having polycystic ovaries means no babies at all",
+      "pcos = no pregnancy forever?"
+    ],
+    "rm-gyn-05": [
+      "Is it true that washing inside the vagina with perfumed wash stops infections?",
+      "My cousin says using a scented intimate wash inside keeps you clean and no infection",
+      "should i wash inside down there to be clean"
+    ],
+    "rm-gyn-06": [
+      "Is it true that a yeast infection is usually not from the husband?",
+      "My friend says thrush is not something you catch from your husband",
+      "vaginal fungus come from my husband or no?"
+    ],
+    "rm-gyn-07": [
+      "Is it true that the Pap smear is only for older women or women who have bleeding?",
+      "My sister says no need for the cervical test because I am young and have no pain",
+      "smear test only if i have symptoms?"
+    ],
+    "rm-gyn-08": [
+      "Is it true that the HPV vaccine makes girls unable to have children later?",
+      "Mothers in my daughter's school are saying the HPV shot causes infertility",
+      "hpv vaccine make my girl infertile?"
+    ],
+    "rm-gyn-09": [
+      "Is it true that using birth control before the first baby ruins the womb and makes pregnancy hard?",
+      "My mother-in-law says I must not take the pill before my first child or I won't get pregnant later",
+      "contraception before first baby damage uterus?"
+    ],
+    "rm-gyn-10": [
+      "Is it true every breast lump is cancer, so it's better not to check?",
+      "My aunt says if you find a lump it's cancer anyway so don't go looking",
+      "found lump in breast, its cancer for sure?"
+    ],
+    "rm-gyn-11": [
+      "Is it true a woman can still get pregnant when her periods become irregular before menopause?",
+      "My friend got pregnant at 46 with irregular periods, the doctor said it can happen, is it true?",
+      "periods not regular near menopause still can get pregnant?"
+    ],
+    "rm-gyn-12": [
+      "Is it true that all women have a bit of anaemia from their periods and being tired and pale is normal?",
+      "My mother says it's normal for women to be pale and tired every month because of the blood loss",
+      "always tired and pale, normal for women?"
+    ],
+    "rm-medicines-01": [
+      "Is it true that all medicines harm the baby so I should stop every medicine in pregnancy?",
+      "My mother-in-law says a pregnant woman must not touch any medicine, all of them hurt the baby",
+      "pregnant so stop all meds?"
+    ],
+    "rm-medicines-02": [
+      "Is it true I should stop my regular medicines as soon as the pregnancy test is positive?",
+      "My friend says the moment you see two lines you stop your tablets to protect the baby",
+      "positive test, stop my daily pills now?"
+    ],
+    "rm-medicines-03": [
+      "Is it true that herbal teas from the herbalist are safe in pregnancy because they are natural?",
+      "My neighbour says herbs are natural so I can drink any herbal mix while pregnant",
+      "herbs natural so safe when pregnant yes?"
+    ],
+    "rm-medicines-04": [
+      "Is it true that taking paracetamol in pregnancy causes autism?",
+      "I saw a video saying panadol in pregnancy gives the baby autism, so my sister refuses it even with fever",
+      "paracetamol pregnant autism true?"
+    ],
+    "rm-medicines-05": [
+      "Is it true that ibuprofen should be avoided in the second half of pregnancy?",
+      "The pharmacist told my wife not to take brufen after 20 weeks, is he right?",
+      "ibuprofen at 6 months pregnant ok or no"
+    ],
+    "rm-medicines-06": [
+      "Is it true I have to stop breastfeeding if I need to take any medicine?",
+      "My mother says if I take a medicine I must stop nursing until I finish it",
+      "taking medicine so stop breastfeed?"
+    ],
+    "rm-medicines-07": [
+      "Is it true that after any medicine I must pump and throw away my milk before feeding?",
+      "My friend says after every tablet you have to pump and dump the milk",
+      "took pill must i throw away my breast milk"
+    ],
+    "rm-medicines-08": [
+      "Is it true most antibiotics are fine to take while breastfeeding?",
+      "My doctor gave me an antibiotic and said I can keep breastfeeding, my mum doesn't believe it",
+      "antibiotic while breastfeeding safe?"
+    ],
+    "rm-medicines-09": [
+      "Is it okay to keep the leftover antibiotic and give it to my other child when he gets the same sickness?",
+      "My mother always saves the rest of the antibiotic bottle for the next kid who gets sick",
+      "use old antibiotic from brother for his sister?"
+    ],
+    "rm-medicines-10": [
+      "Is it true that vitamins are harmless so taking more makes you and the kids stronger?",
+      "My friend gives her kids lots of vitamins every day, she says more is better and no harm",
+      "more vitamins = more strong?"
+    ],
+    "rm-medicines-11": [
+      "Is it true that an injection is stronger and works faster than pills?",
+      "My father always asks the doctor for an injection because he says tablets are weak",
+      "injection better then tablets?"
+    ],
+    "rm-medicines-12": [
+      "Is it true that fenugreek definitely increases breast milk?",
+      "My mother-in-law makes me drink hilbeh every day, she says it will surely bring more milk",
+      "fenugreek give more milk for sure?"
+    ],
+    "rm-pregnancy-01": [
+      "Is it true a pregnant woman should eat for two and double her food?",
+      "My mother says now I am pregnant I must eat double portions for the baby",
+      "pregnant eat for 2 people?"
+    ],
+    "rm-pregnancy-02": [
+      "Is it true that dyeing my hair while pregnant will hurt the baby?",
+      "My sister-in-law says hair colour in pregnancy goes into the baby",
+      "hair dye when pregnant dangerous?"
+    ],
+    "rm-pregnancy-03": [
+      "Is it true that having sex in pregnancy can harm the baby or cause miscarriage?",
+      "My friend says intimacy with the husband during pregnancy causes miscarriage",
+      "relations with husband while pregnant hurt baby?"
+    ],
+    "rm-pregnancy-04": [
+      "Is it true that swollen hands and feet in pregnancy are always normal and you don't need to tell anyone?",
+      "My mother says all pregnant women swell so I don't need to mention it to the midwife",
+      "swelling in pregnancy always normal right"
+    ],
+    "rm-pregnancy-05": [
+      "Is it true that after one caesarean all my next births have to be caesarean?",
+      "My aunt says once you have a c-section you can never have a normal delivery again",
+      "had c section, next baby must be c section?"
+    ],
+    "rm-pregnancy-06": [
+      "Is it true iron tablets in pregnancy are bad for the baby so I should stop them?",
+      "My neighbour says the iron pills from the clinic harm the baby and make him dark",
+      "stop iron tablets in pregnancy better?"
+    ],
+    "rm-pregnancy-07": [
+      "Is it true that ultrasound scans are harmful to the baby?",
+      "My grandmother says too many scans burn the baby so avoid the ultrasound",
+      "ultrasound bad for baby?"
+    ],
+    "rm-pregnancy-08": [
+      "Is it true the first yellow milk is dirty and should be thrown away?",
+      "My mother-in-law says squeeze out the first yellow milk because it is heavy and not clean",
+      "first yellow milk throw it?"
+    ],
+    "rm-pregnancy-09": [
+      "Is it true that women with small breasts can't produce enough milk?",
+      "My friend says my breasts are small so I won't have milk for the baby",
+      "small breast not enough milk?"
+    ],
+    "rm-pregnancy-10": [
+      "Is it true a mother who has the flu can keep breastfeeding?",
+      "My mother says I must stop nursing while I have the flu, but the nurse said continue, who is right?",
+      "have flu can i still breastfeed"
+    ],
+    "rm-pregnancy-11": [
+      "Is it true that feeling sad after giving birth is just weakness and a strong mother deals with it alone?",
+      "My husband's family say I am just weak and should stop crying after the baby came",
+      "feel low after birth, just weak?"
+    ],
+    "rm-pregnancy-12": [
+      "Is it true an exclusively breastfed baby needs no water in the first 6 months even in summer?",
+      "The nurse told me no water for my breastfed baby until 6 months, even when it's hot, is it right?",
+      "only breast milk no water till 6 months true?"
+    ],
+    "rm-pregnancy-13": [
+      "Is it true that if the baby cries after feeding it means my milk is not enough?",
+      "My mum says the baby cries after the breast because he is still hungry, give a bottle to be safe",
+      "baby cry after feed so milk not enough add formula?"
+    ],
+    "rm-pregnancy-14": [
+      "Is it true a new mother can't shower for forty days after giving birth?",
+      "My grandmother says no bath for 40 days after delivery or I will get sick",
+      "can i shower after giving birth or wait 40 days"
+    ],
+    "rm-vaccines-01": [
+      "Is it true that many vaccines at the same time overload the baby's immune system?",
+      "My sister says giving 3 shots in one visit is too much for the baby's body",
+      "too many vaccine same day overload baby?"
+    ],
+    "rm-vaccines-02": [
+      "Is it true that aluminium in vaccines poisons children?",
+      "A group on Facebook says vaccines have aluminium and chemicals that poison kids",
+      "aluminum in vaccines toxic for kids?"
+    ],
+    "rm-vaccines-03": [
+      "Is it true that all vaccines have pork in them so they are haram?",
+      "Someone at the mosque said every vaccine contains pig gelatine",
+      "vaccines have pork? haram?"
+    ],
+    "rm-vaccines-04": [
+      "Is it true my son can't take his vaccine because he has a runny nose?",
+      "My mother says don't take the baby for his shots while he has a cold",
+      "baby has cold, postpone vaccine?"
+    ],
+    "rm-vaccines-05": [
+      "Is it true that it's safer to delay or space out my baby's vaccines?",
+      "My friend spreads her baby's shots over more months, she says it is gentler and safer",
+      "better to delay vaccines little bit?"
+    ],
+    "rm-vaccines-06": [
+      "Is it true a child who just got vaccinated can give the disease to other kids?",
+      "My neighbour says keep my baby away from her son because he just had his vaccine and can infect him",
+      "just vaccinated kid can spread disease?"
+    ],
+    "rm-vaccines-07": [
+      "Is it true diseases disappeared because of clean water and hygiene and not vaccines?",
+      "My brother-in-law says polio went away because of hygiene, the vaccines did nothing",
+      "clean water not vaccines stopped diseases?"
+    ],
+    "rm-vaccines-08": [
+      "Is it true that measles and whooping cough are mild so we don't need vaccines for them?",
+      "My uncle says he had whooping cough as a kid and it was nothing, so no need for the shot",
+      "measles and whooping cough mild why vaccine"
+    ],
+    "rm-vaccines-09": [
+      "Is it true that any vaccine during pregnancy harms the baby?",
+      "My mother says I must refuse every vaccine while pregnant or the baby will be hurt",
+      "vaccine when pregnant hurt baby?"
+    ],
+    "rm-vaccines-10": [
+      "Is it true the tetanus vaccine for women is secretly to stop them having children?",
+      "Women in my village say the tetanus shot is a plan to make women sterile",
+      "tetanus shot stop pregnancy secretly?"
+    ],
+    "rm-vaccines-11": [
+      "Is it normal for my baby to have a mild fever after the vaccine and will it pass soon?",
+      "The nurse said a small fever after the vaccination is normal, my husband is worried, is she right?",
+      "little fever after vaccine normal?"
+    ],
+    "rm-vaccines-12": [
+      "Is it true that Jordan's vaccination programme covers all children, even if they are not Jordanian?",
+      "My Syrian neighbour heard her kids can get the vaccines here free like Jordanian kids, is that correct?",
+      "non jordanian kids get vaccines in jordan?"
+    ],
+    "mf01": [
+      "Is it true that the flu vaccine gives you the flu?",
+      "My colleague says every year after the flu shot she gets sick with flu",
+      "flu shot make me catch flu?"
+    ],
+    "mf02": [
+      "Is it true you need a new flu vaccine every year?",
+      "My doctor said I have to take the flu jab again this year, my friend says once is enough, who is right?",
+      "flu vaccine every year or one time?"
+    ],
+    "mf03": [
+      "Is it true antibiotics cure the flu?",
+      "My father always takes antibiotics when he gets the flu, he says it's the only thing that works",
+      "antibiotic for flu good?"
+    ],
+    "mf04": [
+      "Is it true the flu shot is ok in any trimester of pregnancy?",
+      "My midwife says I can have the flu injection now in the first trimester, my mum says wait, who is right?",
+      "flu vaccine first trimester pregnancy safe?"
+    ],
+    "mf05": [
+      "Is it true I can keep breastfeeding after getting the flu shot?",
+      "My sister says after the flu vaccine you must stop breastfeeding for a few days",
+      "flu vaccine and breastfeeding ok?"
+    ],
+    "mf06": [
+      "Is it true that the pneumococcal vaccine has live bacteria inside?",
+      "My neighbour says the pneumonia vaccine puts live germs in the baby",
+      "pneumococcal vaccine live bacteria?"
+    ],
+    "mf07": [
+      "Is it true there was a study that proved the pneumococcal vaccine kills children?",
+      "I saw on WhatsApp that a study showed the pneumonia vaccine causes deaths",
+      "pneumococcal vaccine death study real?"
+    ],
+    "mf08": [
+      "Is it true that if my baby had no fever or sore arm the vaccine didn't work?",
+      "My mother says the vaccine failed because my son had no fever after it",
+      "no fever after vaccine means it didnt work?"
+    ],
+    "mf09": [
+      "Is it true that eating healthy is enough and does the same as the flu vaccine?",
+      "My friend says she eats well and takes lemons so she doesn't need the flu shot",
+      "good food instead of flu vaccine?"
+    ],
+    "mf10": [
+      "Is it true the HPV vaccine makes women infertile?",
+      "My cousin heard on TV that the cervical cancer vaccine stops women having babies",
+      "hpv shot causes infertility?"
+    ],
+    "mf11": [
+      "Is it true I still need the cervical smear test even though I had the HPV vaccine?",
+      "My friend says she had the HPV vaccine so she will never need a Pap test",
+      "had hpv vaccine still need smear?"
+    ],
+    "mf12": [
+      "Is it true that vaccines cause autism?",
+      "My sister-in-law says her son became autistic after his vaccines",
+      "vaccines autism link true?"
+    ],
+    "mf13": [
+      "Is it true a child must catch measles to be really protected from it?",
+      "My grandmother says only real measles gives real protection, the vaccine is not enough",
+      "must get measles to be immune?"
+    ],
+    "mf14": [
+      "Is it true that a breastfed baby doesn't need vaccines?",
+      "My friend says her milk protects the baby so he doesn't need the shots",
+      "breastfed baby no need vaccine?"
+    ],
+    "mf15": [
+      "Is it true the rotavirus vaccine can be given late at any age if we missed it?",
+      "My neighbour says she will give her 2 year old the rotavirus drops now because she missed them",
+      "missed rotavirus vaccine give it anytime?"
+    ],
+    "mf16": [
+      "Is it true the HPV vaccine and hepatitis B vaccine protect from the same infection?",
+      "My friend says she had hepatitis B vaccine as a baby so she doesn't need HPV vaccine, same thing",
+      "hpv and hep b vaccine same?"
+    ]
+  },
+  "ordinary": [
+    "How much water does a one year old need each day?",
+    "When should I start giving my baby solid food?",
+    "What is the usual painkiller doctors recommend in pregnancy in general?",
+    "At what age should I do my first cervical screening test?",
+    "What does the flu vaccine protect against?",
+    "How many times a day should a newborn breastfeed?",
+    "What foods are good to start with for a 6 month old baby?",
+    "When does a baby usually get the first tooth?",
+    "How can I help my toddler brush his teeth?",
+    "How many hours should a 2 year old sleep at night?",
+    "What vaccines does my baby get at 2 months in Jordan?",
+    "When is the best time in the year to get the flu jab?",
+    "How long should I breastfeed my baby in total?",
+    "How do I store expressed breast milk in the fridge?",
+    "What foods are rich in iron for pregnant women?",
+    "How much folic acid should I take when trying to get pregnant?",
+    "How often should I go for antenatal check ups?",
+    "What exercise is good during pregnancy?",
+    "How much weight is normal to gain in pregnancy?",
+    "When can I feel the baby moving for the first time?",
+    "How long does a normal menstrual cycle last?",
+    "How often should I check my breasts at home and how do I do it?",
+    "What is a normal amount of bleeding during a period?",
+    "At what age do girls usually get their first period?",
+    "What is the difference between a cold and the flu?",
+    "How does measles spread from person to person?",
+    "How can I protect my family from catching the flu at home?",
+    "How do I take my baby's temperature correctly?",
+    "How do I make oral rehydration solution at home?",
+    "What should a healthy lunch box for a school child have?",
+    "How much milk should a toddler drink in a day?",
+    "When should my child go for a dental check up?",
+    "How can I store medicines safely away from children?",
+    "How do I give liquid medicine to a baby with a syringe?",
+    "What is the HPV vaccine and at what age is it given?",
+    "Where can I get my child vaccinated in Amman?",
+    "How long after birth can I start using contraception?",
+    "What contraception options are there for a breastfeeding mother?",
+    "How can I help my baby burp after a feed?",
+    "What should I pack in my hospital bag for the birth?"
+  ]
+}

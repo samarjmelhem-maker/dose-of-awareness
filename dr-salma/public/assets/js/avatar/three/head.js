@@ -206,7 +206,7 @@ export function buildNeckGeometry(S = WOMAN) {
     const t = j / rows;
     const y = y0 + (y1 - y0) * t;
     const flare = smooth(1.49, 1.4, y);
-    const r = (0.0395 + 0.032 * flare * flare + 0.005 * smooth(1.52, 1.6, y)) * S.neck;
+    const r = (0.0395 + 0.032 * flare * flare + 0.005 * smooth(1.52, 1.6, y)) * S.neck * (1 + ((S.neckTop || 1) - 1) * (1 - flare));
     const cz = -0.03 + 0.03 * smooth(1.4, 1.58, y);
     for (let i = 0; i <= seg; i++) {
       const a = (i / seg) * Math.PI * 2 + Math.PI; // the seam is at the back
@@ -214,8 +214,8 @@ export function buildNeckGeometry(S = WOMAN) {
       const cs = Math.cos(a);
       pos.push(sx * r * (1 + 0.5 * flare * flare), y, cz + cs * r * (cs > 0 ? 0.9 : 1.0));
       head.push(smooth(1.445, 1.54, y));
-      // (under a beard the shade reaches further down the neck)
-      ao.push((S.beard ? smooth(1.425, 1.51, y) : smooth(1.455, 1.515, y)) * 0.95 * smooth(-0.7, 0.3, cs));
+      // (under a beard: a soft band of shade right under the jaw over a lighter neck)
+      ao.push((S.beard ? 0.16 + 0.5 * smooth(1.455, 1.505, y) : smooth(1.455, 1.515, y) * 0.95) * smooth(-0.7, 0.3, cs));
     }
   }
   const row = seg + 1;

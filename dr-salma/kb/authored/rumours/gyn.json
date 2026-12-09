@@ -26,7 +26,33 @@
         "H-WHO-MENSTRUAL-HEALTH",
         "H-NHSINFORM-PERIOD-PAIN",
         "H-FRONTIERS-JORDAN-DYSMENORRHEA"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "period pain is something you just have to put up with",
+          "they say every woman must bear period pain quietly",
+          "no point seeing a doctor for period pain",
+          "is period pain just something to live with?",
+          "period cramps are normal so don't go to the doctor",
+          "girls should keep quiet about painful periods",
+          "menstrual pain must be endured, nothing helps",
+          "do I really need a doctor for period cramps?",
+          "peroid pain is normal just tolerate it"
+        ],
+        "ar": [
+          "وجع الدورة لازم البنت تتحمله وتسكت",
+          "بقولوا وجع الدورة طبيعي وما بدو دكتور",
+          "مغص الدورة ما في داعي نروح عليه عالدكتور",
+          "ألم الدورة الشهرية يجب تحمّله بصمت",
+          "البنت لازم تتحمل وجع العادة وما تحكي",
+          "وجع البيريود طبيعي ما بدو مراجعة",
+          "هل لازم أتحمّل وجع الدورة وما أروح عالدكتور؟",
+          "مغص العادة الشهرية كل البنات بتتحمله وخلص",
+          "وجع الدوره عادي ما في اشي بيخففه",
+          "عيب البنت تشتكي من وجع الدورة",
+          "ألم الحيض أمر طبيعي لا يحتاج طبيبًا"
+        ]
+      }
     },
     {
       "id": "rm-gyn-02",
@@ -52,7 +78,33 @@
       "src": [
         "H-NHS-PERIOD-PAIN",
         "H-NHSINFORM-PERIOD-PAIN"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "you should not shower during your period",
+          "they say washing your hair on your period makes you ill",
+          "no sport during your period or you will get sick",
+          "is it bad to take a bath on my period?",
+          "can I wash my hair while on my period?",
+          "exercising on your period makes you ill",
+          "women shouldn't shower when menstruating",
+          "they say don't swim or do sport during your period",
+          "showering during periods is harmful"
+        ],
+        "ar": [
+          "وقت الدورة ممنوع البنت تتحمم",
+          "بقولوا غسيل الشعر وقت الدورة بيمرّض",
+          "ما بصير تلعبي رياضة وانتي بالدورة",
+          "هل الحمّام وقت الدورة بيضر؟",
+          "بصير أغسل شعري وأنا بالعادة الشهرية؟",
+          "الاستحمام أثناء الحيض يسبب المرض",
+          "الرياضة وقت الدورة بتعمل مرض",
+          "بقولوا البنت ما تتحمم أول أيام الدورة",
+          "ممنوع الشاور وقت البيريود",
+          "غسل الشعر بالدورة بيوقف الدم وبيمرّض",
+          "السباحة وقت العادة بتضر البنت"
+        ]
+      }
     },
     {
       "id": "rm-gyn-03",
@@ -78,7 +130,33 @@
       "src": [
         "H-INTL-PCOS-GUIDELINE-2023",
         "H-WHO-PCOS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "irregular periods mean you can't have children",
+          "they say if your period is irregular you will never get pregnant",
+          "can I have kids if my periods are irregular?",
+          "girls with irregular cycles are infertile",
+          "irregular menstruation means infertility",
+          "does an irregular period mean I can't get pregnant?",
+          "if your cycle is not regular you won't have babies",
+          "irregular periods = no babies ever",
+          "irreguler periods mean infertile"
+        ],
+        "ar": [
+          "الدورة غير المنتظمة يعني ما رح تخلّفي",
+          "بقولوا البنت اللي دورتها مش منتظمة ما بتحمل",
+          "إذا دورتي مش منتظمة بقدر أخلّف؟",
+          "عدم انتظام الدورة يعني عقم",
+          "الدورة اللي بتتأخر وبتلخبط بتمنع الحمل",
+          "البنت اللي عادتها مخربطة ما بتجيب ولاد",
+          "اضطراب الدورة الشهرية يمنع الإنجاب نهائيًا",
+          "هل الدورة المتقطعة يعني ما رح أحمل أبدًا؟",
+          "دورتي مش مظبوطة يعني ما رح يصير عندي أولاد",
+          "بقولوا لخبطة الدوره بتعمل عقم",
+          "عدم انتظام الحيض معناه ما في حمل"
+        ]
+      }
     },
     {
       "id": "rm-gyn-04",
@@ -104,7 +182,33 @@
       "src": [
         "H-ACOG-PCOS-FIVE-THINGS",
         "H-WHO-PCOS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "women with PCOS can never get pregnant",
+          "they say polycystic ovaries means no babies",
+          "can I get pregnant with PCOS?",
+          "PCOS means you are infertile",
+          "polycystic ovary syndrome stops pregnancy forever",
+          "is it impossible to conceive with PCOS?",
+          "cysts on the ovaries mean you can't have kids",
+          "PCOS = infertility",
+          "pcod means no pregnancy"
+        ],
+        "ar": [
+          "اللي عندها تكيس مبايض ما بتحمل",
+          "بقولوا تكيّس المبايض بيعمل عقم",
+          "هل بقدر أحمل وعندي تكيس مبايض؟",
+          "متلازمة تكيس المبايض تمنع الحمل نهائيًا",
+          "التكيس على المبايض يعني ما في أولاد",
+          "تكيس المبايض = عقم",
+          "اللي عندها أكياس عالمبايض عمرها ما بتخلّف",
+          "مستحيل الحمل مع تكيّس المبيض",
+          "بقولوا PCOS يعني ما رح تجيبي ولاد",
+          "تكيس المبايض بيمنع الحبل",
+          "هل التكيس معناه إني ما رح أحمل أبدًا؟"
+        ]
+      }
     },
     {
       "id": "rm-gyn-05",
@@ -130,7 +234,33 @@
       "src": [
         "H-CDC-STI-TREATMENT-GUIDELINES-2021",
         "H-NHS-VAGINAL-DISCHARGE"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "washing inside the vagina keeps you clean",
+          "they say douching prevents infections",
+          "is douching good for hygiene?",
+          "perfumed intimate wash prevents infection",
+          "you should wash inside down there to stay clean",
+          "vaginal douche keeps infections away",
+          "scented feminine wash keeps you fresh and healthy",
+          "should I clean inside my vagina every day?",
+          "douching is healthy"
+        ],
+        "ar": [
+          "غسل المهبل من جوا بيحافظ على النظافة",
+          "بقولوا الدش المهبلي بيمنع الالتهابات",
+          "الغسول المعطّر للمنطقة الحساسة بيمنع الالتهاب",
+          "لازم الست تغسل من جوّا عشان تكون نظيفة",
+          "هل الغسيل الداخلي للمهبل مفيد؟",
+          "الدوش المهبلي صحي ومفيد",
+          "الغسول النسائي المعطر بيحمي من الالتهابات",
+          "غسل المنطقة الحساسة من جوا بيمنع الريحة والالتهاب",
+          "بقولوا الغسول بريحة بيخلي المنطقة نظيفة",
+          "الغسول المهبلي يقي من العدوى",
+          "بصير أغسل من جوا كل يوم عشان النظافة؟"
+        ]
+      }
     },
     {
       "id": "rm-gyn-06",
@@ -156,7 +286,31 @@
       "src": [
         "H-CDC-STI-TREATMENT-GUIDELINES-2021",
         "H-WHO-CANDIDIASIS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "thrush is not caught from the husband",
+          "is a yeast infection passed from my husband?",
+          "they say vaginal yeast infection does not come from the husband",
+          "can my husband give me thrush?",
+          "yeast infection is not sexually transmitted",
+          "is thrush an STD?",
+          "fungal infection down there is not from my partner",
+          "did I get candida from my husband?"
+        ],
+        "ar": [
+          "الالتهاب الفطري ما بيجي من الزوج",
+          "هل الفطريات المهبلية بتنتقل من الزوج؟",
+          "بقولوا الفطريات ما إلها علاقة بالزوج",
+          "الالتهاب الفطري بالمهبل مش مرض جنسي",
+          "جوزي هو اللي عداني بالفطريات؟",
+          "هل الكانديدا بتنتقل بالجماع؟",
+          "الفطريات النسائية ما بتنتقل من الرجل",
+          "هل عدوى الخميرة المهبلية تنتقل من الزوج؟",
+          "بقولوا الالتهاب الفطري مش من الجوز",
+          "هل الفطريات من الزوج ولا لا؟"
+        ]
+      }
     },
     {
       "id": "rm-gyn-07",
@@ -183,7 +337,33 @@
         "H-WHO-FS-CERVICAL-CANCER",
         "H-NHS-CERVICAL-SCREENING-INVITED",
         "H-JEGH-JORDAN-SCREENING-2023"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "cervical screening is only for older women",
+          "they say a smear test is only needed if you have symptoms",
+          "do I need a pap smear if I feel fine?",
+          "smear tests are only for women with pain or bleeding",
+          "young women don't need cervical screening",
+          "pap test is just for older ladies",
+          "only get a smear if something is wrong",
+          "is cervical screening only for women over 50?",
+          "pap smeer only when you have symptoms"
+        ],
+        "ar": [
+          "فحص عنق الرحم بس للستات الكبار",
+          "بقولوا فحص المسحة بس للي عندها أعراض",
+          "هل لازم أعمل مسحة عنق الرحم وأنا مش تعبانة؟",
+          "مسحة عنق الرحم بس للي عندها وجع أو نزيف",
+          "الصبايا ما بدهم فحص عنق الرحم",
+          "فحص الباب سمير للكبار بالعمر بس",
+          "ما في داعي لفحص عنق الرحم إذا ما في اشي",
+          "الكشف المبكر عن سرطان عنق الرحم فقط للمسنّات",
+          "المسحة المهبلية بس إذا في مشكلة",
+          "بقولوا فحص عنق الرحم بس بعد سن الخمسين",
+          "فحص عنق الرحم بس لما يكون في أعراض"
+        ]
+      }
     },
     {
       "id": "rm-gyn-08",
@@ -209,7 +389,32 @@
       "src": [
         "H-FIGO-CERVIX-CANCER-REPORT-2025",
         "H-WHO-FS-CERVICAL-CANCER"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "the HPV vaccine makes girls infertile",
+          "they say the HPV jab causes infertility",
+          "does the HPV vaccine affect fertility?",
+          "HPV vaccine stops girls having babies later",
+          "cervical cancer vaccine causes infertility",
+          "Gardasil makes you infertile",
+          "is the HPV shot dangerous for future pregnancy?",
+          "HPV vacine causes sterility in girls"
+        ],
+        "ar": [
+          "مطعوم HPV بيعمل عقم للبنات",
+          "بقولوا لقاح الورم الحليمي بيسبب عقم",
+          "هل مطعوم سرطان عنق الرحم بيأثر على الخلفة؟",
+          "إبرة HPV بتمنع البنت تحمل لما تكبر",
+          "اللقاح ضد فيروس الورم الحليمي يسبب العقم",
+          "مطعوم عنق الرحم بيخرب الخصوبة",
+          "بقولوا تطعيم HPV مؤامرة لتعقيم البنات",
+          "هل لقاح جارداسيل بيعمل عقم؟",
+          "المطعوم الجديد للبنات بيأثر على الإنجاب",
+          "لقاح اتش بي في بيمنع الحمل بعدين",
+          "تطعيم الـ HPV بيضر الرحم"
+        ]
+      }
     },
     {
       "id": "rm-gyn-09",
@@ -236,7 +441,33 @@
         "H-WHO-ORAL-CONTRACEPTIVES",
         "H-WHO-IUD",
         "H-NHS-MEDROXYPROGESTERONE-INJECTION"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "contraception before the first baby damages the womb",
+          "they say using birth control before your first child makes you infertile",
+          "will the pill stop me getting pregnant later?",
+          "the IUD ruins your womb if you haven't had kids",
+          "using contraceptives early makes it hard to conceive later",
+          "does birth control cause infertility after stopping?",
+          "the contraceptive injection makes you infertile",
+          "pills before the first pregnancy harm fertility",
+          "birth controll before first baby causes infertility"
+        ],
+        "ar": [
+          "منع الحمل قبل أول ولد بيخرب الرحم",
+          "بقولوا الحبوب قبل أول حمل بتعمل عقم",
+          "هل حبوب منع الحمل بتأخر الحمل بعدين؟",
+          "اللولب قبل أول ولد بيضر الرحم",
+          "إبرة منع الحمل بتعمل عقم",
+          "استخدام موانع الحمل قبل الإنجاب الأول يسبب العقم",
+          "ما بصير تاخدي حبوب قبل ما تجيبي أول ولد",
+          "بقولوا تأجيل أول حمل بالحبوب بيصعّب الحمل",
+          "موانع الحمل بتخرب الخصوبة",
+          "هل اللولب بيمنع الحمل حتى بعد ما أشيله؟",
+          "حبوب منع الحبل بتنشف الرحم"
+        ]
+      }
     },
     {
       "id": "rm-gyn-10",
@@ -263,7 +494,33 @@
         "H-NHS-BREAST-LUMPS",
         "H-WHO-BREAST-CANCER",
         "H-APJCP-JORDAN-MAMMOGRAPHY-2015"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "any lump in the breast means cancer",
+          "they say a breast lump is always cancer",
+          "better not to check your breasts, you don't want to know",
+          "is every breast lump cancerous?",
+          "a lump in the breast is definitely cancer",
+          "don't examine your breasts or you'll find cancer",
+          "breast lumps always mean breast cancer",
+          "it's better not to know if you have a lump",
+          "every brest lump is cancer"
+        ],
+        "ar": [
+          "أي كتلة بالثدي يعني سرطان",
+          "بقولوا الكتلة بالصدر دايمًا سرطان",
+          "الأحسن ما تفحصي صدرك وما تعرفي",
+          "هل كل كتلة بالثدي سرطانية؟",
+          "أي حبة بالصدر معناها سرطان",
+          "وجود كتلة في الثدي يعني بالضرورة سرطان",
+          "بلاش تفحصي حالك أحسن ما تعرفي",
+          "بقولوا الفحص الذاتي بيجيب الهم",
+          "كل ورم بالثدي خبيث",
+          "الأحسن الوحدة ما تعرف إذا عندها كتلة",
+          "الكتلة بالصدر يعني سرطان أكيد"
+        ]
+      }
     },
     {
       "id": "rm-gyn-11",
@@ -288,7 +545,32 @@
       "cardId": "",
       "src": [
         "H-WHO-MENOPAUSE"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "you can still get pregnant with irregular periods before menopause",
+          "can I get pregnant if my periods are irregular near menopause?",
+          "they say pregnancy is possible during perimenopause",
+          "is pregnancy possible when periods become irregular in your 40s?",
+          "do I still need contraception before menopause?",
+          "you can conceive during the menopause transition",
+          "women in perimenopause can still get pregnant",
+          "can a woman get pregnant at 45 with irregular periods?"
+        ],
+        "ar": [
+          "المرأة ممكن تحمل حتى لو دورتها متقطعة قبل سن اليأس",
+          "هل بقدر أحمل ودورتي صارت متقطعة قبل سن اليأس؟",
+          "بقولوا الحمل ممكن قبل انقطاع الدورة",
+          "هل الحمل ممكن في فترة ما قبل انقطاع الطمث؟",
+          "لما الدورة تلخبط قبل سن اليأس لسا في حمل؟",
+          "الست بالأربعينات ودورتها مش منتظمة ممكن تحمل",
+          "هل لازم أستعمل منع حمل قبل سن اليأس؟",
+          "بقولوا اللي قربت على سن اليأس ممكن تحبل",
+          "ممكن تحمل الست بعمر 45 ودورتها متقطعة؟",
+          "هل ممكن الحمل بعمر ٤٥ مع دورة متقطعة؟",
+          "الحمل وارد حتى مع اضطراب الدورة قبل اليأس"
+        ]
+      }
     },
     {
       "id": "rm-gyn-12",
@@ -314,7 +596,33 @@
       "src": [
         "H-NHS-IRON-DEFICIENCY-ANAEMIA",
         "H-WHO-ANAEMIA-FACT-SHEET"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "feeling tired and pale is normal for women",
+          "they say every woman has a bit of anaemia from her periods",
+          "is it normal for women to always be tired?",
+          "all women are a little anaemic because of periods",
+          "being pale and tired is just part of being a woman",
+          "low iron is normal for women",
+          "is anemia normal in women because of the period?",
+          "women are always tired, nothing to check",
+          "every woman has some anemia, it's normal"
+        ],
+        "ar": [
+          "التعب والاصفرار طبيعي عند الستات",
+          "بقولوا كل وحدة عندها شوية فقر دم من الدورة",
+          "هل فقر الدم طبيعي عند النساء؟",
+          "الست دايمًا تعبانة وهيك طبيعي",
+          "فقر الدم عند البنات طبيعي بسبب العادة",
+          "نقص الحديد عند المرأة شي عادي",
+          "بقولوا الاصفرار والدوخة عند البنات عادي من الدورة",
+          "كل النساء مصابات بشيء من فقر الدم",
+          "هل التعب الدائم طبيعي عند الستات؟",
+          "الأنيميا عند الستات طبيعية وما بدها فحص",
+          "شحوب الوجه عند البنت طبيعي من الدورة"
+        ]
+      }
     }
   ],
   "sources": [

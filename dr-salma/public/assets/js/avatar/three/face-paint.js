@@ -185,7 +185,8 @@ const PART_X = -0.2; // where her hair parts, in face units
 // the edge of the hair is soft.
 // style: the parts that belong to a character (see build.js): liner (a lash line with a wing and
 // separate lashes), blush, brows ("arched" or "straight") and beard (a short groomed beard).
-export function createFacePainter({ size = 1024, palette = {}, hairline = null, style = null } = {}) {
+// later: the unchanging part is painted by prepare(rest), in steps, instead of at once.
+export function createFacePainter({ size = 1024, palette = {}, hairline = null, style = null, later = false } = {}) {
   const pal = { ...PALETTE, ...palette };
   const look = Object.assign({ liner: true, blush: true, brows: "arched", beard: false }, style || {});
   const canvas = document.createElement("canvas");
@@ -199,15 +200,35 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
   }
 
   // ---- the part that never changes: skin, blush and the soft painted modelling ----
-  function paintBase() {
+  // It is painted in steps, so that a figure prepared in the background can pause between them.
+  function baseSteps() {
     const c = base.getContext("2d", CPU);
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.fillStyle = pal.skin;
-    c.fillRect(0, 0, base.width, base.height);
-    toFace(c);
-    paintModelling(c);
-    if (look.beard) paintBeard(c);
-    if (hairline) paintHairline(c);
+    const steps = [
+      () => {
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.fillStyle = pal.skin;
+        c.fillRect(0, 0, base.width, base.height);
+        toFace(c);
+        paintModelling(c);
+      },
+    ];
+    if (look.beard) steps.push(paintBeardShape, textureStep(11, false), textureStep(13, true), () => paintBeardDetail(c), paintSmileStrip, finishSmileStrip);
+    if (hairline) steps.push(() => paintHairline(c));
+    return steps;
+  }
+  let pending = false;
+  function paintBase() {
+    for (const step of baseSteps()) step();
+    pending = false;
+  }
+  // Paints the unchanging part in steps, with a pause (rest) after each.
+  async function prepare(rest) {
+    if (!pending) return;
+    for (const step of baseSteps()) {
+      step();
+      if (rest) await rest(true);
+    }
+    pending = false;
   }
 
   function paintHairline(c) {
@@ -237,7 +258,9 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     trace();
     c.fill();
     c.restore();
-    // fine hairs at the roots, combed the way the hair falls (always the same ones)
+    // fine hairs at the roots, combed the way the hair falls (always the same ones); short hair
+    // brushed up and back has none falling onto the forehead
+    if (look.beard) return;
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
     c.save();
@@ -343,144 +366,283 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
 
   // A short groomed beard joined to a moustache (Dr Omar). It is painted once with the skin, so
   // that it moves with the jaw; the lips are painted over it every time, so every mouth shape
-  // stays readable. It is one soft-edged shape: sideburns in front of the ears that run down
-  // into a cheek line rising from the corners of the moustache, round the jaw and the chin.
-  // Under the lower lip the beard is only thinner, never bare.
-  function paintBeard(c) {
-    const { noseY, mouthY } = FACE;
-    const tone = mixHex(pal.hairMid || pal.hair, pal.hairLight, 0.42);
-    const deep = mixHex(tone, pal.hair, 0.4);
-    const layer = document.createElement("canvas");
-    layer.width = base.width;
-    layer.height = base.height;
-    const L = layer.getContext("2d");
-    toFace(L);
-    // the outline, from the top of her right sideburn round to the top of the left one
-    const outline = (g) => {
-      g.beginPath();
-      g.moveTo(-0.8, 0.08);
-      g.lineTo(-0.715, 0.08);
-      // the sideburn narrows a little as it runs down in front of the ear
-      g.bezierCurveTo(-0.71, -0.06, -0.715, -0.2, -0.705, -0.3);
-      // the cheek line: down from the sideburn, then a soft concave dip to the moustache corner
-      g.bezierCurveTo(-0.68, -0.48, -0.5, -0.6, -0.33, -0.69);
-      // over the upper lip: the moustache, up to just under the nose
-      g.bezierCurveTo(-0.26, -0.64, -0.13, noseY - 0.105, 0, noseY - 0.098);
-      g.bezierCurveTo(0.13, noseY - 0.105, 0.26, -0.64, 0.33, -0.69);
-      g.bezierCurveTo(0.5, -0.6, 0.68, -0.48, 0.705, -0.3);
-      g.bezierCurveTo(0.715, -0.2, 0.71, -0.06, 0.715, 0.08);
-      g.lineTo(0.8, 0.08);
-      g.lineTo(0.84, -0.2);
-      g.lineTo(0.98, -0.4);
-      g.lineTo(0.98, FACE.y0 - 0.1);
-      g.lineTo(-0.98, FACE.y0 - 0.1);
-      g.lineTo(-0.98, -0.4);
-      g.lineTo(-0.84, -0.2);
-      g.closePath();
-    };
-    // a shape with a soft edge: drawn far off the canvas so that only its blurred shadow lands
-    const FAR = 6;
-    const soft = (g, path, color, blur) => {
-      g.save();
-      g.translate(FAR, 0);
-      g.shadowColor = color;
-      g.shadowBlur = blur * k;
-      g.shadowOffsetX = -FAR * k;
-      g.fillStyle = color;
-      path(g);
-      g.fill();
-      g.restore();
-    };
-    soft(L, outline, tone, 0.026);
-    // the cropped sides over the ears: a short fade from the hair into the sideburns
-    for (const s of [-1, 1]) {
-      soft(
-        L,
-        (g) => {
-          g.beginPath();
-          g.rect(s > 0 ? 0.74 : -1.0, -0.03, 0.26, 0.2);
-        },
-        rgba(tone, 0.55),
-        0.03
-      );
-    }
-    // texture: short hairs that grow down the cheeks and toward the chin, in short broken strokes
-    L.save();
-    outline(L);
-    L.clip();
-    let seed = 11;
+  // stays readable. Sideburns in front of the ears run down into a cheek line that curves up
+  // over the cheek and down to the corners of the moustache, round the jaw and the chin. The
+  // moustache is its own shape, with a thin gap of skin beside the corners of the mouth. Under
+  // the lower lip the beard is only a little thinner, never bare.
+  // The cheek line, on side s (-1 her right, 1 her left); lift raises its middle (a smile).
+  const cheekCurve = (s, lift) => [
+    [s * 0.705, -0.3],
+    [s * 0.6, -0.33 + lift],
+    [s * 0.42, -0.45 + lift],
+    [s * 0.33, -0.69],
+  ];
+  const beardOutline = (lift) => (g) => {
+    const { noseY } = FACE;
+    const R = cheekCurve(-1, lift);
+    const Lf = cheekCurve(1, lift);
+    g.beginPath();
+    g.moveTo(-0.8, 0.1);
+    g.lineTo(-0.73, 0.1);
+    // the sideburn narrows a little as it runs down in front of the ear
+    g.bezierCurveTo(-0.71, -0.04, -0.715, -0.2, R[0][0], R[0][1]);
+    g.bezierCurveTo(R[1][0], R[1][1], R[2][0], R[2][1], R[3][0], R[3][1]);
+    // over the upper lip: the moustache, up to just under the nose
+    g.bezierCurveTo(-0.26, -0.64, -0.13, noseY - 0.105, 0, noseY - 0.098);
+    g.bezierCurveTo(0.13, noseY - 0.105, 0.26, -0.64, Lf[3][0], Lf[3][1]);
+    g.bezierCurveTo(Lf[2][0], Lf[2][1], Lf[1][0], Lf[1][1], Lf[0][0], Lf[0][1]);
+    g.bezierCurveTo(0.715, -0.2, 0.71, -0.04, 0.73, 0.1);
+    g.lineTo(0.8, 0.1);
+    g.lineTo(0.84, -0.2);
+    g.lineTo(0.98, -0.4);
+    g.lineTo(0.98, FACE.y0 - 0.1);
+    g.lineTo(-0.98, FACE.y0 - 0.1);
+    g.lineTo(-0.98, -0.4);
+    g.lineTo(-0.84, -0.2);
+    g.closePath();
+  };
+  // a shape with a soft edge: drawn far off the canvas so that only its blurred shadow lands
+  const FAR = 6;
+  function soft(g, path, color, blur) {
+    g.save();
+    g.translate(FAR, 0);
+    g.shadowColor = color;
+    g.shadowBlur = blur * k;
+    g.shadowOffsetX = -FAR * k;
+    g.fillStyle = color;
+    path(g);
+    g.fill();
+    g.restore();
+  }
+  function beardTones() {
+    const tone = mixHex(pal.hairMid || pal.hair, pal.hairLight, 0.75);
+    return { tone, deep: mixHex(tone, pal.hair, 0.4), light: mixHex(tone, "#c8a084", 0.22) };
+  }
+  // short hairs in broken strokes over the whole beard, growing down and toward the chin
+  function beardTexture(L, n, seed) {
+    const { deep, light } = beardTones();
     const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
     L.lineCap = "round";
-    for (let i = 0; i < 1100; i++) {
+    for (let i = 0; i < n; i++) {
       const x = (rnd() * 2 - 1) * 0.86;
-      const y = 0.08 - rnd() * 1.15;
+      const y = 0.1 - rnd() * 1.17;
       const toward = clamp(-x / 0.7, -1, 1);
-      const len = 0.014 + rnd() * 0.02;
+      const len = 0.012 + rnd() * 0.018;
       const r = rnd();
-      L.strokeStyle = r < 0.5 ? rgba(deep, 0.18 + rnd() * 0.18) : rgba(pal.hairLight, 0.1 + rnd() * 0.14);
+      L.strokeStyle = r < 0.55 ? rgba(deep, 0.2 + rnd() * 0.2) : rgba(light, 0.14 + rnd() * 0.16);
       L.lineWidth = 0.004 + rnd() * 0.004;
       L.beginPath();
       L.moveTo(x, y);
       L.lineTo(x + toward * len * 0.5, y - len);
       L.stroke();
     }
+  }
+  // the edge along the cheek: a band of short flecks about 0.05 wide, thinning out upward
+  function cheekFlecks(L, lift, seed) {
+    const { tone, deep } = beardTones();
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    L.lineCap = "round";
+    for (const s of [-1, 1]) {
+      const C = cheekCurve(s, lift);
+      for (let i = 0; i < 230; i++) {
+        const t = rnd();
+        const p = bez(C[0], C[1], C[2], C[3], t);
+        const d = bezTan(C[0], C[1], C[2], C[3], t);
+        const len0 = Math.hypot(d[0], d[1]) || 1;
+        // the normal that points up and away from the beard
+        let nx = -d[1] / len0;
+        let ny = d[0] / len0;
+        if (ny < 0) {
+          nx = -nx;
+          ny = -ny;
+        }
+        const off = (rnd() - 0.62) * 0.05;
+        const x = p[0] + nx * off;
+        const y = p[1] + ny * off;
+        const out = clamp(off / 0.02);
+        const len = 0.01 + rnd() * 0.014;
+        L.strokeStyle = rgba(rnd() < 0.5 ? deep : tone, (0.5 + rnd() * 0.35) * (1 - 0.6 * out));
+        L.lineWidth = 0.0045 + rnd() * 0.004;
+        L.beginPath();
+        L.moveTo(x, y + len * 0.5);
+        L.lineTo(x - s * 0.004, y - len * 0.5);
+        L.stroke();
+      }
+    }
+  }
+
+  let beardLayer = null;
+  let smileStrip = null;
+  function beardLayerCanvas() {
+    const cv = document.createElement("canvas");
+    cv.width = base.width;
+    cv.height = base.height;
+    const g = cv.getContext("2d");
+    toFace(g);
+    return cv;
+  }
+  // first part: the shape and its sides; then the texture
+  function paintBeardShape() {
+    const { tone } = beardTones();
+    beardLayer = beardLayerCanvas();
+    const L = beardLayer.getContext("2d");
+    soft(L, beardOutline(0), tone, 0.009);
+    // the cropped sides over the ears: a short fade from the hair into the sideburns
+    for (const s of [-1, 1]) {
+      soft(
+        L,
+        (g) => {
+          g.beginPath();
+          g.rect(s > 0 ? 0.76 : -1.0, -0.03, 0.24, 0.22);
+        },
+        rgba(tone, 0.5),
+        0.03
+      );
+    }
+  }
+  const textureStep = (seed, flecks) => () => {
+    const L = beardLayer.getContext("2d");
+    L.save();
+    beardOutline(0)(L);
+    L.clip();
+    beardTexture(L, 1000, seed);
+    L.restore();
+    if (flecks) cheekFlecks(L, 0, 23);
+  };
+  // second part: depth, the moustache, the gaps, and the layer laid on the skin
+  function paintBeardDetail(c) {
+    const { noseY, mouthY } = FACE;
+    const { deep, light } = beardTones();
+    const L = beardLayer.getContext("2d");
+    L.save();
+    beardOutline(0)(L);
+    L.clip();
     // depth under the jaw and toward the sides, a soft light on the chin
     blob(L, 0, mouthY - 0.36, 0.7, 0.14, deep, 0.3);
     for (const s of [-1, 1]) blob(L, s * 0.7, mouthY - 0.05, 0.2, 0.4, deep, s > 0 ? 0.22 : 0.14);
-    blob(L, -0.1, mouthY - 0.24, 0.16, 0.06, pal.hairLight, 0.16);
+    blob(L, -0.1, mouthY - 0.25, 0.16, 0.06, pal.hairLight, 0.14);
     L.restore();
-    // the moustache: a little denser, its parting under the nose only a lighter beard tone
+    // the moustache: its own denser shape, lighter along its top edge
+    const stache = (g) => {
+      g.beginPath();
+      g.moveTo(-0.3, -0.715);
+      g.bezierCurveTo(-0.25, -0.645, -0.13, noseY - 0.11, 0, noseY - 0.103);
+      g.bezierCurveTo(0.13, noseY - 0.11, 0.25, -0.645, 0.3, -0.715);
+      g.bezierCurveTo(0.2, mouthY + 0.05, 0.1, mouthY + 0.07, 0, mouthY + 0.065);
+      g.bezierCurveTo(-0.1, mouthY + 0.07, -0.2, mouthY + 0.05, -0.3, -0.715);
+      g.closePath();
+    };
     L.save();
-    L.beginPath();
-    L.moveTo(-0.31, -0.705);
-    L.bezierCurveTo(-0.25, -0.645, -0.13, noseY - 0.11, 0, noseY - 0.103);
-    L.bezierCurveTo(0.13, noseY - 0.11, 0.25, -0.645, 0.31, -0.705);
-    L.bezierCurveTo(0.2, mouthY + 0.05, 0.1, mouthY + 0.07, 0, mouthY + 0.065);
-    L.bezierCurveTo(-0.1, mouthY + 0.07, -0.2, mouthY + 0.05, -0.31, -0.705);
-    L.closePath();
+    stache(L);
     L.shadowColor = rgba(deep, 0.5);
-    L.shadowBlur = 0.012 * k;
-    L.fillStyle = rgba(deep, 0.45);
+    L.shadowBlur = 0.01 * k;
+    L.fillStyle = rgba(deep, 0.42);
     L.fill();
     L.restore();
-    blob(L, 0, noseY - 0.13, 0.014, 0.03, pal.hairLight, 0.35);
-    // the sideburns are cropped short: they grow denser as they run down into the beard
+    L.save();
+    stache(L);
+    L.clip();
+    L.lineCap = "round";
+    L.strokeStyle = rgba(light, 0.5);
+    L.lineWidth = 0.03;
+    L.shadowColor = rgba(light, 0.5);
+    L.shadowBlur = 0.01 * k;
+    L.beginPath();
+    L.moveTo(-0.3, -0.7);
+    L.bezierCurveTo(-0.25, -0.635, -0.13, noseY - 0.1, 0, noseY - 0.093);
+    L.bezierCurveTo(0.13, noseY - 0.1, 0.25, -0.635, 0.3, -0.7);
+    L.stroke();
+    L.restore();
+    blob(L, 0, noseY - 0.13, 0.014, 0.03, pal.hairLight, 0.3);
     L.save();
     L.globalCompositeOperation = "destination-out";
+    // the sideburns are cropped short: they grow denser as they run down into the beard
     for (const s of [-1, 1]) {
-      const g = L.createLinearGradient(0, 0.1, 0, -0.34);
+      const g = L.createLinearGradient(0, 0.12, 0, -0.3);
       g.addColorStop(0, "rgba(0,0,0,0.5)");
       g.addColorStop(1, "rgba(0,0,0,0)");
       L.fillStyle = g;
-      L.fillRect(s > 0 ? 0.6 : -1.0, -0.34, 0.4, 0.46);
+      L.fillRect(s > 0 ? 0.6 : -1.0, -0.3, 0.4, 0.42);
     }
-    L.restore();
-    // under the lower lip the beard is thinner: a small soft clearing, no wider than the lips
-    L.save();
-    L.globalCompositeOperation = "destination-out";
+    // a thin gap of skin between the moustache and the cheek, beside the corners of the mouth
+    L.lineCap = "round";
+    for (const s of [-1, 1]) {
+      const gg = L.createLinearGradient(0, -0.66, 0, -0.8);
+      gg.addColorStop(0, "rgba(0,0,0,0.75)");
+      gg.addColorStop(0.6, "rgba(0,0,0,0.6)");
+      gg.addColorStop(1, "rgba(0,0,0,0)");
+      L.strokeStyle = gg;
+      L.lineWidth = 0.016;
+      L.shadowColor = "rgba(0,0,0,0.5)";
+      L.shadowBlur = 0.008 * k;
+      L.beginPath();
+      L.moveTo(s * 0.33, -0.695);
+      L.quadraticCurveTo(s * 0.315, -0.735, s * 0.29, -0.77);
+      L.stroke();
+    }
+    L.shadowBlur = 0;
+    // under the lower lip the beard is a little thinner: a narrow soft wedge, pointing down
     soft(
       L,
       (g) => {
         g.beginPath();
-        g.ellipse(0, mouthY - 0.035, 0.13, 0.045, 0, 0, Math.PI * 2);
+        g.moveTo(-0.07, mouthY - 0.02);
+        g.quadraticCurveTo(0, mouthY - 0.005, 0.07, mouthY - 0.02);
+        g.quadraticCurveTo(0.02, mouthY - 0.06, 0, mouthY - 0.11);
+        g.quadraticCurveTo(-0.02, mouthY - 0.06, -0.07, mouthY - 0.02);
+        g.closePath();
       },
-      "rgba(0,0,0,0.6)",
-      0.014
+      "rgba(0,0,0,0.3)",
+      0.02
     );
     L.restore();
     c.save();
     c.setTransform(1, 0, 0, 1, 0, 0);
-    c.drawImage(layer, 0, 0);
+    c.drawImage(beardLayer, 0, 0);
     c.restore();
+    beardLayer = null;
+  }
+  // the band of beard that a smile pushes up the cheeks: laid over the face in step with it
+  function paintSmileStrip() {
+    const { tone } = beardTones();
+    smileStrip = beardLayerCanvas();
+    const L = smileStrip.getContext("2d");
+    const lift = 0.07;
+    soft(L, beardOutline(lift), tone, 0.009);
+  }
+  function finishSmileStrip() {
+    const lift = 0.07;
+    const L = smileStrip.getContext("2d");
+    L.save();
+    beardOutline(lift)(L);
+    L.clip();
+    L.beginPath();
+    for (const s of [-1, 1]) L.rect(s > 0 ? 0.3 : -0.75, -0.74, 0.45, 0.5);
+    L.clip();
+    beardTexture(L, 900, 31);
+    L.restore();
+    cheekFlecks(L, lift, 37);
+    // only the band above the cheek line at rest is kept
+    L.save();
+    L.globalCompositeOperation = "destination-out";
+    soft(L, beardOutline(-0.03), "rgba(0,0,0,1)", 0.02);
+    L.restore();
+  }
+  // the rows of the face canvas that the smile band covers
+  function stripRows() {
+    const y0 = Math.max(0, Math.floor(k * (FACE.y1 - -0.2)));
+    const y1 = Math.min(canvas.height, Math.ceil(k * (FACE.y1 - -0.76)));
+    return [y0, y1 - y0];
   }
 
-  function resize(n) {
+  function resize(n, later) {
     size = n;
     k = n / (FACE.x1 - FACE.x0);
     canvas.width = base.width = n;
     canvas.height = base.height = Math.round(k * (FACE.y1 - FACE.y0));
     ctx = canvas.getContext("2d", CPU);
-    paintBase();
+    if (later) pending = true;
+    else paintBase();
     lastSig = "";
   }
 
@@ -723,7 +885,10 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     // a smile rounds the cheeks: more colour and a light on them
     if (smile > 0.03) {
       if (blush) blob(ctx, side * 0.47, FACE.noseY + 0.07, 0.24, 0.15, pal.blush, 0.2 * smile, side * 0.25);
-      blob(ctx, side * 0.44, FACE.noseY + 0.16, 0.13, 0.06, "#fff4e6", 0.3 * smile, side * 0.2);
+      if (look.beard) {
+        // his raised cheek is a small crescent of light right under the eye, not a round patch
+        blob(ctx, side * 0.4, FACE.eyeY - 0.155, 0.12, 0.022, "#fff4e6", 0.15 * smile, side * 0.12);
+      } else blob(ctx, side * 0.44, FACE.noseY + 0.16, 0.13, 0.06, "#fff4e6", 0.3 * smile, side * 0.2);
     }
   }
 
@@ -795,8 +960,9 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     const cyv = m[IDX.cy];
     const full = m[IDX.full] || 1;
     const gap = ui - li;
-    // soft shadow under the lower lip and at the corners
-    blob(ctx, 0, oy + lo - 0.032, hw * 0.66, 0.036, "#9a5240", 0.4);
+    // soft shadow under the lower lip (in the beard, a deeper beard tone) and at the corners
+    if (look.beard) blob(ctx, 0, oy + lo - 0.026, hw * 0.6, 0.03, mixHex(pal.hair, pal.hairMid || pal.hair, 0.5), 0.3);
+    else blob(ctx, 0, oy + lo - 0.032, hw * 0.66, 0.036, "#9a5240", 0.4);
     for (const s of [-1, 1]) blob(ctx, s * (hw + 0.012), oy + cyv + 0.004, 0.022, 0.018, "#8e4a3c", 0.34);
 
     if (gap > 0.004) {
@@ -831,6 +997,8 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
         const top = oy + ui + 0.03;
         const bottom = oy + ui - 0.052 * tT - 0.004;
         const tw = hw * 0.84;
+        // (in his smile the edge of the teeth curves up toward the lifted corners)
+        const up = look.beard ? Math.max(0, cyv - 0.03) * 0.9 : 0;
         const tg2 = ctx.createLinearGradient(0, top, 0, bottom);
         tg2.addColorStop(0, "#e2d6cf");
         tg2.addColorStop(0.45, pal.teeth);
@@ -839,9 +1007,9 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
         ctx.beginPath();
         ctx.moveTo(-tw, top);
         ctx.lineTo(tw, top);
-        ctx.lineTo(tw, bottom + 0.012);
-        ctx.quadraticCurveTo(tw * 0.5, bottom - 0.004, 0, bottom - 0.002);
-        ctx.quadraticCurveTo(-tw * 0.5, bottom - 0.004, -tw, bottom + 0.012);
+        ctx.lineTo(tw, bottom + 0.012 + up);
+        ctx.quadraticCurveTo(tw * 0.5, bottom - 0.004 + up * 0.15, 0, bottom - 0.002);
+        ctx.quadraticCurveTo(-tw * 0.5, bottom - 0.004 + up * 0.15, -tw, bottom + 0.012 + up);
         ctx.closePath();
         ctx.fill();
         ctx.strokeStyle = "rgba(150,120,115,0.22)";
@@ -892,7 +1060,7 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     traceRev(ctx, cv.ui, false);
     ctx.closePath();
     ctx.fill();
-    // lower lip
+    // lower lip (his has a round bottom edge, so that it never runs down into a point)
     const lg = ctx.createLinearGradient(0, oy + li, 0, oy + lo);
     lg.addColorStop(0, mixHex(pal.lipDark, pal.lip, 0.4));
     lg.addColorStop(0.35, mixHex(pal.lip, pal.lipLight, 0.18));
@@ -900,7 +1068,8 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     ctx.fillStyle = lg;
     ctx.beginPath();
     trace(ctx, cv.li, true);
-    traceRev(ctx, cv.lo, false);
+    if (look.beard) ctx.ellipse(0, oy + cyv, hw, Math.max(0.01, cyv - lo), 0, 0, Math.PI, true);
+    else traceRev(ctx, cv.lo, false);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
@@ -945,12 +1114,18 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     mine.set(m);
     const sm = m[IDX.sm];
     const gr = m[IDX.gr];
-    const cy = m[IDX.cy] + 0.04 * sm;
-    mine[IDX.cy] = cy;
-    mine[IDX.hw] = m[IDX.hw] * L.w * (1 + 0.1 * clamp((sm - 0.45) / 0.55));
+    // how far the face is beyond its resting smile: about 0.6 when warm, 1 in a full smile
+    const beam = clamp((sm - 0.55) / 0.45);
+    const open = clamp((m[IDX.ui] - m[IDX.li]) / 0.12);
+    const round = clamp((0.22 - m[IDX.hw]) / 0.09);
+    // the corners rise further than the rest of the lips: the line of the mouth curves up
+    const cy0 = m[IDX.cy] + 0.04 * sm;
+    mine[IDX.cy] = cy0 + 0.065 * beam;
+    // open and rounded shapes are wider, to read as clearly as in the drawn form
+    mine[IDX.hw] = m[IDX.hw] * L.w * (1 + 0.1 * clamp((sm - 0.45) / 0.55)) * (1 + 0.16 * open * (1 - round) + 0.24 * round);
     mine[IDX.pkx] = m[IDX.pkx] * L.w;
-    mine[IDX.upk] = cy + (m[IDX.upk] - m[IDX.cy]) * L.upper - 0.012 * sm;
-    mine[IDX.udip] = cy + (m[IDX.udip] - m[IDX.cy]) * L.upper - 0.01 * sm;
+    mine[IDX.upk] = cy0 + (m[IDX.upk] - m[IDX.cy]) * L.upper - 0.012 * sm;
+    mine[IDX.udip] = cy0 + (m[IDX.udip] - m[IDX.cy]) * L.upper - 0.01 * sm;
     const drop = L.drop || 1;
     mine[IDX.ui] = m[IDX.ui] + 0.012 * gr;
     const li = (m[IDX.li] < 0 ? m[IDX.li] * drop : m[IDX.li]) - 0.03 * gr;
@@ -976,8 +1151,17 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     const sig = signature(st, mouth);
     if (!force && sig === lastSig) return false;
     lastSig = sig;
+    if (pending) paintBase();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(base, 0, 0);
+    // a smile (and the warm face) pushes his beard a little up the cheeks
+    const push = smileStrip ? clamp((mouth[IDX.sm] - 0.55) / 0.45 + 0.5 * mouth[IDX.gr]) : 0;
+    if (push > 0.01) {
+      const [y0, h] = stripRows();
+      ctx.globalAlpha = push;
+      ctx.drawImage(smileStrip, 0, y0, canvas.width, h, 0, y0, canvas.width, h);
+      ctx.globalAlpha = 1;
+    }
     toFace(ctx);
     // his smile shows in the eyes as well: the cheeks lift the lower lids a little more
     const eyes = look.beard ? Object.assign(eyeSt, st, { smile: clamp((st.smile || 0) * 1.4 + 0.25 * mouth[IDX.gr]) }) : st;
@@ -989,10 +1173,11 @@ export function createFacePainter({ size = 1024, palette = {}, hairline = null, 
     return true;
   }
 
-  resize(size);
+  resize(size, later);
   return {
     canvas,
     paint,
+    prepare,
     resize,
     get size() {
       return size;

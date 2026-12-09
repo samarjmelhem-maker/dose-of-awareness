@@ -63,6 +63,9 @@ html[lang="en"] .brand b { font-family: var(--font); font-size: 1.02rem; font-we
 .nav { display: flex; flex-wrap: wrap; gap: 0 2px; flex: 1; min-width: 0; justify-content: center; height: 64px; overflow: hidden; }
 @media (max-width: 1180px) { .brand small { display: none; } }
 @media (max-width: 359px) { .brand { flex: 0 1 auto; min-width: 0; } html[lang="en"] .brand b { font-size: 0.92rem; } }
+/* The merged app's line naming the campaign stays under the wordmark at every width: one short line. */
+.brand small.from { display: block; }
+@media (max-width: 1180px) { .brand small.from { max-width: 9.6rem; font-size: 0.64rem; line-height: 1.25; margin-top: 2px; } }
 .nav a { white-space: nowrap; text-decoration: none; padding: 20px 7px 17px; font-size: 0.86rem; font-weight: 600; border-bottom: 3px solid transparent; color: var(--ink-soft); }
 .nav a:hover { color: var(--ink); border-bottom-color: var(--line); }
 .nav a[aria-current="page"] { color: var(--blue); border-bottom-color: var(--blue); }
@@ -955,7 +958,6 @@ body.fullgate p { font-size: 1.05rem; max-width: none; }
 .doc-face img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.115); }
 .doc-face.big { width: clamp(124px, 24vw, 196px); box-shadow: 0 0 0 5px #fff, 0 0 0 8px var(--doc); }
 .doc-face.sm { width: 46px; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--doc); }
-.doc-ai { display: inline-flex; align-items: center; background: #fff; color: var(--doc-deep); border: 1.5px solid var(--doc); border-radius: 999px; padding: 1px 12px; font-size: 0.8rem; font-weight: 700; line-height: 1.7; white-space: nowrap; }
 .btn.doc-btn { background: var(--doc); border-color: var(--doc); color: #fff; }
 .btn.doc-btn:hover { background: var(--doc-deep); border-color: var(--doc-deep); }
 

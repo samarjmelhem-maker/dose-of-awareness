@@ -9804,7 +9804,31 @@
    "sources": [
     "F03",
     "F09"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "the flu shot gives you the flu",
+     "they say the flu jab makes you ill with flu",
+     "can the flu vaccine give me the flu?",
+     "I got the flu vaccine and then caught the flu from it",
+     "the influenza injection causes influenza",
+     "flu jab makes you sick",
+     "does the flu shot give kids the flu?",
+     "the flu vacine infects you with flu"
+    ],
+    "ar": [
+     "مطعوم الإنفلونزا بيجيب الإنفلونزا",
+     "بقولوا إبرة الانفلونزا بتمرّضك",
+     "مطعوم الرشح بيعمل رشح؟",
+     "أخذت مطعوم الانفلونزا وصابتني الانفلونزا منه",
+     "هل لقاح الإنفلونزا يسبب الإنفلونزا؟",
+     "إبرة الكريب بتجيب الكريب",
+     "بعد مطعوم الإنفلونزا الواحد بيمرض بالإنفلونزا",
+     "مطعوم الانفلونزا فيه الفيروس وبيعديك",
+     "بقولوا لا تاخذ مطعوم الرشح لأنه بيعملك رشح",
+     "لقاح الانفلونزا بيمرّض الولاد"
+    ]
+   }
   },
   {
    "id": "mf02",
@@ -9817,7 +9841,29 @@
    "sources": [
     "F01",
     "F02"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "the flu vaccine is renewed every season",
+     "do I need a flu shot every year?",
+     "they say you have to get the flu jab every winter",
+     "is last year's flu vaccine enough?",
+     "the flu vaccine changes every year",
+     "a new flu jab is needed each season",
+     "do you need to repeat the flu vaccine yearly?"
+    ],
+    "ar": [
+     "مطعوم الإنفلونزا بيتجدد كل موسم",
+     "لازم آخذ مطعوم الانفلونزا كل سنة؟",
+     "بقولوا إبرة الانفلونزا لازم تنعاد كل شتوية",
+     "مطعوم السنة الماضية بيكفي للانفلونزا؟",
+     "هل يتغير لقاح الإنفلونزا كل عام؟",
+     "مطعوم الرشح بيتغير كل سنة",
+     "كل موسم في مطعوم انفلونزا جديد",
+     "لازم نعيد مطعوم الإنفلونزا كل شتا؟",
+     "هل يجب أخذ لقاح الإنفلونزا سنويًا؟"
+    ]
+   }
   },
   {
    "id": "mf03",
@@ -9831,7 +9877,31 @@
     "P04",
     "F09",
     "F13"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "an antibiotic treats the flu",
+     "they say antibiotics cure flu",
+     "should I take antibiotics for the flu?",
+     "does an antibiotic help with influenza?",
+     "give the child antibiotics for his flu",
+     "antibiotics make the flu go faster",
+     "you need an antibiotic to get over the flu",
+     "can antibiotcs treat the flu?"
+    ],
+    "ar": [
+     "المضاد الحيوي بيعالج الانفلونزا",
+     "بقولوا الانتيبيوتك بيشفي الرشح",
+     "لازم آخذ مضاد حيوي للانفلونزا؟",
+     "هل المضاد الحيوي يفيد في علاج الإنفلونزا؟",
+     "اعطي الولد مضاد حيوي للكريب",
+     "المضاد بيخلي الانفلونزا تروح أسرع",
+     "الانفلونزا ما بتروح بدون مضاد حيوي",
+     "بدي مضاد حيوي للرشح والانفلونزا",
+     "الأوغمنتين بيعالج الانفلونزا",
+     "بقولوا لازم مضاد حيوي إذا الواحد معه انفلونزا"
+    ]
+   }
   },
   {
    "id": "mf04",
@@ -9844,7 +9914,29 @@
    "sources": [
     "F06",
     "W02"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "the flu jab is recommended in any trimester of pregnancy",
+     "can I have the flu shot while pregnant?",
+     "is the flu vaccine safe in the first trimester?",
+     "they say pregnant women should get the flu jab",
+     "flu vaccine is fine at any stage of pregnancy",
+     "can a pregnant woman take the flu injection in the 3rd trimester?",
+     "should I get the flu vaccine during pregnancy?"
+    ],
+    "ar": [
+     "مطعوم الانفلونزا بيصير للحامل بأي شهر",
+     "بقدر آخذ إبرة الانفلونزا وأنا حامل؟",
+     "مطعوم الانفلونزا آمن بأول الحمل؟",
+     "بقولوا الحامل لازم تاخذ مطعوم الانفلونزا",
+     "هل يوصى بلقاح الإنفلونزا في أي مرحلة من الحمل؟",
+     "الحامل بالثلث الأخير بتقدر تاخذ مطعوم الرشح؟",
+     "مطعوم الانفلونزا مسموح للحامل؟",
+     "أنا حامل بالشهر ٣ بقدر أتطعّم ضد الانفلونزا؟",
+     "إبرة الانفلونزا بالحمل بأي وقت عادي"
+    ]
+   }
   },
   {
    "id": "mf05",
@@ -9857,7 +9949,29 @@
    "sources": [
     "F06",
     "F07"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "a mother can keep breastfeeding after the flu shot",
+     "can I breastfeed after having the flu vaccine?",
+     "is it safe to nurse my baby after the flu jab?",
+     "they say you can carry on breastfeeding after the flu injection",
+     "does the flu vaccine affect breast milk?",
+     "breastfeeding mum had the flu shot, can she still feed?",
+     "flu jab while breastfeeding is fine"
+    ],
+    "ar": [
+     "الأم بتقدر ترضّع بعد مطعوم الانفلونزا",
+     "بقدر أرضّع بعد إبرة الانفلونزا؟",
+     "مطعوم الانفلونزا بيأثر على الحليب؟",
+     "بقولوا المرضع بتكمّل رضاعة عادي بعد المطعوم",
+     "هل يمكن الاستمرار بالرضاعة بعد لقاح الإنفلونزا؟",
+     "أنا مرضعة بقدر آخذ مطعوم الرشح؟",
+     "بعد مطعوم الانفلونزا لازم أوقف الرضاعة؟",
+     "المرضع بتاخذ إبرة الانفلونزا وبترضّع البيبي",
+     "مطعوم الانفلونزا ما بيضر الرضيع عن طريق الحليب"
+    ]
+   }
   },
   {
    "id": "mf06",
@@ -9870,7 +9984,29 @@
    "sources": [
     "P04",
     "P12"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "the pneumococcal vaccine contains live bacteria",
+     "they say the pneumonia jab has live germs in it",
+     "does the pneumococcal vaccine have live bacteria?",
+     "the PCV vaccine is made with living bacteria",
+     "the pneumonia vaccine can give my baby pneumonia",
+     "Prevenar contains live bacteria",
+     "is the pneumo vaccine a live vaccine?"
+    ],
+    "ar": [
+     "مطعوم المكورات الرئوية فيه بكتيريا حية",
+     "بقولوا مطعوم ذات الرئة فيه جراثيم حية",
+     "هل لقاح المكورات الرئوية يحتوي على بكتيريا حية؟",
+     "مطعوم الرئة بيعطي البيبي التهاب رئة",
+     "مطعوم البريفنار فيه بكتيريا عايشة",
+     "المطعوم الرئوي حي؟",
+     "إبرة المكورات فيها بكتيريا حية بتعدي الطفل",
+     "مطعوم النيموكوكال مصنوع من بكتيريا حية",
+     "بقولوا مطعوم الرئة المقترن فيه ميكروب حي"
+    ]
+   }
   },
   {
    "id": "mf07",
@@ -9884,7 +10020,29 @@
     "M03",
     "P06",
     "P05"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "a study proved the pneumococcal vaccine causes deaths",
+     "they say the pneumonia vaccine kills babies",
+     "did a study show the pneumococcal jab causes death?",
+     "babies died from the pneumococcal vaccine",
+     "the PCV vaccine is deadly",
+     "research proved the pneumonia jab is fatal",
+     "is it true the pneumococcal vaccine killed children?"
+    ],
+    "ar": [
+     "دراسة أثبتت إن مطعوم المكورات الرئوية بيسبب الوفاة",
+     "بقولوا مطعوم الرئة بيموّت الأطفال",
+     "صحيح في دراسة بتقول مطعوم المكورات بيقتل؟",
+     "أطفال ماتوا من مطعوم ذات الرئة",
+     "هل أثبتت دراسة أن لقاح المكورات الرئوية يسبب الموت؟",
+     "مطعوم البريفنار قاتل",
+     "سمعت إنه في بحث بيقول المطعوم الرئوي بيسبب وفيات",
+     "إبرة المكورات الرئوية خطيرة وبتموّت",
+     "بقولوا في أطفال توفّوا بعد مطعوم الرئة"
+    ]
+   }
   },
   {
    "id": "mf08",
@@ -9898,7 +10056,31 @@
     "F03",
     "F04",
     "F02"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "no sore arm or fever means the vaccine did not work",
+     "they say if the baby has no fever the jab didn't work",
+     "my baby had no reaction to the vaccine, did it work?",
+     "no side effects means the vaccine failed",
+     "if your arm doesn't hurt the shot didn't take",
+     "does a vaccine only work if you get a temperature?",
+     "the jab worked only if the little one gets a fever",
+     "no pain after the injection, so it was useless"
+    ],
+    "ar": [
+     "إذا ما في حرارة بعد المطعوم يعني ما زبط",
+     "بقولوا إذا البيبي ما سخن المطعوم ما اشتغل",
+     "ابني ما صار معه شي بعد الإبرة يعني المطعوم ما نفع؟",
+     "إذا ما وجعتك الإبرة المطعوم فاشل",
+     "هل عدم ظهور حرارة بعد اللقاح يعني أنه لم ينجح؟",
+     "المطعوم بيشتغل بس إذا عمل حرارة",
+     "ما في ألم ولا سخونة يعني التطعيم ما مسك",
+     "بقولوا لازم الطفل يسخن عشان نعرف إنه المطعوم فعّال",
+     "إذا ما احمرّ مكان الإبرة المطعوم ما فاد",
+     "بنتي ما تأثرت بالمطعوم أبدًا يعني راح عالفاضي"
+    ]
+   }
   },
   {
    "id": "mf09",
@@ -9912,7 +10094,29 @@
     "F02",
     "F09",
     "F16"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "eating well does the same job as the flu vaccine",
+     "a healthy diet means you don't need the flu jab",
+     "they say vitamins and good food replace the flu shot",
+     "can good nutrition protect against flu instead of the vaccine?",
+     "vitamin C and healthy eating are enough against flu",
+     "strong immunity from food, no need for flu vaccine",
+     "natural foods work better than the flu jab"
+    ],
+    "ar": [
+     "الأكل المنيح بيغني عن مطعوم الانفلونزا",
+     "بقولوا الغذاء الصحي بيكفي وما في داعي لإبرة الانفلونزا",
+     "فيتامين سي والأكل الطبيعي بدل مطعوم الرشح",
+     "هل التغذية الجيدة تقوم مقام لقاح الإنفلونزا؟",
+     "إذا أكلت منيح ما بحتاج مطعوم انفلونزا",
+     "العسل والليمون والأكل الصحي أحسن من المطعوم",
+     "المناعة من الأكل بتحمي من الانفلونزا بدون تطعيم",
+     "بقولوا الخضرة والفواكه بتغني عن مطعوم الانفلونزا",
+     "الأعشاب والغذاء الجيد بيعملوا شغل المطعوم"
+    ]
+   }
   },
   {
    "id": "mf10",
@@ -9926,7 +10130,31 @@
     "M04",
     "M07",
     "W06"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "the HPV vaccine causes infertility",
+     "they say the cervical cancer jab makes girls infertile",
+     "will the HPV vaccine stop my daughter having children?",
+     "Gardasil causes infertility",
+     "the HPV shot damages fertility",
+     "is it true the HPV vaccine makes you sterile?",
+     "the papilloma virus vaccine affects fertility",
+     "HPV vacine causes infertility in girls"
+    ],
+    "ar": [
+     "مطعوم الورم الحليمي بيسبب العقم",
+     "بقولوا مطعوم سرطان عنق الرحم بيعمل عقم للبنات",
+     "مطعوم HPV بيمنع بنتي من الخلفة؟",
+     "الجارداسيل بيسبب عقم",
+     "هل لقاح فيروس الورم الحليمي البشري يسبب العقم؟",
+     "مطعوم الـ HPV بيأثر على الإنجاب",
+     "بقولوا إبرة عنق الرحم بتخلي البنت ما تحمل",
+     "مطعوم الفيروس الحليمي بيضر الخصوبة",
+     "لقاح سرطان الرحم بيعمل عقم",
+     "البنات اللي بياخذوا مطعوم الورم الحليمي ما بيخلّفوا"
+    ]
+   }
   },
   {
    "id": "mf11",
@@ -9940,7 +10168,29 @@
     "W06",
     "W07",
     "W18"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "cervical screening is still needed after the HPV vaccine",
+     "do I still need a smear test if I had the HPV jab?",
+     "is a pap smear needed after the HPV vaccine?",
+     "they say you still need cervical checks even after the vaccine",
+     "after the HPV vaccine do you still need screening?",
+     "vaccinated women still need smear tests",
+     "does the HPV vaccine replace the pap test?"
+    ],
+    "ar": [
+     "فحص عنق الرحم لازم حتى بعد مطعوم الورم الحليمي",
+     "أخذت مطعوم HPV لسا لازم أعمل مسحة؟",
+     "هل تبقى فحوصات عنق الرحم مطلوبة بعد لقاح HPV؟",
+     "بقولوا حتى لو أخذتِ المطعوم لازم تعملي فحص عنق الرحم",
+     "مسحة عنق الرحم ضرورية بعد التطعيم؟",
+     "مطعوم الورم الحليمي بيغني عن الفحص الدوري؟",
+     "بعد مطعوم سرطان عنق الرحم بحتاج باب سمير؟",
+     "لازم أكمل فحوصات الرحم بعد الجارداسيل؟",
+     "المطعّمة ضد HPV لسا بدها فحص دوري"
+    ]
+   }
   },
   {
    "id": "mf12",
@@ -9953,7 +10203,31 @@
    "sources": [
     "M06",
     "M05"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "vaccines cause autism",
+     "they say the MMR jab causes autism",
+     "can vaccines make my child autistic?",
+     "my child became autistic after his vaccine",
+     "the measles vaccine causes autism",
+     "is there a link between vaccines and autism?",
+     "the 18 month vaccine causes autism",
+     "vacines cause autisim"
+    ],
+    "ar": [
+     "المطاعيم بتسبب التوحد",
+     "بقولوا مطعوم الحصبة الثلاثي بيعمل توحد",
+     "هل التطعيم يسبب التوحد؟",
+     "ابني صار عنده توحد بعد المطعوم",
+     "مطعوم ال MMR بيسبب التوحد",
+     "مطعوم السنة والنص بيعمل توحد",
+     "في علاقة بين المطاعيم والتوحد؟",
+     "اللقاحات سبب التوحد عند الأطفال",
+     "بقولوا الطفل بيصير متوحد من الإبر",
+     "مطعوم ١٨ شهر بيجيب التوحد"
+    ]
+   }
   },
   {
    "id": "mf13",
@@ -9967,7 +10241,29 @@
     "M05",
     "C09",
     "C18"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "a child has to catch measles to be protected",
+     "they say it is better for kids to get measles naturally",
+     "natural immunity from measles is better than the vaccine",
+     "should my child catch measles instead of having the jab?",
+     "getting measles makes a child stronger",
+     "measles parties give better protection than vaccines",
+     "is catching measles the best way to be immune?"
+    ],
+    "ar": [
+     "لازم الطفل يمرض بالحصبة عشان يتحصّن منها",
+     "بقولوا الأحسن الولد ياخذ الحصبة طبيعي",
+     "المناعة من الحصبة نفسها أقوى من المطعوم",
+     "هل يجب أن يصاب الطفل بالحصبة ليكتسب المناعة؟",
+     "خلّي ابنك يمرض حصبة أحسن من الإبرة",
+     "الحصبة بتقوّي مناعة الطفل",
+     "بقولوا الولد اللي بيمرض حصبة بيصير أقوى",
+     "نخلي الولاد يعدوا بعض بالحصبة عشان يتحصنوا",
+     "المناعة الطبيعية من الحصبة أحسن من التطعيم"
+    ]
+   }
   },
   {
    "id": "mf14",
@@ -9981,7 +10277,29 @@
     "C01",
     "C10",
     "F07"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "a breastfed baby does not need vaccines",
+     "they say breast milk protects so no jabs are needed",
+     "does my breastfed baby still need his vaccines?",
+     "breastfeeding is enough protection, skip the vaccines",
+     "breast milk gives the baby all the immunity he needs",
+     "my little one is on the breast, does he need injections?",
+     "babies fed on mother's milk don't need vaccination"
+    ],
+    "ar": [
+     "الطفل اللي برضع من أمه ما بحتاج مطاعيم",
+     "بقولوا حليب الأم بيحمي البيبي وما في داعي للإبر",
+     "ابني برضع طبيعي لازم ياخذ مطاعيمه؟",
+     "الرضاعة الطبيعية بتغني عن التطعيم",
+     "هل الطفل الذي يرضع رضاعة طبيعية يحتاج إلى اللقاحات؟",
+     "حليب الأم فيه مناعة كافية بدل المطاعيم",
+     "الرضيع على الصدر ما بده مطعوم",
+     "بقولوا الولد اللي برضع ما بيمرض فما بده تطعيم",
+     "رضاعة الأم بتكفي عن المطاعيم"
+    ]
+   }
   },
   {
    "id": "mf15",
@@ -9993,7 +10311,29 @@
    "cardId": "A28",
    "sources": [
     "C03"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "the rotavirus vaccine can be given at any age",
+     "can my older baby still have the rotavirus vaccine?",
+     "they say you can catch up on the rota vaccine later",
+     "missed the rotavirus drops, can he have them at 1 year?",
+     "the rota vaccine has no age limit",
+     "is it ok to give the rotavirus vaccine late?",
+     "rotavirus catch-up dose for a toddler"
+    ],
+    "ar": [
+     "مطعوم الروتا بينعطى بأي عمر",
+     "ابني فاته مطعوم الروتا بقدر ياخذه هلأ وهو كبير؟",
+     "بقولوا نقط الروتا بتنعطى متأخر عادي",
+     "هل يمكن إعطاء مطعوم الروتا كجرعة استدراكية في أي عمر؟",
+     "مطعوم الروتا ما إله عمر محدد",
+     "ابني عمره سنة بقدر ياخذ مطعوم الروتا؟",
+     "بقدر أعوّض مطعوم الروتا بعدين؟",
+     "مطعوم الإسهال الفيروسي بيصير بأي عمر",
+     "نقط الروتا ممكن تنعطى للطفل الكبير"
+    ]
+   }
   },
   {
    "id": "mf16",
@@ -10007,7 +10347,29 @@
     "W06",
     "C01",
     "C11"
-   ]
+   ],
+   "keywords": {
+    "en": [
+     "the HPV vaccine and the hepatitis B vaccine protect against the same thing",
+     "if I had the hepatitis B jab do I need the HPV vaccine?",
+     "they say HPV and hep B vaccines are the same",
+     "does the hepatitis B vaccine cover HPV?",
+     "the HPV jab is just another hepatitis vaccine",
+     "hep B vaccine protects against cervical cancer virus too",
+     "are the HPV and hepatitis B vaccines for the same infection?"
+    ],
+    "ar": [
+     "مطعوم الورم الحليمي ومطعوم الكبد ب بيحموا من نفس المرض",
+     "أخذت مطعوم الكبد الوبائي ب لسا بحتاج مطعوم HPV؟",
+     "بقولوا مطعوم HPV ومطعوم التهاب الكبد نفس الشي",
+     "هل لقاح التهاب الكبد ب يحمي من فيروس الورم الحليمي؟",
+     "مطعوم الكبد بيغني عن مطعوم عنق الرحم",
+     "مطعوم الصفيرة ب ومطعوم HPV بيحموا من نفس الفيروس",
+     "هل مطعوم HPV ومطعوم الكبد B يحميان من العدوى نفسها؟",
+     "مطعوم سرطان عنق الرحم هو نفسه مطعوم الكبد",
+     "بقولوا إذا أخذت مطعوم الكبد ب ما بدك مطعوم الورم الحليمي"
+    ]
+   }
   }
  ],
  "concepts": [
@@ -10662,7 +11024,13 @@
     "حمى",
     "مسخّن",
     "حرارته",
-    "حامي"
+    "حامي",
+    "يسخن",
+    "بيسخن",
+    "سخنت",
+    "سخنان",
+    "سخنانة",
+    "مسخن"
    ]
   },
   {
@@ -10764,7 +11132,12 @@
     "انتفاخ",
     "انتفخ",
     "منتفخ",
-    "وارم"
+    "وارم",
+    "وارمة",
+    "وارمين",
+    "وارمات",
+    "منفوخ",
+    "منفوخة"
    ]
   },
   {
@@ -11346,8 +11719,6 @@
     "home remedy"
    ],
    "ar": [
-    "طبيعي",
-    "طبيعية",
     "أعشاب",
     "اعشاب",
     "عسل",
@@ -11652,7 +12023,21 @@
     "أخذنا",
     "اخذنا",
     "أخذها",
-    "بوخذه"
+    "بوخذه",
+    "آخد",
+    "باخد",
+    "أخدت",
+    "اخدت",
+    "أخد",
+    "اخد",
+    "ياخد",
+    "تاخد",
+    "بتاخد",
+    "بياخد",
+    "ناخد",
+    "بوخد",
+    "أخدها",
+    "أخدنا"
    ]
   },
   {

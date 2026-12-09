@@ -409,7 +409,7 @@ function paintTorso(look, shape = WOMAN) {
 
 // ---------------------------------------------------------------- his shirt and tie
 // The shirt and the tie as painted in the opening of the coat (the knot and the collar band are
-// raised geometry, see buildShirtAndTie).
+// raised geometry, see buildShirtAndTie; the points of the collar lie over the tie).
 const TIE_TOP = 1.452;
 function paintShirt(x, k, look, blob, open) {
   x.save();
@@ -434,14 +434,14 @@ function paintShirt(x, k, look, blob, open) {
     x.stroke();
     x.restore();
   }
-  // the collar leaves, closed at the knot, with the shade they cast
+  // the collar leaves, closed over the top of the tie, with the shade they cast
   for (const s of [-1, 1]) {
     const leaf = (dy) => {
       x.beginPath();
       x.moveTo(s * 0.062, 1.5 + dy);
       x.lineTo(s * 0.05, 1.47 + dy);
       x.quadraticCurveTo(s * 0.04, 1.44 + dy, s * 0.025, 1.41 + dy);
-      x.lineTo(s * 0.004, TIE_TOP - 0.003 + dy);
+      x.lineTo(s * 0.0085, TIE_TOP + 0.002 + dy);
       x.lineTo(s * 0.012, 1.5 + dy);
       x.closePath();
     };
@@ -467,8 +467,8 @@ function paintShirt(x, k, look, blob, open) {
   // the tie: a blade that widens downward to a point, under the knot
   const blade = () => {
     x.beginPath();
-    x.moveTo(-0.0085, TIE_TOP - 0.02);
-    x.lineTo(0.0085, TIE_TOP - 0.02);
+    x.moveTo(-0.0072, TIE_TOP);
+    x.lineTo(0.0072, TIE_TOP);
     x.lineTo(0.025, 1.215);
     x.lineTo(0, 1.19);
     x.lineTo(-0.025, 1.215);
@@ -497,76 +497,55 @@ function paintShirt(x, k, look, blob, open) {
   x.lineTo(0.003, 1.2);
   x.stroke();
   blob(-0.009, 1.36, 0.008, 0.07, look.tieLight, 0.45);
-  blob(0, TIE_TOP - 0.024, 0.02, 0.01, "#0b1530", 0.5);
+  blob(0, TIE_TOP - 0.006, 0.014, 0.006, "#0b1530", 0.4);
   x.restore();
   // the shade under the chin on the collar
   blob(0, 1.5, 0.05, 0.018, mixHex(look.shirtShade, "#2b4a78", 0.4), 0.3);
   x.restore();
 }
 
-// The raised parts of his shirt and tie: the collar band round the neck and the knot.
+// The raised part of his shirt: the collar band round the neck, closed at the front over the
+// knot (the points of the collar are painted, so that they can lie over the tie).
 function buildShirtAndTie(look, shape) {
   const group = new THREE.Group();
   const shirtMat = softMat({ color: look.shirt, shade: "#7fa3cc", rim: "#ffffff", rimAmt: 0.25, band: 0.46, soft: 0.36, fill: 0.5, edge: 0.35 });
   const pts = [];
-  const N = 14;
-  const r = 0.046 * shape.neck;
+  const N = 16;
+  // (just outside the neck, so that no gap shows between the band and the skin)
+  const r = 0.0435 * shape.neck * (shape.neckTop || 1);
+  // the band closes at the front, over the top corners of the knot
+  const reach = 171;
   for (let i = 0; i <= N; i++) {
-    const al = (-158 + (316 * i) / N) * (Math.PI / 180);
-    const f = Math.abs(al) / (158 * (Math.PI / 180));
+    const al = (-reach + (2 * reach * i) / N) * (Math.PI / 180);
+    const f = Math.abs(al) / (reach * (Math.PI / 180));
     const x = (r + 0.004 * f) * Math.sin(al);
     const z = -0.018 - r * 1.02 * Math.cos(al);
     const y = 1.493 - 0.026 * f * f;
     pts.push({ p: [x, y, z], w: 0.0125 + 0.002 * f, h: 0.0028, out: [Math.sin(al), 0.45, -Math.cos(al)] });
   }
   group.add(new THREE.Mesh(loftSpine(pts, { rings: 40, seg: 8, capStart: 0.02, capEnd: 0.02, power: 0.7 }), shirtMat));
-  // the knot: a tapered block (a trapezoid seen from the front) that sits at the collar band
-  const knotGeo = new THREE.SphereGeometry(1, 18, 14);
-  const p = knotGeo.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const vy = p.getY(i);
-    const taper = 0.55 + 0.45 * smooth(-1, 0.9, vy);
-    const vx = p.getX(i);
-    p.setXYZ(i, Math.sign(vx) * Math.pow(Math.abs(vx), 0.4) * 0.0122 * taper, Math.sign(vy) * Math.pow(Math.abs(vy), 0.55) * 0.0115, p.getZ(i) * 0.005);
-  }
-  knotGeo.computeVertexNormals();
-  const knot = new THREE.Mesh(knotGeo, softMat({ color: look.tie, shade: "#3c4f7a", spec: 0.25, gloss: 26, rim: look.tieLight, rimAmt: 0.3, band: 0.44, soft: 0.3 }));
-  const ky = TIE_TOP - 0.002;
-  knot.position.set(0, ky, torsoFront(0, ky) + 0.004);
-  knot.rotation.x = -0.25;
-  group.add(knot);
-  // the points of the collar come down and in over the sides of the knot
-  for (const s of [-1, 1]) {
-    const leaf = new THREE.Shape();
-    leaf.moveTo(s * 0.0175, 1.468);
-    leaf.lineTo(s * 0.046, 1.474);
-    leaf.quadraticCurveTo(s * 0.04, 1.44, s * 0.025, 1.41);
-    leaf.lineTo(s * 0.0075, 1.449);
-    leaf.closePath();
-    const g = new THREE.ShapeGeometry(leaf, 6);
-    const lp = g.attributes.position;
-    for (let i = 0; i < lp.count; i++) {
-      const lx = lp.getX(i);
-      const ly = lp.getY(i);
-      lp.setZ(i, torsoFront(lx, ly) + 0.0042 + 0.0058 * smooth(0.03, 0.008, Math.abs(lx)));
-    }
-    // the mirrored outline runs the other way round: keep its front facing the viewer
-    if (s < 0) g.index.array.reverse();
-    g.computeVertexNormals();
-    const m = new THREE.Mesh(g, shirtMat);
-    group.add(m);
-  }
+  // the knot, tight under the closed collar: its top meets the top of the band
+  const zf = -0.018 + r * 1.02 - 0.0005;
+  const knotMat = softMat({ color: look.tie, shade: "#2a3560", rim: "#8fa6d8", rimAmt: 0.3, band: 0.4, soft: 0.3, fill: 0.45 });
+  const knot = [
+    { p: [0, 1.482, zf - 0.002], w: 0.0118, h: 0.0042, out: [0, 0.5, 1] },
+    { p: [0, 1.47, zf], w: 0.0108, h: 0.0046, out: [0, 0.2, 1] },
+    { p: [0, 1.456, zf - 0.0005], w: 0.0082, h: 0.004, out: [0, 0, 1] },
+    { p: [0, 1.447, zf - 0.0025], w: 0.0072, h: 0.0032, out: [0, -0.1, 1] },
+  ];
+  group.add(new THREE.Mesh(loftSpine(knot, { rings: 12, seg: 10, capStart: 0.12, capEnd: 0.12, power: 0.5 }), knotMat));
   return group;
 }
 
 // ---------------------------------------------------------------- badge
-// big: the name fills more of the card (his badge, which is also drawn a little larger)
-function paintBadge(look, lang, name = "د. سلمى", big = false) {
+// big: the name and the pill fill more of the card (his badge: his name is longer)
+// tag: the small word drawn in a white pill under the name; Dr Salma has none, so her card shows her name alone
+function paintBadge(look, lang, name = "د. سلمى", big = false, tag = "") {
   const c = document.createElement("canvas");
   c.width = 320;
   c.height = 208;
   const x = c.getContext("2d");
-  // the same card as in her drawn form: blue, her name in white, "AI" in a white pill
+  // the same card as in the drawn form: blue, the name in white, and the tag (if any) in a white pill
   const pill = (px, py, w, h) => {
     const r = h / 2;
     x.beginPath();
@@ -586,14 +565,26 @@ function paintBadge(look, lang, name = "د. سلمى", big = false) {
     x.textAlign = "center";
     x.textBaseline = "middle";
     x.direction = "rtl";
+    if (!tag) {
+      // the name alone, in the middle of the card, made smaller only if it would not fit
+      let size = big ? 92 : 76;
+      x.font = `700 ${size}px ${family}`;
+      while (size > 40 && x.measureText(name).width > c.width - 32) {
+        size -= 4;
+        x.font = `700 ${size}px ${family}`;
+      }
+      x.fillText(name, c.width / 2, c.height / 2);
+      return;
+    }
     if (big) {
-      x.font = `700 92px ${family}`;
-      x.fillText(name, c.width / 2, 70);
-      pill(c.width / 2 - 54, 134, 108, 56);
+      // the same card, with less margin: a larger name and a larger pill
+      x.font = `800 98px ${family}`;
+      x.fillText(name, c.width / 2, 62);
+      pill(c.width / 2 - 74, 122, 148, 76);
       x.direction = "ltr";
       x.fillStyle = look.badge;
-      x.font = `700 44px ${family}`;
-      x.fillText("AI", c.width / 2, 164);
+      x.font = `800 62px ${family}`;
+      x.fillText(tag, c.width / 2, 162);
       return;
     }
     x.font = `700 70px ${family}`;
@@ -602,7 +593,7 @@ function paintBadge(look, lang, name = "د. سلمى", big = false) {
     x.direction = "ltr";
     x.fillStyle = look.badge;
     x.font = `700 50px ${family}`;
-    x.fillText("AI", c.width / 2, 152);
+    x.fillText(tag, c.width / 2, 152);
   };
   draw("system-ui, sans-serif");
   return { canvas: c, draw, lang, text: name };
@@ -660,7 +651,7 @@ export async function buildBody(look, { lang = "ar", alive = () => true, rest = 
   await turn();
   // badge on the breast pocket
   const big = shape.figure === "man";
-  const badge = paintBadge(look, lang, shape.badge ? shape.badge.name : undefined, big);
+  const badge = paintBadge(look, lang, shape.badge ? shape.badge.name : undefined, big, shape.badge ? shape.badge.tag || "" : "");
   const badgeTex = canvasTexture(badge.canvas);
   const bx = -0.087;
   const by = 1.236;
@@ -684,8 +675,6 @@ export async function buildBody(look, { lang = "ar", alive = () => true, rest = 
     tie = buildShirtAndTie(look, shape);
     group.add(tie);
   }
-  // his badge is a little larger, so that his name reads on a phone
-  if (big) card.scale.set(1.35, 1.35, 1);
   // broader shoulders and chest: the whole coat is a little wider; the badge keeps its shape
   if (shape.wide !== 1) {
     group.scale.x = shape.wide;

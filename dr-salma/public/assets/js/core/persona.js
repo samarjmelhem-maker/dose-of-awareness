@@ -15,11 +15,18 @@ const pick = (lang) => (lang === "en" ? "en" : "ar");
 
 /* ------------------------------------------------ greeting ------------------------------------------------ */
 
-// The sentence about the review follows the truth: while the specialists' review is still under way she says so in
-// the present tense; once it is signed (review.vaccines: "reviewed" in config.js) she says it is done.
+// How she introduces herself, right after her name: she works with artificial intelligence and gives educational
+// advice that is evidence-based and reviewed by specialists. The words about the review follow the truth: while the
+// specialists' review is still under way she says so in the present tense; once it is signed (review.vaccines:
+// "reviewed" in config.js) she says it is done.
 const REVIEW_LINE = {
-  ar: { pending: "معلوماتي مبنية على الأدلة العلمية ويراجعها مختصون", reviewed: "معلوماتي مبنية على الأدلة العلمية وراجعها مختصون" },
-  en: { pending: "My information is evidence-based and under review by specialists", reviewed: "My information is evidence-based and reviewed by specialists" }
+  ar: { pending: "مسندة بالأدلة العلمية ويراجعها مختصون", reviewed: "مسندة بالأدلة العلمية وراجعها مختصون" },
+  en: { pending: "evidence-based and being reviewed by specialists", reviewed: "evidence-based and reviewed by specialists" }
+};
+const INTRO_LINE = {
+  ar: (state) => `أعمل بالذكاء الاصطناعي، وأقدّم نصائح تعليمية ${REVIEW_LINE.ar[state]}`,
+  arFeminine: (state) => `أعمل بالذكاء الاصطناعي، وأقدّم لكِ نصائح تعليمية ${REVIEW_LINE.ar[state]}`,
+  en: (state) => `I work with artificial intelligence and give educational advice that is ${REVIEW_LINE.en[state]}`
 };
 // What she cares for, said once in the greeting. The Arabic line assumes neither a man nor a woman; the second
 // form is used only when the person has said herself that the question is about her own pregnancy.
@@ -28,16 +35,18 @@ export const CARE_LINE = {
   arFeminine: "أهتمّ بصحة المرأة والطفل، وأساعدكِ في رعاية صغارك",
   en: "I care for the health of women and children, and I help mothers and caregivers look after their little ones"
 };
-// The short line under her name.
+// The short line under her name. It carries no label: she says who she is herself, in her greeting.
 export const ROLE = {
-  ar: "مثقِّفة صحية بالذكاء الاصطناعي · صحة المرأة والطفل ورعاية الأطفال",
-  en: "AI health educator · women's and children's health, and caring for children"
+  ar: "مثقِّفة صحية · صحة المرأة والطفل ورعاية الأطفال",
+  en: "Health educator · women's and children's health, and caring for children"
 };
+// In this order: her name; that she works with artificial intelligence; educational advice, evidence-based and
+// reviewed by specialists; what she cares for; the question.
 const greetingLines = (state) => ({
-  ar: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة جرعة وعي. ${CARE_LINE.ar}. ${REVIEW_LINE.ar[state]}، وأعرض مصدر كل معلومة. عن أي موضوع نتحدّث اليوم؟`,
+  ar: `أهلًا وسهلًا! أنا د. سلمى، ${INTRO_LINE.ar(state)}. ${CARE_LINE.ar}. عن أي موضوع نتحدّث اليوم؟`,
   // Used only when the person has said herself that the question is about her own pregnancy.
-  arFeminine: `أهلًا وسهلًا! أنا د. سلمى، مثقِّفتكِ الصحية بالذكاء الاصطناعي في حملة جرعة وعي. ${CARE_LINE.arFeminine}. ${REVIEW_LINE.ar[state]}، وأعرض لكِ مصدر كل معلومة. عن أي موضوع تحبّين أن نتحدّث اليوم؟`,
-  en: `Hello! I'm Dr Salma, an AI health educator from A Dose of Awareness. ${CARE_LINE.en}. ${REVIEW_LINE.en[state]}, and I show the source behind every answer. What would you like to talk about today?`
+  arFeminine: `أهلًا وسهلًا! أنا د. سلمى، ${INTRO_LINE.arFeminine(state)}. ${CARE_LINE.arFeminine}. عن أي موضوع تحبّين أن نتحدّث اليوم؟`,
+  en: `Hello! I'm Dr Salma. ${INTRO_LINE.en(state)}. ${CARE_LINE.en}. What would you like to talk about today?`
 });
 export const GREETING = greetingLines("reviewed");
 export const GREETING_PENDING = greetingLines("pending");
@@ -468,8 +477,10 @@ export function notice(code, lang) {
 /* ------------------------------------- the notice before a live conversation ------------------------------------- */
 
 // The lines of the notice the page shows before anything is sent to the live service.
-export function consentLines(lang, country = "") {
+// review: "reviewed" once the specialists have signed; anything else is read as still under review.
+export function consentLines(lang, country = "", review = "pending") {
   const ar = pick(lang) === "ar";
+  const state = review === "reviewed" ? "reviewed" : "pending";
   const emergency = country === "JO"
     ? (ar ? "في الطوارئ: الاتصال بالرقم 911." : "In an emergency, call 911.")
     : country === "OTHER"
@@ -479,7 +490,7 @@ export function consentLines(lang, country = "") {
     ? {
         title: "قبل المحادثة المباشرة",
         points: [
-          "د. سلمى مثقِّفة صحية بالذكاء الاصطناعي، ولا تشخّص.",
+          `د. سلمى تعمل بالذكاء الاصطناعي: تقدّم نصائح تعليمية ${REVIEW_LINE.ar[state]}، ولا تشخّص.`,
           "صوتك لا يُسجَّل.",
           "نص المحادثة المكتوب يُحفظ لدى الخدمة 30 يومًا للتأكّد من جودة الإجابات، ثم يُحذف.",
           "الرجاء عدم ذكر الاسم أو رقم الهاتف.",
@@ -491,7 +502,7 @@ export function consentLines(lang, country = "") {
     : {
         title: "Before the live conversation",
         points: [
-          "Dr Salma is an AI educator. She does not diagnose.",
+          `Dr Salma works with artificial intelligence. She gives educational advice that is ${REVIEW_LINE.en[state]}, and she does not diagnose.`,
           "Your voice is not recorded.",
           "The written text of the conversation is kept by the service for 30 days to check the quality of answers, then deleted.",
           "Please do not give your name or phone number.",
@@ -523,20 +534,20 @@ const SMALL = {
     en: ["You're welcome. I'm here whenever another question comes up.", "Glad that helped. Take care of yourself and your family."]
   },
   who: {
-    ar: ["أنا د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي من حملة «جرعة وعي» في الجامعة الأردنية. أهتمّ بصحة المرأة والطفل، وأساعد الأمهات وكل من يرعى طفلًا في العناية بالصغار. أشرح بكلمات بسيطة، وأعرض مصدر كل معلومة."],
-    en: ["I'm Dr Salma, an AI health educator from the campaign “A Dose of Awareness” at the University of Jordan. I care for the health of women and children, and I help mothers and caregivers look after their little ones. I explain in plain words, and I show the source behind every answer."]
+    ar: ["أنا د. سلمى، مثقِّفة صحية افتراضية من حملة «جرعة وعي» في الجامعة الأردنية. أعمل بالذكاء الاصطناعي، وأقدّم نصائح تعليمية مسندة بالأدلة العلمية يراجعها مختصون، وأعرض مصدر كل معلومة. أهتمّ بصحة المرأة والطفل، وأساعد الأمهات وكل من يرعى طفلًا في العناية بالصغار."],
+    en: ["I'm Dr Salma, a virtual health educator from “A Dose of Awareness” at the University of Jordan. I work with artificial intelligence, give evidence-based educational advice that specialists review, and show my sources. I care for the health of women and children, and help mothers and caregivers look after their little ones."]
   },
   real: {
-    ar: ["لا. أنا مثقِّفة صحية بالذكاء الاصطناعي، ولست طبيبة بشرية. لم أفحص أحدًا ولا أطّلع على سجلّ أحد، ولذلك لا أشخّص ولا أصف علاجًا. أشرح معلومات مبنية على الأدلة وأعرض مصدرها، والقرار يبقى مع الطبيب أو الصيدلاني."],
-    en: ["No. I'm an AI health educator, not a human doctor. I have examined nobody and I see nobody's records, so I do not diagnose or prescribe. I explain evidence-based information and show its source, and the decision stays with your doctor or pharmacist."]
+    ar: ["سؤالك في محلّه. لا، لستُ إنسانًا: أنا مثقِّفة صحية افتراضية أعمل بالذكاء الاصطناعي. لا أفحص أحدًا ولا أطّلع على سجلّ أحد، ولذلك لا أشخّص ولا أصف علاجًا. أقدّم نصائح تعليمية مسندة بالأدلة العلمية يراجعها مختصون، وأعرض مصدرها، والقرار في الحالة نفسها يبقى مع الطبيب أو الصيدلاني."],
+    en: ["A fair question. No, I'm not a person: I'm a virtual health educator who works with artificial intelligence. I examine nobody and see nobody's records, so I do not diagnose or prescribe. I give evidence-based educational advice that specialists review, and the decision in your own case stays with your doctor or pharmacist."]
   },
   can: {
     ar: ["أشرح رعاية الأطفال اليومية، ورعاية الحمل، والأدوية في الحمل والرضاعة، وصحة المرأة، ومطاعيم الأم والطفل. وأفرّق بين الشائعة والحقيقة، وأعرض المصدر في كل مرة. لا أشخّص ولا أحدّد جرعات. يمكن اختيار سؤال من الأسفل، أو كتابة السؤال كما يخطر لك."],
     en: ["I can explain everyday care for children, pregnancy care, medicines in pregnancy and breastfeeding, women's health, and the vaccines for mother and child. I can tell rumour from fact and I show the source each time. I do not diagnose or set doses. Pick a question below, or ask in your own words."]
   },
   tech: {
-    ar: ["أنا مثقِّفة صحية بالذكاء الاصطناعي صُنعت لحملة «جرعة وعي». ما يهمّني هو شرح المعلومة الصحية وعرض مصدرها."],
-    en: ["I'm an AI health educator made for the campaign “A Dose of Awareness”. My part is to explain health information and show where it comes from."]
+    ar: ["أنا مثقِّفة صحية افتراضية أعمل بالذكاء الاصطناعي، صُنعت لحملة «جرعة وعي». ما يهمّني هو شرح المعلومة الصحية وعرض مصدرها."],
+    en: ["I'm a virtual health educator who works with artificial intelligence, made for the campaign “A Dose of Awareness”. My part is to explain health information and show where it comes from."]
   },
   bye: {
     ar: ["مع السلامة. أسئلتك وخطواتك محفوظة في صفحة «زيارتي». دمتم بخير.", "في أمان الله. خلاصة حديثنا تجدها في صفحة «زيارتي»."],
@@ -594,7 +605,7 @@ export function smallReply(kind, lang, avoid = "", seed = "") {
 
 const LIMIT = {
   ar: {
-    diagnosis: "لا أستطيع أن أحدّد ما يعانيه شخص بعينه، فهذا يحتاج إلى فحص، وأنا مثقِّفة صحية بالذكاء الاصطناعي ولست طبيبة.",
+    diagnosis: "لا أستطيع أن أحدّد ما يعانيه شخص بعينه، فهذا يحتاج إلى فحص، وأنا مثقِّفة صحية أعمل بالذكاء الاصطناعي، أقدّم نصائح تعليمية ولا أفحص أحدًا.",
     dose: "لا أستطيع تحديد جرعة دواء لشخص بعينه، فالصيدلاني أو الطبيب هو من يحدّدها.",
     treatment: "لا أستطيع أن أقرّر علاجًا لشخص بعينه، فهذا القرار يُتَّخذ مع الطبيب الذي يعرف الحالة.",
     withInfo: "والذي أستطيعه هو شرح المعلومة العامة الموثّقة:",
@@ -602,7 +613,7 @@ const LIMIT = {
     lead: "القرار في حالة بعينها يبقى مع الطبيب أو الصيدلاني. وهذه هي المعلومة العامة الموثّقة:"
   },
   en: {
-    diagnosis: "I can't tell what one person has: that takes an examination, and I'm an AI health educator, not a doctor.",
+    diagnosis: "I can't tell what one person has: that takes an examination, and I'm a health educator who works with artificial intelligence. I give educational advice and examine nobody.",
     dose: "I can't work out a medicine dose for one person: the pharmacist or the doctor sets it.",
     treatment: "I can't decide on a treatment for one person: that choice is made with the doctor who knows the case.",
     withInfo: "What I can do is explain the general, sourced information:",

@@ -30,7 +30,7 @@ export const OMAR = {
     pearl: "#F7F1E8", badge: "#0B67B2", badgeText: "#FFFFFF",
     // the circle behind his drawn form: the sky blue of the campaign
     discIn: "#E1F1FC", discMid: "#BFE0F8", discOut: "#86C3EF",
-    stageTop: "#EAF4FC", stageBottom: "#CBE5F8",
+    stageTop: "#DCEEFB", stageBottom: "#A9D3F4",
   },
   habits: ["steth", "badge", "shift", "tie", "smile"],
   build: {

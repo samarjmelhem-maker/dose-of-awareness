@@ -4,15 +4,18 @@
 export const SALMA = {
   id: "salma",
   name: { ar: "د. سلمى", en: "Dr Salma" },
-  badge: { name: "د. سلمى", tag: "AI" },
-  // what a screen reader is told about the picture, and about the control over it
+  // her badge carries her name alone: no "AI" tag. She says herself, in her greeting, that she works with
+  // artificial intelligence.
+  badge: { name: "د. سلمى", tag: "" },
+  // what a screen reader is told about the picture, and about the control over it (no label either:
+  // her greeting, which is read out too, says who she is)
   label: {
-    ar: "د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي",
-    en: "Dr Salma, an AI health educator",
+    ar: "د. سلمى، مثقِّفة صحية",
+    en: "Dr Salma, health educator",
   },
   control: {
-    ar: "د. سلمى، مثقِّفة صحية بالذكاء الاصطناعي. زرّ للتفاعل معها",
-    en: "Dr Salma, an AI health educator. Press to interact with her",
+    ar: "د. سلمى، مثقِّفة صحية. زرّ للتفاعل معها",
+    en: "Dr Salma, health educator. Press to interact with her",
   },
   // One palette for both forms, so that they read as the same person.
   look: {

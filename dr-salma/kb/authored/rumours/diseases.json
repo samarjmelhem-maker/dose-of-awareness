@@ -25,7 +25,34 @@
       "src": [
         "H-WHO-INFLUENZA-SEASONAL",
         "H-CDC-COLD-OR-FLU"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "flu is just a bad cold",
+          "flu is only a strong cold, rest and it goes",
+          "they say the flu is nothing, just a cold",
+          "is the flu just a bad cold?",
+          "influenza is the same as a cold",
+          "rest a day or two and the flu passes",
+          "flu is no big deal",
+          "is flu really more than a cold?",
+          "the flue is just a heavy cold"
+        ],
+        "ar": [
+          "الإنفلونزا مجرد رشح قوي",
+          "الانفلونزا زي الرشح",
+          "بقولوا الانفلونزا رشح وبروح",
+          "يومين راحة والانفلونزا بتروح",
+          "الانفلونزا مش اشي، كريب وبيروح",
+          "الكريب مجرد زكام قوي",
+          "هل الإنفلونزا مجرد زكام شديد؟",
+          "الانفلونزا ما بدها دكتور، بس راحة",
+          "النزلة والانفلونزا نفس الاشي",
+          "الأنفلونزا ما بتضر، بس رشح",
+          "الانفلونزا مرض بسيط وبيمرق",
+          "يعني الانفلونزا مش أكثر من رشح؟"
+        ]
+      }
     },
     {
       "id": "rm-diseases-02",
@@ -52,7 +79,32 @@
         "H-CDC-HOW-FLU-SPREADS",
         "H-IORV-JORDAN-SARI-INFLUENZA",
         "H-CDC-HEALTHY-HABITS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "going out with wet hair gives you the flu",
+          "wet hair in the cold causes flu",
+          "they say you catch a cold from wet hair",
+          "can wet hair make you sick?",
+          "she got the flu because she went out with wet hair",
+          "cold weather causes the flu",
+          "going out in the cold makes you catch flu",
+          "does wet hair cause a cold?"
+        ],
+        "ar": [
+          "طلعت وشعرها مبلول عشان هيك أخذت انفلونزا",
+          "الشعر المبلول بيجيب الانفلونزا",
+          "بقولوا الطلعة بالبرد بشعر مبلول بتمرّض",
+          "البرد بيجيب الرشح",
+          "لا تطلعي وشعرك مبلول بتاخدي برد",
+          "هل الشعر المبلول بيسبب الإنفلونزا؟",
+          "أخذت برد لأنها طلعت بعد الحمام",
+          "الهوا البارد بيجيب الكريب",
+          "الانفلونزا من البرد والشعر الرطب",
+          "طلع بالبرد بلا جاكيت فمرض",
+          "هل الخروج في البرد يسبب الزكام؟"
+        ]
+      }
     },
     {
       "id": "rm-diseases-03",
@@ -79,7 +131,32 @@
         "H-EMRO-INFLUENZA-QA",
         "H-ACOG-INFLUENZA-COMMITTEE-STATEMENT",
         "H-ACOG-FLU-VACCINE-PREGNANCY"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "flu is more dangerous in pregnancy",
+          "is the flu dangerous for a pregnant woman?",
+          "pregnant women should call the doctor early with flu",
+          "they say flu is worse when you are pregnant",
+          "should a pregnant woman see a doctor for the flu?",
+          "flu is risky for pregnant women",
+          "i am pregnant and have flu, should i call the doctor?",
+          "influenza is serious during pregnancy"
+        ],
+        "ar": [
+          "الإنفلونزا أخطر على الحامل",
+          "الانفلونزا خطيرة على الحامل",
+          "بقولوا الحامل لازم تروح عالدكتور إذا أخذت انفلونزا",
+          "هل الإنفلونزا خطر على الحامل؟",
+          "أنا حامل ومعي انفلونزا لازم أتصل بالدكتور؟",
+          "الحامل إذا مسكتها الانفلونزا لازم تراجع بدري",
+          "الكريب بيضر الحامل؟",
+          "الحامل الانفلونزا عندها أصعب",
+          "الأنفلونزا خطرة في الحمل",
+          "الحامل والانفلونزا لازم دكتور بسرعة",
+          "هل يجب على الحامل مراجعة الطبيب عند الإصابة بالإنفلونزا؟"
+        ]
+      }
     },
     {
       "id": "rm-diseases-04",
@@ -107,7 +184,33 @@
         "H-CDC-MEASLES-SIGNS-COMPLICATIONS",
         "H-WHO-EURO-MEASLES-QA",
         "H-WHO-EMRO-JORDAN-MR-VACCINE"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "measles is a simple childhood illness",
+          "every child gets measles anyway",
+          "better to catch measles and be done with it",
+          "they say measles is harmless",
+          "is measles just a mild kids' disease?",
+          "measles is not dangerous",
+          "let the child get measles and get it over with",
+          "measels is a normal childhood thing"
+        ],
+        "ar": [
+          "الحصبة مرض بسيط",
+          "الحصبة بتيجي لكل الأولاد",
+          "أحسن الولد يمسك الحصبة ويخلص",
+          "بقولوا الحصبة مش خطيرة",
+          "الحصبة مرض أطفال عادي",
+          "هل الحصبة مرض بسيط؟",
+          "الحصبة كل الولاد بتجيهم وبيطيبوا",
+          "الحصبه ما بتضر",
+          "خلّي الولد ياخد الحصبة وبيرتاح منها",
+          "الحصبة مرض طفولة طبيعي",
+          "الحسبة مرض بسيط بيمرق",
+          "الحصبة مثل الجدري بتيجي مرة وبتروح"
+        ]
+      }
     },
     {
       "id": "rm-diseases-05",
@@ -134,7 +237,32 @@
         "H-AAP-VPD-LETS-NOT-INVITE",
         "H-CDC-MEASLES-SIGNS-COMPLICATIONS",
         "H-CDC-MEASLES-SICK-EXPOSED"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "take the kids to visit a child with measles",
+          "have a measles party so the kids catch it",
+          "let them all catch measles now and finish with it",
+          "they say it is better to catch measles from a cousin",
+          "should i let my kids catch measles on purpose?",
+          "expose the children to measles to get it over with",
+          "catching measles naturally is better than the vaccine",
+          "visit the sick cousin so the kids get measles"
+        ],
+        "ar": [
+          "خذي الأولاد يزوروا اللي معه حصبة",
+          "خليهم يمسكوا الحصبة كلهم ويخلصوا",
+          "بقولوا وديهم عند ابن عمهم المحصوب",
+          "خلّي الولاد يعدوا بعض بالحصبة مرة وحدة",
+          "هل أخلي ولادي ياخدوا الحصبة من ابن عمهم؟",
+          "أحسن يمسكوا الحصبة هلّق وهم صغار",
+          "زوروا الولد اللي معه حصبة عشان تنعدوا",
+          "الحصبة الطبيعية أحسن من المطعوم",
+          "عدوى الحصبة بقصد أحسن",
+          "خلّي الأطفال يلتقطوا الحصبة ويرتاحوا",
+          "نجمّع الولاد عند المحصوب عشان ياخدوها"
+        ]
+      }
     },
     {
       "id": "rm-diseases-06",
@@ -161,7 +289,33 @@
         "H-CDC-MEASLES-CLINICAL-OVERVIEW",
         "H-AAP-FACTCHECK-VITAMIN-A",
         "H-WHO-MEASLES"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "vitamin A instead of the measles vaccine",
+          "good food means no need for the measles jab",
+          "they say vitamin A protects from measles so skip the vaccine",
+          "is vitamin A enough instead of the measles vaccine?",
+          "a healthy diet replaces the MMR vaccine",
+          "my child eats well so does not need the measles shot",
+          "vitamins are enough against measles",
+          "no need for MMR if the child takes vitamin A"
+        ],
+        "ar": [
+          "فيتامين أ بدل مطعوم الحصبة",
+          "أكل منيح وما في داعي لمطعوم الحصبة",
+          "بقولوا فيتامين A بيحمي من الحصبة",
+          "هل فيتامين أ بيغني عن تطعيم الحصبة؟",
+          "الولد بياكل منيح مش محتاج إبرة الحصبة",
+          "الفيتامينات بتكفي بدل المطعوم",
+          "الأكل الصحي بيغني عن اللقاح",
+          "ما بدنا مطعوم الحصبة بنعطيه فيتامين",
+          "مطعوم الحصبة مش ضروري إذا أكله منيح",
+          "فيتامين ا بيكفي ضد الحصبة",
+          "هل التغذية الجيدة تغني عن لقاح الحصبة؟",
+          "بلاش MMR بس فيتامينات"
+        ]
+      }
     },
     {
       "id": "rm-diseases-07",
@@ -190,7 +344,33 @@
         "H-WHO-HEPATITIS-B",
         "H-CDC-HEPB-CHRONIC-MANAGEMENT-2008",
         "H-JVE-JORDAN-HEPB-CARE-PATHWAY"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "don't eat from the same plate as someone with hepatitis B",
+          "hepatitis B spreads by sharing food",
+          "they say you catch hep B from hugging",
+          "can hepatitis B spread through plates and cups?",
+          "keep the kids from hugging someone with hepatitis",
+          "hep B is caught from sharing meals",
+          "don't share dishes with a hepatitis B patient",
+          "is hepatitis b contagious by kissing or hugging?"
+        ],
+        "ar": [
+          "لا تاكلوا من صحن واحد مع اللي عندها التهاب كبد ب",
+          "التهاب الكبد ب بينعدي من الأكل",
+          "بقولوا الكبد الوبائي بينتقل بالحضن",
+          "ما تخلوا الولاد يحضنوها عندها التهاب كبد",
+          "هل التهاب الكبد B بينتقل من الصحون والكاسات؟",
+          "اللي عنده يرقان ب لا تشاركوه الأكل",
+          "الكبد الوبائي بيعدي من البوس والحضن",
+          "افصلوا صحونها عشان التهاب الكبد ب",
+          "التهاب الكبد الفيروسي ب ينتقل بمشاركة الطعام",
+          "لا تشربوا من كاسة وحدة مع مريض الكبد",
+          "التهاب كبد بي بيعدي بالسلام والحضن",
+          "الصفار ب بينعدي من الأكل"
+        ]
+      }
     },
     {
       "id": "rm-diseases-08",
@@ -217,7 +397,33 @@
         "H-WHO-EURO-HEPATITIS-B-FACTSHEET-2022",
         "H-CDC-HEPB-PROTECT-BABY",
         "H-ACOG-HEPATITIS-PREGNANCY-FAQ"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "a mother with hepatitis B can breastfeed",
+          "can i breastfeed if i have hepatitis B?",
+          "is breastfeeding safe with hep B?",
+          "they say a mum with hepatitis B can still nurse her baby",
+          "hepatitis B mothers can breastfeed normally",
+          "can a mum with hep b breastfeed her baby?",
+          "breastfeeding with hepatitis b is fine",
+          "can a mother with hepatitis b nurse her newborn?"
+        ],
+        "ar": [
+          "الأم اللي عندها التهاب كبد ب بتقدر ترضع",
+          "هل بقدر أرضّع وأنا عندي التهاب كبد ب؟",
+          "الرضاعة مع التهاب الكبد B مسموحة",
+          "بقولوا اللي عندها كبد وبائي بترضع عادي",
+          "المرضعة اللي عندها كبد ب بترضع طبيعي",
+          "الكبد الوبائي ب ما بيمنع الرضاعة",
+          "عندي التهاب كبد ب برضّع البيبي عادي؟",
+          "هل يجوز للمرضعة المصابة بالتهاب الكبد ب الرضاعة؟",
+          "الأم المصابة بالكبد ب ترضع ابنها",
+          "بقدر أرضّع المولود وأنا معي hepatitis B؟",
+          "التهاب كبد بي والرضاعة مش مشكلة",
+          "الرضاعة الطبيعية آمنة مع التهاب الكبد ب"
+        ]
+      }
     },
     {
       "id": "rm-diseases-09",
@@ -247,7 +453,33 @@
         "H-EJEM-UAE-FEVER-PHOBIA-2006",
         "H-WHO-IMCI-CHART-BOOKLET",
         "H-AAP-FEVER-WHEN-TO-CALL"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "fever must come down straight away",
+          "fever will burn the child's brain",
+          "they say high temperature damages the brain",
+          "does fever burn the brain?",
+          "bring the fever down immediately or it harms the brain",
+          "a high fever causes brain damage in kids",
+          "fever fries the brain",
+          "temprature will burn my baby's brain"
+        ],
+        "ar": [
+          "الحرارة لازم تنزل فوراً",
+          "الحرارة بتحرق مخ الولد",
+          "بقولوا السخونة بتضر الدماغ",
+          "هل الحرارة العالية بتحرق المخ؟",
+          "لازم ننزّل الحرارة بسرعة وإلا بتأثر على المخ",
+          "السخونية بتخرب دماغ البيبي",
+          "الحمى بتسبب تلف بالدماغ",
+          "الحرارة إذا ما نزلت بتحرق عقله",
+          "حرارة 39 بتأثر عالمخ",
+          "هل الحمى تحرق دماغ الطفل؟",
+          "الحراره العالية بتضر مخ الطفل",
+          "حرارة ٤٠ بتحرق المخ"
+        ]
+      }
     },
     {
       "id": "rm-diseases-10",
@@ -273,7 +505,33 @@
       "src": [
         "H-NICE-NG143-RECOMMENDATIONS",
         "H-GLOS-NHS-FEVER-ADVICE"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "a child with a fever should not eat",
+          "don't feed a child with fever",
+          "starve a fever",
+          "they say no food until the temperature goes down",
+          "should a feverish child eat?",
+          "keep food away from a child with high temperature",
+          "no eating when the baby has a fever",
+          "food makes the fever worse"
+        ],
+        "ar": [
+          "الولد السخن ما لازم ياكل",
+          "لا تطعمي الولد وهو سخن",
+          "بقولوا الأكل بيزيد الحرارة",
+          "خلّيه بلا أكل لحتى تنزل حرارته",
+          "هل الطفل المحموم ما لازم ياكل؟",
+          "الأكل مع الحرارة بيضر",
+          "البيبي السخن بلاش أكل",
+          "الولد معه حرارة ممنوع الأكل",
+          "السخونة بدها صيام عن الأكل",
+          "هل يمنع الطعام عن الطفل المصاب بالحمى؟",
+          "الأكل بيعلّي السخونية",
+          "لما الحرارة عالية لا تعطيه أكل"
+        ]
+      }
     }
   ],
   "sources": [

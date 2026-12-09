@@ -85,13 +85,12 @@ function hairline(psiDeg, H = HAIRLINE) {
 function shortCapPoint(S, ux, uy, uz, s, n, pos, uv, grad) {
   const p = skullPoint(ux, uy, uz, false, S);
   const side = smooth(0.45, 0.84, Math.abs(ux)) * smooth(0.78, 0.36, uy);
-  let T = 0.035 + 0.105 * smooth(0.15, 0.75, uy) * (1 - 0.7 * side);
-  // a little fuller at the temples, so that the top is rounded rather than tall
-  T += 0.03 * gauss(Math.abs(ux) - 0.7, uy - 0.42, 0.16, 0.16);
+  // close and thin at the sides, so that they sit inside the outline of the face
+  let T = 0.02 + 0.12 * smooth(0.15, 0.75, uy) * (1 - 0.85 * side);
   // the quiff: fuller over the front of the crown, a little to one side, lifting up and forward
-  // off the forehead
+  // off the forehead, then sloping back
   T += 0.1 * gauss(ux + 0.1, uy - 0.64, 0.46, 0.22) * smooth(-0.2, 0.55, uz);
-  T += 0.09 * gauss(ux + 0.06, uz - 0.86, 0.44, 0.17) * smooth(0.5, 0.68, uy);
+  T += 0.11 * gauss(ux + 0.06, uz - 0.84, 0.42, 0.2) * smooth(0.5, 0.68, uy);
   // close at the nape and the sideburns
   T *= 1 - 0.55 * smooth(0.0, -0.5, uy);
   const inHair = smooth(0.0, 0.06, s);
@@ -99,14 +98,16 @@ function shortCapPoint(S, ux, uy, uz, s, n, pos, uv, grad) {
   const len = Math.hypot(p[0], p[1], p[2]) || 1;
   const k = 1 + (T * inHair) / len - 0.34 * under;
   // the front of the quiff lifts up and a little forward over the forehead
-  const lift = gauss(ux + 0.06, 0, 0.44, 1) * smooth(0.45, 0.85, uz) * smooth(0.5, 0.68, uy) * inHair;
-  const q = headToChest([p[0] * k, p[1] * k + 0.06 * lift, p[2] * k + 0.035 * lift]);
+  const lift = gauss(ux + 0.06, 0, 0.42, 1) * smooth(0.3, 0.85, uz) * smooth(0.5, 0.68, uy) * inHair;
+  const q = headToChest([p[0] * k, p[1] * k + 0.13 * lift, p[2] * k + 0.03 * lift]);
   pos[n * 3] = q[0];
   pos[n * 3 + 1] = q[1];
   pos[n * 3 + 2] = q[2];
-  // the streaks run back over the top and back along the sides
-  uv[n * 2] = (p[0] * (1 - side) + p[1] * side) * 1.6 + 0.55 * p[2] * (1 - side) + 0.5;
-  uv[n * 2 + 1] = 0.5 + 0.4 * uz;
+  // the streaks run from the front to the back, over the top and along the sides alike: across
+  // the strokes the texture follows the angle round the head, along them the arc from the
+  // forehead to the nape, so that it is nowhere stretched
+  uv[n * 2] = (Math.atan2(ux, uy) / Math.PI) * 1.5 + 0.5;
+  uv[n * 2 + 1] = 0.9 * Math.asin(clamp(uz, -1, 1));
   grad[n * 3] = 1 - side;
   grad[n * 3 + 1] = side;
 }
@@ -466,8 +467,9 @@ export function paintHairTexture(colors) {
 }
 
 // Short hair: short, broken strokes that run from the front to the back, rather than long
-// unbroken streaks.
-export function paintShortHairTexture(colors) {
+// unbroken streaks. The picture repeats both ways. rest: an optional pacer, for pauses between
+// parts of the painting.
+export async function paintShortHairTexture(colors, rest = null) {
   const c = document.createElement("canvas");
   c.width = 512;
   c.height = 128;
@@ -476,21 +478,25 @@ export function paintShortHairTexture(colors) {
   x.fillRect(0, 0, c.width, c.height);
   const rnd = makeRng(19);
   x.lineCap = "round";
-  for (let i = 0; i < 1500; i++) {
+  for (let i = 0; i < 1800; i++) {
+    if (rest && i % 600 === 599) await rest(true);
     const px = rnd() * c.width;
     const py = rnd() * c.height;
-    const len = 6 + rnd() * 22;
+    const len = 3 + rnd() * 9;
     const r = rnd();
-    const col = r < 0.45 ? colors.dark : r < 0.88 ? colors.mid : colors.light;
-    x.globalAlpha = r < 0.45 ? 0.25 + rnd() * 0.35 : 0.18 + rnd() * 0.3;
+    const col = r < 0.5 ? colors.dark : r < 0.93 ? colors.mid : colors.light;
+    x.globalAlpha = r < 0.5 ? 0.22 + rnd() * 0.3 : 0.12 + rnd() * 0.22;
     x.strokeStyle = col;
-    x.lineWidth = 1 + rnd() * 2.2;
+    x.lineWidth = 1.5 + rnd() * 2.8;
     const bend = (rnd() - 0.5) * 3;
     for (const off of [-c.width, 0, c.width]) {
-      x.beginPath();
-      x.moveTo(px + off, py);
-      x.quadraticCurveTo(px + off + bend, py + len * 0.5, px + off + bend * 0.4, py + len);
-      x.stroke();
+      for (const offY of [-c.height, 0]) {
+        if (offY && py + len < c.height) continue;
+        x.beginPath();
+        x.moveTo(px + off, py + offY);
+        x.quadraticCurveTo(px + off + bend, py + offY + len * 0.5, px + off + bend * 0.4, py + offY + len);
+        x.stroke();
+      }
     }
   }
   x.globalAlpha = 1;

@@ -12,7 +12,8 @@ const CY = 229;
 // hw: half width. lift: how far the corners rise (a smile). ut, lt: thickness of
 // the upper and lower lip. top, bot: how far each lip moves away from the lip
 // line. teeth, teethLow: visible height of the upper and lower teeth.
-// tongue: 0 none, 1 resting low, 2 raised behind the upper teeth.
+// tongue: 0 none, 1 resting low, 2 raised behind the upper teeth. thin: a thin upper lip that
+// follows the line of the mouth.
 // round: drawn as a rounded opening.
 const DRAWN = {
   rest: { hw: 18.6, lift: 3.7, ut: 5.4, lt: 8.2, dip: 1.5 },
@@ -29,10 +30,12 @@ const DRAWN = {
   uw: { hw: 7.2, ut: 5.8, lt: 7.8, top: 2, bot: 3.2, round: true },
   l: { hw: 16.5, lift: 1.2, ut: 5.4, lt: 8, top: 2.4, bot: 7.4, teeth: 3.4, tongue: 2 },
   s: { hw: 19, lift: 2.2, ut: 5, lt: 7.4, top: 2, bot: 3.6, teeth: 3.1, teethLow: 2.7 },
+  // drawn only for a character whose lips have their own "warm" shape (otherwise "rest" serves)
+  warm: { hw: 18.6, lift: 3.7, ut: 5.4, lt: 8.2, dip: 1.5, own: true },
 };
 
-// Names of all drawn shapes (the style sheet shows the one named in data-m).
-export const MOUTH_SHAPES = Object.keys(DRAWN);
+// Names of the shapes every character has (the style sheet shows the one named in data-m).
+export const MOUTH_SHAPES = Object.keys(DRAWN).filter((n) => !DRAWN[n].own);
 
 function drawMouth(name, m0, look, uid, lips) {
   // lips: optional proportions of a character's lips (width, thickness of each lip, sheen)
@@ -83,7 +86,8 @@ function drawMouth(name, m0, look, uid, lips) {
   const k = 0.5;
 
   // upper lip with a cupid's bow
-  const yPeak = Math.min(yu, yc) - m.ut;
+  // (thin: the upper lip is a thin band along the line of the mouth, as in a closed smile)
+  const yPeak = m.thin ? yu - m.ut : Math.min(yu, yc) - m.ut;
   const yDip = yPeak + m.ut * 0.26;
   const upper = d`M${xl} ${yc}C${CX - hw * 0.66} ${yc - m.ut * 0.5 - top * 0.4} ${CX - hw * 0.4} ${yPeak} ${CX - hw * 0.2} ${yPeak}C${CX - hw * 0.1} ${yPeak} ${CX - hw * 0.06} ${yDip} ${CX} ${yDip}C${CX + hw * 0.06} ${yDip} ${CX + hw * 0.1} ${yPeak} ${CX + hw * 0.2} ${yPeak}C${CX + hw * 0.4} ${yPeak} ${CX + hw * 0.66} ${yc - m.ut * 0.5 - top * 0.4} ${xr} ${yc}C${CX + hw * k} ${cu} ${CX - hw * k} ${cu} ${xl} ${yc}Z`;
   // lower lip
@@ -114,14 +118,21 @@ function drawMouth(name, m0, look, uid, lips) {
   // soft light on the lower lip
   g.appendChild(S("ellipse", { cx: CX + 1, cy: yl + m.lt * 0.46, rx: hw * 0.4, ry: m.lt * 0.2, fill: look.lipLight, opacity: 0.62 * sheen }));
   if (!open) {
-    g.appendChild(L(d`M${xl} ${yc}C${CX - hw * k} ${cu} ${CX + hw * k} ${cu} ${xr} ${yc}`, look.lipDark, 1.5));
+    // (with a character's creases the seam is a little darker, so that the curve reads)
+    const seam = lips && lips.crease ? mix(look.lipDark, look.hair, 0.3) : look.lipDark;
+    g.appendChild(L(d`M${xl} ${yc}C${CX - hw * k} ${cu} ${CX + hw * k} ${cu} ${xr} ${yc}`, seam, lips && lips.crease ? 1.6 : 1.5));
   }
   // the corners of the mouth
   const cs = mix(look.lipDark, look.skinShade, 0.35);
   g.appendChild(L(d`M${xl - 1} ${yc - 0.8}Q${xl - 0.2} ${yc} ${xl + 0.8} ${yc + 0.2}`, cs, 1.3, { opacity: 0.7 }));
   g.appendChild(L(d`M${xr + 1} ${yc - 0.8}Q${xr + 0.2} ${yc} ${xr - 0.8} ${yc + 0.2}`, cs, 1.3, { opacity: 0.7 }));
   // a character's own smile creases just beyond the corners (in the beard, a little darker)
-  if (lips && lips.crease && (name === "rest" || name === "smile")) {
+  if (lips && lips.crease && (name === "rest" || name === "warm")) {
+    // a closed smile: a short crease that turns up at each corner
+    const cr = mix(look.lipDark, look.hair, 0.45);
+    g.appendChild(L(d`M${xl + 0.8} ${yc + 0.4}Q${xl - 1.8} ${yc - 0.2} ${xl - 2.8} ${yc - 3.2}`, cr, 1.2, { opacity: 0.6 }));
+    g.appendChild(L(d`M${xr - 0.8} ${yc + 0.4}Q${xr + 1.8} ${yc - 0.2} ${xr + 2.8} ${yc - 3.2}`, cr, 1.2, { opacity: 0.6 }));
+  } else if (lips && lips.crease && name === "smile") {
     const cr = mix(look.lipDark, look.hair, 0.55);
     g.appendChild(L(d`M${xl - 1.2} ${yc - 2.2}Q${xl - 3.4} ${yc + 0.6} ${xl - 2.2} ${yc + 3.6}`, cr, 1.2, { opacity: 0.55 }));
     g.appendChild(L(d`M${xr + 1.2} ${yc - 2.2}Q${xr + 3.4} ${yc + 0.6} ${xr + 2.2} ${yc + 3.6}`, cr, 1.2, { opacity: 0.55 }));
@@ -131,7 +142,10 @@ function drawMouth(name, m0, look, uid, lips) {
 
 // Draws every mouth shape into parent; only the one named by data-m is shown.
 export function buildMouths(parent, look, uid, lips) {
-  for (const name of MOUTH_SHAPES) parent.appendChild(drawMouth(name, DRAWN[name], look, uid, lips || null));
+  for (const name of Object.keys(DRAWN)) {
+    if (DRAWN[name].own && !(lips && lips.shapes && lips.shapes[name])) continue;
+    parent.appendChild(drawMouth(name, DRAWN[name], look, uid, lips || null));
+  }
 }
 
 // ---------------------------------------------------------------- picking

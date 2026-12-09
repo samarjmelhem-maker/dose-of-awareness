@@ -410,7 +410,7 @@ export function createConversation({ kb, health = null, videos = null, config = 
     touch();
     emit("consent", {
       kind: "live",
-      lines: persona.consentLines(S.lang, S.country),
+      lines: persona.consentLines(S.lang, S.country, reviewOf("vaccines")),
       accept: () => consent("live", true),
       decline: () => consent("live", false)
     });

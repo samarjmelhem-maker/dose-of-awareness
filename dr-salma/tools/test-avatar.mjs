@@ -837,6 +837,29 @@ check("Dr Omar: his badge reads «د. عمر» with AI under it in both forms, a
   await context.close();
 });
 
+// 15b. her badge carries her name alone, with no "AI" tag, in both forms; nothing read out labels her "AI"
+check("Dr Salma: her badge reads «د. سلمى» alone in both forms, and no AI label is announced", "webgl", async (browser) => {
+  const { context, page } = await open(browser);
+  const r = await page.evaluate(async () => {
+    const lab = window.__lab;
+    const a = await lab.create({ character: "salma", mode: "3d", frameProbe: lab.fast, lang: "ar" });
+    const svg = a.form("2d").el.querySelector("svg.s-svg");
+    const out = {
+      name2d: svg.querySelector(".s-badge-name").textContent,
+      tag2d: !!svg.querySelector(".s-badge-ai"),
+      name3d: a.form("3d").badgeText,
+      label: svg.getAttribute("aria-label"),
+      control: document.querySelector(".s-avatar-tap").getAttribute("aria-label"),
+    };
+    a.destroy();
+    return out;
+  });
+  expect(r.name2d === "د. سلمى" && !r.tag2d, "drawn badge: " + JSON.stringify([r.name2d, r.tag2d]));
+  expect(r.name3d === "د. سلمى", "3D badge: " + r.name3d);
+  expect(/سلمى/.test(r.label) && !/ذكاء|\bAI\b|طبيبة|doctor/.test(r.label + " " + r.control), "her label: " + JSON.stringify([r.label, r.control]));
+  await context.close();
+});
+
 // 16. his mouth shapes change the picture in both forms
 check("Dr Omar: mouth shapes change the picture in both forms", "webgl", async (browser) => {
   const { context, page } = await open(browser);

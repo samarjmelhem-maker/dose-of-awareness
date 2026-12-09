@@ -87,8 +87,8 @@ export function createConversation({ kb, config }) {
     setSound(sound) { set({ sound }); },
     greet() {
       const text = state.lang === "ar"
-        ? "أهلًا وسهلًا! أنا د. سلمى، مثقِّفتك الصحية بالذكاء الاصطناعي في حملة جرعة وعي. عن أي مطعوم نتحدّث اليوم؟"
-        : "Hello! I'm Dr Salma, an AI vaccine educator from A Dose of Awareness. Which vaccine would you like to talk about?";
+        ? "أهلًا وسهلًا! أنا د. سلمى، أعمل بالذكاء الاصطناعي، وأقدّم نصائح تعليمية. عن أي مطعوم نتحدّث اليوم؟"
+        : "Hello! I'm Dr Salma. I work with artificial intelligence and give educational advice. Which vaccine would you like to talk about?";
       push(make("salma", text, { kind: "greeting" }));
     },
     async ask(text, how = {}) {

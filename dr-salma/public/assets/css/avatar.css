@@ -26,7 +26,7 @@
 .s-fig[data-m="rest"] .s-m-rest, .s-fig[data-m="smile"] .s-m-smile, .s-fig[data-m="grin"] .s-m-grin, .s-fig[data-m="flat"] .s-m-flat,
 .s-fig[data-m="mbp"] .s-m-mbp, .s-fig[data-m="fv"] .s-m-fv, .s-fig[data-m="ah"] .s-m-ah, .s-fig[data-m="aa"] .s-m-aa,
 .s-fig[data-m="e"] .s-m-e, .s-fig[data-m="ee"] .s-m-ee, .s-fig[data-m="oo"] .s-m-oo, .s-fig[data-m="uw"] .s-m-uw,
-.s-fig[data-m="l"] .s-m-l, .s-fig[data-m="s"] .s-m-s { display: block; }
+.s-fig[data-m="l"] .s-m-l, .s-fig[data-m="s"] .s-m-s, .s-fig[data-m="warm"] .s-m-warm { display: block; }
 .s-fig:not([data-m]) .s-m-rest { display: block; }
 /* the jaw drops a little with the open shapes */
 .s-jaw { transition: transform 0.07s ease-out; }
@@ -172,3 +172,11 @@
   .s-fig .s-breath { animation-duration: 8s; }
   .s-fig[data-enter] .s-all { animation: s-fade 0.45s ease-out both; }
 }
+
+/* ---------------------------------------------------------------- a beard (Dr Omar) */
+/* the lower part of his beard stretches down with the jaw from the line of the mouth, so that
+   its top never moves (no seam), its sides stay on the outline of the face and its lower edge
+   drops with the chin */
+.s-beard-jaw { transform-origin: 200px 222px; }
+.s-fig[data-m="ah"] .s-beard-jaw, .s-fig[data-m="e"] .s-beard-jaw, .s-fig[data-m="l"] .s-beard-jaw, .s-fig[data-m="oo"] .s-beard-jaw { transform: scaleY(1.063); }
+.s-fig[data-m="aa"] .s-beard-jaw { transform: scaleY(1.13); }

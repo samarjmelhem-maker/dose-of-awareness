@@ -135,8 +135,8 @@ h1 .en{font-weight:800;font-size:62px;letter-spacing:-0.02em}
 <div class="text">
 <h1><span class="ar">د. سلمى</span><span class="dot">·</span><span class="en" dir="ltr">Dr Salma</span></h1>
 <div class="rule"></div>
-<p class="line-ar">مثقِّفتك الصحية بالذكاء الاصطناعي</p>
-<p class="line-en">Your AI vaccine educator</p>
+<p class="line-ar">مثقِّفة صحية · صحة المرأة والطفل</p>
+<p class="line-en">Health educator · women and children</p>
 <div class="campaign"><svg viewBox="150 96 212 264" aria-hidden="true"><path d="M256 112c52 67 82 104 82 149a82 82 0 0 1-164 0c0-45 30-82 82-149z" fill="${COLOURS.blue}"/><path d="M219 262a37 37 0 0 0 37 37" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/></svg><span>جرعة وعي</span><span class="sep">·</span><span dir="ltr">A Dose of Awareness</span></div>
 </div>
 </body></html>`;

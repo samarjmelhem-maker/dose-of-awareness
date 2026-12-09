@@ -52,7 +52,7 @@ export const config = {
   // Dr Salma herself
   salma: {
     name: { ar: "د. سلمى", en: "Dr Salma" },
-    role: { ar: "مثقِّفتك الصحية الافتراضية (ذكاء اصطناعي)", en: "Your virtual health educator (AI)" },
+    role: { ar: "مثقِّفة صحية · صحة المرأة والطفل ورعاية الأطفال", en: "Health educator · women's and children's health, and caring for children" },
 
     // How she appears. first = when the app opens, then = after her greeting.
     //   first: "3d", then: "2d"   she arrives in 3D, then settles into the drawn form (lighter on phones)

@@ -898,7 +898,18 @@ export function build({ draft = false } = {}) {
     if (!card) { problems.push(`mythfact.json ${item.id}: card ${item.cardId} does not exist`); continue; }
     if (!["fact", "rumour", "depends"].includes(item.verdict)) problems.push(`mythfact.json ${item.id}: unknown verdict "${item.verdict}"`);
     if (!item.statement || !item.statement.en || !item.statement.ar) problems.push(`mythfact.json ${item.id}: the statement needs both languages`);
-    mythfact.push({ id: item.id, statement: { en: item.statement.en, ar: item.statement.ar }, verdict: item.verdict, cardId: item.cardId, sources: card.sources });
+    const entry = { id: item.id, statement: { en: item.statement.en, ar: item.statement.ar }, verdict: item.verdict, cardId: item.cardId, sources: card.sources };
+    // everyday phrasings of the statement (optional): a list of short strings per language, searched as the claim too
+    if (item.keywords !== undefined) {
+      const words = item.keywords;
+      const listOf = (l) => (words && Array.isArray(words[l]) ? words[l] : null);
+      if (!words || typeof words !== "object" || !listOf("en") || !listOf("ar")) problems.push(`mythfact.json ${item.id}: "keywords" must hold an English and an Arabic list`);
+      else {
+        for (const l of ["en", "ar"]) for (const k of listOf(l)) if (typeof k !== "string" || !k.trim() || k.trim().split(/\s+/).length > 20) problems.push(`mythfact.json ${item.id}: a ${l} keyword must be a short phrase (1 to 20 words)`);
+        entry.keywords = { en: listOf("en").map((k) => String(k).trim()).filter(Boolean), ar: listOf("ar").map((k) => String(k).trim()).filter(Boolean) };
+      }
+    }
+    mythfact.push(entry);
   }
   if (!draft && (mythfact.length < 12 || mythfact.length > 16)) problems.push(`mythfact.json must hold 12 to 16 statements, it holds ${mythfact.length}`);
 

@@ -4,7 +4,7 @@ This document says, in plain words, what Dr Salma does and does not do, what is 
 
 ## What Dr Salma is
 
-Dr Salma is an AI health educator of the campaign "A Dose of Awareness" (جرعة وعي), Infectious Disease and Vaccine Center, The University of Jordan. She is an animated character, not a person and not a doctor, and she says so in her greeting and on the About page.
+Dr Salma is the virtual health educator of the campaign "A Dose of Awareness" (جرعة وعي), Infectious Disease and Vaccine Center, The University of Jordan. She is an animated character who works with artificial intelligence and gives educational advice that is evidence-based and reviewed by specialists (while their review is under way, she says it is being reviewed). She says so herself in her greeting, and again on the About page. She does not diagnose, and she does not replace the doctor, midwife or pharmacist for a person's own case.
 
 She explains: vaccines for women and children, the childhood schedule in Jordan, pregnancy care, medicines in pregnancy and breastfeeding, women's health, common infections, and common rumours about these.
 

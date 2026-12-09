@@ -24,7 +24,35 @@
       "cardId": "",
       "src": [
         "H-WHO-BREASTFEEDING-QA"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "babies need water in summer",
+          "they say a newborn needs water when it is hot",
+          "does my baby need water in the heat?",
+          "give the baby a little water in summer",
+          "anise tea for a thirsty baby",
+          "my mum says give the little one some water when it is hot",
+          "can I give my 3 month old water in summer?",
+          "baby under 6 months needs water in hot weather",
+          "newborn gets thirsty in summer, give him water",
+          "give babies anise or herbal tea for thirst"
+        ],
+        "ar": [
+          "الرضيع بحاجة لمي بالصيف",
+          "بقولوا البيبي لازم يشرب ماي بالشوب",
+          "لازم أعطي ابني ميّ بالحر؟",
+          "المولود بيعطش بالصيف لازم شوية مي",
+          "اليانسون بيروي الرضيع بالصيف",
+          "بقولوا اعطي البيبي يانسون أو ميرمية بالحر",
+          "ابني عمره 3 شهور بحاجة مي بالصيف؟",
+          "الرضيع اللي عمره أقل من ٦ شهور بيحتاج ماء بالحر",
+          "شوية ماي للبيبي بالشوب ما بتضر",
+          "بقولوا الرضيع بيعطش وبدّه ماي غير الحليب",
+          "هل يحتاج الرضيع إلى الماء في الصيف؟",
+          "اعطيه شاي أعشاب أو كمون حتى يرتوي"
+        ]
+      }
     },
     {
       "id": "rm-children-02",
@@ -49,7 +77,32 @@
       "cardId": "",
       "src": [
         "H-CDC-FOODS-DRINKS-AVOID"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "honey on the dummy calms the baby",
+          "they say put honey on the pacifier",
+          "can I put honey in my baby's milk?",
+          "a bit of honey is natural for babies",
+          "honey on the soother helps the newborn sleep",
+          "is honey ok for a baby under one?",
+          "my grandmother puts honey on the baby's dummy",
+          "honey in the bottle settles the little one"
+        ],
+        "ar": [
+          "العسل على اللهاية بهدّي البيبي",
+          "بقولوا حطي عسل على السكاتة",
+          "شوية عسل بالحليب للرضيع طبيعي",
+          "العسل للبيبي ما بيضر لأنه طبيعي",
+          "بقدر أحط عسل بحليب ابني؟",
+          "حطّوا عسل على المصاصة حتى ينام",
+          "العسل بيهدّي المولود",
+          "ستي بتحط عسل على لهاية الولد",
+          "العسل الطبيعي مفيد للرضيع",
+          "هل يجوز إعطاء العسل للرضيع؟",
+          "بقولوا العسل بالرضّاعة بنيّم الطفل"
+        ]
+      }
     },
     {
       "id": "rm-children-03",
@@ -74,7 +127,32 @@
       "cardId": "",
       "src": [
         "H-NHS-ENOUGH-MILK"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "my milk is weak",
+          "my breast milk is not enough for my baby",
+          "they say my milk is too thin",
+          "I must add formula because my milk is light",
+          "is my breast milk watery and not enough?",
+          "my milk does not fill the baby, need formula",
+          "weak breast milk so top up with formula",
+          "baby still hungry so my milk is not enough"
+        ],
+        "ar": [
+          "حليبي خفيف",
+          "حليبي ما بكفّي البيبي",
+          "بقولوا حليبي مي وما بشبّع",
+          "لازم أزيد حليب صناعي لأنه حليبي قليل",
+          "حليب الأم الخفيف ما بيشبع الولد",
+          "حليبي ضعيف لازم أعطيه حليب علب",
+          "هل حليبي كافي لابني ولا لازم صناعي؟",
+          "الولد بضل جوعان يعني حليبي ما بكفي",
+          "حليب الرضاعة عندي قليل لازم أكمّل بالصناعي",
+          "بقولوا حليبي مش مغذي",
+          "حليب الأم الخفيف لا يكفي الرضيع"
+        ]
+      }
     },
     {
       "id": "rm-children-04",
@@ -100,7 +178,35 @@
       "src": [
         "H-AAP-BACK-SLEEPING-CONCERNS",
         "H-AAP-HEALTHYCHILDREN-SAFE-SLEEP"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "babies should sleep on their backs",
+          "put the baby to sleep on his back",
+          "should a baby who spits up sleep on the back?",
+          "they say newborns must sleep on the back",
+          "is back sleeping safe if my baby vomits milk?",
+          "back to sleep even with reflux",
+          "baby who spits up a lot still sleeps on back",
+          "is it right that babies sleep on their back?",
+          "will a baby who brings up milk choke if he sleeps on his back?",
+          "is it safer for a sicky baby to sleep on his side or front?"
+        ],
+        "ar": [
+          "الرضيع لازم ينام على ظهره",
+          "بقولوا البيبي ينام على ضهره",
+          "حتى لو بيرجّع الحليب ينام على ظهره",
+          "هل نوم الرضيع على ظهره آمن إذا بيستفرغ؟",
+          "المولود لازم ينام على ضهره مش على بطنه",
+          "ابني بيرجّع كتير، بنيّمه على ظهره؟",
+          "صحيح إنه الطفل لازم ينام على ظهره؟",
+          "نوم البيبي على ضهره حتى مع الترجيع",
+          "ينام الرضيع على ظهره دائماً",
+          "بقولوا النوم على الظهر للرضيع أحسن",
+          "إذا نام البيبي على ظهره وهو بيرجّع بيختنق؟",
+          "الأحسن الرضيع اللي بيستفرغ ينام على جنبه أو على بطنه"
+        ]
+      }
     },
     {
       "id": "rm-children-05",
@@ -125,7 +231,33 @@
       "cardId": "",
       "src": [
         "H-NHS-TEETHING-SYMPTOMS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "teething causes fever and diarrhoea",
+          "teething brings a fever",
+          "they say teething gives babies diarrhea",
+          "no need for a doctor, it is just teeth",
+          "does teething cause high temperature?",
+          "fever from teething is normal",
+          "my baby has fever because his teeth are coming",
+          "diarrhoea is from teething, nothing to worry about",
+          "teething causes diarrhea and temperature"
+        ],
+        "ar": [
+          "التسنين بيجيب حرارة",
+          "طلوع السنان بيعمل إسهال",
+          "بقولوا السنون بتجيب حرارة وإسهال",
+          "الحرارة من التسنين ما بدها دكتور",
+          "ابني سخن لأنه بسنّن",
+          "الإسهال من طلوع الأسنان طبيعي",
+          "هل التسنين بيسبب حرارة عالية؟",
+          "بسنّن عشان هيك معه إسهال وحرارة",
+          "التسنين يسبب الحمى والإسهال",
+          "بقولوا لما يسنن الولد بيسخن عادي",
+          "ما في داعي للدكتور هاد تسنين"
+        ]
+      }
     },
     {
       "id": "rm-children-06",
@@ -151,7 +283,29 @@
       "src": [
         "H-AAP-FEVER-WHEN-TO-CALL",
         "H-NHS-FEVER-CHILDREN"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "a baby under 3 months with fever needs a doctor",
+          "newborn with temperature 38 must see a doctor",
+          "is 38 degrees serious in a 2 month old?",
+          "they say any fever under three months means doctor straight away",
+          "does a baby under 3 months with 38C need the doctor?",
+          "fever of 38 in a newborn needs checking",
+          "young baby with temperature should be seen at once"
+        ],
+        "ar": [
+          "الرضيع تحت 3 شهور إذا سخن لازم دكتور",
+          "حرارة 38 عند المولود لازم يشوفه دكتور",
+          "بقولوا البيبي أقل من ٣ شهور إذا صار معه حرارة نروح فوراً",
+          "ابني عمره شهرين وحرارته 38 لازم دكتور؟",
+          "هل حرارة ٣٨ عند الرضيع خطيرة؟",
+          "المولود إذا سخن ما بنستنى",
+          "أي حرارة عند الرضيع تحت ثلاث شهور لازم طبيب",
+          "بقولوا سخونة المولود ما بتستنى",
+          "هل يحتاج الرضيع دون 3 أشهر المصاب بالحمى للطبيب فوراً؟"
+        ]
+      }
     },
     {
       "id": "rm-children-07",
@@ -177,7 +331,31 @@
       "src": [
         "H-CDC-MANAGE-COMMON-COLD",
         "H-SPJ-JORDAN-PARENTS-ANTIBIOTICS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "a child with a cold needs antibiotics",
+          "antibiotics cure a fever fast",
+          "they say give the kid an antibiotic for flu",
+          "does my child need antibiotics for a cold?",
+          "antibiotic makes the cold go quicker",
+          "give amoxicillin for a runny nose",
+          "kids with fever need antibiotics",
+          "doctor should give antibiotic for the flu so he gets better"
+        ],
+        "ar": [
+          "الولد إذا رشح لازم مضاد حيوي",
+          "المضاد الحيوي بيطيّب الرشح بسرعة",
+          "بقولوا إذا سخن الولد لازم أنتي بيوتك",
+          "هل ابني بحاجة مضاد حيوي للرشح؟",
+          "الإنفلونزا بدها مضاد حيوي",
+          "أعطيه أموكسيل عشان الحرارة",
+          "الرشح ما بروح بدون مضاد",
+          "المضاد الحيوي بيخفّض الحرارة",
+          "الطفل المزكوم يحتاج مضاداً حيوياً",
+          "بقولوا الكريب بده انتيبيوتيك حتى يطيب"
+        ]
+      }
     },
     {
       "id": "rm-children-08",
@@ -204,7 +382,29 @@
         "H-FDA-CAUTION-COUGH-COLD-KIDS",
         "H-FDA-FAQ-CHILDREN-COUGH-COLD",
         "H-MHRA-PAR-CODEINE-COUGH-UNDER-18"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "cough syrup helps a child sleep",
+          "a spoon of cough medicine at night stops the cough",
+          "they say give the toddler cough syrup to sleep",
+          "can I give my 2 year old cough syrup?",
+          "cough mixture makes the little one sleep",
+          "night cough syrup for small kids",
+          "cough medicine stops a child coughing at night"
+        ],
+        "ar": [
+          "شراب الكحة بنيّم الولد",
+          "معلقة دوا كحة بالليل بتوقف الكحة",
+          "بقولوا اعطي الصغير شراب كحة حتى ينام",
+          "هل بقدر أعطي ابني شراب سعال؟",
+          "دوا الكحّة بيريّح الطفل بالليل",
+          "شراب السعال يساعد الطفل على النوم",
+          "معلقة شراب قبل النوم بتهدّي الكحة",
+          "بقولوا شراب الكحة بنوّم الأطفال",
+          "دوا الكحة للولد عمره سنتين بيوقف السعلة"
+        ]
+      }
     },
     {
       "id": "rm-children-09",
@@ -230,7 +430,31 @@
       "src": [
         "H-WHO-DIARRHOEAL-DISEASE",
         "H-JPS-PAEDIATRIC-GASTROENTERITIS-CONSENSUS-2022"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "stop milk when a child has diarrhoea",
+          "no food during diarrhea to rest the stomach",
+          "they say stop breastfeeding when baby has diarrhoea",
+          "should I stop feeding my child with diarrhea?",
+          "stop the milk so the tummy can rest",
+          "diarrhoea means no milk for a while",
+          "starve the diarrhoea",
+          "rest the stomach by not eating"
+        ],
+        "ar": [
+          "وقّفوا الحليب إذا معه إسهال",
+          "الولد المسهول ما ياكل حتى ترتاح معدته",
+          "بقولوا لما يصير إسهال نوقف الرضاعة",
+          "هل لازم أوقف الأكل إذا ابني معه إسهال؟",
+          "الإسهال بدّه صيام عن الحليب",
+          "وقفي الحليب حتى تريح بطنه",
+          "بقولوا الحليب بيزيد الإسهال",
+          "إيقاف الطعام عند الإسهال يريح المعدة",
+          "معه إسهال فما بنعطيه أكل",
+          "الحليب بيضرّ الطفل المسهول"
+        ]
+      }
     },
     {
       "id": "rm-children-10",
@@ -256,7 +480,29 @@
       "src": [
         "H-FDA-KOHL-LEAD",
         "H-HEALTHCARE-JORDAN-NEWBORN-PRACTICES"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "kohl makes a baby's eyes big",
+          "put kohl in the newborn's eyes",
+          "they say kohl makes baby eyes beautiful",
+          "is kohl good for a newborn's eyes?",
+          "kohl strengthens the baby's eyes",
+          "eyeliner kohl for babies makes eyes wide",
+          "surma in baby eyes is good"
+        ],
+        "ar": [
+          "الكحل بكبّر عيون المولود",
+          "بقولوا كحّلوا عيون البيبي",
+          "الكحل بيقوّي عيون الرضيع",
+          "هل الكحل مفيد لعيون المولود؟",
+          "كحل العرب بحلّي عيون الطفل",
+          "بقولوا الكحل بوسّع عيون البيبي",
+          "حطّي كحل لابنك حتى تكبر عيونه",
+          "الكحل للمولود طبيعي وما بيضر",
+          "الكحل يجمّل عيني الطفل حديث الولادة"
+        ]
+      }
     },
     {
       "id": "rm-children-11",
@@ -283,7 +529,31 @@
         "H-NHS-COLIC",
         "H-HEALTHCARE-JORDAN-NEWBORN-PRACTICES",
         "H-WHO-IYCF-FACT-SHEET"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "anise tea cures baby colic",
+          "chamomile for colic in babies",
+          "they say give herbal tea for baby tummy pain",
+          "does anise help my newborn's colic?",
+          "herbal mixture is the best for colic",
+          "fennel tea stops baby colic",
+          "give the baby yansoon for gas",
+          "cumin water for colic"
+        ],
+        "ar": [
+          "اليانسون بيشفي مغص الرضيع",
+          "البابونج للمغص عند البيبي",
+          "بقولوا خلطة الأعشاب أحسن إشي للمغص",
+          "هل اليانسون بيفيد مغص المولود؟",
+          "اعطيه كمون للمغص",
+          "الشومر بيروّح غازات البيبي",
+          "الميرمية بتريّح بطن الرضيع",
+          "شاي الأعشاب أحسن علاج للمغص",
+          "ابني معه مغص بعطيه يانسون؟",
+          "الأعشاب الطبيعية تعالج مغص الرضع"
+        ]
+      }
     },
     {
       "id": "rm-children-12",
@@ -308,7 +578,29 @@
       "cardId": "",
       "src": [
         "H-AAP-JAUNDICE-NEWBORNS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "put a yellow newborn in the sun",
+          "sunlight cures newborn jaundice",
+          "they say put the jaundiced baby by the window",
+          "does sun by the window clear jaundice?",
+          "yellow baby just needs sunshine",
+          "sun treats baby jaundice at home",
+          "newborn yellowness goes in the sun"
+        ],
+        "ar": [
+          "حطّوا المولود المصفرّ بالشمس",
+          "الشمس بتروّح الصفار",
+          "بقولوا الصفرة بتروح إذا حطيناه جنب الشباك",
+          "هل الشمس بتعالج أبو صفار؟",
+          "البيبي الأصفر بس بدّه شمس",
+          "حطي الولد على الشباك عشان الصفار",
+          "الصفيرة عند المولود علاجها الشمس",
+          "شمس الصبح بتشيل الصفار",
+          "أشعة الشمس تعالج يرقان المولود"
+        ]
+      }
     },
     {
       "id": "rm-children-13",
@@ -333,7 +625,27 @@
       "cardId": "",
       "src": [
         "H-AAP-BABY-WALKERS"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "a baby walker helps babies walk earlier",
+          "walkers teach the baby to walk",
+          "they say put him in a walker so he walks sooner",
+          "does a baby walker help walking?",
+          "walker makes the little one walk fast",
+          "baby walkers are good for learning to walk"
+        ],
+        "ar": [
+          "المشّاية بتساعد الطفل يمشي بدري",
+          "بقولوا حطيه بالمشاية حتى يمشي بسرعة",
+          "هل المشاية بتعلّم البيبي المشي؟",
+          "الووكر بيخلّي الولد يمشي أسرع",
+          "المشاية مفيدة للبيبي",
+          "مشّاية الأطفال تساعد على المشي المبكر",
+          "المشاية بتقوّي رجلين الولد",
+          "بدّي أشتري مشاية حتى يمشي بكير"
+        ]
+      }
     },
     {
       "id": "rm-children-14",
@@ -360,7 +672,29 @@
         "H-WHO-OBESITY-OVERWEIGHT",
         "H-BARHAM-JORDAN-JNMNS-CHILDREN-2024",
         "H-NHS-BABY-WEIGHT-HEIGHT"
-      ]
+      ],
+      "keywords": {
+        "en": [
+          "a chubby baby is a healthy baby",
+          "the fatter the baby the better",
+          "they say a fat baby is healthy",
+          "is a chubby baby healthier?",
+          "a plump little one means good health",
+          "big chubby babies are strong",
+          "fat babies are healthy babies"
+        ],
+        "ar": [
+          "الطفل المربرب صحته منيحة",
+          "كل ما كان البيبي أسمن أحسن",
+          "بقولوا الولد المليان صحته قوية",
+          "هل الطفل السمين صحي أكثر؟",
+          "البيبي المدحدح صحته حديد",
+          "الرضيع السمين أقوى",
+          "الطفل الممتلئ يعني صحة جيدة",
+          "بدّي ابني يسمن عشان يكون صحته منيحة",
+          "المربرب أحسن من النحيف"
+        ]
+      }
     }
   ],
   "sources": [

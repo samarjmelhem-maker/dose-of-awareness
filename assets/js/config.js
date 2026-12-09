@@ -94,7 +94,7 @@ DW.config = {
     salma: {
       room: "dr-salma/public/index.html", about: "about-salma.html", ask: "",
       name: { ar: "د. سلمى", en: "Dr Salma" },
-      role: { ar: "مثقِّفتك الصحية الافتراضية (ذكاء اصطناعي)", en: "Your virtual health educator (AI)" },
+      role: { ar: "مثقِّفتك الصحية الافتراضية", en: "Your virtual health educator" },
       social: { instagram: "", facebook: "", youtube: "", tiktok: "", x: "", whatsapp: "" }
     }
   },
@@ -102,7 +102,7 @@ DW.config = {
   // Dr Omar, a virtual character run by AI. He answers vaccine questions on his own page (omar.html).
   omar: {
     name: { ar: "د. عمر", en: "Dr Omar" },
-    role: { ar: "مقدّم رعايتك الصحية الافتراضي (ذكاء اصطناعي)", en: "Your virtual healthcare provider (AI)" },
+    role: { ar: "مقدّم رعايتك الصحية الافتراضي", en: "Your virtual healthcare provider" },
     // A conversation is short on purpose. After `nudge` minutes Dr Omar offers the summary, after `end` minutes he closes with it. Set both to 0 for no limit.
     session: { nudge: 5, end: 7 },
     // Optional real picture or looping videos. Save the files under these names and they replace the drawing.

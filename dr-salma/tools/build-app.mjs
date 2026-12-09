@@ -130,11 +130,11 @@ async function writeAppName() {
   const esc = (text) => String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   let card;
   try { card = JSON.parse(await readFile(cardFile, "utf8")); } catch (error) { return; }
-  const body = String(card.description || "").replace(/^«[^»]*»:\s*/, "");
-  const next = { ...card, name: app.ar, short_name: app.ar, description: `«${app.ar}»: ${body}` };
+  const description = `«${app.ar}» تطبيق ${who.ar}، مثقِّفة صحية تعمل بالذكاء الاصطناعي من حملة «${camp.ar}» في الجامعة الأردنية، تقدّم نصائح تعليمية مسندة بالأدلة العلمية عن المطاعيم وصحة المرأة والطفل بالعربية والإنجليزية، وتعرض مصدر كل معلومة.`;
+  const next = { ...card, name: app.ar, short_name: app.ar, description };
   next.translations = { ...(card.translations || {}), en: {
     name: app.en, short_name: app.en,
-    description: `${app.en}: ${who.en}, an AI health educator from the ${camp.en} campaign at The University of Jordan. She answers questions on vaccines and on women's and children's health in Arabic and English, and shows the source of every fact.`
+    description: `${app.en}: ${who.en}, a health educator from the ${camp.en} campaign at The University of Jordan who works with artificial intelligence. She gives evidence-based educational advice on vaccines and on women's and children's health in Arabic and English, and shows the source of every fact.`
   } };
   const cardText = JSON.stringify(next, null, 2) + "\n";
   if (cardText !== (await readFile(cardFile, "utf8"))) await writeFile(cardFile, cardText);
@@ -315,6 +315,7 @@ const FIRST_SCREEN = [
   "assets/js/avatar/lipsync.js",
   "assets/js/avatar/math.js",
   "assets/js/avatar/flat/",
+  "assets/js/avatar/characters/",
   "assets/fonts/alexandria-arabic.woff2",
   "assets/fonts/alexandria-latin.woff2",
   "assets/img/icons/icon.svg",

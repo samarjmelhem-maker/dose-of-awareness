@@ -19,6 +19,7 @@
      Where the site is shown inside another page, a doctor opens in a tab of their own. */
   function room(id, extra) {
     var base = SET[id].room || (id === "omar" ? "omar.html" : "dr-salma/public/index.html"), q = "?lang=" + A.lang();
+    if (id === "salma") q += "&solo=0"; /* opened from this app she is inside it, even if this tab once opened her own app */
     if (/[?&]app=1/.test(location.search)) q += "&app=1";
     return esc(carry(base + q + (extra || ""))) + (A.embed ? '" target="_blank" rel="noopener' : "");
   }
@@ -30,8 +31,7 @@
 
   /* ---------- who they are ---------- */
   function nameOf(id) { return id === "omar" ? T(CO.name) : T(SET.salma.name || { ar: "د. سلمى", en: "Dr Salma" }); }
-  function roleOf(id) { return id === "omar" ? T(CO.role) : T(SET.salma.role || { ar: "مثقِّفتك الصحية الافتراضية (ذكاء اصطناعي)", en: "Your virtual health educator (AI)" }); }
-  function pill(id) { return '<span class="doc-ai">' + (id === "omar" ? L("افتراضي، ذكاء اصطناعي", "Virtual, AI") : L("افتراضية، ذكاء اصطناعي", "Virtual, AI")) + "</span>"; }
+  function roleOf(id) { return id === "omar" ? T(CO.role) : T(SET.salma.role || { ar: "مثقِّفتك الصحية الافتراضية", en: "Your virtual health educator" }); }
   function scope(id) { return id === "omar" ? L("المطاعيم للجميع", "Vaccines for everyone") : L("صحة المرأة والطفل", "Women's and children's health"); }
   function count() {
     var n = (DW.vaccines || []).length, ar = { 6: "الستة", 7: "السبعة", 8: "الثمانية", 9: "التسعة", 10: "العشرة" }, en = { 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten" };
@@ -68,7 +68,7 @@
   function card(id, last) {
     return '<article class="doc doc-' + id + (last === id ? " last" : "") + '" id="doc-' + id + '">' +
       (last === id ? '<span class="doc-last">' + L("آخر زيارة", "Last visited") + "</span>" : "") +
-      '<div class="doc-top">' + face(id) + '<div class="doc-id"><h2>' + nameOf(id) + "</h2>" + pill(id) + "</div></div>" +
+      '<div class="doc-top">' + face(id) + '<div class="doc-id"><h2>' + nameOf(id) + "</h2></div></div>" +
       '<div class="doc-body"><p class="doc-scope"><b>' + scope(id) + "</b>" + scopeLine(id) + "</p>" +
       '<div class="doc-try"><span class="small">' + L("أسئلة للتجربة", "Questions to try") + "</span>" +
       examples(id).map(function (e) { return '<a class="doc-q" href="' + ask(id, e) + '"' + open(id) + '><i aria-hidden="true">' + L("؟", "?") + "</i><span>" + esc(e.t) + "</span></a>"; }).join("") + "</div>" +
@@ -102,7 +102,7 @@
   function list(items, cls) { return '<ul class="clean' + (cls ? " " + cls : "") + '">' + items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>"; }
   function aboutPage(id, x) {
     var other = id === "omar" ? "salma" : "omar", both = !solo;
-    return '<div class="dabout doc-' + id + '"><section class="dhero"><div class="wrap">' + face(id, "big") + '<div class="stack"><div class="dname"><h1>' + nameOf(id) + "</h1>" + pill(id) + '</div><span class="drole">' + roleOf(id) + '</span><p class="lead"><b>' + scope(id) + ".</b> " + x.tag + '</p><div class="row"><a class="btn big doc-btn" href="' + room(id) + '"' + open(id) + ">" + icon("omar") + askLabel(id) + "</a>" + (both ? '<a class="btn line big" href="' + link("doctors") + '">' + L("اختر طبيبك", "Choose your doctor") + "</a>" : "") + "</div></div></div></section>" +
+    return '<div class="dabout doc-' + id + '"><section class="dhero"><div class="wrap">' + face(id, "big") + '<div class="stack"><div class="dname"><h1>' + nameOf(id) + '</h1></div><span class="drole">' + roleOf(id) + '</span><p class="lead"><b>' + scope(id) + ".</b> " + x.tag + '</p><div class="row"><a class="btn big doc-btn" href="' + room(id) + '"' + open(id) + ">" + icon("omar") + askLabel(id) + "</a>" + (both ? '<a class="btn line big" href="' + link("doctors") + '">' + L("اختر طبيبك", "Choose your doctor") + "</a>" : "") + "</div></div></div></section>" +
       '<div class="wrap dgrid">' +
       '<section class="dsec wide" id="who"><h2>' + x.whoH + "</h2><p>" + x.who + "</p></section>" +
       '<section class="dsec" id="ask"><h2>' + x.askH + "</h2>" + list(x.ask, "yes") + "</section>" +
@@ -139,13 +139,13 @@
     return aboutPage("salma", {
       tag: L("لصحة المرأة والطفل، ولكل من يرعى طفلاً.", "For the health of women and children, and for everyone who looks after a child."),
       whoH: L("من هي د. سلمى؟", "Who is Dr Salma?"),
-      who: L("د. سلمى شخصية افتراضية مرسومة يشغّلها الذكاء الاصطناعي، ضمن حملة «جرعة وعي» في الجامعة الأردنية. هي مثقِّفة صحية، وليست شخصاً حقيقياً ولا طبيبة معالجة. تهتم بصحة المرأة والطفل، وتساعد الأمهات وكل من يرعى طفلاً.", "Dr Salma is a drawn, virtual character run by AI, part of the campaign A Dose of Awareness at the University of Jordan. She is a health educator, not a real person and not a treating doctor. She cares for the health of women and children, and helps mothers and everyone who looks after a child."),
+      who: L("د. سلمى مثقِّفة صحية افتراضية تعمل بالذكاء الاصطناعي، ضمن حملة «جرعة وعي» في الجامعة الأردنية. تقدّم نصائح تعليمية مسندة بالأدلة العلمية يراجعها مختصون، ولا تشخّص ولا تحلّ محلّ الطبيب أو القابلة أو الصيدلاني في حالة الشخص نفسه. تهتم بصحة المرأة والطفل، وتساعد الأمهات وكل من يرعى طفلاً.", "Dr Salma is a virtual health educator who works with artificial intelligence, part of the campaign A Dose of Awareness at the University of Jordan. She gives educational advice that is evidence-based and that specialists review. She does not diagnose, and she does not replace the doctor, midwife or pharmacist for a person's own case. She cares for the health of women and children, and helps mothers and everyone who looks after a child."),
       askH: L("اسألها عن", "Ask her about"),
       ask: [L("رعاية الحمل: زيارات المتابعة، والتغذية، والعلامات التي تستدعي مراجعة الطبيب.", "Pregnancy care: antenatal visits, nutrition, and the signs that need a doctor."), L("الأدوية في الحمل والرضاعة.", "Medicines in pregnancy and while breastfeeding."), L("صحة المرأة، مثل ألم الدورة الشهرية وتكيّس المبايض.", "Women's health, such as period pain and polycystic ovaries."), L("رعاية الأطفال في البيت، مثل التصرف عند ارتفاع حرارة الطفل.", "Caring for children at home, such as what to do when a child has a fever."), L("مطاعيم الأم والطفل ومواعيدها.", "Vaccines for mother and child, and when they are due."), L("الإشاعات الصحية المتداولة وحقيقتها.", "Common health rumours, and the facts.")],
       notH: L("لا تسألها عن", "Not for her"),
       not: [L("تشخيص حالتك أو حالة طفلك، أو وصف دواء أو تغيير جرعته. هذا دور الطبيب أو الصيدلاني.", "A diagnosis for you or your child, or prescribing a medicine or changing its dose. That is for the doctor or pharmacist."), L("الحالات الطارئة. اتصل بالرقم 911 فوراً.", "Emergencies. Call 911 at once."), L("مطاعيم السفر والحج والعمرة، ومطاعيم الكبار والطلبة. هذه مجال د. عمر.", "Vaccines for travel, Hajj and Umrah, and vaccines for adults and students. These are Dr Omar's field.")],
       howH: L("كيف تُصنع إجاباتها وتُراجَع؟", "How her answers are made and reviewed"),
-      how: [L("تجيب من مكتبة معلومات صحية جُمعت من مصادر موثوقة، ويراجعها مختصون.", "She answers from a library of health information gathered from trusted sources, which specialists review."), L("الموضوع الذي لم يعتمده المختصون بعد يحمل علامة تقول إنه بانتظار مراجعتهم.", "A topic that specialists have not yet signed off carries a mark saying that it awaits their review."), L("مصدر كل معلومة مكتوب تحت الإجابة، ويمكنك فتحه.", "The source of every statement is written under the answer, and you can open it."), L("هي ذكاء اصطناعي وليست مختصة سريرية.", "She is an AI and not a clinician.")],
+      how: [L("تجيب من مكتبة معلومات صحية جُمعت من مصادر موثوقة، ويراجعها مختصون.", "She answers from a library of health information gathered from trusted sources, which specialists review."), L("الموضوع الذي لم يعتمده المختصون بعد يحمل علامة تقول إنه بانتظار مراجعتهم.", "A topic that specialists have not yet signed off carries a mark saying that it awaits their review."), L("مصدر كل معلومة مكتوب تحت الإجابة، ويمكنك فتحه.", "The source of every statement is written under the answer, and you can open it."), L("تعمل بالذكاء الاصطناعي وتقدّم نصائح تعليمية، ولا تفحص أحداً ولا تشخّص.", "She works with artificial intelligence and gives educational advice. She examines nobody and does not diagnose.")],
       limH: L("حدودها", "Her limits"),
       lim: L("معلوماتها للتوعية فقط، ولا تغني عن استشارة الطبيب أو الصيدلاني. لا تشخّص حالة ولا تصف علاجاً.", "Her information is for awareness only and does not replace advice from your doctor or pharmacist. She does not diagnose or prescribe."),
       langs: L("العربية والإنجليزية. تبدّل اللغة من صفحة المحادثة متى شئت.", "Arabic and English. You can change the language on the conversation page whenever you like."),
@@ -195,7 +195,7 @@
   function handHTML() {
     if (solo) return "";
     return '<aside class="ohand doc-salma">' + face("salma", "sm") + "<p>" +
-      L("سؤالك أقرب إلى مجال د. سلمى، زميلتي الافتراضية (ذكاء اصطناعي). هي تهتم بصحة المرأة والطفل.", "Your question is closer to the field of Dr Salma, my virtual colleague (AI). She looks after women's and children's health.") +
+      L("سؤالك أقرب إلى مجال د. سلمى، زميلتي الافتراضية. هي تهتم بصحة المرأة والطفل.", "Your question is closer to the field of Dr Salma, my virtual colleague. She looks after women's and children's health.") +
       '</p><a class="btn doc-btn" href="' + room("salma") + '"' + open("salma") + ">" + askLabel("salma") + "</a></aside>";
   }
   /* The small control at the top of Dr Omar's page that leads back to the choice. */
@@ -206,7 +206,7 @@
   /* Dr Salma beside Dr Omar's badge on the home page. */
   function alsoHTML() {
     if (solo) return "";
-    return '<a class="oalso doc-salma" href="' + room("salma") + '"' + open("salma") + ">" + face("salma", "sm") + "<span><b>" + nameOf("salma") + "</b><small>" + scope("salma") + L("، افتراضية (ذكاء اصطناعي)", ", virtual (AI)") + "</small></span></a>";
+    return '<a class="oalso doc-salma" href="' + room("salma") + '"' + open("salma") + ">" + face("salma", "sm") + "<span><b>" + nameOf("salma") + "</b><small>" + scope("salma") + "</small></span></a>";
   }
 
   DW.doctors = { room: room, open: open, set: setDoctor, last: lastDoctor, toSalma: toSalma, handHTML: handHTML, switchHTML: switchHTML, alsoHTML: alsoHTML, name: nameOf, scope: scope };

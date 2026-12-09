@@ -976,7 +976,7 @@ test("who the question is about tailors the suggestions; the greeting is said on
   const g = t.convo.greet();
   eq(g.kind, "greeting");
   eq(g.text, persona.GREETING_PENDING.en);
-  ok(/an AI health educator/.test(g.text));
+  ok(/^Hello! I'm Dr Salma\. I work with artificial intelligence/.test(g.text), "she introduces herself: her name, then that she works with AI: " + g.text);
   ok(/What would you like to talk about today\?$/.test(g.text), "the closing question is open to every subject");
   eq(t.convo.greet().id, g.id, "greeting once only");
   eq(salma(t.convo).length, 1);
@@ -992,16 +992,37 @@ test("who the question is about tailors the suggestions; the greeting is said on
   eq(t.store.get("about"), "");
   t.convo.setLang("ar");
   ok(t.of("suggest").pop().every((s) => /[؀-ۿ]/.test(s.label)));
-  ok(/مثقِّفة صحية بالذكاء الاصطناعي/.test(persona.GREETING.ar));
+  ok(/^أهلًا وسهلًا! أنا د\. سلمى، أعمل بالذكاء الاصطناعي/.test(persona.GREETING.ar));
 
   // the sentence about the review follows the settings: present tense while pending, done once signed
   eq(persona.greeting("ar"), persona.GREETING_PENDING.ar);
   eq(persona.greeting("ar", "", "reviewed"), persona.GREETING.ar);
   eq(persona.greeting("ar", "pregnant", "pending"), persona.GREETING_PENDING.arFeminine);
-  ok(persona.GREETING_PENDING.ar.includes("معلوماتي مبنية على الأدلة العلمية ويراجعها مختصون") && !persona.GREETING_PENDING.ar.includes("وراجعها"));
-  ok(persona.GREETING_PENDING.arFeminine.includes("ويراجعها مختصون"));
-  ok(persona.GREETING_PENDING.en.includes("My information is evidence-based and under review by specialists") && !/reviewed by specialists/.test(persona.GREETING_PENDING.en));
-  ok(persona.GREETING.ar.includes("وراجعها مختصون") && persona.GREETING.en.includes("My information is evidence-based and reviewed by specialists"));
+  ok(persona.GREETING_PENDING.ar.includes("نصائح تعليمية مسندة بالأدلة العلمية ويراجعها مختصون") && !/(^|\s)راجعها مختصون/.test(persona.GREETING_PENDING.ar));
+  ok(persona.GREETING_PENDING.arFeminine.includes("ويراجعها مختصون") && !/(^|\s)راجعها مختصون/.test(persona.GREETING_PENDING.arFeminine));
+  ok(persona.GREETING_PENDING.en.includes("educational advice that is evidence-based and being reviewed by specialists") && !/(?<!being )reviewed by specialists/.test(persona.GREETING_PENDING.en));
+  ok(persona.GREETING.ar.includes("مسندة بالأدلة العلمية وراجعها مختصون") && !persona.GREETING.ar.includes("ويراجعها") && persona.GREETING.en.includes("educational advice that is evidence-based and reviewed by specialists") && !/being reviewed/.test(persona.GREETING.en));
+  // how she introduces herself, in both languages and both review states: her name first, then that she works with
+  // artificial intelligence, then educational advice, evidence-based, reviewed by specialists; no label, no "not a doctor"
+  for (const [state, lines] of [["pending", persona.GREETING_PENDING], ["reviewed", persona.GREETING]]) {
+    for (const key of ["ar", "arFeminine", "en"]) {
+      const line = lines[key];
+      const en = key === "en";
+      const at = (re) => { const m = re.exec(line); return m ? m.index : -1; };
+      const name = at(en ? /Dr Salma/ : /د\. سلمى/), works = at(en ? /I work with artificial intelligence/ : /أعمل بالذكاء الاصطناعي/), advice = at(en ? /educational advice/ : /نصائح تعليمية/);
+      const evidence = at(en ? /evidence-based/ : /مسندة بالأدلة العلمية/), review = at(en ? (state === "reviewed" ? /(?<!being )reviewed by specialists/ : /being reviewed by specialists/) : (state === "reviewed" ? /وراجعها مختصون/ : /ويراجعها مختصون/));
+      const care = line.indexOf(persona.CARE_LINE[key]);
+      ok(name >= 0 && name < 30 && name < works && works < advice && advice < evidence && evidence < review && review < care, `greeting ${key} ${state}: name, works with AI, educational advice, evidence-based, reviewed, then what she cares for: ${line}`);
+      ok(!/ذكاء اصطناعي|ليست طبيبة|لست طبيبة|\bAI\b|not a doctor|health educator/.test(line), `greeting ${key} ${state}: no AI label and no "not a doctor": ${line}`);
+      if (en) ok(line.split(/\s+/).length <= 50, `greeting en ${state}: short (${line.split(/\s+/).length} words)`);
+    }
+  }
+  ok(persona.GREETING.arFeminine.includes("وأساعدكِ في رعاية صغارك") && persona.GREETING.arFeminine.includes("تحبّين"));
+  ok(!/\bAI\b|ذكاء اصطناعي|not a doctor|ليست طبيبة/.test(persona.ROLE.ar + persona.ROLE.en), "the line under her name carries no AI label and no not-a-doctor label");
+  for (const review of ["pending", "reviewed"]) for (const lang of ["ar", "en"]) {
+    const first = persona.consentLines(lang, "JO", review).points[0];
+    ok((lang === "en" ? /works with artificial intelligence.*educational advice.*does not diagnose/ : /تعمل بالذكاء الاصطناعي.*نصائح تعليمية.*لا تشخّص/).test(first) && (review === "reviewed") === (lang === "en" ? !/being reviewed/.test(first) : !/ويراجعها/.test(first)), "consent " + lang + " " + review + ": " + first);
+  }
   for (const [review, lines] of [[{ vaccines: "pending", health: "pending" }, persona.GREETING_PENDING], [{ vaccines: "reviewed", health: "pending" }, persona.GREETING], [undefined, persona.GREETING_PENDING]]) {
     const g = await make({ config: { review } });
     eq(g.convo.greet().text, lines.en);
@@ -1502,7 +1523,10 @@ if (kb) {
     eq(t.convo.state.visit.questions, [], "none of it is noted for the visit");
     eq(t.sampleCalls().length, 0);
     ok(turns[4].text !== turns[5].text && turns[12].text !== turns[13].text, "she does not thank twice with the same words");
-    ok(/AI health educator/.test(turns[1].text) && /not a human doctor/.test(turns[2].text) && /مثقِّفة صحية بالذكاء الاصطناعي/.test(turns[9].text) && /لست طبيبة/.test(turns[10].text));
+    ok(/^I'm Dr Salma/.test(turns[1].text) && /works? with artificial intelligence/.test(turns[1].text) && /educational advice/.test(turns[1].text), "who are you (en): " + turns[1].text);
+    ok(/not a person/.test(turns[2].text) && /virtual health educator who works with artificial intelligence/.test(turns[2].text) && /do not diagnose/.test(turns[2].text), "are you a real doctor (en): " + turns[2].text);
+    ok(/^أنا د\. سلمى/.test(turns[9].text) && /أعمل بالذكاء الاصطناعي/.test(turns[9].text) && /نصائح تعليمية/.test(turns[9].text), "who are you (ar): " + turns[9].text);
+    ok(/لستُ إنسانًا/.test(turns[10].text) && /أعمل بالذكاء الاصطناعي/.test(turns[10].text) && /لا أشخّص/.test(turns[10].text), "are you a real doctor (ar): " + turns[10].text);
     ok(turns[6].followUps.some((f) => f.route === "#visit"), "goodbye points to the visit page");
     // a greeting in front of a real question is answered as the question
     const real1 = await say(t, "hello, can the flu shot give me the flu?");

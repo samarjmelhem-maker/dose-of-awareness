@@ -556,7 +556,10 @@ await check("review wording is honest: the greeting, the stamp under a vaccine a
   for (const lang of ["ar", "en"]) {
     const { page, errors, close } = await open({ lang });
     const greeting = await page.evaluate(() => document.querySelector(".answer__text").textContent);
-    need(lang === "ar" ? /معلوماتي مبنية على الأدلة العلمية ويراجعها مختصون/.test(greeting) && !/وراجعها مختصون/.test(greeting) : /My information is evidence-based and under review by specialists/.test(greeting), "the greeting does not say that the review is under way: " + greeting);
+    need(lang === "ar" ? /^أهلًا وسهلًا! أنا د\. سلمى، أعمل بالذكاء الاصطناعي، وأقدّم نصائح تعليمية مسندة بالأدلة العلمية ويراجعها مختصون/.test(greeting) && !/(^|\s)راجعها مختصون/.test(greeting) : /^Hello! I'm Dr Salma\. I work with artificial intelligence and give educational advice that is evidence-based and being reviewed by specialists/.test(greeting) && !/(?<!being )reviewed by specialists/.test(greeting), "the greeting does not introduce her, or does not say that the review is under way: " + greeting);
+    const stage = await page.evaluate(() => ({ chip: !!document.querySelector(".stage__ai, .pill--ai"), text: (() => { const st = document.querySelector(".stage"); if (!st) return ""; const copy = st.cloneNode(true); copy.querySelectorAll(".stage__avatar, .stage__ph").forEach((n) => n.remove()); return copy.textContent; })(), role: (document.querySelector(".who__role") || {}).textContent || "" }));
+    need(!stage.chip && !/ذكاء اصطناعي|ليست طبيبة|\bAI\b|not a doctor/.test(stage.text), "a label \"AI, not a doctor\" is still shown with her (the letters drawn on her badge, inside her figure, are not counted): " + stage.text);
+    need(stage.role.length > 5 && !/ذكاء|\bAI\b|طبيبة|doctor/.test(stage.role), "the line under her name carries a label: " + stage.role);
     const before = await ask(page, lang === "ar" ? "هل مطعوم الإنفلونزا يسبب الإنفلونزا؟" : "Can the flu shot give me the flu?");
     await answered(page, before);
     need(await page.evaluate(() => !!document.querySelector(".answer__foot .pill--pending")), "a vaccine answer carries no \"awaiting review\" stamp while the review is pending");
@@ -565,7 +568,8 @@ await check("review wording is honest: the greeting, the stamp under a vaccine a
     const about = await page.evaluate(() => ({ evidence: (document.querySelector("#view-other [data-review]") || { dataset: {} }).dataset.review || "", lines: Array.from(document.querySelectorAll("#view-other .about__list li")).map((node) => node.dataset.line), text: document.querySelector("#view-other .about").textContent }));
     need(about.evidence === "pending", "About does not say that the review is under way");
     need(about.lines.includes("pLocal") && !about.lines.includes("p4") && !about.lines.includes("p6") && !about.lines.includes("pServer"), "the privacy lines do not match the shipped settings (nothing typed leaves the device): " + about.lines.join(","));
-    need(!/specialists reviewed|reviewed by specialists|وراجعها مختصون|تعطي معلومات عامة راجعها/.test(about.text), "About claims a finished review");
+    need(!/specialists reviewed|(?<!being )reviewed by specialists|وراجعها مختصون|(^|\s)راجعها مختصون|تعطي معلومات عامة راجعها/.test(about.text), "About claims a finished review");
+    need(!/ليست طبيبة|not a doctor|\(AI\)|\(ذكاء اصطناعي\)/.test(about.text) && !(await page.evaluate(() => !!document.querySelector(".idcard__stamp"))), "About still shows an AI stamp or a not-a-doctor label");
     await close();
     need(!errors.length, "console: " + errors.join(" | "));
   }

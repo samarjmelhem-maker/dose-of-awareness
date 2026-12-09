@@ -152,8 +152,10 @@ const ctx = {
   avatarGesture: (name) => { calls.push(["gesture", name]); },
   announce: (text) => { calls.push(["announce", text]); }
 };
+// Her own app (Mamadose) unless the check opens her inside the merged app with merged=1.
+ctx.env = { alone: params.get("merged") !== "1" };
 if (params.get("full") === "1") {
-  ctx.env = { canShare: true, canPrint: true };
+  Object.assign(ctx.env, { canShare: true, canPrint: true });
   ctx.toast = (text) => { calls.push(["toast", text]); };
   ctx.confirmClear = () => { calls.push(["confirmClear"]); };
   ctx.formatDate = (iso) => formatDate(iso, lang);
@@ -758,6 +760,17 @@ await part("visit", async () => {
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     const appName = await page.evaluate((l) => window.__config.appName[l], lang);
     check(label + ": 'copy this page' puts the questions, steps and checklist on the clipboard", copied.includes(q1) && copied.includes(s1) && copied.includes("✓ " + items[0][lang]) && copied.includes("- " + items[1][lang]) && copied.startsWith(stringsViews[lang]["visit.copyTitle"].replace("{app}", appName)), copied.slice(0, 80));
+    {
+      // Inside the merged app her shared text does not name her own app.
+      const m = await newPage(390, 844, "?merged=1");
+      await mount(m.page, "visit", lang);
+      await m.page.evaluate((v) => window.__setState({ visit: v }), { questions: [q1], steps: [] });
+      await m.page.locator('[data-act="copy"]').click();
+      await m.page.waitForTimeout(200);
+      const inMerged = await m.page.evaluate(() => navigator.clipboard.readText());
+      check(label + ": inside the merged app the copied text does not name her own app", inMerged.startsWith(stringsViews[lang]["visit.copyTitleShort"]) && !inMerged.includes(appName), inMerged.slice(0, 80));
+      await m.context.close();
+    }
     check(label + ": the copy is confirmed", (await calls(page, "announce")).some((c) => c[0] === stringsViews[lang]["visit.copied"]));
     // where copying is refused, the text is offered for copying by hand
     await page.evaluate(() => { Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: () => Promise.reject(new Error("refused")) } }); });
@@ -861,7 +874,7 @@ await part("about", async () => {
     const label = "about (" + lang + ")";
     await mount(page, "about", lang);
     const text = await page.locator("#view-other").innerText();
-    check(label + ": says she is an AI and not a doctor", text.includes(stringsViews[lang]["about.what1"]) && text.includes(stringsViews[lang]["about.what3"]) && (await page.locator(".idcard__stamp").textContent()) === stringsViews[lang]["about.aiStamp"]);
+    check(label + ": says who she is in the owner's words (a virtual educator who works with AI, who does not diagnose), with no AI stamp and no not-a-doctor label", text.includes(stringsViews[lang]["about.what1"]) && text.includes(stringsViews[lang]["about.what3"]) && (lang === "en" ? /works with artificial intelligence/ : /تعمل بالذكاء الاصطناعي/).test(stringsViews[lang]["about.what1"]) && (await page.locator(".idcard__stamp").count()) === 0 && !("about.aiStamp" in stringsViews[lang]) && !/ليست طبيبة|not a doctor|\(AI\)|\(ذكاء اصطناعي\)/.test(text));
     check(label + ": explains how an answer is made, in four steps", (await page.locator(".about__steps li").count()) === 4);
     const rows = await page.evaluate(() => Array.from(document.querySelectorAll(".rtable__row")).map((n) => n.dataset.state));
     check(label + ": states the review status of each part, with nothing marked reviewed that is not", rows.length === 6 && rows[0] === (/draft|review/i.test(kb.meta.status) ? "waiting" : "reviewed") && rows[1] === "draft" && rows[3] === "waiting" && rows[4] === "waiting" && rows[5] === (config.ai.mode === "off" ? "off" : "live"), rows.join(","));
@@ -869,6 +882,14 @@ await part("about", async () => {
     check(label + ": the rights line is the campaign's", (await page.locator(".about__rights").textContent()) === config.copyright[lang]);
     check(label + ": shows the version", text.includes(config.version));
     check(label + ": names her own app and the campaign it comes from", text.includes(config.appName[lang]) && text.includes(config.campaign[lang]));
+    {
+      // Inside the merged app the About page does not name her own app.
+      const m = await newPage(390, 844, "?merged=1");
+      await mount(m.page, "about", lang);
+      const inMerged = await m.page.locator("#view-other").innerText();
+      check(label + ": inside the merged app it does not name her own app", !inMerged.includes(config.appName[lang]) && (await m.page.locator(".about__app").count()) === 0);
+      await m.context.close();
+    }
     check(label + ": no emergency number while the country is not known", (await page.locator('a[href="tel:911"]').count()) === 0 && !/911/.test(await page.locator(".about__emergency").innerText()));
     await page.evaluate(() => window.__setState({ country: "JO" }));
     const emergency = await page.locator(".about__emergency").innerText();
