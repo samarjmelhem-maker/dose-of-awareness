@@ -234,6 +234,10 @@ const overflow = () => {
   const host = document.getElementById("view-other") || document.body;
   for (const node of host.querySelectorAll("*")) {
     if (node.closest(".sr-only") || node.closest("[hidden]")) continue;
+    // inside a row that slides sideways on its own (the filter chips), the row itself is what must fit
+    let inner = false;
+    for (let up = node.parentElement; up && up !== host; up = up.parentElement) { const ox = getComputedStyle(up).overflowX; if (ox === "auto" || ox === "scroll") { inner = true; break; } }
+    if (inner) continue;
     const r = node.getBoundingClientRect();
     if (!r.width || !r.height) continue;
     if (r.right > w + 1.5 || r.left < -1.5) bad.push((node.className && node.className.baseVal !== undefined ? node.className.baseVal : node.className || node.tagName) + " " + Math.round(r.left) + ".." + Math.round(r.right));
@@ -629,7 +633,9 @@ await part("myths", async () => {
       check(label + ": " + id + " shows the answer's sources", seen.srcs.length > 0 && seen.srcs.every((sid) => card.sources.includes(sid)), seen.srcs.join(","));
       check(label + ": " + id + " cannot be answered twice", seen.buttons === 0);
       const gesture = await calls(page, "gesture");
-      check(label + ": Dr Salma " + (item.verdict === "fact" ? "nods" : "shakes her head") + " at " + id, gesture.length === 1 && gesture[0][0] === (item.verdict === "fact" ? "nod" : "shake") && seen.mood === gesture[0][0], JSON.stringify(gesture));
+      // her face on the result always shows it; her small window does too, unless it would cover the correction (phones)
+      const look = item.verdict === "fact" ? "nod" : "shake";
+      check(label + ": Dr Salma " + (item.verdict === "fact" ? "nods" : "shakes her head") + " at " + id, seen.mood === look && (gesture.length === 0 || (gesture.length === 1 && gesture[0][0] === look)), JSON.stringify(gesture) + " " + seen.mood);
       if (step === 0) {
         await page.waitForTimeout(400);
         await quality(page, label + ", answered");
@@ -702,6 +708,10 @@ await part("myths", async () => {
     const shown = await page.evaluate(() => ({ fact: (document.querySelector(".mresult .rcard__fact") || {}).textContent || "", pill: !!document.querySelector(".mresult .pill--pending") }));
     if (item && item.fact && item.fact[lang]) check(label + ": the fact is shown word for word", shown.fact === item.fact[lang]);
     if (item && item.pending) check(label + ": a correction awaiting review says so", shown.pill);
+    const btns = await page.evaluate(() => Array.from(document.querySelectorAll(".mresult__btns .btn")).map((b) => { const r = b.getBoundingClientRect(); return { top: Math.round(r.top), lines: Math.round(r.height / parseFloat(getComputedStyle(b).lineHeight || "24")) }; }));
+    check(label + ": the result's buttons stack at 390 px, none wraps inside its pill", btns.length < 2 || (new Set(btns.map((b) => b.top)).size === btns.length && btns.every((b) => b.lines <= 2)), JSON.stringify(btns));
+    await page.waitForTimeout(700); // the page glides to the result
+    check(label + ": the result comes up near the top of the screen", await page.evaluate(() => { const r = document.querySelector(".mresult"); return !!r && r.getBoundingClientRect().top < 160; }), String(await page.evaluate(() => Math.round(document.querySelector(".mresult").getBoundingClientRect().top))));
     await quality(page, label + ", answered");
     await widths(page, label + ", answered");
     await shot(page, "rumours-" + lang + "-390-set-answered");
@@ -709,6 +719,23 @@ await part("myths", async () => {
     await page.locator('.rmode [data-mode="browse"]').click();
     await page.locator('.rfilter [data-group="all"]').click();
     check(label + ", browse: one section per group, each with a few corrections", (await page.locator(".rgroup").count()) === groups.size && (await page.locator(".rgroup__all").count()) >= 1);
+    check(label + ", browse: the rumour sentence is not struck through", await page.evaluate(() => Array.from(document.querySelectorAll(".rcard__statement")).every((n) => !getComputedStyle(n).textDecorationLine.includes("line-through"))));
+    await page.setViewportSize({ width: 320, height: 780 });
+    await page.waitForTimeout(40);
+    const narrow = await page.evaluate(() => { const row = document.querySelector(".rfilter"); const field = document.querySelector("#rumours-q"); const c = document.createElement("canvas").getContext("2d"); c.font = getComputedStyle(field).font; return { rows: new Set(Array.from(row.querySelectorAll(".chip")).map((b) => Math.round(b.getBoundingClientRect().top))).size, ph: c.measureText(field.placeholder).width, room: field.clientWidth - parseFloat(getComputedStyle(field).paddingLeft) - parseFloat(getComputedStyle(field).paddingRight) }; });
+    check(label + ", browse at 320 px: the group chips keep to one line and the search hint fits", narrow.rows === 1 && narrow.ph <= narrow.room + 1, JSON.stringify(narrow));
+    await page.setViewportSize({ width: 390, height: 844 });
+    // a fact that opens with a bare verdict ("True.") shows its next sentence in the short form
+    const bare = sets.find((entry) => /^(true|this is true|partly)\.\s/i.test((entry.fact && entry.fact.en) || ""));
+    if (bare) {
+      await page.fill("#rumours-q", "");
+      await page.evaluate(([l, h]) => window.__mount("myths", l, h), [lang, "#myths"]);
+      await page.locator('.rmode [data-mode="browse"]').click().catch(() => null);
+      await page.locator('.rfilter [data-group="' + bare.group + '"]').click();
+      const short = await page.evaluate((id) => { const n = document.querySelector('.rlist__item .rcard[data-id="' + id + '"] .rcard__fact'); return n ? n.textContent : ""; }, bare.id);
+      check(label + ", browse: a fact opening with a bare verdict (" + bare.id + ") shows a real sentence", short.length > 25, short);
+      await page.locator('.rfilter [data-group="all"]').click();
+    }
     await quality(page, label + ", browse");
     await widths(page, label + ", browse");
     await shot(page, "rumours-" + lang + "-390-browse");
@@ -745,6 +772,18 @@ await part("myths", async () => {
     check(label + ": no errors", errors.length === 0, errors.slice(0, 2).join(" | "));
     await context.close();
   }
+});
+
+/* ───── the words that are shared ───── */
+await part("share text", async () => {
+  const share = await import(pathToFileURL(path.join(pub, "assets", "js", "share.js")).href);
+  check("share text: a common publisher is named in Arabic in an Arabic message", share.sourceLabel("World Health Organization", "ar") === "منظمة الصحة العالمية" && share.sourceLabel("American Academy of Pediatrics (HealthyChildren.org)", "ar") === "الأكاديمية الأمريكية لطب الأطفال");
+  check("share text: other publishers keep their name, without journal details, set apart from the Arabic", share.sourceLabel("BMJ Global Health (peer-reviewed; authors)", "ar") === "\u2068BMJ Global Health\u2069" && share.sourceLabel("World Health Organization", "en") === "World Health Organization");
+  check("share text: a publisher named inside another one's record is not mistaken for it", !/منظمة/.test(share.sourceLabel("BMJ Global Health (authors from the World Health Organization)", "ar")));
+  const words = { "share.factLead": "The fact:", "share.rumourLine": "Said: {s}", "share.rumourLinePartly": "Partly: {s}", "share.factTrue": "True: {s}" };
+  const kit = { t: (key, vars) => String(words[key] || key).replace(/\{(\w+)\}/g, (_, k) => (vars || {})[k] || "") };
+  const text = share.rumourText({ verdict: "rumour", statement: "A claim.", fact: "The real fact." }, kit);
+  check("share text: a correction leads with its fact", text.indexOf("The real fact.") >= 0 && text.indexOf("The real fact.") < text.indexOf("A claim."), text);
 });
 
 /* ───── journey ───── */
@@ -1090,15 +1129,17 @@ await part("videos", async () => {
     const ratio = await page.evaluate(() => { const r = document.querySelector(".vcard__media").getBoundingClientRect(); return r.height / r.width; });
     check(label + ": the cards stand upright, 9 by 16", Math.abs(ratio - 16 / 9) < 0.05, ratio.toFixed(2));
     const filterIds = await page.evaluate(() => Array.from(document.querySelectorAll(".vfilter")).map((b) => b.dataset.filter));
-    check(label + ": filters for all, the supervisor, doctors, the campaign and each shelf", ["all", "supervisor", "doctor", "campaign"].every((id) => filterIds.includes(id)) && filterIds.some((id) => id.startsWith("shelf:")), filterIds.join(","));
+    // a filter shows only when it has films and narrows the list, with its count
+    const byOf = (f) => f.by || "campaign";
+    const listed = films.concat([{ by: "doctor" }]); // with the sample film on an outside site (videos=link)
+    const wanted = ["supervisor", "doctor", "campaign"].filter((id) => { const n = listed.filter((f) => byOf(f) === id).length; return n > 0 && n < listed.length; });
+    const filterCounts = await page.evaluate(() => Array.from(document.querySelectorAll(".vfilter")).map((b) => (b.querySelector(".vfilter__n") || {}).textContent || ""));
+    check(label + ": filters for all, each kind of film there is and each shelf, never an empty one, each with its count", filterIds[0] === "all" && wanted.every((id) => filterIds.includes(id)) && !["supervisor", "doctor", "campaign"].some((id) => filterIds.includes(id) && !wanted.includes(id)) && filterIds.some((id) => id.startsWith("shelf:")) && filterCounts.every((n) => /^\d+$/.test(n) && Number(n) > 0), filterIds.join(",") + " / " + filterCounts.join(","));
+    check(label + ": the filters keep to one line that slides sideways at 390 px", await page.evaluate(() => { const row = document.querySelector(".vfilters"); const tops = new Set(Array.from(row.querySelectorAll(".vfilter")).map((b) => Math.round(b.getBoundingClientRect().top))); return tops.size === 1 && ["auto", "scroll"].includes(getComputedStyle(row).overflowX); }));
     check(label + ": no 'send a film' button while its address is empty", (await page.locator('[data-act="send-video"]').count()) === 0);
     await quality(page, label);
     await widths(page, label);
     await shot(page, "videos-" + lang + "-390");
-    await page.locator('.vfilter[data-filter="supervisor"]').click();
-    check(label + ": a filter with no film gives a kind message and a way back", (await page.locator(".vempty").count()) === 1 && (await page.locator('.vempty [data-act="all"]').count()) === 1);
-    await quality(page, label + ", empty filter");
-    await page.locator('.vempty [data-act="all"]').click();
     await page.locator('.vfilter[data-filter="campaign"]').click();
     check(label + ": the campaign filter keeps the campaign films", (await page.locator(".vgrid .vcard").count()) === films.filter((f) => (f.by || "campaign") === "campaign").length);
 
@@ -1109,6 +1150,8 @@ await part("videos", async () => {
     const player = await page.evaluate(() => { const v = document.querySelector(".vplayer__video"); return v ? { inline: v.hasAttribute("playsinline"), preload: v.getAttribute("preload"), controls: v.hasAttribute("controls"), src: (v.querySelector("source") || {}).getAttribute ? v.querySelector("source").getAttribute("src") : "" } : null; });
     check(label + ": a film plays in the page's own player, inline, fetching only its details first", !!player && player.inline && player.preload === "metadata" && player.controls && player.src === film.source.file, JSON.stringify(player));
     check(label + ": the film page has its summary, 'ask Dr Salma' and share", (await page.locator(".vone__summary").count()) === 1 && (await page.locator('[data-act="ask-video"]').count()) === 1 && (await page.locator('[data-act="share-video"]').count()) === 1);
+    const acts = await page.evaluate(() => Array.from(document.querySelectorAll(".vone__acts .btn")).map((b) => Math.round(b.getBoundingClientRect().top)));
+    check(label + ": at 390 px the film's two actions stack, the main one first", acts.length < 2 || acts[0] < acts[1], acts.join(","));
     await quality(page, label + ", one film");
     await widths(page, label + ", one film");
     await shot(page, "video-" + lang + "-390");

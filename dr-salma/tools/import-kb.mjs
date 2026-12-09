@@ -909,6 +909,22 @@ export function build({ draft = false } = {}) {
         entry.keywords = { en: listOf("en").map((k) => String(k).trim()).filter(Boolean), ar: listOf("ar").map((k) => String(k).trim()).filter(Boolean) };
       }
     }
+    // optional: the ideas of kb/authored/concepts.json a question must name to be this claim ("needs"); the fact in one
+    // plain sentence per language, said again at the end of the correction ("brief"); and sentences of the reviewed
+    // answer that belong to the answer alone, left out of the correction ("trim": each must be in the answer)
+    if (item.needs !== undefined) {
+      if (!Array.isArray(item.needs) || !item.needs.every((id) => typeof id === "string" && /^[a-z]+$/.test(id))) problems.push(`mythfact.json ${item.id}: "needs" must be a list of idea ids`);
+      else entry.needs = item.needs.slice();
+    }
+    if (item.brief !== undefined) {
+      if (!item.brief || typeof item.brief.en !== "string" || typeof item.brief.ar !== "string" || !item.brief.en.trim() || !item.brief.ar.trim()) problems.push(`mythfact.json ${item.id}: "brief" needs one sentence in each language`);
+      else entry.brief = { en: item.brief.en.trim(), ar: item.brief.ar.trim() };
+    }
+    if (item.trim !== undefined) {
+      const ok = ["en", "ar"].every((l) => Array.isArray(item.trim[l]) && item.trim[l].every((x) => typeof x === "string" && x.trim() && String(card[l] || "").includes(x.trim())));
+      if (!ok) problems.push(`mythfact.json ${item.id}: "trim" must list, per language, sentences found in answer ${item.cardId}`);
+      else entry.trim = { en: item.trim.en.map((x) => x.trim()), ar: item.trim.ar.map((x) => x.trim()) };
+    }
     mythfact.push(entry);
   }
   if (!draft && (mythfact.length < 12 || mythfact.length > 16)) problems.push(`mythfact.json must hold 12 to 16 statements, it holds ${mythfact.length}`);

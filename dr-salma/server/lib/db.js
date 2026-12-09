@@ -1,7 +1,8 @@
 // What it does: opens the app's small database (one file) and holds every question the server asks of it.
 //   The engine is the one built into Node 22, so nothing extra is installed on the host.
-// What it keeps: anonymous daily counts, the answer cache, the daily budget counters, feedback a person chose to send,
+// What it keeps: anonymous daily counts (shares too: what was shared and through which channel), the answer cache, the daily budget counters, feedback a person chose to send,
 //   the list of questions that could not be answered, and the specialists' review sign-off.
+// The videos that contributors send, and their codes, are kept by videos.js in the same file.
 // What it never keeps: a network address, a name, a phone number, or the text of an ordinary question.
 // Where the file lives: the folder named by RAILWAY_VOLUME_MOUNT_PATH, else DATA_DIR, else ./data beside the app.
 
@@ -22,6 +23,14 @@ CREATE TABLE IF NOT EXISTS events (
   route TEXT NOT NULL DEFAULT '',
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, name, lang, route)
+);
+CREATE TABLE IF NOT EXISTS shares (
+  day TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  channel TEXT NOT NULL,
+  lang TEXT NOT NULL DEFAULT '',
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, kind, channel, lang)
 );
 CREATE TABLE IF NOT EXISTS answers (
   day TEXT NOT NULL,
@@ -121,6 +130,8 @@ export function openDatabase({ env = process.env, appRoot = process.cwd() } = {}
     event: db.prepare("INSERT INTO events (day, name, lang, route, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(day, name, lang, route) DO UPDATE SET n = n + 1"),
     eventRows: db.prepare("SELECT COUNT(*) AS c FROM events WHERE day = ?"),
     eventHas: db.prepare("SELECT 1 AS x FROM events WHERE day = ? AND name = ? AND lang = ? AND route = ?"),
+    share: db.prepare("INSERT INTO shares (day, kind, channel, lang, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(day, kind, channel, lang) DO UPDATE SET n = n + 1"),
+    sharesSince: db.prepare("SELECT day, kind, channel, lang, n FROM shares WHERE day >= ? ORDER BY day DESC, n DESC"),
     answer: db.prepare("INSERT INTO answers (day, lang, engine, kind, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(day, lang, engine, kind) DO UPDATE SET n = n + 1"),
     usageRow: db.prepare("INSERT INTO usage (day) VALUES (?) ON CONFLICT(day) DO NOTHING"),
     usageGet: db.prepare("SELECT * FROM usage WHERE day = ?"),
@@ -176,6 +187,13 @@ export function openDatabase({ env = process.env, appRoot = process.cwd() } = {}
       if (!q.eventHas.get(day, name, lang, route) && q.eventRows.get(day).c >= maxRows) return false;
       q.event.run(day, name, lang, route);
       return true;
+    },
+    // A share: what was shared (a video, a correction, a topic...) and through which channel. Nothing else.
+    countShare(kind, channel, lang) {
+      q.share.run(today(), kind, channel, lang);
+    },
+    sharesSince(day) {
+      return q.sharesSince.all(day);
     },
     countAnswer(lang, engine, kind) {
       q.answer.run(today(), lang, engine, kind);

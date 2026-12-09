@@ -1,6 +1,7 @@
 // Dr Salma · the supervisor's logbook.
-// What it does: signs the supervisor in, draws the figures the server keeps (answers by day, what could not be
-//   settled, feedback) and records the specialists' sign-off for every reviewed answer and health topic.
+// What it does: signs the supervisor in, draws the figures the server keeps (answers by day, shares, what could not be
+//   settled, feedback), records the specialists' sign-off for every reviewed answer and health topic, and in the
+//   Videos tab makes contributor codes and approves, hides, edits or deletes the video links they send.
 // What it costs: nothing. It reads counts only; no person is identified anywhere in this page.
 
 const $ = (id) => document.getElementById(id);
@@ -108,9 +109,14 @@ async function load() {
   drawStatus();
   drawChart();
   drawDaily();
+  drawShares();
   drawGaps();
   drawFeedback();
   drawReview();
+  const waiting = summary.videos ? summary.videos.pending : 0;
+  $("videos-pending").hidden = !waiting;
+  $("videos-pending").textContent = waiting ? n(waiting) + " waiting" : "";
+  if (tab === "videos") await loadVideos();
 }
 
 /* --------------------------------------------------- today --------------------------------------------------- */
@@ -169,6 +175,13 @@ function drawStatus() {
       (s.healthReview === "pending" ? " Health topics carry the stamp “Awaiting specialist review” until each one is approved below." : "")
   );
   line("Feedback", `${count(s.feedback.yes, "person", "people")} found an answer helpful, ${n(s.feedback.no)} did not.`);
+  if (s.videos) {
+    line(
+      "Videos sent",
+      s.videos.pending ? flag("warn", "To check") : flag("on", "Up to date"),
+      `${n(s.videos.pending)} waiting for your decision, ${n(s.videos.approved)} shown in the app, ${n(s.videos.hidden)} hidden. See the Videos tab.`
+    );
+  }
 }
 
 /* --------------------------------------------------- the chart --------------------------------------------------- */
@@ -286,10 +299,32 @@ function drawDaily() {
         "tr",
         {},
         el("td", { class: "when", text: dayText(r.day, true) }),
-        ...[r.visits, r.questions, r.reviewed, r.generated, r.bridge, r.emergency + r.urgent, r.clarify, r.ar, r.en, r.ai_calls].map((v) => el("td", { class: "num", text: n(v) }))
+        ...[r.visits, r.shares, r.questions, r.reviewed, r.generated, r.bridge, r.emergency + r.urgent, r.clarify, r.ar, r.en, r.ai_calls].map((v) => el("td", { class: "num", text: n(v) }))
       )
     )
   );
+}
+
+/* --------------------------------------------------- shares --------------------------------------------------- */
+
+const SHARE_KIND = { video: "A video", rumour: "A rumour correction", topic: "A library topic", card: "A reviewed answer", answer: "An answer of Dr Salma", journey: "The vaccine journey", app: "The app itself" };
+const SHARE_CHANNEL = { system: "The phone's share sheet", whatsapp: "WhatsApp", facebook: "Facebook", x: "X", telegram: "Telegram", copy: "Copied link", picture: "Saved picture" };
+
+function bars(list, names) {
+  const top = Math.max(1, ...list.map((x) => x.n));
+  return list.map((x) => {
+    const fill = el("span", { class: "bar-fill" });
+    fill.style.width = Math.max(2, Math.round((x.n / top) * 100)) + "%";
+    return el("li", {}, el("span", { class: "bar-name", text: names[x.name] || x.name }), el("span", { class: "bar-track", "aria-hidden": "true" }, fill), el("span", { class: "bar-n", text: n(x.n) }));
+  });
+}
+
+function drawShares() {
+  const sh = summary.shares || { total: 0, kinds: [], channels: [] };
+  $("shares-empty").hidden = sh.total > 0;
+  $("share-kinds").replaceChildren(...bars(sh.kinds, SHARE_KIND));
+  $("share-channels").replaceChildren(...bars(sh.channels, SHARE_CHANNEL));
+  $("share-kinds").closest(".split").hidden = sh.total === 0;
 }
 
 /* ------------------------------------------- unsettled questions, feedback ------------------------------------------- */
@@ -413,7 +448,275 @@ function drawReview() {
   );
 }
 
+/* --------------------------------------------------- videos --------------------------------------------------- */
+
+let tab = "figures";
+let vfilter = "pending";
+let vdata = null;
+const STATUS_WORD = { pending: "Waiting", approved: "Shown in the app", hidden: "Hidden" };
+const STATUS_FLAG = { pending: "warn", approved: "on", hidden: "off" };
+const BY_WORD = { doctor: "A campaign doctor", supervisor: "The supervisor" };
+const LANG_WORD = { ar: "Arabic", en: "English", both: "Arabic and English" };
+const ERROR_WORD = {
+  missing: "Some fields are empty.",
+  formula: "A text may not start with =, +, - or @.",
+  link: "The link is not accepted",
+  minutes: "The length must be a number of minutes.",
+  shelf: "Unknown shelf.",
+  topics: "Unknown topic.",
+  label: "Write who the code is for.",
+  by: "Choose how the videos are shown."
+};
+const errorText = (data) => (data && data.error ? (ERROR_WORD[data.error] || "That did not work.") + (data.reason ? ": " + data.reason + "." : "") : "That did not work.");
+
+function selectTab(which) {
+  tab = which;
+  for (const name of ["figures", "videos"]) {
+    const on = name === which;
+    $("tab-" + name).setAttribute("aria-selected", String(on));
+    $("tab-" + name).tabIndex = on ? 0 : -1;
+    $("panel-" + name).hidden = !on;
+  }
+  if (which === "videos") loadVideos();
+}
+
+async function loadVideos() {
+  const out = await api("../api/admin/videos");
+  if (out.status === 401) return show("login");
+  if (!out.ok || !out.data) return;
+  vdata = out.data;
+  drawContributors();
+  drawVideos();
+}
+
+function armed(button, label, act) {
+  let ready = false;
+  button.addEventListener("click", async () => {
+    if (!ready) {
+      ready = true;
+      button.textContent = label;
+      setTimeout(() => {
+        ready = false;
+        button.textContent = button.dataset.label;
+      }, 4000);
+      return;
+    }
+    button.disabled = true;
+    await act();
+  });
+  button.dataset.label = button.textContent;
+  return button;
+}
+
+function showSecret(code, pin, who) {
+  const box = $("secret");
+  box.hidden = false;
+  box.replaceChildren(
+    el("p", { text: `For ${who}: give these two to the person now. The PIN will not be shown again.` }),
+    el("p", { class: "secret-pair" }, el("span", {}, "Code ", el("b", { text: code })), el("span", {}, "PIN ", el("b", { text: pin })))
+  );
+}
+
+function drawContributors() {
+  const list = vdata.contributors;
+  $("contributors-empty").hidden = list.length > 0;
+  $("contributors").hidden = list.length === 0;
+  $("contributors").tBodies[0].replaceChildren(
+    ...list.map((c) => {
+      const pinBtn = armed(el("button", { type: "button", class: "btn ghost small", text: "New PIN" }), "Replace the PIN?", async () => {
+        const out = await api("../api/admin/contributors/pin", { method: "POST", body: { code: c.code } });
+        if (out.ok) showSecret(c.code, out.data.pin, c.label);
+        await loadVideos();
+      });
+      const stateBtn = el("button", { type: "button", class: "btn ghost small", text: c.active ? "Pause" : "Allow again" });
+      stateBtn.addEventListener("click", async () => {
+        stateBtn.disabled = true;
+        await api("../api/admin/contributors/active", { method: "POST", body: { code: c.code, active: !c.active } });
+        await loadVideos();
+      });
+      const delBtn = armed(el("button", { type: "button", class: "btn ghost small", text: "Delete" }), "Delete for good?", async () => {
+        await api("../api/admin/contributors/delete", { method: "POST", body: { code: c.code } });
+        await loadVideos();
+      });
+      return el(
+        "tr",
+        {},
+        el("td", { class: "id", text: c.code }),
+        el("td", { dir: "auto", text: c.label }),
+        el("td", { text: BY_WORD[c.by] || c.by }),
+        el("td", { class: "num", text: n(c.videos) }),
+        el("td", { class: "when", text: c.last_used ? whenText(c.last_used) : "never" }),
+        el("td", {}, el("span", { class: "flag " + (c.active ? "on" : "off"), text: c.active ? "Allowed" : "Paused" })),
+        el("td", {}, el("div", { class: "row tight" }, pinBtn, stateBtn, delBtn))
+      );
+    })
+  );
+}
+
+function field(label, name, value, attrs = {}) {
+  const id = "vf-" + name + "-" + Math.random().toString(36).slice(2, 8);
+  return el("div", { class: "field" }, el("label", { for: id, text: label }), el("input", { id, type: "text", name, value: value == null ? "" : String(value), dir: "auto", ...attrs }));
+}
+function choice(label, name, value, options) {
+  const id = "vf-" + name + "-" + Math.random().toString(36).slice(2, 8);
+  const select = el("select", { id, name });
+  for (const [v, text] of options) select.append(el("option", { value: v, text, selected: v === value }));
+  return el("div", { class: "field" }, el("label", { for: id, text: label }), select);
+}
+
+function editForm(v, done) {
+  const form = el(
+    "form",
+    { class: "vedit", autocomplete: "off" },
+    field("Link (https)", "url", v.url, { dir: "ltr", maxlength: "500" }),
+    el(
+      "div",
+      { class: "pair" },
+      field("Title in Arabic", "title_ar", v.title_ar, { maxlength: "120", lang: "ar" }),
+      field("Title in English", "title_en", v.title_en, { maxlength: "120", lang: "en" }),
+      field("Speaker in Arabic", "speaker_ar", v.speaker_ar, { maxlength: "80", lang: "ar" }),
+      field("Speaker in English", "speaker_en", v.speaker_en, { maxlength: "80", lang: "en" }),
+      field("Role in Arabic", "role_ar", v.role_ar, { maxlength: "100", lang: "ar" }),
+      field("Role in English", "role_en", v.role_en, { maxlength: "100", lang: "en" }),
+      field("Summary in Arabic", "summary_ar", v.summary_ar, { maxlength: "400", lang: "ar" }),
+      field("Summary in English", "summary_en", v.summary_en, { maxlength: "400", lang: "en" })
+    ),
+    el(
+      "div",
+      { class: "pair three" },
+      choice("Language spoken", "lang", v.lang, Object.entries(LANG_WORD)),
+      field("Length in minutes", "minutes", v.minutes || "", { inputmode: "decimal", dir: "ltr" }),
+      choice("Shelf of the library", "shelf", v.shelf, [["", "None"], ...vdata.shelves.map((s) => [s, s])]),
+      choice("Related topic", "topics", (v.topics || "").split(" ")[0] || "", [["", "None"], ...vdata.topics.map((t) => [t.id, t.title])])
+    ),
+    el("div", { class: "row" }, el("button", { type: "submit", class: "btn small", text: "Save the changes" }), el("button", { type: "button", class: "btn ghost small", text: "Cancel", "data-cancel": "1" }))
+  );
+  form.querySelector("[data-cancel]").addEventListener("click", () => done(false));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    const body = {
+      id: v.id,
+      url: data.url,
+      lang: data.lang,
+      title: { ar: data.title_ar, en: data.title_en },
+      speaker: { name: { ar: data.speaker_ar, en: data.speaker_en }, role: { ar: data.role_ar, en: data.role_en } },
+      summary: { ar: data.summary_ar, en: data.summary_en },
+      minutes: data.minutes,
+      shelf: data.shelf,
+      topics: data.topics ? [data.topics] : []
+    };
+    const out = await api("../api/admin/videos/edit", { method: "POST", body });
+    const msg = $("videos-msg");
+    if (!out.ok) {
+      msg.className = "msg bad";
+      msg.textContent = errorText(out.data);
+      return;
+    }
+    msg.className = "msg";
+    msg.textContent = "Saved.";
+    done(true);
+  });
+  return form;
+}
+
+function drawVideos() {
+  const all = vdata.videos;
+  const c = vdata.counts;
+  $("videos-note").textContent = `${n(c.pending)} waiting, ${n(c.approved)} shown in the app, ${n(c.hidden)} hidden. Open each link and watch it before you approve it. Approved videos appear in the app's Videos screen within a few minutes. Allowed sites: ${vdata.hosts.filter((h) => !/^(www|m)\./.test(h)).join(", ")}.` + (vdata.embed ? " Players of YouTube and Vimeo may show inside the app." : "");
+  const rows = all.filter((v) => vfilter === "all" || v.status === vfilter);
+  $("videos-empty").hidden = rows.length > 0;
+  $("videos").replaceChildren(
+    ...rows.map((v) => {
+      const item = el("li", { class: "vrow " + v.status });
+      const act = async (body, path = "../api/admin/videos/status") => {
+        const out = await api(path, { method: "POST", body });
+        if (out.status === 401) return show("login");
+        await loadVideos();
+        await refreshCounts();
+      };
+      const buttons = [];
+      if (v.status !== "approved") {
+        const b = el("button", { type: "button", class: "btn small", text: "Approve" });
+        b.addEventListener("click", () => act({ id: v.id, status: "approved" }));
+        buttons.push(b);
+      }
+      if (v.status !== "hidden") {
+        const b = el("button", { type: "button", class: "btn ghost small", text: "Hide" });
+        b.addEventListener("click", () => act({ id: v.id, status: "hidden" }));
+        buttons.push(b);
+      }
+      const edit = el("button", { type: "button", class: "btn ghost small", text: "Edit" });
+      buttons.push(edit);
+      buttons.push(armed(el("button", { type: "button", class: "btn ghost small", text: "Delete" }), "Delete for good?", () => act({ id: v.id }, "../api/admin/videos/delete")));
+      const view = el(
+        "div",
+        { class: "vview" },
+        el("p", { class: "vhead" }, el("span", { class: "flag " + STATUS_FLAG[v.status], text: STATUS_WORD[v.status] || v.status }), el("span", { class: "muted", text: `v-s-${v.id} · sent ${whenText(v.created_at)}` + (v.contributor ? " · code " + v.contributor : "") })),
+        v.title_ar ? el("p", { class: "vtitle", dir: "rtl", lang: "ar", text: v.title_ar }) : null,
+        v.title_en ? el("p", { class: "vtitle", dir: "ltr", lang: "en", text: v.title_en }) : null,
+        el("p", { class: "sub" }, el("bdi", { text: [v.speaker_ar || v.speaker_en, v.role_ar || v.role_en].filter(Boolean).join(" · ") }), " · " + (BY_WORD[v.by] || v.by) + " · " + (LANG_WORD[v.lang] || v.lang) + (v.minutes ? ` · ${v.minutes} min` : "") + (v.shelf ? " · shelf " + v.shelf : "")),
+        el("p", { class: "vlink" }, el("a", { href: v.url, target: "_blank", rel: "noopener noreferrer", dir: "ltr", text: v.url })),
+        el("div", { class: "row tight" }, ...buttons)
+      );
+      edit.addEventListener("click", () => {
+        const form = editForm(v, async (saved) => {
+          form.replaceWith(view);
+          if (saved) await loadVideos();
+        });
+        view.replaceWith(form);
+        form.querySelector("input").focus();
+      });
+      item.append(view);
+      return item;
+    })
+  );
+}
+
+async function refreshCounts() {
+  const out = await api("../api/admin/summary?days=" + days);
+  if (out.ok && out.data) {
+    summary = out.data;
+    drawStatus();
+    const waiting = summary.videos ? summary.videos.pending : 0;
+    $("videos-pending").hidden = !waiting;
+    $("videos-pending").textContent = waiting ? n(waiting) + " waiting" : "";
+  }
+}
+
 /* --------------------------------------------------- wiring --------------------------------------------------- */
+
+for (const name of ["figures", "videos"]) $("tab-" + name).addEventListener("click", () => selectTab(name));
+$("tab-figures").parentElement.addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const next = tab === "figures" ? "videos" : "figures";
+  selectTab(next);
+  $("tab-" + next).focus();
+});
+for (const b of document.querySelectorAll("[data-vfilter]")) {
+  b.addEventListener("click", () => {
+    vfilter = b.dataset.vfilter;
+    for (const other of document.querySelectorAll("[data-vfilter]")) other.setAttribute("aria-pressed", String(other === b));
+    if (vdata) drawVideos();
+  });
+}
+$("contrib-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const label = $("contrib-label").value.trim();
+  const msg = $("contrib-msg");
+  const out = await api("../api/admin/contributors", { method: "POST", body: { label, by: $("contrib-by").value } });
+  if (out.status === 401) return show("login");
+  if (!out.ok) {
+    msg.className = "msg bad";
+    msg.textContent = errorText(out.data);
+    return;
+  }
+  msg.className = "msg";
+  msg.textContent = "";
+  $("contrib-label").value = "";
+  showSecret(out.data.contributor.code, out.data.pin, out.data.contributor.label);
+  await loadVideos();
+});
 
 $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -440,10 +743,10 @@ for (const b of document.querySelectorAll(".range .seg")) {
     load();
   });
 }
-for (const b of document.querySelectorAll(".filters .seg")) {
+for (const b of document.querySelectorAll(".filters .seg[data-filter]")) {
   b.addEventListener("click", () => {
     filter = b.dataset.filter;
-    for (const other of document.querySelectorAll(".filters .seg")) other.setAttribute("aria-pressed", String(other === b));
+    for (const other of document.querySelectorAll(".filters .seg[data-filter]")) other.setAttribute("aria-pressed", String(other === b));
     if (summary) drawReview();
   });
 }

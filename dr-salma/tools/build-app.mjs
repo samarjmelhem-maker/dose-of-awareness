@@ -488,8 +488,15 @@ function sentencesOf(text, max = 200) {
   return out || clean.slice(0, max);
 }
 
-// A title: the first sentence, without its full stop.
-const headline = (text) => sentencesOf(text, 110).replace(/[.。]+$/, "");
+// A title: the first sentence, without its full stop. A bare verdict at the start ("True.", «صحيح.») is skipped.
+const VERDICT_ONLY = /^(?:(?:this|that|it) is |it's )?(?:true|partly(?: true)?|false|correct|not true|right|wrong)[.!]?$|^(?:هذا |هذه )?(?:صحيح|صحيحة|خطأ|غير صحيح|صحيح جزئيًا|صحيح جزئيا|صحيح جزئياً)[.!]?$/i;
+function skipVerdict(text) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  const match = /^.+?[.!؟?](?=\s|$)/.exec(clean);
+  if (match && match[0].length < 26 && VERDICT_ONLY.test(match[0].trim()) && clean.length > match[0].length) return clean.slice(match[0].length).trim();
+  return clean;
+}
+const headline = (text) => sentencesOf(skipVerdict(text), 110).replace(/[.。]+$/, "");
 
 const SHARE_WORDS = {
   ar: { open: "افتح في التطبيق", going: "ننقلك الآن إلى التطبيق. إن لم يحدث ذلك، اضغط الرابط.", fact: "الحقيقة", journey: "رحلة المطاعيم", journeyText: "مواعيد مطاعيم الطفل خطوة بخطوة، مع مصدر كل معلومة.", appText: "نصائح تعليمية عن المطاعيم وصحة المرأة والطفل، مع مصدر كل معلومة." },
@@ -551,66 +558,74 @@ async function writeSharePages() {
   items.push({ kind: "journey", id: "", route: "journey", title: (lang) => SHARE_WORDS[lang].journey, text: (lang) => SHARE_WORDS[lang].journeyText });
   items.push({ kind: "app", id: "", route: "talk", title: (lang) => pick(who, lang), text: (lang) => SHARE_WORDS[lang].appText });
 
-  const folder = path.join(pub, "s");
-  await mkdir(folder, { recursive: true });
-  const written = new Set();
-  let changed = 0;
-  for (const item of items) {
-    for (const lang of ["ar", "en"]) {
-      const base = item.kind === "journey" || item.kind === "app" ? item.kind : item.kind + "-" + safeId(item.id);
-      const name = base + (lang === "en" ? "-en" : "") + ".html";
-      if (written.has(name)) continue;
-      const words = SHARE_WORDS[lang];
-      const title = item.kind === "app" ? item.title(lang) : item.title(lang) + " · " + pick(who, lang);
-      const text = item.text(lang);
-      const target = "../index.html" + (lang === "en" ? "?lang=en" : "") + "#" + item.route;
-      const picture = item.image || "assets/img/share.png";
-      const pictureUrl = site ? site + "/" + picture : "../" + picture;
-      const page = [
-        "<!DOCTYPE html>",
-        `<html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">`,
-        "<head>",
-        '<meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        `<title>${esc(title)}</title>`,
-        `<meta name="description" content="${esc(text)}">`,
-        '<meta name="robots" content="noindex, follow">',
-        '<meta property="og:type" content="website">',
-        `<meta property="og:site_name" content="${esc(pick(who, lang))}">`,
-        `<meta property="og:title" content="${esc(title)}">`,
-        `<meta property="og:description" content="${esc(text)}">`,
-        `<meta property="og:image" content="${esc(pictureUrl)}">`,
-        `<meta property="og:locale" content="${lang === "ar" ? "ar_JO" : "en_GB"}">`,
-        site ? `<meta property="og:url" content="${esc(site + "/s/" + name)}">` : "",
-        `<meta name="twitter:card" content="${item.image ? "summary" : "summary_large_image"}">`,
-        `<meta http-equiv="refresh" content="0; url=${esc(target)}">`,
-        '<style>body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#FFFDF9;color:#16264F;line-height:1.7}a{color:#0B67B2;font-weight:700}</style>',
-        "</head>",
-        "<body>",
-        `<h1>${esc(item.title(lang))}</h1>`,
-        `<p>${esc(text)}</p>`,
-        `<p>${esc(words.going)}</p>`,
-        `<p><a href="${esc(target)}">${esc(words.open)}</a></p>`,
-        "</body>",
-        "</html>",
-        "",
-      ].filter((line) => line !== "").join("\n");
-      written.add(name);
-      const file = path.join(folder, name);
-      if ((await readFile(file, "utf8").catch(() => "")) !== page) {
-        await writeFile(file, page);
-        changed += 1;
+  // Two sets: s/ opens the page inside the merged app, s/solo/ opens her own app (?solo=1), so that a link shared
+  // from her own app comes back to it.
+  let total = 0, changed = 0, removed = 0;
+  for (const solo of [false, true]) {
+    const folder = solo ? path.join(pub, "s", "solo") : path.join(pub, "s");
+    const up = solo ? "../../" : "../";
+    const sub = solo ? "s/solo/" : "s/";
+    const owner = solo && config.appName ? config.appName : who;
+    await mkdir(folder, { recursive: true });
+    const written = new Set();
+    for (const item of items) {
+      for (const lang of ["ar", "en"]) {
+        const base = item.kind === "journey" || item.kind === "app" ? item.kind : item.kind + "-" + safeId(item.id);
+        const name = base + (lang === "en" ? "-en" : "") + ".html";
+        if (written.has(name)) continue;
+        const words = SHARE_WORDS[lang];
+        const title = item.kind === "app" ? pick(owner, lang) : item.title(lang) + " · " + pick(who, lang);
+        const text = item.text(lang);
+        const query = [lang === "en" ? "lang=en" : "", solo ? "solo=1" : ""].filter(Boolean).join("&");
+        const target = up + "index.html" + (query ? "?" + query : "") + "#" + item.route;
+        const picture = item.image || "assets/img/share.png";
+        const pictureUrl = site ? site + "/" + picture : up + picture;
+        const page = [
+          "<!DOCTYPE html>",
+          `<html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">`,
+          "<head>",
+          '<meta charset="utf-8">',
+          '<meta name="viewport" content="width=device-width, initial-scale=1">',
+          `<title>${esc(title)}</title>`,
+          `<meta name="description" content="${esc(text)}">`,
+          '<meta name="robots" content="noindex, follow">',
+          '<meta property="og:type" content="website">',
+          `<meta property="og:site_name" content="${esc(pick(owner, lang))}">`,
+          `<meta property="og:title" content="${esc(title)}">`,
+          `<meta property="og:description" content="${esc(text)}">`,
+          `<meta property="og:image" content="${esc(pictureUrl)}">`,
+          `<meta property="og:locale" content="${lang === "ar" ? "ar_JO" : "en_GB"}">`,
+          site ? `<meta property="og:url" content="${esc(site + "/" + sub + name)}">` : "",
+          `<meta name="twitter:card" content="${item.image ? "summary" : "summary_large_image"}">`,
+          `<meta http-equiv="refresh" content="0; url=${esc(target)}">`,
+          '<style>body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#FFFDF9;color:#16264F;line-height:1.7}a{color:#0B67B2;font-weight:700}</style>',
+          "</head>",
+          "<body>",
+          `<h1>${esc(item.title(lang))}</h1>`,
+          `<p>${esc(text)}</p>`,
+          `<p>${esc(words.going)}</p>`,
+          `<p><a href="${esc(target)}">${esc(words.open)}</a></p>`,
+          "</body>",
+          "</html>",
+          "",
+        ].filter((line) => line !== "").join("\n");
+        written.add(name);
+        const file = path.join(folder, name);
+        if ((await readFile(file, "utf8").catch(() => "")) !== page) {
+          await writeFile(file, page);
+          changed += 1;
+        }
       }
     }
-  }
-  let removed = 0;
-  for (const entry of await readdir(folder).catch(() => [])) {
-    if (entry.endsWith(".html") && !written.has(entry)) {
-      await unlink(path.join(folder, entry));
-      removed += 1;
+    for (const entry of await readdir(folder).catch(() => [])) {
+      if (entry.endsWith(".html") && !written.has(entry)) {
+        await unlink(path.join(folder, entry));
+        removed += 1;
+      }
     }
+    total += written.size;
   }
-  notes.push(`Share pages in public/s/: ${written.size} (${changed} written, ${removed} removed). Links ${site ? "use " + site : "use the page's own address, as siteUrl in config.js is empty"}.`);
+  notes.push(`Share pages in public/s/ and public/s/solo/: ${total} (${changed} written, ${removed} removed). Links ${site ? "use " + site : "use the page's own address, as siteUrl in config.js is empty"}.`);
 }
 
 async function writeOfflineFile() {

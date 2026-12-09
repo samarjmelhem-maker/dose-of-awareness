@@ -7,7 +7,9 @@
 // What it proves: danger signs never reach the AI; a question button returns the reviewed text word for word; an
 //   unknown question is generated once, checked, and then served from the store; a reply that strays becomes the
 //   "to the best of my verified information" answer; the limits hold; the logbook needs the supervisor's cookie;
-//   spreadsheet exports cannot run formulas; and no network address is stored anywhere.
+//   spreadsheet exports cannot run formulas; video links need a contributor's code and PIN, an https address on an
+//   allowed site and the supervisor's approval; shares are counted by kind and channel only; and no network address
+//   is stored anywhere.
 
 import http from "node:http";
 import { spawn } from "node:child_process";
@@ -223,7 +225,8 @@ const A = await startApp({
   RATE_ASK_PER_MIN: "5000",
   RATE_EVENT_PER_MIN: "5000",
   RATE_FEEDBACK_PER_MIN: "5000",
-  RATE_SPEAK_PER_MIN: "5000"
+  RATE_SPEAK_PER_MIN: "5000",
+  RATE_SUBMIT_PER_15_MIN: "5000"
 });
 
 section("1. Health, headers and pages");
@@ -742,6 +745,212 @@ section("12. The browser's side of the API (engine-server.js)");
   check("the served flag file is a module that exports true", flagModule.serverHere === true);
 }
 
+section("15. Videos sent by contributors, the Videos tab, and shares");
+{
+  const bv = await import(pathToFileURL(path.join(root, "tools", "build-videos.mjs")).href);
+  const sv = await import(pathToFileURL(path.join(root, "server", "lib", "videos.js")).href);
+  check("the server's video sites are the build tool's", JSON.stringify(sv.HOSTS) === JSON.stringify(bv.HOSTS) && JSON.stringify(sv.EMBEDDABLE) === JSON.stringify(bv.EMBEDDABLE));
+  const samples = ["https://www.youtube.com/watch?v=abc123def45", "http://youtu.be/abc", "https://evil.example/x", "https://user:pw@vimeo.com/1", "not a link", "https://www.tiktok.com/@a/video/1"];
+  check("the server's link rule is the build tool's rule", samples.every((u) => sv.linkProblem(u) === bv.linkProblem(u)));
+
+  // CSP: frames from the app itself only, unless VIDEO_EMBED is on.
+  const h = await call(A, "/api/health");
+  const csp = h.headers.get("content-security-policy") || "";
+  check("CSP: media from the server itself", /media-src 'self'/.test(csp));
+  check("CSP: with embedding off, frames from the app itself only", /frame-src 'self'(;|$)/.test(csp) && !/youtube|vimeo/.test(csp), csp);
+  const E = await startApp({ VIDEO_EMBED: "on" });
+  const cspOn = (await call(E, "/api/health")).headers.get("content-security-policy") || "";
+  const frames = (cspOn.match(/frame-src ([^;]+)/) || [])[1] || "";
+  check("CSP: with VIDEO_EMBED on, frames only from the embeddable video sites", /'self'/.test(frames) && /https:\/\/www\.youtube-nocookie\.com/.test(frames) && /https:\/\/player\.vimeo\.com/.test(frames) && !/facebook|tiktok|instagram|\*/.test(frames), frames);
+  check("CSP: embedding opens no other door", /default-src 'self'/.test(cspOn) && /script-src 'self'(;|$)/.test(cspOn) && /connect-src 'self'(;|$)/.test(cspOn));
+
+  // Signed in again for this part.
+  const signIn = await call(A, "/admin/login", { method: "POST", body: { password: "a long supervisor sentence 42" }, type: "application/json" });
+  const auth = { Cookie: (signIn.headers.get("set-cookie") || "").split(";")[0] };
+  const admin = (route, body) => call(A, route, { method: "POST", body, type: "application/json", headers: auth });
+
+  // Contributor codes.
+  const noAuth = await call(A, "/api/admin/contributors", { method: "POST", body: { label: "Dr X", by: "doctor" }, type: "application/json" });
+  check("making a contributor code needs the supervisor's cookie", noAuth.status === 401);
+  const crossMake = await call(A, "/api/admin/contributors", { method: "POST", body: { label: "Dr X", by: "doctor" }, type: "application/json", headers: { ...auth, Origin: "https://elsewhere.example" } });
+  check("a code made from another site is refused", crossMake.status === 403);
+  const made = await admin("/api/admin/contributors", { label: "Dr Hana, paediatrics", by: "doctor" });
+  const doc = made.data?.contributor || {};
+  const pin = made.data?.pin || "";
+  check("a contributor code is made with a six-digit PIN", made.status === 201 && /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(doc.code || "") && /^\d{6}$/.test(pin), JSON.stringify(made.data));
+  const sup = await admin("/api/admin/contributors", { label: "The supervisor", by: "supervisor" });
+  const badBy = await admin("/api/admin/contributors", { label: "Someone", by: "visitor" });
+  check("a code must be for a doctor or the supervisor", badBy.status === 400);
+  const formulaLabel = await admin("/api/admin/contributors", { label: "=HYPERLINK(1)", by: "doctor" });
+  check("a code's label may not be a formula", formulaLabel.status === 400 && formulaLabel.data?.error === "formula");
+  const listed = await call(A, "/api/admin/videos", { headers: auth });
+  check("the Videos tab lists the codes without their PINs", listed.status === 200 && listed.data.contributors.length === 2 && !listed.text.includes(pin) && !/pin_hash|pin_salt/.test(listed.text));
+  const stored = A.database.db.prepare("SELECT pin_hash, pin_salt FROM contributors").all();
+  check("the PIN itself is not stored", stored.length === 2 && stored.every((r) => r.pin_hash.length === 64 && !r.pin_hash.includes(pin)));
+
+  const link = "https://www.youtube.com/watch?v=Abc123def45";
+  const good = { code: doc.code, pin, url: link, title: "Fever in babies: when to see a doctor", speakerName: "Dr Hana Saleh", speakerRole: "Paediatrician", lang: "en", minutes: 2.5, summary: "Three signs that mean a baby with fever should be seen today." };
+  const submit = (body, app = A, headers = {}) => call(app, "/api/videos/submit", { method: "POST", body, headers });
+
+  // Refusals.
+  const wrongPin = await submit({ ...good, pin: pin === "000000" ? "111111" : "000000" });
+  check("a wrong PIN is refused", wrongPin.status === 401 && wrongPin.data?.error === "code");
+  const wrongCode = await submit({ ...good, code: "ZZZZ-ZZZZ" });
+  check("an unknown code is refused the same way", wrongCode.status === 401 && wrongCode.data?.error === "code");
+  const shortPin = await submit({ ...good, pin: "12345" });
+  check("a PIN that is not six digits is refused", shortPin.status === 401);
+  const lowerCode = await submit({ ...good, code: doc.code.toLowerCase().replace("-", " "), url: "https://evil.example/watch" });
+  check("a link on a site that is not allowed is refused (the code is read without case or spaces)", lowerCode.status === 400 && lowerCode.data?.error === "link" && /not on the list/.test(lowerCode.data.reason || ""), JSON.stringify(lowerCode.data));
+  const plain = await submit({ ...good, url: "http://www.youtube.com/watch?v=Abc123def45" });
+  check("an http link is refused", plain.status === 400 && plain.data?.error === "link" && /https/.test(plain.data.reason || ""));
+  const lookalike = await submit({ ...good, url: "https://youtube.com.evil.example/watch" });
+  check("a look-alike address is refused", lookalike.status === 400 && lookalike.data?.error === "link");
+  const missing = await submit({ code: doc.code, pin, url: link, lang: "en" });
+  check("missing title, speaker and role are refused and named", missing.status === 400 && missing.data?.error === "missing" && ["title", "speaker", "role"].every((f) => missing.data.fields.includes(f)), JSON.stringify(missing.data));
+  const noLang = await submit({ ...good, lang: "fr" });
+  check("an unknown language is refused", noLang.status === 400 && noLang.data?.fields?.includes("lang"));
+  const noPin = await submit({ ...good, pin: "" });
+  check("a missing PIN is refused", noPin.status === 400 && noPin.data?.error === "missing");
+  const formula = await submit({ ...good, title: "=HYPERLINK(\"https://evil.example\",\"click\")" });
+  check("a formula in a title is refused", formula.status === 400 && formula.data?.error === "formula" && formula.data.field === "title");
+  const formula2 = await submit({ ...good, speakerRole: "+cmd|' /C calc'!A0" });
+  check("a formula in the speaker's role is refused", formula2.status === 400 && formula2.data?.error === "formula");
+  const badMinutes = await submit({ ...good, minutes: "long" });
+  check("a length that is not a number is refused", badMinutes.status === 400 && badMinutes.data?.error === "minutes");
+  const cross = await submit(good, A, { Origin: "https://elsewhere.example" });
+  check("a link sent from a page on another site is refused", cross.status === 403);
+  check("no refused video was saved", A.database.db.prepare("SELECT COUNT(*) AS c FROM videos").get().c === 0);
+
+  // Accepted.
+  const ok = await submit(good);
+  check("a good link is accepted and waits for approval", ok.status === 201 && ok.data?.status === "pending" && /^v-s-\d+$/.test(ok.data.id || ""));
+  const ar = await submit({ code: sup.data.contributor.code, pin: sup.data.pin, url: "https://youtu.be/Xyz987abc12", title: "الرضاعة الطبيعية في الأيام الأولى", speakerName: "د. ريم", speakerRole: "مشرفة الحملة", lang: "ar" });
+  check("an Arabic link from the supervisor is accepted", ar.status === 201);
+  const pub0 = await call(A, "/api/videos");
+  check("a waiting video is not listed to the app", pub0.status === 200 && Array.isArray(pub0.data?.items) && pub0.data.items.length === 0);
+
+  // Approve, edit, hide, delete.
+  const all = (await call(A, "/api/admin/videos", { headers: auth })).data;
+  const en = all.videos.find((v) => v.title_en.startsWith("Fever"));
+  const arV = all.videos.find((v) => v.title_ar.startsWith("الرضاعة"));
+  check("the Videos tab shows both, waiting, with their codes", all.counts.pending === 2 && en?.contributor === doc.code && en.by === "doctor" && arV?.by === "supervisor");
+  check("a stored video keeps the link, the texts and the code only", en && Object.keys(en).sort().join(",") === "by,contributor,created_at,id,lang,minutes,role_ar,role_en,shelf,speaker_ar,speaker_en,status,summary_ar,summary_en,title_ar,title_en,topics,updated_at,url", Object.keys(en || {}).join(","));
+  const noAuthApprove = await call(A, "/api/admin/videos/status", { method: "POST", body: { id: en.id, status: "approved" }, type: "application/json" });
+  check("approving needs the supervisor's cookie", noAuthApprove.status === 401);
+  const approve = await admin("/api/admin/videos/status", { id: en.id, status: "approved" });
+  check("the supervisor approves a video", approve.status === 200);
+  const odd = await admin("/api/admin/videos/status", { id: en.id, status: "published" });
+  check("an unknown decision is refused", odd.status === 400);
+  const topicId = hasTopics ? health.topics.find((t) => t.group === "children")?.id || health.topics[0].id : "";
+  const edit = await admin("/api/admin/videos/edit", { id: en.id, title: { ar: "الحرارة عند الرضّع: متى نراجع الطبيب؟", en: "Fever in babies: when to see a doctor" }, speaker: { name: { ar: "د. هناء صالح", en: "Dr Hana Saleh" }, role: { ar: "طبيبة أطفال", en: "Paediatrician" } }, summary: { ar: "ثلاث علامات تعني أن الرضيع المصاب بالحرارة يحتاج إلى مراجعة الطبيب اليوم.", en: "Three signs that mean a baby with fever should be seen today." }, shelf: "children", topics: topicId ? [topicId] : [] });
+  check("the supervisor edits the texts in both languages, the shelf and the topic", edit.status === 200 && edit.data?.video?.title_ar.startsWith("الحرارة") && edit.data.video.shelf === "children", JSON.stringify(edit.data));
+  const editFormula = await admin("/api/admin/videos/edit", { id: en.id, title: { ar: "", en: "@SUM(1+1)" } });
+  check("an edit may not bring in a formula", editFormula.status === 400 && editFormula.data?.error === "formula");
+  const editLink = await admin("/api/admin/videos/edit", { id: en.id, url: "http://www.youtube.com/x" });
+  check("an edit may not bring in an http link", editLink.status === 400 && editLink.data?.error === "link");
+  const editTopic = await admin("/api/admin/videos/edit", { id: en.id, topics: ["no-such-topic"] });
+  check("an edit may not name an unknown topic", editTopic.status === 400);
+  const editNone = await admin("/api/admin/videos/edit", { id: 99999, title: "x y" });
+  check("editing a video that does not exist says so", editNone.status === 404);
+
+  const pub = await call(A, "/api/videos");
+  const item = pub.data?.items?.[0] || {};
+  check("the app's list holds the approved video only", pub.status === 200 && pub.data.items.length === 1 && item.id === "v-s-" + en.id);
+  check("listed in the item shape of kb/authored/videos.json", item.title?.ar && item.title.en && item.summary?.en && item.speaker?.name?.en === "Dr Hana Saleh" && item.speaker.role.ar === "طبيبة أطفال" && item.lang === "en" && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && item.minutes === 2.5 && item.source?.kind === "link" && item.source.url === link && item.source.poster === "" && item.reviewed === true && Array.isArray(item.cards) && item.shelf === "children", JSON.stringify(item));
+  check("\"by\" comes from the contributor's code", item.by === "doctor");
+  check("the list names its allowed and embeddable sites", Array.isArray(pub.data.hosts) && pub.data.hosts.includes("youtu.be") && Array.isArray(pub.data.embeddable));
+  check("the list says nothing about the sender's code", !pub.text.includes(doc.code) && !/contributor/.test(pub.text));
+  check("an approved video, once its texts are in both languages, passes the build tool's own check", bv.checkVideo(item).length === 0, bv.checkVideo(item).join("; "));
+  check("the list may be kept for a minute", /max-age=60/.test(pub.headers.get("cache-control") || ""));
+  const fromSite = await call(A, "/api/videos", { headers: { Origin: "capacitor://localhost" } });
+  check("the phone app may read the list", fromSite.headers.get("access-control-allow-origin") === "capacitor://localhost");
+
+  await admin("/api/admin/videos/status", { id: arV.id, status: "approved" });
+  const arItem = (await call(A, "/api/videos")).data.items.find((x) => x.id === "v-s-" + arV.id);
+  check("a video in one language fills the other language's fields with the same text", arItem && arItem.title.en === arItem.title.ar && arItem.by === "supervisor" && arItem.lang === "ar");
+  await admin("/api/admin/videos/status", { id: arV.id, status: "hidden" });
+  check("a hidden video leaves the app's list", !(await call(A, "/api/videos")).data.items.some((x) => x.id === "v-s-" + arV.id));
+
+  // CSV.
+  await submit({ ...good, title: "Sore throat in children", speakerRole: "Paediatrician" });
+  const csv = await call(A, "/api/admin/export/videos.csv", { headers: auth });
+  check("videos export is a spreadsheet file", csv.status === 200 && /text\/csv/.test(csv.headers.get("content-type") || "") && csv.text.includes('"Dr Hana Saleh"') && csv.text.includes("v-s-" + en.id));
+  check("videos export: no raw formula cell", !/(^|,)"[=+\-@]/m.test(csv.text.replace(/^﻿/, "")));
+  A.database.db.prepare("UPDATE videos SET summary_en = '=1+1' WHERE id = ?").run(en.id);
+  const csv2 = await call(A, "/api/admin/export/videos.csv", { headers: auth });
+  check("videos export: a formula that reached the database is neutralised", csv2.text.includes(`"'=1+1"`));
+  const ccsv = await call(A, "/api/admin/export/contributors.csv", { headers: auth });
+  check("contributors export has the codes and no PIN", ccsv.status === 200 && ccsv.text.includes(doc.code) && !ccsv.text.includes(pin) && !/pin/i.test(ccsv.text.split("\r\n")[0]));
+  const noAuthCsv = await call(A, "/api/admin/export/videos.csv");
+  check("videos export needs the cookie", noAuthCsv.status === 401);
+
+  // A new PIN, a paused code, a deleted code.
+  const newPin = await admin("/api/admin/contributors/pin", { code: doc.code });
+  check("a new PIN can be made", newPin.status === 200 && /^\d{6}$/.test(newPin.data?.pin || ""));
+  const oldPin = await submit({ ...good, pin });
+  check("the old PIN stops working", newPin.data?.pin === pin || oldPin.status === 401);
+  await admin("/api/admin/contributors/active", { code: doc.code, active: false });
+  const paused = await submit({ ...good, pin: newPin.data.pin });
+  check("a paused code is refused", paused.status === 401);
+  await admin("/api/admin/contributors/active", { code: doc.code, active: true });
+  check("an allowed-again code works", (await submit({ ...good, pin: newPin.data.pin, title: "Ear pain in children" })).status === 201);
+  const delC = await admin("/api/admin/contributors/delete", { code: sup.data.contributor.code });
+  check("a code can be deleted", delC.status === 200 && (await submit({ ...good, code: sup.data.contributor.code, pin: sup.data.pin })).status === 401);
+  const delV = await admin("/api/admin/videos/delete", { id: en.id });
+  check("a video can be deleted", delV.status === 200 && !(await call(A, "/api/videos")).data.items.length);
+  const delAgain = await admin("/api/admin/videos/delete", { id: en.id });
+  check("deleting it twice says it is gone", delAgain.status === 404);
+
+  // The send page.
+  const page = await call(A, "/send-video");
+  check("the page for sending a video is served", page.status === 200 && /api\/videos\/submit/.test((await call(A, "/admin/send-video.js")).text) && /<form id="send-form"/.test(page.text) && /noindex/.test(page.headers.get("x-robots-tag") || ""));
+  check("the send page has no inline script or style", !/<script(?![^>]*\bsrc=)/i.test(page.text) && !/<style|\sstyle=|\son[a-z]+=/i.test(page.text));
+  const tab = await call(A, "/admin/");
+  check("the logbook has a Videos tab and a Shares card", /id="tab-videos"/.test(tab.text) && /id="h-shares"/.test(tab.text) && /export\/videos\.csv/.test(tab.text));
+
+  // Too many requests.
+  const R = await startApp({ ADMIN_PASSWORD: "another long supervisor sentence", RATE_SUBMIT_PER_15_MIN: "3", RATE_CODE_FAILURES_PER_HOUR: "3" });
+  const rIn = await call(R, "/admin/login", { method: "POST", body: { password: "another long supervisor sentence" }, type: "application/json" });
+  const rAuth = { Cookie: (rIn.headers.get("set-cookie") || "").split(";")[0] };
+  const rMade = (await call(R, "/api/admin/contributors", { method: "POST", body: { label: "Dr Lina", by: "doctor" }, type: "application/json", headers: rAuth })).data;
+  const tries = [];
+  for (let i = 0; i < 5; i++) tries.push((await submit({ ...good, code: rMade.contributor.code, pin: rMade.pin, title: "Film " + (i + 1) }, R)).status);
+  check("too many links from one visitor: refused with a wait time", tries.slice(0, 3).every((s) => s === 201) && tries[3] === 429 && tries[4] === 429, tries.join(","));
+  const rate = await submit(good, R);
+  check("the refusal says when to try again", rate.status === 429 && Number(rate.headers.get("retry-after")) > 0);
+  const rest = [];
+  for (const ip of ["198.51.100.21", "198.51.100.22", "198.51.100.23", "198.51.100.24"]) rest.push((await submit({ ...good, code: rMade.contributor.code, pin: "999999" === rMade.pin ? "888888" : "999999" }, R, { "X-Forwarded-For": ip })).status);
+  const rightAfter = await submit({ ...good, code: rMade.contributor.code, pin: rMade.pin }, R, { "X-Forwarded-For": "198.51.100.25" });
+  check("after too many wrong PINs the code rests, even from other addresses and with the right PIN", rest.slice(0, 3).every((s) => s === 401) && rest[3] === 429 && rightAfter.status === 429, rest.join(",") + " / " + rightAfter.status);
+
+  // Shares.
+  const share = (body) => call(A, "/api/event", { method: "POST", body });
+  const s1 = await share({ name: "share", kind: "video", channel: "whatsapp", lang: "ar" });
+  await share({ name: "share", kind: "video", channel: "whatsapp", lang: "ar" });
+  const s2 = await share({ name: "share.rumour.copy", lang: "en" });
+  check("a share is counted with its kind and channel", s1.status === 202 && s2.status === 202);
+  const rows = A.database.db.prepare("SELECT kind, channel, lang, n FROM shares ORDER BY kind").all();
+  check("shares are daily counts by kind and channel, nothing else", rows.length === 2 && rows[1].kind === "video" && rows[1].channel === "whatsapp" && rows[1].n === 2 && rows[0].kind === "rumour" && rows[0].channel === "copy", JSON.stringify(rows));
+  check("shares are also in the day's counts", A.database.db.prepare("SELECT SUM(n) AS n FROM events WHERE name = 'share'").get().n === 3);
+  const badKind = await share({ name: "share", kind: "password", channel: "whatsapp" });
+  const badChannel = await share({ name: "share.video.email" });
+  const extra = await share({ name: "share.video.whatsapp.v-film-flu" });
+  check("a share of an unknown kind or channel, or naming an item, is refused", badKind.status === 400 && badChannel.status === 400 && extra.status === 400);
+  const { createServerEngine } = await import(pathToFileURL(path.join(root, "public", "assets", "js", "core", "engine-server.js")).href);
+  const engine = createServerEngine({ config: { api: { base: A.url } }, env: { storage: null, fetch: (url, init = {}) => fetch(url, { ...init, headers: { ...(init.headers || {}), "X-Forwarded-For": VISITOR } }) } });
+  await engine.probe();
+  engine.event("share.topic.telegram", { lang: "en", route: "topic" });
+  await new Promise((r) => setTimeout(r, 150));
+  check("the app's own counter can send a share as one name", A.database.db.prepare("SELECT n FROM shares WHERE kind = 'topic' AND channel = 'telegram'").get()?.n === 1);
+  const sum = await call(A, "/api/admin/summary?days=7", { headers: auth });
+  check("the logbook counts shares by day, kind and channel", sum.status === 200 && sum.data.days[0].shares === 4 && sum.data.shares.total === 4 && sum.data.shares.kinds[0].name === "video" && sum.data.shares.kinds[0].n === 2 && sum.data.shares.channels.some((c) => c.name === "telegram"), JSON.stringify(sum.data?.shares));
+  check("the logbook shows the videos waiting", sum.data.videos && typeof sum.data.videos.pending === "number");
+  const scsv = await call(A, "/api/admin/export/shares.csv", { headers: auth });
+  check("shares export", scsv.status === 200 && scsv.text.includes('"whatsapp"'));
+  const dcsv = await call(A, "/api/admin/export/daily.csv", { headers: auth });
+  check("the daily export has a shares column", /"day","visits","shares"/.test(dcsv.text));
+}
+
 section("13. Nothing about the visitor is stored");
 {
   const needles = [VISITOR, "198.51.100.9", "127.0.0.1", "::1", "::ffff:"];
@@ -773,7 +982,7 @@ section("13. Nothing about the visitor is stored");
   }
   check(`no network address in any table or file (${cells} values read)`, found.length === 0 && cells > 100, found.join(", "));
   const names = A.database.db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((t) => t.name).filter((x) => !x.startsWith("sqlite_")).sort();
-  check("the tables are the expected ones", names.join(",") === "answers,cache,events,feedback,gaps,meta,review,review_log,usage", names.join(","));
+  check("the tables are the expected ones", names.join(",") === "answers,cache,contributors,events,feedback,gaps,meta,review,review_log,shares,usage,videos", names.join(","));
   const cols = names.flatMap((t) => A.database.db.prepare(`PRAGMA table_info("${t}")`).all().map((c) => c.name));
   check("no column for an address, a name or a device", !cols.some((c) => /(^|_)(ip|addr|address|agent|device|user|name_of|phone|email)($|_)/i.test(c) && c !== "name"), cols.join(","));
 }

@@ -328,7 +328,14 @@ html[lang="en"] .idcard__name { font-family: var(--font); font-size: 1.6rem; fon
 
 .vfilters { display: flex; flex-wrap: wrap; gap: 6px; }
 .vfilters .chip { min-height: 44px; padding: 4px 14px; border-radius: 999px; font-weight: 600; }
-.mresult { position: relative; }
+.vfilter__n { font-weight: 400; }
+/* on a narrow screen the filters keep to one line that slides sideways, so the list starts high on the screen */
+@media (max-width: 599px) {
+  .vfilters { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 2px 4px; scroll-padding-inline: 8px; }
+  .vfilters::-webkit-scrollbar { display: none; }
+  .vfilters .chip { flex: 0 0 auto; white-space: nowrap; }
+}
+.mresult { position: relative; scroll-margin-top: calc(var(--top-h) + 10px); }
 .mresult .mcard__stamp { position: static; align-self: flex-start; margin-top: var(--s1); font-size: 1.25rem; padding: 0 14px 6px; border-width: 3px; }
 html[lang="en"] .mresult .mcard__stamp { font-size: .95rem; padding: 3px 12px; }
 .mresult .rcard { padding: var(--s4); border-radius: var(--radius-s); background: #fff; }
@@ -394,6 +401,8 @@ html[lang="en"] .mresult .mcard__stamp { font-size: .95rem; padding: 3px 12px; }
 .vone__summary { font-size: 1.05rem; }
 .vone__topics { display: flex; flex-direction: column; gap: 6px; }
 .vone__acts .btn { flex: 1 1 160px; }
+/* below about 440 px the two actions stack, the main one first, so no label wraps inside its button */
+@media (max-width: 439px) { .vone__acts .btn, .mresult__btns .btn { flex: 1 1 100%; } }
 .vrelated { display: flex; flex-direction: column; gap: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--line); }
 .vrelated > h2 { font-size: var(--t-l); }
 .topic__films:empty { display: none; }

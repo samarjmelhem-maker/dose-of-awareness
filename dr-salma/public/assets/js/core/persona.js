@@ -286,7 +286,7 @@ const CORRECTION = {
 //   verdict "rumour": the fact · "A common rumour says: …" · why · "So, to be clear: …" (the fact in a few words)
 //   verdict "fact":   "This is a fact: …" · the fact · why
 //   verdict "partly": the fact (what is true) · "You may hear this: … Only part of it is true." · why · the fact again
-// brief: the fact in a few words (its first sentence); empty for an older statement, whose reviewed answer stands whole.
+// brief: the fact in a few words; empty for an older statement that has none of its own, whose reviewed answer stands whole.
 export function correction(verdict, lang, { statement = "", fact = "", why = "", brief = "" } = {}) {
   const l = pick(lang);
   const c = CORRECTION[l];

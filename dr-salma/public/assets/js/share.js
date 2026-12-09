@@ -7,7 +7,7 @@
 //     links that open on their own sites, "Copy the link" (with a field to copy by hand where copying is refused) and
 //     "Save the picture" when there is one.
 //   Every text carries the campaign's name and a link back. A rumour is never shared without its fact: the fact
-//   comes first. The link is a small share page (s/<kind>-<id>.html, written by tools/build-app.mjs) on the public
+//   comes first. The link is a small share page (s/<kind>-<id>.html, or s/solo/ from her own app, written by tools/build-app.mjs) on the public
 //   address in config.js (siteUrl), or this page's own address when siteUrl is empty.
 // What it costs: nothing. Nothing is sent anywhere; the person chooses where the text goes.
 
@@ -31,7 +31,7 @@ export function pageName(kind, id, lang) {
 // The link that is shared: the share page on the public address, or this page's own address.
 export function linkFor(kind, id, lang, { siteUrl = "", alone = false } = {}) {
   const site = typeof siteUrl === "string" && /^https:\/\//i.test(siteUrl.trim()) ? siteUrl.trim().replace(/\/+$/, "") : "";
-  if (site) return site + "/s/" + pageName(kind, id, lang);
+  if (site) return site + (alone ? "/s/solo/" : "/s/") + pageName(kind, id, lang); // s/solo/ opens her own app
   let here = "";
   try { here = location.protocol === "https:" || location.protocol === "http:" ? location.origin + location.pathname : ""; } catch (e) { here = ""; }
   if (!here) return "";
@@ -64,12 +64,37 @@ export function rumourText(item, kit) {
   return [t("share.factLead") + " " + fact, statement ? t(item.verdict === "partly" ? "share.rumourLinePartly" : "share.rumourLine", { s: statement }) : ""].filter(Boolean).join("\n\n");
 }
 
+// The name of a source for a message: the publisher only (no journal or record details), in Arabic for the common
+// publishers, and kept apart from the Arabic around it when it stays in Latin letters.
+const AR_NAMES = [
+  ["World Health Organization", "منظمة الصحة العالمية"],
+  ["Centers for Disease Control", "مراكز مكافحة الأمراض والوقاية منها الأمريكية"],
+  ["CDC", "مراكز مكافحة الأمراض والوقاية منها الأمريكية"],
+  ["NHS", "هيئة الخدمات الصحية البريطانية"],
+  ["National Health Service", "هيئة الخدمات الصحية البريطانية"],
+  ["American Academy of Pediatrics", "الأكاديمية الأمريكية لطب الأطفال"],
+  ["AAP", "الأكاديمية الأمريكية لطب الأطفال"],
+  ["UNICEF", "اليونيسف"],
+  ["American College of Obstetricians and Gynecologists", "الكلية الأمريكية لأطباء النساء والتوليد"],
+  ["ACOG", "الكلية الأمريكية لأطباء النساء والتوليد"],
+  ["Ministry of Health", "وزارة الصحة"]
+];
+export function sourceLabel(name, lang, { isolate = true } = {}) {
+  const full = String(name || "").replace(/\s+/g, " ").trim();
+  if (!full) return "";
+  const short = full.split(/\s\(|;|, published| published in/)[0].trim() || full;
+  if (lang !== "ar" || /[\u0600-\u06FF]/.test(short)) return short;
+  const known = AR_NAMES.find(([en]) => short === en || short.startsWith(en + " ") || short.startsWith(en + ","));
+  if (known) return known[1];
+  return isolate ? "\u2068" + short + "\u2069" : short;
+}
+
 export function composeText(payload, kit) {
   const { t, L, config } = kit;
   const lines = [];
   if (payload.rumour) lines.push(rumourText(payload.rumour, kit));
   else if (payload.text) lines.push(payload.brief ? firstSentences(payload.text) : String(payload.text).trim());
-  if (payload.source) lines.push(t("share.source", { who: payload.source }));
+  if (payload.source) lines.push(t("share.source", { who: sourceLabel(payload.source, kit.lang) }));
   const app = config.appName && kit.alone ? L(config.appName) : "";
   lines.push(app ? t("share.signApp", { app, campaign: L(config.campaign) }) : t("share.sign", { campaign: L(config.campaign) }));
   const tag = config.share && typeof config.share.hashtag === "string" ? config.share.hashtag.replace(/^#/, "").trim() : "";
@@ -115,13 +140,7 @@ export function rumourPicture(item, kit) {
       const r = 36, cx = 48, cy = 48, cw = W - 96, ch = H - 96;
       c.beginPath(); c.moveTo(cx + r, cy); c.arcTo(cx + cw, cy, cx + cw, cy + ch, r); c.arcTo(cx + cw, cy + ch, cx, cy + ch, r); c.arcTo(cx, cy + ch, cx, cy, r); c.arcTo(cx, cy, cx + cw, cy, r); c.closePath(); c.fill();
       c.fillStyle = "#0A5F67"; c.fillRect(cx, cy, cw, 22);
-      let y = 190;
-      // "Fact", large
-      c.fillStyle = "#0A7F63";
-      c.font = font(800, 104);
-      c.fillText(t("share.pic.fact"), x0, y);
-      y += 40;
-      c.fillStyle = "#16264F";
+      // the fact's size first, so that a short text sits in the middle of the card rather than at its top
       let size = 52;
       let lines;
       for (;;) {
@@ -130,24 +149,37 @@ export function rumourPicture(item, kit) {
         if (lines.length * size * 1.55 <= 560 || size <= 34) break;
         size -= 3;
       }
+      c.font = font(400, 34);
+      const saidLines = item.statement && item.verdict !== "fact" ? Math.min(3, wrap(c, "«" + item.statement + "»", width).length) : 0;
+      const tall = 144 + Math.min(12, lines.length) * size * 1.55 + (saidLines ? 70 + saidLines * 52 : 0) + (item.source ? 128 : 0);
+      let y = 190 + Math.max(0, Math.min(260, (1100 - tall) / 2));
+      // "Fact", large
+      c.fillStyle = "#0A7F63";
+      c.font = font(800, 104);
+      c.fillText(t("share.pic.fact"), x0, y);
+      y += 40;
+      c.fillStyle = "#16264F";
+      c.font = font(600, size);
       for (const line of lines.slice(0, 12)) { y += size * 1.55; c.fillText(line, x0, y); }
-      // the rumour, small, with a warning mark
+      // the rumour, small, with a warning mark ("partly true" in amber)
       if (item.statement && item.verdict !== "fact") {
         y += 70;
-        c.fillStyle = "#C22D38";
+        const partly = item.verdict === "partly";
+        c.fillStyle = partly ? "#8A5200" : "#C22D38";
         c.font = font(700, 36);
-        const label = "⚠ " + t("share.pic.rumour");
-        c.fillText(label, x0, y);
+        c.fillText("⚠ " + t(partly ? "share.pic.partly" : "share.pic.rumour"), x0, y);
         c.fillStyle = "#51607F";
         c.font = font(400, 34);
         for (const line of wrap(c, (rtl ? "«" : "“") + item.statement + (rtl ? "»" : "”"), width).slice(0, 3)) { y += 52; c.fillText(line, x0, y); }
       }
-      // the source and the campaign
+      // the source, just under the text
       c.fillStyle = "#16264F";
       c.font = font(500, 30);
       if (item.source) {
-        const src = wrap(c, t("share.pic.source", { who: item.source }), width).slice(0, 2);
-        let sy = H - 230 - (src.length - 1) * 44;
+        const src = wrap(c, t("share.pic.source", { who: sourceLabel(item.source, lang, { isolate: false }) }), width).slice(0, 2);
+        let sy = Math.min(y + 84, H - 230 - (src.length - 1) * 44);
+        c.fillStyle = "#E3D6C6"; c.fillRect(rtl ? x0 - 120 : x0, sy - 54, 120, 4);
+        c.fillStyle = "#16264F";
         for (const line of src) { c.fillText(line, x0, sy); sy += 44; }
       }
       c.fillStyle = "#0A5F67"; c.fillRect(cx, H - 170, cw, 122);
@@ -179,6 +211,7 @@ function ownSheet(payload, text, link, picture, kit) {
     { id: "x", label: "X", href: "https://x.com/intent/post?text=" + enc(text) + (link ? "&url=" + enc(link) : "") },
     { id: "telegram", label: "Telegram", href: link ? "https://t.me/share/url?url=" + enc(link) + "&text=" + enc(text) : "https://t.me/share/url?url=" + enc(text) }
   ].filter(Boolean);
+  const framed = !!(kit.env && kit.env.inFrame);
   const copyBox = el("div", { class: "share__copybox", hidden: true });
   const status = el("p", { class: "share__status", role: "status" });
   let opened = null;
@@ -189,6 +222,23 @@ function ownSheet(payload, text, link, picture, kit) {
     copyBox.hidden = false;
     try { field.focus(); field.select(); } catch (e) { /* the text is on the page either way */ }
   }
+  // Inside a frame that may not open new windows, a site link would do nothing: the whole message is offered to copy.
+  function blocked(site) {
+    const field = el("textarea", { class: "share__field share__field--all", readonly: true, dir: "auto", rows: "5", "aria-label": t("share.copyAll") });
+    field.value = full;
+    copyBox.replaceChildren(el("label", { class: "label", text: t("share.blocked", { site }) }), field);
+    copyBox.hidden = false;
+    copyBox.dataset.blocked = "true";
+    kit.announce(t("share.blocked", { site }));
+    try { field.focus(); field.select(); } catch (e) { /* the text is on the page either way */ }
+  }
+  function openOutside(event, item) {
+    if (!framed) return; // a plain link does the work
+    event.preventDefault();
+    let opened = null;
+    try { opened = window.open(item.href, "_blank"); } catch (e) { opened = null; }
+    if (!opened) blocked(item.label);
+  }
   function copy() {
     const value = link || full;
     let attempt = null;
@@ -197,7 +247,7 @@ function ownSheet(payload, text, link, picture, kit) {
     attempt.then(() => { status.textContent = t("share.copied"); kit.announce(t("share.copied")); }).catch(manual);
   }
   const grid = el("div", { class: "share__grid" },
-    targets.map((item) => el("a", { class: "share__btn", href: item.href, target: "_blank", rel: "noopener noreferrer", dataset: { channel: item.id } },
+    targets.map((item) => el("a", { class: "share__btn", href: item.href, target: "_blank", rel: "noopener noreferrer", dataset: { channel: item.id }, onClick: (event) => openOutside(event, item) },
       el("span", { class: "share__logo", dataset: { channel: item.id }, "aria-hidden": "true", text: item.label.slice(0, 1) }), el("span", { text: item.label }))),
     el("button", { class: "share__btn", type: "button", dataset: { channel: "copy" }, onClick: copy },
       el("span", { class: "share__logo", dataset: { channel: "copy" }, "aria-hidden": "true" }, kit.icon("link")), el("span", { text: t("share.copy") })));
@@ -214,8 +264,9 @@ function ownSheet(payload, text, link, picture, kit) {
       body.push(el("div", { class: "share__pic" },
         el("img", { src: url, alt: t("share.picAlt"), width: "216", height: "270" }),
         el("div", { class: "stack" },
-          el("a", { class: "btn btn--primary", href: url, download: picture.name, dataset: { act: "save-picture" } }, kit.icon("download"), t("share.save")),
-          el("p", { class: "label", text: t("share.saveHint") }))));
+          // inside a frame a download is refused: pressing and holding the picture is the way
+          framed ? null : el("a", { class: "btn btn--primary", href: url, download: picture.name, dataset: { act: "save-picture" } }, kit.icon("download"), t("share.save")),
+          el("p", { class: "label", text: t(framed ? "share.saveHold" : "share.saveHint") }))));
     }
   }
   body.push(el("p", { class: "label share__note", text: t("share.note") }));

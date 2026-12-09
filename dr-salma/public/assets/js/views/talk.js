@@ -37,6 +37,9 @@ function placeholderFigure() {
   );
 }
 
+// A fact may open with a bare verdict ("True.", «صحيح.»); the short form skips it and takes the next sentence.
+const VERDICT_ONLY = /^(?:(?:this|that|it) is |it's )?(?:true|partly(?: true)?|false|correct|not true|right|wrong)[.!]?$|^(?:هذا |هذه )?(?:صحيح|صحيحة|خطأ|غير صحيح|صحيح جزئيًا|صحيح جزئيا|صحيح جزئياً)[.!]?$/i;
+
 export function mount(root, ctx) {
   const { el, icon, t, L, config, store, env } = ctx;
   const convo = ctx.convo;
@@ -645,8 +648,12 @@ export function mount(root, ctx) {
 
   // The first sentence of a text (the "fact again, in a few words").
   function firstSentence(text) {
-    const clean = String(text || "").replace(/\s+/g, " ").trim();
-    const match = /^.+?[.!؟?](?=\s|$)/.exec(clean);
+    let clean = String(text || "").replace(/\s+/g, " ").trim();
+    let match = /^.+?[.!؟?](?=\s|$)/.exec(clean);
+    if (match && match[0].length < 26 && VERDICT_ONLY.test(match[0].trim()) && clean.length > match[0].length) {
+      clean = clean.slice(match[0].length).trim();
+      match = /^.+?[.!؟?](?=\s|$)/.exec(clean);
+    }
     return match ? match[0] : clean;
   }
   let correctionFor = "";
@@ -737,11 +744,14 @@ export function mount(root, ctx) {
       if (step) parts.push(step);
     }
     const hand = done ? handoverRow(turn) : null;
-    if (hand) parts.push(hand);
+    // when she has no reviewed answer and the subject is her colleague's, the hand-over comes first and is not shared
+    const handFirst = !!(hand && !turn.rumour && !(turn.cardIds || []).length && !(turn.topicIds || []).length);
+    if (hand && handFirst) parts.unshift(hand);
+    else if (hand) parts.push(hand);
     const helped = done ? helpfulRow(turn) : null;
     if (helped) parts.push(helped);
     // her answers can be shared (the first sentences and the name of the source); a correction leads with its fact
-    if (done && turn && ["answer", "bridge"].includes(turn.kind) && (count || turn.rumour) && typeof ctx.share === "function") {
+    if (done && turn && !handFirst && ["answer", "bridge"].includes(turn.kind) && (count || turn.rumour) && typeof ctx.share === "function") {
       parts.push(el("div", { class: "answer__share" },
         el("button", { class: "linkbtn answer__shareBtn", type: "button", dataset: { act: "share-answer" }, "aria-label": t("talk.shareAnswer"), onClick: () => shareTurn(turn) }, icon("share"), el("span", { text: t("talk.share") }))));
     }

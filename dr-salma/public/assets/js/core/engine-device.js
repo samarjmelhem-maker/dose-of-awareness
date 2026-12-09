@@ -483,10 +483,16 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
     const statement = say(item.statement, l);
     if (item.fromCard && card) {
       const base = given || cardAnswer(card, l, country, t);
+      // a sentence that belongs to the answer alone (a question back to the reader) is left out of the correction;
+      // the fact again in one plain sentence closes it, when the statement has one
+      let fact = base.text;
+      for (const cut of (item.trim && item.trim[l]) || []) fact = fact.split(cut).join("");
+      fact = fact.replace(/[ \t]+\n/g, "\n").replace(/[ \t]{2,}/g, " ").trim();
+      const brief = say(item.brief, l);
       return {
         ...base,
-        text: persona.correction(item.verdict, l, { statement, fact: base.text }),
-        rumour: { id: item.id, group: item.group, verdict: item.verdict, statement, fact: base.text, why: "", step: "" },
+        text: persona.correction(item.verdict, l, { statement, fact, brief }),
+        rumour: { id: item.id, group: item.group, verdict: item.verdict, statement, fact, why: "", step: "" },
         clipId: null,
         units: [...(base.units || []), "rumour:" + item.id]
       };

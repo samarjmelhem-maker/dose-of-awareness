@@ -72,6 +72,8 @@ const NAMED_RANK = 0.2;
 // and keywords, or the topic's title and keywords, do.
 const SUBJECT_EDGE = 0.15;
 const SUBJECT_WINDOW = 0.15;
+// How much nearer an item that misses one of its core ideas must be to lead over one that names them all.
+const FULL_WINDOW = 0.3;
 // The other way round, the question must name this much of the subject of the item's statement or of one of its
 // phrasings (weighed by rarity among the items), so that "is a pacifier all right?" is not read as "honey on the
 // pacifier calms the baby". Put plainly it must also name every idea that nearly all the item's phrasings name (at
@@ -135,25 +137,26 @@ const TELLERS_EN = "they|she|he|people|some people|many people|someone|somebody|
 const HEARSAY_EN = [
   new RegExp(`\\b(?:is|was|isn['’]?t) (?:it|that|this) (?:really |actually |even )?(?:true|correct|right|a fact|a myth|a rumou?r|just a rumou?r)(?: or (?:not|false|a rumou?r|a myth))?(?: that)?\\b[,:]?`, "gi"),
   new RegExp(`\\b(?:i|we)(?:['’]ve| have)? (?:just |once |also )?(?:heard|read|saw|seen|was told|were told|been told|came across)(?: somewhere| online| it| this)?(?: (?:on|in|from) (?:${SITES_EN}|${TELLERS_EN}))?(?: that)?\\b[,:.]?`, "gi"),
-  new RegExp(`\\b(?:${TELLERS_EN})(?: all| always| keeps?| keep)? (?:say|says|said|saying|think|thinks|told me|tells? me|claims?|claimed|believes?|insists?)(?: that)?\\b[,:]?`, "gi"),
+  new RegExp(`\\b(?:${TELLERS_EN})(?: all| always| keeps?| keep| is always| are always)? (?:say|says|said|saying|think|thinks|told me|tells? me|telling (?:me|us)|claims?|claimed|believes?|insists?)(?: that)?\\b[,:]?`, "gi"),
   new RegExp(`\\b(?:on|in) (?:${SITES_EN})\\b[,:.]?`, "gi"),
   // anyone named at the start of a sentence who says or heard it: "my husband's mother says", "mothers in my
   // daughter's school are saying", "someone at the mosque said", "my cousin heard on TV that"
-  new RegExp(`(?:^|(?<=[,;:.!?]\\s*))(?:my|our|a|an|the|some|her|his|their|someone|somebody|people|women|mothers|men|everyone|everybody)\\b(?:\\s+[\\w'’-]+){0,4}?\\s+(?:says|said|say|is saying|are saying|keeps? saying|kept saying|told (?:me|us|her|him|my [\\w'’-]+)|tells? (?:me|us)|swears?|insists?|claims?|believes?|heard(?: (?:on|from|in) (?:the )?[\\w'’-]+)?)(?: that)?\\b[,:]?`, "gi"),
+  new RegExp(`(?:^|(?<=[,;:.!?]\\s*))(?:my|our|a|an|the|some|her|his|their|someone|somebody|people|women|mothers|men|everyone|everybody)\\b(?:\\s+[\\w'’-]+){0,4}?\\s+(?:says|said|say|is saying|are saying|keeps? saying|kept saying|keeps? telling (?:me|us)|told (?:me|us|her|him|my [\\w'’-]+)|tells? (?:me|us)|swears?|insists?|claims?|believes?|heard(?: (?:on|from|in) (?:the )?[\\w'’-]+)?)(?: that)?\\b[,:]?`, "gi"),
   /[,;.]?\s*\b(?:is (?:it|that|this) (?:really )?(?:true|right|correct)|true or false|right|true)\s*\?+\s*$/gi,
 ];
 const THAT_AR = "(?:\\s+(?:ان|انه|انو|انها|انهم|انك|بانه|بان))?";
-const TELLERS_AR = "جارتي|جاري|صاحبتي|صاحبي|صديقتي|صديقي|حماتي|امي|ابوي|اختي|اخوي|جوزي|زوجي|مرتي|زوجتي|ستي|جدتي|خالتي|عمتي|الناس|ناس|كثيرون|كتير ناس|الكل|اهلي|اهل جوزي|قرايبي|الجيران";
+const TELLERS_AR = "جارتي|جارتنا|جيراننا|جاري|سلفتي|ام جوزي|ام زوجي|الدايه|الداية|صاحبتي|صاحبي|صديقتي|صديقي|حماتي|امي|ابوي|اختي|اخوي|جوزي|زوجي|مرتي|زوجتي|ستي|جدتي|خالتي|عمتي|الناس|ناس|كثيرون|كتير ناس|الكل|اهلي|اهل جوزي|قرايبي|الجيران";
 const SITES_AR = "(?:ال)?(?:فيسبوك|فيس بوك|فيس|واتساب|واتس اب|واتس|تيك توك|تيكتوك|انستغرام|انستا|يوتيوب|تلغرام|تويتر|انترنت|نت|جروب|قروب|مجموعه العائله|مواقع التواصل)";
 const HEARSAY_AR = [
   new RegExp(`${EDGE}(?:هل\\s+)?(?:صحيح|صح|حقيقي|فعلا|معقول|مزبوط|مظبوط)(?:\\s+(?:الكلام|اللي بنسمعه|ما يقال))?${THAT_AR}${END}`, "g"),
   new RegExp(`${EDGE}(?:هل\\s+)?(?:هي|هذه|هاي|هذا|هاد)\\s+(?:اشاعه|اشاعة|شائعة|شائعه|خرافه|خرافة|حقيقه|حقيقة)${THAT_AR}${END}`, "g"),
   new RegExp(`${EDGE}(?:و|ف)?(?:انا\\s+)?(?:سمعت|سامعه|سامعة|سامع|قريت|قرات|شفت|وصلني|وصلتني رساله|وصلتني رسالة)(?:\\s+(?:على|ع|عن|من|في|ب)\\s*(?:${SITES_AR}|${TELLERS_AR}))?${THAT_AR}${END}`, "g"),
-  new RegExp(`${EDGE}(?:و|ف)?(?:بقولوا|بيقولوا|بقولو|بيقولو|يقولون|يقولوا|بحكوا|بيحكوا|بحكو|قالوا|قالو|يقال|بنسمع|منسمع|قالولي|قالوا لي|قالتلي|قالت لي|قاللي|قال لي|حكولي|حكوا لي|حكتلي|حكت لي|حكالي|خبروني|خبرتني)${THAT_AR}${END}`, "g"),
-  new RegExp(`${EDGE}(?:${TELLERS_AR})\\s+(?:بتقول|تقول|بقول|يقول|بقولوا|بيقولوا|يقولون|قالت|قال|قالوا|حكت|حكى|حكوا|بتحكي|بحكي|بحكوا)(?:\\s+لي)?${THAT_AR}${END}`, "g"),
-  new RegExp(`${EDGE}(?:على|ع|في|ب)\\s*${SITES_AR}${END}`, "g"),
+  new RegExp(`${EDGE}(?:و|ف)?(?:بقولوا|بيقولوا|بقولو|بيقولو|يقولون|يقولوا|بحكوا|بيحكوا|بحكو|قالوا|قالو|يقال|بنسمع|منسمع|قالولي|قالوا لي|قالتلي|قالت لي|قاللي|قال لي|حكولي|حكوا لي|حكتلي|حكت لي|حكالي|خبروني|خبرتني|بقولولي|بيقولولي|بقولولنا|بيقولولنا|بحكولي|بيحكولي|بيحكوا لي)${THAT_AR}${END}`, "g"),
+  new RegExp(`${EDGE}(?:${TELLERS_AR})\\s+(?:دايما\\s+|دايماً\\s+|كل الوقت\\s+)?(?:بتقول|تقول|بقول|يقول|بقولوا|بيقولوا|يقولون|قالت|قال|قالوا|حكت|حكى|حكوا|بتحكي|بحكي|بحكوا|بتقلي|بتقللي|بتقولي|بتقولي|بيقلي|بيقللي|بقلي|بتحكيلي|بيحكيلي|بحكيلي|بتقلنا|قالتلي|قالي|قاللي|حكتلي|حكالي|بقولولي|بيقولولي)(?:\\s+لي)?${THAT_AR}${END}`, "g"),
+  // «بنت» is a girl, not «ب» + «نت» (on the net); «بالنت» is the net
+  new RegExp(`${EDGE}(?:(?:على|ع|في)\\s*|ب\\s*(?!نت${END}))${SITES_AR}${END}`, "g"),
   // anyone named at the start of a sentence who says it: «سلفتي بتقول», «جارتي السورية بتقول», «الصيدلي قال»
-  new RegExp(`(^|[،,؛.!؟]\\s*)(?:[ء-ي]+(?:ي|نا)|ال[ء-ي]+)(?:\\s+[ء-ي]+){0,2}?\\s+(?:بتقول|بيقول|بتحكي|بيحكي|بقول|بيقولوا|بقولوا|قالت|قال|قالوا|حكت|حكى|حكوا)(?:\\s+(?:لي|لنا))?${THAT_AR}${END}`, "g"),
+  new RegExp(`(^|[،,؛.!؟]\\s*)(?:[ء-ي]+(?:ي|نا)|ال[ء-ي]+)(?:\\s+[ء-ي]+){0,2}?\\s+(?:بتقول|بيقول|بتحكي|بيحكي|بقول|بيقولوا|بقولوا|قالت|قال|قالوا|حكت|حكى|حكوا|بتقلي|بتقللي|بتقولي|بيقلي|بقلي|بتحكيلي|بيحكيلي|قالتلي|قالي|قاللي|حكتلي|حكالي|بقولولي|بيقولولي)(?:\\s+(?:لي|لنا))?${THAT_AR}${END}`, "g"),
   new RegExp(`[،,؛.]?\\s*(?:هل\\s+)?(?:هذا|هاد|هاي|هذه|الكلام)?\\s*(?:صحيح|صح|مزبوط|مظبوط|حقيقي)\\s*[؟?]+\\s*$`, "g"),
 ];
 
@@ -168,6 +171,36 @@ const OPEN_QUESTION = {
   en: /(?:^|[,.;:!?]\s)\W*(?:what(?!\s+do\s+you\s+(?:think|say))|how|when|which|where|who|whom|whose|at what|in what|from what)\b|\s(?:how (?:long|soon|many|much|often)|when (?:can|should|do|does|will)|at what age|what age|what (?:can|should|could|do) (?:i|we) (?:do|give|try))\b/i,
   ar: /(?:^|[،,؛.!؟:])[\s"«(]*(?:و)?(?:ما\s+ال[ء-ي]+|شو(?!\s+(?:رأيك|رايك|رأيكم|رايكم|بتقولي|بتقول))|ايش(?!\s+(?:رأيك|رايك))|إيش|اش|كيف|إمتى|امتى|ايمتى|إيمتى|متى|قديش|قديش|كم|ماذا|ما هي|ما هو|ما هى|وين|أين|اين|مين|من شو|من ماذا|عن ماذا|من وين|شلون|بأي|بأيّ|في أي|لأي)(?=$|[\s،؛.!؟"»)])|\s(?:ب|ل)?(?:قديش|إمتى|امتى|ايمتى|إيمتى|متى|اديش)(?=$|[\s،؛.!؟"»)])|\s(?:شو|ايش|إيش)\s+(?:لازم\s+|بقدر\s+)?(?:أعمل|اعمل|بعمل|نعمل|بنعمل|أساوي|اساوي|بساوي|أعطيه|اعطيه|بعطيه|أعطيها|اعطيها|بعطيها)(?=$|[\s،؛.!؟"»)])/,
 };
+
+// A temperature given as a number (36 to 42 degrees), as an item's statement or a question writes it once spelling is
+// folded; and a very young baby, by a word or by an age in days, weeks or the first months. A statement that gives such
+// a limit ("a baby under three months with 38C needs a doctor") answers a question that names a temperature or a very
+// young baby, and no other: a slight fever after a vaccine at an age not given is another claim.
+const THRESHOLD = /(?:^|[^\d.])(?:3[6-9]|4[0-2])(?:\.\d)?(?![\d.]*\d)/;
+const LIMIT_NAMED = {
+  en: /(?:^|[^\d.])(?:3[6-9]|4[0-2])(?:\.\d)?(?:\s*(?:c|degrees?)\b|(?![\d.]*\d))|\bdegrees?\b|\b(?:new[\s-]?borns?|infants?|neonat\w*)\b|\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)[\s-](?:days?|weeks?|wks?)\b|\b(?:[1-3]|one|two|three)[\s-]months?(?:[\s-]old)?\b|\b(?:under|younger than|less than) (?:3|three) months\b/,
+  ar: /(?:^|[^\d.])(?:3[6-9]|4[0-2])(?:\.\d)?(?![\d.]*\d)|درجه|(?:^|\s)(?:ال)?(?:رضيع|مولود|حديث الولاده)|(?:^|\s)(?:\d+\s+)?(?:يوم|ايام|اسبوع|اسبوعين|اسابيع)(?=\s|$)|(?:^|\s)(?:عمر|عمره|عمرها)\s+(?:شهر|شهرين|[1-3]\s+(?:شهور|اشهر))|(?:اقل من|تحت)\s+(?:ال)?(?:3|ثلاث|تلات|ثلاثه|تلت)\s+(?:شهور|اشهر)/,
+};
+
+// Ideas said two ways, each of which names the other as a core idea: one form of claim ("X is enough, no need for Y"
+// and "X instead of Y"), and the jab a child is given, which people call his needles («ثلاث إبر بيوم واحد»).
+const CLAIM_FORM = new Set([CONCEPT_PREFIX + "enough", CONCEPT_PREFIX + "better"]);
+const SAME_IDEA = [["enough", "better"], ["vaccine", "needle"]].map((pair) => new Set(pair.map((id) => CONCEPT_PREFIX + id)));
+const VACCINE_IDEA = CONCEPT_PREFIX + "vaccine";
+// Does the question name a vaccine, though another idea took the word ("the pneumonia vaccine", «مطعوم الروتا»)?
+// Any word of the vaccine or its needles, the name of a vaccine itself, or the drops given by mouth; not a dose, which
+// is as often a medicine's («بدي ازيد جرعة الفيتامينات»).
+const JAB_CONCEPTS = new Set(["vaccine", "needle"]);
+const JAB_LOOSE = new Set(["dose", "doses", "جرعة", "جرعه", "جرعات"]);
+const JAB_NAMES = {
+  en: /(?:^|[^a-z0-9])(?:mmr|pcv\d*|bcg|opv|ipv|rotarix|gardasil|prevnar|pneumovax|(?:rota|rotavirus|polio|oral) drops)(?![a-z0-9])/,
+  ar: /(?:^|\s)(?:ام ام ار|(?:ال)?مطعوم (?:ال)?ثلاثي|(?:ال)?ثلاثي (?:ال)?فيروسي|نقط (?:ال)?(?:روتا|شلل))(?=\s|$)/,
+};
+function jabNamed(index, text, plain, lang) {
+  if (JAB_NAMES[lang].test(plain)) return true;
+  return rawTokens(text, lang).some((w) => index.jabWords[lang].has(w));
+}
+const coreHeld = (k, keys) => keys.has(k) || SAME_IDEA.some((same) => same.has(k) && [...same].some((o) => keys.has(o)));
 
 // A full stop that ends a sentence is not part of the word before it (the point inside 38.5 stays).
 const endStops = (text) => String(text || "").replace(/\.+(?=\s|$)/g, " ");
@@ -231,6 +264,9 @@ export function rumours(kb, health) {
       pending: false,
       fromCard: true,
       ...(item.keywords ? { keywords: { en: [...(item.keywords.en || [])], ar: [...(item.keywords.ar || [])] } } : {}),
+      ...(Array.isArray(item.needs) ? { needs: item.needs.slice() } : {}),
+      ...(item.brief ? { brief: { en: item.brief.en || "", ar: item.brief.ar || "" } } : {}),
+      ...(item.trim ? { trim: { en: [...(item.trim.en || [])], ar: [...(item.trim.ar || [])] } } : {}),
     });
   }
   return out;
@@ -239,22 +275,45 @@ export function rumours(kb, health) {
 // Everyday question words that carry no topic (in their folded spelling).
 const EXTRA_STOP_AR = new Set("متي ايمتي امتي الي علي اللي هاد هاي هيك طيب لما انه انو عشان مشان لانه حتي ايش ليه هلا هلق هلا يلي".split(" "));
 
+// A name of an idea that is mostly small words ("for 2", «عن ثنين», «فيروس ب», «ما بحتاج», "no need") would lose them
+// as search words and leave one word that means something else alone ("2", «فيروس»). Such a name is found as a whole,
+// in the spelling-folded sentence, before the words are taken apart (see build: index.phrases).
+function markPhrases(text, phrases) {
+  let s = text;
+  for (const p of phrases || []) s = s.replace(p.re, `$1 ${CONCEPT_PREFIX}${p.id} `);
+  return s;
+}
+
+function phraseOf(variant, lang, id) {
+  const plain = lang === "ar" ? normalizeAr(variant) : normalizeEn(variant);
+  const words = plain.split(/[\s-]+/).filter(Boolean);
+  if (!words.length) return null;
+  const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (lang === "ar") {
+    // the first word may carry «و», «ف», a preposition or the article: «وما بحتاج», «الفيروس ب», «بالكبد ب»
+    const first = words[0].length > 3 && words[0].startsWith("ال") ? `(?:و|ف|ب|ل|ك)?(?:ال|لل)${esc(words[0].slice(2))}` : `(?:و|ف)?${esc(words[0])}`;
+    return { id, size: words.length, re: new RegExp(`(^|\\s)${[first, ...words.slice(1).map(esc)].join("\\s+")}(?=\\s|$)`, "g") };
+  }
+  return { id, size: words.length, re: new RegExp(`(^|[^a-z0-9'])${words.map(esc).join("[\\s-]+")}(?=$|[^a-z0-9'])`, "g") };
+}
+
 // Search words before ideas are folded: normalised, stop words removed, lightly stemmed.
 // A sentence may mix Arabic with Latin names such as HPV or PCV; each word is handled in its own script.
-function rawTokens(text, lang) {
+// phrases: the names of ideas found as a whole (index.phrases[lang]), when the index has them.
+function rawTokens(text, lang, phrases = null) {
   const language = lang || detectLang(text);
   const out = [];
   if (language === "ar") {
-    for (const word of markMidlife(normalizeAr(markUmrah(text)), "ar").split(" ")) {
+    for (const word of markMidlife(markPhrases(normalizeAr(markUmrah(text)), phrases), "ar").split(" ")) {
       if (!word) continue;
       if (word.startsWith(CONCEPT_PREFIX) && /^[a-z]+$/.test(word)) out.push(word);
       else if (/[a-z]/.test(word)) out.push(...tokens(word, "en"));
-      // «عالدكتور», «عالصدر»: the spoken «على» joined to the article
-      else if (!EXTRA_STOP_AR.has(word)) out.push(...tokens(word.length >= 6 && /^عال[^ميج]/.test(word) ? word.slice(1) : word, "ar"));
+      // «عالدكتور», «عالصدر»: the spoken «على» joined to the article; «هالسخونة»: «هذا» said as «ها» before it
+      else if (!EXTRA_STOP_AR.has(word)) out.push(...tokens(word.length >= 6 && (/^عال[^ميج]/.test(word) || /^هال/.test(word)) ? word.slice(1) : word, "ar"));
     }
     return out;
   }
-  for (const word of markMidlife(normalizeEn(text), "en").split(" ")) {
+  for (const word of markMidlife(markPhrases(normalizeEn(text), phrases), "en").split(" ")) {
     if (word.startsWith(CONCEPT_PREFIX) && /^[a-z]+$/.test(word)) out.push(word);
     else if (word) out.push(...tokens(word, "en"));
   }
@@ -323,7 +382,7 @@ function fold(index, words) {
 // The search words of a sentence, with ideas folded. `known` is false for words the
 // knowledge base has never seen (after trying the nearest spelling).
 function analyse(index, text, lang, { repair = false } = {}) {
-  let words = rawTokens(text, lang);
+  let words = rawTokens(text, lang, index.phrases[lang]);
   if (repair) {
     words = words.map((w) => (index.vocabulary.has(w) || w.startsWith(CONCEPT_PREFIX) ? w : nearest(index, w) || w));
   }
@@ -383,7 +442,7 @@ function nearFeatures(index, text, lang, repair = false) {
   const words = new Map();
   const grams = new Map();
   // the words read once, then with ideas folded, as analyse() reads them (and with the nearest known spelling)
-  const raw = rawTokens(text, lang);
+  const raw = rawTokens(text, lang, index.phrases[lang]);
   const fixed = repair ? raw.map((w) => (index.vocabulary.has(w) || w.startsWith(CONCEPT_PREFIX) ? w : nearest(index, w) || w)) : raw;
   const lists = [fold(index, raw)];
   if (repair) lists.push(fold(index, fixed));
@@ -419,7 +478,7 @@ function subjectKeys(index, text, lang, repair = false, analysed = null, words =
     }
   };
   for (const t of analysed || analyse(index, text, lang, { repair })) add(t);
-  for (let w of words || rawTokens(text, lang)) {
+  for (let w of words || rawTokens(text, lang, index.phrases[lang])) {
     if (!words && repair && !index.vocabulary.has(w) && !w.startsWith(CONCEPT_PREFIX)) w = nearest(index, w) || w;
     if (w.startsWith(CONCEPT_PREFIX) || /^\d/.test(w)) continue;
     const id = index.conceptOf.get(w);
@@ -547,7 +606,7 @@ function exactKey(text) {
 }
 
 function collectVocabulary(index, text, lang) {
-  for (const w of rawTokens(text, lang)) index.vocabulary.add(w);
+  for (const w of rawTokens(text, lang, index.phrases[lang])) index.vocabulary.add(w);
 }
 
 function emptyIndex(kb, health) {
@@ -556,6 +615,8 @@ function emptyIndex(kb, health) {
     health: health && Array.isArray(health.topics) ? health : { groups: [], topics: [], sources: {} },
     conceptOf: new Map(),
     roleOf: new Map(),
+    phrases: { ar: [], en: [] },
+    jabWords: { ar: new Set(), en: new Set() },
     vocabulary: new Set(),
     byFirst: new Map(),
     fuzzy: new Map(),
@@ -588,13 +649,22 @@ function* build(index) {
     for (const lang of ["en", "ar"]) {
       for (const variant of concept[lang] || []) {
         const words = rawTokens(variant, lang);
+        const written = (lang === "ar" ? normalizeAr(variant) : normalizeEn(variant)).split(/[\s-]+/).filter(Boolean).length;
+        // a name that loses its small words and is left with one word or none is found as a whole (see markPhrases)
+        if (words.length < written && words.length <= 1) {
+          const phrase = phraseOf(variant, lang, concept.id);
+          if (phrase) index.phrases[lang].push(phrase);
+          continue;
+        }
         if (!words.length) continue;
+        if (JAB_CONCEPTS.has(concept.id) && words.length === 1 && !JAB_LOOSE.has(variant)) index.jabWords[lang].add(words[0]);
         const key = words.join(" ");
         if (!index.conceptOf.has(key)) index.conceptOf.set(key, concept.id);
         for (const w of words) index.vocabulary.add(w);
       }
     }
   }
+  for (const lang of ["en", "ar"]) index.phrases[lang].sort((a, b) => b.size - a.size);
   index.roleOf.set("travel", index.roleOf.get("travel") || "topic");
   for (const lang of ["en", "ar"]) {
     for (const w of rawTokens(NEAR_FILLER[lang], lang)) if (!w.startsWith(CONCEPT_PREFIX)) index.nearFiller[lang].add(claimKey(w, lang));
@@ -709,6 +779,7 @@ function* build(index) {
       doc.claim = [...new Set(analyse(index, statement, lang))].filter((t) => weightOf(index, t) >= 0.4);
       doc.claims = spoken !== statement ? [doc.claim, [...new Set(analyse(index, spoken, lang))].filter((t) => weightOf(index, t) >= 0.4)] : [doc.claim];
       // the words of its subject, from everything the item says (with the words of its phrasings, below)
+      doc.needs = (Array.isArray(item.needs) ? item.needs : []).map((id) => CONCEPT_PREFIX + id);
       doc.subject = new Set();
       for (const t of doc.fields.keys()) {
         const k = subjectKey(index, t, lang);
@@ -737,14 +808,19 @@ function* build(index) {
       const texts = doc.type === "card" ? [doc.card.chip && doc.card.chip[lang], ...((doc.card.keywords && doc.card.keywords[lang]) || [])] : [doc.topic.title && doc.topic.title[lang], ...((doc.topic.keywords && doc.topic.keywords[lang]) || [])];
       // the subject of an answer or a topic, from its question button or title and its keywords (see SUBJECT_EDGE)
       const subject = new Set();
+      // the ideas its question button or title names (see rumourFirst)
+      const ideas = new Set();
       for (const text of texts) if (text) {
         const f = nearFeatures(index, endStops(text), lang);
         made.push([doc, f]);
         for (const k of f.keys) subject.add(k);
         // the words of question buttons and titles: what the answers and topics are about (see UNHELD)
-        if (text === texts[0]) for (const k of f.keys) near.titled.add(k);
+        if (text === texts[0]) for (const k of f.keys) {
+          near.titled.add(k);
+          if (isIdea(index, k)) ideas.add(k);
+        }
       }
-      near.subjects.set(doc.id, { subject });
+      near.subjects.set(doc.id, { subject, ideas });
       if (made.length % NEAR_SLICE < texts.length) yield;
     }
     for (const doc of index.rumourDocs[lang]) {
@@ -756,6 +832,11 @@ function* build(index) {
       const seen = new Map();
       for (const words of doc.claimKeys) for (const k of words) if (k.startsWith(CONCEPT_PREFIX) && index.roleOf.get(k.slice(CONCEPT_PREFIX.length)) !== "person") seen.set(k, (seen.get(k) || 0) + 1);
       doc.core = [...seen].filter(([, c]) => c >= CORE_SHARE * doc.claimKeys.length).map(([k]) => k);
+      // every idea its statement or one of its phrasings names
+      doc.ideas = new Set();
+      for (const words of doc.claimKeys) for (const k of words) if (k.startsWith(CONCEPT_PREFIX)) doc.ideas.add(k);
+      // a statement that gives a temperature as a limit ("a baby under three months with 38C") speaks of that limit
+      doc.threshold = THRESHOLD.test(lang === "ar" ? normalizeAr(doc.phrasings[0]) : normalizeEn(doc.phrasings[0]));
       for (const f of doc.near) made.push([null, f]);
       if (made.length % NEAR_SLICE < doc.near.length) yield;
     }
@@ -991,6 +1072,9 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
   const elsewhere = !!keys && !heard && [...keys.known].some((k) => !index.subjectDf[lang].has(k) && (k.startsWith(CONCEPT_PREFIX) || (titled && titled.has(k))));
   const out = [];
   const candidates = [];
+  const cores = new Map(); // entry -> { core, coreNamed }
+  const plain = lang === "ar" ? normalizeAr(text) : normalizeEn(text);
+  const jab = !!keys && jabNamed(index, text, plain, lang);
   for (const doc of index.rumourDocs[lang]) {
     if (module && doc.module !== module) continue;
     const found = scoreDoc(index, doc, query, lang, idf);
@@ -1013,9 +1097,22 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
     // and the question names enough of the item's own claim; put plainly, every idea nearly all its phrasings name;
     // put as hearsay without them, no idea of the role "topic" that none of its phrasings names (see strayIdea)
     const named = fit ? claimNamed(index, doc, keys, lang) : 0;
-    const coreNamed = fit ? doc.core.filter((k) => keys.has(k)).length : 0;
-    const stray = fit && heard && coreNamed < doc.core.length ? strayIdea(index, doc, keys) : false;
-    const whole = !!fit && !stray && (heard || coreNamed === doc.core.length);
+    const coreNamed = fit ? doc.core.filter((k) => coreHeld(k, keys)).length : 0;
+    // an idea of the question that none of the item's phrasings names makes it another question: put plainly, always
+    // ("can I breastfeed after a caesarean?" is not "after one caesarean every birth is a caesarean"); put as hearsay,
+    // when the question also lacks one of the item's core ideas
+    const stray = !!fit && (!heard || coreNamed < doc.core.length) && strayIdea(index, doc, keys, heard);
+    // the ideas an item says it needs ("needs" in its data: both vaccines of "the HPV and hepatitis B vaccines protect
+    // against the same infection"), and the limit of a claim about a limit, must be named
+    // and a claim about a vaccine is never one about the illness alone, nor the other way round: whether the question
+    // names a vaccine (or the child's jabs) must agree with the item's core («بقولوا الإنفلونزا ما بتفرق على الحامل» is
+    // not "the flu jab is safe in pregnancy")
+    const jabbed = !!fit && doc.core.includes(VACCINE_IDEA) !== jab && (doc.core.includes(VACCINE_IDEA) || !doc.ideas.has(VACCINE_IDEA));
+    const barred = stray || jabbed || (!!fit && doc.needs.some((k) => !keys.has(k))) || (doc.threshold && !LIMIT_NAMED[lang].test(plain));
+    // put plainly as a question, the claim's form goes unsaid: "does a breastfed baby need his vaccines?" asks whether
+    // milk is enough
+    const plainNamed = fit ? doc.core.filter((k) => coreHeld(k, keys) || CLAIM_FORM.has(k)).length : 0;
+    const whole = !!fit && !barred && (heard || plainNamed === doc.core.length);
     const enough = whole && subject.ok && named >= CLAIM_NAMED[heard ? "heard" : "plain"] && (fit.best >= NEAR || (heard && coreNamed === doc.core.length && fit.best >= NEAR_HEARD && fit.held >= NEAR_HELD[lang] && subject.share >= SUBJECT_SHARE));
     const close = enough && (heard || fit.best >= near.nearestOther || nearerInSubject(index, near, fit.best, subject.share, keys, lang));
     const worded = doc.wordings.has(query.signature);
@@ -1035,10 +1132,11 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
       rank: fit ? fit.fit + SUBJECT_RANK * subject.share + NAMED_RANK * named : 0,
     };
     if (enough) candidates.push(entry);
+    cores.set(entry, { core: doc.core, coreNamed, ideas: doc.ideas });
     // put plainly, a question states the claim only when it also names every idea nearly all its phrasings name (the
     // vaccine, which weighs almost nothing among the words of "a child with a cold cannot have his vaccine"); an open
     // question ("how much water should a pregnant woman drink?") states none, whatever words it shares
-    entry.stated = worded || (claim >= CLAIM_SHARE && !open && (heard || !fit || coreNamed === doc.core.length));
+    entry.stated = worded || (claim >= CLAIM_SHARE && !open && !barred && (heard || !fit || plainNamed === doc.core.length));
     if (!every && !entry.stated && !close) continue;
     if (!found && !close) continue;
     out.push(entry);
@@ -1047,7 +1145,13 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
   // is the one near enough that is nearest overall and holds most of the question's subject; the others follow by score.
   if (every) return out.sort((a, b) => b.score - a.score);
   let lead = null;
-  if (!elsewhere && out.some((r) => r.close)) for (const r of candidates) if (!lead || r.rank > lead.rank) lead = r;
+  // an item whose core ideas the question names in full goes before one it names only in part, unless that one is
+  // much nearer (then the question names its missing idea in words no idea holds: «العلاقة» for intimacy)
+  const full = (r) => cores.get(r).coreNamed === cores.get(r).core.length;
+  const partNearest = Math.max(0, ...candidates.filter((r) => !full(r)).map((r) => r.nearest));
+  const whole = candidates.filter((r) => full(r) && r.nearest >= partNearest * (1 - FULL_WINDOW));
+  const pool = whole.length ? whole : candidates;
+  if (!elsewhere && out.some((r) => r.close)) for (const r of pool) if (!lead || r.rank > lead.rank) lead = r;
   if (lead) lead.close = true;
   const rest = out.filter((r) => r !== lead && r.stated).sort((a, b) => b.score - a.score);
   for (const r of rest) r.close = false;
@@ -1056,21 +1160,38 @@ function rumourResults(index, query, lang, { every = false, module, heard = fals
     // how much of the question's subject a reviewed answer holds, beside the item's own share
     const subjects = index.near[lang].subjects;
     lead.cardShare = (id) => (subjects.has(id) ? ofSubject(index, subjects.get(id), keys, lang).share : 0);
+    // the ideas of the question; whether the item names them all; whether an answer's question button and keywords
+    // miss one of them, or its question button names one the question does not (see rumourFirst)
+    const ideas = [...keys].filter((k) => isIdea(index, k));
+    const held = cores.get(lead).ideas;
+    lead.ideasHeld = ideas.length > 0 && ideas.every((k) => held.has(k));
+    lead.cardOff = (id) => {
+      const s = subjects.get(id);
+      return !s || [...s.ideas].some((k) => !keys.has(k)) || ideas.some((k) => !s.subject.has(k));
+    };
   }
   return lead ? [lead, ...rest] : rest;
 }
 
-// Does the question name an idea (of the role "topic") that no phrasing of the item names? Put as hearsay and without
-// all of the item's core ideas, such a question is about something else: "any medicine harms the baby" is not
-// "any vaccine harms the baby", though the two share every other word.
-function strayIdea(index, doc, keys) {
-  const named = new Set();
-  for (const words of doc.claimKeys || []) for (const k of words) named.add(k);
+// Does the question name an idea (of the role "topic") that no phrasing of the item names? Such a question is about
+// something else: "any medicine harms the baby" is not "any vaccine harms the baby", though the two share every other
+// word, and "is the flu jab free in pregnancy?" is not "the flu jab is recommended in pregnancy".
+// Put plainly, a feeling or a complaint the person adds ("I'm scared", "it hurts") is how she asks, not what about.
+function strayIdea(index, doc, keys, heard = true) {
   for (const k of keys) {
-    if (!k.startsWith(CONCEPT_PREFIX) || named.has(k)) continue;
-    if (index.roleOf.get(k.slice(CONCEPT_PREFIX.length)) === "topic") return true;
+    if (!k.startsWith(CONCEPT_PREFIX) || doc.ideas.has(k)) continue;
+    const id = k.slice(CONCEPT_PREFIX.length);
+    if (index.roleOf.get(id) === "topic" && (heard || !STRAY_CONTEXT.has(id))) return true;
   }
   return false;
+}
+const STRAY_CONTEXT = new Set(["fear", "pain", "sick", "cry"]);
+
+// An idea that can say what a question is about: one of the role "topic", or the vaccine itself.
+function isIdea(index, k) {
+  if (!k.startsWith(CONCEPT_PREFIX)) return false;
+  const id = k.slice(CONCEPT_PREFIX.length);
+  return id === "vaccine" || index.roleOf.get(id) === "topic";
 }
 
 // How much of the subject of the item's own claim the question names: the most, over its statement and phrasings,
@@ -1110,13 +1231,19 @@ function nearerInSubject(index, near, best, share, keys, lang) {
 function rumourFirst(r, other) {
   if (other.score >= EXACT_BUTTON) return false;
   // the item the question is near comes before the topics, and before a reviewed vaccine answer unless the question
-  // is as near to that answer's own question button or keywords
   // is as near to that answer's own question button or keywords, or holds the question's subject as well as the item
   if (r.close) {
     if (other.type !== "card") return true;
     const there = (r.others && r.others.get(other.card.id)) || 0;
     if (r.nearest > there * (1 + TIE)) return true;
-    return r.nearest >= there * (1 - SUBJECT_WINDOW) && !!r.cardShare && r.share >= r.cardShare(other.card.id) + SUBJECT_EDGE;
+    // an older vaccine statement as near as its own reviewed answer: that answer is given, as its correction; but a
+    // question in the answer's own words (its question button or a keyword) gets the answer as it stands
+    if (r.rumour.fromCard && r.rumour.cardId === other.card.id) return there < 1 - TIE && r.nearest >= there * (1 - TIE);
+    if (r.nearest < there * (1 - SUBJECT_WINDOW)) return false;
+    // an item that names every idea of the question, before an answer that misses one of them or whose question button
+    // names one the question does not ("I have the flu, can I breastfeed?" is not "the flu vaccine while breastfeeding")
+    if (r.ideasHeld && r.cardOff && r.cardOff(other.card.id)) return true;
+    return !!r.cardShare && r.share >= r.cardShare(other.card.id) + SUBJECT_EDGE;
   }
   // a reviewed vaccine answer that fits equally well keeps its place
   if (other.type === "card") return r.score > other.score * (1 + TIE);
@@ -1172,8 +1299,15 @@ export function search(index, text, { lang, limit = 5, module, type, rumours: wi
   if (!found.length) return results.slice(0, limit);
   const slots = results.map(() => []);
   const last = [];
+  // when the item that leads yields to its own reviewed answer (asked in that answer's own words), no other item
+  // goes before that answer either
+  let floor = -1;
   for (const r of found) {
-    const at = results.findIndex((other) => rumourFirst(r, other));
+    const at = results.findIndex((other, i) => i > floor && rumourFirst(r, other));
+    if (r === found[0] && r.close && r.rumour.fromCard) {
+      const own = results.findIndex((other) => other.type === "card" && other.card.id === r.rumour.cardId);
+      if (own >= 0 && (at < 0 || at > own)) floor = own;
+    }
     (at < 0 ? last : slots[at]).push(r);
   }
   const merged = [];

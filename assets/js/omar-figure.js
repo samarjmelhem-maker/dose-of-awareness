@@ -1,12 +1,13 @@
 /* A Dose of Awareness: Dr Omar's figure on his page (omar.html and the #omar view of the site).
    What it does: brings in the shared avatar module (dr-salma/public/assets/js/avatar/, character "omar") after the page has
-   been drawn, and puts his figure where his drawing stands, in the same box: 3D when he first appears on a device that can
-   draw it (WebGL, no data saver, no reduced motion), then the drawn 2D figure, as config.omar.avatar says. The voice, mouth
+   been drawn, and puts his figure where his still picture stands, in the same box: 3D when he first appears on a device that can
+   draw it (WebGL, no data saver, no reduced motion, enough memory and a processor quick enough; see strongEnough), then
+   the drawn 2D figure, as config.omar.avatar says. Any tap, key or scroll on the page ends the entrance at once. The voice, mouth
    and gesture drivers of app-omar.js reach the figure through DW.omarFig. A tap on him brings a reaction and his eyes follow
    the finger (both come with the module).
    What it costs: nothing. The 3D library is fetched only when he is shown in 3D; with first and then both "2d" it never is.
    Use: never linked by a page. app-omar.js loads this file as a module once the page has been painted; when it, or the
-   module, cannot be loaded or takes longer than a few seconds, his drawing simply stays and everything keeps working. */
+   module, cannot be loaded or takes longer than a few seconds, his still picture simply stays and everything keeps working. */
 import { createAvatar } from "../../dr-salma/public/assets/js/avatar/index.js";
 
 const DW = window.DW || {};
@@ -33,20 +34,94 @@ let babbleT = 0;
 let settleT = 0;
 let faceT = 0;
 let entering = false;
+let graveUntil = 0; // a danger sign was answered: no cheerful gesture until then
+let inView = true; // his stage can be seen
+let seenBy = null; // watches whether his stage can be seen
+let judged = null; // the timed task's times on this device (ms), when it was run
+let nodDue = 0; // an answer was given while his stage was out of view: he nods when it comes back (until then)
 
-/* The drawing fades out as the figure fades in, in the same place: nothing on the page moves. */
+/* Whether this device makes his 3D entrance without holding up the page. The entrance is the heaviest moment of the page:
+   the 3D library, the figure and its drawing programs are prepared within a few seconds. A device with little memory or few
+   cores, a data saver, or a processor that a short timed task finds slow, gets his drawn form only (and no 3D moments).
+   The timed task sorts twenty thousand items, four times, each in its own quiet moment (the first run only warms up); the
+   middle one of the other three decides. A quick computer of today needs about 9 to 12 ms; a device twice as slow, which
+   would hold the page for more than half a second while 3D is prepared, needs 17 or more. A very slow device stops early. */
+const SLOW_TASK_MS = 16;
+function quietMoment() {
+  return new Promise((r) => (window.requestIdleCallback ? window.requestIdleCallback(r, { timeout: 400 }) : setTimeout(r, 30)));
+}
+function timedTask() {
+  const t0 = performance.now();
+  let seed = 7, acc = 0;
+  const a = [];
+  for (let i = 0; i < 20000; i++) { seed = (seed * 16807) % 2147483647; a.push({ v: seed / 2147483647, k: "k" + (seed & 255) }); }
+  a.sort((p, q) => p.v - q.v);
+  for (let i = 0; i < a.length; i++) acc += a[i].k.length * a[i].v;
+  return acc > 0 ? performance.now() - t0 : 0;
+}
+async function strongEnough() {
+  const nav = navigator || {};
+  const conn = nav.connection || nav.mozConnection || nav.webkitConnection || null;
+  if (conn && conn.saveData) return false;
+  if (typeof nav.deviceMemory === "number" && nav.deviceMemory < 4) return false;
+  if (typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency < 4) return false;
+  const runs = [];
+  for (let i = 0; i < 4; i++) {
+    await quietMoment();
+    const ms = Math.round(timedTask() * 10) / 10;
+    runs.push(ms);
+    judged = runs.slice();
+    if (ms > SLOW_TASK_MS * (i ? 2.5 : 4)) return false; // clearly slow: no need to go on
+  }
+  const three = runs.slice(1).sort((x, y) => x - y);
+  return three[1] <= SLOW_TASK_MS;
+}
+/* The visitor has already tapped or typed on the page (before the figure came): no entrance then. */
+function touchedBefore() {
+  try { return performance.getEntriesByType("first-input").length > 0; } catch (e) { return false; }
+}
+/* During the entrance, the first tap, key, wheel or scroll anywhere on the page (except on him) ends it at once. */
+const EARLY = ["pointerdown", "keydown", "wheel", "touchstart", "scroll"];
+function onEarly(e) {
+  if (e && e.type === "pointerdown" && host && e.target && host.contains(e.target)) return; // a tap on him: he reacts
+  unwatchEarly();
+  if (entering || (av && av.mode === "3d")) settle();
+}
+function watchEarly() { EARLY.forEach((t) => window.addEventListener(t, onEarly, { capture: true, passive: true })); }
+function unwatchEarly() { EARLY.forEach((t) => window.removeEventListener(t, onEarly, { capture: true, passive: true })); }
+
+/* The still picture fades out as the figure fades in, in the same place: nothing on the page moves. */
 function show(at, soft) {
   if (!at || !host) return;
   if (host.parentNode !== at) at.appendChild(host);
   at.classList.toggle("fig-now", !soft);
   at.classList.add("has-fig");
   at.setAttribute("data-fig", av ? av.mode : "2d");
+  watchView(at);
+}
+/* Whether his stage can be seen; an answer given while it could not brings a nod once it comes back into view. */
+function watchView(at) {
+  if (!window.IntersectionObserver) return;
+  if (!seenBy) {
+    seenBy = new IntersectionObserver((list) => {
+      const e = list[list.length - 1];
+      inView = !!(e && e.isIntersecting);
+      if (inView && nodDue) {
+        const due = nodDue > Date.now();
+        nodDue = 0;
+        if (due && av) setTimeout(() => gesture("nod"), 350);
+      }
+    }, { threshold: 0.35 });
+  }
+  seenBy.disconnect();
+  seenBy.observe(at);
 }
 
 /* After his greeting, or as soon as the conversation starts, he takes his everyday form. */
 function settle() {
   clearTimeout(settleT); settleT = 0;
   entering = false;
+  unwatchEarly();
   if (av) Promise.resolve(av.settle()).catch(() => {});
 }
 
@@ -55,7 +130,7 @@ function stopMouth() {
   if (mouth && av) av.speak.stop();
   mouth = "";
 }
-/* With no measure of his voice and no text to follow, the mouth moves by itself, as the drawing's did. */
+/* With no measure of his voice and no text to follow, the mouth moves by itself. */
 function babble() {
   babbleT = 0;
   if (!av || pageState !== "speaking" || mouth) return;
@@ -68,8 +143,13 @@ async function make(at, o) {
   host = document.createElement("div");
   host.className = "ofig-av";
   at.appendChild(host);
-  const capable = !keep.get(SLOW);
-  const first = has3d && plan.first === "3d" && !keep.get(MET) ? "3d" : "2d";
+  let capable = !keep.get(SLOW);
+  let first = has3d && plan.first === "3d" && !keep.get(MET) && !touchedBefore() ? "3d" : "2d";
+  // the device is judged only when 3D may be shown (the entrance, a big moment, or 3D for every day)
+  if (has3d && capable) {
+    capable = await strongEnough().catch(() => false);
+    if (!capable) first = "2d";
+  }
   let made = null;
   try {
     made = await createAvatar(host, {
@@ -77,12 +157,12 @@ async function make(at, o) {
       policy: {
         first, then: plan.then === "3d" ? "3d" : "2d",
         backTo2dMs: Number.isFinite(+plan.backTo2dMs) && +plan.backTo2dMs >= 0 ? +plan.backTo2dMs : 20000,
-        moments: has3d, allow3d: has3d && capable, preload: false
+        moments: has3d && capable, allow3d: has3d && capable, preload: false
       },
       interactive: true, habits: true, pointTo: "up"
     });
   } catch (e) { made = null; }
-  // too late, or no figure: the drawing stays
+  // too late, or no figure: the still picture stays
   if (!made || (o.until && Date.now() > o.until)) {
     if (made) { try { made.destroy(); } catch (e) { /* already gone */ } }
     if (host.parentNode) host.parentNode.removeChild(host);
@@ -121,6 +201,7 @@ async function mount(at, o = {}) {
   if (pageState !== "idle") av.setState(pageState);
   if (engaged || pageState !== "idle") { settle(); return true; }
   entering = true;
+  watchEarly();
   Promise.resolve(av.entrance()).catch(() => "2d").then((shown) => {
     keep.set(MET, "1");
     if (!entering) return;
@@ -159,21 +240,28 @@ function line(text, clock) {
 }
 /* An answer given in writing only: his mouth says its first sentences without sound. */
 function say(text) {
-  if (!av || !text || pageState === "speaking") return;
+  // after a danger sign his mouth stays still: silent words would read as a smile next to the emergency answer
+  if (!av || !text || pageState === "speaking" || Date.now() < graveUntil) return;
+  // his stage is out of view (on a phone the answer pushes it up): no silent mouthing; he nods when he is seen again
+  if (!inView) { nodDue = Date.now() + 30000; return; }
   clearTimeout(babbleT); babbleT = 0;
   av.speak.fromText(String(text).slice(0, 260), lang());
   mouth = "text";
 }
 function lang() { try { return DW.app && DW.app.lang ? DW.app.lang() : "ar"; } catch (e) { return "ar"; } }
 const MOVES = { wave: "wave", point: "point", nod: "nod", explain: "explain" };
-function gesture(name) { if (av && MOVES[name]) av.gesture(MOVES[name]); }
-/* A danger sign: a raised open hand and a serious face for a while, never a smile. */
+function gesture(name) { if (av && MOVES[name] && Date.now() >= graveUntil) av.gesture(MOVES[name]); }
+/* A danger sign: a serious face that looks straight at the visitor, the head a little to one side, hands down (never the
+   raised hand of his greeting, never a smile); no other gesture until the 7 seconds are over. */
+const GRAVE_MS = 7000;
 function urgent() {
   if (!av) return;
-  av.gesture("stop");
+  graveUntil = Date.now() + GRAVE_MS;
+  av.gesture("tilt"); // replaces any hand already raised for this answer
   av.setExpression("serious");
+  av.lookAt(0, 0);
   clearTimeout(faceT);
-  faceT = setTimeout(() => { if (av) av.setExpression("neutral"); }, 7000);
+  faceT = setTimeout(() => { if (av) av.setExpression("neutral"); }, GRAVE_MS);
 }
 /* A big moment (the summary at the end): 3D may come back briefly where the device can draw it. */
 function moment(name) { if (av) Promise.resolve(av.moment(name)).catch(() => {}); }
@@ -190,6 +278,7 @@ DW.omarFig = {
   get on() { return !!av; },
   get mode() { return av ? av.mode : ""; },
   get avatar() { return av; },
+  get judged() { return judged; },
   mount, state, voice, line, say, gesture, urgent, moment, busy, leave
 };
 window.DW = DW;

@@ -147,6 +147,10 @@ const sideways = () => {
   const bad = [];
   for (const node of document.querySelectorAll("body *")) {
     if (node.closest(".sr-only, [hidden], .stage, .skip, svg")) continue;
+    // inside a row that slides sideways on its own (the filter chips), the row itself is what must fit
+    let inner = false;
+    for (let up = node.parentElement; up && up !== document.body; up = up.parentElement) { const ox = getComputedStyle(up).overflowX; if (ox === "auto" || ox === "scroll") { inner = true; break; } }
+    if (inner) continue;
     const box = node.getBoundingClientRect();
     if (!box.width || !box.height) continue;
     if (box.right > width + 1 || box.left < -1) bad.push(`${node.tagName.toLowerCase()}.${String(node.className).split(" ")[0]} ${Math.round(box.left)}..${Math.round(box.right)}`);
@@ -899,8 +903,36 @@ await check("her window, with a test figure: drawn at once, the policy she is gi
   need(seen.choice === null && seen.policy.first === "2d" && seen.entrance === 0 && seen.mode === "3d", "a remembered 3D choice should come after the first screen, without an entrance: " + JSON.stringify(seen));
 });
 
+await check("in the rumour game on a phone her small window never covers the correction being read", async () => {
+  const problems = [];
+  for (const [lang, width] of [["ar", 320], ["en", 390]]) {
+    const { page, errors, close } = await open({ lang, width, before: withFigure });
+    await page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
+    await page.evaluate(() => { location.hash = "#myths"; });
+    await page.waitForSelector("#view-other .mcard [data-say]");
+    await page.click("#view-other .mcard [data-say='rumour']");
+    for (let i = 0; i < 6; i++) {
+      await page.waitForTimeout(250);
+      const hit = await page.evaluate(() => {
+        const peek = document.querySelector(".peek.is-on");
+        const card = document.querySelector(".mresult .rcard");
+        if (!peek || !card) return "";
+        const a = peek.getBoundingClientRect(), b = card.getBoundingClientRect();
+        return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom ? Math.round(a.top) + "/" + Math.round(b.top) + ".." + Math.round(b.bottom) : "";
+      });
+      if (hit) { problems.push(`${lang} ${width}: her figure covers the correction (${hit})`); break; }
+    }
+    const top = await page.evaluate(() => Math.round(document.querySelector(".mresult").getBoundingClientRect().top));
+    if (top > 160) problems.push(`${lang} ${width}: the result starts low on the screen (${top} px)`);
+    if (errors.length) problems.push(`${lang}: console: ${errors[0]}`);
+    await close();
+  }
+  need(!problems.length, problems.join(" | "));
+});
+
 await check("her big moments: a nod or a shake in the rumour game and a celebration at its end show in her small window; a completed checklist celebrates; the closing wave is a farewell", async () => {
-  const { page, errors, close } = await open({ lang: "en", before: withFigure });
+  // on a wide screen her small window sits beside the page, clear of the correction
+  const { page, errors, close } = await open({ lang: "en", width: 1280, height: 900, before: withFigure });
   await page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
   await page.evaluate(() => { location.hash = "#myths"; });
   await page.waitForSelector("#view-other .mcard [data-say]");
@@ -1145,6 +1177,39 @@ await check("a correction asked from the rumours screen is answered fact first; 
   need(!problems.length, problems.slice(0, 4).join(" | "));
 });
 
+await check("a correction never shows \"null\" or \"undefined\": an older vaccine statement typed in, and a correction whose verdict is \"true\"", async () => {
+  if (!parts.conversation) return { pending: "the real conversation part is not on disk" };
+  const problems = [];
+  const typed = { ar: ["هل صحيح أن مطعوم الحصبة يسبب التوحد؟", "سمعت أن الرضاعة الطبيعية تحمي الطفل"], en: ["Is it true that the MMR vaccine causes autism?", "I heard breastfeeding protects the baby"] };
+  for (const lang of ["en", "ar"]) {
+    const { page, errors, close } = await open({ lang });
+    const bad = () => page.evaluate(() => { const card = document.querySelector(".answer"); const text = card ? card.innerText : ""; return /\bnull\b|\bundefined\b|nullnull/.test(text) ? text.slice(0, 160) : ""; });
+    for (const question of typed[lang]) {
+      const before = await ask(page, question);
+      await answered(page, before).catch(() => problems.push(`${lang}: no answer to "${question}"`));
+      await page.waitForTimeout(200);
+      const found = await bad();
+      if (found) problems.push(`${lang}: "${question}" shows: ${found}`);
+    }
+    // a correction whose verdict is "true", through "Let Dr Salma explain"
+    const factId = await page.evaluate(async () => { const m = await import("./assets/data/health.js"); const list = (m.health && m.health.rumours) || []; const hit = list.find((r) => r.verdict === "fact"); return hit ? hit.id : ""; });
+    if (factId) {
+      const before = await turnId(page);
+      await page.evaluate((hash) => { location.hash = hash; }, "#rumour-" + factId);
+      await page.waitForSelector('.rone [data-act="explain"]', { timeout: 15000 });
+      await page.click('.rone [data-act="explain"]');
+      await answered(page, before).catch(() => problems.push(`${lang}: no answer for ${factId}`));
+      await page.waitForTimeout(200);
+      const found = await bad();
+      if (found) problems.push(`${lang}: ${factId} shows: ${found}`);
+      await shot(page, `talk-${lang}-390-fact-correction`);
+    }
+    if (errors.length) problems.push(`${lang}: console: ${errors[0]}`);
+    await close();
+  }
+  need(!problems.length, problems.slice(0, 4).join(" | "));
+});
+
 // Her room inside the merged app: the same files under a /dr-salma/ address.
 async function openInside({ lang = "en", query = "", hash = "talk" } = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", locale: lang === "ar" ? "ar-JO" : "en-GB" });
@@ -1226,6 +1291,10 @@ await check("inside a strict frame (sandbox=\"allow-scripts\", no forms, popups 
   await frame.waitForSelector(".sheet .share__grid", { timeout: 8000 }).catch(() => { throw new Error("sharing did not fall back to the app's own sheet"); });
   await frame.click('.share__btn[data-channel="copy"]');
   await frame.waitForFunction(() => { const s = document.querySelector(".share__status"); const box = document.querySelector(".share__copybox"); return (s && s.textContent.trim()) || (box && !box.hidden); }, null, { timeout: 5000 }).catch(() => { throw new Error("copying gave no sign inside the strict frame"); });
+  // a site's link cannot open a window here: the whole message is offered to copy instead, and no download button is shown
+  await frame.click('.share__btn[data-channel="whatsapp"]');
+  const blocked = await frame.waitForFunction(() => { const box = document.querySelector('.share__copybox[data-blocked="true"]'); const field = box && box.querySelector("textarea"); return !box || box.hidden || !field ? false : field.value; }, null, { timeout: 5000 }).then((handle) => handle.jsonValue()).catch(() => "");
+  const saveShown = await frame.evaluate(() => !!document.querySelector('[data-act="save-picture"]'));
   await page.screenshot({ path: path.join(shots, "strict-frame-share-en.png") });
   await frame.press("body", "Escape").catch(() => null);
   await frame.evaluate((hash) => { location.hash = hash; }, "#" + FILM_ROUTE);
@@ -1234,8 +1303,35 @@ await check("inside a strict frame (sandbox=\"allow-scripts\", no forms, popups 
   await page.screenshot({ path: path.join(shots, "strict-frame-film-en.png") });
   await context.close();
   await other.close();
+  need(blocked && blocked.length > 40 && /https?:\/\//.test(blocked), "the WhatsApp button did nothing visible inside the strict frame: " + JSON.stringify(blocked));
+  need(!saveShown, "a download button is offered inside a frame, where downloads are refused");
   need(film.player || film.message, "the film page shows neither a player nor a message");
   need(!film.frame, "an outside player was loaded inside the strict frame");
+  need(!trouble.length, "page errors: " + trouble.join(" | "));
+});
+
+await check("inside a frame that allows new windows (sandbox=\"allow-scripts allow-same-origin allow-popups\"), a share channel opens its site", async () => {
+  const context = await browser.newContext({ viewport: { width: 420, height: 900 } });
+  await context.route(/^https:\/\/(wa\.me|www\.facebook\.com|x\.com|t\.me)\//, (route) => route.fulfill({ contentType: "text/html", body: "<p>outside</p>" }));
+  const page = await context.newPage();
+  const trouble = [];
+  page.on("pageerror", (error) => trouble.push(error.message));
+  if (!parts.conversation) await page.route("**/assets/js/core/conversation.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: standinSource }));
+  await page.goto(base + "assets/voice/README.txt");
+  await page.setContent(`<iframe sandbox="allow-scripts allow-same-origin allow-popups" src="${base}index.html?lang=ar#talk" width="400" height="860" title="app"></iframe>`);
+  const frame = await (await page.waitForSelector("iframe")).contentFrame();
+  await frame.waitForSelector("html[data-ready='1']", { timeout: 25000 });
+  await frame.click('[data-act="more"]');
+  await frame.waitForSelector(".sheet");
+  await frame.click('.sheet [data-act="share-app"]');
+  await frame.waitForSelector(".sheet .share__grid", { timeout: 8000 });
+  const popup = context.waitForEvent("page", { timeout: 6000 }).catch(() => null);
+  await frame.click('.share__btn[data-channel="telegram"]');
+  const opened = await popup;
+  const shownBox = await frame.evaluate(() => { const box = document.querySelector('.share__copybox[data-blocked="true"]'); return !!box && !box.hidden; });
+  await context.close();
+  need(!!opened, "no window opened for Telegram although the frame allows it");
+  need(!shownBox, "the copy box was shown although the window opened");
   need(!trouble.length, "page errors: " + trouble.join(" | "));
 });
 

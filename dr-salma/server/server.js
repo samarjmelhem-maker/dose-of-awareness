@@ -1,7 +1,9 @@
 // Dr Salma: the server.
 // What it does: serves the app (the folder public/), answers questions through /api/ask with the same reviewed
 //   knowledge and the same safety check the app uses on the phone, speaks answers through /api/speak, keeps anonymous
-//   counts, and gives the supervisor a logbook at /admin with the specialists' review sign-off.
+//   counts (shares included), takes video links from the campaign's doctors (/api/videos/submit, then the supervisor
+//   approves; /api/videos lists the approved ones), and gives the supervisor a logbook at /admin with the
+//   specialists' review sign-off and the videos.
 // What it costs: the server itself is small (one process, one database file). Only two things can cost money, and both
 //   stay off until their settings are filled in: written AI answers (AI_*) and spoken answers (VOICE_*).
 // Use: npm start            (settings come from the host's variables; every one is explained in .env.example)
@@ -21,6 +23,7 @@ import { createLimits } from "./lib/limits.js";
 import { createAI } from "./lib/ai.js";
 import { createVoice } from "./lib/voice.js";
 import { createAnswerer, SERVER_LINES, scrub } from "./lib/answer.js";
+import { createVideoStore, readVideo, HOSTS as VIDEO_HOSTS, EMBEDDABLE, SHELVES, STATUSES } from "./lib/videos.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = path.resolve(HERE, "..");
@@ -119,6 +122,13 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
   const adminDir = path.join(appRoot, "admin");
   const cardIds = new Set((kb.cards || []).map((c) => c.id));
   const topicIds = new Set((health.topics || []).map((t) => t.id));
+  // Video links: the usual video sites plus any extra site named in the app's settings (config.videos.hosts), so the
+  // server and the app accept the same links.
+  const extraHosts = (Array.isArray(config.videos?.hosts) ? config.videos.hosts : []).map((h) => String(h || "").toLowerCase().trim()).filter(Boolean);
+  const videoHosts = [...new Set([...VIDEO_HOSTS, ...extraHosts])];
+  const videoStore = createVideoStore({ database, hosts: videoHosts, topicIds });
+  // The players of the embeddable video sites may be framed only when VIDEO_EMBED is on (to match config.videos.embed).
+  const embedOn = String(env.VIDEO_EMBED || "").trim().toLowerCase() === "on";
 
   const allowOrigins = new Set(
     ["capacitor://localhost", "https://localhost", "http://localhost", originOf(config.campaignUrl || ""), originOf(config.siteUrl || ""), ...list(env.ALLOW_ORIGINS)].filter(Boolean)
@@ -132,6 +142,7 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
     "img-src 'self' data: blob:",
     "font-src 'self'",
     "media-src 'self' blob:",
+    "frame-src 'self'" + (embedOn ? " " + EMBEDDABLE.map((h) => "https://" + h).join(" ") : ""),
     "worker-src 'self' blob:",
     "connect-src 'self'" + (connectExtra.length ? " " + connectExtra.join(" ") : ""),
     "manifest-src 'self'",
@@ -248,17 +259,67 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
   });
 
   // Anonymous counts: a name, a language, a screen. Nothing about the person.
+  // A share is counted as the event "share" with what was shared (kind) and how (channel), sent either as
+  // { name: "share", kind, channel } or as the one name "share.<kind>.<channel>". Never which item, never who.
   const EVENT_NAME = /^[a-z][a-z0-9_.-]{0,39}$/;
   const ROUTE_NAME = /^[a-z][a-z0-9-]{0,59}$/;
+  const SHARE_KINDS = ["video", "rumour", "topic", "card", "answer", "journey", "app"];
+  const SHARE_CHANNELS = ["system", "whatsapp", "facebook", "x", "telegram", "copy", "picture"];
   app.post("/api/event", knownCaller, (req, res) => {
     const body = req.body && typeof req.body === "object" ? req.body : {};
-    const name = typeof body.name === "string" ? body.name.trim().toLowerCase() : "";
+    let name = typeof body.name === "string" ? body.name.trim().toLowerCase() : "";
     if (!EVENT_NAME.test(name)) return res.status(400).json({ ok: false });
+    let share = null;
+    if (name === "share" || name.startsWith("share.")) {
+      const parts = name.split(".");
+      const kind = String(parts[1] || body.kind || "").toLowerCase();
+      const channel = String(parts[2] || body.channel || "").toLowerCase();
+      if (parts.length > 3 || !SHARE_KINDS.includes(kind) || !SHARE_CHANNELS.includes(channel)) return res.status(400).json({ ok: false });
+      share = { kind, channel };
+      name = "share";
+    }
     if (!limits.event(who(req))) return res.status(429).json({ ok: false });
     const lang = body.lang === "ar" || body.lang === "en" ? body.lang : "";
     const route = typeof body.route === "string" && ROUTE_NAME.test(body.route.replace(/^#/, "")) ? body.route.replace(/^#/, "") : "";
     database.countEvent(name, lang, route);
+    if (share) database.countShare(share.kind, share.channel, lang);
     res.status(202).json({ ok: true });
+  });
+
+  /* ---- videos sent by the campaign's doctors and the supervisor ---- */
+
+  // The approved videos, in the item shape of kb/authored/videos.json. The app adds them to its own list.
+  app.get("/api/videos", (req, res) => {
+    res.set("Cache-Control", "public, max-age=60");
+    res.json({ items: videoStore.approvedItems(), hosts: videoHosts, embeddable: EMBEDDABLE });
+  });
+
+  // A contributor sends a link with a title and the speaker's name and role. It waits for the supervisor's approval.
+  app.post("/api/videos/submit", knownCaller, (req, res) => {
+    res.set("Cache-Control", "no-store");
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    if (!limits.submit(who(req))) {
+      res.set("Retry-After", String(limits.retryAfter(who(req), "submit")));
+      return res.status(429).json({ ok: false, error: "rate" });
+    }
+    const code = String(body.code || "").toUpperCase().replace(/[\s-]+/g, "").slice(0, 16);
+    if (!code || body.pin === undefined || body.pin === "") return res.status(400).json({ ok: false, error: "missing", fields: [!code ? "code" : "pin"] });
+    if (limits.codeResting(code)) return res.status(429).json({ ok: false, error: "rate" });
+    const contributor = videoStore.check(code, body.pin);
+    if (!contributor) {
+      limits.codeFailure(code);
+      return res.status(401).json({ ok: false, error: "code" });
+    }
+    const read = readVideo(body, { hosts: videoHosts, topicIds });
+    if (read.error) return res.status(400).json({ ok: false, ...read });
+    const id = videoStore.submit(contributor, read.fields);
+    res.status(201).json({ ok: true, id: "v-s-" + id, status: "pending" });
+  });
+
+  // The page a contributor uses to send a link (no sign-in; the code and PIN are the key).
+  app.get("/send-video", (req, res) => {
+    res.set({ "Cache-Control": "no-cache", "X-Robots-Tag": "noindex, nofollow" });
+    res.sendFile(path.join(adminDir, "send-video.html"));
   });
 
   // Feedback the person chose to send. The question travels with it only because she pressed the button.
@@ -378,7 +439,7 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
     const rows = new Map();
     const at = (day) => {
       if (!rows.has(day)) {
-        rows.set(day, { day, visits: 0, questions: 0, reviewed: 0, generated: 0, bridge: 0, emergency: 0, urgent: 0, clarify: 0, ar: 0, en: 0, ai_calls: 0, ai_failures: 0, cache_hits: 0, over_limit: 0, voice_chars: 0, voice_cache_hits: 0 });
+        rows.set(day, { day, visits: 0, shares: 0, questions: 0, reviewed: 0, generated: 0, bridge: 0, emergency: 0, urgent: 0, clarify: 0, ar: 0, en: 0, ai_calls: 0, ai_failures: 0, cache_hits: 0, over_limit: 0, voice_chars: 0, voice_cache_hits: 0 });
       }
       return rows.get(day);
     };
@@ -396,6 +457,7 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
     const routes = new Map();
     for (const e of database.eventsSince(since)) {
       if (e.name === "open") at(e.day).visits += e.n;
+      if (e.name === "share") at(e.day).shares += e.n;
       names.set(e.name, (names.get(e.name) || 0) + e.n);
       if (e.route) routes.set(e.route, (routes.get(e.route) || 0) + e.n);
     }
@@ -405,7 +467,15 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
     }
     const sorted = [...rows.values()].sort((a, b) => (a.day < b.day ? 1 : -1));
     const top = (m) => [...m.entries()].map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n).slice(0, 30);
-    return { days: sorted, events: top(names), routes: top(routes) };
+    const shareKinds = new Map();
+    const shareChannels = new Map();
+    let shareTotal = 0;
+    for (const s of database.sharesSince(since)) {
+      shareTotal += s.n;
+      shareKinds.set(s.kind, (shareKinds.get(s.kind) || 0) + s.n);
+      shareChannels.set(s.channel, (shareChannels.get(s.channel) || 0) + s.n);
+    }
+    return { days: sorted, events: top(names), routes: top(routes), shares: { total: shareTotal, kinds: top(shareKinds), channels: top(shareChannels) } };
   }
 
   app.get("/api/admin/summary", supervisor, (req, res) => {
@@ -424,6 +494,7 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
       healthReview: config.review?.health || "pending",
       ...daily,
       feedback: { ...database.feedbackTotals(), items: database.listFeedback(200) },
+      videos: videoStore.counts(),
       gaps: database.listGaps(200),
       review: {
         items,
@@ -453,6 +524,57 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
     res.status(done ? 200 : 404).json({ ok: done });
   });
 
+  /* ---- the Videos tab ---- */
+
+  app.get("/api/admin/videos", supervisor, (req, res) => {
+    res.json({
+      contributors: videoStore.contributors(),
+      videos: videoStore.all(500),
+      counts: videoStore.counts(),
+      hosts: videoHosts,
+      embed: embedOn,
+      shelves: SHELVES.filter(Boolean),
+      topics: (health.topics || []).map((t) => ({ id: t.id, title: t.title?.en || t.id, group: t.group || "" }))
+    });
+  });
+  const bodyOf = (req) => (req.body && typeof req.body === "object" ? req.body : {});
+  // A new contributor code. The PIN is in this reply only: it is never shown again.
+  app.post("/api/admin/contributors", supervisor, (req, res) => {
+    const out = videoStore.addContributor({ label: bodyOf(req).label, by: bodyOf(req).by });
+    if (out.error) return res.status(400).json({ ok: false, ...out });
+    res.status(201).json({ ok: true, ...out });
+  });
+  app.post("/api/admin/contributors/pin", supervisor, (req, res) => {
+    const pin = videoStore.newPin(bodyOf(req).code);
+    if (!pin) return res.status(404).json({ ok: false });
+    res.json({ ok: true, pin });
+  });
+  app.post("/api/admin/contributors/active", supervisor, (req, res) => {
+    const done = videoStore.setActive(bodyOf(req).code, bodyOf(req).active === true);
+    res.status(done ? 200 : 404).json({ ok: done });
+  });
+  app.post("/api/admin/contributors/delete", supervisor, (req, res) => {
+    const done = videoStore.deleteContributor(bodyOf(req).code);
+    res.status(done ? 200 : 404).json({ ok: done });
+  });
+  app.post("/api/admin/videos/status", supervisor, (req, res) => {
+    const { id, status } = bodyOf(req);
+    if (!STATUSES.includes(status)) return res.status(400).json({ ok: false, error: "status" });
+    const done = videoStore.setStatus(id, status);
+    res.status(done ? 200 : 404).json({ ok: done });
+  });
+  app.post("/api/admin/videos/edit", supervisor, (req, res) => {
+    const body = bodyOf(req);
+    const out = videoStore.edit(body.id, body);
+    if (out.error === "not_found") return res.status(404).json({ ok: false, error: "not_found" });
+    if (out.error) return res.status(400).json({ ok: false, ...out });
+    res.json({ ok: true, video: out.video });
+  });
+  app.post("/api/admin/videos/delete", supervisor, (req, res) => {
+    const done = videoStore.remove(bodyOf(req).id);
+    res.status(done ? 200 : 404).json({ ok: done });
+  });
+
   // After the knowledge or a sign-off changes, the stored AI answers can be emptied so that none outlives a correction.
   app.post("/api/admin/cache/clear", supervisor, (req, res) => {
     database.cacheClear();
@@ -461,10 +583,17 @@ export async function createApp({ env = process.env, appRoot = APP_ROOT, shared 
 
   const EXPORTS = {
     "daily.csv": () => {
-      const cols = ["day", "visits", "questions", "reviewed", "generated", "bridge", "emergency", "urgent", "clarify", "ar", "en", "ai_calls", "ai_failures", "cache_hits", "over_limit", "voice_chars", "voice_cache_hits"];
+      const cols = ["day", "visits", "shares", "questions", "reviewed", "generated", "bridge", "emergency", "urgent", "clarify", "ar", "en", "ai_calls", "ai_failures", "cache_hits", "over_limit", "voice_chars", "voice_cache_hits"];
       return toCsv(cols, dailyRows(120).days);
     },
     "events.csv": () => toCsv(["day", "name", "lang", "route", "n"], database.eventsSince("0000-00-00")),
+    "shares.csv": () => toCsv(["day", "kind", "channel", "lang", "n"], database.sharesSince("0000-00-00")),
+    "videos.csv": () =>
+      toCsv(
+        ["id", "status", "by", "contributor", "lang", "url", "title_ar", "title_en", "speaker_ar", "speaker_en", "role_ar", "role_en", "summary_ar", "summary_en", "minutes", "shelf", "topics", "created_at", "updated_at"],
+        videoStore.all(100000).map((v) => ({ ...v, id: "v-s-" + v.id }))
+      ),
+    "contributors.csv": () => toCsv(["code", "label", "by", "active", "videos", "created_at", "last_used"], videoStore.contributors()),
     "feedback.csv": () => toCsv(["id", "at", "lang", "helpful", "question", "engine", "card_ids", "note"], database.listFeedback(100000)),
     "unanswered.csv": () => toCsv(["first_at", "last_at", "lang", "n", "question", "near", "engine"], database.listGaps(100000)),
     "review.csv": () => toCsv(["id", "type", "group", "title", "status", "reviewer", "note", "at"], reviewItems()),

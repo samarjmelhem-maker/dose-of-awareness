@@ -128,8 +128,13 @@ export function mount(root, ctx) {
     for (const item of list) if (item.shelf && !shelves.includes(item.shelf)) shelves.push(item.shelf);
     const order = ((ctx.health && ctx.health.groups) || []).map((g) => g.id);
     shelves.sort((a, b) => (order.indexOf(a) < 0 ? 99 : order.indexOf(a)) - (order.indexOf(b) < 0 ? 99 : order.indexOf(b)));
-    const options = FILTERS.map((id) => ({ id, label: t("videos.f." + id) })).concat(shelves.map((id) => ({ id: "shelf:" + id, label: shelfLabel(ctx, id) })));
-    if (!options.some((o) => o.id === filter)) filter = "all";
+    // a filter is offered only when it has films and narrows the list; each shows its count
+    const countOf = (id) => list.filter((item) => matchOf(item, id)).length;
+    const options = FILTERS.map((id) => ({ id, label: t("videos.f." + id) })).concat(shelves.map((id) => ({ id: "shelf:" + id, label: shelfLabel(ctx, id) })))
+      .map((option) => ({ ...option, n: countOf(option.id) }))
+      .filter((option) => option.id === "all" || (option.n > 0 && option.n < list.length) || option.id === filter && option.n > 0);
+    if (!options.some((o) => o.id === filter)) { filter = "all"; keptFilter = filter; }
+    if (options.length < 2) return null;
     const row = el("div", { class: "vfilters", role: "group", "aria-label": t("videos.filterLabel") },
       options.map((option) => el("button", { class: "chip vfilter", type: "button", "aria-pressed": String(filter === option.id), dataset: { filter: option.id }, onClick: () => {
         filter = option.id;
@@ -137,14 +142,30 @@ export function mount(root, ctx) {
         render();
         const again = root.querySelector('.vfilter[data-filter="' + option.id + '"]');
         if (again) again.focus({ preventScroll: true });
-      } }, option.label)));
+      } }, option.label, " ", el("span", { class: "vfilter__n", text: String(option.n) }))));
     return row;
   }
 
-  function matches(item) {
-    if (filter === "all") return true;
-    if (filter.startsWith("shelf:")) return item.shelf === filter.slice(6);
-    return (item.by || "campaign") === filter;
+  function matchOf(item, id) {
+    if (id === "all") return true;
+    if (id.startsWith("shelf:")) return item.shelf === id.slice(6);
+    return (item.by || "campaign") === id;
+  }
+  const matches = (item) => matchOf(item, filter);
+
+  // Inside a frame that may not open new windows, a link to another page would do nothing: the address is offered to copy.
+  function openOutside(event, href, holder) {
+    if (!framed) return;
+    event.preventDefault();
+    let opened = null;
+    try { opened = window.open(href, "_blank"); } catch (e) { opened = null; }
+    if (opened || !holder) return;
+    const field = el("input", { class: "share__field", type: "text", readonly: true, dir: "ltr", "aria-label": t("videos.blocked") });
+    field.value = new URL(href, location.href).href;
+    holder.replaceChildren(el("p", { class: "label", text: t("videos.blocked") }), field);
+    holder.hidden = false;
+    ctx.announce(t("videos.blocked"));
+    try { field.focus(); field.select(); } catch (e) { /* the address is on the page either way */ }
   }
 
   function sendButton() {
@@ -198,9 +219,11 @@ export function mount(root, ctx) {
       video.setAttribute("webkit-playsinline", "");
       video.appendChild(el("source", { src: source.file, type: /\.webm$/i.test(source.file) ? "video/webm" : "video/mp4" }));
       if (source.captions && !/^[a-z][a-z0-9+.-]*:|^\/|\.\./i.test(source.captions)) video.appendChild(el("track", { kind: "captions", src: source.captions, srclang: item.lang === "en" ? "en" : "ar", label: t("videos.captions"), default: true }));
+      const copyFile = el("div", { class: "vplayer__copy", hidden: true });
       const trouble = el("div", { class: "vplayer__trouble note", role: "status", hidden: true },
         el("p", { text: t("videos.playError") }),
-        el("a", { class: "linkbtn", href: source.file, target: "_blank", rel: "noopener" }, ctx.icon("external"), t("videos.openFile")));
+        el("a", { class: "linkbtn", href: source.file, target: "_blank", rel: "noopener", dataset: { act: "open-file" }, onClick: (event) => openOutside(event, source.file, copyFile) }, ctx.icon("external"), t("videos.openFile")),
+        copyFile);
       const fail = () => { trouble.hidden = false; box.dataset.state = "error"; };
       video.addEventListener("error", fail);
       const last = video.querySelector("source");
@@ -213,7 +236,8 @@ export function mount(root, ctx) {
     try { host = new URL(source.url).hostname.replace(/^www\.|^m\./, ""); } catch (e) { host = ""; }
     const embeddable = ((ctx.videos && ctx.videos.embeddable) || []).some((h) => h.replace(/^www\.|^m\./, "") === host);
     const embed = config.videos && config.videos.embed === true && embeddable && !framed ? embedUrl(source.url) : "";
-    const outside = el("a", { class: "btn btn--primary vplayer__out", href: source.url, target: "_blank", rel: "noopener noreferrer", dataset: { act: "watch-outside" } }, ctx.icon("external"), t("videos.watchOn", { site: host }));
+    const copyLink = el("div", { class: "vplayer__copy", hidden: true });
+    const outside = el("a", { class: "btn btn--primary vplayer__out", href: source.url, target: "_blank", rel: "noopener noreferrer", dataset: { act: "watch-outside" }, onClick: (event) => openOutside(event, source.url, copyLink) }, ctx.icon("external"), t("videos.watchOn", { site: host }));
     if (embed && playing) {
       return el("div", { class: "vplayer vplayer--embed", dataset: { kind: "embed" } },
         el("iframe", { class: "vplayer__frame", src: embed, title: L(item.title), allow: "encrypted-media; picture-in-picture; fullscreen", allowfullscreen: true, referrerpolicy: "strict-origin-when-cross-origin", loading: "lazy" }),
@@ -225,6 +249,7 @@ export function mount(root, ctx) {
         poster ? el("img", { src: poster, alt: "", width: "270", height: "480" }) : el("span", { class: "vcard__drawn", "aria-hidden": "true" }, el("span", { class: "vcard__arch" }), el("span", { class: "vcard__drawnTitle", text: L(item.title) })),
         embed ? el("button", { class: "vplayer__tap", type: "button", dataset: { act: "play-here" }, "aria-label": t("videos.playHere"), onClick: () => { playing = true; render(); const frame = root.querySelector(".vplayer__frame"); if (frame) frame.focus(); } }, ctx.icon("play")) : null),
       el("div", { class: "row vplayer__acts" }, embed ? el("button", { class: "btn", type: "button", dataset: { act: "play-here-2" }, onClick: () => { playing = true; render(); } }, ctx.icon("play"), t("videos.playHere")) : null, outside),
+      copyLink,
       el("p", { class: "label", text: t(framed ? "videos.framedNote" : "videos.linkNote", { site: host }) }));
   }
 

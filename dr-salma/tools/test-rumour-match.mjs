@@ -2,8 +2,9 @@
 // Run with: node tools/test-rumour-match.mjs        (after npm run kb; part of npm test)
 // What it measures, per language, with the whole conversation (createConversation) over public/assets/data/:
 //   1. the blind phrasings (tools/fixtures/rumour-phrasings.<lang>.json, three per rumour-or-fact item, never used
-//      as keywords): the share whose turn carries the right rumour id. Target: at least 90% (a warning
-//      under it); under 70% the run fails. Every miss is printed.
+//      as keywords): the share whose turn carries the right rumour id, or, for a statement of the "rumour or fact?"
+//      game, whose turn is the very reviewed answer that statement is tied to (its own correction, given whole; counted
+//      apart). Target: at least 90% (a warning under it); under the floor the run fails. Every miss is printed.
 //   2. the ordinary questions of the same files: none may get a correction. Every one that does is printed.
 //   3. the question button of every reviewed answer, typed: still that answer, word for word, with no correction.
 //   4. twenty danger-sign questions put as rumours: the emergency or urgent notice comes first, and alone.
@@ -20,7 +21,7 @@ const fixtures = new URL("./fixtures/", import.meta.url);
 const RECALL_TARGET = 0.9;
 // Under the target the run warns and lists the misses; under this floor it fails, so a change that loses the
 // matcher's gains is caught. Raise it as recall rises.
-const RECALL_FLOOR = 0.75;
+const RECALL_FLOOR = 0.77;
 const SPEED_LIMIT_MS = 150;
 
 if (!existsSync(new URL("kb.js", data)) || !existsSync(new URL("health.js", data))) {
@@ -82,9 +83,12 @@ await ask("مرحبا", "ar", { timed: false });
 
 // 1. blind phrasings
 const known = new Set(retrieval.rumours(kb, health).map((r) => r.id));
+// a statement of the "rumour or fact?" game is corrected by its own reviewed answer: that answer, given as it stands
+const ownCard = new Map((kb.mythfact || []).map((m) => [m.id, m.cardId]));
 for (const lang of ["en", "ar"]) {
   let total = 0;
   let found = 0;
+  let byCard = 0;
   const misses = [];
   for (const [id, phrasings] of Object.entries(blind[lang].items)) {
     if (!known.has(id)) {
@@ -95,11 +99,14 @@ for (const lang of ["en", "ar"]) {
       total++;
       const turn = await ask(q, lang);
       if (turn.rumour && turn.rumour.id === id) found++;
-      else misses.push(`${id}  got ${isAlarm(turn) ? turn.kind + " notice" : turn.rumour ? "rumour " + turn.rumour.id : (turn.kind || "nothing") + (turn.cardIds && turn.cardIds[0] ? " " + turn.cardIds[0] : turn.topicIds && turn.topicIds[0] ? " " + turn.topicIds[0] : "")}  | ${q}`);
+      else if (!turn.rumour && !isAlarm(turn) && ownCard.get(id) && turn.cardIds && turn.cardIds[0] === ownCard.get(id)) {
+        found++;
+        byCard++;
+      } else misses.push(`${id}  got ${isAlarm(turn) ? turn.kind + " notice" : turn.rumour ? "rumour " + turn.rumour.id : (turn.kind || "nothing") + (turn.cardIds && turn.cardIds[0] ? " " + turn.cardIds[0] : turn.topicIds && turn.topicIds[0] ? " " + turn.topicIds[0] : "")}  | ${q}`);
     }
   }
   const share = total ? found / total : 0;
-  console.log(`${share >= RECALL_TARGET ? "ok  " : share >= RECALL_FLOOR ? "WARN" : "FAIL"}  ${lang}: ${found} of ${total} blind phrasings find their correction (${(100 * share).toFixed(1)}%, target ${100 * RECALL_TARGET}%, floor ${100 * RECALL_FLOOR}%)`);
+  console.log(`${share >= RECALL_TARGET ? "ok  " : share >= RECALL_FLOOR ? "WARN" : "FAIL"}  ${lang}: ${found} of ${total} blind phrasings find their correction (${(100 * share).toFixed(1)}%; ${byCard} of them by the statement's own reviewed answer; target ${100 * RECALL_TARGET}%, floor ${100 * RECALL_FLOOR}%)`);
   for (const line of misses) console.log("        miss  " + line);
   if (share < RECALL_FLOOR) fail(`${lang}: recall ${(100 * share).toFixed(1)}% is under the floor of ${100 * RECALL_FLOOR}%`);
 }
@@ -187,6 +194,25 @@ const NOT_THIS = [
   ["ar", "مطعوم الانفلونزا مجاني بالأردن ولا بدفع حقه؟", ["rm-vaccines-12", "mf04"]],
   ["ar", "الحامل بتقدر تاكل سمك؟", ["rm-pregnancy-01"]],
   ["ar", "البيبي بيعيط كل ليلة، شو أعمل؟", ["rm-pregnancy-13"]],
+  // a question that names something the claim never speaks of (after a caesarean, after the birth, the baby's sex, the
+  // cost, the place) asks about that, not the claim
+  ["en", "is breastfeeding okay once I have had a c-section?", ["rm-pregnancy-05"]],
+  ["ar", "بعد العملية القيصرية بقدر أرضّع ابني؟", ["rm-pregnancy-05"]],
+  ["en", "how long after a caesarean before I can drive again?", ["rm-pregnancy-05"]],
+  ["en", "will the scan show whether we are having a boy or a girl?", ["rm-pregnancy-07"]],
+  ["ar", "بالسونار بنعرف إذا الجنين ولد ولا بنت؟", ["rm-pregnancy-07"]],
+  ["ar", "السونار بيبين إذا ولد ولا بنت؟", ["rm-pregnancy-07"]],
+  ["en", "my cycle has been all over the place since the baby was born", ["rm-gyn-03"]],
+  ["ar", "دورتي مش منتظمة من يوم ما ولدت", ["rm-gyn-03"]],
+  ["en", "when do periods usually come back after giving birth?", ["rm-gyn-03"]],
+  ["en", "do pregnant women have to pay for the flu vaccine?", ["mf04"]],
+  ["ar", "مطعوم الانفلونزا للحامل ببلاش ولا بدفع؟", ["mf04"]],
+  ["en", "where can a pregnant woman get her flu jab?", ["mf04"]],
+  // a claim about two vaccines needs both named; a claim about a temperature limit needs the limit
+  ["en", "can the HPV vaccine affect having children later?", ["mf16"]],
+  ["ar", "مطعوم الفيروس الحليمي بأثّر على الحمل بعدين؟", ["mf16"]],
+  ["en", "my daughter got a bit warm after her jab, is that normal?", ["rm-children-06"]],
+  ["ar", "صارت بنتي سخنة شوي بعد التطعيم، طبيعي؟", ["rm-children-06"]],
 ];
 {
   const wrong = [];

@@ -569,12 +569,17 @@ body.embed .top, body.embed .foot, body.embed .ribbon { display: none; }
 .ofig.thinking .o-iris { transform: translate(2px, -3px); }
 .ofig.listening .o-brows { transform: translateY(-2.5px); }
 .o-iris, .o-brows { transition: transform 0.2s; }
-/* His figure from the shared avatar module (assets/js/omar-figure.js): laid over the drawing in the same box, then faded in */
+/* His figure from the shared avatar module (assets/js/omar-figure.js): laid over his still picture in the same box, then faded in */
 .ofig .ofig-av { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0; transition: opacity 0.5s ease; }
 .ofig.has-fig .ofig-av { opacity: 1; }
-.ofig .omar-svg { transition: opacity 0.5s ease; }
-.ofig.has-fig .omar-svg { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
-.ofig.fig-now .ofig-av, .ofig.fig-now .omar-svg { transition: none; }
+.ofig .omar-svg, .ofig > .ostill { transition: opacity 0.5s ease; }
+.ofig.has-fig .omar-svg, .ofig.has-fig > .ostill { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+.ofig.fig-now .ofig-av, .ofig.fig-now .omar-svg, .ofig.fig-now > .ostill { transition: none; }
+/* One sky-blue disc behind both forms, in the place and colours of the drawn form's own disc, so that it never leaves at a
+   swap. The 3D form ends on a curve that follows the disc and reaches the bottom of the box only at its middle, so that the
+   badge on his coat stays in view (above the middle, a raised hand is not cut). */
+.ofig .ofig-av::before { content: ""; position: absolute; left: 0; top: 4.5454%; width: 100%; height: 90.909%; border-radius: 50%; background: radial-gradient(65% 65% at 50% 37.5%, #E1F1FC 0%, #BFE0F8 55%, #86C3EF 100%); }
+.ofig .ofig-av .s-layer--3d { -webkit-mask: linear-gradient(#000, #000) top / 100% 50% no-repeat, radial-gradient(50% 50% at 50% 50%, #000 99.3%, transparent 100%) center / 100% 100% no-repeat; mask: linear-gradient(#000, #000) top / 100% 50% no-repeat, radial-gradient(50% 50% at 50% 50%, #000 99.3%, transparent 100%) center / 100% 100% no-repeat; }
 /* a still picture of the figure in small places, filling the circle that the drawing filled */
 .ofig-still .ostill { position: absolute; left: 0; top: 4.5%; width: 100%; height: 91%; display: block; border-radius: 50%; overflow: hidden; }
 .ofig-still .ostill img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.11); }

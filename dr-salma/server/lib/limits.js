@@ -19,6 +19,8 @@ export function readLimits(env = process.env) {
     eventPerMinute: int(env.RATE_EVENT_PER_MIN, 60, 1),
     feedbackPerMinute: int(env.RATE_FEEDBACK_PER_MIN, 6, 1),
     loginPerQuarterHour: int(env.RATE_LOGIN_PER_15_MIN, 5, 1),
+    submitPerQuarterHour: int(env.RATE_SUBMIT_PER_15_MIN, 6, 1),
+    codeFailuresPerHour: int(env.RATE_CODE_FAILURES_PER_HOUR, 8, 1),
     aiDaily: int(env.AI_DAILY_LIMIT, 500, 0),
     aiPerVisitorDaily: int(env.AI_VISITOR_DAILY_LIMIT, 40, 0),
     voiceDailyChars: int(env.VOICE_DAILY_CHARS, 20000, 0),
@@ -86,6 +88,13 @@ export function createLimits({ env = process.env, database } = {}) {
     event: (who) => allow(who, "event", limits.eventPerMinute, MINUTE),
     feedback: (who) => allow(who, "feedback", limits.feedbackPerMinute, MINUTE),
     login: (who) => allow(who, "login", limits.loginPerQuarterHour, 15 * MINUTE),
+    submit: (who) => allow(who, "submit", limits.submitPerQuarterHour, 15 * MINUTE),
+    // Wrong PINs for one contributor code, from any address: after too many the code rests for an hour.
+    codeFailure: (code) => allow("code:" + code, "codefail", limits.codeFailuresPerHour, 60 * MINUTE),
+    codeResting(code) {
+      const b = buckets.get("codefail:code:" + code);
+      return !!(b && b.resetAt > Date.now() && b.n >= limits.codeFailuresPerHour);
+    },
 
     // May one more generated answer be paid for? Checks the whole day's budget, then this visitor's share.
     aiBudget(who) {

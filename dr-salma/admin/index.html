@@ -41,6 +41,12 @@
     </section>
 
     <div id="book" hidden>
+      <nav class="tabs" role="tablist" aria-label="Parts of the logbook">
+        <button type="button" class="tab" role="tab" id="tab-figures" aria-controls="panel-figures" aria-selected="true">Figures and review</button>
+        <button type="button" class="tab" role="tab" id="tab-videos" aria-controls="panel-videos" aria-selected="false" tabindex="-1">Videos <span class="count" id="videos-pending" hidden></span></button>
+      </nav>
+
+      <div class="panel" id="panel-figures" role="tabpanel" aria-labelledby="tab-figures">
       <section class="card" aria-labelledby="h-status">
         <h2 id="h-status">Today</h2>
         <dl class="ledger-notes" id="status"></dl>
@@ -74,7 +80,7 @@
             <table class="ledger" id="daily">
               <thead>
                 <tr>
-                  <th scope="col">Day</th><th scope="col" class="num">Visits</th><th scope="col" class="num">Questions</th>
+                  <th scope="col">Day</th><th scope="col" class="num">Visits</th><th scope="col" class="num">Shares</th><th scope="col" class="num">Questions</th>
                   <th scope="col" class="num">Reviewed</th><th scope="col" class="num">Generated</th><th scope="col" class="num">Referred on</th>
                   <th scope="col" class="num">Danger signs</th><th scope="col" class="num">Clarified</th>
                   <th scope="col" class="num">Arabic</th><th scope="col" class="num">English</th><th scope="col" class="num">Paid requests</th>
@@ -84,6 +90,22 @@
             </table>
           </div>
         </details>
+      </section>
+
+      <section class="card" aria-labelledby="h-shares">
+        <h2 id="h-shares">Shares</h2>
+        <p class="sub">How often people shared something from the app in this period, what they shared and where. Only the kind and the channel are counted: never which item, never who.</p>
+        <div class="split">
+          <div>
+            <h3>What was shared</h3>
+            <ul class="bars" id="share-kinds"></ul>
+          </div>
+          <div>
+            <h3>Where</h3>
+            <ul class="bars" id="share-channels"></ul>
+          </div>
+        </div>
+        <p class="empty" id="shares-empty" hidden>Nothing has been shared in this period yet, or the app is not yet sending these counts.</p>
       </section>
 
       <section class="card" aria-labelledby="h-gaps">
@@ -148,6 +170,9 @@
         <ul class="downloads">
           <li><a href="../api/admin/export/daily.csv" download>Figures by day</a></li>
           <li><a href="../api/admin/export/events.csv" download>Anonymous counts</a></li>
+          <li><a href="../api/admin/export/shares.csv" download>Shares</a></li>
+          <li><a href="../api/admin/export/videos.csv" download>Videos sent</a></li>
+          <li><a href="../api/admin/export/contributors.csv" download>Contributor codes (without PINs)</a></li>
           <li><a href="../api/admin/export/unanswered.csv" download>Unsettled questions</a></li>
           <li><a href="../api/admin/export/feedback.csv" download>Feedback</a></li>
           <li><a href="../api/admin/export/review.csv" download>Review sign-off</a></li>
@@ -160,6 +185,57 @@
         </div>
         <p class="sub">Generated answers are stored so that the same question is paid for once. Empty the store after a correction to the knowledge, so that no earlier wording is served again.</p>
       </section>
+      </div>
+
+      <div class="panel" id="panel-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+        <section class="card" aria-labelledby="h-contrib">
+          <h2 id="h-contrib">Contributor codes</h2>
+          <p class="sub">Give each doctor (or yourself) a code and a six-digit PIN. With them, a video link can be sent from the page <a id="send-link" href="../send-video">Send a video</a>. A sent video waits below until you approve it. The PIN is shown once, when it is made: copy it to the doctor straight away. A lost PIN is replaced with a new one.</p>
+          <form id="contrib-form" class="inline-form" autocomplete="off">
+            <div>
+              <label for="contrib-label">Who it is for</label>
+              <input id="contrib-label" type="text" maxlength="80" required placeholder="For example: Dr Hana, paediatrics">
+            </div>
+            <div>
+              <label for="contrib-by">Shown as</label>
+              <select id="contrib-by">
+                <option value="doctor">A campaign doctor</option>
+                <option value="supervisor">The supervisor</option>
+              </select>
+            </div>
+            <button type="submit" class="btn">Make a code</button>
+          </form>
+          <div class="secret" id="secret" hidden role="status" aria-live="polite"></div>
+          <p class="msg" id="contrib-msg" role="status"></p>
+          <div class="scroll">
+            <table class="ledger" id="contributors">
+              <thead>
+                <tr><th scope="col">Code</th><th scope="col">Who</th><th scope="col">Shown as</th><th scope="col" class="num">Videos</th><th scope="col">Last used</th><th scope="col">State</th><th scope="col"><span class="sr">Actions</span></th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="empty" id="contributors-empty" hidden>No codes yet.</p>
+        </section>
+
+        <section class="card" aria-labelledby="h-videos">
+          <div class="card-head">
+            <div>
+              <h2 id="h-videos">Videos sent</h2>
+              <p class="sub" id="videos-note"></p>
+            </div>
+            <div class="filters" role="group" aria-label="Show videos">
+              <button type="button" class="seg" data-vfilter="pending" aria-pressed="true">Waiting</button>
+              <button type="button" class="seg" data-vfilter="approved">Shown in the app</button>
+              <button type="button" class="seg" data-vfilter="hidden">Hidden</button>
+              <button type="button" class="seg" data-vfilter="all">All</button>
+            </div>
+          </div>
+          <ul class="vlist" id="videos"></ul>
+          <p class="empty" id="videos-empty" hidden>Nothing here.</p>
+          <p class="msg" id="videos-msg" role="status"></p>
+        </section>
+      </div>
     </div>
   </main>
 

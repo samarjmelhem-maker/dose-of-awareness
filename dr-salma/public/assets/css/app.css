@@ -438,7 +438,7 @@ html[lang="en"] .rcard__fact { line-height: 1.45; }
 .rcard__said[data-verdict="fact"] .rcard__saidLabel { color: #08664F; }
 .rcard__saidLabel .icon { width: 17px; height: 17px; stroke-width: 2.4; }
 .rcard__statement { font-size: var(--t-s); color: var(--ink); overflow-wrap: anywhere; }
-.rcard__said[data-verdict="rumour"] .rcard__statement { text-decoration: line-through; text-decoration-color: rgba(160, 31, 42, .55); text-decoration-thickness: 1.5px; }
+/* the rumour stays easy to read: the warning label and the tint mark it, not a line through the words */
 .rcard__whyH { margin-top: var(--s1); font-size: var(--t-s); color: var(--teal-deep); }
 .rcard__why { font-size: var(--t-m); overflow-wrap: anywhere; }
 .rcard__again { padding: var(--s2) var(--s3); border-radius: var(--radius-s); background: var(--mist); font-size: var(--t-s); font-weight: 600; }

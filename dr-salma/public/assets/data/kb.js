@@ -18,7 +18,7 @@ export const kb = {
    "scenarios": 24,
    "conversations": 3,
    "mythfact": 16,
-   "concepts": 86
+   "concepts": 95
   },
   "generatedFrom": [
    "01_Influenza_and_Pneumococcal_Vaccines.docx",
@@ -10283,6 +10283,10 @@ export const kb = {
      "العدوى الطبيعية بالحصبة أقوى من التطعيم",
      "اللي بيمرض بالحصبة مناعته أحسن من اللي تطعم"
     ]
+   },
+   "brief": {
+    "en": "Vaccination protects a child against measles without the child having to catch it.",
+    "ar": "يحمي التطعيم الطفل من الحصبة من دون أن يحتاج إلى الإصابة بها."
    }
   },
   {
@@ -10392,6 +10396,22 @@ export const kb = {
      "مطعوم سرطان عنق الرحم هو نفسه مطعوم الكبد",
      "بقولوا إذا أخذت مطعوم الكبد ب ما بدك مطعوم الورم الحليمي"
     ]
+   },
+   "needs": [
+    "hpv",
+    "hepatitis"
+   ],
+   "brief": {
+    "en": "The HPV vaccine and the hepatitis B vaccine protect against two different infections, so one does not replace the other.",
+    "ar": "مطعوم فيروس الورم الحليمي البشري ومطعوم التهاب الكبد ب يحميان من عدويين مختلفتين، فلا يغني أحدهما عن الآخر."
+   },
+   "trim": {
+    "en": [
+     "Which name is on the vaccine card?"
+    ],
+    "ar": [
+     "ما الاسم المكتوب على بطاقة المطاعيم؟"
+    ]
    }
   }
  ],
@@ -10437,7 +10457,42 @@ export const kb = {
     "مطعّم",
     "تلقيح",
     "ابرة",
-    "مطعومات"
+    "مطعومات",
+    "مطعومه",
+    "مطعومها",
+    "تطعيمه",
+    "تطعيمها",
+    "طعمته",
+    "طعمتها",
+    "بطعمه",
+    "نطعمه",
+    "يتطعم",
+    "تتطعم",
+    "بتطعم",
+    "بيتطعم",
+    "طعموه",
+    "طعموها",
+    "المطعومات",
+    "مطاعيمه",
+    "مطاعيمها",
+    "مطاعيمهم",
+    "مطاعيمي",
+    "مطعومي",
+    "تطعيماته",
+    "تطعيماتها",
+    "لقاحه",
+    "لقاحها",
+    "بيطعموا",
+    "بطعموا",
+    "يطعموا",
+    "بيطعمو",
+    "متطعم",
+    "متطعمه",
+    "متطعمة",
+    "اطعم",
+    "أطعم",
+    "نطعم",
+    "يطعم"
    ]
   },
   {
@@ -10545,7 +10600,9 @@ export const kb = {
     "papilloma",
     "gardasil",
     "cervical cancer vaccine",
-    "h p v"
+    "h p v",
+    "papilloma virus",
+    "human papilloma virus"
    ],
    "ar": [
     "الورم الحليمي",
@@ -10562,7 +10619,11 @@ export const kb = {
     "الجارداسيل",
     "مطعوم الورم الحليمي",
     "مطعوم HPV",
-    "لقاح HPV"
+    "لقاح HPV",
+    "الفيروس الحليمي",
+    "فيروس حليمي",
+    "فيروس الحليمي",
+    "الورم الحليمي البشري"
    ]
   },
   {
@@ -10595,7 +10656,11 @@ export const kb = {
     "hbsag",
     "hepatitus",
     "liver virus",
-    "jaundice virus"
+    "jaundice virus",
+    "hepatitis b carrier",
+    "hep b carrier",
+    "carrier of hepatitis",
+    "virus carrier"
    ],
    "ar": [
     "التهاب الكبد",
@@ -10607,7 +10672,17 @@ export const kb = {
     "التهاب الكبد الوبائي",
     "كبد وبائي",
     "فيروس ب",
-    "الصفار الوبائي"
+    "الصفار الوبائي",
+    "كبد",
+    "كبد ب",
+    "الصفيرة ب",
+    "صفيرة ب",
+    "حاملة فيروس",
+    "حامل فيروس",
+    "حاملة للفيروس",
+    "حاملة الفيروس",
+    "حامل للفيروس",
+    "حاملة المرض"
    ]
   },
   {
@@ -10906,7 +10981,12 @@ export const kb = {
     "breast-feeding",
     "nurse",
     "feed him myself",
-    "on the breast"
+    "on the breast",
+    "my milk",
+    "your milk",
+    "her milk",
+    "breastmilk",
+    "mother's milk"
    ],
    "ar": [
     "الرضاعة",
@@ -10935,7 +11015,14 @@ export const kb = {
     "ارضعه",
     "رضّعيه",
     "الرضاعه",
-    "رضاعه"
+    "رضاعه",
+    "حليبك",
+    "حليبها",
+    "حليب امه",
+    "حليب أمه",
+    "حليب الام",
+    "حليب صدري",
+    "حليب صدرك"
    ]
   },
   {
@@ -10945,18 +11032,12 @@ export const kb = {
     "birth",
     "delivery",
     "born",
-    "postpartum",
-    "delivered",
-    "gave birth"
+    "delivered"
    ],
    "ar": [
     "الولادة",
     "ولادة",
-    "ولدت",
-    "وُلد",
     "انولد",
-    "النفاس",
-    "بعد الولادة",
     "خلّفت"
    ]
   },
@@ -11085,7 +11166,11 @@ export const kb = {
     "feverish",
     "hot",
     "high temperature",
-    "temp"
+    "temp",
+    "fevers",
+    "high temp",
+    "running a temperature",
+    "a temperature"
    ],
    "ar": [
     "حرارة",
@@ -11110,7 +11195,12 @@ export const kb = {
     "محموم",
     "محمومة",
     "سخونته",
-    "حرارتها"
+    "حرارتها",
+    "بسخن",
+    "تسخن",
+    "بتسخن",
+    "سخنو",
+    "حامية"
    ]
   },
   {
@@ -11188,7 +11278,6 @@ export const kb = {
    "ar": [
     "تنفس",
     "التنفس",
-    "نفس",
     "ضيق نفس",
     "ضيقة نفس",
     "ضيق تنفس",
@@ -11247,7 +11336,19 @@ export const kb = {
     "infertile",
     "fertility",
     "sterile",
-    "sterility"
+    "sterility",
+    "can't get pregnant",
+    "cannot get pregnant",
+    "never get pregnant",
+    "can't have children",
+    "cannot have children",
+    "can't have kids",
+    "never have children",
+    "hard to get pregnant",
+    "harder to get pregnant",
+    "can't conceive",
+    "cannot conceive",
+    "never conceive"
    ],
    "ar": [
     "العقم",
@@ -11257,7 +11358,23 @@ export const kb = {
     "الإنجاب",
     "بتخلف",
     "تخلّف",
-    "عاقر"
+    "عاقر",
+    "ما بتحمل",
+    "ما رح تحمل",
+    "ما بتحبل",
+    "ما بتقدر تحمل",
+    "ما رح تقدر تحمل",
+    "ما رح أقدر أحمل",
+    "ما بقدر أحمل",
+    "مش رح تحمل",
+    "ما بتجيب ولاد",
+    "ما بتخلف",
+    "ما رح تخلف",
+    "بخلف",
+    "يخلف",
+    "الخلفة",
+    "خلفة",
+    "الخلفه"
    ]
   },
   {
@@ -11444,7 +11561,11 @@ export const kb = {
     "cheap",
     "costs",
     "charge",
-    "priced"
+    "priced",
+    "for free",
+    "free of charge",
+    "have to pay",
+    "paid"
    ],
    "ar": [
     "سعر",
@@ -11460,7 +11581,14 @@ export const kb = {
     "قديش حقه",
     "مصاري",
     "فلوس",
-    "رسوم"
+    "رسوم",
+    "مجانا",
+    "مجانية",
+    "بدفع",
+    "بندفع",
+    "ادفع",
+    "بكلف",
+    "تكلفته"
    ]
   },
   {
@@ -11637,7 +11765,14 @@ export const kb = {
     "grade",
     "class",
     "teacher",
-    "school note"
+    "school note",
+    "nursery",
+    "nurseries",
+    "daycare",
+    "day care",
+    "kindergarten",
+    "preschool",
+    "nursery school"
    ],
    "ar": [
     "المدرسة",
@@ -11646,7 +11781,13 @@ export const kb = {
     "الصف",
     "صف",
     "الروضة",
-    "المعلمة"
+    "المعلمة",
+    "حضانة",
+    "الحضانة",
+    "حضانه",
+    "الحضانه",
+    "روضة",
+    "الروضه"
    ]
   },
   {
@@ -11981,7 +12122,13 @@ export const kb = {
     "risk",
     "risky",
     "riskier",
-    "more dangerous"
+    "more dangerous",
+    "damage",
+    "damages",
+    "damaging",
+    "bad for",
+    "affect",
+    "affects"
    ],
    "ar": [
     "آمن",
@@ -11994,7 +12141,32 @@ export const kb = {
     "خطر",
     "خطير",
     "خطورة",
-    "أمان"
+    "أمان",
+    "بتضر",
+    "بيضر",
+    "تضر",
+    "ضار",
+    "مضر",
+    "بأذي",
+    "بيأذي",
+    "بتأذي",
+    "يأذي",
+    "تأذي",
+    "يؤذي",
+    "تؤذي",
+    "أذى",
+    "بأثر",
+    "بيأثر",
+    "بتأثر",
+    "يأثر",
+    "تأثر",
+    "يؤثر",
+    "تؤثر",
+    "تأثير",
+    "بخرب",
+    "بيخرب",
+    "بتخرب",
+    "يخرب"
    ]
   },
   {
@@ -12248,7 +12420,17 @@ export const kb = {
     "suffice",
     "skip",
     "not enough",
-    "isn't enough"
+    "isn't enough",
+    "no need",
+    "don't need",
+    "doesn't need",
+    "do not need",
+    "does not need",
+    "not needed",
+    "no point",
+    "unnecessary",
+    "don't need to",
+    "no need for"
    ],
    "ar": [
     "بكفي",
@@ -12272,7 +12454,25 @@ export const kb = {
     "بيشبع",
     "بشبع",
     "بيشبّع",
-    "بشبّع"
+    "بشبّع",
+    "بغني",
+    "بيعوض",
+    "ما بحتاج",
+    "ما بيحتاج",
+    "ما بتحتاج",
+    "ما بنحتاج",
+    "مش محتاج",
+    "مش محتاجة",
+    "ما في داعي",
+    "ما في داعي له",
+    "ما الها داعي",
+    "ما إلها داعي",
+    "ما بدها",
+    "ما بده",
+    "ما بدو",
+    "مش لازم",
+    "ما في لزوم",
+    "ما بلزم"
    ]
   },
   {
@@ -12507,7 +12707,9 @@ export const kb = {
     "أردني",
     "أردنية",
     "الأردنيين",
-    "أردنيين"
+    "أردنيين",
+    "اردنيين",
+    "الاردنيين"
    ]
   },
   {
@@ -12693,7 +12895,11 @@ export const kb = {
     "الخضار",
     "فواكه",
     "الفواكه",
-    "فاكهة"
+    "فاكهة",
+    "بوكل",
+    "بيوكل",
+    "يوكل",
+    "بتوكل"
    ]
   },
   {
@@ -12786,7 +12992,11 @@ export const kb = {
     "baby's sex",
     "gender of the baby",
     "baby's gender",
-    "gender"
+    "gender",
+    "a boy or a girl",
+    "whether it's a boy",
+    "if it's a boy",
+    "if it is a boy"
    ],
    "ar": [
     "ولد ولا بنت",
@@ -12797,7 +13007,324 @@ export const kb = {
     "جنس الجنين",
     "جنس البيبي",
     "جنس المولود",
-    "نوع الجنين"
+    "نوع الجنين",
+    "صبي ولا بنت",
+    "ذكر ولا أنثى",
+    "ذكر أو أنثى",
+    "إذا ولد ولا بنت"
+   ]
+  },
+  {
+   "id": "postpartum",
+   "role": "topic",
+   "en": [
+    "postpartum",
+    "post-partum",
+    "after birth",
+    "after the birth",
+    "after giving birth",
+    "after delivery",
+    "after the delivery",
+    "after having a baby",
+    "after having the baby",
+    "after i had the baby",
+    "since the birth",
+    "since giving birth",
+    "since i had the baby",
+    "since having the baby",
+    "new mother",
+    "new mum",
+    "new mom",
+    "forty days",
+    "40 days",
+    "gave birth",
+    "just gave birth",
+    "just had a baby",
+    "had my baby",
+    "after my baby was born",
+    "after the baby came"
+   ],
+   "ar": [
+    "بعد الولادة",
+    "من بعد الولادة",
+    "بعد ما ولدت",
+    "بعد ما خلفت",
+    "من يوم ما ولدت",
+    "من وقت ما ولدت",
+    "النفاس",
+    "نفاس",
+    "النفساء",
+    "النفسا",
+    "نفسا",
+    "ولدت",
+    "ولادتي",
+    "بعد ولادتي",
+    "فترة الأربعين",
+    "فترة النفاس",
+    "بعد الأربعين",
+    "قبل الأربعين",
+    "حتى الأربعين",
+    "لحتى الأربعين",
+    "خلال الأربعين",
+    "تخلص الأربعين",
+    "تخلصي الأربعين",
+    "خلصت الأربعين"
+   ]
+  },
+  {
+   "id": "caesarean",
+   "role": "topic",
+   "en": [
+    "caesarean",
+    "caesareans",
+    "cesarean",
+    "cesareans",
+    "caesarian",
+    "cesarian",
+    "c-section",
+    "c-sections",
+    "c section",
+    "c sections",
+    "csection",
+    "caesarean section"
+   ],
+   "ar": [
+    "قيصرية",
+    "قيصريه",
+    "القيصرية",
+    "قيصري",
+    "القيصري",
+    "عملية قيصرية",
+    "ولادة قيصرية",
+    "العملية القيصرية",
+    "بالقيصرية",
+    "بالقيصري",
+    "قيصريات"
+   ]
+  },
+  {
+   "id": "period",
+   "role": "topic",
+   "en": [
+    "period",
+    "periods",
+    "menstruation",
+    "menstrual",
+    "menses",
+    "monthly bleeding",
+    "time of the month",
+    "cycle",
+    "cycles"
+   ],
+   "ar": [
+    "الدورة",
+    "دورة",
+    "دورتي",
+    "دورتها",
+    "الدورة الشهرية",
+    "العادة الشهرية",
+    "الحيض",
+    "حيض",
+    "الطمث",
+    "عادتي",
+    "عادتها",
+    "الدوره"
+   ]
+  },
+  {
+   "id": "cure",
+   "role": "weak",
+   "en": [
+    "cure",
+    "cures",
+    "cured",
+    "treat",
+    "treats",
+    "heal",
+    "heals",
+    "get rid of",
+    "gets rid of"
+   ],
+   "ar": [
+    "يعالج",
+    "بعالج",
+    "بيعالج",
+    "بتعالج",
+    "تعالج",
+    "يشفي",
+    "بشفي",
+    "بيشفي",
+    "بتشفي",
+    "تشفي",
+    "شفاء",
+    "بيطيب",
+    "بطيب",
+    "يطيب",
+    "تطيب"
+   ]
+  },
+  {
+   "id": "iron",
+   "role": "topic",
+   "en": [
+    "iron",
+    "iron tablets",
+    "iron tablet",
+    "iron pills",
+    "iron pill",
+    "iron supplements",
+    "iron supplement",
+    "ferrous",
+    "iron drops"
+   ],
+   "ar": [
+    "حديد",
+    "الحديد",
+    "حبوب الحديد",
+    "حبوب حديد",
+    "حبة الحديد",
+    "فيروز",
+    "فيروفول",
+    "نقط الحديد",
+    "مكمل الحديد"
+   ]
+  },
+  {
+   "id": "exercise",
+   "role": "topic",
+   "en": [
+    "exercise",
+    "exercises",
+    "exercising",
+    "workout",
+    "work out",
+    "working out",
+    "gym",
+    "sport",
+    "sports",
+    "swimming",
+    "jogging",
+    "running"
+   ],
+   "ar": [
+    "رياضة",
+    "رياضه",
+    "الرياضة",
+    "الرياضه",
+    "تمارين",
+    "تمرين",
+    "التمارين",
+    "الجيم",
+    "جيم",
+    "سباحة",
+    "سباحه",
+    "السباحة"
+   ]
+  },
+  {
+   "id": "jaundice",
+   "role": "topic",
+   "en": [
+    "jaundice",
+    "jaundiced",
+    "bilirubin",
+    "newborn jaundice"
+   ],
+   "ar": [
+    "صفار",
+    "الصفار",
+    "يرقان",
+    "اليرقان",
+    "أبو صفار",
+    "ابو صفار",
+    "مصفار",
+    "صفار المواليد"
+   ]
+  },
+  {
+   "id": "teething",
+   "role": "topic",
+   "en": [
+    "teething",
+    "teethe",
+    "teeth coming",
+    "cutting teeth",
+    "cutting a tooth",
+    "new tooth",
+    "new teeth"
+   ],
+   "ar": [
+    "تسنين",
+    "التسنين",
+    "طلوع الأسنان",
+    "طلوع الاسنان",
+    "طلوع السنان",
+    "بسنن",
+    "بيسنن",
+    "يسنن",
+    "عم يسنن",
+    "تسنن",
+    "بتسنن",
+    "سنون",
+    "السنون",
+    "سنان",
+    "السنان",
+    "سنانه",
+    "سنانها",
+    "الأسنان",
+    "الاسنان",
+    "أسنانه",
+    "اسنانه",
+    "أسنان",
+    "اسنان"
+   ]
+  },
+  {
+   "id": "breastcheck",
+   "role": "topic",
+   "en": [
+    "breast lump",
+    "breast lumps",
+    "lump in my breast",
+    "lump in the breast",
+    "lump in her breast",
+    "check my breasts",
+    "check your breasts",
+    "checking my breasts",
+    "checking your breasts",
+    "breast self-exam",
+    "breast self exam",
+    "breast self-examination",
+    "feel for lumps",
+    "lump",
+    "lumps"
+   ],
+   "ar": [
+    "كتلة بالثدي",
+    "كتلة في الثدي",
+    "كتلة بالصدر",
+    "كتلة في الصدر",
+    "كتله بالصدر",
+    "كتله بالثدي",
+    "حبة بالصدر",
+    "حبة بالثدي",
+    "فحص الثدي",
+    "فحص الصدر",
+    "الفحص الذاتي",
+    "الفحص الذاتي للثدي",
+    "تحسس الثدي",
+    "تحسس الصدر",
+    "تحسسي صدرك",
+    "تحسسي على صدرك",
+    "أتحسس صدري",
+    "اتحسس صدري",
+    "كتلة",
+    "كتله",
+    "الكتلة",
+    "الكتله",
+    "بكتلة",
+    "بكتله",
+    "كتل"
    ]
   }
  ]

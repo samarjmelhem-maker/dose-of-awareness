@@ -29,10 +29,16 @@ function shuffle(list) {
   }
   return out;
 }
+// A fact may open with a bare verdict ("True.", «صحيح.»); the short form skips it and takes the next sentence.
+const VERDICT_ONLY = /^(?:(?:this|that|it) is |it's )?(?:true|partly(?: true)?|false|correct|not true|right|wrong)[.!]?$|^(?:هذا |هذه )?(?:صحيح|صحيحة|خطأ|غير صحيح|صحيح جزئيًا|صحيح جزئيا|صحيح جزئياً)[.!]?$/i;
 const fold = (text) => String(text || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 function firstSentence(text) {
-  const clean = String(text || "").replace(/\s+/g, " ").trim();
-  const match = /^.+?[.!؟?](?=\s|$)/.exec(clean);
+  let clean = String(text || "").replace(/\s+/g, " ").trim();
+  let match = /^.+?[.!؟?](?=\s|$)/.exec(clean);
+  if (match && match[0].length < 26 && VERDICT_ONLY.test(match[0].trim()) && clean.length > match[0].length) {
+    clean = clean.slice(match[0].length).trim();
+    match = /^.+?[.!؟?](?=\s|$)/.exec(clean);
+  }
   return match ? match[0] : clean;
 }
 function idFromAddress() {
@@ -180,11 +186,34 @@ export function mount(root, ctx) {
     kept.given = say;
     if (right) kept.right += 1;
     record(item, right);
-    try { ctx.avatarGesture(item.verdict === "fact" ? "nod" : "shake"); } catch (e) { /* the page shows the stamp anyway */ }
     ctx.announce((right ? t("myths.right") : t("myths.wrong")) + " " + t("myths.is." + item.verdict) + " " + firstSentence(item.fact));
     render();
     const result = root.querySelector(".mresult");
-    if (result) result.focus({ preventScroll: true });
+    if (result) {
+      result.focus({ preventScroll: true });
+      // the result comes up to the top of the screen, so the fact can be read at once
+      const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try { result.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }); } catch (e) { result.scrollIntoView(); }
+    }
+    // Her small figure nods or shakes her head in the corner, but never over the correction while it is being read
+    // (the result card shows her face with the same look).
+    if (!coversFact()) { try { ctx.avatarGesture(item.verdict === "fact" ? "nod" : "shake"); } catch (e) { /* the page shows the stamp anyway */ } }
+  }
+  // The corner where her small figure appears (see .peek in app.css), against the correction on the screen.
+  function coversFact() {
+    const fact = root.querySelector(".mresult .rcard");
+    if (!fact) return false;
+    const box = fact.getBoundingClientRect();
+    const wide = window.innerWidth >= 900;
+    const w = wide ? 180 : 140, h = wide ? 200 : 160;
+    const bar = wide ? 0 : 62;
+    const rtl = document.documentElement.dir === "rtl";
+    const zone = { left: rtl ? 0 : window.innerWidth - w, right: rtl ? w : window.innerWidth, top: window.innerHeight - bar - h, bottom: window.innerHeight - bar };
+    // the page scrolls smoothly to the result: the fact's place once it has arrived
+    const result = root.querySelector(".mresult");
+    const shift = result ? result.getBoundingClientRect().top - (wide ? 62 : 54) : 0;
+    const top = box.top - shift, bottom = box.bottom - shift;
+    return box.right > zone.left && box.left < zone.right && bottom > zone.top && top < zone.bottom;
   }
 
   function next() {
@@ -330,6 +359,11 @@ export function mount(root, ctx) {
           group = id;
           store.set("rumoursGroup", id);
           render();
+          const chip = root.querySelector('.rfilter [aria-pressed="true"]');
+          if (chip && chip.parentElement && chip.parentElement.scrollWidth > chip.parentElement.clientWidth) {
+            const row = chip.parentElement, a = row.getBoundingClientRect(), b = chip.getBoundingClientRect();
+            row.scrollLeft += (b.left + b.width / 2) - (a.left + a.width / 2);
+          }
           const head = root.querySelector(".rgroup__title");
           if (head) { head.setAttribute("tabindex", "-1"); head.focus({ preventScroll: false }); }
         } }, t("myths.seeAll", { n: inGroup.length })) : null));
