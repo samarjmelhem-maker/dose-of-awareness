@@ -1,0 +1,597 @@
+{
+  "id": "child-cough-cold",
+  "group": "children",
+  "title": {
+    "en": "Children's coughs and colds: home care and when to see a doctor",
+    "ar": "كحّة الأطفال والرشح: العناية في البيت ومتى نراجع الطبيب"
+  },
+  "summary": {
+    "en": "Most coughs and colds in children are caused by viruses, and antibiotics do not help them. Gentle care such as salt water nose drops can help, and honey is only for children aged 1 year and over. Health authorities advise against cough and cold medicines for young children, and fast or hard breathing, pauses in breathing, blue lips or a floppy child need emergency care now.",
+    "ar": "معظم حالات الكحّة والرشح عند الأطفال سببها فيروسات، والمضاد الحيوي لا يفيد فيها. تساعد العناية اللطيفة مثل قطرات الماء والملح في الأنف، والعسل لا يُعطى إلا لمن أتمّ سنته الأولى. وتنصح الجهات الصحية بعدم إعطاء أدوية الكحّة والرشح للأطفال الصغار، أما التنفّس السريع أو الصعب، أو توقّف النفس لحظات، أو ازرقاق الشفتين، أو ارتخاء الطفل، فتحتاج رعاية طارئة الآن."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "What causes coughs and colds?",
+        "ar": "ما سبب الكحّة والرشح؟"
+      },
+      "points": [
+        {
+          "en": "A cold is a common infection caused by viruses. In the United States, CDC says antibiotics do not work against the viruses that cause colds and will not help a child feel better.",
+          "ar": "الرشح أو الزكام (Common cold) عدوى شائعة تسبّبها الفيروسات. وفي الولايات المتحدة، تقول مراكز مكافحة الأمراض والوقاية منها (CDC) إن المضادات الحيوية لا تؤثّر في الفيروسات المسبّبة للرشح، ولا تساعد الطفل على التحسّن.",
+          "src": [
+            "H-CDC-MANAGE-COMMON-COLD"
+          ]
+        },
+        {
+          "en": "Croup can cause a barking cough, a hoarse voice and a high-pitched sound when breathing in. In the United Kingdom, the NHS says it often starts like a cold and is usually worse at night.",
+          "ar": "الخانوق (Croup) قد يسبّب كحّة تشبه النباح، وبحّة في الصوت، وصوتًا حادًّا عند الشهيق. وفي المملكة المتحدة، تقول هيئة الخدمات الصحية الوطنية (NHS) إنه يبدأ غالبًا بأعراض تشبه الرشح، ويشتدّ عادةً في الليل.",
+          "src": [
+            "H-NHS-CROUP"
+          ]
+        },
+        {
+          "en": "The NHS says croup is usually mild, and advises getting medical help whenever you are worried about your child.",
+          "ar": "وتقول NHS إن الخانوق خفيف في الغالب، وتنصح بطلب المساعدة الطبية متى شعرتِ بالقلق على طفلك.",
+          "src": [
+            "H-NHS-CROUP"
+          ]
+        },
+        {
+          "en": "Pneumonia is an infection of the lungs. WHO says it is a leading infectious cause of death in children under 5 worldwide, with 740,180 such deaths in 2019.",
+          "ar": "الالتهاب الرئوي أو ذات الرئة (Pneumonia) عدوى تصيب الرئتين. وتقول منظمة الصحة العالمية إنه من أول الأسباب المعدية لوفاة الأطفال دون 5 سنوات في العالم، إذ توفّي بسببه 740 ألفًا و180 طفلًا في عام 2019.",
+          "src": [
+            "H-WHO-PNEUMONIA-CHILDREN"
+          ]
+        },
+        {
+          "en": "These descriptions are for education only. A cough can have many causes, and only an examination by a doctor can tell which one a child has.",
+          "ar": "هذه المعلومات للتثقيف فقط. فللكحّة أسباب كثيرة، ولا يعرف سببها عند طفلك إلا الطبيب بعد أن يفحصه.",
+          "src": [
+            "H-WHO-PNEUMONIA-CHILDREN",
+            "H-NHS-CROUP"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "How can I comfort my child at home?",
+        "ar": "كيف أريّح طفلي في البيت؟"
+      },
+      "points": [
+        {
+          "en": "For a blocked nose, CDC and the American Academy of Pediatrics describe salt water (saline) nose drops or spray. For young children, a soft rubber suction bulb can then gently draw out the mucus.",
+          "ar": "إذا كان أنف الطفل مسكّرًا، تذكر CDC والأكاديمية الأمريكية لطب الأطفال (AAP) قطرات أو بخّاخ الماء والملح (Saline). وللأطفال الصغار، يمكن بعدها سحب المخاط برفق بشفّاطة أنف مطّاطية.",
+          "src": [
+            "H-CDC-MANAGE-COMMON-COLD",
+            "H-AAP-COUGHS-COLDS-REMEDIES"
+          ]
+        },
+        {
+          "en": "In the United States, CDC says honey can ease a cough in children aged 1 year and over.",
+          "ar": "في الولايات المتحدة، تقول CDC إن العسل قد يخفّف الكحّة عند الأطفال من عمر سنة فما فوق.",
+          "src": [
+            "H-CDC-MANAGE-COMMON-COLD"
+          ]
+        },
+        {
+          "en": "Honey must never be given before the first birthday. The American Academy of Pediatrics explains that honey can carry the germs that cause infant botulism, a serious illness in babies.",
+          "ar": "لا يُعطى العسل أبدًا قبل أن يُتمّ الطفل سنته الأولى. وتوضّح AAP أن العسل قد يحمل الجراثيم المسبّبة للتسمّم الوشيقي عند الرضّع (Infant botulism)، وهو مرض خطير.",
+          "src": [
+            "H-AAP-COUGHS-COLDS-REMEDIES",
+            "H-CDC-MANAGE-COMMON-COLD"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "What about cough and cold medicines?",
+        "ar": "وماذا عن أدوية الكحّة والرشح؟"
+      },
+      "points": [
+        {
+          "en": "Antibiotics do not treat a cold. CDC says they will not help a child with a cold feel better. Only a doctor who has examined the child can decide whether an antibiotic is needed.",
+          "ar": "المضادات الحيوية لا تعالج الرشح. تقول CDC إنها لن تساعد الطفل المصاب بالرشح على التحسّن. والطبيب الذي فحص الطفل هو وحده من يقرّر إن كان يحتاج مضادًّا حيويًّا.",
+          "src": [
+            "H-CDC-MANAGE-COMMON-COLD"
+          ]
+        },
+        {
+          "en": "In the United States, the FDA does not recommend cough and cold medicines sold without prescription for children under 2. It warns they can cause serious and possibly life-threatening side effects, such as fits (convulsions) and a fast heart rate.",
+          "ar": "في الولايات المتحدة، لا توصي إدارة الغذاء والدواء (FDA) بأدوية الكحّة والرشح التي تُباع دون وصفة للأطفال دون سنتين، وتحذّر من أنها قد تسبّب آثارًا جانبية خطيرة قد تهدّد الحياة، مثل التشنّجات وتسارع ضربات القلب.",
+          "src": [
+            "H-FDA-KIDS-COUGH-COLD-TIPS",
+            "H-FDA-CAUTION-COUGH-COLD-KIDS"
+          ]
+        },
+        {
+          "en": "The FDA says makers in the United States label these medicines against use under 4, and CDC does not recommend them for children under 6.",
+          "ar": "وتقول FDA إن الشركات المصنّعة في الولايات المتحدة تكتب على هذه الأدوية أنها لا تُستعمل تحت عمر 4 سنوات، ولا توصي بها CDC للأطفال دون 6 سنوات.",
+          "src": [
+            "H-FDA-KIDS-COUGH-COLD-TIPS",
+            "H-FDA-CAUTION-COUGH-COLD-KIDS",
+            "H-CDC-MANAGE-COMMON-COLD"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the Commission on Human Medicines, which advises the medicines regulator MHRA, concluded that cough and cold medicines sold without prescription should not be used in children under 6.",
+          "ar": "وفي المملكة المتحدة، خلصت لجنة الأدوية البشرية (Commission on Human Medicines)، التي تقدّم المشورة للجهة الرقابية على الأدوية (MHRA)، إلى أن أدوية الكحّة والرشح التي تُباع دون وصفة لا تُستعمل للأطفال دون 6 سنوات.",
+          "src": [
+            "H-MHRA-PAR-CODEINE-COUGH-UNDER-18"
+          ]
+        },
+        {
+          "en": "The same MHRA report says liquid cough medicines containing codeine, a strong painkiller, should no longer be used for cough in children and young people under 18.",
+          "ar": "ويقول تقرير MHRA نفسه إن أدوية الكحّة السائلة التي تحتوي على الكودايين (Codeine)، وهو مسكّن قوي للألم، يجب ألّا تُستعمل بعد الآن لتهدئة الكحّة عند الأطفال والشباب دون 18 سنة.",
+          "src": [
+            "H-MHRA-PAR-CODEINE-COUGH-UNDER-18"
+          ]
+        },
+        {
+          "en": "Ask the pharmacist or doctor before giving any medicine, and give only the amount they advise. Never start or stop a medicine on your own, and tell every doctor and pharmacist if you are pregnant or planning a pregnancy.",
+          "ar": "اسألي الصيدلاني أو الطبيب قبل أن تعطي طفلك أي دواء، ولا تعطيه إلا الكمية التي ينصحان بها. لا تبدئي أي دواء ولا توقفيه من تلقاء نفسك، وأخبري كل طبيب وصيدلاني إن كنتِ حاملًا أو تخطّطين للحمل.",
+          "src": [
+            "H-FDA-KIDS-COUGH-COLD-TIPS",
+            "H-CDC-MANAGE-COMMON-COLD"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "How can I protect my child's chest?",
+        "ar": "كيف أحمي صدر طفلي؟"
+      },
+      "points": [
+        {
+          "en": "WHO says vaccines against Hib and pneumococcus (two germs that cause chest infections), measles and whooping cough are the most effective way to prevent pneumonia. A Ministry of Health centre can check your child's vaccines.",
+          "ar": "تقول منظمة الصحة العالمية إن المطاعيم هي أنجع طريقة للوقاية من الالتهاب الرئوي، وأهمّها مطعوم المستدمية النزلية (Hib) ومطعوم المكوّرات الرئوية (Pneumococcus)، وهما جرثومتان تسبّبان التهابات الصدر، ومطعوما الحصبة والسعال الديكي (الشاهوق). ويستطيع المركز الصحي التابع لوزارة الصحة أن يتأكّد من مطاعيم طفلك.",
+          "src": [
+            "H-WHO-PNEUMONIA-CHILDREN"
+          ]
+        },
+        {
+          "en": "WHO lists living in a crowded home and parental smoking among the things that raise a child's risk of pneumonia, and encourages good hygiene in crowded homes.",
+          "ar": "وتذكر منظمة الصحة العالمية أن العيش في بيت مزدحم وتدخين الوالدين من الأمور التي تزيد خطر الالتهاب الرئوي عند الطفل، وتشجّع على العناية بالنظافة في البيوت المزدحمة.",
+          "src": [
+            "H-WHO-PNEUMONIA-CHILDREN"
+          ]
+        },
+        {
+          "en": "WHO also lists indoor air pollution from cooking and heating with biomass fuels, such as wood or dung, and advises reducing smoke in the home. Good nutrition also helps prevent pneumonia.",
+          "ar": "وتذكر أيضًا تلوّث الهواء داخل البيت بسبب الطبخ والتدفئة بالحطب وما يشبهه من وقود، وتنصح بتقليل الدخان داخل البيت. والتغذية الجيدة كذلك تساعد على الوقاية من الالتهاب الرئوي.",
+          "src": [
+            "H-WHO-PNEUMONIA-CHILDREN"
+          ]
+        },
+        {
+          "en": "A study published in 2025, of 360 children at a Ministry of Health children's hospital in Irbid, Jordan, found that a parent smoking waterpipe (argileh) was linked with more asthma, a long-term chest condition, in children.",
+          "ar": "وجدت دراسة نُشرت عام 2025 وشملت 360 طفلًا في مستشفى للأطفال تابع لوزارة الصحة في إربد، أن تدخين أحد الوالدين للأرجيلة ارتبط بزيادة الربو (Asthma) عند الأطفال، وهو مرض مزمن في الصدر.",
+          "src": [
+            "H-BMJPO-JORDAN-WATERPIPE-ASTHMA-2025",
+            "H-WHO-PNEUMONIA-CHILDREN"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should a doctor see my child?",
+        "ar": "متى يحتاج طفلي أن يراه الطبيب؟"
+      },
+      "points": [
+        {
+          "en": "In the United Kingdom, the NHS advises urgent medical advice if a child with croup has noisy breathing even at rest, fast breathing, or a chest or tummy that sucks in with each breath.",
+          "ar": "في المملكة المتحدة، تنصح NHS بطلب مشورة طبية عاجلة إذا كان صوت تنفّس الطفل المصاب بالخانوق مسموعًا حتى وهو مرتاح، أو كان تنفّسه سريعًا، أو كان صدره أو بطنه ينسحب إلى الداخل مع كل نفس.",
+          "src": [
+            "H-NHS-CROUP"
+          ]
+        },
+        {
+          "en": "For bronchiolitis, a baby chest infection, the NHS advises an urgent doctor's appointment if symptoms get worse, feeding is much less than normal, a nappy stays dry for 12 hours or more, or the baby seems very tired or irritable.",
+          "ar": "في التهاب القصيبات (Bronchiolitis)، وهو التهاب في صدر الرضّع، تنصح NHS بموعد عاجل عند الطبيب إذا ساءت الأعراض، أو قلّت رضعات الطفل كثيرًا عن المعتاد، أو بقيت حفّاضته جافّة 12 ساعة أو أكثر، أو بدا متعبًا جدًّا أو سريع الانزعاج.",
+          "src": [
+            "H-NHS-BRONCHIOLITIS"
+          ]
+        },
+        {
+          "en": "A baby under 3 months with a temperature of 38°C or higher needs prompt medical advice. In the United States, CDC says to contact a health professional right away; in the United Kingdom, the NHS advises an urgent appointment.",
+          "ar": "الرضيع دون 3 أشهر إذا بلغت حرارته 38 درجة مئوية أو أكثر يحتاج مشورة طبية سريعة. في الولايات المتحدة، تقول CDC بالتواصل مع مقدّم رعاية صحية فورًا، وفي المملكة المتحدة تنصح NHS بموعد عاجل.",
+          "src": [
+            "H-CDC-MANAGE-COMMON-COLD",
+            "H-NHS-BRONCHIOLITIS"
+          ]
+        },
+        {
+          "en": "The NHS says to get medical help whenever you are worried. In Jordan, a doctor at a Ministry of Health health centre or a maternal and child health clinic can examine your child, and the pharmacist can advise on medicines.",
+          "ar": "وتقول NHS إن طلب المساعدة الطبية في محلّه متى شعرتِ بالقلق. وفي الأردن، يستطيع طبيب المركز الصحي التابع لوزارة الصحة أو مركز الأمومة والطفولة أن يفحص طفلك، ويستطيع الصيدلاني أن ينصحكِ في أمر الأدوية.",
+          "src": [
+            "H-NHS-CROUP"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "Which signs need emergency care now?",
+        "ar": "ما العلامات التي تحتاج رعاية طارئة الآن؟"
+      },
+      "points": [
+        {
+          "en": "Seek emergency care now if your child has difficulty breathing. The NHS describes grunting noises, the tummy sucking in under the ribs, or quick breathing.",
+          "ar": "اطلبي الرعاية الطارئة الآن إذا كان طفلك يجد صعوبة في التنفّس. وتصف NHS ذلك بصوت أنين مع التنفّس، أو انسحاب البطن إلى الداخل تحت الأضلاع، أو تنفّس سريع.",
+          "src": [
+            "H-NHS-BRONCHIOLITIS"
+          ]
+        },
+        {
+          "en": "Seek emergency care now if there are pauses when your child breathes, or if the skin, tongue or lips turn blue or grey. For croup, the NHS also lists pale skin or lips.",
+          "ar": "اطلبي الرعاية الطارئة الآن إذا كان تنفّس طفلك يتوقّف لحظات ثم يعود، أو إذا صار لون الجلد أو اللسان أو الشفتين أزرق أو رماديًّا. وفي الخانوق تذكر NHS أيضًا شحوب الجلد أو الشفتين.",
+          "src": [
+            "H-NHS-BRONCHIOLITIS",
+            "H-NHS-CROUP"
+          ]
+        },
+        {
+          "en": "Seek emergency care now if your child is floppy and will not wake up or stay awake, or is very sleepy or hard to wake.",
+          "ar": "اطلبي الرعاية الطارئة الآن إذا كان طفلك مرتخيًا ولا يستيقظ أو لا يبقى صاحيًا، أو كان نعسانًا جدًّا ويصعب إيقاظه.",
+          "src": [
+            "H-NHS-BRONCHIOLITIS",
+            "H-NHS-CROUP"
+          ]
+        },
+        {
+          "en": "With croup, the NHS also lists a child who is struggling to breathe, drooling more than usual, finding it hard to swallow, or wanting to sit rather than lie down. Seek emergency care now.",
+          "ar": "وفي الخانوق، تذكر NHS أيضًا الطفل الذي يكافح ليتنفّس، أو يسيل لعابه أكثر من المعتاد، أو يصعب عليه البلع، أو يفضّل الجلوس على الاستلقاء. اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-NHS-CROUP"
+          ]
+        },
+        {
+          "en": "WHO's general danger signs in a sick young child are not being able to drink or breastfeed, vomiting everything, convulsions (fits), or being lethargic (very sleepy and hard to wake) or unconscious. Seek emergency care now.",
+          "ar": "علامات الخطر العامة عند الطفل المريض بحسب منظمة الصحة العالمية هي عدم القدرة على الشرب أو الرضاعة، أو التقيّؤ بعد كل ما يأكله أو يشربه، أو التشنّجات، أو الخمول الشديد بحيث يصعب إيقاظه، أو فقدان الوعي. اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-WHO-IMCI-CHART-BOOKLET"
+          ]
+        },
+        {
+          "en": "WHO also counts chest indrawing (the lower chest pulling in when the child breathes in) and stridor (a harsh noise when breathing in) in a calm child as signs of severe illness needing hospital care urgently. Seek emergency care now.",
+          "ar": "وتعدّ منظمة الصحة العالمية انسحاب أسفل الصدر إلى الداخل عند الشهيق، والصرير (Stridor)، وهو صوت خشن عند الشهيق والطفل هادئ، علامتين على مرض شديد يحتاج نقلًا عاجلًا إلى المستشفى. اطلبي الرعاية الطارئة الآن.",
+          "src": [
+            "H-WHO-IMCI-CHART-BOOKLET"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "myths",
+      "title": {
+        "en": "Common beliefs, and what the evidence says",
+        "ar": "أقوال شائعة، وماذا تقول الأدلة؟"
+      },
+      "points": [
+        {
+          "en": "Belief: antibiotics clear a cold faster. What CDC says: antibiotics do not work against the viruses that cause colds.",
+          "ar": "يُقال إن المضاد الحيوي يُنهي الرشح أسرع. والحقيقة أن CDC تقول إن المضادات الحيوية لا تؤثّر في الفيروسات المسبّبة للرشح.",
+          "src": [
+            "H-CDC-MANAGE-COMMON-COLD"
+          ]
+        },
+        {
+          "en": "In a 2013 study of 1,091 people at the outpatient pharmacies of 2 teaching hospitals in the north of Jordan, 18.3% thought antibiotics were used for viral infections, and knowledge about antibiotics was low overall.",
+          "ar": "في دراسة نُشرت عام 2013 وشملت 1091 شخصًا من مراجعي صيدليات العيادات الخارجية في مستشفيين تعليميين في شمال الأردن، ظنّ 18.3% منهم أن المضادات الحيوية تُستعمل لعلاج العدوى الفيروسية، وكانت معرفتهم بالمضادات الحيوية ضعيفة عمومًا.",
+          "src": [
+            "H-EMHJ-JORDAN-ANTIBIOTIC-AUDIT-2013"
+          ]
+        },
+        {
+          "en": "Belief: every cough needs a cough syrup. Regulators in the United States and the United Kingdom advise against cough and cold medicines sold without prescription for young children, and a doctor or pharmacist can advise on gentler care.",
+          "ar": "يُقال إن كل كحّة تحتاج شراب كحّة. والحقيقة أن الجهات الرقابية على الأدوية في الولايات المتحدة والمملكة المتحدة تنصح بعدم إعطاء أدوية الكحّة والرشح التي تُباع دون وصفة للأطفال الصغار، والطبيب أو الصيدلاني يرشدكِ إلى رعاية ألطف.",
+          "src": [
+            "H-FDA-KIDS-COUGH-COLD-TIPS",
+            "H-FDA-CAUTION-COUGH-COLD-KIDS",
+            "H-MHRA-PAR-CODEINE-COUGH-UNDER-18"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "cough",
+      "child cough",
+      "cold",
+      "runny nose",
+      "blocked nose",
+      "stuffy nose",
+      "chest infection",
+      "bronchiolitis",
+      "croup",
+      "barking cough",
+      "pneumonia",
+      "fast breathing",
+      "wheezing",
+      "cough syrup",
+      "cough medicine for kids",
+      "honey for cough",
+      "antibiotic for cold",
+      "saline drops",
+      "baby cant breathe",
+      "coff"
+    ],
+    "ar": [
+      "كحة الأطفال",
+      "قحة",
+      "كحه",
+      "سعال",
+      "رشح",
+      "زكام",
+      "رشح البيبي",
+      "انفه مسكر",
+      "مناخيره مسكرة",
+      "بلغم",
+      "شفاط انف",
+      "قطرة ماي وملح",
+      "عسل للكحة",
+      "شراب كحة",
+      "دوا كحة للاطفال",
+      "مضاد حيوي للرشح",
+      "خانوق",
+      "كحة زي النباح",
+      "التهاب رئوي",
+      "نفسه سريع"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": [
+      "dis-fever-child",
+      "dis-influenza"
+    ]
+  },
+  "sources": [
+    {
+      "id": "H-NHS-BRONCHIOLITIS",
+      "title": "Bronchiolitis - NHS",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/conditions/bronchiolitis/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-CROUP",
+      "title": "Croup - NHS",
+      "publisher": "NHS (National Health Service, United Kingdom)",
+      "url": "https://www.nhs.uk/conditions/croup/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-MANAGE-COMMON-COLD",
+      "title": "Manage Common Cold",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/common-cold/treatment/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-AAP-COUGHS-COLDS-REMEDIES",
+      "title": "Coughs and Colds: Medicines or Home Remedies? - HealthyChildren.org",
+      "publisher": "American Academy of Pediatrics",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-FDA-KIDS-COUGH-COLD-TIPS",
+      "title": "Tips from the FDA to safely treat your child’s cough and cold",
+      "publisher": "U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-FDA-CAUTION-COUGH-COLD-KIDS",
+      "title": "Use Caution When Giving Cough and Cold Products to Kids",
+      "publisher": "U.S. Food and Drug Administration (FDA)",
+      "url": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-MHRA-PAR-CODEINE-COUGH-UNDER-18",
+      "title": "MHRA Public Assessment Report: Oral liquid cough medicines containing codeine should not be used in those aged less than 18 years",
+      "publisher": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+      "url": "https://assets.publishing.service.gov.uk/media/5df7610e40f0b60941ffefd8/Oral_liquid_cough_medicines_containing_codeine_should_not_be_used_in_those_aged_less_than_18_years.pdf",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "regulator"
+    },
+    {
+      "id": "H-WHO-PNEUMONIA-CHILDREN",
+      "title": "Pneumonia in children",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-IMCI-CHART-BOOKLET",
+      "title": "Integrated Management of Childhood Illness: Chart Booklet",
+      "publisher": "World Health Organization",
+      "url": "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf",
+      "year": "2014",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-EMHJ-JORDAN-ANTIBIOTIC-AUDIT-2013",
+      "title": "An audit on the knowledge, beliefs and attitudes about the uses and side-effects of antibiotics among outpatients attending 2 teaching hospitals in Jordan",
+      "publisher": "Eastern Mediterranean Health Journal (WHO EMRO)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24617128/",
+      "year": "2013",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-BMJPO-JORDAN-WATERPIPE-ASTHMA-2025",
+      "title": "Beyond cigarettes: waterpipe tobacco use as a key driver of paediatric asthma in Jordan",
+      "publisher": "BMJ Paediatrics Open",
+      "url": "https://doi.org/10.1136/bmjpo-2024-003208",
+      "year": "2025",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how the check was done",
+        "verdict": "unconfirmed",
+        "note": "Independent check, 2026-12-09: 6 web searches (nhs.uk, cdc.gov, healthychildren.org, fda.gov, gov.uk, who.int) and free PubMed records. Page fetching was not used; statements were checked against search result extracts and PubMed abstracts, not full live pages."
+      },
+      {
+        "point": "H-WHO-IMCI-CHART-BOOKLET",
+        "verdict": "unconfirmed",
+        "note": "Did not appear in a search result in this session. Kept because the same entry (same address and title) is already used in dis-fever-child.json and the danger signs are safety-critical. The general danger signs, chest indrawing and stridor wording rest on the researcher's extract; confirm on the booklet before release."
+      },
+      {
+        "point": "For bronchiolitis ... urgent doctor's appointment if symptoms get worse, feeding is much less than normal, a nappy stays dry for 12 hours or more",
+        "verdict": "unconfirmed",
+        "note": "The NHS bronchiolitis page was confirmed by address and title and its 999 list was seen, but this urgent-appointment list was not in the extract. Kept for safety; copy from the live page before release."
+      },
+      {
+        "point": "A baby under 3 months with a temperature of 38°C or higher",
+        "verdict": "unconfirmed",
+        "note": "Neither the CDC 100.4F (38C) line nor the NHS bronchiolitis urgent-appointment line appeared in this session's extracts. Kept for safety (it matches the confirmed point in dis-fever-child.json); confirm before release."
+      },
+      {
+        "point": "H-AAP-COUGHS-COLDS-REMEDIES",
+        "verdict": "unconfirmed",
+        "note": "Address and title seen in a search result. The honey and infant botulism statement and the saline drops then suction bulb statement were attributed to HealthyChildren.org in the extract, but the extract did not say whether they came from this page or from 'How to Care for Your Child's Cold'. Confirm on the page."
+      },
+      {
+        "point": "H-MHRA-PAR-CODEINE-COUGH-UNDER-18 (title and year)",
+        "verdict": "unconfirmed",
+        "note": "Seen in a gov.uk search result; the title was cut off after 'Oral liquid cough medicines containing codeine:', so the rest of the title is taken from the file name in the address. Year not seen, left empty."
+      },
+      {
+        "point": "H-MHRA-OTC-COUGH-COLD-CHILDREN",
+        "verdict": "removed",
+        "note": "The 2009 Drug Safety Update page did not appear in any search result. Replaced by the MHRA Public Assessment Report seen on gov.uk, which states the Commission on Human Medicines conclusion that OTC cough and cold medicines should not be used under 6 and that OTC liquid codeine cough medicines should not be used under 18."
+      },
+      {
+        "point": "H-NHS-COLDS-COUGHS-CHILDREN",
+        "verdict": "removed",
+        "note": "The NHS page 'Colds, coughs and ear infections in children' did not appear in a targeted nhs.uk search (only local trust and GP leaflets did). Removed with the points that rested only on it: 8 or more colds a year, colds last 5 to 7 days or up to 2 weeks, cough without wheezing is usually not a worry, under-6s only if a GP or pharmacist advises, and see a GP for a cough over 3 weeks."
+      },
+      {
+        "point": "H-WHO-EMRO-SECONDHAND-SMOKE and H-WHO-EMRO-WATERPIPE-FACT-SHEET",
+        "verdict": "removed",
+        "note": "Neither page appeared in a who.int/emro search. Removed with the second-hand smoke and 'water cleans the smoke' points. The waterpipe point is now supported by a peer-reviewed Jordanian study found on PubMed (BMJ Paediatrics Open 2025, PMID 40204338)."
+      },
+      {
+        "point": "Fever medicines: NHS paracetamol from 2 months and ibuprofen from 3 months; CDC ibuprofen from 6 months",
+        "verdict": "removed",
+        "note": "Not seen in any extract (an NHS search showed only a local leaflet mentioning paracetamol or ibuprofen without ages). Age limits for fever medicines are covered in the related topic dis-fever-child."
+      },
+      {
+        "point": "The American Academy of Pediatrics does not recommend them under 4, and between 4 and 6 only if the doctor advises",
+        "verdict": "removed",
+        "note": "Not seen in the extract. The US position is now given as FDA (not under 2; makers label against use under 4) and CDC (not under 6), both seen in search results."
+      },
+      {
+        "point": "CDC mentions a cool mist humidifier; NHS advises against steam for croup",
+        "verdict": "removed",
+        "note": "Neither statement appeared in the CDC or NHS croup search extracts."
+      },
+      {
+        "point": "Keep a baby with bronchiolitis upright; check regularly including at night; smaller, more frequent feeds; CDC rest and fluids",
+        "verdict": "removed",
+        "note": "Not seen in this session's NHS or CDC extracts."
+      },
+      {
+        "point": "AAP: symptoms only need treating when they bother the child",
+        "verdict": "removed",
+        "note": "Not seen in the extract."
+      },
+      {
+        "point": "Pneumonia is recognised by fast breathing or lower chest indrawing (WHO fact sheet); bronchiolitis worst on days 3 to 5, cough better within 3 weeks",
+        "verdict": "removed",
+        "note": "Not in the WHO fact sheet or NHS bronchiolitis extracts. Chest indrawing is kept in the urgent section from the WHO IMCI booklet."
+      },
+      {
+        "point": "In the United Kingdom, cough and cold medicines for children aged 6 to 12 are kept in pharmacies",
+        "verdict": "removed",
+        "note": "Came from the 2009 MHRA page that could not be confirmed."
+      },
+      {
+        "point": "Getting antibiotics without a prescription was very common in Jordan (EMHJ 2013)",
+        "verdict": "adjusted",
+        "note": "The PubMed abstract (PMID 24617128) does not report this; it reports 1091 participants at 2 teaching hospitals in the north of Jordan, 18.3% thinking antibiotics are used for viral infections, low knowledge, and almost 75% disagreeing that antibiotics can be given without a prescription. The point now gives the abstract's findings; the link now points to the PubMed record."
+      },
+      {
+        "point": "In the United States, the FDA does not recommend these medicines for children under 2",
+        "verdict": "adjusted",
+        "note": "Kept and made more exact with the FDA wording seen in the fda.gov results: serious and potentially life-threatening side effects, with convulsions and rapid heart rate among those reported. The makers' under-4 label is now attributed to the FDA, which reports it."
+      },
+      {
+        "point": "A cold is a common infection of the nose and throat caused by a virus",
+        "verdict": "adjusted",
+        "note": "'Nose and throat' not seen; CDC extract says antibiotics do not work against the viruses that cause colds. Reworded to 'a common infection caused by viruses'."
+      },
+      {
+        "point": "Croup can cause a barking cough ... a doctor should check the child",
+        "verdict": "adjusted",
+        "note": "NHS croup extract: usually mild but get medical help if worried; cold-like symptoms first; worse at night. Wording changed to match."
+      },
+      {
+        "point": "Pneumonia ... 740,180 deaths in children under 5 in 2019",
+        "verdict": "added",
+        "note": "From the WHO fact sheet 'Pneumonia in children' seen on who.int, 2026-12-09."
+      },
+      {
+        "point": "WHO: indoor air pollution from biomass fuels; nutrition",
+        "verdict": "added",
+        "note": "From the WHO fact sheet extract: risk factors include indoor air pollution from cooking and heating with biomass fuels; prevention includes adequate nutrition and reducing household air pollution."
+      },
+      {
+        "point": "NHS croup: urgent advice for noisy breathing at rest, fast breathing, chest or tummy sucking in; 999 for drooling, hard to swallow, wanting to sit rather than lie down",
+        "verdict": "added",
+        "note": "Seen in the nhs.uk croup search extract, 2026-12-09."
+      },
+      {
+        "point": "Liquid cough medicines containing codeine should no longer be used under 18",
+        "verdict": "added",
+        "note": "MHRA Public Assessment Report seen on gov.uk; relevant in Jordan where codeine cough syrups may be asked for at pharmacies."
+      },
+      {
+        "point": "Parental waterpipe smoking linked with asthma in children (Irbid, Jordan)",
+        "verdict": "added",
+        "note": "Peer-reviewed regional fact: Alsulaiman et al., BMJ Paediatrics Open 2025, PMID 40204338, doi 10.1136/bmjpo-2024-003208; case-control study of 360 children at Princess Rahma Pediatric Hospital (Ministry of Health), Irbid, 2023."
+      },
+      {
+        "point": "Medicine rules",
+        "verdict": "adjusted",
+        "note": "Added the two protecting rules required for medicine content: never start or stop a medicine on your own, and tell every doctor and pharmacist about a pregnancy or a planned pregnancy."
+      }
+    ]
+  }
+}

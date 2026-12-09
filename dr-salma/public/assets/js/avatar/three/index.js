@@ -238,7 +238,7 @@ export async function createThree(container, { look, character = "salma", qualit
     let y0 = 1;
     let y1 = -1;
     // the outline of hair and face: side to side, the top of the hair, the chin
-    for (const p of [[-0.93, 0, 0], [0.93, 0, 0], [0, 1.15, 0], [0, -1.2, 0.3], [0, 0, 1.1]]) {
+    for (const p of [[-0.93, 0, 0], [0.93, 0, 0], [0, ch.shape.headTop, 0], [0, ch.shape.chinLow, 0.3], [0, 0, 1.1]]) {
       corner.set(p[0], p[1], p[2]);
       ch.skull.localToWorld(corner).project(camera);
       x0 = Math.min(x0, corner.x);
@@ -379,6 +379,13 @@ export async function createThree(container, { look, character = "salma", qualit
     },
     get isPaused() {
       return !running;
+    },
+    // who is shown and what the badge on the coat says
+    get character() {
+      return ch.shape.id;
+    },
+    get badgeText() {
+      return ch.badgeText;
     },
     get pose() {
       return motion.pose;

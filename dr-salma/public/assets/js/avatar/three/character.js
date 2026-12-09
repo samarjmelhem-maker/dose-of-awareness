@@ -178,6 +178,7 @@ export async function buildCharacter(look, { quality = "high", faceSize = 0, lan
     stethPiece: body.stethPiece,
     tie: body.tie,
     shape: S,
+    badgeText: body.badgeText,
     armL,
     armR,
     setHead,

@@ -41,7 +41,8 @@ const FIGURES = {
     chinShade: 0.78,
   },
   man: {
-    headBox: { x: 127, y: 63, w: 146, h: 197 },
+    // from the top of his hair to the bottom of his beard; as wide as hers (the same face)
+    headBox: { x: 122, y: 56, w: 156, h: 204 },
     face: MAN_FACE,
     brow: MAN_BROW,
     eye: 1,

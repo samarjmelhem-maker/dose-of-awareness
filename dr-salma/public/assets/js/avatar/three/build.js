@@ -24,6 +24,10 @@ export const FIGURES = {
     wide: 1, // width of the shoulders and the chest
     arm: 1, // thickness of the sleeves and the size of the hands
     ears: "one", // one ear shows; the other is under the hair
+    // the box round the head that the change between the forms matches (face units): the top
+    // of the hair and the chin
+    headTop: 1.15,
+    chinLow: -1.2,
   },
   man: {
     jawTaper: 0.24,
@@ -38,6 +42,8 @@ export const FIGURES = {
     wide: 1.1,
     arm: 1.08,
     ears: "both",
+    headTop: 1.2,
+    chinLow: -1.23,
   },
 };
 

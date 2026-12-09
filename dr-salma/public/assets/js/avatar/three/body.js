@@ -571,7 +571,7 @@ function paintBadge(look, lang, name = "د. سلمى") {
     x.fillText("AI", c.width / 2, 152);
   };
   draw("system-ui, sans-serif");
-  return { canvas: c, draw, lang };
+  return { canvas: c, draw, lang, text: name };
 }
 
 // The app's own Arabic font is used for the badge when it can be loaded.
@@ -654,5 +654,5 @@ export async function buildBody(look, { lang = "ar", alive = () => true, rest = 
     group.scale.x = shape.wide;
     card.scale.x = 1 / shape.wide;
   }
-  return { group, torso, steth, stethPiece: steth.userData.piece, card, tie };
+  return { group, torso, steth, stethPiece: steth.userData.piece, card, tie, badgeText: badge.text };
 }
