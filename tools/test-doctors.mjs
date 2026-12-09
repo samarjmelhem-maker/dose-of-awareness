@@ -444,7 +444,7 @@ try {
       await page.close();
       page = await open(ctx, "about.html", "remembered edition, next visit");
       ok(await page.evaluate(() => window.DW.edition() === "omar" && !document.querySelector('a[href="#doctors"]')), "remembered edition: the next visit without ?edition stays in Dr Omar's edition");
-      await page.click('.nav a[href="#omar"]'); await page.waitForSelector("#o-stage");
+      await page.evaluate(() => document.querySelector('.sheet a[href="#omar"]').click()); await page.waitForSelector("#o-stage");
       ok(await page.evaluate(() => !document.querySelector(".oswitch .chip")), "remembered edition: a link clicked inside it never lands in the merged app");
       await page.close();
       page = await open(ctx, "index.html?edition=both", "back to the merged app");
