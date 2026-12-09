@@ -18,7 +18,9 @@
     "start": "node --disable-warning=ExperimentalWarning server/server.js",
     "test:api": "node --disable-warning=ExperimentalWarning tools/test-api.mjs",
     "test:views": "node tools/test-views.mjs",
-    "test:avatar": "node tools/test-avatar.mjs"
+    "test:avatar": "node tools/test-avatar.mjs",
+    "voice": "node tools/record-voice.mjs",
+    "test:voice": "node tools/test-voice.mjs"
   },
   "devDependencies": {
     "@capacitor/android": "^9.1.1",

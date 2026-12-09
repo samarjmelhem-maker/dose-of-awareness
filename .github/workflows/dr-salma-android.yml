@@ -1,0 +1,68 @@
+# Builds the Android test app of Dr Salma: a file (APK) that installs on an Android phone for trying the app out.
+# What it does: prepares the pages, copies them into the Android project, builds the app and keeps the file
+#   with the run for 30 days. The file is a test build: it is not signed for the store.
+# What it costs: nothing for a public repository. A run takes about ten minutes.
+# To run: Actions, "Build Dr Salma's Android test app", Run workflow. It also runs by itself when the app's pages
+#   change on the main branch.
+# To get the file: open the finished run, scroll to "Artifacts", press "dr-salma-debug-apk". The guide
+#   dr-salma/docs/guide-android.md shows how to put it on a phone.
+name: Build Dr Salma's Android test app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "dr-salma/public/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dr-salma-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: dr-salma
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: dr-salma/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Install the project
+        run: npm ci --no-audit --no-fund
+      - name: Prepare the pages
+        run: node tools/build-app.mjs
+      - name: Copy the pages into the Android project
+        run: npx cap sync android
+      - name: Build the test app
+        working-directory: dr-salma/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Keep the file with this run
+        uses: actions/upload-artifact@v7
+        with:
+          name: dr-salma-debug-apk
+          path: dr-salma/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Say where the file is
+        run: |
+          {
+            echo "### The Android test app is ready"
+            echo "Scroll down this page to **Artifacts** and press **dr-salma-debug-apk** to download it (a zip file with app-debug.apk inside)."
+            echo "The steps for putting it on a phone are in dr-salma/docs/guide-android.md."
+          } >> "$GITHUB_STEP_SUMMARY"

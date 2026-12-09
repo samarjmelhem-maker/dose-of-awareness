@@ -728,7 +728,8 @@
   var synth = window.speechSynthesis || null, muted = store.get("dw-omar-mute", false), unlocked = false, clips = null, player = null, mouth = null, watch = null, state = "idle", held = "", gtimer = null;
   var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
   var ctx, talk, asked, talkLang = "", sess, ticker = null;
-  function fresh() { ctx = { v: null, pending: null, last: null, heard: {}, me: {}, more: null, refs: null, seen: {}, gl: {} }; talk = []; asked = 0; sess = { t0: 0, skew: 0, nudged: false, ended: false, ids: [], rec: null }; }
+  var hand = {};   /* the typed questions that belong to Dr Salma's field: his answer to each is followed by one line and a button to her */
+  function fresh() { hand = {}; ctx = { v: null, pending: null, last: null, heard: {}, me: {}, more: null, refs: null, seen: {}, gl: {} }; talk = []; asked = 0; sess = { t0: 0, skew: 0, nudged: false, ended: false, ids: [], rec: null }; }
   fresh();
   try { window.localStorage.removeItem("dw-omar-me"); } catch (e) {}
 
@@ -916,7 +917,8 @@
         (v ? '<a class="small" href="' + link(v.id) + '">' + L("اقرأ النشرة كاملة", "Read the full leaflet") + "</a>" : "") +
         '<span class="small oainote">' + L("رد بالذكاء الاصطناعي من ملف المعلومات الذي راجعه المختصون.", "An AI reply, drawn from the knowledge file that specialists reviewed.") + "</span></div>") + "</div>";
   }
-  function logHTML() { return talk.map(function (m, i) { return m.q ? '<div class="obub me" dir="auto">' + esc(m.q) + "</div>" : m.ai ? aiHTML(m.ai, i) : answerHTML(m.a, i); }).join(""); }
+  function handOver(m, i) { var b = i > 0 ? talk[i - 1] : null; return b && b.q && hand[b.q] && DW.doctors && !(m.ai && m.ai.busy) && !(m.a && m.a.urgent) ? DW.doctors.handHTML() : ""; }
+  function logHTML() { return talk.map(function (m, i) { return m.q ? '<div class="obub me" dir="auto">' + esc(m.q) + "</div>" : (m.ai ? aiHTML(m.ai, i) : answerHTML(m.a, i)) + handOver(m, i); }).join(""); }
   /* The subtitle: his latest words in large type, beside a small face, for as long as he is on the line. */
   function caption(t) {
     var box = qs("#o-cap"), p = qs("#o-cap-t"); if (!box || !p) return;
@@ -1035,6 +1037,7 @@
     if (inp) inp.value = "";
     status(""); stopSpeak();
     a = DW.omarAsk(q, ctx) || unknown();
+    if (a.intent !== "emergency" && a.intent !== "end" && DW.doctors && DW.doctors.toSalma(q)) hand[q] = 1;
     /* danger signs and "that is all" never wait for a service */
     if (a.intent === "emergency" || a.intent === "end") { if (call.on && a.intent === "emergency") { call.typed = q; call.typedAt = Date.now(); Live.say(q); } respond(q, a, true); return; }
     if (call.on) { sayInCall(q, a); return; }
@@ -1149,7 +1152,7 @@
     var two = season2(), cs = A.currentSeason(), me = ctx.me || {}, voiceOK = Live.canVoice(), live = voiceOK || Live.canChat(), boxed = Live.allowed() && A.framed;
     if (talkLang !== A.lang()) { liveOff(); Live.reset(); fresh(); keep(""); talkLang = A.lang(); }
     if (!talk.length) talk.push({ a: DW.omarHello(false) });
-    return '<section class="opage"><div class="wrap"><div class="ostage" id="o-stage" data-state="idle" data-call="off"><div class="oface">' + DW.omarFigure("p") + '<span class="oair">' + L("مباشر", "Live") + "</span></div>" +
+    return '<section class="opage"><div class="wrap">' + (DW.doctors ? DW.doctors.switchHTML() : "") + '<div class="ostage" id="o-stage" data-state="idle" data-call="off"><div class="oface">' + DW.omarFigure("p") + '<span class="oair">' + L("مباشر", "Live") + "</span></div>" +
       '<div class="stack ometa"><div><h1 id="o-name">' + T(CO.name) + '</h1><span class="orole" id="o-role">' + T(CO.role) + "</span></div><p class=\"small\">" +
       (live ? L("تحدّث معه بصوتك أو اكتب له، بالعربية أو بالإنجليزية. يجيبك بكلامه من محتوى الحملة الذي راجعه أعضاء هيئة التدريس، وكلامه يظهر مكتوباً وهو يتكلم. معلوماته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "Talk with him or type to him, in Arabic or in English. He answers in his own words from the campaign content that faculty reviewed, and his words appear in writing as he speaks. His information is for awareness and does not replace advice from your doctor or pharmacist.") :
         L("اكتب له سؤالك أو اختر من الأسئلة. يجيبك من نشرات الحملة التي يراجعها أعضاء هيئة التدريس، ومصدر كل معلومة مكتوب تحتها. معلوماته للتوعية ولا تغني عن استشارة الطبيب أو الصيدلاني.", "Type your question or pick one below. He answers from the campaign leaflets, which faculty review, and the source of every fact is written beneath it. His information is for awareness and does not replace advice from your doctor or pharmacist.")) + "</p>" +

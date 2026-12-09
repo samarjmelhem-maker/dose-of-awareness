@@ -1,0 +1,144 @@
+# Records Dr Salma's spoken lines once and saves the sound files on a new branch, ready to merge.
+# What it does: runs the recording tool (dr-salma/tools/record-voice.mjs). A line that already has a current
+#   recording is skipped, so a second run pays only for what changed. With "Count only" ticked (it is ticked
+#   to start with) nothing is recorded and no service is called: the run only prints how many lines and how many
+#   characters would be recorded.
+# What it costs: the speech service charges by the character, once. Playing the recordings afterwards is free.
+# What it needs: two repository secrets, added under Settings, Secrets and variables, Actions, New repository secret.
+#   VOICE_PROFILE   one line of JSON that describes the request to the speech service
+#   VOICE_API_KEY   the secret key of the account at that service
+#   The guide dr-salma/docs/guide-voice.md explains both. Neither is needed for a count.
+# To run: Actions, "Record Dr Salma's voice", Run workflow. Read the count in the run's summary first; then run
+#   again with "Count only" unticked, and follow the link in the summary to merge the recordings.
+name: Record Dr Salma's voice
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Count only. Untick to record
+        type: boolean
+        default: true
+      lang:
+        description: Language to record
+        type: choice
+        options: ["ar,en", ar, en]
+        default: "ar,en"
+      only:
+        description: Only these ids, separated by commas (for example R01,A03). Empty = every line
+        type: string
+        default: ""
+      include_health:
+        description: Also the summaries of the health topics that are marked as reviewed
+        type: boolean
+        default: false
+      limit_chars:
+        description: Stop before this many characters are used in this run. Empty = no limit
+        type: string
+        default: ""
+      prune:
+        description: First remove recordings whose text no longer exists
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dr-salma-voice
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: dr-salma
+    env:
+      DRY: ${{ inputs.dry_run }}
+      LANGS: ${{ inputs.lang }}
+      ONLY: ${{ inputs.only }}
+      HEALTH: ${{ inputs.include_health }}
+      LIMIT: ${{ inputs.limit_chars }}
+      PRUNE: ${{ inputs.prune }}
+      BRANCH: dr-salma-voice-${{ github.run_number }}
+      BASE: ${{ github.ref_name }}
+      WHO: ${{ github.actor }}
+      WHO_ID: ${{ github.actor_id }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Remove recordings whose text no longer exists
+        if: ${{ inputs.prune && !inputs.dry_run }}
+        run: node tools/record-voice.mjs --prune | tee prune.log
+      - name: Count or record
+        id: record
+        env:
+          VOICE_PROFILE: ${{ secrets.VOICE_PROFILE }}
+          VOICE_API_KEY: ${{ secrets.VOICE_API_KEY }}
+        run: |
+          set -o pipefail
+          set -- --lang "$LANGS"
+          if [ -n "$ONLY" ]; then set -- "$@" --only "$ONLY"; fi
+          if [ "$HEALTH" = "true" ]; then set -- "$@" --include-health; fi
+          if [ -n "$LIMIT" ]; then set -- "$@" --limit-chars "$LIMIT"; fi
+          if [ "$DRY" = "true" ]; then
+            node tools/record-voice.mjs "$@" --dry | tee voice.log
+            {
+              echo "### The count (nothing was recorded)"
+              echo '```'
+              cat voice.log
+              echo '```'
+              echo "To record: run the workflow again with **Count only** unticked."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -z "$VOICE_PROFILE" ] || [ -z "$VOICE_API_KEY" ]; then
+            echo "The secrets VOICE_PROFILE and VOICE_API_KEY are both needed. Add them under Settings, Secrets and variables, Actions, then run again. The guide dr-salma/docs/guide-voice.md explains them." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          node tools/record-voice.mjs "$@" --yes | tee voice.log
+      - name: Check the recordings and the list
+        if: ${{ !inputs.dry_run }}
+        run: node tools/test-voice.mjs
+      - name: Save the recordings on a branch and open a pull request
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "$WHO"
+          git config user.email "${WHO_ID}+${WHO}@users.noreply.github.com"
+          git add -A public/assets/voice
+          if git diff --cached --quiet; then
+            {
+              echo "### Nothing new"
+              echo "Every line in this scope already has a current recording, so nothing was added."
+              echo '```'
+              tail -n 4 voice.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git checkout -q -b "$BRANCH"
+          git commit -q -m "Dr Salma's voice: new recordings ($LANGS)"
+          git push -q origin "$BRANCH"
+          {
+            echo "### The recordings are ready"
+            echo '```'
+            tail -n 4 voice.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if url=$(gh pr create --base "$BASE" --head "$BRANCH" \
+              --title "Dr Salma's voice: new recordings" \
+              --body "Sound files made by the workflow \"Record Dr Salma's voice\" and the updated list clips.json. Merging puts them on the site. A recording plays only while its text is unchanged."); then
+            echo "To put them on the site: open $url and press **Merge pull request**." >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "To put them on the site: open the link below, press **Create pull request**, then **Merge pull request**."
+              echo "https://github.com/${GITHUB_REPOSITORY}/compare/${BASE}...${BRANCH}?expand=1"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

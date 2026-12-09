@@ -14,7 +14,7 @@
   var QORDER = []; (C.quarters || []).forEach(function (q) { (q.vaccines || []).forEach(function (id) { QORDER.push(id); }); });
   DW.vaccines = DW.vaccines.map(function (v, i) { return [QORDER.indexOf(v.id) < 0 ? 100 + i : QORDER.indexOf(v.id), v]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
   var VIDS = DW.vaccines.map(function (v) { return v.id; });
-  var PAGES = ["home"].concat(VIDS).concat(["omar", "record", "year", "feedback", "checker", "myths", "games", "videos", "students", "impact", "today", "play", "teams", "workshop", "certificate", "about"]);
+  var PAGES = ["home"].concat(VIDS).concat(["doctors", "about-omar", "about-salma", "omar", "record", "year", "feedback", "checker", "myths", "games", "videos", "students", "impact", "today", "play", "teams", "workshop", "certificate", "about"]);
   var fixed = document.body.getAttribute("data-page") || "home";
   var embed = /[?&]embed=1/.test(location.search);
   var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
@@ -178,6 +178,7 @@
     teams: '<circle cx="8.5" cy="9" r="2.6"/><circle cx="16" cy="10" r="2.1"/><path d="M3.5 18.5c.6-3 2.6-4.6 5-4.6s4.4 1.6 5 4.6M14.2 14.2c2.6-.5 4.9.9 5.8 4.3"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     omar: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+    doctors: '<path d="M6 3.5v5a4 4 0 0 0 8 0v-5M10 12.5v2.5a4.5 4.5 0 0 0 9 0V14"/><circle cx="19" cy="11.5" r="2.5"/><path d="M5 3.5h2M13 3.5h2"/>',
     films: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',
     year: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/>',
     feedback: '<path d="M4.5 5h15v11h-8l-4.5 4v-4h-2.5z"/><path d="M9 10.5l2 2 4-4"/>',
@@ -185,7 +186,7 @@
   };
   function icon(k) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + "</svg>"; }
   function sections() {
-    return [[homeId(), L("الرئيسية", "Home")], ["omar", L("اسأل د. عمر", "Ask Dr Omar")], ["year", L("مواسم الحملة", "The seasons")], ["videos", L("الأفلام", "Films")], ["myths", L("إشاعات وحقائق", "Rumours and facts")], ["play", L("العب وتعلّم", "Play and learn")],
+    return [[homeId(), L("الرئيسية", "Home")], ["doctors", L("الطبيبان", "Doctors")], ["omar", L("اسأل د. عمر", "Ask Dr Omar"), "omar"], ["salma", L("اسأل د. سلمى", "Ask Dr Salma"), "salma"], ["year", L("مواسم الحملة", "The seasons")], ["videos", L("الأفلام", "Films")], ["myths", L("إشاعات وحقائق", "Rumours and facts")], ["play", L("العب وتعلّم", "Play and learn")],
       ["checker", L("أي مطعوم أسأل عنه؟", "Which vaccine?")], ["feedback", L("رأيك وخلاصتك", "Your feedback and summary")], ["teams", L("فرق الطلبة وخطة الأفلام", "Student teams and reels plan")],
       ["workshop", L("ورشة المهني الصحي على وسائل التواصل", "Health professional on social media workshop")], ["students", L("ملتقى الطلبة", "Student hub")], ["impact", L("أثر الحملة", "Campaign impact")], ["about", L("عن الحملة والمصادر", "About and sources")]].concat(isApp ? [["home", L("صفحة الحملة", "Campaign page")]] : [["today", L("جرعة اليوم", "Today's dose")]]);
   }
@@ -193,7 +194,15 @@
   function wmHTML() { var a = C.watermark || C.watermarkFallback || ""; return a ? '<img class="wm" data-wm src="' + a + '" alt="">' : ""; }
   function wmFix() { qsa("img[data-wm]").forEach(function (im) { if (im.getAttribute("data-wm") === "1") return; im.setAttribute("data-wm", "1"); im.addEventListener("error", function () { if (C.watermarkFallback && im.getAttribute("src") !== C.watermarkFallback) im.setAttribute("src", C.watermarkFallback); else im.remove(); }); }); }
   function logosHTML(cls) { return (C.logos || []).map(function (l) { return '<img class="' + cls + '" data-opt src="' + l.src + '" alt="' + esc(T(l.alt)) + '">'; }).join(""); }
-  function current(id, p) { return id === p || (id === "play" && p === "games") || (id === "year" && VIDS.indexOf(p) >= 0) ? ' aria-current="page"' : ""; }
+  var DOCS = ["doctors", "about-omar", "about-salma", "omar", "record"];
+  /* wide: the entry "Doctors" also stands for the pages behind it, where no entry of their own is shown beside it */
+  function current(id, p, wide) { return id === p || (id === "play" && p === "games") || (id === "year" && VIDS.indexOf(p) >= 0) || (id === "doctors" && DOCS.indexOf(p) >= 0 && (wide || p.indexOf("about-") === 0)) ? ' aria-current="page"' : ""; }
+  /* One entry of the header or the menu. A doctor's own entry opens that doctor's page and is remembered as the last pick. */
+  function navA(i, p, wide) {
+    var D = DW.doctors;
+    if (i[2] === "salma") return D ? '<a href="' + D.room("salma") + '"' + D.open("salma") + ">" + i[1] + "</a>" : "";
+    return '<a href="' + link(i[0]) + '"' + (i[2] && D ? D.open(i[2]) : "") + current(i[0], p, wide) + ">" + i[1] + "</a>";
+  }
   function ribbonHTML() {
     var h = "";
     if (previewOn) h += '<div class="ribbon">' + L("نسخة تجريبية قبل الإطلاق، بانتظار المراجعة والاعتماد", "Pre-launch preview, pending review and approval") + "</div>";
@@ -205,14 +214,14 @@
     var s = sections();
     return ribbonHTML() +
       '<div class="top"><div class="wrap"><a class="brand" href="' + link(homeId()) + '">' + logosHTML("ulogo") + DROP + '<span class="bn"><b>' + T(C.campaign) + "</b><small>" + T(C.unit) + '</small></span></a><nav class="nav" aria-label="' + L("أقسام الموقع", "Site sections") + '">' +
-      s.slice(0, 6).map(function (i) { return '<a href="' + link(i[0]) + '"' + current(i[0], p) + ">" + i[1] + "</a>"; }).join("") + "</nav>" +
+      s.filter(function (i) { return !i[2]; }).slice(0, 6).map(function (i) { return navA(i, p, true); }).join("") + "</nav>" +
       '<button class="langbtn" data-act="lang" lang="' + (lang === "ar" ? "en" : "ar") + '">' + (lang === "ar" ? "English" : "العربية") + "</button>" +
-      '<details class="menu"><summary aria-label="' + L("القائمة", "Menu") + '">' + icon("menu") + '</summary><div class="sheet">' + s.map(function (i) { return '<a href="' + link(i[0]) + '"' + current(i[0], p) + ">" + i[1] + "</a>"; }).join("") + "</div></details></div></div>";
+      '<details class="menu"><summary aria-label="' + L("القائمة", "Menu") + '">' + icon("menu") + '</summary><div class="sheet">' + s.map(function (i) { return navA(i, p); }).join("") + "</div></details></div></div>";
   }
   function tabsHTML(p) {
-    var t = [[homeId(), L("الرئيسية", "Home"), "home"], ["year", L("المواسم", "Seasons"), "year"], ["omar", L("د. عمر", "Dr Omar"), "omar"], ["videos", L("الأفلام", "Films"), "films"], ["play", L("العب", "Play"), "play"]];
-    var on = function (id) { return id === p || (id === "play" && p === "games") || (id === "year" && (VIDS.indexOf(p) >= 0 || p === "checker")); };
-    return t.map(function (i) { return '<a class="' + (i[0] === "omar" ? "mid" : "") + '" href="' + link(i[0]) + '"' + (on(i[0]) ? ' aria-current="page"' : "") + ">" + icon(i[2]) + "<span>" + i[1] + "</span></a>"; }).join("");
+    var t = [[homeId(), L("الرئيسية", "Home"), "home"], ["year", L("المواسم", "Seasons"), "year"], ["doctors", L("الطبيبان", "Doctors"), "doctors"], ["videos", L("الأفلام", "Films"), "films"], ["play", L("العب", "Play"), "play"]];
+    var on = function (id) { return id === p || (id === "play" && p === "games") || (id === "year" && (VIDS.indexOf(p) >= 0 || p === "checker")) || (id === "doctors" && DOCS.indexOf(p) >= 0); };
+    return t.map(function (i) { return '<a class="' + (i[0] === "doctors" ? "mid" : "") + '" href="' + link(i[0]) + '"' + (on(i[0]) ? ' aria-current="page"' : "") + ">" + icon(i[2]) + "<span>" + i[1] + "</span></a>"; }).join("");
   }
   function footerHTML() {
     var soc = C.social || {}, links = [["instagram", "Instagram"], ["facebook", "Facebook"], ["youtube", "YouTube"], ["tiktok", "TikTok"]].filter(function (s) { return soc[s[0]]; });
@@ -223,7 +232,7 @@
       L("آخر مراجعة علمية: ", "Last scientific review: ") + fmtDate(parseDate(C.reviewed) || today()) + "</span></div>" +
       '<div class="stack"><b>' + L("تابع وشارك", "Follow and share") + "</b>" +
       (links.length ? '<div class="row">' + links.map(function (s) { return '<a href="' + soc[s[0]] + '" target="_blank" rel="noopener">' + s[1] + "</a>"; }).join("") + "</div>" : "<span>" + L("قنوات الحملة تُعلن عند الانطلاق.", "Campaign channels will be announced at launch.") + "</span>") +
-      "<span>" + T(C.hashtag) + '</span><a href="' + link("feedback") + '">' + L("قل لنا رأيك وخذ خلاصتك", "Give your feedback and take your summary") + '</a><a href="' + link("impact") + '">' + L("أثر الحملة وطريقة قياسه", "Campaign impact and how it is measured") + "</a><span>" +
+      "<span>" + T(C.hashtag) + "</span>" + (DW.doctors ? '<span class="fdocs">' + L("الطبيبان الافتراضيان (ذكاء اصطناعي): ", "The two virtual doctors (AI): ") + '<a href="' + link("omar") + '"' + DW.doctors.open("omar") + ">" + DW.doctors.name("omar") + "</a>" + L(" و", " and ") + '<a href="' + DW.doctors.room("salma") + '"' + DW.doctors.open("salma") + ">" + DW.doctors.name("salma") + '</a>. <a href="' + link("doctors") + '">' + L("اختر طبيبك", "Choose your doctor") + "</a></span>" : "") + '<a href="' + link("feedback") + '">' + L("قل لنا رأيك وخذ خلاصتك", "Give your feedback and take your summary") + '</a><a href="' + link("impact") + '">' + L("أثر الحملة وطريقة قياسه", "Campaign impact and how it is measured") + "</a><span>" +
       L("لا يجمع الموقع بيانات شخصية عن الزوار ولا يستخدم ملفات تتبع.", "The site collects no personal data about visitors and uses no tracking cookies.") + "</span>" + (C.contactEmail ? "<span>" + esc(C.contactEmail) + "</span>" : "") + "</div></div>" +
       '<div class="wrap credits">' + ppl + '<div class="cr legal"><span>' + T(C.copyright) + '</span><a href="' + link("about") + '">' + L("عن الحملة والمصادر والخصوصية", "About, sources and privacy") + "</a></div></div>";
   }

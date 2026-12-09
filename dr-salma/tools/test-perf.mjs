@@ -8,7 +8,7 @@
 //   It prints a table and fails when a budget is broken. It also checks that the knowledge files are never asked
 //   for before the first picture (her greeting in writing) and the 3D library never before the whole first screen.
 //   A computer that does other work at the same time gives uneven times, so the first screen is opened three times
-//   and each action is tried on three fresh pages: the middle value counts. The actions are timed once everything
+//   and each action is tried on five fresh pages: the middle value counts. The actions are timed once everything
 //   has arrived, with the processor held back; the network no longer matters for them.
 //   One figure is printed without a budget: the longest long task while her 3D form arrives on a first visit. This
 //   browser draws 3D with the processor alone, held back four times, which no phone does; the figure is shown so
@@ -191,10 +191,10 @@ async function measure(profileName, lang) {
   row.first = Math.round(middle(firsts.map((perf) => perf.first)));
   row.firstAll = firsts.map((perf) => Math.round(perf.first));
 
-  // B. A returning visitor, everything in: a tapped question button, a typed question, a change of screen. Three
+  // B. A returning visitor, everything in: a tapped question button, a typed question, a change of screen. Five
   // fresh pages; the middle value of each counts.
   const tries = { chip: [], typed: [], route: [], long: [] };
-  for (let turn = 0; turn < 3; turn++) {
+  for (let turn = 0; turn < 5; turn++) {
     const { page, context, cdp, net, problems } = await openPage(profile, lang, { firstVisit: false, slowNetwork: false, slowProcessor: false });
     await page.waitForSelector("html[data-ready='1']", { timeout: 120000 });
     await page.waitForSelector(".chips [data-from='suggest']", { timeout: 30000 });
@@ -299,7 +299,7 @@ for (const row of rows) if (row.tries) console.log(`every try, ${PROFILES[row.pr
 const cells = [columns.map(([title]) => title)].concat(rows.map((row) => columns.map(([, read]) => read(row))));
 const widths = columns.map((_, at) => Math.max(...cells.map((line) => line[at].length)));
 console.log("");
-console.log("Times in milliseconds. Network and processor held back as each profile says. Where a value was taken three times, the middle one is shown.");
+console.log("Times in milliseconds. Network and processor held back as each profile says. Where a value was taken several times, the middle one is shown.");
 for (const [at, line] of cells.entries()) {
   console.log(line.map((cell, i) => cell.padEnd(widths[i])).join("  "));
   if (at === 0) console.log(widths.map((width) => "-".repeat(width)).join("  "));

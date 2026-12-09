@@ -53,14 +53,44 @@ one answer, from the project folder:
 
      node -e "import('./public/assets/js/core/engine-device.js').then(m=>import('./public/assets/data/kb.js').then(k=>console.log(m.fingerprint(k.kb.cards.find(c=>c.id==='R01').ar))))"
 
-Which answers can have a recording
-----------------------------------
-Today a recording is played when Dr Salma gives one whole answer card (ids R01 to R30 and
-A01 to A30), in Arabic or English. Her greeting, the caring opening lines, combined answers and
-the health-library topics are shown as captions.
+Which lines can have a recording
+--------------------------------
+The recording tool knows three kinds of line. The id is the name in clips.json and the file name.
 
-After adding or changing recordings
------------------------------------
-Run "npm run build" in the project folder, then publish as usual.
-Recordings are fetched when they are needed and are not kept for offline use.
-Only answers whose specialist review is complete should be recorded.
+  R01 to R30, A01 to A30     the 60 answer cards, word for word
+  line-greeting              her greeting (line-greeting-pregnant is the Arabic form addressed to a mother)
+  line-bridge-...            the six "to the best of my verified information" lines
+  line-closing               her goodbye
+  the id of a health topic   the topic's "in simple words" summary (only when asked for, see below)
+
+Today the app plays a recording when Dr Salma gives one whole answer card. The fixed lines and the
+topic summaries are recorded and listed under their ids so that they are ready; until the app plays
+them they are shown as captions, as are the caring opening lines and combined answers.
+
+Making the recordings
+---------------------
+The tool tools/record-voice.mjs makes the recordings once, through the speech service chosen by the
+owner. Nothing about that service is written in the project: the tool reads two settings from the
+environment, VOICE_PROFILE and VOICE_API_KEY (docs/guide-voice.md explains both, and the button
+"Record Dr Salma's voice" on the repository's Actions page runs the tool without a computer).
+
+  npm run voice -- --dry                    count the lines and the characters; record nothing
+  npm run voice -- --yes                    record every line that has no current recording
+  npm run voice -- --yes --lang ar          one language
+  npm run voice -- --yes --only R01,A03     chosen ids
+  npm run voice -- --yes --limit-chars 5000 stop before more than 5000 characters are used
+  npm run voice -- --yes --include-health   also the summaries of the health topics that are reviewed
+  npm run voice -- --adopt some/folder      take in files recorded by a person (see the names below)
+  npm run voice -- --prune                  remove recordings whose text no longer exists
+
+A line with a current recording is always skipped, so a run can be stopped and started again, and a
+second run pays only for what changed. The tool prints the characters it used.
+
+Recordings made by a person
+---------------------------
+Put the files in one folder and name each by its id and language, or by its fingerprint:
+
+     R01.ar.mp3    R01-ar.mp3    R01_ar.mp3    ar-R01.mp3    ar/R01.mp3    5b1c0f3a.mp3
+
+Then run the tool with --adopt and the folder. It copies each file to its place and writes the
+fingerprint of the current text into clips.json. A file it cannot place is listed and left alone.

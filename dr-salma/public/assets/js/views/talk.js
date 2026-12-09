@@ -198,8 +198,8 @@ export function mount(root, ctx) {
   }
 
   // From now on the conversation drives her: her state, her mouth and her gestures while she speaks.
-  // Her reactions never hold back the words. What the conversation asks of her body (a pose, a gesture, a face) is
-  // done right after the next picture of the page, in the order it was asked; her mouth is not delayed.
+  // Her reactions never hold back the words. What the conversation asks of her (a pose, a gesture, a face, her
+  // mouth) is done right after the next picture of the page, in the order it was asked.
   const lateCalls = [];
   let lateDue = false;
   function afterPaint(fn) {
@@ -221,7 +221,11 @@ export function mount(root, ctx) {
     linked = true;
     const body = avatar;
     const later = (name) => (...args) => { afterPaint(() => { if (!gone && typeof body[name] === "function") body[name](...args); }); };
-    const calm = { setState: later("setState"), gesture: later("gesture"), setExpression: later("setExpression"), autoGesture: later("autoGesture"), get speak() { return body.speak; } };
+    const mouth = (name) => (...args) => { afterPaint(() => { if (!gone && body.speak && typeof body.speak[name] === "function") body.speak[name](...args); }); };
+    const calm = {
+      setState: later("setState"), gesture: later("gesture"), setExpression: later("setExpression"), autoGesture: later("autoGesture"),
+      speak: { fromText: mouth("fromText"), fromFrequency: mouth("fromFrequency"), fromLevel: mouth("fromLevel"), hold: mouth("hold"), stop: mouth("stop") }
+    };
     try { convo.setAvatar(calm); } catch (e) { /* she still shows */ }
   }
 

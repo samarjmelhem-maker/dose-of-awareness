@@ -704,7 +704,7 @@ html[lang="en"] .season .stamp { font-size: 0.7rem; padding: 5px 9px; }
 .tsec .tq { display: block; font-weight: 700; }
 .take footer { display: flex; flex-direction: column; gap: 2px; border-top: 1px dashed var(--line); padding-top: 8px; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.7; }
 
-/* Tab bar: Dr Omar in the middle */
+/* Tab bar: the doctors in the middle */
 @media (max-width: 860px) {
   .tabbar a.mid { color: var(--blue); }
   .tabbar a.mid .ic { background: var(--blue); color: #fff; border-radius: 50%; padding: 7px; width: 42px; height: 42px; margin-top: -20px; box-shadow: 0 0 0 4px #fff, 0 -1px 0 4px var(--line); }
@@ -945,3 +945,113 @@ body.fullgate p { font-size: 1.05rem; max-width: none; }
 .crow li { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px dashed var(--line); }
 .crow li .row { gap: 6px; }
 
+
+/* ============================ One app, two doctors ============================
+   The page "Choose your doctor", the page of each doctor, and the small pieces that lead from one doctor to the other.
+   Each doctor carries a colour of their own: Dr Omar the campaign blue, Dr Salma her teal on warm sand. */
+.doc-omar, .oswitch { --doc: var(--blue); --doc-deep: var(--blue-deep); --doc-soft: var(--mist); --doc-line: #C9DFF2; }
+.doc-salma { --doc: #0E7C86; --doc-deep: #0A5F67; --doc-soft: #F6EFE6; --doc-line: #EADCCB; }
+.doc-face { display: block; flex: none; width: 108px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--doc-soft); box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--doc); }
+.doc-face img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.115); }
+.doc-face.big { width: clamp(124px, 24vw, 196px); box-shadow: 0 0 0 5px #fff, 0 0 0 8px var(--doc); }
+.doc-face.sm { width: 46px; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--doc); }
+.doc-ai { display: inline-flex; align-items: center; background: #fff; color: var(--doc-deep); border: 1.5px solid var(--doc); border-radius: 999px; padding: 1px 12px; font-size: 0.8rem; font-weight: 700; line-height: 1.7; white-space: nowrap; }
+.btn.doc-btn { background: var(--doc); border-color: var(--doc); color: #fff; }
+.btn.doc-btn:hover { background: var(--doc-deep); border-color: var(--doc-deep); }
+
+/* The chooser: two staff badges of equal weight, hung from the campaign's blue band */
+.docs-band { background: var(--blue); color: #fff; padding-block: clamp(24px, 4.5vw, 48px) clamp(86px, 10vw, 118px); }
+.docs-band .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.docs-eye { background: var(--blue-deep); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 18px; padding: 3px 14px; font-size: 0.9rem; font-weight: 600; }
+.docs-band h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1.3; }
+html[lang="en"] .docs-band h1 { line-height: 1.1; letter-spacing: -0.025em; }
+.docs-band .lead { color: #E4F1FB; }
+.docs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 28px); margin-top: calc(-1 * clamp(62px, 7.5vw, 88px)); }
+.doc { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px var(--doc-line), 0 26px 50px -30px rgba(8, 30, 70, 0.6); }
+.doc::before { content: ""; position: absolute; top: 12px; left: 50%; width: 64px; height: 10px; margin-left: -32px; border-radius: 6px; background: var(--doc); box-shadow: inset 0 0 0 3px #fff, 0 0 0 1px var(--doc-line); }
+.doc-top { display: flex; align-items: center; gap: 18px; background: var(--doc-soft); border-bottom: 1px solid var(--doc-line); border-radius: 20px 20px 0 0; padding: 40px 22px 20px; }
+.doc-id { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.doc-id h2 { font-size: clamp(1.7rem, 5vw, 2.1rem); font-weight: 800; line-height: 1.25; }
+.doc-body { display: flex; flex-direction: column; gap: 16px; flex: 1; padding: 18px 22px 22px; }
+.doc-scope { display: flex; flex-direction: column; gap: 2px; }
+.doc-scope b { font-size: var(--s3); font-weight: 800; color: var(--doc-deep); }
+.doc-try { display: flex; flex-direction: column; gap: 8px; }
+.doc-try > .small { font-weight: 600; color: var(--ink-soft); }
+.doc-q { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; min-height: 46px; background: var(--doc-soft); border: 1.5px solid transparent; border-radius: 16px; border-end-start-radius: 4px; padding: 7px 12px; text-decoration: none; font-weight: 500; line-height: 1.6; }
+.doc-q:hover { border-color: var(--doc); }
+.doc-q i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--doc); color: #fff; font-style: normal; font-weight: 800; font-size: 0.9rem; line-height: 1; }
+.doc-go { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: auto; padding-top: 2px; }
+.doc-more { align-self: center; color: var(--doc-deep); font-weight: 600; font-size: 0.94rem; }
+.doc-last { position: absolute; top: 16px; inset-inline-end: 14px; z-index: 1; font-family: var(--hand); font-weight: 700; font-size: 1.2rem; line-height: 1; color: var(--doc-deep); background: #fff; border: 3px double currentColor; border-radius: 12px; padding: 3px 12px 8px; transform: rotate(5deg); white-space: nowrap; }
+[dir="rtl"] .doc-last { transform: rotate(-5deg); }
+html[lang="en"] .doc-last { font-family: var(--font); font-weight: 800; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; }
+.doc.last { box-shadow: 0 0 0 2px var(--doc), 0 26px 50px -30px rgba(8, 30, 70, 0.6); }
+.docs-note { margin-top: clamp(20px, 3vw, 30px); max-width: none; font-weight: 500; }
+.docs-limit { margin-top: 10px; color: var(--ink-soft); }
+body[data-route="doctors"]::before { display: none; }
+
+/* The page of each doctor */
+.dabout { --deep: var(--doc); }
+.dhero { background: var(--doc-soft); border-bottom: 1px solid var(--doc-line); padding-block: clamp(22px, 4vw, 44px); }
+.dhero .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(18px, 4vw, 44px); }
+.dhero .stack { gap: 10px; }
+.dname { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.dhero h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); }
+.drole { font-weight: 600; color: var(--doc-deep); }
+.dhero .lead b { color: var(--doc-deep); }
+.dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-block: clamp(18px, 3vw, 30px) 4px; }
+.dsec { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--doc); border-radius: 4px 4px 12px 12px; padding: 16px 18px 18px; }
+.dsec.wide { grid-column: 1 / -1; }
+.dsec h2 { font-size: var(--s3); color: var(--doc-deep); }
+.dsec p, .dsec ul.clean li { max-width: 76ch; }
+.dabout .dsec ul.yes li::before, .dabout .dsec ul.no li::before { top: 0; inset-inline-start: 0; width: auto; height: auto; background: none; border-radius: 0; font-weight: 800; }
+.dabout .dsec ul.yes li::before { content: "\2713"; color: var(--green); }
+.dabout .dsec ul.no li::before { content: "\2715"; color: var(--red); }
+.dturn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: auto; padding-top: 4px; max-width: none; }
+.dturn .btn.line { color: var(--doc-deep); border-color: var(--doc); }
+.dturn .btn.line:hover { background: var(--doc-soft); }
+.dturn a.small { color: var(--doc-deep); font-weight: 600; }
+.d911 { background: #FDF1F2; border-inline-start: 4px solid var(--red); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-top: auto; }
+[dir="rtl"] .d911 { border-radius: 8px 0 0 8px; }
+.dabout .person { border-top-color: var(--doc); }
+.dabout .dsec a.small, .dabout .person a { color: var(--doc-deep); font-weight: 600; }
+.dfollow .btn.line { color: var(--doc-deep); border-color: var(--doc); }
+.dfollow .btn.line:hover { background: var(--doc-soft); }
+.dend { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: var(--doc-soft); border-color: var(--doc-line); border-top-color: var(--doc); }
+.dend > div:first-child { display: flex; flex-direction: column; gap: 2px; }
+.dend b { font-size: var(--s3); font-weight: 800; }
+.dend .small { color: var(--ink-soft); }
+.dback { color: var(--doc-deep); font-weight: 600; }
+
+/* In Dr Omar's room: the way back to the choice, and the line that points a question to Dr Salma */
+.oswitch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.oswitch .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--blue-deep); }
+.oswitch .chip .ic { width: 18px; height: 18px; }
+.oswitch a.small { color: var(--blue-deep); font-weight: 600; }
+.ohand { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 14px; max-width: min(640px, 92%); margin-inline-end: auto; background: var(--doc-soft); border: 1px solid var(--doc-line); border-inline-start: 5px solid var(--doc); border-radius: 16px; border-start-start-radius: 4px; padding: 10px 14px; }
+.ohand p { font-size: 0.95rem; line-height: 1.7; max-width: none; }
+
+/* On the home page: Dr Salma beside Dr Omar's badge */
+.oduo { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
+.oalso { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; max-width: 380px; background: #fff; color: var(--ink); border-inline-start: 5px solid var(--doc); border-radius: 16px; padding: 10px 14px; text-decoration: none; box-shadow: 0 18px 36px -24px rgba(8, 30, 70, 0.7); }
+.oalso:hover { background: var(--doc-soft); }
+.oalso > span:last-child { display: flex; flex-direction: column; line-height: 1.55; }
+.oalso b { font-weight: 800; font-size: 1.05rem; }
+.oalso small { font-size: 0.84rem; color: var(--ink-soft); }
+.fdocs a { font-weight: 700; }
+
+@media (max-width: 760px) {
+  .docs-grid, .dgrid { grid-template-columns: minmax(0, 1fr); }
+  .doc-top { padding-inline: 18px; gap: 14px; }
+  .doc-body { padding: 16px 18px 20px; }
+  .doc-face { width: 96px; }
+  .dhero .wrap { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .dhero .row { width: 100%; }
+  .dhero .row .btn, .dend .row .btn { flex: 1 1 auto; }
+  .dend .row { width: 100%; }
+}
+@media (max-width: 520px) {
+  .ohand { grid-template-columns: auto minmax(0, 1fr); max-width: 100%; }
+  .ohand .btn { grid-column: 1 / -1; }
+}
+@media print { .oswitch, .ohand, .oalso { display: none !important; } }

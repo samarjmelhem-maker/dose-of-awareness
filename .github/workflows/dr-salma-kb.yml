@@ -1,0 +1,96 @@
+# Rebuilds Dr Salma's knowledge base after one of its source files is changed, so that the knowledge can be
+# updated from the website's own editor, without a computer.
+# What it does: when a file in dr-salma/kb/authored/ or one of the Word files in dr-salma/kb/ is changed, it
+#   rebuilds the data files the app reads, runs the knowledge checks, and saves the rebuilt files on the same
+#   branch. On the main branch it then asks GitHub Pages to publish.
+# When a check fails: nothing is saved, the app keeps its previous knowledge, and the run's summary says which
+#   check failed. Correct the file that was edited (or undo the edit) and the workflow runs again by itself.
+# What it costs: nothing for a public repository. A run takes about two minutes.
+# To run by hand: Actions, "Rebuild Dr Salma's knowledge", Run workflow.
+# The guide dr-salma/docs/updating-the-knowledge.md explains which file holds what.
+name: Rebuild Dr Salma's knowledge
+
+on:
+  push:
+    paths:
+      - "dr-salma/kb/authored/**"
+      - "dr-salma/kb/**/*.docx"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: dr-salma-kb-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: ${{ github.ref_type == 'branch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: dr-salma
+    env:
+      BRANCH: ${{ github.ref_name }}
+      WHO: ${{ github.actor }}
+      WHO_ID: ${{ github.actor_id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dr-salma/package-lock.json
+      - name: Install the project
+        run: npm ci --no-audit --no-fund
+      - name: Rebuild the knowledge
+        run: npm run kb
+      - name: Check the knowledge base
+        run: node tools/test-kb.mjs
+      - name: Check the health library
+        run: npm run test:health
+      - name: Check that every question still finds its answer
+        run: node tools/test-retrieval.mjs
+      - name: Check the danger-sign rules
+        run: node tools/test-safety.mjs
+      - name: Prepare the pages
+        run: node tools/build-app.mjs
+      - name: Say what to do when a check failed
+        if: ${{ failure() }}
+        run: |
+          {
+            echo "### The knowledge was not updated"
+            echo "A check failed, so nothing was saved and the app keeps its previous knowledge."
+            echo "Open the step with the red cross above to read which file and which line. Correct that file in the website's editor, or undo the edit; this workflow then runs again by itself."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the rebuilt files on the same branch
+        id: save
+        run: |
+          git config user.name "$WHO"
+          git config user.email "${WHO_ID}+${WHO}@users.noreply.github.com"
+          git add -A kb public
+          if git diff --cached --quiet; then
+            echo "The data files already match the knowledge sources. Nothing to save." >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -q -m "Dr Salma: rebuild the knowledge data"
+          git pull -q --rebase origin "$BRANCH"
+          git push -q origin "HEAD:$BRANCH"
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+          {
+            echo "### The knowledge was rebuilt"
+            echo "Every check passed and the rebuilt data files were saved on the branch **$BRANCH**."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Ask GitHub Pages to publish
+        if: ${{ steps.save.outputs.changed == 'yes' && github.ref_name == github.event.repository.default_branch }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null
+          echo "GitHub Pages was asked to publish. Allow two minutes, then reload the app." >> "$GITHUB_STEP_SUMMARY"

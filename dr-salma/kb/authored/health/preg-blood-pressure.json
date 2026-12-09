@@ -25,10 +25,11 @@
           ]
         },
         {
-          "en": "The NHS says a rise in blood pressure, or protein in the urine, may be a sign of pre-eclampsia. Protein in the urine is found only by a urine test.",
-          "ar": "تقول NHS إن ارتفاع ضغط الدم، أو ظهور البروتين في البول (الزلال)، قد يكون علامة على تسمّم الحمل. والبروتين في البول لا يُكشف إلا بتحليل البول.",
+          "en": "The NHS describes high blood pressure and protein in the urine as the early signs of pre-eclampsia. Protein in the urine is found only by a urine test.",
+          "ar": "تصف NHS ارتفاع ضغط الدم وظهور البروتين في البول (الزلال) بأنهما العلامتان المبكّرتان لتسمّم الحمل. والبروتين في البول لا يُكشف إلا بتحليل البول.",
           "src": [
-            "H-NHS-ANTENATAL-APPOINTMENTS"
+            "H-NHS-PRE-ECLAMPSIA",
+            "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
           ]
         },
         {
@@ -168,10 +169,11 @@
       },
       "points": [
         {
-          "en": "In the United Kingdom, the NHS says blood pressure is measured and the urine is tested for protein at antenatal appointments. These two checks help to find pre-eclampsia.",
-          "ar": "في المملكة المتحدة، تقول NHS إن ضغط الدم يُقاس وإن البول يُفحص بحثًا عن البروتين في زيارات متابعة الحمل. وهذان الفحصان يساعدان على اكتشاف تسمّم الحمل.",
+          "en": "In the United Kingdom, the NHS says a woman will probably not notice these two early signs herself. Her doctor or midwife should pick them up during routine antenatal appointments.",
+          "ar": "في المملكة المتحدة، تقول NHS إن الحامل لا تلاحظ هاتين العلامتين المبكّرتين بنفسها في الغالب. الطبيب أو القابلة يكتشفانهما في زيارات متابعة الحمل الدورية.",
           "src": [
-            "H-NHS-ANTENATAL-APPOINTMENTS"
+            "H-NHS-PRE-ECLAMPSIA",
+            "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
           ]
         },
         {
@@ -189,8 +191,8 @@
           ]
         },
         {
-          "en": "In Jordan's 2023 Population and Family Health Survey, among women who had antenatal care for their most recent birth, 98% had their blood pressure measured and 95% gave a urine sample.",
-          "ar": "في مسح السكان والصحة الأسرية في الأردن لعام 2023، قيس ضغط الدم لـ98% من النساء اللواتي تابعن حملهنّ الأخير، وأُخذت عيّنة بول من 95% منهن.",
+          "en": "In Jordan's 2023 Population and Family Health Survey, 97% of ever-married women aged 15 to 49 with a live birth in the two years before the survey had antenatal care from a skilled provider. 3% had none.",
+          "ar": "في مسح السكان والصحة الأسرية في الأردن لعام 2023، تابعت 97% من النساء اللواتي سبق لهنّ الزواج (15 إلى 49 سنة) وولدن مولودًا حيًّا في السنتين السابقتين للمسح حملهنّ عند مقدّم رعاية مؤهّل. و3% لم يتابعن الحمل.",
           "src": [
             "H-DOS-JPFHS-2023-SUMMARY"
           ]
@@ -219,15 +221,15 @@
       },
       "points": [
         {
-          "en": "In the United Kingdom, the NHS says low-dose aspirin is taken in pregnancy only when a doctor or midwife advises it, for example to help prevent pre-eclampsia.",
-          "ar": "في المملكة المتحدة، تقول NHS إن الأسبرين بجرعة منخفضة لا يؤخذ في الحمل إلا إذا نصح به الطبيب أو القابلة، مثلًا للمساعدة على الوقاية من تسمّم الحمل.",
+          "en": "In the United States, ACOG's information for women says not to start taking aspirin on your own without talking with your obstetrician (pregnancy doctor).",
+          "ar": "في الولايات المتحدة، تقول ACOG في معلوماتها الموجّهة للنساء: لا تبدئي بأخذ الأسبرين من تلقاء نفسك قبل أن تتحدثي مع طبيب النساء والتوليد.",
           "src": [
-            "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY"
+            "H-ACOG-HIGH-BLOOD-PRESSURE"
           ]
         },
         {
-          "en": "In the United States, ACOG recommends low-dose aspirin for women at high risk of pre-eclampsia, started by the doctor between 12 and 28 weeks. The US Preventive Services Task Force recommends it after 12 weeks for women at high risk.",
-          "ar": "في الولايات المتحدة، توصي ACOG بالأسبرين بجرعة منخفضة لمن يكون احتمال إصابتها بتسمّم الحمل عاليًا، ويبدأ به الطبيب بين الأسبوعين 12 و28. وتوصي به فرقة العمل الأمريكية للخدمات الوقائية بعد الأسبوع 12 لمن يكون احتمالها عاليًا.",
+          "en": "ACOG recommends low-dose aspirin for women at high risk of pre-eclampsia, started by the doctor between 12 and 28 weeks, ideally before 16 weeks. The US Preventive Services Task Force recommends it after 12 weeks for women at high risk.",
+          "ar": "توصي ACOG بالأسبرين بجرعة منخفضة لمن يكون احتمال إصابتها بتسمّم الحمل عاليًا، ويبدأ به الطبيب بين الأسبوعين 12 و28، والأفضل قبل الأسبوع 16. وتوصي به فرقة العمل الأمريكية للخدمات الوقائية بعد الأسبوع 12 لمن يكون احتمالها عاليًا.",
           "src": [
             "H-ACOG-CO743-LOW-DOSE-ASPIRIN",
             "H-ACOG-LOW-DOSE-ASPIRIN",
@@ -242,18 +244,18 @@
           ]
         },
         {
-          "en": "WHO recommends daily calcium supplements in pregnancy only where people get little calcium from food, to lower the risk of pre-eclampsia. The doctor confirms whether this applies to a woman and advises the amount.",
-          "ar": "لا توصي منظمة الصحة العالمية بمكمّل الكالسيوم يوميًا في الحمل إلا حيث يكون الكالسيوم في طعام الناس قليلًا، وغايتها تخفيف خطر تسمّم الحمل. والطبيب يؤكّد إن كان ذلك ينطبق على المرأة، وينصح بالكمية.",
+          "en": "WHO recommends daily calcium supplements in pregnancy only for populations that get little calcium from food, to lower the risk of pre-eclampsia. The doctor confirms whether this applies to a woman and advises the amount.",
+          "ar": "لا توصي منظمة الصحة العالمية بمكمّل الكالسيوم يوميًا في الحمل إلا في المجتمعات التي يقلّ الكالسيوم في طعامها، وغايتها تخفيف خطر تسمّم الحمل. والطبيب يؤكّد إن كان ذلك ينطبق على المرأة، وينصح بالكمية.",
           "src": [
             "H-WHO-CALCIUM-PREGNANCY",
             "H-BULLWHO-HYPERTENSIVE-DISORDERS"
           ]
         },
         {
-          "en": "ACE inhibitors and angiotensin receptor blockers are two groups of blood pressure medicines. UK information (bumps) says they can lower the fluid around the baby and damage the baby's kidneys. A 2012 review of reported cases describes the same harms.",
-          "ar": "مثبطات الإنزيم المحوّل للأنجيوتنسين (ACE inhibitors) وحاصرات مستقبلات الأنجيوتنسين (ARBs) مجموعتان من أدوية ضغط الدم. تقول الخدمة البريطانية (bumps) إنها قد تُنقص السائل المحيط بالجنين وتؤذي كليتيه. ووصفت مراجعة لحالات موثّقة نُشرت عام 2012 الأضرار نفسها.",
+          "en": "ACE inhibitors and angiotensin receptor blockers are two groups of blood pressure medicines. UK information (bumps) links taking them in the middle or last third of pregnancy with less fluid around the baby and harm to the baby's kidneys.",
+          "ar": "مثبطات الإنزيم المحوّل للأنجيوتنسين (ACE inhibitors) وحاصرات مستقبلات الأنجيوتنسين (ARBs) مجموعتان من أدوية ضغط الدم. تربط الخدمة البريطانية (bumps) بين أخذها في الثلث الثاني أو الأخير من الحمل ونقص السائل المحيط بالجنين وأذى كليتيه.",
           "src": [
-            "H-UKTIS-ACE-INHIBITORS",
+            "H-UKTIS-ACE-INHIBITORS-MONOGRAPH",
             "H-UKTIS-ARBS",
             "H-HYPERTENSION-ACE-ARB-REVIEW"
           ]
@@ -324,7 +326,7 @@
           "en": "Antenatal visits matter even when a woman feels well, because blood pressure and urine are checked there. Between visits, the CDC advises talking to your health care provider when something does not feel right.",
           "ar": "زيارات متابعة الحمل مهمّة حتى لو كانت الحامل تشعر بأنها بخير، ففيها يُقاس الضغط ويُفحص البول. وبين الزيارات، تنصح مراكز CDC بالتحدّث إلى من يقدّم لك الرعاية الصحية إذا شعرتِ بأن شيئًا ليس على ما يرام.",
           "src": [
-            "H-NHS-ANTENATAL-APPOINTMENTS",
+            "H-NHS-PRE-ECLAMPSIA",
             "H-USPSTF-HYPERTENSION-PREGNANCY-SCREENING",
             "H-CDC-MATERNAL-WARNING-SIGNS"
           ]
@@ -347,17 +349,16 @@
           ]
         },
         {
-          "en": "In Jordan, a pharmacist can be the first person to ask before taking any medicine or supplement in pregnancy. This includes aspirin, which the NHS says is taken in pregnancy only on a health professional's advice.",
-          "ar": "في الأردن، يمكن أن يكون الصيدلاني أول من تسألينه قبل أخذ أي دواء أو مكمّل في الحمل. ومن ذلك الأسبرين، الذي تقول NHS إنه لا يؤخذ في الحمل إلا بنصيحة مختصّ صحي.",
+          "en": "In Jordan, a pharmacist can be the first person to ask before taking any medicine or supplement in pregnancy. This includes aspirin, which ACOG in the United States says not to start on your own.",
+          "ar": "في الأردن، يمكن أن يكون الصيدلاني أول من تسألينه قبل أخذ أي دواء أو مكمّل في الحمل. ومن ذلك الأسبرين، الذي تقول ACOG في الولايات المتحدة ألّا تبدئي به من تلقاء نفسك.",
           "src": [
-            "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY"
+            "H-ACOG-HIGH-BLOOD-PRESSURE"
           ]
         },
         {
           "en": "Two rules protect you. Tell every doctor and pharmacist that you are pregnant or planning a pregnancy. Never start or stop a medicine or supplement on your own, including aspirin and calcium.",
           "ar": "قاعدتان تحميانكِ. أخبري كل طبيب وصيدلاني بأنكِ حامل أو تخططين للحمل. ولا تبدئي دواءً أو مكمّلًا ولا توقفيه من تلقاء نفسك، ومن ذلك الأسبرين والكالسيوم.",
           "src": [
-            "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY",
             "H-ACOG-HIGH-BLOOD-PRESSURE"
           ]
         },
@@ -378,7 +379,7 @@
       },
       "points": [
         {
-          "en": "The watchfulness continues after the baby is born. The NHS says pre-eclampsia can, less often, appear for the first time in the first 4 weeks after birth.",
+          "en": "The watchfulness continues after the baby is born. The NHS says that, although it is less common, pre-eclampsia can appear for the first time in the first 4 weeks after birth.",
           "ar": "الانتباه يستمرّ بعد ولادة الطفل. تقول NHS إن تسمّم الحمل قد يظهر لأول مرة في الأسابيع الـ4 الأولى بعد الولادة، وإن كان ذلك أقلّ شيوعًا.",
           "src": [
             "H-NHS-PRE-ECLAMPSIA-SYMPTOMS"
@@ -475,28 +476,19 @@
   },
   "sources": [
     {
+      "id": "H-NHS-PRE-ECLAMPSIA",
+      "title": "Pre-eclampsia - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/conditions/pre-eclampsia/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
       "id": "H-NHS-PRE-ECLAMPSIA-SYMPTOMS",
       "title": "Pre-eclampsia - Symptoms - NHS",
       "publisher": "National Health Service (NHS), United Kingdom",
       "url": "https://www.nhs.uk/conditions/pre-eclampsia/symptoms/",
-      "year": "",
-      "jurisdiction": "UK",
-      "kind": "other-country-guidance"
-    },
-    {
-      "id": "H-NHS-ANTENATAL-APPOINTMENTS",
-      "title": "Your antenatal appointments",
-      "publisher": "National Health Service (NHS), United Kingdom",
-      "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-appointments/",
-      "year": "",
-      "jurisdiction": "UK",
-      "kind": "other-country-guidance"
-    },
-    {
-      "id": "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY",
-      "title": "Pregnancy, breastfeeding and fertility while taking low-dose aspirin - NHS",
-      "publisher": "National Health Service (NHS), United Kingdom",
-      "url": "https://www.nhs.uk/medicines/low-dose-aspirin/pregnancy-breastfeeding-and-fertility-while-taking-low-dose-aspirin/",
       "year": "",
       "jurisdiction": "UK",
       "kind": "other-country-guidance"
@@ -592,10 +584,10 @@
       "kind": "other-country-guidance"
     },
     {
-      "id": "H-UKTIS-ACE-INHIBITORS",
-      "title": "ACE Inhibitors",
+      "id": "H-UKTIS-ACE-INHIBITORS-MONOGRAPH",
+      "title": "USE OF ANGIOTENSIN CONVERTING ENZYME INHIBITORS IN PREGNANCY",
       "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
-      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/ace-inhibitors/",
+      "url": "https://www.medicinesinpregnancy.org/bumps/monographs/USE-OF-ANGIOTENSIN-CONVERTING-ENZYME-INHIBITORS-IN-PREGNANCY/",
       "year": "",
       "jurisdiction": "UK",
       "kind": "service"
@@ -696,9 +688,84 @@
     "gathered": "2026-12-09",
     "checks": [
       {
-        "point": "Whole topic: how far the check went",
+        "point": "Whole topic: second check with web search",
+        "verdict": "confirmed",
+        "note": "Second check, 2026-12-09. 8 web searches (the allowance) and free PubMed records were used; page fetching is blocked. Of 23 sources now listed, 22 were confirmed by address and title in a search result or a PubMed record (12 through PubMed by the first checker on the same date, one of them re-read now; 10 web pages in search results now). One stays unconfirmed: H-WHO-PCPNC-DANGER-SIGNS. Entries below this block are the first checker's, kept as the record of earlier changes; where they disagree with this block, this block is the current state."
+      },
+      {
+        "point": "H-NHS-PRE-ECLAMPSIA-SYMPTOMS",
+        "verdict": "confirmed",
+        "note": "Address and title 'Pre-eclampsia - Symptoms - NHS' seen in a nhs.uk search result, 2026-12-09. The result gives: pre-eclampsia rarely happens before the 20th week of pregnancy; as it progresses it may cause severe headaches, vision problems, pain just below the ribs, vomiting, and sudden swelling of the feet, ankles, face and hands; seek help immediately; less commonly it first appears in the first 4 weeks after birth."
+      },
+      {
+        "point": "H-NHS-ANTENATAL-APPOINTMENTS",
+        "verdict": "removed",
+        "note": "The page 'Your antenatal appointments' did not appear in two nhs.uk searches, 2026-12-09. Its two points were rewritten on the confirmed NHS page 'Pre-eclampsia - NHS' (https://www.nhs.uk/conditions/pre-eclampsia/, new id H-NHS-PRE-ECLAMPSIA), whose search extract says the early signs are high blood pressure and protein in the urine, and 'You probably won't notice any symptoms of either of these, but your GP or midwife should pick them up during your routine antenatal appointments'."
+      },
+      {
+        "point": "H-NHS-LOW-DOSE-ASPIRIN-PREGNANCY",
+        "verdict": "removed",
+        "note": "The NHS page on pregnancy and low-dose aspirin did not appear in the nhs.uk search, 2026-12-09 (only local hospital leaflets, which are not national guidance and give doses). Source dropped. The United Kingdom aspirin sentence was replaced by the ACOG patient page, seen in search: 'Do not start taking aspirin on your own without talking with your ob-gyn.' The pharmacist point and the two rules now cite that page. No United Kingdom position on aspirin is given: a specialist may add NICE guideline NG133 after reading it."
+      },
+      {
+        "point": "H-CDC-MATERNAL-WARNING-SIGNS",
+        "verdict": "confirmed",
+        "note": "Address and title 'Urgent Maternal Warning Signs and Symptoms' seen in a cdc.gov search result, 2026-12-09. Extract: headache that won't go away or gets worse over time; changes in your vision (flashes of light, blind spots, blurry vision); swelling that makes it hard to bend fingers or wear rings, not like the usual slight swelling; tell them you are pregnant or were pregnant within the last year; talk to your provider if something does not feel right. The remaining signs and details rest on the CDC-authored table read in PubMed Central by the first checker."
+      },
+      {
+        "point": "H-ACOG-HIGH-BLOOD-PRESSURE and H-ACOG-LOW-DOSE-ASPIRIN",
+        "verdict": "confirmed",
+        "note": "Both titles and addresses seen in an acog.org search result, 2026-12-09 (the FAQ address is shown in lower case, same page). FAQ: 'Do not stop any medications without talking with your ob-gyn'; 'Do not start taking aspirin on your own'. 2021 practice advisory: low-dose aspirin 'should be initiated between 12 weeks and 28 weeks of gestation (optimally before 16 weeks)' for patients at high risk."
+      },
+      {
+        "point": "ideally before 16 weeks",
+        "verdict": "added",
+        "note": "Added to the ACOG aspirin point from the practice advisory extract seen in search, 2026-12-09 ('optimally before 16 weeks'). No dose is given, by rule. US Preventive Services Task Force wording (after 12 weeks, high risk) re-read in its PubMed record, doi 10.1001/jama.2021.14781, 2026-12-09."
+      },
+      {
+        "point": "H-WHO-CALCIUM-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Address and title seen in a who.int search result, 2026-12-09. Extract: in populations with low dietary calcium intake, daily calcium supplementation is recommended for pregnant women to reduce the risk of pre-eclampsia. The point now says 'populations that get little calcium from food'. The amount is left out by rule."
+      },
+      {
+        "point": "H-UKTIS-ARBS and H-UKTIS-ACE-INHIBITORS",
         "verdict": "adjusted",
-        "note": "LIMIT. The checker's own web searches could not be run (the session's shared search budget of 200 was already used up; all three attempts were refused) and page fetching is blocked (www.nhs.uk, www.cdc.gov, www.who.int and www.medicinesinpregnancy.org did not resolve; hosts outside the allowed network). No web link could be confirmed in search results. Checked in this session through PubMed and PubMed Central only: ACOG Practice Bulletin 222 (abstract, doi 10.1097/AOG.0000000000003891); ACOG Committee Opinion 743 (abstract, doi 10.1097/AOG.0000000000002708); both US Preventive Services Task Force statements (abstracts, doi 10.1001/jama.2021.14781 and 10.1001/jama.2023.16991); the WHO Bulletin article in full text, including its box of WHO 2021 risk factors (doi 10.2471/BLT.25.295382); every CDC sign used here against the CDC-authored table of 15 urgent maternal warning signs in Behm et al. 2022 (full text, doi 10.1089/jwh.2022.0428); the WHO survey analysis (abstract, doi 10.1371/journal.pone.0091198); the Middle East review (abstract, doi 10.3389/fpubh.2024.1384964); the three Jordanian studies (doi 10.26719/2012.18.5.426, 10.1080/14767058.2017.1297411, and full text of 10.1177/23779608231207223); the review of ACE inhibitor and ARB exposure (abstract, doi 10.1161/HYPERTENSIONAHA.112.196352). NOT re-read on a live page: the three NHS pages, the CDC web page, the WHO guide (PCPNC), the WHO calcium page, the ACOG FAQ and the ACOG 2021 practice advisory, the two bumps leaflets, the Ministry of Health news item and the 2023 survey summary report. For these the researcher of this topic had no search extract of their own: the statements were carried from the search extracts recorded in sibling topics (warning signs, antenatal visits, supplements, pain relief, medicines to avoid) and are worded here as the checked versions of those topics word them. They need a read of the live pages before release."
+        "note": "medicinesinpregnancy.org search, 2026-12-09: the leaflet 'Angiotensin II receptor blockers (ARBs)' was seen with its address (confirmed). The ACE inhibitors leaflet address did not appear, so it was replaced by the service's own monograph that did: 'USE OF ANGIOTENSIN CONVERTING ENZYME INHIBITORS IN PREGNANCY' (new id H-UKTIS-ACE-INHIBITORS-MONOGRAPH; it is written for health professionals). Extracts: use in the second and third trimesters is linked with oligohydramnios (low fluid around the baby), renal tubular dysgenesis and neonatal anuria or renal impairment; no convincing evidence of malformations after first-trimester exposure. The point therefore says again that the harm is linked with the middle or last third of pregnancy."
+      },
+      {
+        "point": "H-MOH-JO-REPRODUCTIVE-HEALTH-NEWS",
+        "verdict": "confirmed",
+        "note": "Address and Arabic title seen in a moh.gov.jo search result, 2026-12-09. Extract: maternal and child health and family planning services are given free of charge in all the Ministry's centres (about 520), including care of the mother during pregnancy and after birth. The date of the news item was not shown, so the year stays empty."
+      },
+      {
+        "point": "98% had their blood pressure measured and 95% gave a urine sample",
+        "verdict": "removed",
+        "note": "The summary report (title, address and publication in August 2024 seen in a dhsprogram.com search result, 2026-12-09) was confirmed, but the two percentages did not appear in the result. Replaced by the figure that did: 97% of ever-married women age 15 to 49 with a live birth in the two years before the survey received antenatal care from a skilled provider; 3% received none. A specialist with the report (or final report FR388) open may restore the blood pressure and urine figures."
+      },
+      {
+        "point": "H-WHO-PCPNC-DANGER-SIGNS",
+        "verdict": "unconfirmed",
+        "note": "UNCONFIRMED. The WHO guide did not appear in the who.int search and has no PubMed record that could be found, 2026-12-09. It is kept because no confirmed source in the file carries its points (fits and severe headache with blurred vision: go immediately; swelling of fingers, face or legs: as soon as possible; fits after birth). The address is the WHO African Region copy. To be read against the guide before release."
+      },
+      {
+        "point": "H-JMFNM-JORDAN-PREECLAMPSIA",
+        "verdict": "confirmed",
+        "note": "PubMed record re-read, 2026-12-09 (doi 10.1080/14767058.2017.1297411): 21,928 women, incidence 1.3%, obesity and high blood pressure associated, 2.3 times higher in first pregnancies. Published online March 2017, in print March 2018. The abstract does not give the years of data collection, so the point gives the publication year only."
+      },
+      {
+        "point": "WHO 2021 aspirin recommendation, WHO 2021 risk-factor list, WHO 2016 blood pressure and urine statement",
+        "verdict": "unconfirmed",
+        "note": "Still read only through the 2026 Bulletin article (full text read by the first checker); the points say so or name the article. The WHO documents themselves were not seen, 2026-12-09. The who.int search did show the WHO fact sheet 'Pre-eclampsia' (https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia), not added because its text was not seen in enough detail; a specialist may use it for WHO's own wording on aspirin timing, treatment and magnesium sulphate."
+      },
+      {
+        "point": "How it is managed (Bulletin article)",
+        "verdict": "unconfirmed",
+        "note": "Still rests on an opinion article in the WHO Bulletin, attributed as such in the point. No treatment guidance page (WHO, NICE NG133, NHS treatment page) could be confirmed within the search allowance, 2026-12-09."
+      },
+      {
+        "point": "Personal advice, doses, brands",
+        "verdict": "confirmed",
+        "note": "Read through on 2026-12-09: no dose, strength, schedule or brand name; emergency signs use the CDC and WHO wording with 'seek emergency care now'; the two protective rules are in the doctor section. The pharmacist sentence is Jordan signposting set by the project, with no Jordanian source."
       },
       {
         "point": "Summary: This is why blood pressure and urine are checked at every visit ... pain just below the ribs or sudden swelling need to be checked immediately",
@@ -708,7 +775,7 @@
       {
         "point": "The NHS says it usually starts after 20 weeks of pregnancy",
         "verdict": "adjusted",
-        "note": "NHS wording is that pre-eclampsia rarely happens before the 20th week; brought into line with the warning signs topic. Not re-read on a live page in this session."
+        "note": "NHS wording is that pre-eclampsia rarely happens before the 20th week; brought into line with the warning signs topic."
       },
       {
         "point": "A 2026 article in the Bulletin of the World Health Organization says ... affect up to 10% of pregnancies",
@@ -763,7 +830,7 @@
       {
         "point": "the NHS says the midwife measures blood pressure and tests the urine for protein at each antenatal appointment",
         "verdict": "adjusted",
-        "note": "'At each appointment' became 'at antenatal appointments', the wording kept by the checker of the antenatal visits topic. Not re-read on a live page in this session."
+        "note": "'At each appointment' became 'at antenatal appointments', the wording kept by the checker of the antenatal visits topic."
       },
       {
         "point": "WHO antenatal care guidance from 2016 describes checking blood pressure and protein in the urine at every antenatal contact",
@@ -788,7 +855,7 @@
       {
         "point": "the NHS says low-dose aspirin ... may be suggested from 12 weeks to help prevent pre-eclampsia",
         "verdict": "adjusted",
-        "note": "The NHS timing was removed, as in the pain relief topic: it could not be read on the page, and the only timings now given are the two confirmed United States ones. The NHS statement that it is taken only on a doctor's or midwife's advice is kept. Not re-read on a live page in this session."
+        "note": "The NHS timing was removed, as in the pain relief topic: it could not be read on the page, and the only timings now given are the two confirmed United States ones. The NHS statement that it is taken only on a doctor's or midwife's advice is kept."
       },
       {
         "point": "ACOG recommends low-dose aspirin for women at high risk of pre-eclampsia, started by the doctor between 12 and 28 weeks",
@@ -818,7 +885,7 @@
       {
         "point": "A fit (convulsion) ... / The WHO guide also lists a severe headache with blurred vision",
         "verdict": "adjusted",
-        "note": "The headache item is now marked as belonging to the guide's pregnancy list. Both rest on the extract recorded in the warning signs topic. Not re-read on a live page in this session."
+        "note": "The headache item is now marked as belonging to the guide's pregnancy list. Both rest on the extract recorded in the warning signs topic."
       },
       {
         "point": "severe nausea and vomiting. The CDC lists all of these as urgent",

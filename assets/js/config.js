@@ -57,7 +57,29 @@ DW.config = {
   // Reviewers see every campaign before it opens by adding ?review=THIS-CODE to the address. Change the code as you like.
   reviewCode: "jo2027",
 
-  // Dr Omar, a virtual character run by AI. He is the only character on the site and answers every question himself.
+  // ONE APP, TWO DOCTORS. The page "Choose your doctor" (doctors.html) shows a card for each doctor, and each doctor
+  // has a page of their own (about-omar.html, about-salma.html).
+  //   room    the page where the conversation with the doctor takes place
+  //   about   the doctor's own page
+  //   social  the doctor's own pages on social media. Once a page exists, paste its full link, starting with https://,
+  //           between the quotation marks. An empty value hides that link. For WhatsApp, paste the link of the channel or group.
+  //   name, role (Dr Salma)  her name and role as this site shows them. Her own settings are in dr-salma/public/assets/js/config.js.
+  //   ask (Dr Salma)  the name of the address parameter by which her page accepts a starting question. While it is empty,
+  //           the example questions on her card simply open her page.
+  doctors: {
+    omar: {
+      room: "omar.html", about: "about-omar.html",
+      social: { instagram: "", facebook: "", youtube: "", tiktok: "", x: "", whatsapp: "" }
+    },
+    salma: {
+      room: "dr-salma/public/index.html", about: "about-salma.html", ask: "",
+      name: { ar: "د. سلمى", en: "Dr Salma" },
+      role: { ar: "مثقِّفتك الصحية الافتراضية (ذكاء اصطناعي)", en: "Your virtual health educator (AI)" },
+      social: { instagram: "", facebook: "", youtube: "", tiktok: "", x: "", whatsapp: "" }
+    }
+  },
+
+  // Dr Omar, a virtual character run by AI. He answers vaccine questions on his own page (omar.html).
   omar: {
     name: { ar: "د. عمر", en: "Dr Omar" },
     role: { ar: "مقدّم رعايتك الصحية الافتراضي (ذكاء اصطناعي)", en: "Your virtual healthcare provider (AI)" },

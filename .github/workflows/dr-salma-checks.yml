@@ -1,0 +1,65 @@
+# Checks Dr Salma's app every time its files change, before the change reaches visitors.
+# What it does: installs the project, installs the browser the page checks use, then runs every check:
+#   the knowledge base, the danger-sign rules, the search, the conversation, the optional server, the health
+#   library, the screens, the whole app in a browser, the character, the recording tool and, last, the speed.
+# What it costs: nothing for a public repository. A run takes about ten minutes.
+# To read the result: open the pull request (or Actions, "Check Dr Salma"). A green tick means every check
+#   passed; a red cross names the step that failed, and the step's log shows the line.
+# The speed check is reported but does not block: the shared computers that run it are uneven.
+name: Check Dr Salma
+
+on:
+  pull_request:
+    paths:
+      - "dr-salma/**"
+      - ".github/workflows/dr-salma-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "dr-salma/**"
+      - ".github/workflows/dr-salma-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dr-salma-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: dr-salma
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dr-salma/package-lock.json
+      - name: Install the project
+        run: npm ci --no-audit --no-fund
+      - name: Install the browser for the page checks
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Knowledge, danger signs, search, conversation and server
+        run: npm test
+      - name: Health library
+        run: npm run test:health
+      - name: Screens
+        run: npm run test:views
+      - name: The whole app in a browser
+        run: npm run test:ui
+      - name: The character
+        run: npm run test:avatar
+      - name: The recording tool
+        run: npm run test:voice
+      - name: Speed on a slowed-down phone (reported, does not block)
+        if: ${{ hashFiles('dr-salma/tools/test-perf.mjs') != '' }}
+        continue-on-error: true
+        run: npm run test:perf

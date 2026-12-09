@@ -6,8 +6,8 @@
     "ar": "الأدوية في الحمل: قاعدتان تحميانكِ"
   },
   "summary": {
-    "en": "Some medicines can be used safely in pregnancy, and stopping a needed medicine can sometimes do more harm than taking it. Two rules protect you: tell every doctor, dentist and pharmacist that you are pregnant or planning a pregnancy, and never start or stop a medicine on your own. This covers herbal products, vitamins and medicines bought without a prescription, and your doctor or pharmacist confirms what is right for you.",
-    "ar": "بعض الأدوية يمكن استعمالها بأمان في الحمل، وأحياناً يكون إيقاف دواء تحتاجينه أكثر ضرراً من أخذه. قاعدتان تحميانكِ: أخبري كل طبيب وطبيب أسنان وصيدلاني بأنكِ حامل أو تخططين للحمل، ولا تبدئي أي دواء ولا توقفيه من تلقاء نفسك. وهذا يشمل الأعشاب والفيتامينات والأدوية التي تُباع بدون وصفة، وطبيبك أو الصيدلاني هو من يؤكد ما يناسب حالتك."
+    "en": "Many women need a medicine in pregnancy, and stopping a needed medicine can sometimes do more harm than taking it. Two rules protect you: tell every doctor, dentist and pharmacist that you are pregnant or planning a pregnancy, and never start or stop a medicine on your own. This covers herbal products, supplements and medicines bought without a prescription, and your doctor or pharmacist confirms what is right for you.",
+    "ar": "كثير من النساء يحتجن إلى دواء في الحمل، وأحياناً يكون إيقاف دواء تحتاجينه أكثر ضرراً من أخذه. قاعدتان تحميانكِ: أخبري كل طبيب وطبيب أسنان وصيدلاني بأنكِ حامل أو تخططين للحمل، ولا تبدئي أي دواء ولا توقفيه من تلقاء نفسك. وهذا يشمل الأعشاب والمكمّلات الغذائية والأدوية التي تُباع بدون وصفة، وطبيبك أو الصيدلاني هو من يؤكد ما يناسب حالتك."
   },
   "sections": [
     {
@@ -25,15 +25,15 @@
           ]
         },
         {
-          "en": "In the United Kingdom, the National Health Service (NHS) says some medicines can be used safely during pregnancy.",
-          "ar": "وفي المملكة المتحدة، تقول هيئة الخدمات الصحية البريطانية (NHS) إن بعض الأدوية يمكن استعمالها بأمان في الحمل.",
+          "en": "For many medicines, the evidence is still limited. The CDC says fewer than 10% of medicines approved since 1980 have enough information to determine their safety during pregnancy.",
+          "ar": "لكن المعلومات عن كثير من الأدوية ما زالت قليلة. تقول مراكز مكافحة الأمراض الأمريكية (CDC) إن أقل من 10% من الأدوية التي اعتُمدت منذ عام 1980 تتوفر عنها معلومات تكفي لمعرفة مدى أمانها في الحمل.",
           "src": [
-            "H-NHS-MEDICINES-PREGNANCY"
+            "H-CDC-MEDICINE-PREGNANCY"
           ]
         },
         {
-          "en": "For many medicines, the evidence is still limited. The CDC says fewer than 10% of medicines approved in the United States since 1980 have enough information to determine their safety during pregnancy.",
-          "ar": "لكن المعلومات عن كثير من الأدوية ما زالت قليلة. تقول مراكز مكافحة الأمراض الأمريكية (CDC) إن أقل من 10% من الأدوية التي اعتُمدت في الولايات المتحدة منذ عام 1980 تتوفر عنها معلومات تكفي لمعرفة مدى أمانها في الحمل.",
+          "en": "The CDC gives the reason: pregnant women are often not included in the studies that test how safe a new medicine is.",
+          "ar": "وتذكر المراكز السبب: الحوامل لا يُشمَلن غالباً في الدراسات التي تختبر أمان الأدوية الجديدة.",
           "src": [
             "H-CDC-MEDICINE-PREGNANCY"
           ]
@@ -48,10 +48,10 @@
       },
       "points": [
         {
-          "en": "Rule one: tell every doctor, dentist, pharmacist or other health professional that you are pregnant before they prescribe anything or give you any treatment. The NHS in Wales gives this advice to pregnant women.",
-          "ar": "القاعدة الأولى: أخبري كل طبيب أو طبيب أسنان أو صيدلاني أو أي شخص آخر يقدّم لكِ رعاية صحية بأنكِ حامل، قبل أن يصف لكِ شيئاً أو يعطيكِ أي علاج. هذه نصيحة هيئة الخدمات الصحية في ويلز (NHS 111 Wales) للحوامل.",
+          "en": "Rule one: tell every doctor, dentist and pharmacist that you are pregnant or planning a pregnancy. In Wales, the NHS advises checking with a pharmacist, midwife or doctor that a medicine is suitable in pregnancy before taking it.",
+          "ar": "القاعدة الأولى: أخبري كل طبيب وطبيب أسنان وصيدلاني بأنكِ حامل أو تخططين للحمل. وتنصح هيئة الخدمات الصحية في ويلز (NHS 111 Wales) الحامل بأن تتأكد من الصيدلاني أو القابلة أو الطبيب أن الدواء يناسبها قبل أن تأخذه.",
           "src": [
-            "H-NHS111WALES-PREGNANCY-GUIDE"
+            "H-NHS111WALES-MEDICINES-PREGNANCY"
           ]
         },
         {
@@ -62,24 +62,24 @@
           ]
         },
         {
-          "en": "Both rules cover everything you take. The CDC lists prescription medicines, medicines bought without a prescription, herbal and dietary supplements, and vitamins.",
-          "ar": "القاعدتان تشملان كل ما تأخذينه. تذكر مراكز مكافحة الأمراض الأمريكية (CDC) الأدوية التي تُصرف بوصفة، والأدوية التي تُباع بدون وصفة، والأعشاب والمكمّلات الغذائية، والفيتامينات.",
+          "en": "Both rules cover everything you take. The NHS in Wales says its advice applies to medicines prescribed by a doctor and to medicines bought from a pharmacy or shop. It also asks women to mention herbal remedies.",
+          "ar": "القاعدتان تشملان كل ما تأخذينه. تقول هيئة الخدمات الصحية في ويلز (NHS 111 Wales) إن نصيحتها تنطبق على الأدوية التي يصفها الطبيب وعلى الأدوية التي تُشترى من الصيدلية أو المتجر. وتطلب من الحامل أن تذكر العلاجات العشبية أيضاً.",
           "src": [
-            "H-CDC-MEDICINE-PREGNANCY"
+            "H-NHS111WALES-MEDICINES-PREGNANCY"
           ]
         },
         {
-          "en": "The NHS says not to stop a prescribed medicine until you have talked to a doctor or specialist. Stopping it could be harmful to you or your baby.",
-          "ar": "وتقول هيئة الخدمات الصحية البريطانية (NHS): لا توقفي دواءً وُصف لكِ قبل أن تتحدثي مع الطبيب أو الطبيب المختص. فإيقافه قد يضرّكِ أو يضرّ طفلك.",
+          "en": "In the United Kingdom, the National Health Service (NHS) says not to stop a prescribed medicine until you have talked to a doctor or specialist. Stopping it could be harmful to you or your baby.",
+          "ar": "وفي المملكة المتحدة، تقول هيئة الخدمات الصحية البريطانية (NHS): لا توقفي دواءً وُصف لكِ قبل أن تتحدثي مع الطبيب أو الطبيب المختص. فإيقافه قد يضرّكِ أو يضرّ طفلك.",
           "src": [
             "H-NHS-MEDICINES-PREGNANCY"
           ]
         },
         {
-          "en": "Both rules also apply when you are planning a pregnancy, not only once you are pregnant. The CDC advises discussing your current medicines with a healthcare provider at that stage.",
-          "ar": "والقاعدتان تنطبقان أيضاً وأنتِ تخططين للحمل، لا بعد حدوثه فقط. تنصح مراكز مكافحة الأمراض الأمريكية (CDC) بمناقشة أدويتك الحالية مع مقدّم الرعاية الصحية في هذه المرحلة.",
+          "en": "Both rules also apply when you are planning a pregnancy. The United States Food and Drug Administration (FDA) advises making a plan with a healthcare provider before pregnancy, to help you use your medicines safely.",
+          "ar": "والقاعدتان تنطبقان أيضاً وأنتِ تخططين للحمل. تنصح إدارة الغذاء والدواء الأمريكية (FDA) بوضع خطة مع مقدّم الرعاية الصحية قبل الحمل، حتى تستعملي أدويتك بأمان.",
           "src": [
-            "H-CDC-MEDICINE-PREGNANCY"
+            "H-FDA-MEDICINE-PREGNANCY"
           ]
         }
       ]
@@ -106,8 +106,8 @@
           ]
         },
         {
-          "en": "The United States Food and Drug Administration (FDA) advises reading the medicine label. The label says what is known about how the medicine might affect a pregnant woman and her developing baby. Your doctor or pharmacist can explain it.",
-          "ar": "وتنصح إدارة الغذاء والدواء الأمريكية (FDA) بقراءة ملصق الدواء. ففيه ما هو معروف عن تأثير الدواء المحتمل في الحامل وجنينها. ويستطيع الطبيب أو الصيدلاني أن يشرحه لكِ.",
+          "en": "The FDA says the labels of prescription medicines contain helpful information about a medicine's risks during pregnancy. Your doctor or pharmacist can explain what the label means for you.",
+          "ar": "وتقول إدارة الغذاء والدواء الأمريكية (FDA) إن ملصقات الأدوية التي تُصرف بوصفة فيها معلومات مفيدة عن مخاطر الدواء في الحمل. ويستطيع الطبيب أو الصيدلاني أن يشرح لكِ ما يعنيه الملصق في حالتك.",
           "src": [
             "H-FDA-MEDICINE-PREGNANCY"
           ]
@@ -129,25 +129,25 @@
       },
       "points": [
         {
-          "en": "No. The World Health Organization (WHO) said in 2023 that natural does not always mean safe, and that centuries of use are not a guarantee that a remedy works.",
-          "ar": "لا. قالت منظمة الصحة العالمية عام 2023 إن «الطبيعي» لا يعني دائماً «الآمن»، وإن استعمال علاجٍ ما منذ قرون لا يضمن أنه نافع.",
+          "en": "No. A World Health Organization (WHO) news release in 2023 says that natural does not always mean safe, and that centuries of use are not a guarantee that a remedy works.",
+          "ar": "لا. جاء في بيان لمنظمة الصحة العالمية عام 2023 أن «الطبيعي» لا يعني دائماً «الآمن»، وأن استعمال علاجٍ ما منذ قرون لا يضمن أنه نافع.",
           "src": [
             "H-WHO-TRADITIONAL-MEDICINE-SUMMIT"
           ]
         },
         {
-          "en": "MotherToBaby, a pregnancy information service in the United States, says the word 'natural' does not mean a product is free of harmful effects. It adds that many herbal supplements have not been evaluated for use in pregnancy.",
-          "ar": "وتقول «MotherToBaby»، وهي خدمة أمريكية لمعلومات الحمل، إن كلمة «طبيعي» لا تعني أن المنتج خالٍ من الآثار الضارة. وتضيف أن كثيراً من المكمّلات العشبية لم يُقيَّم استعمالها في الحمل.",
+          "en": "MotherToBaby, a pregnancy information service in the United States, says the word 'natural' does not mean a product is free of harmful effects. The NHS in Wales says not all 'natural' remedies are safe in pregnancy.",
+          "ar": "وتقول «MotherToBaby»، وهي خدمة أمريكية لمعلومات الحمل، إن كلمة «طبيعي» لا تعني أن المنتج خالٍ من الآثار الضارة. وتقول هيئة الخدمات الصحية في ويلز (NHS 111 Wales) إن العلاجات «الطبيعية» ليست كلها آمنة في الحمل.",
           "src": [
-            "H-MOTHERTOBABY-HERBAL-PRODUCTS"
+            "H-MOTHERTOBABY-HERBAL-PRODUCTS",
+            "H-NHS111WALES-MEDICINES-PREGNANCY"
           ]
         },
         {
-          "en": "Quality is also a concern. MotherToBaby says herbal products might contain metals such as lead, pesticides, germs, or ingredients that are not listed on the label. The NHS in Wales gives a similar warning.",
-          "ar": "والجودة مسألة أخرى. تقول خدمة «MotherToBaby» الأمريكية إن المنتجات العشبية قد تحتوي على معادن مثل الرصاص، أو مبيدات، أو جراثيم، أو مكوّنات غير مذكورة على العبوة. ولدى هيئة الخدمات الصحية في ويلز (NHS 111 Wales) تحذير مشابه.",
+          "en": "MotherToBaby adds that many herbal supplements have not been evaluated for use in pregnancy. It says some products may contain metals such as lead, pesticides, germs, or ingredients that are not listed on the label.",
+          "ar": "وتضيف «MotherToBaby» أن كثيراً من المكمّلات العشبية لم يُقيَّم استعمالها في الحمل. وتقول إن بعض المنتجات قد تحتوي على معادن مثل الرصاص، أو مبيدات، أو جراثيم، أو مكوّنات غير مذكورة على العبوة.",
           "src": [
-            "H-MOTHERTOBABY-HERBAL-PRODUCTS",
-            "H-NHS111WALES-PREGNANCY-GUIDE"
+            "H-MOTHERTOBABY-HERBAL-PRODUCTS"
           ]
         },
         {
@@ -165,11 +165,11 @@
           ]
         },
         {
-          "en": "In the United States, MotherToBaby advises women who are pregnant or planning a pregnancy to talk with their healthcare providers about any herbal product they use and why. The NHS in Wales says to tell the midwife, doctor or pharmacist.",
-          "ar": "في الولايات المتحدة، تنصح «MotherToBaby» الحامل ومن تخطط للحمل بأن تخبر مقدّمي الرعاية الصحية بأي منتج عشبي تستعمله وبسبب استعماله. وهيئة الخدمات الصحية في ويلز (NHS 111 Wales) تقول كذلك: أخبري القابلة أو الطبيب أو الصيدلاني.",
+          "en": "In the United States, MotherToBaby advises discussing herbal products with a healthcare provider. The NHS in Wales says to tell the midwife, doctor or pharmacist about any herbal, homeopathic or aromatherapy remedy.",
+          "ar": "في الولايات المتحدة، تنصح «MotherToBaby» بمناقشة المنتجات العشبية مع مقدّم الرعاية الصحية. وهيئة الخدمات الصحية في ويلز (NHS 111 Wales) تقول: أخبري القابلة أو الطبيب أو الصيدلاني بأي علاج عشبي أو تجانسي (homeopathic) أو علاج بالزيوت العطرية.",
           "src": [
             "H-MOTHERTOBABY-HERBAL-PRODUCTS",
-            "H-NHS111WALES-PREGNANCY-GUIDE"
+            "H-NHS111WALES-MEDICINES-PREGNANCY"
           ]
         }
       ]
@@ -207,7 +207,8 @@
           "ar": "لهذا يُراجَع الدواء الدائم مع الطبيب، ولا يُوقَف دون مراجعة. وطبيبك أو الطبيب المختص هو من يقرّر في حالتك: هل يستمر الدواء، أم يتغيّر، أم يتوقف.",
           "src": [
             "H-NHS-MEDICINES-PREGNANCY",
-            "H-CDC-MEDICINE-PREGNANCY"
+            "H-CDC-MEDICINE-PREGNANCY",
+            "H-ACOG-HIGH-BLOOD-PRESSURE"
           ]
         }
       ]
@@ -220,10 +221,10 @@
       },
       "points": [
         {
-          "en": "Planning ahead helps. The CDC advises women who are planning a pregnancy to discuss their current medicines with a healthcare provider and to make a treatment plan for any health condition before pregnancy.",
-          "ar": "التخطيط المسبق يفيد. تنصح مراكز مكافحة الأمراض الأمريكية (CDC) من تخطط للحمل بأن تناقش أدويتها الحالية مع مقدّم الرعاية الصحية، وأن تُوضع قبل الحمل خطة علاج لأي حالة صحية لديها.",
+          "en": "Planning ahead helps. The FDA advises women to make a plan with their healthcare provider before pregnancy, to help them use their medicines safely.",
+          "ar": "التخطيط المسبق يفيد. تنصح إدارة الغذاء والدواء الأمريكية (FDA) المرأة بأن تضع قبل الحمل خطة مع مقدّم الرعاية الصحية، تساعدها على استعمال أدويتها بأمان.",
           "src": [
-            "H-CDC-MEDICINE-PREGNANCY"
+            "H-FDA-MEDICINE-PREGNANCY"
           ]
         },
         {
@@ -234,8 +235,8 @@
           ]
         },
         {
-          "en": "The FDA suggests questions to ask: how the medicine might affect a pregnancy, whether the amount needs to change, and whether it can be continued while breastfeeding.",
-          "ar": "وتقترح إدارة الغذاء والدواء الأمريكية (FDA) أسئلة تطرحينها: كيف قد يؤثر هذا الدواء في الحمل؟ هل تحتاج كميته إلى تعديل؟ وهل يمكن الاستمرار عليه مع الرضاعة الطبيعية؟",
+          "en": "The FDA suggests questions to ask. Will I need to change my medicines if I want to get pregnant, or if I find out I am pregnant? Can I keep taking this medicine when I start breastfeeding?",
+          "ar": "وتقترح إدارة الغذاء والدواء الأمريكية (FDA) أسئلة تطرحينها: هل أحتاج إلى تغيير أدويتي إذا أردتُ الحمل أو عرفتُ أنني حامل؟ وهل أستطيع الاستمرار على هذا الدواء عندما أبدأ الرضاعة الطبيعية؟",
           "src": [
             "H-FDA-MEDICINE-PREGNANCY"
           ]
@@ -257,18 +258,11 @@
       },
       "points": [
         {
-          "en": "Be careful with lists on the internet. The CDC says many websites post lists of medicines that are 'safe' in pregnancy, but for many of those medicines there is not enough scientific evidence of safety.",
-          "ar": "انتبهي لقوائم الإنترنت. تقول مراكز مكافحة الأمراض الأمريكية (CDC) إن مواقع كثيرة تنشر قوائم بأدوية «آمنة» في الحمل، مع أن كثيراً من هذه الأدوية لا تتوفر أدلة علمية كافية على أمانها.",
-          "src": [
-            "H-CDC-MEDICINE-PREGNANCY"
-          ]
-        },
-        {
-          "en": "In the United Kingdom, the NHS points women to bumps (Best Use of Medicines in Pregnancy), a website of free leaflets from the UK Teratology Information Service, a not-for-profit, publicly funded service on medicines in pregnancy.",
-          "ar": "في المملكة المتحدة، تحيل هيئة الخدمات الصحية البريطانية (NHS) النساء إلى موقع bumps، واسمه اختصار لعبارة «أفضل استعمال للأدوية في الحمل». فيه نشرات مجانية تعدّها الخدمة البريطانية لمعلومات الأدوية في الحمل (UKTIS)، وهي خدمة غير ربحية تموّلها الدولة.",
+          "en": "In the United Kingdom, the NHS points women to bumps (Best Use of Medicines in Pregnancy), a website with leaflets on many individual medicines in pregnancy. Its leaflet on colds and flu is one example.",
+          "ar": "في المملكة المتحدة، تحيل هيئة الخدمات الصحية البريطانية (NHS) النساء إلى موقع bumps، واسمه اختصار لعبارة «أفضل استعمال للأدوية في الحمل». فيه نشرات عن أدوية كثيرة في الحمل، كلّ دواء في نشرة، ومنها نشرة عن أدوية الرشح والإنفلونزا.",
           "src": [
             "H-NHS-MEDICINES-PREGNANCY",
-            "H-UKTIS-BUMPS-ABOUT"
+            "H-UKTIS-COLDS-FLU"
           ]
         },
         {
@@ -302,11 +296,11 @@
           ]
         },
         {
-          "en": "For a regular medicine, the NHS says not to stop it until you have talked to a doctor or specialist. The CDC advises women planning a pregnancy to discuss their current medicines with a healthcare provider.",
-          "ar": "إذا كنتِ على دواء دائم، تقول هيئة الخدمات الصحية البريطانية (NHS): لا توقفيه قبل أن تتحدثي مع الطبيب أو الطبيب المختص. وتنصح مراكز مكافحة الأمراض الأمريكية (CDC) من تخطط للحمل بمناقشة أدويتها الحالية مع مقدّم الرعاية الصحية.",
+          "en": "For a regular medicine, the NHS says not to stop it until you have talked to a doctor or specialist. The FDA advises women planning a pregnancy to make a plan for their medicines with a healthcare provider first.",
+          "ar": "إذا كنتِ على دواء دائم، تقول هيئة الخدمات الصحية البريطانية (NHS): لا توقفيه قبل أن تتحدثي مع الطبيب أو الطبيب المختص. وتنصح إدارة الغذاء والدواء الأمريكية (FDA) من تخطط للحمل بأن تضع أولاً خطة لأدويتها مع مقدّم الرعاية الصحية.",
           "src": [
             "H-NHS-MEDICINES-PREGNANCY",
-            "H-CDC-MEDICINE-PREGNANCY"
+            "H-FDA-MEDICINE-PREGNANCY"
           ]
         },
         {
@@ -328,7 +322,7 @@
           "en": "At every visit, keep the two rules in mind. Tell every doctor, dentist and pharmacist about a pregnancy or a planned pregnancy, and never start or stop a medicine on your own.",
           "ar": "وفي كل زيارة، تذكّري القاعدتين: أخبري كل طبيب وطبيب أسنان وصيدلاني بالحمل أو بالتخطيط له، ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك.",
           "src": [
-            "H-NHS111WALES-PREGNANCY-GUIDE",
+            "H-NHS111WALES-MEDICINES-PREGNANCY",
             "H-CDC-MEDICINE-PREGNANCY"
           ]
         }
@@ -404,10 +398,10 @@
       "kind": "other-country-guidance"
     },
     {
-      "id": "H-NHS111WALES-PREGNANCY-GUIDE",
-      "title": "NHS 111 Wales - Pregnancy Guide",
+      "id": "H-NHS111WALES-MEDICINES-PREGNANCY",
+      "title": "Medicines in Pregnancy - NHS 111 Wales",
       "publisher": "NHS 111 Wales",
-      "url": "https://111.wales.nhs.uk/doityourself/pregnancy/HealthandwellbeingPharmacy?print=1",
+      "url": "https://111.wales.nhs.uk/livewell/pregnancy/healthandwellbeingpharmacy/",
       "year": "",
       "jurisdiction": "UK",
       "kind": "other-country-guidance"
@@ -435,15 +429,6 @@
       "title": "Treatment of colds and flu during pregnancy",
       "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
       "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/colds-and-flu/",
-      "year": "",
-      "jurisdiction": "UK",
-      "kind": "service"
-    },
-    {
-      "id": "H-UKTIS-BUMPS-ABOUT",
-      "title": "About Us",
-      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
-      "url": "https://www.medicinesinpregnancy.org/about-us/",
       "year": "",
       "jurisdiction": "UK",
       "kind": "service"
@@ -499,144 +484,119 @@
     "gathered": "2026-12-09",
     "checks": [
       {
-        "point": "Whole topic: limit of this check",
-        "verdict": "adjusted",
-        "note": "The second, independent web check could not be run (search allowance for the session used up; nhs.uk, cdc.gov, fda.gov, medicinesinpregnancy.org, mothertobaby.org, acog.org and who.int cannot be opened from this session). Only the two Jordanian studies were re-verified, through PubMed (abstract of PMID 29714869; full text of PMC7914772, doi:10.1002/prp2.735). Every other point rests on the researcher's search quotes and needs a reading of the live page by the owner before release."
+        "point": "Whole topic: how this check was done",
+        "verdict": "confirmed",
+        "note": "Independent second check on 2026-12-09 with 8 web searches aimed at the publishers' own sites (nhs.uk, cdc.gov, 111.wales.nhs.uk, medicinesinpregnancy.org, mothertobaby.org, fda.gov with acog.org, who.int) and PubMed records. Pages could not be opened, so each statement was checked against the search result of the page, not the full page. 11 of 11 sources kept were seen with their address and title. A specialist should still read the live pages before release."
       },
       {
-        "point": "Some medicines can be used safely in pregnancy, and some conditions are more harmful when left untreated (summary)",
-        "verdict": "adjusted",
-        "note": "Rewritten as three sentences (the shape asks for two or three). The first sentence now follows the CDC wording that avoiding or stopping a medicine may in some cases be more harmful than taking it. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
+        "point": "H-CDC-MEDICINE-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Search result, 2026-12-09: title 'Medicine and Pregnancy: An Overview' at the listed address. The page says: 'About 9 in 10 women report taking some type of medicine during pregnancy'; 'Fewer than 10% of medicines approved since 1980 have enough information to determine their safety during pregnancy. This is because pregnant women are often not included in studies that determine the safety of new medicines'; 'Talk to your healthcare providers before starting or stopping any medicines'; 'In some cases, avoiding or stopping a medicine during pregnancy may be more harmful than taking it'. No year was shown for the page."
       },
       {
-        "point": "about 9 in 10 women report taking some type of medicine during pregnancy",
+        "point": "fewer than 10% of medicines approved in the United States since 1980",
         "verdict": "adjusted",
-        "note": "The figure was replaced by 'most women' because the CDC page gives no year for it (content rule 6: numbers only with year and place). Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
+        "note": "'in the United States' removed: the CDC sentence does not say it. The reason the CDC gives (pregnant women are often not included in studies) added as its own point. The page gives no year for the estimate. 'Most women' is kept for the CDC's 'about 9 in 10' because the page gives no year for that figure."
       },
       {
-        "point": "So the question is one of balance. The UK pregnancy medicines service explains that you weigh",
+        "point": "In the United Kingdom, the NHS says some medicines can be used safely during pregnancy",
         "verdict": "removed",
-        "note": "The 'weigh up' sentence was cited to the bumps colds and flu leaflet, but the researcher saw it only as standard bumps leaflet text and could not tie it to that page. The same idea stays in the 'risk' section in the CDC's words."
+        "note": "This sentence did not appear in the search result of the NHS page, so the point was removed and the summary now opens with the CDC statements instead."
       },
       {
-        "point": "Rule one: tell every doctor, dentist and pharmacist that you are pregnant",
+        "point": "H-NHS-MEDICINES-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Search result, 2026-12-09: title 'Medicines in pregnancy - NHS' at the listed address. Seen: speak to a pharmacist, midwife or GP before taking any medicine, including painkillers; do not stop a prescribed medicine until you have spoken to a GP or specialist, as stopping could be harmful to you or your baby; the page points to the Bumps website (Best use of Medicines in Pregnancy). No year was shown."
+      },
+      {
+        "point": "H-NHS111WALES-PREGNANCY-GUIDE",
         "verdict": "adjusted",
-        "note": "Wording brought closer to the NHS 111 Wales text ('doctor, dentist or other health professional ... before they prescribe you anything or give you treatment'); the pharmacist is named as one of the other health professionals. The researcher could not be sure which NHS page carried the sentence. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
+        "note": "Source replaced by H-NHS111WALES-MEDICINES-PREGNANCY: the same NHS 111 Wales page under its ordinary address, title 'Medicines in Pregnancy - NHS 111 Wales' (search result, 2026-12-09), instead of the print view. Seen: check with your pharmacist, midwife or GP that a medicine is suitable before taking it when pregnant, including painkillers; this applies to medicines prescribed by a doctor and bought from a pharmacy or shop; never stop a prescribed medicine without first checking with your doctor; not all 'natural' remedies are safe in pregnancy; tell your midwife, doctor or pharmacist if you use herbal, homeopathic or aromatherapy remedies."
       },
       {
-        "point": "Stopping suddenly could be harmful to you or your baby",
+        "point": "Rule one: tell every doctor, dentist, pharmacist ... before they prescribe anything or give you any treatment",
         "verdict": "adjusted",
-        "note": "'suddenly' removed: the NHS sentence quoted by the researcher says only that stopping could be harmful. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
+        "note": "The sentence 'make sure your doctor, dentist or other health professional knows you're pregnant before they prescribe...' was not found on the NHS 111 Wales page in the search result, so it is no longer attributed to that page. Rule one stays as the app's own protective rule, followed by what NHS 111 Wales was seen to advise (check with a pharmacist, midwife or doctor that a medicine is suitable). A specialist may restore the attribution if the sentence is found on an NHS page."
       },
       {
-        "point": "Both rules also apply when you are planning a pregnancy",
-        "verdict": "added",
-        "note": "Content rule 4 asks for the rule to cover a planned pregnancy. Support: CDC overview page, discuss current medicines with a healthcare provider when planning a pregnancy (researcher's quote). Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
+        "point": "Both rules cover everything you take. The CDC lists prescription medicines, ... vitamins",
+        "verdict": "adjusted",
+        "note": "The CDC list was not seen word for word in the search result, so the point now rests on NHS 111 Wales (prescribed medicines, medicines bought from a pharmacy or shop, herbal remedies). 'Vitamins' in the summary changed to 'supplements'."
       },
       {
-        "point": "American College of Obstetricians and Gynecologists (ACOG) gives similar advice: talk with your pregnancy doctor before taking any medicine bought without a prescription",
+        "point": "The NHS in Wales gives a similar warning (quality of herbal products)",
+        "verdict": "adjusted",
+        "note": "NHS 111 Wales was seen to say that not all 'natural' remedies are safe in pregnancy, not to warn about contamination. Its statement moved to the point on the word 'natural'; the quality point now cites MotherToBaby only."
+      },
+      {
+        "point": "H-MOTHERTOBABY-HERBAL-PRODUCTS",
+        "verdict": "confirmed",
+        "note": "Search result, 2026-12-09: 'Herbal Products - MotherToBaby' at the listed address, PDF dated April 1, 2025. Seen: 'natural' does not mean free of harmful effects; many herbal supplements have not been evaluated for use in pregnancy or breastfeeding; products may contain metals such as lead, pesticides, microorganisms and ingredients not on the label; herbs used in food preparation are not expected to be of concern in moderation; discuss herbal products with a healthcare provider. The fact sheet also says herbal products are generally not recommended in pregnancy unless a provider directs it; that statement is left to the herbal topic."
+      },
+      {
+        "point": "H-WHO-TRADITIONAL-MEDICINE-SUMMIT",
+        "verdict": "confirmed",
+        "note": "Search result, 2026-12-09: WHO news release of 10 August 2023 with the listed title and address. Text seen: 'Natural doesn't always mean safe, and centuries of use are not a guarantee of efficacy'. It is about traditional medicine in general, not pregnancy; the point now says 'a WHO news release'."
+      },
+      {
+        "point": "H-UKTIS-COLDS-FLU",
+        "verdict": "confirmed",
+        "note": "Search result, 2026-12-09: 'Treatment of colds and flu during pregnancy' at the listed address. Seen: 'Ibuprofen and decongestant nasal spray, drops or tablets should be avoided in pregnancy. Please ask a pharmacist as some over-the-counter cold remedies contain a decongestant'; 'Pregnant women are at higher risk of flu complications and so should speak to a doctor if they think they have flu'. No year was shown."
+      },
+      {
+        "point": "H-UKTIS-BUMPS-ABOUT",
         "verdict": "removed",
-        "note": "Point and source dropped. The source was the ACOG page on one medicine (acetaminophen, called paracetamol in Jordan), where the authorities currently differ and which this topic leaves to the pain relief topic; it was used only for one general sentence already covered by the NHS, and the page could not be confirmed."
+        "note": "The About Us page did not appear in the search result, so 'free', 'not-for-profit' and 'publicly funded' could not be confirmed. The source was dropped and the point now says only what was seen: the NHS points to bumps, a website with leaflets on individual medicines (NHS page and the bumps leaflet list in the search results)."
       },
       {
-        "point": "Cold and flu products need a careful look",
+        "point": "H-FDA-MEDICINE-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Search result, 2026-12-09: 'Medicine and Pregnancy' at the listed address. Seen: 'Before you get pregnant, make a plan with your health care provider to help you safely use your medicines'; 'Will I need to change my medicines if I want to get pregnant or if I find out I am pregnant?'; 'Can I keep taking this medicine when I start breastfeeding?'; 'Prescription medicine labels contain helpful information about a medicine's risks during pregnancy'. No year was shown."
+      },
+      {
+        "point": "The FDA advises reading the medicine label / questions to ask",
         "verdict": "adjusted",
-        "note": "Small rewording only; the service is named (bumps). The statement that decongestants are to be avoided in pregnancy is the researcher's quote from the bumps leaflet. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
+        "note": "Label point narrowed to prescription medicine labels, as the FDA words it. The questions are now the two seen on the page; 'whether the amount needs to change' was not seen as a question and was removed."
       },
       {
-        "point": "The United States Food and Drug Administration (FDA) advises reading the medicine label",
+        "point": "The CDC advises women planning a pregnancy to discuss their current medicines ... and to make a treatment plan",
         "verdict": "adjusted",
-        "note": "Added who explains the label for her case (doctor or pharmacist), as content rule 4 asks. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
+        "note": "This CDC wording was not seen in the search result. The three planning statements (medicines, planning and doctor sections) now rest on the FDA sentence that was seen: make a plan with your health care provider before you get pregnant."
       },
       {
-        "point": "33.10% had used a medicine without a prescription. Of these women, 79.5% got it from a pharmacy",
-        "verdict": "added",
-        "note": "Jordanian fact verified in the full text through PubMed: Alsous et al. 2021 (doi:10.1002/prp2.735), 1,313 pregnant women, outpatient clinics in northern Jordan, December 2019 to September 2020; self-medication 434 (33.10% in the abstract, 33.1% in the table); 345 of the 434 (79.5%) got the medicine from a pharmacy."
+        "point": "H-NHS-EPILEPSY-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Search result, 2026-12-09: 'Epilepsy and pregnancy - NHS' at the listed address. Seen: do not change your treatment or stop taking your medicine without specialist advice, because a severe seizure in pregnancy could result in harm or injury to you or your baby; it is usually better to make any changes to your medicine before rather than during pregnancy; if you find out you are pregnant, do not stop your medicine until you have spoken with your doctor or specialist. No review year was shown on the result."
       },
       {
-        "point": "The World Health Organization (WHO) has said that natural does not always mean safe",
-        "verdict": "adjusted",
-        "note": "Year of the news release (2023) added. The sentence is a quotation in a WHO news release on traditional medicine in general, not about pregnancy. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
+        "point": "H-ACOG-HIGH-BLOOD-PRESSURE",
+        "verdict": "confirmed",
+        "note": "Search result, 2026-12-09: 'Preeclampsia and High Blood Pressure During Pregnancy' on acog.org/womens-health/faqs (the result shows the address in lower case; the same page). Seen: 'Do not stop any medications without talking with your ob-gyn'; medicines should be reviewed to see if a switch is needed in pregnancy. No year was shown."
       },
       {
-        "point": "Many herbal supplements have not been studied in pregnancy",
-        "verdict": "adjusted",
-        "note": "'studied' changed to 'evaluated for use', the wording the researcher quoted from the MotherToBaby fact sheet, and the sentence is now attributed to MotherToBaby. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
-      },
-      {
-        "point": "Among the women who used them, 75.6% considered them safer than medicines",
-        "verdict": "adjusted",
-        "note": "Verified in the full text through PubMed (doi:10.1002/prp2.735): 422 of 1,313 (32.14%) used herbal remedies; 75.6% of users 'considered herbal remedies to be safer and have fewer side effects compared to conventional medicines'. 'with fewer side effects' added to match."
-      },
-      {
-        "point": "Both sources advise telling your doctor, midwife or pharmacist about any herbal product you use",
-        "verdict": "adjusted",
-        "note": "The two authorities are now named separately with their countries (content rule 2), instead of 'both sources'. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
-      },
-      {
-        "point": "The NHS says changing or stopping epilepsy medicine without specialist advice is risky",
-        "verdict": "adjusted",
-        "note": "Reworded to the NHS sentence as quoted ('do not change your treatment or stop taking your medicine without specialist advice'). Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
-      },
-      {
-        "point": "not to stop any medicine without talking with their pregnancy doctor",
-        "verdict": "adjusted",
-        "note": "'pregnancy doctor' changed to 'obstetrician'. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
-      },
-      {
-        "point": "The best time to review medicines is before pregnancy",
-        "verdict": "adjusted",
-        "note": "'The best time' was the researcher's framing, not the CDC's; the point now gives only what the CDC advises. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
-      },
-      {
-        "point": "free leaflets called bumps ... a publicly funded scientific service",
-        "verdict": "adjusted",
-        "note": "Described as the About Us page was quoted: a not-for-profit service with public funding (UK Health Security Agency). 'Teratology' explained in plain words. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
-      },
-      {
-        "point": "MotherToBaby publishes fact sheets on medicines and herbal products",
-        "verdict": "adjusted",
-        "note": "Added the reminder that such sources are general and that the doctor or pharmacist confirms what applies to her (content rule 4)."
-      },
-      {
-        "point": "Such leaflets give general information to help you decide together with your healthcare provider",
+        "point": "many websites post lists of medicines that are 'safe' in pregnancy",
         "verdict": "removed",
-        "note": "Cited to two bumps pages, while the researcher reported the supporting sentence from a third bumps page (the FAQ) that is not in the source list. The reminder is kept as a plain sentence in the MotherToBaby point."
+        "note": "This sentence was not seen in the search result of the CDC page, which has been revised, so the point was removed. A specialist may restore it if the live page still carries it."
       },
       {
-        "point": "240 pregnant women at a large hospital in northern Jordan, published in 2017",
-        "verdict": "adjusted",
-        "note": "Verified in the PubMed abstract (PMID 29714869; no DOI is listed): 240 women at 'the largest hospital in North of Jordan', physicians 90.4%, pharmacists 15.4%. 'a large hospital' changed to 'the largest hospital in the north of Jordan'. The abstract gives no year of data collection, so the year of publication is stated."
+        "point": "H-PRP-JORDAN-SELF-MEDICATION",
+        "verdict": "confirmed",
+        "note": "PubMed record and full text (PMID 33641261, PMC7914772, doi:10.1002/prp2.735), 2026-12-09: Alsous et al., Pharmacology Research & Perspectives 2021. 1,313 pregnant women, outpatient clinics in northern Jordan, December 2019 to September 2020; self-medication 33.10% (434 women); 345 of the 434 (79.5%) got the medicine from a pharmacy; 422 (32.14%) used herbal remedies, and 75.6% of them considered these safer with fewer side effects than conventional medicines; 'pharmacists are considered to be the first point of contact for patients in the northern region of Jordan'."
       },
       {
-        "point": "Speak to a pharmacist, midwife or doctor before you take any medicine, supplement or herbal remedy",
-        "verdict": "adjusted",
-        "note": "Rewritten as what the NHS advises in general, then who confirms it in Jordan (pharmacist, health centre, maternal and child health clinic), instead of a direct instruction. Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
+        "point": "H-CEOG-JORDAN-MEDICATION-USE",
+        "verdict": "confirmed",
+        "note": "PubMed record (PMID 29714869; no DOI listed), 2026-12-09: Tahaineh, Nuseir and Al-Mehaisen, Clinical and Experimental Obstetrics & Gynecology 2017;44(1):70-76. 240 pregnant women at the largest hospital in the north of Jordan; physicians 90.4% and pharmacists 15.4% as main source of information. The abstract gives no year of data collection, so the year of publication is stated."
       },
       {
-        "point": "If you take a regular medicine and are pregnant or planning a pregnancy, arrange to see your doctor. Keep taking the medicine",
-        "verdict": "adjusted",
-        "note": "The direct instruction was replaced by the NHS and CDC advice, each stated separately (content rules 2 and 4). Not re-checked on the web: the checker's web search allowance was used up and page fetching is blocked in this session, so this rests on the researcher's search quotes."
+        "point": "Paracetamol (acetaminophen) and the difference between authorities",
+        "verdict": "confirmed",
+        "note": "Seen on 2026-12-09: the CDC page (United States) says pregnant women should consider avoiding acetaminophen as a precaution, while the NHS page (United Kingdom) says paracetamol is usually the best medicine for pain or fever in pregnancy. This general topic names no pain medicine; the difference belongs in the pain and fever topic, stated by country."
       },
       {
-        "point": "In Jordan, the maternal and child health services of the Ministry of Health ... These visits are a good time to ask about medicines",
+        "point": "Earlier removals kept",
         "verdict": "removed",
-        "note": "Point and source dropped. The Ministry of Health page found is titled 'studies and research' and supports only a line about iron and vitamins; 'a good time to ask about medicines' was the researcher's own sentence. No Ministry of Health or JFDA guidance on medicines in pregnancy was found."
-      },
-      {
-        "point": "Researchers in Jordan describe pharmacists as the first point of contact for patients in the north of the country",
-        "verdict": "added",
-        "note": "Jordan fit, verified in the full text through PubMed (doi:10.1002/prp2.735): 'pharmacists are considered to be the first point of contact for patients in the northern region of Jordan'. The second sentence restates the NHS advice to talk to a pharmacist before any medicine."
-      },
-      {
-        "point": "What if you are planning a pregnancy, or have just found out? (section heading)",
-        "verdict": "adjusted",
-        "note": "Heading shortened to fit the ten-word limit of the shape; meaning unchanged."
-      },
-      {
-        "point": "At every visit, repeat the two rules",
-        "verdict": "adjusted",
-        "note": "'repeat' changed to 'keep in mind'; the two rules are unchanged."
+        "note": "Removed by the first check and not restored: the bumps 'weigh up' sentence, the ACOG acetaminophen point and source, and the Jordan Ministry of Health point and source (the page found supported only a line on iron and vitamins). No Jordanian Ministry of Health or JFDA page on medicines in pregnancy was found; Jordan fit rests on the two Jordanian studies and on naming the pharmacist, health centre and maternal and child health clinic."
       }
     ]
   }

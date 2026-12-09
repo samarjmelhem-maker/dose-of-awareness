@@ -392,6 +392,11 @@ html[lang="en"] .talk[data-dock="docked"] .who__name { font-size: 1rem; }
 .stage__avatar { top: 4%; bottom: 3%; transition: top .55s cubic-bezier(.3, .8, .3, 1), bottom .55s cubic-bezier(.3, .8, .3, 1); }
 .talk[data-dock="mid"] .stage__avatar { top: 5%; bottom: 0; }
 .talk[data-dock="docked"] .stage__avatar { top: 12px; bottom: -14px; }
+/* Wide screens: her name plate is large there. Her figure ends just behind its upper edge at every window height,
+   so a raised or waving hand is never covered by the plate. */
+@media (min-width: 900px) {
+  .talk .stage__avatar, .talk[data-dock="mid"] .stage__avatar, .talk[data-dock="docked"] .stage__avatar { top: auto; bottom: 74px; height: auto; aspect-ratio: 1 / 1; max-height: calc(100% - 86px); margin-inline: auto; }
+}
 /* Her window is its own island for the browser: what moves inside it (she is redrawn many times a second) never
    makes the rest of the page be measured again. */
 .stage { contain: layout paint style; }

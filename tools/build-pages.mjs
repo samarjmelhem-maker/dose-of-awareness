@@ -14,14 +14,17 @@ const ctx = { window: {} }; ctx.window.DW = {}; ctx.DW = ctx.window.DW; vm.creat
 for (const f of ["config.js", "data-vaccines.js", "data-myths.js", "data-campaign.js"]) vm.runInContext(read("assets/js/" + f), ctx);
 const DW = ctx.DW, C = DW.config;
 
-const SCRIPTS = ["config", "data-vaccines", "data-myths", "data-campaign", "data-omar", "qrcode", "site", "site-more", "app-plus", "pwa", "app-live", "app-omar", "app-year", "app-team", "app-cert"];
+const SCRIPTS = ["config", "data-vaccines", "data-myths", "data-campaign", "data-omar", "qrcode", "site", "site-more", "app-doctors", "app-plus", "pwa", "app-live", "app-omar", "app-year", "app-team", "app-cert"];
 const name = C.campaign.ar, count = DW.vaccines.length;
 const words = ["", "مطعوم واحد", "مطعومان", "ثلاثة مطاعيم", "أربعة مطاعيم", "خمسة مطاعيم", "ستة مطاعيم", "سبعة مطاعيم", "ثمانية مطاعيم", "تسعة مطاعيم", "عشرة مطاعيم"];
-const lead = `${words[count] || count + " مطعوماً"} على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك د. عمر.`;
+const lead = `${words[count] || count + " مطعوماً"} على مدار السنة، مطعومان في كل موسم. معلومات موثوقة من وزارة الصحة ومنظمة الصحة العالمية، يشرحها طلبة التخصصات الصحية، ويجيب عن أسئلتك طبيبان افتراضيان بالذكاء الاصطناعي: د. عمر عن المطاعيم، ود. سلمى عن صحة المرأة والطفل.`;
 const first = t => (t.match(/^[^.]*\./) || [t])[0];
 const PAGES = [
   ["index", "home", "", lead],
   ...DW.vaccines.map(v => [v.id, v.id, v.vac.ar, first(v.intro.ar)]),
+  ["doctors", "doctors", "اختر طبيبك", "تطبيق واحد وطبيبان افتراضيان يعملان بالذكاء الاصطناعي: د. عمر للمطاعيم للجميع، ود. سلمى لصحة المرأة والطفل."],
+  ["about-omar", "about-omar", "من هو د. عمر؟", "د. عمر شخصية افتراضية يشغّلها الذكاء الاصطناعي. يجيب عن أسئلة المطاعيم لكل الأعمار من محتوى الحملة الذي يراجعه المختصون، ويذكر مصدر كل معلومة."],
+  ["about-salma", "about-salma", "من هي د. سلمى؟", "د. سلمى مثقِّفة صحية افتراضية يشغّلها الذكاء الاصطناعي. تهتم بصحة المرأة والطفل، وتجيب من معلومات يراجعها المختصون، وتذكر مصدر كل معلومة."],
   ["omar", "omar", "اسأل د. عمر", "تحدّث مع د. عمر، مقدّم رعايتك الصحية الافتراضي، بصوتك أو بالكتابة. يجيبك من محتوى الحملة الذي راجعه المختصون."],
   ["record", "record", "خلاصة محادثتك مع د. عمر", "خلاصة قصيرة بما يخصّك من المطاعيم، مع مصادرها، لتحتفظ بها أو ترسلها إلى أهلك."],
   ["year", "year", "مواسم الحملة", "أربع حملات على مدار السنة، في كل واحدة مطعومان. تفتح كل حملة في موعدها وتبقى مفتوحة."],
@@ -128,19 +131,24 @@ fs.writeFileSync(path.join(fullDir, "open.js"), `/* A Dose of Awareness: opens t
 // manifest
 const mf = JSON.parse(read("manifest.webmanifest"));
 mf.description = lead;
+// One app, two doctors: a shortcut for each. Dr Salma's page lives in its own folder (config.js, doctors.salma.room).
+const salmaRoom = ((C.doctors || {}).salma || {}).room || "dr-salma/public/index.html";
 mf.shortcuts = [
   { name: "اسأل د. عمر", url: "./index.html?app=1#omar" },
+  { name: "اسأل د. سلمى", url: "./" + salmaRoom + "?app=1" },
   { name: "أي مطعوم أسأل عنه؟", url: "./index.html?app=1#checker" },
   { name: "العب وتعلّم", url: "./index.html?app=1#play" }
 ];
 fs.writeFileSync(path.join(root, "manifest.webmanifest"), JSON.stringify(mf, null, 2) + "\n");
 
 // offline list: every page, style, script, font and picture the app needs without a connection. Films and recorded voice stay online.
+// Nothing under dr-salma/ is listed or saved here: Dr Salma's page keeps its own offline copy.
 const core = [
   ...PAGES.map(p => p[0] + ".html"), "manifest.webmanifest", "assets/css/site.css",
   ...SCRIPTS.map(s => `assets/js/${s}.js`),
   ...fs.readdirSync(path.join(root, "assets/fonts")).filter(f => f.endsWith(".woff2")).sort().map(f => "assets/fonts/" + f),
   "assets/img/seal.svg", "assets/img/seal-light.svg", "assets/img/icons/icon-192.png", "assets/img/icons/icon.svg",
+  ...["assets/img/dr-omar.png", "assets/img/dr-salma.webp", "assets/img/dr-salma@2x.webp"].filter(f => fs.existsSync(path.join(root, f))),
   ...Object.values(C.videos || {}).map(v => v.poster).filter(f => f && fs.existsSync(path.join(root, f)))
 ];
 const hash = crypto.createHash("sha256");
@@ -153,7 +161,7 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
-  if (url.pathname.includes("/api/") || url.pathname.includes("/admin") || /\\.(mp4|webm|mp3|m4a|ogg|wav)$/.test(url.pathname) || req.headers.has("range")) return;
+  if (url.pathname.includes("/dr-salma/") || url.pathname.includes("/api/") || url.pathname.includes("/admin") || /\\.(mp4|webm|mp3|m4a|ogg|wav)$/.test(url.pathname) || req.headers.has("range")) return;
   const keep = r => { if (r && r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return r; };
   /* Pages, scripts, styles and data come from the network first, so a visit never mixes a new page with old code. Offline, the saved copy is used. */
   if (req.mode === "navigate" || /\\.(?:html|js|css|json|webmanifest)$/.test(url.pathname)) {
