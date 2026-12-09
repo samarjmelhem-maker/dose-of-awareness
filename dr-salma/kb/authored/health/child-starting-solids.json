@@ -224,7 +224,7 @@
         },
         {
           "en": "On fruit juice, the CDC in the United States says children under 12 months should not have any, even 100% juice. In Europe, ESPGHAN also advises avoiding fruit juices and sugary drinks for babies.",
-          "ar": "أما عصير الفواكه، فتقول المراكز الأمريكية (CDC) إنه لا يُعطى للأطفال دون 12 شهراً، حتى لو كان عصيراً 100%. وتنصح الجمعية الأوروبية (ESPGHAN) كذلك بتجنّب عصائر الفواكه والمشروبات المحلّاة بالسكر للرضّع.",
+          "ar": "أما عصير الفواكه، فتقول المراكز الأمريكية (CDC) إنه لا يُعطى للأطفال دون 12 شهراً، حتى لو كان عصيراً خالصاً 100%. وتنصح الجمعية الأوروبية (ESPGHAN) كذلك بتجنّب عصائر الفواكه والمشروبات المحلّاة بالسكر للرضّع.",
           "src": [
             "H-CDC-FOODS-DRINKS-AVOID",
             "H-ESPGHAN-COMPLEMENTARY-FEEDING"
@@ -329,7 +329,7 @@
         },
         {
           "en": "For babies with severe eczema, egg allergy or both, ESPGHAN in Europe advises introducing peanut between 4 and 11 months, but only after a trained specialist has assessed the baby.",
-          "ar": "للرضّع الذين عندهم إكزيما شديدة أو حساسية من البيض أو الاثنتان معاً، تنصح الجمعية الأوروبية (ESPGHAN) بتقديم الفول السوداني بين عمر 4 أشهر و11 شهراً، لكن بعد أن يقيّم حالة الرضيع طبيب مختص مدرَّب.",
+          "ar": "للرضّع الذين عندهم إكزيما شديدة أو حساسية من البيض أو الحالتان معاً، تنصح الجمعية الأوروبية (ESPGHAN) بتقديم الفول السوداني بين عمر 4 أشهر و11 شهراً، لكن بعد أن يقيّم حالة الرضيع طبيب مختص مدرَّب.",
           "src": [
             "H-ESPGHAN-COMPLEMENTARY-FEEDING"
           ]
