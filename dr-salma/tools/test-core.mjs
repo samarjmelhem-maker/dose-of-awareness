@@ -621,7 +621,7 @@ test("the clocks: no first words in time, or an answer that never ends, falls ba
   eq(d.convo.state.can.ai, false);
 });
 
-test("clear() wipes the turns, the visit notes and what was kept on the device", async () => {
+test("clear() wipes the turns, the visit notes and the conversation's traces; the marks of the device stay", async () => {
   const t = await make({ live: true });
   t.convo.consent("live", false);
   t.convo.setCountry("JO");
@@ -638,25 +638,28 @@ test("clear() wipes the turns, the visit notes and what was kept on the device",
   eq(t.convo.state.turns, []);
   eq(t.convo.state.visit, { questions: [], steps: [] });
   eq(t.convo.state.about, "");
-  eq(t.convo.state.country, "");
+  eq(t.convo.state.country, "JO", "the place of care is a mark of the device: it stays");
   eq(t.convo.state.consent, { live: null });
   eq(t.store.get("visit"), null);
   eq(t.store.get("about"), null);
-  eq(t.store.get("country"), null);
+  eq(t.store.get("country"), "JO");
   eq(t.tabStore.get("consent.live"), null);
 
-  // every other personal trace the screens keep on the device goes too; only the language and the 3D/2D choice stay
+  // every other trace of the conversation goes too; the marks of the device stay: the language, the place of care,
+  // the chosen form of Dr Salma, that she has been met, and that the device is a slow one
   const all = await make({});
   all.convo.setSound(false);
   await all.convo.ask("Why a flu vaccine every year?");
-  const kept = { lang: "en", avatarMode: "2d" };
+  all.convo.setCountry("OTHER");
+  const kept = { lang: "en", avatarMode: "2d", met: true, avatarSlow: true, country: "OTHER" };
   const traces = { visitChecks: { card: true }, myths: { best: 7, played: 3 }, mythsSeen: ["m1"], learnTab: "pregnancy", journeyTrack: "woman", dictationNoted: true, somethingNew: "a trace a later screen might add" };
   for (const [k, v] of Object.entries({ ...kept, ...traces })) all.store.set(k, v);
   all.convo.clear();
   for (const k of Object.keys(traces)) eq(all.store.get(k), null, "wiped: " + k);
-  for (const k of ["visit", "about", "country", "sound"]) eq(all.store.get(k), null, "wiped: " + k);
+  for (const k of ["visit", "about", "sound"]) eq(all.store.get(k), null, "wiped: " + k);
   for (const [k, v] of Object.entries(kept)) eq(all.store.get(k), v, "kept: " + k);
-  eq([...all.store.map.keys()].sort(), ["avatarMode", "lang"], "nothing else is left on the device");
+  eq([...all.store.map.keys()].sort(), ["avatarMode", "avatarSlow", "country", "lang", "met"], "nothing else is left on the device");
+  eq(all.convo.state.country, "OTHER");
   eq(all.convo.state.sound, true, "sound returns to its starting value");
   ok(t.of("notice").some((n) => n.code === "cleared"));
   ok(t.convo.greet().kind === "greeting", "a fresh greeting can follow");
@@ -973,7 +976,8 @@ test("who the question is about tailors the suggestions; the greeting is said on
   const g = t.convo.greet();
   eq(g.kind, "greeting");
   eq(g.text, persona.GREETING_PENDING.en);
-  ok(/an AI vaccine educator/.test(g.text));
+  ok(/an AI health educator/.test(g.text));
+  ok(/What would you like to talk about today\?$/.test(g.text), "the closing question is open to every subject");
   eq(t.convo.greet().id, g.id, "greeting once only");
   eq(salma(t.convo).length, 1);
   ok(g.followUps.length >= 3);

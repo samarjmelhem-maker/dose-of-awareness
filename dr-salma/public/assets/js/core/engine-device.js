@@ -930,10 +930,12 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
       const section = askedSection(topic, text, l);
       if (section && unsaidPoints(topic, section, t).length) return topicAnswer(topic, section, text, l, t);
     }
-    const hit = followSearch(subject, text, l, t);
+    // a bare "why?" asks for nothing new: it is answered from what lies closest to the answer just given
+    const fresh = termsOf(text, l).filter((term) => !LINK_WORD.test(term));
+    const hit = fresh.length ? followSearch(subject, text, l, t) : null;
     if (hit) return answerOf(hit, subject + " " + text, l, country, t);
     // nothing new fits: a bare "why?" or "is it safe?" is answered from what lies closest to the thread
-    if (["why", "safe", "side"].includes(f.intent)) return moreAnswer(t, l, country);
+    if (["why", "safe", "side"].includes(f.intent) || !fresh.length) return moreAnswer(t, l, country);
     // anything else that leans on the thread and has no reviewed answer gets the honest bridge, with the
     // closest questions on the same subject
     return bridgeAnswer(subject + " " + text, l, country, t);
@@ -962,12 +964,14 @@ export function createDeviceEngine({ kb, health = null, index = null, retrieval 
       const bare = readAge(l === "ar" ? "عمره " + text : "my child is " + text + " old", l);
       if (bare && bare.months / 12 < CHILD_YEARS) return { ...visitAnswer(retrieval.visitsForAge(kb, bare.months), l, country, t), age: { months: bare.months, kind: bare.kind } };
     }
-    if (!WHICH[l].test(s) || (whole && whole.confident)) return null;
+    if (!WHICH[l].test(s)) return null;
     const others = topical.filter((term) => term !== "zzpregnant");
     if (others.length) return null;
     const elder = WHO[l].elder.test(s) || (age && age.months / 12 >= ELDER_YEARS);
     const pregnant = topical.includes("zzpregnant") || WHO[l].pregnant.test(s);
     const child = WHO[l].child.test(s) || /\b(baby|child|kid|toddler|newborn|infant)\b|(طفل|رضيع|مولود|اطفال)/.test(s);
+    // the person named in the message decides; who the talk has been about so far only when nothing surer fits
+    if (!elder && !pregnant && !child && whole && whole.confident) return null;
     const who = elder ? "elder" : pregnant ? "pregnant" : child ? "child" : about;
     if (who === "elder") return stageAnswer("later-life", l, country, t);
     if (who === "pregnant") return stageAnswer("pregnancy", l, country, t);
