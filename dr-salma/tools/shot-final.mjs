@@ -1,7 +1,9 @@
-// Takes phone-size pictures (390 x 844) of the finished app, in Arabic and English, for looking at every screen.
+// Takes phone-size pictures (390 x 844) of the finished app, in Arabic and English, for looking at every screen, and
+// pictures of the conversation screen on a wide window (1200 x 800).
 // What it does: opens the app from a plain file server, as a visitor who has been here before (so Dr Salma is in her
 //   everyday drawn form), visits every screen, asks a question, raises a danger notice, opens a topic, the "more"
-//   menu and the notice shown before a live conversation, and saves each as a picture in shots/final/.
+//   menu and the notice shown before a live conversation, and saves each as a picture in shots/final/. The
+//   conversation screen is also taken at rest, while she listens, with an answer and with her window made small.
 // What it costs: nothing. It runs on this computer only and contacts no other address.
 // Use: node tools/shot-final.mjs
 // The notice before a live conversation is shown with the test stand-in for the voice library (tools/mocks/) and a
@@ -40,8 +42,9 @@ const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--ena
 const problems = [];
 let taken = 0;
 
-async function open(lang, { firstVisit = false, before = null } = {}) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: "block", locale: lang === "ar" ? "ar-JO" : "en-GB" });
+async function open(lang, { firstVisit = false, before = null, width = 390, height = 844 } = {}) {
+  const phone = width < 800;
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: phone ? 2 : 1, hasTouch: phone, serviceWorkers: "block", locale: lang === "ar" ? "ar-JO" : "en-GB" });
   const page = await context.newPage();
   page.on("console", (message) => { if (message.type() === "error") problems.push(`[${lang}] ${message.text().slice(0, 200)}`); });
   page.on("pageerror", (error) => problems.push(`[${lang}] page error: ${error.message}`));
@@ -154,6 +157,36 @@ for (const lang of ["ar", "en"]) {
       if (sheet) await shot(page, `21-consent-${lang}`, 700);
       else problems.push(`[${lang}] the notice before a live conversation did not open`);
     } else problems.push(`[${lang}] no microphone button with the live conversation switched on in the test settings`);
+    await close();
+  }
+  // the conversation screen, her window in each of its states: at rest, listening (the drawn figure is put in its
+  // listening pose for the picture), with an answer, and small once a conversation is under way
+  {
+    const { page, close } = await open(lang);
+    await shot(page, `23-talk-rest-${lang}`);
+    await page.evaluate(() => { const fig = document.querySelector(".stage__avatar .s-fig"); if (fig) fig.setAttribute("data-state", "listening"); });
+    await shot(page, `24-talk-listening-${lang}`, 1100);
+    await page.evaluate(() => { const fig = document.querySelector(".stage__avatar .s-fig"); if (fig) fig.setAttribute("data-state", "idle"); });
+    const before = await ask(page, lang === "ar" ? "هل مطعوم الإنفلونزا يسبب الإنفلونزا؟" : "Can the flu shot give me the flu?");
+    await shot(page, `25-talk-asked-${lang}`, 250);
+    await answered(page, before);
+    await shot(page, `26-talk-answer-docked-${lang}`, 1500);
+    await page.evaluate(() => { const fig = document.querySelector(".stage__avatar .s-fig"); if (fig) fig.setAttribute("data-state", "listening"); });
+    await shot(page, `27-talk-docked-listening-${lang}`, 1100);
+    const size = await page.evaluate(() => document.querySelector(".talk").dataset.dock + " " + document.querySelector(".talk").dataset.form);
+    console.log(`conversation under way (${lang}): size and form ${size}`);
+    await close();
+  }
+  // the same screen on a wide window: at rest, her wave after a press (her hand must stay clear of her name plate),
+  // and with an answer; then a lower window, where the room for her is tightest
+  for (const [height, tag] of [[800, "1200"], [640, "1200-low"]]) {
+    const { page, close } = await open(lang, { width: 1200, height });
+    await shot(page, `28-talk-${tag}-rest-${lang}`);
+    await page.click(".s-avatar-tap").catch(() => {});
+    await shot(page, `29-talk-${tag}-wave-${lang}`, 900);
+    const before = await ask(page, lang === "ar" ? "هل مطعوم الإنفلونزا آمن للحامل؟" : "Is the flu vaccine safe in pregnancy?");
+    await answered(page, before);
+    await shot(page, `30-talk-${tag}-answer-${lang}`, 1500);
     await close();
   }
   // a first visit: her entrance (3D when this browser can draw it)

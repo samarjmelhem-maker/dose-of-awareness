@@ -110,13 +110,18 @@ async function openPage(profile, lang, { firstVisit }) {
   await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
   await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: profile.rtt, downloadThroughput: profile.down / 8, uploadThroughput: profile.up / 8 });
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: profile.cpu });
-  const net = { start: 0, requests: new Map(), chunks: [], total: 0, files: 0 };
+  const net = { start: 0, requests: new Map(), chunks: 0, total: 0, files: 0 };
   cdp.on("Network.requestWillBeSent", (event) => {
     if (!net.start) net.start = event.timestamp;
     net.requests.set(event.requestId, { url: event.request.url.replace(base, ""), at: (event.timestamp - net.start) * 1000 });
   });
-  cdp.on("Network.dataReceived", (event) => { net.chunks.push({ at: (event.timestamp - net.start) * 1000, bytes: event.encodedDataLength || event.dataLength || 0 }); });
-  cdp.on("Network.loadingFinished", (event) => { net.total += event.encodedDataLength || 0; net.files++; const request = net.requests.get(event.requestId); if (request) request.done = (event.timestamp - net.start) * 1000; });
+  cdp.on("Network.dataReceived", () => { net.chunks++; });
+  cdp.on("Network.loadingFinished", (event) => {
+    net.total += event.encodedDataLength || 0;
+    net.files++;
+    const request = net.requests.get(event.requestId);
+    if (request) { request.done = (event.timestamp - net.start) * 1000; request.bytes = event.encodedDataLength || 0; }
+  });
   await page.goto(`${base}index.html?lang=${lang}#talk`, { waitUntil: "commit" });
   return { page, context, cdp, net, problems };
 }
@@ -126,7 +131,7 @@ async function quiet(net, page, ms = 1500, limit = 60000) {
   const until = Date.now() + limit;
   let last = -1, since = Date.now();
   while (Date.now() < until) {
-    const count = net.chunks.length + net.requests.size;
+    const count = net.chunks + net.requests.size;
     if (count !== last) { last = count; since = Date.now(); }
     else if (Date.now() - since >= ms) return;
     await page.waitForTimeout(250);
@@ -149,7 +154,8 @@ async function measure(profileName, lang) {
     row.figure = Math.round(perf.figure);
     row.first = Math.round(perf.first);
     row.ready = Math.round(perf.ready);
-    row.bytesFirst = net.chunks.filter((chunk) => chunk.at <= perf.first).reduce((sum, chunk) => sum + chunk.bytes, 0);
+    // the files that had arrived in full when the first screen stood
+    row.bytesFirst = [...net.requests.values()].filter((request) => request.done != null && request.done <= perf.first).reduce((sum, request) => sum + request.bytes, 0);
     row.bytesTotal = net.total;
     row.files = net.files;
     row.longLoad = perf.tasks.reduce((max, task) => Math.max(max, task.ms), 0);

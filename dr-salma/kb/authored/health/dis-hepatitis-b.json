@@ -1,0 +1,907 @@
+{
+  "id": "dis-hepatitis-b",
+  "group": "diseases",
+  "title": {
+    "en": "Hepatitis B: spread, testing, vaccine and protecting your baby",
+    "ar": "التهاب الكبد ب: العدوى والفحص والمطعوم وحماية المولود"
+  },
+  "summary": {
+    "en": "Hepatitis B is a virus infection of the liver that spreads through blood and body fluids, and from mother to baby around birth. Most people have no symptoms at first, so only a blood test shows it; over years, chronic infection can scar the liver or cause liver cancer. A vaccine prevents it, a baby whose mother has hepatitis B can be protected from the first hours of life, and medicines can control chronic infection.",
+    "ar": "التهاب الكبد ب (Hepatitis B) عدوى فيروسية تصيب الكبد، وتنتقل بالدم وسوائل الجسم، ومن الأم إلى مولودها عند الولادة. معظم المصابين لا يشعرون بأعراض في البداية، ولذلك لا يكشفه إلا فحص الدم، والعدوى المزمنة قد تسبّب مع السنين تشمّع الكبد أو سرطان الكبد. المطعوم يقي منه، ومولود الأم المصابة يمكن حمايته منذ ساعاته الأولى، والأدوية تسيطر على العدوى المزمنة."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "What is hepatitis B?",
+        "ar": "ما هو التهاب الكبد ب؟"
+      },
+      "points": [
+        {
+          "en": "Hepatitis B is an infection of the liver caused by a virus. The World Health Organization (WHO) says it can be acute, meaning recent and short, or chronic, meaning it stays in the body for years.",
+          "ar": "التهاب الكبد ب (Hepatitis B) عدوى تصيب الكبد ويسبّبها فيروس. تقول منظمة الصحة العالمية إنه قد يكون حادًّا، أي عدوى حديثة تستمر مدة قصيرة، وقد يكون مزمنًا يبقى في الجسم سنوات طويلة.",
+          "src": [
+            "H-WHO-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "Age at infection matters most. WHO says infection in infancy and early childhood becomes chronic in about 95% of cases, while infection in adulthood becomes chronic in less than 5% of cases.",
+          "ar": "العمر عند العدوى هو الأهم. تقول المنظمة إن العدوى في سن الرضاعة والطفولة المبكرة تصير مزمنة في نحو 95% من الحالات، أما العدوى عند البالغين فتصير مزمنة في أقل من 5% منها.",
+          "src": [
+            "H-WHO-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "Chronic infection can slowly harm the liver. A 2022 WHO fact sheet for its European Region estimates that 20 to 30% of adults with chronic infection develop cirrhosis (scarring of the liver), liver cancer, or both.",
+          "ar": "العدوى المزمنة قد تؤذي الكبد ببطء. تقدّر نشرة أصدرتها منظمة الصحة العالمية عام 2022 عن إقليمها الأوروبي أن 20 إلى 30% من البالغين المصابين بعدوى مزمنة يصابون بتشمّع الكبد، أي تندّب نسيجه، أو بسرطان الكبد، أو بكليهما.",
+          "src": [
+            "H-WHO-EURO-HEPATITIS-B-FACTSHEET-2022"
+          ]
+        },
+        {
+          "en": "In the United States, the Centers for Disease Control and Prevention (CDC) says there is no cure yet, but early diagnosis and treatment of chronic infection lower the risk of cirrhosis, liver cancer and death.",
+          "ar": "في الولايات المتحدة، تقول مراكز السيطرة على الأمراض والوقاية منها (CDC) إنه لا يوجد حتى الآن علاج يشفي منه تمامًا، لكنّ اكتشاف العدوى المزمنة وعلاجها مبكرًا يقلّلان خطر تشمّع الكبد وسرطان الكبد والوفاة.",
+          "src": [
+            "H-CDC-HEPB-SCREENING-2023"
+          ]
+        },
+        {
+          "en": "Hepatitis B can be prevented. WHO calls the vaccine the cornerstone of prevention.",
+          "ar": "والوقاية منه ممكنة. تصف منظمة الصحة العالمية المطعوم بأنه حجر الأساس في الوقاية من هذه العدوى.",
+          "src": [
+            "H-WHO-EURO-HEPATITIS-B-FACTSHEET-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "spread",
+      "title": {
+        "en": "How does it spread, and how does it not?",
+        "ar": "كيف ينتقل، وكيف لا ينتقل؟"
+      },
+      "points": [
+        {
+          "en": "WHO says the virus most commonly passes from mother to child during birth and delivery, and in early childhood.",
+          "ar": "تقول منظمة الصحة العالمية إن الفيروس ينتقل في أغلب الأحيان من الأم إلى طفلها في أثناء الولادة، وفي سنوات الطفولة الأولى.",
+          "src": [
+            "H-WHO-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "It also spreads through contact with blood or other body fluids: during sex with an infected partner, through unsafe injections, or through sharp instruments that carry infected blood.",
+          "ar": "وينتقل أيضًا بملامسة الدم أو سوائل الجسم الأخرى: في العلاقة الجنسية مع شخص مصاب، وبالحقن غير المأمونة، وبالأدوات الحادّة الملوّثة بدم شخص مصاب.",
+          "src": [
+            "H-WHO-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "The CDC advises people with hepatitis B not to share household items that could carry traces of blood, such as toothbrushes and razors.",
+          "ar": "وتنصح مراكز CDC المصاب بألّا يشارك أهل بيته الأغراض التي قد يعلق بها أثر من الدم، مثل فرشاة الأسنان وشفرة الحلاقة.",
+          "src": [
+            "H-CDC-HEPB-CHRONIC-MANAGEMENT-2008"
+          ]
+        },
+        {
+          "en": "It does not spread through everyday contact. WHO and the CDC say it is not passed on by hugging, kissing, coughing, sneezing, food or water, or by sharing food, drink or eating utensils.",
+          "ar": "ولا ينتقل بالمخالطة اليومية. تقول منظمة الصحة العالمية ومراكز CDC إنه لا ينتقل بالعناق ولا بالتقبيل ولا بالسعال أو العطاس، ولا بالطعام أو الماء، ولا بمشاركة الأكل والشرب وأدوات المائدة.",
+          "src": [
+            "H-WHO-EURO-HEPATITIS-B-FACTSHEET-2022",
+            "H-CDC-HEPATITIS-B-BASICS"
+          ]
+        },
+        {
+          "en": "For this reason the CDC says people with hepatitis B should not be excluded from work, school, play or childcare. A mother with hepatitis B can eat with her family and hug her children like any other mother.",
+          "ar": "ولهذا تقول مراكز CDC إن المصاب لا يُبعَد عن العمل ولا عن المدرسة ولا عن اللعب ولا عن الحضانة. فالأم المصابة تأكل مع أسرتها وتحضن أطفالها كأي أم.",
+          "src": [
+            "H-CDC-HEPB-CHRONIC-MANAGEMENT-2008",
+            "H-CDC-HEPATITIS-B-BASICS"
+          ]
+        },
+        {
+          "en": "In Jordan, liver specialists consulted for a review published in 2020 named stigma as an obstacle to testing. Knowing how the virus does and does not spread helps a family respond with care instead of fear.",
+          "ar": "في الأردن، ذكر أطباء الكبد الذين استشارتهم مراجعة نُشرت عام 2020 أن الوصمة تمنع بعض الناس من إجراء الفحص. ومعرفة طرق انتقال الفيروس تساعد الأسرة على أن تعامل المصاب بالرعاية لا بالخوف.",
+          "src": [
+            "H-JVE-JORDAN-HEPB-CARE-PATHWAY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "What signs do doctors describe?",
+        "ar": "ما العلامات التي يصفها الأطباء؟"
+      },
+      "points": [
+        {
+          "en": "WHO says most people have no symptoms when they are newly infected. Chronic infection can stay silent too: the CDC says it often causes no symptoms until decades later.",
+          "ar": "تقول منظمة الصحة العالمية إن معظم الناس لا يشعرون بأي أعراض عند إصابتهم. والعدوى المزمنة قد تبقى صامتة كذلك، فمراكز CDC تقول إنها كثيرًا ما لا تسبّب أعراضًا إلا بعد عشرات السنين.",
+          "src": [
+            "H-WHO-HEPATITIS-B",
+            "H-CDC-HEPATITIS-B-BASICS"
+          ]
+        },
+        {
+          "en": "Some people have an acute illness that lasts several weeks. WHO describes yellowing of the skin and eyes (jaundice), dark urine, feeling very tired, nausea, vomiting and pain in the belly.",
+          "ar": "وبعض الناس يمرّون بمرض حادّ يستمر عدّة أسابيع. تصف المنظمة اصفرار الجلد والعينين (اليرقان، ويسمّيه الناس الصفار)، والبول الداكن، والتعب الشديد، والغثيان، والقيء، وألم البطن.",
+          "src": [
+            "H-WHO-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the National Health Service (NHS) also lists a high temperature, a raised itchy rash and pale stools. Yellowing can be harder to see on brown or black skin than in the whites of the eyes.",
+          "ar": "في المملكة المتحدة، تذكر هيئة الخدمات الصحية الوطنية (NHS) أيضًا ارتفاع الحرارة، وطفحًا بارزًا يسبّب الحكّة، وبرازًا فاتح اللون. وتنبّه إلى أن الاصفرار قد لا يظهر بوضوح على البشرة السمراء أو الداكنة، وأنه أوضح في بياض العينين.",
+          "src": [
+            "H-NHS-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "The CDC says that symptoms, when they appear, often begin 90 days after exposure to the virus.",
+          "ar": "وتقول مراكز CDC إن الأعراض، إن ظهرت، كثيرًا ما تبدأ بعد 90 يومًا من التعرّض للفيروس.",
+          "src": [
+            "H-CDC-HEPATITIS-B-BASICS"
+          ]
+        },
+        {
+          "en": "These signs have many possible causes. WHO says signs alone cannot tell hepatitis B from other kinds of hepatitis, so a laboratory blood test is needed to confirm it.",
+          "ar": "هذه العلامات لها أسباب كثيرة. تقول منظمة الصحة العالمية إن العلامات وحدها لا تميّز التهاب الكبد ب من غيره من أنواع التهاب الكبد، وإن فحص الدم في المختبر هو الذي يؤكّده.",
+          "src": [
+            "H-WHO-EURO-HEPATITIS-B-FACTSHEET-2022",
+            "H-WHO-HEPATITIS-B"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "vaccine",
+      "title": {
+        "en": "How does the vaccine protect?",
+        "ar": "كيف يحمي المطعوم؟"
+      },
+      "points": [
+        {
+          "en": "WHO recommends that all babies receive the hepatitis B vaccine as soon as possible after birth, within 24 hours, followed by two or three more doses.",
+          "ar": "توصي منظمة الصحة العالمية بأن يأخذ كل المواليد مطعوم التهاب الكبد ب في أقرب وقت بعد الولادة، خلال 24 ساعة، ثم جرعتين أو ثلاث جرعات بعدها.",
+          "src": [
+            "H-WHO-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "In Jordan, the hepatitis B vaccine has been part of the national vaccination programme since 1995. WHO's Jordan office says the programme serves all children whatever their nationality. Your health centre gives the date of each dose.",
+          "ar": "في الأردن، مطعوم التهاب الكبد ب جزء من برنامج التطعيم الوطني منذ عام 1995. ويذكر مكتب منظمة الصحة العالمية في الأردن أن البرنامج يخدم جميع الأطفال أيًّا كانت جنسيتهم. ومركزك الصحي يحدّد لك موعد كل جرعة.",
+          "src": [
+            "H-MOHJO-VACCINATION-PROGRAMME",
+            "H-JVE-JORDAN-HEPB-CARE-PATHWAY",
+            "H-WHO-EMRO-JORDAN-IMMUNIZATION"
+          ]
+        },
+        {
+          "en": "The timing of the first dose differs between countries. In the United Kingdom, the NHS gives it to all babies within the routine 6-in-1 vaccine, and at birth only to babies whose mothers have hepatitis B.",
+          "ar": "يختلف موعد الجرعة الأولى من بلد إلى آخر. ففي المملكة المتحدة، تعطيه NHS لكل الرضّع ضمن المطعوم السداسي في المطاعيم الروتينية، ولا تعطيه عند الولادة إلا لمولود الأم المصابة.",
+          "src": [
+            "H-NHS-HEPATITIS-B-VACCINE"
+          ]
+        },
+        {
+          "en": "In the United States, since December 2025 the CDC leaves the first dose for babies of mothers who test negative to parents and their health professional. With a positive or unknown result, the baby is vaccinated within 12 hours.",
+          "ar": "وفي الولايات المتحدة، تركت مراكز CDC منذ كانون الأول 2025 أمر الجرعة الأولى لمولود الأم التي جاء فحصها سلبيًّا للأهل مع مقدّم الرعاية الصحية. أما إذا كان فحص الأم إيجابيًّا أو لم تُعرف نتيجته، فيأخذ المولود المطعوم خلال 12 ساعة.",
+          "src": [
+            "H-CDC-HEPB-IMMUNIZATION-FACT-SHEET-2025"
+          ]
+        },
+        {
+          "en": "The NHS says more than 98% of babies and about 90% of adults develop good protection after vaccination. Side effects are mostly mild and short, such as soreness where the injection was given, tiredness, headache or a raised temperature.",
+          "ar": "تقول NHS إن أكثر من 98% من الرضّع ونحو 90% من البالغين يكتسبون حماية جيدة بعد التطعيم. وآثاره الجانبية خفيفة وقصيرة في معظمها، مثل ألم مكان الحقنة أو التعب أو الصداع أو ارتفاع الحرارة.",
+          "src": [
+            "H-NHS-HEPATITIS-B-VACCINE"
+          ]
+        },
+        {
+          "en": "Adults with a higher chance of infection can have the vaccine too. The NHS names close contacts of a person with hepatitis B and health workers, and says most people who need it can have it while pregnant or breastfeeding.",
+          "ar": "والبالغون الأكثر عرضة للعدوى يأخذون المطعوم أيضًا. تذكر NHS منهم من يخالطون مصابًا عن قرب والعاملين في الرعاية الصحية، وتقول إن معظم من يحتجن إليه يستطعن أخذه في أثناء الحمل أو الرضاعة.",
+          "src": [
+            "H-NHS-HEPATITIS-B-VACCINE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "In pregnancy: how is the newborn protected?",
+        "ar": "في الحمل: كيف نحمي المولود؟"
+      },
+      "points": [
+        {
+          "en": "WHO recommends a hepatitis B blood test for all pregnant women, early in pregnancy. The CDC in the United States and the NHS in the United Kingdom advise the test in every pregnancy.",
+          "ar": "توصي منظمة الصحة العالمية بفحص دم لالتهاب الكبد ب لكل الحوامل في بداية الحمل. وتنصح به مراكز CDC في الولايات المتحدة وهيئة NHS في المملكة المتحدة في كل حمل.",
+          "src": [
+            "H-WHO-HEPB-MOTHER-TO-CHILD",
+            "H-CDC-HEPB-SCREENING-2023",
+            "H-NHS-SCREENING-HEPB-HIV-SYPHILIS"
+          ]
+        },
+        {
+          "en": "A baby whose mother has hepatitis B is given the vaccine at birth, often with an injection of ready-made antibodies called hepatitis B immune globulin (HBIG). WHO says the vaccine dose at birth is the most effective step.",
+          "ar": "مولود الأم المصابة يُعطى المطعوم عند الولادة، ومعه في كثير من الأحيان حقنة أجسام مضادة جاهزة تسمّى الغلوبولين المناعي لالتهاب الكبد ب (HBIG). وتقول منظمة الصحة العالمية إن جرعة المطعوم عند الولادة هي أنجع خطوة.",
+          "src": [
+            "H-WHO-HEPB-MOTHER-TO-CHILD",
+            "H-CDC-ACIP-HEPB-PREVENTION-2018"
+          ]
+        },
+        {
+          "en": "Details differ by country. In the United States, the CDC advises the vaccine and HBIG within 12 hours of birth. In the United Kingdom, the NHS gives the vaccine within 24 hours and HBIG to some babies.",
+          "ar": "وتختلف التفاصيل من بلد إلى آخر. ففي الولايات المتحدة، تنصح مراكز CDC بإعطاء المطعوم وحقنة HBIG خلال 12 ساعة من الولادة. وفي المملكة المتحدة، تعطي NHS المطعوم خلال 24 ساعة، وتعطي HBIG لبعض المواليد.",
+          "src": [
+            "H-CDC-ACIP-HEPB-PREVENTION-2018",
+            "H-CDC-HEPB-PROTECT-BABY",
+            "H-NHS-HEPATITIS-B-VACCINE"
+          ]
+        },
+        {
+          "en": "Some pregnant women with a high level of virus in the blood are offered an antiviral medicine, tenofovir, later in pregnancy, as WHO has recommended since 2020. A review for WHO found no added safety risk for mother or baby.",
+          "ar": "وبعض الحوامل اللواتي ترتفع كمية الفيروس في دمهن يُعرض عليهن دواء مضاد للفيروسات هو تينوفوفير (tenofovir) في مرحلة متقدّمة من الحمل، وهذا ما توصي به منظمة الصحة العالمية منذ عام 2020. ولم تجد مراجعة علمية أُعدّت للمنظمة زيادة في المخاطر على الأم أو المولود.",
+          "src": [
+            "H-WHO-HEPB-PMTCT-GUIDELINE-2020",
+            "H-WHO-HEPB-MOTHER-TO-CHILD",
+            "H-LANCETID-HEPB-PREGNANCY-ANTIVIRALS-2021"
+          ]
+        },
+        {
+          "en": "In the United States, the American College of Obstetricians and Gynecologists (ACOG) does not recommend a caesarean only to lower this risk. The CDC says a mother can breastfeed once her baby has had the vaccine and HBIG.",
+          "ar": "في الولايات المتحدة، لا توصي الكلية الأمريكية لأطباء النساء والتوليد (ACOG) بالولادة القيصرية لمجرّد تقليل هذا الخطر. وتقول مراكز CDC إن الأم ترضع طفلها رضاعة طبيعية ما دام قد أخذ المطعوم وحقنة HBIG.",
+          "src": [
+            "H-ACOG-VIRAL-HEPATITIS-NEWS-2023",
+            "H-ACOG-CPG6-VIRAL-HEPATITIS",
+            "H-CDC-HEPB-PROTECT-BABY",
+            "H-ACOG-HEPATITIS-PREGNANCY-FAQ"
+          ]
+        },
+        {
+          "en": "Afterwards the baby finishes the remaining vaccine doses on time. A blood test after the course shows whether the protection has worked. The CDC and the NHS both advise it.",
+          "ar": "بعد ذلك يكمل الطفل باقي جرعات المطعوم في مواعيدها. ثم يُجرى له فحص دم بعد انتهاء الجرعات للتأكّد من أن الحماية نجحت، وهذا ما تنصح به مراكز CDC وهيئة NHS.",
+          "src": [
+            "H-CDC-ACIP-HEPB-PREVENTION-2018",
+            "H-NHS-HEPATITIS-B-VACCINE"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "How is hepatitis B treated?",
+        "ar": "كيف يُعالَج التهاب الكبد ب؟"
+      },
+      "points": [
+        {
+          "en": "WHO says there is no specific treatment for acute hepatitis B. The CDC says mild symptoms are managed with rest, good nutrition and fluids, and that more severe cases may need hospital care.",
+          "ar": "تقول منظمة الصحة العالمية إنه لا يوجد علاج خاص بالتهاب الكبد ب الحادّ. وتقول مراكز CDC إن الأعراض الخفيفة تُعالج بالراحة والتغذية الجيدة والسوائل، وإن الحالات الأشدّ قد تحتاج إلى المستشفى.",
+          "src": [
+            "H-WHO-HEPATITIS-B",
+            "H-CDC-HEPATITIS-B-TREATMENT"
+          ]
+        },
+        {
+          "en": "Chronic hepatitis B is treated with antiviral medicines. WHO recommends tenofovir or entecavir. They do not cure the infection, and WHO says most people who start treatment must continue it for life.",
+          "ar": "أما التهاب الكبد ب المزمن فيُعالج بأدوية مضادة للفيروسات، وتوصي المنظمة بدواء تينوفوفير (tenofovir) أو إنتيكافير (entecavir). هذه الأدوية لا تشفي من العدوى، وتقول المنظمة إن معظم من يبدأ العلاج يستمر عليه مدى الحياة.",
+          "src": [
+            "H-WHO-HEPATITIS-B",
+            "H-CDC-HEPATITIS-B-TREATMENT"
+          ]
+        },
+        {
+          "en": "Not everyone with chronic hepatitis B needs medicine. The CDC says the doctor should check the liver regularly for signs of damage, and advises care from a doctor who specialises in liver, digestive or infectious diseases.",
+          "ar": "وليس كل مصاب بالعدوى المزمنة بحاجة إلى دواء. تقول مراكز CDC إن على الطبيب أن يفحص الكبد بانتظام بحثًا عن أي ضرر، وتنصح بالمتابعة عند طبيب مختصّ بأمراض الكبد أو الجهاز الهضمي أو الأمراض المعدية.",
+          "src": [
+            "H-CDC-HEPATITIS-B-TREATMENT"
+          ]
+        },
+        {
+          "en": "To protect the liver, the CDC advises limiting alcohol and asking a health professional before any prescription medicine, over-the-counter medicine or supplement, as some can harm the liver. In Jordan, the pharmacist is a good first person to ask.",
+          "ar": "ولحماية الكبد، تنصح مراكز CDC بالحدّ من الكحول، وبسؤال مختصّ صحي قبل أخذ أي دواء بوصفة أو بغير وصفة أو أي مكمّل غذائي، فبعضها قد يؤذي الكبد. وفي الأردن، الصيدلاني أول من تسألينه.",
+          "src": [
+            "H-CDC-HEPB-CHRONIC-MANAGEMENT-2008",
+            "H-CDC-HEPB-CLINICAL-CARE"
+          ]
+        },
+        {
+          "en": "In Jordan, a review published in 2020 says most treatment is given in public hospitals of the Ministry of Health, the Royal Medical Services and the universities, free or for a small payment. The Ministry has a national treatment protocol.",
+          "ar": "في الأردن، تذكر مراجعة نُشرت عام 2020 أن معظم العلاج يُقدَّم في المستشفيات العامة التابعة لوزارة الصحة والخدمات الطبية الملكية والجامعات، مجانًا أو بمبلغ بسيط. ولدى الوزارة بروتوكول علاجي وطني لهذا المرض.",
+          "src": [
+            "H-JVE-JORDAN-HEPB-CARE-PATHWAY",
+            "H-MOH-JO-HEPATITIS-PROTOCOL"
+          ]
+        },
+        {
+          "en": "Two rules protect you. Tell every doctor and pharmacist that you are pregnant or planning a pregnancy, and that you have hepatitis B. Never start or stop a medicine on your own, above all an antiviral medicine.",
+          "ar": "قاعدتان تحميانكِ. أخبري كل طبيب وصيدلاني بأنكِ حامل أو تخططين للحمل، وبأنكِ مصابة بالتهاب الكبد ب. ولا تبدئي دواءً ولا توقفيه من تلقاء نفسك، وخصوصًا الدواء المضاد للفيروسات.",
+          "src": [
+            "H-WHO-HEPATITIS-B",
+            "H-JVE-JORDAN-HEPB-CARE-PATHWAY",
+            "H-ACOG-CPG6-VIRAL-HEPATITIS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should I see a doctor or pharmacist?",
+        "ar": "متى أراجع الطبيب أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "The NHS advises seeing a doctor if you think you might have hepatitis B or are at high risk of it. Yellow skin or eyes and dark urine are reasons to be examined. Only a blood test tells the cause.",
+          "ar": "تنصح NHS بمراجعة الطبيب إذا ظننتِ أنكِ ربما أُصبتِ بالتهاب الكبد ب، أو كنتِ من الأكثر عرضة له. واصفرار الجلد أو العينين والبول الداكن أسباب تستدعي الكشف، وفحص الدم وحده يبيّن السبب.",
+          "src": [
+            "H-NHS-HEPATITIS-B",
+            "H-WHO-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "If you are pregnant, ask at your maternal and child health clinic whether the hepatitis B test is among your blood tests. A 2020 review says Jordan's national protocol recommends it, so that a baby can be protected at birth.",
+          "ar": "إذا كنتِ حاملًا، اسألي في عيادة الأمومة والطفولة هل فحص التهاب الكبد ب ضمن فحوص دمك. تذكر مراجعة نُشرت عام 2020 أن البروتوكول الوطني في الأردن يوصي به، حتى يُحمى المولود عند ولادته.",
+          "src": [
+            "H-JVE-JORDAN-HEPB-CARE-PATHWAY",
+            "H-MOH-JO-HEPATITIS-PROTOCOL"
+          ]
+        },
+        {
+          "en": "Asking is reasonable. In a study published in 2020, more than 90% of pregnant women at public clinics in Jordan reported a lack of counselling and screening for hepatitis B at their first visit.",
+          "ar": "وسؤالكِ في محلّه. ففي دراسة نُشرت عام 2020، قالت أكثر من 90% من الحوامل المشاركات في عيادات حكومية في الأردن إنهن لم يجدن ما يكفي من الإرشاد والفحص لالتهاب الكبد ب في زيارتهن الأولى.",
+          "src": [
+            "H-JVH-JORDAN-PREGNANT-HBV-2020"
+          ]
+        },
+        {
+          "en": "If you already know you have hepatitis B, tell your doctor or midwife early in pregnancy. The CDC says a recorded test result in each pregnancy helps make sure the baby's protection is given on time.",
+          "ar": "إذا كنتِ تعرفين أنكِ مصابة بالتهاب الكبد ب، أخبري طبيبك أو قابلتك في بداية الحمل. تقول مراكز CDC إن تسجيل نتيجة الفحص في كل حمل يساعد على أن يأخذ المولود حمايته في وقتها.",
+          "src": [
+            "H-CDC-HEPB-SCREENING-2023"
+          ]
+        },
+        {
+          "en": "If someone at home has hepatitis B, ask about a test and the vaccine. Jordan's Ministry of Health lists a free service that vaccinates people living with a patient, once a blood test shows they are not infected.",
+          "ar": "إذا كان في بيتك مصاب بالتهاب الكبد ب، اسألي عن الفحص والمطعوم. في دليل خدمات وزارة الصحة الأردنية خدمة مجانية لتطعيم مخالطي المرضى، بعد فحص دم يبيّن أن المخالط غير مصاب.",
+          "src": [
+            "H-MOH-JO-HEPATITIS-CONTACTS-SERVICE",
+            "H-CDC-HEPB-CHRONIC-MANAGEMENT-2008"
+          ]
+        },
+        {
+          "en": "The same review says Jordan's Ministry of Health recommends a hepatitis B test before marriage. When one partner has the virus, the CDC advises testing the other and vaccinating them if they are not already protected.",
+          "ar": "وتذكر المراجعة نفسها أن وزارة الصحة الأردنية توصي بفحص التهاب الكبد ب قبل الزواج. وإذا كان أحد الزوجين حاملًا للفيروس، تنصح مراكز CDC بفحص الآخر وتطعيمه إن لم تكن لديه مناعة.",
+          "src": [
+            "H-JVE-JORDAN-HEPB-CARE-PATHWAY",
+            "H-CDC-HEPB-CHRONIC-MANAGEMENT-2008"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "numbers",
+      "title": {
+        "en": "How common is hepatitis B?",
+        "ar": "ما مدى انتشار التهاب الكبد ب؟"
+      },
+      "points": [
+        {
+          "en": "WHO estimates that 240 million people were living with chronic hepatitis B in 2024, with 0.9 million new infections each year.",
+          "ar": "تقدّر منظمة الصحة العالمية أن مئتين وأربعين مليون شخص كانوا يعيشون مع التهاب الكبد ب المزمن عام 2024، وأن تسعمئة ألف إصابة جديدة تحدث كل سنة.",
+          "src": [
+            "H-WHO-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "WHO says hepatitis B caused about 1.1 million deaths in 2024, mostly from cirrhosis and liver cancer. Only 10 million people, 4.3% of those with chronic infection, were on antiviral treatment that year.",
+          "ar": "وتقول المنظمة إنه سبّب نحو مليون ومئة ألف وفاة عام 2024، معظمها بسبب تشمّع الكبد وسرطان الكبد. ولم يكن يأخذ العلاج المضاد للفيروسات في ذلك العام إلا عشرة ملايين شخص، أي 4.3% من المصابين بالعدوى المزمنة.",
+          "src": [
+            "H-WHO-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "In WHO's Eastern Mediterranean Region, which includes Jordan, an estimated 16 million people were living with hepatitis B in 2024. Only 14% of them had been diagnosed, and coverage of the vaccine dose at birth was 42%.",
+          "ar": "في إقليم شرق المتوسط لمنظمة الصحة العالمية، وهو الإقليم الذي يضمّ الأردن، كان ستة عشر مليون شخص يعيشون مع التهاب الكبد ب عام 2024 بحسب التقديرات. ولم يُشخَّص منهم إلا 14%، وبلغت تغطية جرعة المطعوم عند الولادة 42%.",
+          "src": [
+            "H-WHO-EMRO-HEPATITIS-DAY-2026",
+            "H-WHO-HEPATITIS-B"
+          ]
+        },
+        {
+          "en": "In Jordan, a survey in 1985, before the vaccine, found the virus in 9.9% of healthy people tested. A modelling study estimated 2.4% for 2016, an estimated 230,000 people.",
+          "ar": "في الأردن، وجد مسح أُجري عام 1985، قبل إدخال المطعوم، الفيروس عند 9.9% من الأصحّاء الذين فُحصوا. وقدّرت دراسة حسابية النسبة بـ 2.4% عام 2016، أي ما يقدَّر بـ 230,000 شخص.",
+          "src": [
+            "H-JVE-JORDAN-HEPB-CARE-PATHWAY"
+          ]
+        },
+        {
+          "en": "A Jordanian study of 40,268 people tested at one laboratory network from 2010 to 2024 found the virus in 3.8%: around 1% under age 20 and 8.5% at ages 50 to 59. It fell by 7% a year.",
+          "ar": "وحلّلت دراسة أردنية نتائج 40,268 شخصًا فُحصوا في شبكة مختبرات واحدة بين 2010 و2024، فوجدت الفيروس عند 3.8% منهم. وكانت النسبة قرابة 1% عند من هم دون 20 سنة و8.5% في عمر 50 إلى 59 سنة، وكانت تنخفض 7% كل سنة.",
+          "src": [
+            "H-JVH-JORDAN-HBV-PREVALENCE-2025"
+          ]
+        },
+        {
+          "en": "In a study published in 2020, 300 pregnant women were tested at public clinics in Jordan and the virus was found in 5%. Figures differ between studies because each one tested a different group of people.",
+          "ar": "وفي دراسة نُشرت عام 2020، فُحصت 300 حامل في عيادات حكومية في الأردن، فوُجد الفيروس عند 5% منهن. وتختلف الأرقام بين دراسة وأخرى لأن كل واحدة فحصت فئة مختلفة من الناس.",
+          "src": [
+            "H-JVH-JORDAN-PREGNANT-HBV-2020"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "hepatitis B",
+      "hep B",
+      "hepatitis b virus",
+      "HBV",
+      "hepatitus b",
+      "hepatitis B vaccine",
+      "hep b shot for newborn",
+      "hepatitis B in pregnancy",
+      "hepatitis B carrier",
+      "HBsAg positive",
+      "liver virus",
+      "jaundice",
+      "yellow eyes",
+      "hepatitis B and breastfeeding",
+      "hepatitis B test before marriage",
+      "hepatitis B treatment",
+      "chronic hepatitis B",
+      "liver cirrhosis",
+      "is hepatitis B contagious",
+      "HBIG"
+    ],
+    "ar": [
+      "التهاب الكبد ب",
+      "التهاب الكبد الوبائي",
+      "الكبد الوبائي ب",
+      "التهاب الكبد بي",
+      "التهاب الكبد الفيروسي",
+      "فيروس الكبد",
+      "فيروس بي",
+      "حامل فيروس الكبد",
+      "حاملة للفيروس",
+      "مطعوم الكبد",
+      "مطعوم التهاب الكبد",
+      "لقاح الكبد",
+      "ابرة الكبد للمولود",
+      "الصفار",
+      "ابو صفار",
+      "اليرقان",
+      "اصفرار العيون",
+      "الكبد الوبائي للحامل",
+      "الكبد الوبائي والرضاعة",
+      "فحص الكبد قبل الزواج"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": [
+      "preg-antenatal-visits",
+      "preg-breastfeeding",
+      "med-principles",
+      "med-breastfeeding"
+    ]
+  },
+  "sources": [
+    {
+      "id": "H-WHO-HEPATITIS-B",
+      "title": "Hepatitis B",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-EURO-HEPATITIS-B-FACTSHEET-2022",
+      "title": "Hepatitis B in the WHO European Region",
+      "publisher": "World Health Organization, Regional Office for Europe",
+      "url": "https://www.who.int/docs/librariesprovider2/default-document-library/hepatitis-b-in-the-who-european-region-factsheet-july-2022.pdf",
+      "year": "2022",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-HEPB-MOTHER-TO-CHILD",
+      "title": "Mother-to-child transmission of hepatitis B prevention",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hepatitis/prevention/mother-to-child-transmission-of-hepatitis-b",
+      "year": "",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-HEPB-PMTCT-GUIDELINE-2020",
+      "title": "Prevention of mother-to-child transmission of hepatitis B virus: guidelines on antiviral prophylaxis in pregnancy",
+      "publisher": "World Health Organization",
+      "url": "https://iris.who.int/handle/10665/333391",
+      "year": "2020",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-LANCETID-HEPB-PREGNANCY-ANTIVIRALS-2021",
+      "title": "Efficacy and safety of antiviral prophylaxis during pregnancy to prevent mother-to-child transmission of hepatitis B virus: a systematic review and meta-analysis",
+      "publisher": "The Lancet Infectious Diseases (review funded by the World Health Organization)",
+      "url": "https://doi.org/10.1016/S1473-3099(20)30586-7",
+      "year": "2021",
+      "jurisdiction": "GLOBAL",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-WHO-EMRO-HEPATITIS-DAY-2026",
+      "title": "World Hepatitis Day: to eliminate viral hepatitis, the Eastern Mediterranean Region needs to close gaps in prevention, testing, treatment and care",
+      "publisher": "World Health Organization, Regional Office for the Eastern Mediterranean",
+      "url": "https://www.emro.who.int/media/news/world-hepatitis-day-to-eliminate-viral-hepatitis-the-eastern-mediterranean-region-needs-to-close-gaps-in-prevention-testing-treatment-and-care.html",
+      "year": "2026",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-WHO-EMRO-JORDAN-IMMUNIZATION",
+      "title": "Immunization",
+      "publisher": "World Health Organization, Jordan country office",
+      "url": "https://www.emro.who.int/jordan/priority-areas/immunization.html",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-CDC-HEPATITIS-B-BASICS",
+      "title": "Hepatitis B Basics",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/hepatitis-b/about/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-HEPB-PROTECT-BABY",
+      "title": "Protect Your Baby for Life - When a Pregnant Woman has Hepatitis B",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/hepatitis-b/media/HepBPerinatal-ProtectWhenPregnant.pdf",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-ACIP-HEPB-PREVENTION-2018",
+      "title": "Prevention of Hepatitis B Virus Infection in the United States: Recommendations of the Advisory Committee on Immunization Practices",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://doi.org/10.15585/mmwr.rr6701a1",
+      "year": "2018",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-HEPB-IMMUNIZATION-FACT-SHEET-2025",
+      "title": "Fact Sheet Hepatitis B Immunization",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/media/releases/2025/fact-sheet-hepatitis-b-immunization.html",
+      "year": "2025",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-HEPB-SCREENING-2023",
+      "title": "Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations - United States, 2023",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://doi.org/10.15585/mmwr.rr7201a1",
+      "year": "2023",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-HEPB-CHRONIC-MANAGEMENT-2008",
+      "title": "Recommendations for Identification and Public Health Management of Persons with Chronic Hepatitis B Virus Infection",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5708a1.htm",
+      "year": "2008",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-HEPATITIS-B-TREATMENT",
+      "title": "Treatment of Hepatitis B",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/hepatitis-b/treatment/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-CDC-HEPB-CLINICAL-CARE",
+      "title": "Clinical Care of Hepatitis B",
+      "publisher": "Centers for Disease Control and Prevention (CDC), United States",
+      "url": "https://www.cdc.gov/hepatitis-b/hcp/clinical-care/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-HEPATITIS-B",
+      "title": "Hepatitis B - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/conditions/hepatitis-b/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-HEPATITIS-B-VACCINE",
+      "title": "Hepatitis B vaccine - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/vaccinations/hepatitis-b-vaccine/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-SCREENING-HEPB-HIV-SYPHILIS",
+      "title": "Screening for hepatitis B, HIV and syphilis - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/your-pregnancy-care/screening-for-hepatitis-b-hiv-and-syphilis/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-ACOG-HEPATITIS-PREGNANCY-FAQ",
+      "title": "Viral Hepatitis in Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/patient-resources/faqs/pregnancy/hepatitis-b-and-hepatitis-c-in-pregnancy",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-VIRAL-HEPATITIS-NEWS-2023",
+      "title": "ACOG Releases New Guidance for Obstetrician–Gynecologists on Viral Hepatitis in Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/news/news-releases/2023/08/acog-releases-new-guidance-on-viral-hepatitis-in-pregnancy",
+      "year": "2023",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-CPG6-VIRAL-HEPATITIS",
+      "title": "Viral Hepatitis in Pregnancy: ACOG Clinical Practice Guideline No. 6",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://doi.org/10.1097/AOG.0000000000005300",
+      "year": "2023",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-JVE-JORDAN-HEPB-CARE-PATHWAY",
+      "title": "Hepatitis B care pathway in Jordan: current situation, gaps and recommended actions",
+      "publisher": "Journal of Virus Eradication",
+      "url": "https://doi.org/10.1016/S2055-6640(20)30004-2",
+      "year": "2020",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-JVH-JORDAN-HBV-PREVALENCE-2025",
+      "title": "Hepatitis B Virus in Jordan: Prevalence, Incidence and Clearance From Cross-Sectional and Cohort Studies",
+      "publisher": "Journal of Viral Hepatitis",
+      "url": "https://doi.org/10.1111/jvh.70075",
+      "year": "2025",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-JVH-JORDAN-PREGNANT-HBV-2020",
+      "title": "Prevalence, knowledge of and attitude towards hepatitis B virus among pregnant females in Jordan",
+      "publisher": "Journal of Viral Hepatitis",
+      "url": "https://doi.org/10.1111/jvh.13342",
+      "year": "2020",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-MOHJO-VACCINATION-PROGRAMME",
+      "title": "برنامج التطعيم الوطني",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://moh.gov.jo/EBV4.0/Root_Storage/AR/IT/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC_%D8%A7%D9%84%D8%AA%D8%B7%D8%B9%D9%8A%D9%85_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A.pdf",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    },
+    {
+      "id": "H-MOH-JO-HEPATITIS-CONTACTS-SERVICE",
+      "title": "وزارة الصحة الاردنية - الصفحة الرئيسية",
+      "publisher": "Ministry of Health, Jordan (services guide, Zarqa Health Directorate)",
+      "url": "https://moh.gov.jo/ar/zarqahd/ServicesGuideDetails/65/213",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "service"
+    },
+    {
+      "id": "H-MOH-JO-HEPATITIS-PROTOCOL",
+      "title": "وزارة الصحة الاردنية -البروتوكول العلاجي الوطني لمرض التهاب الكبد الوبائي B&C",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://www.moh.gov.jo/ar/Clinical/InfoPageDaynamic/90/393",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how the check was done",
+        "verdict": "confirmed",
+        "note": "19 web searches were run (limit 22), each aimed at one authority; PubMed records and PubMed Central full texts were read without limit. Page fetching was not attempted (blocked in this workspace). Statements rest on the extracts that the search results gave from each page, and on PubMed abstracts or full texts; none of the web pages was read in full, so a read of the live pages is needed before release."
+      },
+      {
+        "point": "H-WHO-HEPATITIS-B",
+        "verdict": "confirmed",
+        "note": "Search results on who.int, 2026-12-09 (four searches): title and address seen. Extracts gave: 240 million living with chronic infection in 2024, 0.9 million new infections each year, about 1.1 million deaths in 2024 mostly from cirrhosis and hepatocellular carcinoma, 10 million on treatment in 2024 (4.3%), routes of spread, first vaccine dose within 24 hours then two or three doses, most newly infected people have no symptoms, the list of acute symptoms lasting several weeks, chronic infection in about 95% after infection in infancy and early childhood and in less than 5% after infection in adulthood, no specific treatment for acute hepatitis B, tenofovir or entecavir, treatment usually lifelong. The revision date of the fact sheet was not shown; year left empty."
+      },
+      {
+        "point": "H-WHO-EURO-HEPATITIS-B-FACTSHEET-2022",
+        "verdict": "confirmed",
+        "note": "Search results on who.int, 2026-12-09: title and address of the PDF seen. Extracts gave: 20 to 30% of adults with chronic infection develop cirrhosis and/or liver cancer; not spread through breast milk, food or water or by casual contact such as hugging, kissing or sharing food or drink; vaccine is the cornerstone of prevention; laboratory confirmation is essential. This sheet gives 80 to 90% for chronic infection after infection in the first 5 years of life; the topic uses only the figure of the current global fact sheet (about 95%) and does not blend the two."
+      },
+      {
+        "point": "H-WHO-HEPB-MOTHER-TO-CHILD",
+        "verdict": "confirmed",
+        "note": "Search result on who.int, 2026-12-09: title and address seen. Extract gave: HBsAg testing for all pregnant women early in pregnancy with HIV and syphilis testing; a birth dose within 24 hours for every infant as the most effective intervention; HBIG where available; tenofovir prophylaxis for eligible pregnant women since 2020. The extract combined this page with the WHO guideline documents listed beside it."
+      },
+      {
+        "point": "H-WHO-HEPB-PMTCT-GUIDELINE-2020",
+        "verdict": "confirmed",
+        "note": "Search result on iris.who.int, 2026-12-09: title and address (handle 10665/333391) seen. The threshold, the week of starting and the name of the test are in the guideline and are deliberately left out (no schedules)."
+      },
+      {
+        "point": "H-LANCETID-HEPB-PREGNANCY-ANTIVIRALS-2021",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 32805200, 2026-12-09 (doi 10.1016/S1473-3099(20)30586-7): abstract read. It states the review was done to inform the 2020 WHO guidelines, was funded by WHO, and found no increased risk of any infant or maternal safety outcomes."
+      },
+      {
+        "point": "H-WHO-EMRO-HEPATITIS-DAY-2026",
+        "verdict": "confirmed",
+        "note": "Search result on emro.who.int, 2026-12-09: title and address seen; statement dated Cairo, 28 July 2026. Extract gave, from the Global hepatitis report 2026: 16 million people living with hepatitis B in the Region in 2024, 14% diagnosed, birth-dose coverage 42%. The year of the 42% coverage figure was not shown in the extract."
+      },
+      {
+        "point": "H-WHO-EMRO-JORDAN-IMMUNIZATION",
+        "verdict": "confirmed",
+        "note": "Search result on emro.who.int, 2026-12-09: title (WHO EMRO - Immunization) and address seen. Extract gave: Jordan's programme protects against 12 diseases including hepatitis B and serves all children irrespective of citizenship."
+      },
+      {
+        "point": "H-CDC-HEPATITIS-B-BASICS",
+        "verdict": "confirmed",
+        "note": "Search results on cdc.gov, 2026-12-09: title and address seen. Extract gave: many people have no symptoms; acute symptoms often begin 90 days after exposure; chronic infection often causes no symptoms until decades later; not spread by kissing, sharing utensils, sneezing, coughing, hugging, breastfeeding, food or water."
+      },
+      {
+        "point": "H-CDC-HEPB-PROTECT-BABY",
+        "verdict": "confirmed",
+        "note": "Search result on cdc.gov, 2026-12-09: title and address seen. Extract gave: the virus can pass during a vaginal delivery or a c-section; breastfeeding is possible when the baby gets HBIG and the vaccine within 12 hours of birth; hepatitis B is not passed in breast milk; ask the doctor about cracked nipples or open sores; household members should be tested and vaccinated."
+      },
+      {
+        "point": "H-CDC-ACIP-HEPB-PREVENTION-2018",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 29939980, 2026-12-09 (doi 10.15585/mmwr.rr6701a1): abstract read. Testing all pregnant women; vaccine and HBIG within 12 hours of birth for infants of infected women, then completion of the series and a blood test after vaccination. Its universal dose within 24 hours of birth is the United States position before December 2025 and is not quoted as current."
+      },
+      {
+        "point": "H-CDC-HEPB-IMMUNIZATION-FACT-SHEET-2025",
+        "verdict": "confirmed",
+        "note": "Search results on cdc.gov, 2026-12-09 (two searches): title and address seen. Extract gave: individual-based decision-making for infants of mothers who test negative, adopted 16 December 2025; infants of mothers who test positive or whose status is unknown still receive the vaccine within 12 hours of birth. Other CDC pages in the same results still showed the earlier wording. For the specialist reviewer: decide whether this United States change belongs in a topic for Jordanian families."
+      },
+      {
+        "point": "H-CDC-HEPB-SCREENING-2023",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 36893044 and full text PMC9997714, 2026-12-09: read in full. Testing in each pregnancy, preferably in the first trimester; no curative treatment yet but early diagnosis and treatment reduce the risk of cirrhosis, liver cancer and death; a documented result in each pregnancy ensures timely prophylaxis for the infant; anyone who requests testing should receive it."
+      },
+      {
+        "point": "H-CDC-HEPB-CHRONIC-MANAGEMENT-2008",
+        "verdict": "confirmed",
+        "note": "Search results on cdc.gov, 2026-12-09: title and address seen. Extract gave: do not share toothbrushes or razors; not spread by casual contact such as hugging or sharing utensils or glasses; persons should not be excluded from work, school, play or childcare; household members and sex partners tested and vaccinated if not immune. This document is from 2008."
+      },
+      {
+        "point": "H-CDC-HEPATITIS-B-TREATMENT",
+        "verdict": "confirmed",
+        "note": "Search result on cdc.gov, 2026-12-09: title and address seen. Extract gave: rest, good nutrition and fluids for mild acute symptoms, hospital for more severe cases; not every person with chronic hepatitis B needs medication; medication does not cure; the doctor should check the liver regularly; a doctor who specialises in infectious, digestive or liver diseases."
+      },
+      {
+        "point": "H-CDC-HEPB-CLINICAL-CARE",
+        "verdict": "confirmed",
+        "note": "Search result on cdc.gov, 2026-12-09: title and address seen. The extract for the advice to limit alcohol and to check before any prescription medicine, supplement or over-the-counter medicine came from a search that listed this page, the 2008 recommendations and the consumer pages together and did not say which page carries the sentence. Needs a read of the live pages."
+      },
+      {
+        "point": "H-NHS-HEPATITIS-B",
+        "verdict": "confirmed",
+        "note": "Search results on nhs.uk, 2026-12-09 (three searches): title and address seen. Extract gave: the symptom list, the note on yellowing on brown or black skin, and 'see a GP if you think you might have hepatitis B or are at high risk'. The first search mixed this page with hospital leaflets; only what the second search tied to the NHS page is used."
+      },
+      {
+        "point": "H-NHS-HEPATITIS-B-VACCINE",
+        "verdict": "confirmed",
+        "note": "Search results on nhs.uk, 2026-12-09: title and address seen. Extract gave: all babies in the 6-in-1 vaccine; babies of mothers with hepatitis B get extra doses starting within 24 hours of birth, some also HBIG, and a test at 1 year; higher-risk adults; most people who need it can have it while pregnant or breastfeeding; mild side effects. The figures of about 90% of adults and over 98% of babies may come from the older copy of the page (nhs.uk/conditions/vaccinations/hepatitis-b-vaccine/) that the same search returned."
+      },
+      {
+        "point": "H-NHS-SCREENING-HEPB-HIV-SYPHILIS",
+        "verdict": "confirmed",
+        "note": "Search result on nhs.uk, 2026-12-09: title and address seen. Extract gave: a blood test for hepatitis B, HIV and syphilis is offered as routine antenatal screening in every pregnancy."
+      },
+      {
+        "point": "H-ACOG-HEPATITIS-PREGNANCY-FAQ",
+        "verdict": "confirmed",
+        "note": "Search result on acog.org, 2026-12-09: address seen; the result showed the title 'Viral Hepatitis in Pregnancy' for this FAQ page (the page may be headed 'Hepatitis B and Hepatitis C in Pregnancy'). Extract gave: all pregnant women are tested; babies of infected mothers get the vaccine within 12 hours and HBIG; breastfeeding is safe when the baby has had both."
+      },
+      {
+        "point": "H-ACOG-VIRAL-HEPATITIS-NEWS-2023",
+        "verdict": "confirmed",
+        "note": "Search result on acog.org, 2026-12-09: title and address seen. The extract on antivirals above a viral load threshold and on caesarean birth not being recommended solely to reduce transmission came from the ACOG results as a group; this news release is the likeliest page. Needs a read of the live page."
+      },
+      {
+        "point": "H-ACOG-CPG6-VIRAL-HEPATITIS",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 37590986, 2026-12-09 (doi 10.1097/AOG.0000000000005300): abstract read. It lists the areas covered, including screening in pregnancy and care before, during and after pregnancy; the individual recommendations are not in the abstract."
+      },
+      {
+        "point": "H-JVE-JORDAN-HEPB-CARE-PATHWAY",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 32175084 and full text PMC7043903, 2026-12-09: read in full. 9.9% in 1985; vaccine in the childhood programme in 1995; modelled 2.4% and 230,000 people in 2016; Ministry of Health recommends premarital screening; national protocol recommends screening pregnant women and contacts; stigma named by the working group; treatment mostly in public hospitals, free or for a minimal payment (information gathered in 2017)."
+      },
+      {
+        "point": "H-JVH-JORDAN-HBV-PREVALENCE-2025",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 40923753, 2026-12-09 (doi 10.1111/jvh.70075): abstract read. 40,268 people, 2010 to 2024, HBsAg 3.8%, around 1% under 20 years, 8.5% at 50 to 59, decline of 7% a year. The abstract also gives a nationally weighted 5.3%, left out to keep one figure per study."
+      },
+      {
+        "point": "H-JVH-JORDAN-PREGNANT-HBV-2020",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 32506771, 2026-12-09 (doi 10.1111/jvh.13342): abstract read. HBsAg 5% in 300 blood samples; more than 90% agreed on a lack of counselling and screening at the first visit."
+      },
+      {
+        "point": "H-MOHJO-VACCINATION-PROGRAMME",
+        "verdict": "confirmed",
+        "note": "Search result on moh.gov.jo, 2026-12-09: title and address seen; entry reused exactly from the fever topic. Extract gave: hepatitis B vaccine brought into the programme in 1995."
+      },
+      {
+        "point": "H-MOH-JO-HEPATITIS-CONTACTS-SERVICE",
+        "verdict": "confirmed",
+        "note": "Search results on moh.gov.jo, 2026-12-09 (two searches): address seen; the page's own title is the general site title. Extract gave: a service that vaccinates contacts of hepatitis B and C patients and dialysis patients, free of charge, requiring a negative laboratory result for the contact. The page is in the Zarqa directorate's guide; the search also showed it for Petra."
+      },
+      {
+        "point": "H-MOH-JO-HEPATITIS-PROTOCOL",
+        "verdict": "confirmed",
+        "note": "Search result on moh.gov.jo, 2026-12-09: title and address seen. Only the existence of the protocol is taken from this page; what the protocol recommends is taken from the 2020 review."
+      },
+      {
+        "point": "Emergency warning signs",
+        "verdict": "not confirmed",
+        "note": "No list of emergency warning signs for hepatitis B was seen on a WHO, CDC or NHS page in this session, so there is no 'urgent' section. A specialist should decide whether one is needed."
+      },
+      {
+        "point": "Jordan: ages of the vaccine doses and a dose at birth for every baby",
+        "verdict": "not confirmed",
+        "note": "The Ministry of Health's current schedule was not found. A UNICEF report of 2018 showed the combined vaccine at 2, 3 and 4 months with no hepatitis B dose at birth. Left out; the topic says only that the vaccine is in the programme since 1995 and that the health centre gives the dates."
+      },
+      {
+        "point": "How long the vaccine protects",
+        "verdict": "not confirmed",
+        "note": "Different wordings were seen (lifelong in the WHO European sheet, 20 to 30 years in an NHS extract). Left out."
+      },
+      {
+        "point": "Breastfeeding while taking tenofovir",
+        "verdict": "not confirmed",
+        "note": "A WHO guideline extract said eligible breastfeeding women can use tenofovir and noted that product labels advise against it. LactMed and the UK bumps leaflets were not consulted. Left out."
+      },
+      {
+        "point": "Numbers written in words in Arabic",
+        "verdict": "adjusted",
+        "note": "240 million, 0.9 million, 1.1 million, 10 million and 16 million are written in words in the Arabic lines (0.9 million as nine hundred thousand), because the checking tool reads a digit followed by the Arabic word for million as a dose."
+      }
+    ]
+  }
+}

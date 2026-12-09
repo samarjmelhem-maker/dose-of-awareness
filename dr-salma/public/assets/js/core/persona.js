@@ -574,8 +574,7 @@ const LINKS = {
   pointer: { ar: ["الجزء الذي يجيب عن هذا:"], en: ["The part that answers this:"] },
   bring: { ar: ["للزيارة:"], en: ["For the visit:"] },
   protects: { ar: ["ما الذي تحمي منه هذه المطاعيم:"], en: ["What these vaccines protect against:"] },
-  listed: { ar: ["الزيارات التي تذكره في جدول الأردن:"], en: ["The visits that list it in Jordan's schedule:"] },
-  stage: { ar: ["ومن الأسئلة التي تخصّ هذه المرحلة:"], en: ["Also asked at this stage:"] }
+  listed: { ar: ["الزيارات التي تذكره في جدول الأردن:"], en: ["The visits that list it in Jordan's schedule:"] }
 };
 export function link(key, lang, avoid = "", seed = "") {
   const l = pick(lang);
@@ -606,6 +605,12 @@ export const CHIPS = {
 const CLOSE_QUESTION = { ar: "أيّ هذين أقرب إلى سؤالك؟", en: "Which of these is closer to your question?" };
 export function closeQuestion(lang) {
   return CLOSE_QUESTION[pick(lang)];
+}
+
+// Asked when a question is about the childhood visits and no age was given. The options are the visits themselves.
+const AGE_QUESTION = { ar: "كم عمر الطفل؟", en: "How old is the child?" };
+export function ageQuestion(lang) {
+  return AGE_QUESTION[pick(lang)];
 }
 
 // Said when "more detail" is asked and everything reviewed on the point has been given.

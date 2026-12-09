@@ -99,6 +99,12 @@ export function mount(root, ctx) {
               if (box.checked) now.add(item.id); else now.delete(item.id);
               store.set("visitChecks", Array.from(now));
               paintReset();
+              // The last box was ticked: everything is ready for the visit, and Dr Salma celebrates it once.
+              const every = list.reduce((sum, g) => sum + g.items.length, 0);
+              if (box.checked && every > 0 && now.size >= every && list.every((g) => g.items.every((it) => now.has(it.id)))) {
+                try { if (typeof ctx.avatarMoment === "function") ctx.avatarMoment("celebrate"); } catch (e) { /* the list is complete anyway */ }
+                ctx.announce(t("visit.allReady"));
+              }
             });
             return el("li", null, el("label", { class: "vcheck__item", for: "vc-" + item.id }, box, el("span", { text: item[lang] || item.en || "" })));
           })),

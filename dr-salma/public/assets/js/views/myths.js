@@ -69,7 +69,12 @@ export function mount(root, ctx) {
   function next() {
     kept.given = null;
     kept.at += 1;
-    if (kept.at >= kept.order.length) { kept.done = true; finish(); }
+    if (kept.at >= kept.order.length) {
+      kept.done = true;
+      finish();
+      // The round is finished: Dr Salma celebrates it (in her small window, since this is not her own screen).
+      try { if (typeof ctx.avatarMoment === "function") ctx.avatarMoment("celebrate"); } catch (e) { /* the score shows anyway */ }
+    }
     render();
     const focus = root.querySelector(".mcard__statement, .mend__score");
     if (focus) focus.focus({ preventScroll: true });

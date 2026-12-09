@@ -381,6 +381,11 @@ function ready(index) {
   return index;
 }
 
+// True once every part of the index is in place (always true for an index built in one go).
+export function indexReady(index) {
+  return !!index && !index[PENDING];
+}
+
 // The index, built in one go.
 export function createIndex(kb, health) {
   const index = emptyIndex(kb, health);

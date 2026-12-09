@@ -245,6 +245,36 @@ const SHELL = [
   "assets/img/icons/icon-192.png",
 ];
 const SAVED_KINDS = /\.(html|js|mjs|css|json|webmanifest|woff2|svg|png|jpe?g|webp|glb|gltf|bin|ktx2|wasm)$/i;
+// Kept in public/ for other tools, never asked for by the app itself: not worth a place on the phone.
+const NOT_USED_BY_THE_APP = ["assets/data/kb.json"];
+
+// The files of the first screen (the frame, her greeting, her drawn figure). They are saved before anything else,
+// so that the app opens at once on the next visit even if the rest was still on its way. Everything else follows
+// in this order: the knowledge and the conversation part, the other screens, then her 3D form.
+const FIRST_SCREEN = [
+  "index.html",
+  "manifest.webmanifest",
+  "assets/css/app.css",
+  "assets/css/avatar.css",
+  "assets/js/app.js",
+  "assets/js/config.js",
+  "assets/js/i18n.js",
+  "assets/js/core/store.js",
+  "assets/js/core/persona.js",
+  "assets/js/core/text.js",
+  "assets/js/views/talk.js",
+  "assets/js/avatar/index.js",
+  "assets/js/avatar/look.js",
+  "assets/js/avatar/lipsync.js",
+  "assets/js/avatar/math.js",
+  "assets/js/avatar/flat/",
+  "assets/fonts/alexandria-arabic.woff2",
+  "assets/fonts/alexandria-latin.woff2",
+  "assets/img/icons/icon.svg",
+];
+const LATER_ORDER = ["assets/js/core/", "assets/js/server-flag.js", "assets/data/", "assets/css/", "assets/js/i18n", "assets/js/views/", "assets/fonts/", "assets/voice/", "assets/img/", "assets/js/avatar/three/", "assets/vendor/three/"];
+const inList = (list, rel) => list.some((entry) => (entry.endsWith("/") ? rel.startsWith(entry) : rel === entry));
+const laterRank = (rel) => { const at = LATER_ORDER.findIndex((entry) => rel.startsWith(entry)); return at < 0 ? LATER_ORDER.length - 2.5 : at; };
 const TOO_BIG = 6 * 1024 * 1024;
 
 async function shellFiles(files) {
@@ -267,7 +297,7 @@ async function shellFiles(files) {
   }
   for (const file of files) {
     const wanted = SHELL.some((entry) => (entry.endsWith("/") ? file.rel.startsWith(entry) : file.rel === entry));
-    if (!wanted || !SAVED_KINDS.test(file.rel)) continue;
+    if (!wanted || !SAVED_KINDS.test(file.rel) || NOT_USED_BY_THE_APP.includes(file.rel)) continue;
     const trial = /^assets\/js\/(avatar-[^/]+)\//.exec(file.rel);
     if (trial && !trials.get(trial[1])) {
       left.push(`${file.rel} (trial version, used only by a test page)`);
@@ -282,36 +312,54 @@ async function shellFiles(files) {
   return { chosen, left };
 }
 
-function offlineFile(version, list) {
-  return `/* Dr Salma: lets the app open without a connection. Written by tools/build-app.mjs (npm run build); do not edit by hand.
-   Pages, scripts, styles and data come from the network first, so a visit never mixes a new page with old code;
-   the saved copy is used when the network fails or is very slow. Fonts, pictures and the 3D library come from the
-   saved copy. Requests to other hosts, sound, video, partial downloads and the live conversation's own files are
-   never touched. */
+function offlineFile(version, first, later) {
+  return `/* Dr Salma: lets the app open at once on a second visit, and without a connection.
+   Written by tools/build-app.mjs (npm run build); do not edit by hand.
+   - The files of the first screen are saved first; the knowledge, the other screens and the 3D form follow, one
+     after another, so that the saving never competes with what the person is doing.
+   - The page itself, the settings file (config.js), the server flag and the phone card come from the network
+     first, so a change of settings shows at the next opening; the saved copy answers when the network fails or
+     is slow.
+   - Programs, styles, knowledge, fonts and pictures come from the saved copy. Every change to the app gives the
+     saved copy a new name; a new copy takes over only when the app is opened again, so one visit never mixes old
+     and new files.
+   - Never touched: the campaign server (api/ and admin), other hosts, sound, video, partial downloads and the
+     live conversation's own files. */
 const VERSION = ${JSON.stringify(version)};
-const SHELL = ${JSON.stringify(list)};
+const FIRST = ${JSON.stringify(first)};
+const LATER = ${JSON.stringify(later)};
 const SCOPE = new URL("./", self.location.href);
 const MEDIA = /\\.(?:mp3|m4a|aac|ogg|oga|opus|wav|flac|mp4|m4v|webm|mov)$/i;
-const FRESH = /\\.(?:html|js|mjs|css|json|webmanifest)$/i;
-const KEPT = /\\.(?:woff2?|ttf|otf|png|jpe?g|webp|gif|svg|ico|glb|gltf|bin|ktx2)$/i;
-const WAIT = 4000;
+const FRESH = /(?:\\.html|\\/assets\\/js\\/config\\.js|\\/assets\\/js\\/server-flag\\.js|\\.webmanifest)$/i;
+const KEPT = /\\.(?:js|mjs|css|json|woff2?|ttf|otf|png|jpe?g|webp|gif|svg|ico|glb|gltf|bin|ktx2|wasm)$/i;
+const SERVER = /^(?:api|admin)(?:\\/|$)/i;
+const WAIT = 3000;
 
 const open = () => caches.open(VERSION);
 const keyOf = (url) => url.origin + url.pathname;
-const fill = (cache) => Promise.all(SHELL.map((file) => cache.add(new Request(file, { cache: "reload" })).catch(() => null)));
+const add = (cache, file) => cache.add(new Request(file, { cache: "no-cache" })).catch(() => null);
+const fill = (cache, list) => Promise.all(list.map((file) => add(cache, file)));
+/* One after another, and only what is not saved yet. */
+const fillSlowly = (cache, list) => list.reduce((chain, file) => chain.then(() => cache.match(new URL(file, SCOPE).href).then((hit) => (hit ? null : add(cache, file)))), Promise.resolve());
 /* If the saved copy was cleared (another page of the same site may do that), it is filled again. */
-const refill = () => open().then((cache) => cache.match("index.html").then((hit) => (hit ? null : fill(cache))));
+const refill = () => open().then((cache) => cache.match(new URL("index.html", SCOPE).href).then((hit) => (hit ? null : fill(cache, FIRST))).then(() => fillSlowly(cache, LATER)));
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(open().then(fill).then(() => self.skipWaiting()));
+  event.waitUntil(
+    open()
+      /* A first installation starts working at once; the rest is saved after it. A newer copy is saved whole and
+         then waits until the app is opened again. */
+      .then((cache) => fill(cache, FIRST).then(() => (self.registration.active ? fillSlowly(cache, LATER) : self.skipWaiting())))
+  );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((names) => Promise.all(names.filter((name) => name.startsWith("drsalma-") && name !== VERSION).map((name) => caches.delete(name))))
-      .then(refill)
       .then(() => self.clients.claim())
+      .then(() => open())
+      .then((cache) => fillSlowly(cache, LATER))
   );
 });
 
@@ -322,10 +370,10 @@ function keep(url, response) {
 }
 
 function saved(url, page) {
-  return open().then((cache) => cache.match(keyOf(url)).then((hit) => hit || (page ? cache.match("index.html") : undefined)));
+  return open().then((cache) => cache.match(keyOf(url)).then((hit) => hit || (page ? cache.match(new URL("index.html", SCOPE).href) : undefined)));
 }
 
-/* Network first. A saved copy answers if the network fails, or has not answered after four seconds. */
+/* Network first. A saved copy answers if the network fails, or has not answered after three seconds. */
 function fresh(event, url, page) {
   const network = fetch(event.request).then((response) => {
     event.waitUntil(keep(url, response));
@@ -354,15 +402,17 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
+  const inside = url.pathname.slice(SCOPE.pathname.length);
+  if (SERVER.test(inside)) return;
   if (request.headers.has("range")) return;
   if (request.destination === "audio" || request.destination === "video" || MEDIA.test(url.pathname)) return;
   if (url.pathname.includes("/assets/vendor/voice/")) return;
   const page = request.mode === "navigate";
   if (page) event.waitUntil(refill());
-  if (url.pathname.includes("/assets/vendor/three/") || KEPT.test(url.pathname)) {
-    event.respondWith(kept(event, url));
-  } else if (page || FRESH.test(url.pathname)) {
+  if (page || FRESH.test(url.pathname)) {
     event.respondWith(fresh(event, url, page));
+  } else if (KEPT.test(url.pathname)) {
+    event.respondWith(kept(event, url));
   }
 });
 `;
@@ -377,12 +427,17 @@ async function writeOfflineFile() {
   }
   const version = "drsalma-" + hash.digest("hex").slice(0, 12);
   const { chosen, left } = await shellFiles(files);
-  const text = offlineFile(version, chosen.map((file) => file.rel));
+  const first = chosen.filter((file) => inList(FIRST_SCREEN, file.rel)).map((file) => file.rel);
+  const later = chosen.filter((file) => !inList(FIRST_SCREEN, file.rel)).map((file) => file.rel)
+    .sort((a, b) => laterRank(a) - laterRank(b) || (a < b ? -1 : a > b ? 1 : 0));
+  const text = offlineFile(version, first, later);
   const target = path.join(pub, "sw.js");
   const before = await readFile(target, "utf8").catch(() => "");
   if (before !== text) await writeFile(target, text);
   const bytes = chosen.reduce((sum, file) => sum + file.size, 0);
-  notes.push(`public/sw.js ${before === text ? "is already up to date" : "was written"}: saved copy ${version}, ${chosen.length} files (${kilobytes(bytes)}) saved in advance.`);
+  const firstBytes = chosen.filter((file) => first.includes(file.rel)).reduce((sum, file) => sum + file.size, 0);
+  notes.push(`public/sw.js ${before === text ? "is already up to date" : "was written"}: saved copy ${version}, ${chosen.length} files (${kilobytes(bytes)}) saved in advance; the ${first.length} files of the first screen (${kilobytes(firstBytes)}) are saved first.`);
+  for (const entry of FIRST_SCREEN) if (!chosen.some((file) => (entry.endsWith("/") ? file.rel.startsWith(entry) : file.rel === entry))) notes.push(`A file of the first screen is missing from public/: ${entry}`);
   if (!chosen.some((file) => file.rel === "index.html")) notes.push("public/index.html does not exist yet: the offline file will be complete once the page is there. Run the build again then.");
   for (const item of left) notes.push("Not saved in advance: " + item);
   return new Set(chosen.map((file) => file.rel));

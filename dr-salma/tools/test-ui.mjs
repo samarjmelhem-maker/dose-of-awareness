@@ -210,10 +210,80 @@ async function scanContrast(page, label) {
   return found;
 }
 
-// The test figure that stands in for the character where a check looks at the screen's own wiring.
-const figure = fs.readFileSync(path.join(here, "standin", "avatar-standin.js"), "utf8");
+// The test figure that stands in for the character where a check looks at the screen's own wiring. TEST ONLY: it is
+// served in place of assets/js/avatar/index.js for those checks and is never shipped. It draws nothing; it records
+// what the screen asks of it and answers as the real character does: drawn at first, 3D for her entrance when the
+// policy and the "device" allow it, back to the drawn form when she settles or is paused.
+const figure = `
+export async function createAvatar(container, options = {}) {
+  const box = document.createElement("div");
+  box.className = "avatar-standin";
+  container.appendChild(box);
+  const control = document.createElement("button");
+  control.type = "button";
+  control.className = "s-avatar-tap";
+  control.setAttribute("aria-label", options.label || "");
+  box.appendChild(control);
+  const modeFns = new Set();
+  const qualityFns = new Set();
+  const pol = options.policy || {};
+  const log = { gestures: [], faces: [], states: [], modes: [], moments: [], acks: 0, settles: 0, resizes: 0, paused: false, entrance: 0, reacts: 0, options, policy: pol, where: [] };
+  window.__avatarStandin = log;
+  const webgl = window.__standinNoWebGL !== true;
+  let mode = "2d";
+  let choice = options.choice || null;
+  const show = (next, by) => { mode = next; box.dataset.mode = mode; for (const fn of modeFns) fn(mode, { by }); };
+  const place = () => (box.closest(".peek") ? "peek" : box.closest(".stage") ? "stage" : "nowhere");
+  control.addEventListener("click", () => { log.reacts++; });
+  const avatar = {
+    get isWebGL() { return webgl; },
+    get mode() { return mode; },
+    get choice() { return choice; },
+    get capable() { return webgl && pol.allow3d !== false; },
+    get control() { return control; },
+    setLabel(text) { control.setAttribute("aria-label", text); },
+    setState(state) { log.states.push(state); },
+    gesture(name) { log.gestures.push(name); log.where.push(place()); },
+    setExpression(name) { log.faces.push(name); },
+    speak: { fromLevel() {}, fromFrequency() {}, fromText() { return { duration: 0 }; }, hold() {}, stop() {} },
+    autoGesture() { return ""; },
+    lookAt() {},
+    resize() { log.resizes++; },
+    pause() { log.paused = true; if (mode === "3d" && choice !== "3d") show("2d", "hidden"); },
+    resume() { log.paused = false; },
+    destroy() { box.remove(); },
+    snapshot() { return null; },
+    react() { return ""; },
+    habit() { return ""; },
+    setPointTo() {},
+    prepare3d() {},
+    setMode(next) {
+      const want = next === "3d" ? "3d" : "2d";
+      log.modes.push(want);
+      if (want === "3d" && !webgl) return Promise.resolve(mode);
+      choice = want;
+      show(want, "person");
+      return Promise.resolve(mode);
+    },
+    onMode(fn) { modeFns.add(fn); return () => modeFns.delete(fn); },
+    onQuality(fn) { qualityFns.add(fn); return () => qualityFns.delete(fn); },
+    entrance() {
+      log.entrance++;
+      if (webgl && pol.first === "3d" && pol.allow3d !== false && choice !== "2d") show("3d", "entrance");
+      return new Promise((done) => setTimeout(() => done(mode), 200));
+    },
+    settle() { log.settles++; if (!choice && pol.then !== "3d" && mode === "3d") show("2d", "settle"); return Promise.resolve(mode); },
+    moment(name) { log.moments.push(name); log.where.push(place()); return Promise.resolve({ mode, gesture: name }); },
+    acknowledge() { log.acks++; },
+    // for the checks: the character part finds this device too slow for 3D
+    tooSlow() { for (const fn of qualityFns) fn({ level: "2d", step: 3, reason: "slow-frames", frameMs: 60, fellBack: true }); if (choice !== "3d") show("2d", "quality"); }
+  };
+  window.__avatarStandinApi = avatar;
+  box.dataset.mode = mode;
+  return avatar;
+}`;
 const withFigure = (page) => page.route("**/assets/js/avatar/index.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: figure }));
-const stageNow = (page) => page.evaluate(() => ({ dock: document.querySelector(".talk").dataset.dock, seg: !document.querySelector(".seg").hidden, mode: document.querySelector(".avatar-standin").dataset.mode, asked: window.__avatarStandin.options.mode, entrance: window.__avatarStandin.entrance, modes: window.__avatarStandin.modes.join(","), kept: localStorage.getItem("drsalma.avatarMode") }));
+const stageNow = (page) => page.evaluate(() => ({ dock: document.querySelector(".talk").dataset.dock, seg: !document.querySelector(".seg").hidden, mode: document.querySelector(".avatar-standin").dataset.mode, policy: window.__avatarStandin.policy, choice: window.__avatarStandin.options.choice || null, entrance: window.__avatarStandin.entrance, modes: window.__avatarStandin.modes.join(","), settles: window.__avatarStandin.settles, acks: window.__avatarStandin.acks, kept: localStorage.getItem("drsalma.avatarMode") }));
 
 /* ───────────── 1. both languages, phone and wide screen ───────────── */
 
@@ -769,96 +839,224 @@ await check("Dr Salma herself: 3D entrance, then the drawn form, and the 3D / 2D
   return seg ? null : { detail: "the 3D form is not available in this browser, so the switch stays hidden" };
 });
 
-await check("her window, with a test figure: drawn at once, 3D entrance on a first visit, settling, the remembered 3D / 2D switch, gestures from other screens", async () => {
+await check("her window, with a test figure: drawn at once, the policy she is given, her entrance on a first visit, a nod for a question, settling, the remembered 3D / 2D switch", async () => {
   const { page, errors, close } = await open({ lang: "ar", firstVisit: true, before: withFigure });
   await page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
   await page.waitForFunction(() => window.__avatarStandin && window.__avatarStandin.entrance === 1);
   let seen = await stageNow(page);
-  need(seen.asked === "2d", "she must be asked for in her drawn form first, so that she is on screen at once: " + JSON.stringify(seen));
+  const pol = seen.policy || {};
+  need(pol.first === "3d" && pol.then === "2d" && pol.backTo2dMs === 20000 && pol.moments === true && pol.allow3d === true && pol.preload === false, "the policy from the settings did not reach her: " + JSON.stringify(pol));
+  need(seen.choice === null, "a first visit has no remembered choice: " + JSON.stringify(seen));
   need(seen.dock === "full" && seen.mode === "3d" && seen.seg, "a first visit should open large, with her 3D entrance and the switch: " + JSON.stringify(seen));
   const box = await page.evaluate(() => { const r = document.querySelector(".stage").getBoundingClientRect(); return r.height / window.innerHeight; });
   need(box > 0.5 && box < 0.6, "her window should take about 56% of the phone screen for the entrance, it takes " + Math.round(box * 100) + "%");
-  // first question: she settles into the drawn form and the window makes room
+  need(await page.evaluate(() => localStorage.getItem("drsalma.met")) === "true", "the first visit was not remembered");
+  // first question: she nods, settles into the drawn form and the window makes room
   const before = await ask(page, "هل مطعوم الإنفلونزا يسبب الإنفلونزا؟");
   await answered(page, before);
   await page.waitForFunction(() => document.querySelector(".avatar-standin").dataset.mode === "2d" && document.querySelector(".talk").dataset.dock === "docked");
-  need(await page.evaluate(() => localStorage.getItem("drsalma.avatarMode")) === null, "settling by itself must not be stored as the person's choice");
+  seen = await stageNow(page);
+  need(seen.acks >= 1, "she did not nod when the question arrived");
+  need(seen.settles >= 1, "she was not told that the conversation rests");
+  need(seen.kept === null, "settling by itself must not be stored as the person's choice");
+  need(await page.evaluate(() => document.activeElement && document.activeElement.id === "talk-q"), "her reactions moved the keyboard focus away from the question field");
   // the person chooses 3D: remembered, and the window grows to its middle size
   await page.click('.seg [data-mode="3d"]');
   await page.waitForFunction(() => document.querySelector('.seg [data-mode="3d"]').getAttribute("aria-pressed") === "true" && document.querySelector(".talk").dataset.dock === "mid");
   need(/3d/.test(await page.evaluate(() => localStorage.getItem("drsalma.avatarMode") || "")), "the chosen form is not remembered");
-  // away from the conversation she pauses and gives 3D back; on return she is in the chosen form again
+  // away from the conversation she pauses; on return she runs again and is told her size
   await page.evaluate(() => { location.hash = "#about"; });
-  await page.waitForFunction(() => window.__avatarStandin.paused === true && document.querySelector(".avatar-standin").dataset.mode === "2d");
+  await page.waitForFunction(() => window.__avatarStandin.paused === true);
   await page.evaluate(() => { location.hash = "#talk"; });
-  await page.waitForFunction(() => window.__avatarStandin.paused === false && document.querySelector(".avatar-standin").dataset.mode === "3d");
-  seen = await page.evaluate(() => ({ resizes: window.__avatarStandin.resizes }));
-  need(seen.resizes >= 1, "she was not told that her window changed size");
-  // a gesture asked by another screen is played when the conversation is shown again
-  await page.evaluate(() => { location.hash = "#myths"; });
-  await page.waitForSelector("#view-other .mcard [data-say]");
-  const moves = await page.evaluate(() => window.__avatarStandin.gestures.length);
-  await page.click("#view-other .mcard [data-say='fact']");
-  await page.evaluate(() => { location.hash = "#talk"; });
-  await page.waitForFunction((n) => window.__avatarStandin.gestures.slice(n).some((name) => name === "nod" || name === "shake"), moves, { timeout: 5000 });
+  await page.waitForFunction(() => window.__avatarStandin.paused === false);
+  need((await page.evaluate(() => window.__avatarStandin.resizes)) >= 1, "she was not told that her window changed size");
   await close();
   need(!errors.length, "console: " + errors.join(" | "));
-  // the next visit: no second entrance, the remembered form straight away
+  // the next visit: no second entrance, the remembered drawn form straight away, and 3D never asked for
   const again = await open({ lang: "ar", before: async (page) => { await withFigure(page); await page.addInitScript(() => { localStorage.setItem("drsalma.avatarMode", JSON.stringify("2d")); }); } });
   await again.page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
   await again.page.waitForTimeout(600);
   seen = await stageNow(again.page);
   await again.close();
-  need(seen.entrance === 0 && seen.mode === "2d" && seen.dock === "mid" && !/3d/.test(seen.modes), "a later visit with the drawn form chosen must stay drawn and never ask for 3D: " + JSON.stringify(seen));
+  need(seen.entrance === 0 && seen.mode === "2d" && seen.dock === "mid" && !/3d/.test(seen.modes) && seen.policy.first === "2d" && seen.choice === "2d", "a later visit with the drawn form chosen must stay drawn and never ask for 3D: " + JSON.stringify(seen));
+  // a later visit with 3D chosen: she is drawn first, and 3D is asked for only after the first screen and the knowledge
+  const third = await open({ lang: "ar", before: async (page) => { await withFigure(page); await page.addInitScript(() => { localStorage.setItem("drsalma.avatarMode", JSON.stringify("3d")); }); } });
+  await third.page.waitForFunction(() => window.__avatarStandin && window.__avatarStandin.modes.includes("3d"), null, { timeout: 10000 });
+  seen = await stageNow(third.page);
+  await third.close();
+  need(seen.choice === null && seen.policy.first === "2d" && seen.entrance === 0 && seen.mode === "3d", "a remembered 3D choice should come after the first screen, without an entrance: " + JSON.stringify(seen));
 });
 
-await check("her window: a tap makes her react, never the same way twice in a row; her eyes follow the finger", async () => {
+await check("her big moments: a nod or a shake in the rumour game and a celebration at its end show in her small window; a completed checklist celebrates; the closing wave is a farewell", async () => {
+  const { page, errors, close } = await open({ lang: "en", before: withFigure });
+  await page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
+  await page.evaluate(() => { location.hash = "#myths"; });
+  await page.waitForSelector("#view-other .mcard [data-say]");
+  await page.click("#view-other .mcard [data-say='fact']");
+  await page.waitForFunction(() => window.__avatarStandin.gestures.some((name) => name === "nod" || name === "shake"), null, { timeout: 5000 });
+  let seen = await page.evaluate(() => ({ where: window.__avatarStandin.where.slice(), peek: !!document.querySelector(".peek.is-on .avatar-standin"), paused: window.__avatarStandin.paused, inert: document.querySelector(".peek").inert, focus: document.activeElement ? document.activeElement.className : "" }));
+  need(seen.where[seen.where.length - 1] === "peek" && seen.peek && !seen.paused, "her reaction on another screen should show in her small window: " + JSON.stringify(seen));
+  need(seen.inert && !/s-avatar-tap/.test(seen.focus), "her small window must not take the focus or be pressed");
+  // the whole round: the end is celebrated
+  for (let i = 0; i < 40; i++) {
+    if (await page.$("#view-other .mend")) break;
+    if (await page.$("#view-other .mcard [data-say]:not([disabled])") && !(await page.$("#view-other [data-act='next']"))) await page.click("#view-other .mcard [data-say='rumour']");
+    await page.click("#view-other [data-act='next']");
+  }
+  await page.waitForSelector("#view-other .mend", { timeout: 5000 });
+  await page.waitForFunction(() => window.__avatarStandin.moments.includes("celebrate"), null, { timeout: 5000 });
+  // back on her own screen she is in her own window at once
+  await page.evaluate(() => { location.hash = "#talk"; });
+  await page.waitForFunction(() => !!document.querySelector(".stage .avatar-standin") && !document.querySelector(".peek .avatar-standin"));
+  // every box of the visit checklist ticked: one more celebration
+  await page.evaluate(() => { location.hash = "#visit"; });
+  await page.waitForSelector("#view-other .vpage");
+  const boxes = await page.$$("#view-other .vcheck input[type='checkbox']");
+  if (boxes.length) {
+    const before = await page.evaluate(() => window.__avatarStandin.moments.length);
+    for (const item of boxes) await item.check();
+    await page.waitForFunction((n) => window.__avatarStandin.moments.slice(n).includes("celebrate"), before, { timeout: 5000 });
+  }
+  await page.waitForFunction(() => !document.querySelector(".peek.is-on") && !!document.querySelector(".stage .avatar-standin") && window.__avatarStandin.paused === true, null, { timeout: 8000 }).catch(() => { throw new Error("after her moment on another screen she should go back to her own window and rest again"); });
+  await close();
+  need(!errors.length, "console: " + errors.join(" | "));
+});
+
+await check("her window: \"2D on this device\" is remembered when the device draws 3D too slowly, and reduced motion gets no entrance", async () => {
   const { page, errors, close } = await open({ lang: "en", firstVisit: true, before: withFigure });
   await page.waitForFunction(() => window.__avatarStandin && window.__avatarStandin.entrance === 1);
-  const start = await page.evaluate(() => window.__avatarStandin.gestures.length);
-  const spot = await page.evaluate(() => { const r = document.querySelector(".stage__avatar").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.45 }; });
-  for (let i = 0; i < 5; i++) { await page.mouse.click(spot.x, spot.y); await page.waitForTimeout(80); }
-  const seen = await page.evaluate((n) => ({ moves: window.__avatarStandin.gestures.slice(n), faces: window.__avatarStandin.faces.slice(), look: window.__avatarStandin.look || null }), start);
-  need(seen.moves.length === 5, "five taps should give five reactions: " + seen.moves.join(","));
-  need(seen.moves[0] === "wave" && seen.moves[1] === "nod", "the first tap is a smile and a wave, the second a nod: " + seen.moves.join(","));
-  need(seen.moves.every((name, i) => i === 0 || name !== seen.moves[i - 1]), "the same reaction came twice in a row: " + seen.moves.join(","));
-  need(seen.faces.includes("smile"), "she did not smile");
-  need(Array.isArray(seen.look), "her eyes were not told where the finger is");
-  // no playful reaction over a danger notice
-  await ask(page, "I can't breathe");
-  await bannerShown(page);
-  const before = await page.evaluate(() => window.__avatarStandin.gestures.length);
-  await page.evaluate(() => document.querySelector(".stage__avatar").click());
-  need(await page.evaluate((n) => window.__avatarStandin.gestures.length === n, before), "she reacted playfully while a danger notice was showing");
+  await page.evaluate(() => window.__avatarStandinApi.tooSlow());
+  await page.waitForFunction(() => localStorage.getItem("drsalma.avatarSlow") === "true" && document.querySelector(".avatar-standin").dataset.mode === "2d");
+  need(await page.evaluate(() => !document.querySelector(".seg").hidden && localStorage.getItem("drsalma.avatarMode") === null), "the 3D switch must stay for the person, and nothing is stored as her choice");
   await close();
   need(!errors.length, "console: " + errors.join(" | "));
+  const next = await open({ lang: "en", firstVisit: true, before: async (page) => { await withFigure(page); await page.addInitScript(() => { localStorage.setItem("drsalma.avatarSlow", "true"); }); } });
+  await next.page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
+  const seen = await stageNow(next.page);
+  await next.close();
+  need(seen.policy.allow3d === false, "a device found too slow should keep the drawn form by itself: " + JSON.stringify(seen.policy));
+  const calm = await open({ lang: "en", firstVisit: true, reducedMotion: "reduce", before: withFigure });
+  await calm.page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
+  await calm.page.waitForTimeout(500);
+  const quiet = await calm.page.evaluate(() => ({ dock: document.querySelector(".talk").dataset.dock, entrance: window.__avatarStandin.entrance, first: window.__avatarStandin.policy.first, reduced: window.__avatarStandin.options.reducedMotion }));
+  await calm.close();
+  need(quiet.dock === "mid" && quiet.entrance === 0 && quiet.first === "2d" && quiet.reduced === true, "with reduced motion she should simply be there, drawn: " + JSON.stringify(quiet));
 });
 
-await check("her window: 3D rests after a while with nobody touching the page, and a tap brings the chosen form back", async () => {
-  const quick = (text) => text.replace('avatar: { first: "3d", then: "2d" }', 'avatar: { first: "3d", then: "2d", backTo2dMs: 900 }');
-  need(quick(fs.readFileSync(path.join(pub, "assets/js/config.js"), "utf8")).includes("backTo2dMs: 900"), "config.js no longer holds the avatar line this check edits");
-  const { page, errors, close } = await open({ lang: "en", editConfig: quick, before: withFigure });
-  await page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
-  await page.click('.seg [data-mode="3d"]');
-  await page.waitForFunction(() => document.querySelector(".avatar-standin").dataset.mode === "3d");
-  await page.waitForFunction(() => document.querySelector(".avatar-standin").dataset.mode === "2d", null, { timeout: 6000 });
-  need(/3d/.test(await page.evaluate(() => localStorage.getItem("drsalma.avatarMode") || "")), "resting must not change the person's choice");
-  const moves = await page.evaluate(() => window.__avatarStandin.gestures.length);
-  await page.evaluate(() => document.querySelector(".stage__avatar").click());
-  await page.waitForFunction(() => document.querySelector(".avatar-standin").dataset.mode === "3d");
-  need(await page.evaluate((n) => window.__avatarStandin.gestures.length === n, moves), "the tap that wakes her should only bring her back");
+await check("the real character: her control is named in the page language, the keyboard makes her react, the cross-fade never shows both forms at full strength", async () => {
+  if (!parts.avatar) return { pending: "needs the real character" };
+  const { page, errors, close } = await open({ lang: "ar" });
+  await page.waitForSelector(".stage.has-avatar .s-avatar-tap", { timeout: 15000 });
+  const named = await page.evaluate(() => ({ label: document.querySelector(".s-avatar-tap").getAttribute("aria-label") || "", hidden: Array.from(document.querySelectorAll(".stage__avatar .s-layer")).every((layer) => layer.getAttribute("aria-hidden") === "true"), role: document.querySelector(".stage__avatar").getAttribute("role") }));
+  need(/[؀-ۿ]/.test(named.label) && named.label.length > 10, "her control has no Arabic name: " + named.label);
+  need(named.hidden && named.role !== "img", "the drawings under her control should not be announced a second time, and her window must not hide the control: " + JSON.stringify(named));
+  await page.click('.top [data-act="lang"]');
+  await page.waitForFunction(() => document.documentElement.lang === "en");
+  const english = await page.evaluate(() => document.querySelector(".s-avatar-tap").getAttribute("aria-label") || "");
+  need(/Dr Salma/.test(english) && !/[؀-ۿ]/.test(english), "her control did not follow the language: " + english);
+  // Enter on her control makes her react (the first reaction is a wave), and the focus stays where the person put it
+  await page.focus(".s-avatar-tap");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => { const fig = document.querySelector(".stage__avatar .s-fig"); return !!fig && !!fig.getAttribute("data-g"); }, null, { timeout: 4000 });
+  need(await page.evaluate(() => document.activeElement === document.querySelector(".s-avatar-tap")), "the focus left her control after the reaction");
+  // 3D by the switch: while the two forms change places they are never both fully drawn
+  const seg = await page.evaluate(() => !document.querySelector(".seg").hidden);
+  let fade = null;
+  if (seg) {
+    await page.evaluate(() => {
+      const layers = Array.from(document.querySelectorAll(".stage__avatar .s-layer"));
+      const seen = { frames: 0, both: 0, none: 0 };
+      window.__fade = seen;
+      const step = () => {
+        const shown = layers.map((layer) => (layer.style.visibility === "visible" ? Number(layer.style.opacity) : 0));
+        seen.frames++;
+        if (shown.every((value) => value >= 0.995)) seen.both++;
+        if (shown.every((value) => value < 0.3)) seen.none++;
+        if (!seen.stop) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    await page.click('.seg [data-mode="3d"]');
+    await page.waitForFunction(() => document.querySelector(".talk").dataset.form === "3d", null, { timeout: 30000 });
+    await page.waitForTimeout(400);
+    await page.click('.seg [data-mode="2d"]');
+    await page.waitForFunction(() => document.querySelector(".talk").dataset.form === "2d", null, { timeout: 15000 });
+    await page.waitForTimeout(300);
+    fade = await page.evaluate(() => { window.__fade.stop = true; return window.__fade; });
+    need(fade.frames > 10 && fade.both === 0, "both forms were fully drawn at the same time during the change: " + JSON.stringify(fade));
+    need(fade.none === 0, "she vanished during the change: " + JSON.stringify(fade));
+  }
   await close();
   need(!errors.length, "console: " + errors.join(" | "));
+  return seg ? { detail: `${fade.frames} pictures watched during the change` } : { detail: "the 3D form is not available in this browser: the change of form was not watched" };
+});
+
+await check("a question asked before the knowledge has arrived is kept: it shows at once, she thinks, and the answer comes the moment the knowledge is in", async () => {
+  if (!parts.conversation) return { pending: "needs the real conversation part" };
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: "block", locale: "en-GB" });
+  const page = await context.newPage();
+  const trouble = [];
+  page.on("pageerror", (error) => trouble.push(error.message));
+  await page.addInitScript(() => { try { localStorage.setItem("drsalma.met", "true"); } catch (error) { /* storage refused */ } });
+  let release = null;
+  const held = new Promise((resolve) => { release = resolve; });
+  let dataAsked = 0;
+  await page.route("**/assets/data/kb.js", async (route) => { dataAsked = Date.now(); await held; await route.continue(); });
+  await page.goto(`${base}index.html?lang=en#talk`);
+  await page.waitForSelector("html[data-first='1']", { timeout: 20000 });
+  await page.waitForSelector(".stage.has-avatar", { timeout: 20000 });
+  const early = await page.evaluate(() => ({ greeting: (document.querySelector(".answer__text") || {}).textContent || "", ready: document.documentElement.dataset.ready || "", waiting: document.querySelectorAll(".chips .chip--wait").length, field: !!document.getElementById("talk-q") }));
+  need(early.greeting.length > 20 && early.field && early.ready !== "1", "the first screen should stand before the knowledge is in: " + JSON.stringify(early));
+  need(early.waiting === 3, "the question row should keep its place with quiet outlines: " + JSON.stringify(early));
+  await page.fill("#talk-q", "Can the flu shot give me the flu?");
+  await page.press("#talk-q", "Enter");
+  await page.waitForFunction(() => !document.querySelector(".asked").hidden && /flu shot/.test(document.querySelector(".asked").textContent) && document.querySelector(".talk").dataset.busy === "true", null, { timeout: 4000 });
+  const waiting = await page.evaluate(() => ({ status: (document.querySelector(".status") || {}).textContent || "", done: (document.querySelector(".answer") || { dataset: {} }).dataset.kind || "" }));
+  need(waiting.status.length > 5, "she should say that she is preparing the answer: " + JSON.stringify(waiting));
+  release();
+  await page.waitForFunction(() => { const card = document.querySelector(".answer"); return !!card && !card.hidden && card.dataset.done === "true" && card.dataset.kind !== "greeting" && card.dataset.engine === "device"; }, null, { timeout: 20000 });
+  const after = await page.evaluate(() => ({ asked: document.querySelectorAll(".asked:not([hidden])").length, text: document.querySelector(".answer__text").textContent.length, busy: document.querySelector(".talk").dataset.busy, chips: document.querySelectorAll(".chips .chip--wait").length, sources: document.querySelectorAll(".answer .src").length }));
+  await context.close();
+  need(dataAsked > 0, "the knowledge file was never asked for");
+  need(after.text > 40 && after.busy === "false" && after.chips === 0 && after.sources > 0, "the kept question was not answered properly: " + JSON.stringify(after));
+  need(!trouble.length, "page errors: " + trouble.join(" | "));
+});
+
+await check("inside a frame that forbids forms (sandbox=\"allow-scripts allow-same-origin\") a question is sent by the Enter key and by the send button", async () => {
+  const context = await browser.newContext({ viewport: { width: 420, height: 900 }, serviceWorkers: "block" });
+  const page = await context.newPage();
+  const trouble = [];
+  page.on("pageerror", (error) => trouble.push(error.message));
+  if (!parts.conversation) await page.route("**/assets/js/core/conversation.js", (route) => route.fulfill({ contentType: "text/javascript; charset=utf-8", body: standinSource }));
+  await page.goto(base + "assets/voice/README.txt");
+  await page.setContent(`<iframe sandbox="allow-scripts allow-same-origin" src="${base}index.html?lang=en" width="400" height="860" title="app"></iframe>`);
+  const frame = await (await page.waitForSelector("iframe")).contentFrame();
+  await frame.waitForSelector("html[data-ready='1']", { timeout: 20000 }).catch(() => { throw new Error("the app did not start inside the sandboxed frame: " + (trouble.join(" | ") || "no error was logged")); });
+  const done = (prev) => frame.waitForFunction((before) => { const card = document.querySelector(".answer"); return !!card && !card.hidden && card.dataset.done === "true" && card.dataset.turn !== before && card.dataset.kind !== "greeting"; }, prev, { timeout: 20000 });
+  const turn = () => frame.evaluate(() => (document.querySelector(".answer") || { dataset: {} }).dataset.turn || "");
+  let before = await turn();
+  await frame.fill("#talk-q", "Can the flu shot give me the flu?");
+  await frame.press("#talk-q", "Enter");
+  await done(before).catch(() => { throw new Error("the Enter key sent nothing inside the sandboxed frame"); });
+  before = await turn();
+  await frame.fill("#talk-q", "Is the flu vaccine safe in early pregnancy?");
+  await frame.click(".composer__send");
+  await done(before).catch(() => { throw new Error("the send button sent nothing inside the sandboxed frame"); });
+  const seen = await frame.evaluate(() => ({ framed: document.body.classList.contains("is-framed"), text: document.querySelector(".answer__text").textContent.length, field: document.getElementById("talk-q").value }));
+  await page.screenshot({ path: path.join(shots, "sandboxed-frame-en.png") });
+  await context.close();
+  need(seen.framed && seen.text > 40 && seen.field === "", "the answer did not show inside the sandboxed frame: " + JSON.stringify(seen));
+  need(!trouble.length, "page errors: " + trouble.join(" | "));
 });
 
 await check("her window when 3D cannot be drawn: the drawn form stays, the switch is hidden, nothing breaks", async () => {
-  // a) the test figure says it cannot make 3D
+  // a) the test figure says it cannot make 3D: she greets drawn, then her window settles to its middle size
   const a = await open({ lang: "ar", firstVisit: true, before: async (page) => { await withFigure(page); await page.addInitScript(() => { window.__standinNoWebGL = true; }); } });
   await a.page.waitForSelector(".stage.has-avatar", { timeout: 10000 });
-  await a.page.waitForTimeout(500);
+  await a.page.waitForFunction(() => window.__avatarStandin.entrance === 1 && document.querySelector(".talk").dataset.dock === "mid", null, { timeout: 10000 });
   const seen = await stageNow(a.page);
   await a.close();
-  need(!seen.seg && seen.mode === "2d" && seen.dock === "mid" && seen.entrance === 0, "without 3D she should simply be drawn, in the middle size, with no switch: " + JSON.stringify(seen));
+  need(!seen.seg && seen.mode === "2d" && seen.modes === "", "without 3D she should simply be drawn, with no switch: " + JSON.stringify(seen));
   need(!a.errors.length, "console: " + a.errors.join(" | "));
   // b) the real character in a browser that refuses every 3D canvas
   if (!parts.avatar) return { detail: "the real character is not on disk: checked with the test figure only" };

@@ -803,14 +803,15 @@ function fetchAhead(files) {
 let stylesReady = null;
 function viewStyles() {
   if (stylesReady) return stylesReady;
-  const link = document.querySelector("link[data-late]");
-  if (!link || link.media !== "print") return (stylesReady = Promise.resolve());
   stylesReady = new Promise((resolve) => {
     const timer = window.setTimeout(resolve, 5000);
     const done = () => { window.clearTimeout(timer); resolve(); };
-    const check = () => { if (link.sheet) done(); else { link.addEventListener("load", done, { once: true }); link.addEventListener("error", done, { once: true }); } };
-    link.media = "all";
-    check();
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "assets/css/views.css";
+    link.addEventListener("load", done, { once: true });
+    link.addEventListener("error", done, { once: true });
+    document.head.appendChild(link);
   });
   return stylesReady;
 }
@@ -838,11 +839,12 @@ async function fetchViews() {
 async function loadRest() {
   fetchAhead(["./core/conversation.js", "./core/safety.js", "./core/retrieval.js", "./core/grounding.js", "./core/engine-device.js",
     "./core/engine-server.js", "./core/engine-live.js", "./core/engine-artifact.js", "./server-flag.js"]);
-  const [data, lib, core, safe] = await Promise.all([
+  const [data, lib, core, safe, find] = await Promise.all([
     import("../data/kb.js").catch(() => null),
     import("../data/health.js").catch(() => null),
     import("./core/conversation.js").catch(() => null),
-    import("./core/safety.js").catch(() => null)
+    import("./core/safety.js").catch(() => null),
+    import("./core/retrieval.js").catch(() => null)
   ]);
   if (data && data.kb && Array.isArray(data.kb.cards)) kb = data.kb;
   if (lib && lib.health && Array.isArray(lib.health.topics)) health = lib.health;
@@ -850,12 +852,26 @@ async function loadRest() {
 
   let made = null;
   if (data && data.kb && core && typeof core.createConversation === "function") {
-    await idle(600);
+    await idle(300);
+    const about = { inFrame: env.inFrame };
+    // The search index is the heavy part of the start. It is built here in short turns with a breath between them, so
+    // the page keeps answering taps and the keyboard meanwhile; the conversation then receives the finished index
+    // instead of building its own in one long go.
+    if (find && typeof find.createIndexAsync === "function") {
+      try {
+        const index = await find.createIndexAsync(kb, health || undefined, { slice: 24, pause: (fn) => window.setTimeout(fn, 0) });
+        if (index) {
+          about.retrieval = {
+            ...find,
+            createIndex: () => index,
+            createIndexSteps: () => ({ index, done: () => true, step: () => true, finish: () => index }),
+            createIndexAsync: () => Promise.resolve(index)
+          };
+        }
+      } catch (e) { /* the conversation builds its own index */ }
+    }
     try {
-      // The search index is the heavy part. Where the conversation part offers to build it in short turns, that way
-      // is used, so that the page stays responsive while it is prepared.
-      if (typeof core.prepareConversation === "function") made = await core.prepareConversation({ kb, health, config, env: { inFrame: env.inFrame } });
-      else made = core.createConversation({ kb, health, config, env: { inFrame: env.inFrame } });
+      made = core.createConversation({ kb, health, config, env: about });
     } catch (e) { made = null; }
   }
   if (made) convo.attach(made);
@@ -914,6 +930,10 @@ async function start() {
   window.addEventListener("online", () => { env.online = true; });
   window.addEventListener("offline", () => { env.online = false; toast(t("notice.offline")); });
   const shown = showRoute({ quiet: true });
+  // Her figure is the last part of the first screen. Nothing else is asked of the network until it is drawn (or a
+  // few seconds have passed on a very slow line), so that the knowledge does not take its place in the queue.
+  // A visit that opens on another screen does not wait for her: that screen needs the knowledge first.
+  if (readRoute().name === "talk") await Promise.race([Promise.resolve(talk && talk.drawn).catch(() => {}), new Promise((resolve) => window.setTimeout(resolve, 4000))]);
   document.documentElement.dataset.first = "1";
 
   // Everything else comes after that first picture.

@@ -23,8 +23,7 @@
 <link rel="preload" href="assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="stylesheet" href="assets/css/avatar.css">
-<!-- The styles of the other screens do not hold back the first one: assets/js/app.js puts them in force once the conversation screen is drawn. -->
-<link rel="stylesheet" href="assets/css/views.css" media="print" data-late>
+<!-- The styles of the other screens do not hold back the first one: assets/js/app.js fetches them once the conversation screen is drawn. -->
 <noscript><link rel="stylesheet" href="assets/css/views.css"></noscript>
 <!-- The parts of the first screen (the frame, her greeting, her drawn figure) are fetched side by side instead of one
      after another. The knowledge, the conversation part, the other screens and her 3D form are fetched after it. -->
@@ -38,6 +37,7 @@
 <link rel="modulepreload" href="assets/js/avatar/index.js">
 <link rel="modulepreload" href="assets/js/avatar/look.js">
 <link rel="modulepreload" href="assets/js/avatar/lipsync.js">
+<link rel="modulepreload" href="assets/js/avatar/math.js">
 <link rel="modulepreload" href="assets/js/avatar/flat/index.js">
 <link rel="modulepreload" href="assets/js/avatar/flat/figure.js">
 <link rel="modulepreload" href="assets/js/avatar/flat/mouths.js">

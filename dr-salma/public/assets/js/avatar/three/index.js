@@ -300,13 +300,21 @@ export async function createThree(container, { look, quality = "auto", reducedMo
     }
   }
   el.style.visibility = "hidden";
+  await rest(true);
   resize();
+  await rest(true);
   motion.update(0.016);
   await rest(true);
-  try {
-    if (typeof renderer.compileAsync === "function") await renderer.compileAsync(scene, camera);
-  } catch (e) {
-    /* the programs are then made by the first picture */
+  // the drawing programs, one part of her at a time
+  if (typeof renderer.compileAsync === "function") {
+    for (const part of ch.parts) {
+      if (!alive || lost) break;
+      try {
+        await rest.wait(renderer.compileAsync(part, camera, scene));
+      } catch (e) {
+        /* the programs are then made by the first picture */
+      }
+    }
   }
   await rest(true);
   if (alive && !lost) {

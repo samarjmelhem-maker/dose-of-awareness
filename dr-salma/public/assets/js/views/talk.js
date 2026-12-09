@@ -949,9 +949,11 @@ export function mount(root, ctx) {
   entering = entrancePlanned();
   paintAll();
   greetIfEmpty();
-  loadAvatar();
+  // "drawn" settles once her figure is on the screen (or could not be made): the rest of the app is fetched after it.
+  const drawn = loadAvatar().catch(() => {});
 
   return {
+    drawn,
     show() {
       visible = true;
       endPeek(true);

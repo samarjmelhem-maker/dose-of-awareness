@@ -1,0 +1,888 @@
+{
+  "id": "preg-common-discomforts",
+  "group": "pregnancy",
+  "title": {
+    "en": "Common discomforts in pregnancy and what helps",
+    "ar": "متاعب الحمل الشائعة وما يخفّفها"
+  },
+  "summary": {
+    "en": "Nausea, heartburn, constipation, back and pelvic pain, leg cramps, swollen feet and tiredness are common in pregnancy. The World Health Organization and the United Kingdom's National Health Service (NHS) advise simple measures first; medicines come only after advice from a doctor or pharmacist. Vomiting that stops you drinking, severe swelling or pain in one leg, sudden swelling of the face or hands, or trouble breathing need emergency care now.",
+    "ar": "الغثيان وحرقة المعدة والإمساك وألم الظهر والحوض وتشنّج الساقين وتورّم القدمين والتعب متاعب شائعة في الحمل. تنصح منظمة الصحة العالمية وهيئة الخدمات الصحية الوطنية البريطانية (NHS) بالبدء بوسائل بسيطة، أما الأدوية فتأتي بعد مشورة الطبيب أو الصيدلاني. والقيء الذي يمنعك من الشرب، والتورّم الشديد أو الألم في ساق واحدة، والتورّم المفاجئ في الوجه أو اليدين، وصعوبة التنفّس علامات تحتاج رعاية طارئة الآن."
+  },
+  "sections": [
+    {
+      "key": "what",
+      "title": {
+        "en": "Which discomforts are common in pregnancy?",
+        "ar": "ما المتاعب الشائعة في الحمل؟"
+      },
+      "points": [
+        {
+          "en": "Some discomforts are common as the body changes in pregnancy. The World Health Organization (WHO) antenatal care guideline of 2016 covers six: nausea and vomiting, heartburn, leg cramps, low back and pelvic pain, constipation, and varicose veins with swelling.",
+          "ar": "بعض المتاعب شائعة مع تغيّر الجسم في الحمل. إرشادات منظمة الصحة العالمية لمتابعة الحمل الصادرة عام 2016 تتناول ستة منها: الغثيان والقيء، وحرقة المعدة، وتشنّج عضلات الساق، وألم أسفل الظهر والحوض، والإمساك، والدوالي مع التورّم.",
+          "src": [
+            "H-WHO-ANC-RECOMMENDATIONS-2016"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the National Health Service (NHS) says nausea and vomiting usually clear up by weeks 16 to 20. In the United States, the American College of Obstetricians and Gynecologists (ACOG) says by 14 weeks for most women.",
+          "ar": "في المملكة المتحدة، تقول هيئة الخدمات الصحية الوطنية (NHS) إن الغثيان والقيء يزولان عادةً مع بلوغ الأسبوع 16 إلى 20. وفي الولايات المتحدة، تقول الكلية الأمريكية لأطباء النساء والتوليد (ACOG) إنهما يزولان عند معظم النساء مع بلوغ الأسبوع 14.",
+          "src": [
+            "H-NHS-VOMITING-MORNING-SICKNESS",
+            "H-ACOG-MORNING-SICKNESS"
+          ]
+        },
+        {
+          "en": "The NHS explains that in pregnancy the ligaments, the bands that hold the joints together, become softer and stretch to prepare for labour. This can strain the lower back and pelvis and cause back pain.",
+          "ar": "تشرح NHS أن الأربطة، وهي الأنسجة التي تشدّ المفاصل، تلين وتتمدّد في الحمل استعدادًا للولادة. وهذا قد يُجهد أسفل الظهر والحوض ويسبّب ألم الظهر.",
+          "src": [
+            "H-NHS-BACK-PAIN-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Pelvic girdle pain comes from stiff or unevenly moving pelvic joints. The NHS says it does not harm the baby but can make moving around painful. It estimates up to 1 in 5 pregnant women have it to some degree.",
+          "ar": "ألم حزام الحوض (Pelvic girdle pain) ينشأ من تيبّس مفاصل الحوض أو حركتها غير المتوازنة. تقول NHS إنه لا يؤذي الطفل، لكنه قد يجعل الحركة مؤلمة. وتقدّر أن ما يصل إلى 1 من كل 5 حوامل يصبن به بدرجة ما.",
+          "src": [
+            "H-NHS-PELVIC-PAIN-PREGNANCY"
+          ]
+        },
+        {
+          "en": "The NHS says some swelling of the legs, ankles, feet and fingers is normal in pregnancy. It is often worse at the end of the day and later in pregnancy. Swelling that comes on gradually is not usually harmful.",
+          "ar": "تقول NHS إن بعض التورّم في الساقين والكاحلين والقدمين والأصابع طبيعي في الحمل. ويزداد غالبًا في آخر النهار وكلّما تقدّم الحمل. والتورّم الذي يظهر تدريجيًا لا يضرّ في العادة.",
+          "src": [
+            "H-NHS-SWOLLEN-ANKLES"
+          ]
+        },
+        {
+          "en": "Varicose veins are swollen veins, mostly in the legs. The NHS says they can be uncomfortable but are not harmful and usually improve after birth. Cramp is a sudden, sharp pain, usually in the calf or foot, mostly at night.",
+          "ar": "الدوالي (Varicose veins) أوردة منتفخة تظهر غالبًا في الساقين. تقول NHS إنها قد تكون مزعجة لكنها غير مؤذية، وتتحسّن عادةً بعد الولادة. أما تشنّج العضلات (الشدّ العضلي) فألم مفاجئ حادّ، يصيب غالبًا بطّة الساق أو القدم، ويكثر ليلًا.",
+          "src": [
+            "H-NHS-COMMON-HEALTH-PROBLEMS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "care",
+      "title": {
+        "en": "What helps with nausea, heartburn and constipation?",
+        "ar": "ما الذي يخفّف الغثيان وحرقة المعدة والإمساك؟"
+      },
+      "points": [
+        {
+          "en": "For nausea in early pregnancy, WHO recommends ginger, chamomile, vitamin B6 or acupuncture, as the woman prefers. In England, the National Institute for Health and Care Excellence (NICE) suggests ginger for women who prefer a non-medicine option.",
+          "ar": "لغثيان الأشهر الأولى من الحمل، توصي منظمة الصحة العالمية بالزنجبيل أو البابونج أو فيتامين B6 أو الوخز بالإبر، بحسب ما تفضّله المرأة. وفي إنجلترا، يقترح المعهد الوطني للصحة وجودة الرعاية (NICE) الزنجبيل لمن تفضّل وسيلة غير دوائية.",
+          "src": [
+            "H-WHO-ANC-RECOMMENDATIONS-2016",
+            "H-NICE-NG201-ANTENATAL-CARE"
+          ]
+        },
+        {
+          "en": "The NHS says morning sickness does not put the baby at any increased risk. It suggests sipping fluids often and trying ginger, and advises checking with a pharmacist before taking ginger supplements.",
+          "ar": "تقول NHS إن غثيان الحمل لا يزيد أي خطر على الطفل. وتقترح شرب السوائل رشفات متكرّرة وتجربة الزنجبيل، وتنصح بسؤال الصيدلاني قبل أخذ مكمّلات الزنجبيل.",
+          "src": [
+            "H-NHS-VOMITING-MORNING-SICKNESS"
+          ]
+        },
+        {
+          "en": "Heartburn is a burning feeling in the chest when stomach acid comes up. WHO recommends advice on diet and lifestyle first, such as avoiding large, fatty meals and raising the head of the bed for sleep.",
+          "ar": "حرقة المعدة (Heartburn) إحساس حارق في الصدر حين يرتدّ حمض المعدة إلى أعلى. توصي منظمة الصحة العالمية بالبدء بتعديل الطعام والعادات، مثل تجنّب الوجبات الكبيرة الدسمة ورفع رأس السرير عند النوم.",
+          "src": [
+            "H-WHO-ANC-RECOMMENDATIONS-2016",
+            "H-NHS-INDIGESTION-HEARTBURN"
+          ]
+        },
+        {
+          "en": "The NHS suggests small meals often, no food within 3 hours of bedtime, and sitting upright while eating. Propping up the head and shoulders in bed, or sleeping on the left side, can also help.",
+          "ar": "تقول NHS إنه يفيد تناول وجبات صغيرة متكرّرة، وعدم الأكل خلال 3 ساعات قبل النوم، والجلوس باستقامة أثناء الأكل. ويفيد أيضًا رفع الرأس والكتفين في السرير، أو النوم على الجنب الأيسر.",
+          "src": [
+            "H-NHS-INDIGESTION-HEARTBURN"
+          ]
+        },
+        {
+          "en": "For constipation, the NHS suggests high-fibre foods such as wholemeal bread, fruit, vegetables, beans and lentils, plenty of fluids and regular exercise. If changes in diet do not help, WHO says wheat bran or other fibre supplements can be used.",
+          "ar": "للإمساك، تقترح NHS الأطعمة الغنية بالألياف مثل خبز القمح الكامل والفواكه والخضار والفاصولياء والعدس، مع الإكثار من السوائل والحركة المنتظمة. وإذا لم يكفِ تعديل الطعام، تقول منظمة الصحة العالمية إنه يمكن استعمال نخالة القمح أو مكمّلات ألياف أخرى.",
+          "src": [
+            "H-NHS-COMMON-HEALTH-PROBLEMS",
+            "H-WHO-ANC-RECOMMENDATIONS-2016"
+          ]
+        },
+        {
+          "en": "Iron supplements can make some women constipated. The NHS advises asking the doctor whether she can manage without them or change to a different type. The decision is the doctor's; a supplement is not stopped without that advice.",
+          "ar": "مكمّلات الحديد قد تسبّب الإمساك لبعض النساء. تنصح NHS بسؤال الطبيب إن كان يمكن الاستغناء عنها أو تغيير نوعها. والقرار للطبيب، فلا يُوقف المكمّل دون مشورته.",
+          "src": [
+            "H-NHS-COMMON-HEALTH-PROBLEMS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prevent",
+      "title": {
+        "en": "What eases back pain, cramps, swelling and tiredness?",
+        "ar": "ما الذي يخفّف ألم الظهر والتشنّج والتورّم والتعب؟"
+      },
+      "points": [
+        {
+          "en": "WHO recommends regular exercise throughout pregnancy to prevent low back and pelvic pain. For treatment it names options such as physiotherapy, support belts and acupuncture, chosen by the woman's preference and what is available.",
+          "ar": "توصي منظمة الصحة العالمية بالرياضة المنتظمة طوال الحمل للوقاية من ألم أسفل الظهر والحوض. وللعلاج تذكر خيارات مثل العلاج الطبيعي والأحزمة الداعمة والوخز بالإبر، بحسب ما تفضّله المرأة وما هو متوفّر.",
+          "src": [
+            "H-WHO-ANC-RECOMMENDATIONS-2016"
+          ]
+        },
+        {
+          "en": "For back pain, the NHS advises bending the knees, not the back, when lifting, wearing flat shoes and splitting shopping between two bags. In the United States, ACOG also suggests sleeping on the side and using heat or cold packs.",
+          "ar": "لألم الظهر، تنصح NHS بثني الركبتين لا الظهر عند رفع الأشياء، ولبس حذاء مسطّح، وتوزيع المشتريات على كيسين. وفي الولايات المتحدة، تقترح ACOG كذلك النوم على الجنب واستعمال كمّادات دافئة أو باردة.",
+          "src": [
+            "H-NHS-BACK-PAIN-PREGNANCY",
+            "H-ACOG-BACK-PAIN"
+          ]
+        },
+        {
+          "en": "For pelvic girdle pain, the NHS describes referral to a physiotherapist, exercises for the pelvic floor and tummy muscles, and a support belt or crutches if needed. In England, NICE also advises considering physiotherapy, a non-rigid support belt, or both.",
+          "ar": "لألم حزام الحوض، تذكر NHS التحويل إلى اختصاصي العلاج الطبيعي، وتمارين لعضلات قاع الحوض والبطن، وحزامًا داعمًا أو عكّازين عند الحاجة. وفي إنجلترا، ينصح NICE كذلك بالنظر في العلاج الطبيعي أو حزام داعم غير صلب، أو كليهما.",
+          "src": [
+            "H-NHS-PELVIC-PAIN-PREGNANCY",
+            "H-NICE-NG201-ANTENATAL-CARE"
+          ]
+        },
+        {
+          "en": "For leg cramps, the NHS says regular gentle exercise, especially ankle and leg movements, may help prevent them. During a cramp, pulling the toes up hard towards the ankle or rubbing the muscle firmly may help.",
+          "ar": "لتشنّج عضلات الساق، تقول NHS إن الرياضة الخفيفة المنتظمة، خاصة تحريك الكاحلين والساقين، قد تساعد على الوقاية منه. وعند التشنّج، قد يفيد شدّ أصابع القدم بقوة نحو الكاحل أو فرك العضلة بقوة.",
+          "src": [
+            "H-NHS-COMMON-HEALTH-PROBLEMS"
+          ]
+        },
+        {
+          "en": "For swelling and varicose veins, WHO lists compression stockings, raising the legs and immersion in water. The NHS advises not standing for long periods, wearing comfortable shoes, resting with the feet up, and regular walks or foot exercises.",
+          "ar": "للتورّم والدوالي، تذكر منظمة الصحة العالمية الجوارب الضاغطة ورفع الساقين والغمر في الماء. وتنصح NHS بتجنّب الوقوف الطويل، ولبس حذاء مريح، والراحة مع رفع القدمين، والمشي المنتظم أو تمارين القدمين.",
+          "src": [
+            "H-WHO-ANC-RECOMMENDATIONS-2016",
+            "H-NHS-SWOLLEN-ANKLES",
+            "H-NHS-COMMON-HEALTH-PROBLEMS"
+          ]
+        },
+        {
+          "en": "The NHS says feeling tired will not harm you or your baby, and advises plenty of rest and less caffeine in the evening. From 28 weeks it advises sleeping on the side, which research suggests is safer for the baby.",
+          "ar": "تقول NHS إن الشعور بالتعب لا يؤذيك ولا يؤذي طفلك، وتنصح بالراحة الكافية وتقليل الكافيين مساءً. ومن الأسبوع 28 تنصح بالنوم على الجنب، فالأبحاث تشير إلى أنه أكثر أمانًا للطفل.",
+          "src": [
+            "H-NHS-TIREDNESS-SLEEP"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medicines",
+      "title": {
+        "en": "Which medicines may be offered after advice?",
+        "ar": "ما الأدوية التي قد تُعرض بعد الاستشارة؟"
+      },
+      "points": [
+        {
+          "en": "Medicines come after simple measures, and only on advice. WHO says medicines for nausea, such as doxylamine and metoclopramide, are kept for distressing symptoms that other measures have not relieved, under a doctor's supervision.",
+          "ar": "الأدوية تأتي بعد الوسائل البسيطة، وبمشورة مختصّ فقط. تقول منظمة الصحة العالمية إن أدوية الغثيان، مثل دوكسيلامين وميتوكلوبراميد، تُترك للأعراض المزعجة التي لم تخفّفها الوسائل الأخرى، وتؤخذ بإشراف الطبيب.",
+          "src": [
+            "H-WHO-ANC-RECOMMENDATIONS-2016"
+          ]
+        },
+        {
+          "en": "In the United Kingdom, the Royal College of Obstetricians and Gynaecologists (RCOG) names certain antihistamines, phenothiazines, and doxylamine with pyridoxine (vitamin B6) as first-choice anti-sickness medicines. Ondansetron and metoclopramide are second choices. The doctor chooses.",
+          "ar": "في المملكة المتحدة، تذكر الكلية الملكية لأطباء النساء والتوليد (RCOG) بعض مضادات الهيستامين (Antihistamines) والفينوثيازينات (Phenothiazines)، ودوكسيلامين مع بيريدوكسين (فيتامين B6)، خيارًا أول من مضادات القيء. أما أوندانسيترون وميتوكلوبراميد فخيار ثانٍ. والطبيب هو من يختار.",
+          "src": [
+            "H-RCOG-GTG69-NAUSEA-VOMITING",
+            "H-UKTIS-NAUSEA-VOMITING"
+          ]
+        },
+        {
+          "en": "In the United States, ACOG says vitamin B6 may be tried first, and doxylamine can be added when it is not enough. ACOG says both have been found safe in pregnancy. The doctor or pharmacist advises the amount.",
+          "ar": "في الولايات المتحدة، تقول ACOG إنه يمكن البدء بفيتامين B6، وإضافة دوكسيلامين إذا لم يكفِ وحده. وتقول إنه تبيّن أن كليهما آمن في الحمل. والكمية هي التي ينصح بها الطبيب أو الصيدلاني.",
+          "src": [
+            "H-ACOG-MORNING-SICKNESS"
+          ]
+        },
+        {
+          "en": "When lifestyle changes do not relieve heartburn, WHO says antacids can be offered. The NHS describes antacids, which neutralise stomach acid, and alginates, which stop acid coming back up. In England, NICE advises considering a trial of either.",
+          "ar": "إذا لم يخفّف تعديل العادات حرقة المعدة، تقول منظمة الصحة العالمية إنه يمكن تقديم مضادات الحموضة (Antacids). وتصف NHS مضادات الحموضة بأنها تعادل حمض المعدة، والألجينات (Alginates) بأنها تمنع ارتداد الحمض. وفي إنجلترا، ينصح NICE بالنظر في تجربة أحدهما.",
+          "src": [
+            "H-WHO-ANC-RECOMMENDATIONS-2016",
+            "H-NHS-INDIGESTION-HEARTBURN",
+            "H-NICE-NG201-ANTENATAL-CARE"
+          ]
+        },
+        {
+          "en": "The NHS says antacids are taken at least 2 hours apart from iron or folic acid, because they can stop the body absorbing them. If they do not help, the doctor may prescribe a medicine that lowers stomach acid.",
+          "ar": "تقول NHS إن مضادات الحموضة تؤخذ بفاصل ساعتين على الأقل عن الحديد أو حمض الفوليك، لأنها قد تمنع الجسم من امتصاصهما. وإذا لم تنفع، فقد يصف الطبيب دواءً يخفّض حمض المعدة.",
+          "src": [
+            "H-NHS-INDIGESTION-HEARTBURN"
+          ]
+        },
+        {
+          "en": "Medicines that lower stomach acid include proton pump inhibitors. UK information for pregnant women (bumps) says omeprazole is generally preferred because more safety information exists for it, and that lifestyle measures and antacids or alginates can be tried first.",
+          "ar": "من الأدوية التي تخفّض حمض المعدة مثبطات مضخة البروتون (Proton pump inhibitors). تقول الخدمة البريطانية لمعلومات أدوية الحمل (bumps) إن أوميبرازول هو المفضّل منها عادةً لأن معلومات الأمان عنه أكثر، وإنه يمكن أولًا تجربة تعديل العادات ومضادات الحموضة أو الألجينات.",
+          "src": [
+            "H-UKTIS-PPIS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ask",
+      "title": {
+        "en": "What about pain relief, laxatives, supplements and herbs?",
+        "ar": "ماذا عن المسكّنات والمليّنات والمكمّلات والأعشاب؟"
+      },
+      "points": [
+        {
+          "en": "For back pain, the NHS says paracetamol can be taken in pregnancy unless the doctor or midwife says not to. The pharmacist or doctor confirms what suits each woman and advises the amount.",
+          "ar": "لألم الظهر، تقول NHS إن الباراسيتامول يمكن أخذه في الحمل ما لم يقل الطبيب أو القابلة غير ذلك. والصيدلاني أو الطبيب يؤكّد ما يناسب كل امرأة وينصح بالكمية.",
+          "src": [
+            "H-NHS-BACK-PAIN-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Laxatives are medicines that ease constipation. UK information (bumps) says exercise, diet and fluids come first. A laxative can be used when a pharmacist, midwife or doctor recommends one. Lactulose and macrogols are not absorbed into the body.",
+          "ar": "المليّنات أدوية تخفّف الإمساك. تقول الخدمة البريطانية (bumps) إن الحركة وتعديل الطعام والسوائل تأتي أولًا. ويمكن استعمال مليّن إذا نصح به الصيدلاني أو القابلة أو الطبيب. واللاكتولوز والماكروغول لا يمتصّهما الجسم.",
+          "src": [
+            "H-UKTIS-CONSTIPATION-MONOGRAPH",
+            "H-UKTIS-MACROGOLS"
+          ]
+        },
+        {
+          "en": "For leg cramps, WHO says magnesium, calcium or non-medicine options can be used. A Cochrane review of eight small studies, published in 2020, found it unclear whether any of these treatments works. The doctor or pharmacist advises on supplements.",
+          "ar": "لتشنّج عضلات الساق، تقول منظمة الصحة العالمية بإمكان استعمال المغنيسيوم أو الكالسيوم أو وسائل غير دوائية. ووجدت مراجعة كوكرين (Cochrane) لثماني دراسات صغيرة، نُشرت عام 2020، أن فائدة أيّ من هذه العلاجات غير واضحة. والطبيب أو الصيدلاني ينصح بشأن المكمّلات.",
+          "src": [
+            "H-WHO-ANC-RECOMMENDATIONS-2016",
+            "H-COCHRANE-LEG-CRAMPS-PREGNANCY"
+          ]
+        },
+        {
+          "en": "A study of 235 women across Jordan, published in 2011, found they eased heartburn with changes in food and habits, antacids, and home remedies such as cold milk, herbs or cucumber. Its author encourages asking care providers for help.",
+          "ar": "وجدت دراسة شملت 235 امرأة من أقاليم الأردن الثلاثة، نُشرت عام 2011، أنهنّ يخفّفن حرقة المعدة بتعديل الطعام والعادات، وبمضادات الحموضة، وبوصفات بيتية مثل الحليب البارد أو الأعشاب أو الخيار. وتشجّع صاحبة الدراسة على طلب المساعدة من مقدّمي الرعاية.",
+          "src": [
+            "H-MIDWIFERY-JORDAN-HEARTBURN"
+          ]
+        },
+        {
+          "en": "In northern Jordan, a study of 1,313 pregnant women in 2019 and 2020 found that 33.10% treated themselves with medicines and 32.14% used herbal remedies. Its authors ask health workers to raise awareness of unsafe use in pregnancy.",
+          "ar": "في شمال الأردن، وجدت دراسة شملت 1,313 حاملًا في عامي 2019 و2020 أن 33.10% منهنّ عالجن أنفسهنّ بأدوية من تلقاء أنفسهنّ، وأن 32.14% استعملن علاجات عشبية. ويدعو أصحاب الدراسة العاملين الصحيين إلى توعية الحوامل بمخاطر الاستعمال غير الآمن.",
+          "src": [
+            "H-PRP-JORDAN-SELF-MEDICATION"
+          ]
+        },
+        {
+          "en": "Two rules protect you. Tell every doctor and pharmacist that you are pregnant or planning a pregnancy. Never start or stop a medicine, supplement or herbal product on your own, even one sold without a prescription.",
+          "ar": "قاعدتان تحميانكِ. أخبري كل طبيب وصيدلاني بأنكِ حامل أو تخططين للحمل. ولا تبدئي دواءً أو مكمّلًا أو منتجًا عشبيًا ولا توقفيه من تلقاء نفسك، حتى لو كان يُباع دون وصفة.",
+          "src": [
+            "H-NHS-VOMITING-MORNING-SICKNESS",
+            "H-UKTIS-MACROGOLS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signs",
+      "title": {
+        "en": "When is it more than a common discomfort?",
+        "ar": "متى يكون الأمر أكثر من متاعب عادية؟"
+      },
+      "points": [
+        {
+          "en": "Severe vomiting in pregnancy is called hyperemesis gravidarum. The NHS describes prolonged, severe nausea and vomiting with dehydration, meaning the body is short of water, and weight loss. It often needs hospital treatment.",
+          "ar": "القيء الشديد في الحمل يُسمّى القيء الحملي المفرط (Hyperemesis gravidarum). تصفه NHS بأنه غثيان وقيء شديدان يطولان، ومعهما جفاف، أي نقص الماء في الجسم، ونقص في الوزن. ويحتاج غالبًا إلى علاج في المستشفى.",
+          "src": [
+            "H-NHS-SEVERE-VOMITING"
+          ]
+        },
+        {
+          "en": "The NHS lists signs to report when vomiting: very dark urine or no urine for more than 8 hours, nothing kept down for 24 hours, faintness on standing, tummy pain, a high temperature, blood in the vomit, or weight loss.",
+          "ar": "تذكر NHS علامات تُبلَّغ بها القابلة أو الطبيب عند القيء: بول داكن جدًا أو انقطاع البول أكثر من 8 ساعات، وعدم بقاء طعام أو شراب في المعدة 24 ساعة، والدوخة عند الوقوف، وألم البطن، والحمّى، ودم في القيء، ونقص الوزن.",
+          "src": [
+            "H-NHS-VOMITING-MORNING-SICKNESS"
+          ]
+        },
+        {
+          "en": "Deep vein thrombosis is a blood clot in a deep vein. The NHS lists pain, swelling or tenderness in one leg, usually the calf, warmth or heaviness there, and red skin at the back of the leg below the knee.",
+          "ar": "جلطة الأوردة العميقة (Deep vein thrombosis) خثرة دم في وريد عميق. تذكر NHS ألمًا أو تورّمًا أو إيلامًا عند اللمس في ساق واحدة، غالبًا في بطّة الساق، مع دفء أو ثقل في الموضع، واحمرار الجلد خلف الساق تحت الركبة.",
+          "src": [
+            "H-NHS-DVT-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Slow swelling of both feet is common, but these signs in one leg are different. The NHS advises contacting the doctor or midwife straight away. It says a clot usually affects only one leg, but not always.",
+          "ar": "تورّم القدمين معًا ببطء أمر شائع، أما هذه العلامات في ساق واحدة فشأن آخر. تنصح NHS بالاتصال بالطبيب أو القابلة فورًا. وتقول إن الجلطة تصيب ساقًا واحدة في العادة، لكن ليس دائمًا.",
+          "src": [
+            "H-NHS-DVT-PREGNANCY",
+            "H-NHS-SWOLLEN-ANKLES"
+          ]
+        },
+        {
+          "en": "A sudden increase in swelling of the face, hands or feet is different. The NHS says it can be a sign of pre-eclampsia, a pregnancy condition with high blood pressure, and advises calling the midwife, doctor or labour ward immediately.",
+          "ar": "والزيادة المفاجئة في تورّم الوجه أو اليدين أو القدمين شأن آخر كذلك. تقول NHS إنها قد تكون علامة على تسمّم الحمل (Pre-eclampsia)، وهو حالة يرتفع معها ضغط الدم في الحمل، وتنصح بالاتصال بالقابلة أو الطبيب أو قسم الولادة فورًا.",
+          "src": [
+            "H-NHS-SWOLLEN-ANKLES"
+          ]
+        },
+        {
+          "en": "For back pain, the NHS advises contacting the doctor or midwife when it comes after the first three months, as it could be a sign of early labour, or with fever, vaginal bleeding or pain on passing urine.",
+          "ar": "في ألم الظهر، تنصح NHS بالاتصال بالطبيب أو القابلة إذا جاء بعد الأشهر الثلاثة الأولى، فقد يكون علامة على ولادة مبكرة، أو إذا رافقته حرارة أو نزيف مهبلي أو ألم عند التبوّل.",
+          "src": [
+            "H-NHS-BACK-PAIN-PREGNANCY"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "urgent",
+      "title": {
+        "en": "Which signs need emergency care now?",
+        "ar": "أي العلامات تحتاج رعاية طارئة الآن؟"
+      },
+      "points": [
+        {
+          "en": "Seek emergency care now for severe nausea and throwing up. The US Centers for Disease Control and Prevention (CDC) describes this as being unable to drink for more than 8 hours or unable to eat for more than 24 hours.",
+          "ar": "اطلبي الرعاية الطارئة الآن عند غثيان وقيء شديدين. تصف مراكز السيطرة على الأمراض والوقاية منها (CDC) في الولايات المتحدة ذلك بأنه عدم القدرة على الشرب أكثر من 8 ساعات، أو عدم القدرة على الأكل أكثر من 24 ساعة.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS"
+          ]
+        },
+        {
+          "en": "Seek emergency care now for severe swelling, redness or pain of a leg or arm. The CDC lists it as an urgent warning sign at any time in pregnancy and up to 6 weeks after birth.",
+          "ar": "اطلبي الرعاية الطارئة الآن عند تورّم شديد أو احمرار أو ألم في ساق أو ذراع. تعدّه مراكز CDC علامة خطر عاجلة في أي وقت من الحمل وحتى 6 أسابيع بعد الولادة.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS"
+          ]
+        },
+        {
+          "en": "Seek emergency care now for sudden difficulty breathing, pain or tightness in the chest or upper back, or coughing up blood. The NHS says these can be signs of a blood clot in the lungs.",
+          "ar": "اطلبي الرعاية الطارئة الآن عند صعوبة مفاجئة في التنفّس، أو ألم أو ضيق في الصدر أو أعلى الظهر، أو سعال يخرج معه دم. تقول NHS إنها قد تكون علامات على جلطة في الرئتين.",
+          "src": [
+            "H-NHS-DVT-PREGNANCY"
+          ]
+        },
+        {
+          "en": "Seek emergency care now for a sudden increase in swelling of the face, hands or feet, a very bad headache, vision problems, or severe pain just below the ribs. The NHS advises calling the midwife, doctor or labour ward immediately.",
+          "ar": "اطلبي الرعاية الطارئة الآن عند زيادة مفاجئة في تورّم الوجه أو اليدين أو القدمين، أو صداع شديد جدًا، أو مشكلات في النظر، أو ألم شديد تحت الأضلاع مباشرة. تنصح NHS بالاتصال بالقابلة أو الطبيب أو قسم الولادة فورًا.",
+          "src": [
+            "H-NHS-SWOLLEN-ANKLES"
+          ]
+        },
+        {
+          "en": "The CDC list covers pregnancy and the year after it, and it is not a complete list. The CDC advises contacting a health care provider whenever something does not feel right.",
+          "ar": "قائمة CDC تشمل الحمل والسنة التي تليه، وهي لا تحصر كل العلامات. وتنصح مراكز CDC بالاتصال بمن يقدّم لكِ الرعاية الصحية كلّما شعرتِ بأن شيئًا ليس على ما يرام.",
+          "src": [
+            "H-CDC-MATERNAL-WARNING-SIGNS"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "doctor",
+      "title": {
+        "en": "When should I see a doctor, midwife or pharmacist?",
+        "ar": "متى أراجع الطبيب أو القابلة أو الصيدلاني؟"
+      },
+      "points": [
+        {
+          "en": "In Jordan, the pharmacist is often the first person a pregnant woman asks. In a survey of 340 community pharmacists in 2020, stomach and bowel complaints and urinary symptoms were the complaints pregnant women reported most often.",
+          "ar": "في الأردن، الصيدلاني غالبًا أول من تسأله الحامل. وفي استطلاع شمل 340 صيدلانيًا في صيدليات المجتمع عام 2020، كانت شكاوى الجهاز الهضمي والأعراض البولية أكثر ما تذكره الحوامل.",
+          "src": [
+            "H-IJPP-JORDAN-PHARMACISTS-PREGNANCY",
+            "H-PLOSONE-JORDAN-PHARMACISTS-NVP"
+          ]
+        },
+        {
+          "en": "A national study in 380 community pharmacies in Jordan, published in 2025, tested a case of severe pregnancy sickness with danger signs. 56.8% of pharmacists referred the woman to a doctor. It helps to tell the pharmacist every symptom.",
+          "ar": "في دراسة وطنية نُشرت عام 2025 وشملت 380 صيدلية في الأردن، عُرضت على الصيادلة حالة قيء حملي شديد مع علامات خطر. فحوّل 56.8% منهم الحالة إلى الطبيب. ولذلك يفيد أن تذكري للصيدلاني كل الأعراض.",
+          "src": [
+            "H-PLOSONE-JORDAN-PHARMACISTS-NVP"
+          ]
+        },
+        {
+          "en": "When food will not stay down, the NHS advises contacting a midwife, doctor or hospital as soon as possible. ACOG says safe and effective treatments exist, and that treating early may prevent more serious problems, including a hospital stay.",
+          "ar": "إذا لم يبقَ الطعام في المعدة، تنصح NHS بالاتصال بالقابلة أو الطبيب أو المستشفى في أقرب وقت ممكن. وتقول ACOG إن هناك علاجات آمنة وفعّالة، وإن العلاج المبكر قد يمنع مشكلات أخطر، ومنها دخول المستشفى.",
+          "src": [
+            "H-NHS-SEVERE-VOMITING",
+            "H-ACOG-PB189-NAUSEA-VOMITING"
+          ]
+        },
+        {
+          "en": "The NHS advises seeing the midwife or doctor when heartburn does not improve with self-care, when pelvic pain makes walking or stairs hard, and when sleeplessness comes with feeling hopeless or losing interest in things, a possible sign of depression.",
+          "ar": "تنصح NHS بمراجعة القابلة أو الطبيب إذا لم تتحسّن حرقة المعدة بالعناية الذاتية، وإذا صعّب ألم الحوض المشي أو صعود الدرج، وإذا رافق الأرقَ شعور باليأس أو فقدان الاهتمام بالأشياء، فقد يكون ذلك علامة على الاكتئاب.",
+          "src": [
+            "H-NHS-INDIGESTION-HEARTBURN",
+            "H-NHS-PELVIC-PAIN-PREGNANCY",
+            "H-NHS-TIREDNESS-SLEEP"
+          ]
+        },
+        {
+          "en": "ACOG advises calling the pregnancy doctor for back pain that is severe or lasts more than two weeks. None of these signs tells the cause. Only an examination or a test can do that.",
+          "ar": "تنصح ACOG بالاتصال بطبيب النساء والتوليد إذا كان ألم الظهر شديدًا أو استمرّ أكثر من أسبوعين. وهذه العلامات كلها لا تخبرك بالسبب، فالفحص أو التحليل وحده يحدّده.",
+          "src": [
+            "H-ACOG-BACK-PAIN"
+          ]
+        },
+        {
+          "en": "Jordan's Ministry of Health says its health centres give maternal and child health services free of charge, including care during pregnancy and after birth. Your centre confirms what applies to you.",
+          "ar": "تقول وزارة الصحة الأردنية إن مراكزها الصحية تقدّم خدمات الأمومة والطفولة مجانًا، ومنها رعاية الحامل ورعاية ما بعد الولادة. ومركزك الصحي يوضّح لك ما ينطبق عليك.",
+          "src": [
+            "H-MOH-JO-REPRODUCTIVE-HEALTH-NEWS"
+          ]
+        }
+      ]
+    }
+  ],
+  "keywords": {
+    "en": [
+      "morning sickness",
+      "nausea in pregnancy",
+      "vomiting in pregnancy",
+      "throwing up pregnant",
+      "hyperemesis",
+      "heartburn pregnant",
+      "acid reflux pregnancy",
+      "indigestion pregnant",
+      "constipation pregnant",
+      "back pain pregnant",
+      "pelvic pain pregnancy",
+      "pelvic girdle pain",
+      "leg cramps at night pregnant",
+      "swollen feet pregnant",
+      "swollen ankles",
+      "varicose veins pregnancy",
+      "one leg swollen pregnant",
+      "tired all the time pregnant",
+      "cant sleep pregnant",
+      "antacid in pregnancy"
+    ],
+    "ar": [
+      "غثيان الحمل",
+      "الوحام",
+      "وحام",
+      "استفراغ الحامل",
+      "ترجيع الحامل",
+      "لعيان نفس للحامل",
+      "قيء شديد للحامل",
+      "حرقة المعدة للحامل",
+      "حموضة الحامل",
+      "حرقان بالمعدة وانا حامل",
+      "امساك الحامل",
+      "إمساك في الحمل",
+      "وجع الظهر للحامل",
+      "الم الحوض للحامل",
+      "شد عضل بالرجل للحامل",
+      "تشنج الرجلين بالليل",
+      "ورم الرجلين للحامل",
+      "انتفاخ القدمين في الحمل",
+      "دوالي الحمل",
+      "تعب وخمول الحامل"
+    ]
+  },
+  "related": {
+    "cards": [],
+    "topics": [
+      "preg-warning-signs",
+      "preg-blood-pressure",
+      "preg-antenatal-visits",
+      "preg-nutrition-supplements",
+      "med-principles",
+      "med-pain-fever"
+    ]
+  },
+  "sources": [
+    {
+      "id": "H-WHO-ANC-RECOMMENDATIONS-2016",
+      "title": "WHO recommendations on antenatal care for a positive pregnancy experience",
+      "publisher": "World Health Organization",
+      "url": "https://iris.who.int/server/api/core/bitstreams/9dccde13-3593-4a22-9237-61abe5a3c6b7/content",
+      "year": "2016",
+      "jurisdiction": "GLOBAL",
+      "kind": "who-guidance"
+    },
+    {
+      "id": "H-NHS-VOMITING-MORNING-SICKNESS",
+      "title": "Vomiting and morning sickness - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-SEVERE-VOMITING",
+      "title": "Severe vomiting in pregnancy - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/complications/severe-vomiting/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-INDIGESTION-HEARTBURN",
+      "title": "Indigestion and heartburn in pregnancy - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/indigestion-and-heartburn/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-COMMON-HEALTH-PROBLEMS",
+      "title": "Common health problems in pregnancy - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/common-health-problems/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-BACK-PAIN-PREGNANCY",
+      "title": "Back pain in pregnancy - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/back-pain/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-PELVIC-PAIN-PREGNANCY",
+      "title": "Pelvic pain in pregnancy - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-SWOLLEN-ANKLES",
+      "title": "Swollen ankles, feet and fingers in pregnancy - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/swollen-ankles-feet-and-fingers/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-TIREDNESS-SLEEP",
+      "title": "Tiredness and sleep problems in pregnancy",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/tiredness/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NHS-DVT-PREGNANCY",
+      "title": "Deep vein thrombosis in pregnancy - NHS",
+      "publisher": "National Health Service (NHS), United Kingdom",
+      "url": "https://www.nhs.uk/pregnancy/complications/deep-vein-thrombosis/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-NICE-NG201-ANTENATAL-CARE",
+      "title": "Antenatal care (NICE guideline NG201)",
+      "publisher": "National Institute for Health and Care Excellence (NICE)",
+      "url": "https://www.nice.org.uk/guidance/ng201/resources/antenatal-care-pdf-66143709695941",
+      "year": "2021",
+      "jurisdiction": "UK",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-RCOG-GTG69-NAUSEA-VOMITING",
+      "title": "The Management of Nausea and Vomiting in Pregnancy and Hyperemesis Gravidarum (Green-top Guideline No. 69)",
+      "publisher": "Royal College of Obstetricians and Gynaecologists (RCOG), published in BJOG",
+      "url": "https://doi.org/10.1111/1471-0528.17739",
+      "year": "2024",
+      "jurisdiction": "UK",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-UKTIS-NAUSEA-VOMITING",
+      "title": "Treating nausea and vomiting in pregnancy",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/nausea--vomiting/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-UKTIS-PPIS",
+      "title": "Proton pump inhibitors (PPIs)",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/proton-pump-inhibitors/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-UKTIS-CONSTIPATION-MONOGRAPH",
+      "title": "TREATMENT OF CONSTIPATION IN PREGNANCY",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://medicinesinpregnancy.org/bumps/monographs/TREATMENT-OF-CONSTIPATION-IN-PREGNANCY",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-UKTIS-MACROGOLS",
+      "title": "Macrogols",
+      "publisher": "UK Teratology Information Service (bumps: Best Use of Medicines in Pregnancy)",
+      "url": "https://www.medicinesinpregnancy.org/leaflets-a-z/macrogols/",
+      "year": "",
+      "jurisdiction": "UK",
+      "kind": "service"
+    },
+    {
+      "id": "H-ACOG-MORNING-SICKNESS",
+      "title": "Morning Sickness: Nausea and Vomiting of Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/womens-health/faqs/morning-sickness-nausea-and-vomiting-of-pregnancy",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-PB189-NAUSEA-VOMITING",
+      "title": "ACOG Practice Bulletin No. 189: Nausea And Vomiting Of Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG), published in Obstetrics and Gynecology",
+      "url": "https://doi.org/10.1097/AOG.0000000000002456",
+      "year": "2018",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-ACOG-BACK-PAIN",
+      "title": "Back Pain During Pregnancy",
+      "publisher": "American College of Obstetricians and Gynecologists (ACOG)",
+      "url": "https://www.acog.org/womens-health/faqs/back-pain-during-pregnancy",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "professional-body"
+    },
+    {
+      "id": "H-CDC-MATERNAL-WARNING-SIGNS",
+      "title": "Urgent Maternal Warning Signs and Symptoms",
+      "publisher": "Centers for Disease Control and Prevention (CDC), Hear Her campaign",
+      "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html",
+      "year": "",
+      "jurisdiction": "US",
+      "kind": "other-country-guidance"
+    },
+    {
+      "id": "H-COCHRANE-LEG-CRAMPS-PREGNANCY",
+      "title": "Interventions for leg cramps in pregnancy",
+      "publisher": "Cochrane Database of Systematic Reviews (Luo L and colleagues; PubMed record)",
+      "url": "https://doi.org/10.1002/14651858.CD010655.pub3",
+      "year": "2020",
+      "jurisdiction": "GLOBAL",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-MIDWIFERY-JORDAN-HEARTBURN",
+      "title": "Strategies used by Jordanian women to alleviate heartburn during pregnancy",
+      "publisher": "Midwifery (Khresheh R, Mutah University, Jordan)",
+      "url": "https://doi.org/10.1016/j.midw.2010.05.013",
+      "year": "2011",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-PRP-JORDAN-SELF-MEDICATION",
+      "title": "Self-medication among pregnant women attending outpatients' clinics in northern Jordan-a cross-sectional study",
+      "publisher": "Pharmacology Research & Perspectives (Alsous MM et al.), doi:10.1002/prp2.735",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7914772/",
+      "year": "2021",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-IJPP-JORDAN-PHARMACISTS-PREGNANCY",
+      "title": "Assessment of Jordanian community pharmacists' confidence to provide health services and advice on self-medication for women during pregnancy and breastfeeding",
+      "publisher": "International Journal of Pharmacy Practice (Saadeh A et al., Jordan University of Science and Technology)",
+      "url": "https://doi.org/10.1093/ijpp/riad003",
+      "year": "2023",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-PLOSONE-JORDAN-PHARMACISTS-NVP",
+      "title": "Assessing community pharmacists' responses to pregnancy-related nausea and vomiting: A national simulated patient study in Jordan",
+      "publisher": "PLoS One (Al Kubaisi K, Abdel-Qader DH et al.)",
+      "url": "https://doi.org/10.1371/journal.pone.0339327",
+      "year": "2025",
+      "jurisdiction": "JO",
+      "kind": "clinical-evidence"
+    },
+    {
+      "id": "H-MOH-JO-REPRODUCTIVE-HEALTH-NEWS",
+      "title": "إطلاق الاستراتيجية الوطنية للصحة الإنجابية 2020- 2030",
+      "publisher": "Ministry of Health, Jordan",
+      "url": "https://www.moh.gov.jo/Ar/NewsDetails/%D8%A5%D8%B7%D9%84%D8%A7%D9%82_%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9_%D9%84%D9%84%D8%B5%D8%AD%D8%A9_%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%A8%D9%8A%D8%A9_2020_2030",
+      "year": "",
+      "jurisdiction": "JO",
+      "kind": "national-policy"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "gathered": "2026-12-09",
+    "checks": [
+      {
+        "point": "Whole topic: how far the check went",
+        "verdict": "adjusted",
+        "note": "LIMIT. Page fetching is blocked, so no page was read in full. Every statement rests on what a search result or a PubMed record showed in this session (2026-12-09): 19 web searches were run (allowance 22) and PubMed records were read for the guidelines and studies. Search extracts are short, so the wording of each NHS, WHO, CDC, ACOG, NICE and bumps statement needs one read of the live page before release. No doses, strengths or brand names are given."
+      },
+      {
+        "point": "H-WHO-ANC-RECOMMENDATIONS-2016",
+        "verdict": "confirmed",
+        "note": "Title and the same iris.who.int address returned in web search 1 of this session, 2026-12-09 and web search 16 of this session, 2026-12-09. Extracts gave recommendations D.1 to D.6: ginger, chamomile, vitamin B6 and/or acupuncture for nausea; medicines such as doxylamine and metoclopramide reserved for distressing symptoms under a doctor's supervision; diet and lifestyle advice then antacids for heartburn; magnesium, calcium or non-pharmacological options for leg cramps; regular exercise to prevent low back and pelvic pain, with physiotherapy, support belts and acupuncture as options; wheat bran or other fibre supplements for constipation; compression stockings, leg elevation and water immersion for varicose veins and oedema. The guideline's alcohol example for heartburn is left out of the wording ('such as')."
+      },
+      {
+        "point": "H-NHS-VOMITING-MORNING-SICKNESS",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 2 of this session, 2026-12-09 and web search 4 of this session, 2026-12-09. Extract: usually clears up by weeks 16 to 20, no increased risk to the baby; fluids, ginger (check with a pharmacist before supplements); list of signs to report (dark urine or no urine for more than 8 hours, nothing kept down for 24 hours, faint on standing, tummy pain, high temperature, blood in vomit, weight loss). The address no longer has 'related-conditions' in it."
+      },
+      {
+        "point": "H-NHS-SEVERE-VOMITING",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 4 of this session, 2026-12-09. Extract: prolonged severe nausea and vomiting, dehydration, weight loss, often needs hospital treatment; contact midwife, doctor or hospital as soon as possible when food cannot be kept down."
+      },
+      {
+        "point": "H-NHS-INDIGESTION-HEARTBURN",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 3 of this session, 2026-12-09 and web search 18 of this session, 2026-12-09. Extract: small meals often, not eating within 3 hours of bed, sitting upright, propping head and shoulders, left side; antacids and alginates; 2 hours apart from iron and folic acid; GP may prescribe a medicine to reduce stomach acid; see midwife or GP if self-care does not work. The page's list of other warning signs was seen only in part and is not used."
+      },
+      {
+        "point": "H-NHS-COMMON-HEALTH-PROBLEMS",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 5 of this session, 2026-12-09. Extract: constipation (high-fibre foods, fluids, exercise, iron supplements), cramp (description, ankle and leg movements, pulling the toes up, rubbing the muscle), varicose veins (not harmful, usually better after birth, avoid long standing, legs up)."
+      },
+      {
+        "point": "H-NHS-BACK-PAIN-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 6 of this session, 2026-12-09. Extract: ligaments soften and stretch; bend knees, flat shoes, two bags; paracetamol unless GP or midwife says not to; contact GP or midwife for back pain in the second or third trimester (possible early labour), or with fever, vaginal bleeding, pain on passing urine. 'Second or third trimester' is written as 'after the first three months'."
+      },
+      {
+        "point": "H-NHS-PELVIC-PAIN-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 6 of this session, 2026-12-09. Extract: stiff or unevenly moving pelvic joints, not harmful to the baby, estimate of up to 1 in 5 pregnant women to some degree (the page gives no year), physiotherapy, exercises, support belt or crutches, contact midwife or GP when walking, stairs or getting out of bed is hard."
+      },
+      {
+        "point": "H-NHS-SWOLLEN-ANKLES",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 7 of this session, 2026-12-09; the address returned still has 'related-conditions' in it and is kept as returned. Extract: gradual swelling normal and not usually harmful; avoid long standing, comfortable shoes, feet up, walks and foot exercises; call midwife, GP or labour ward immediately for a sudden increase in swelling of face, hands or feet, a very bad headache, vision problems, severe pain just below the ribs."
+      },
+      {
+        "point": "H-NHS-TIREDNESS-SLEEP",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 8 of this session, 2026-12-09 and web search 17 of this session, 2026-12-09. Extract: feeling tired will not harm you or your baby; rest; less caffeine in the evening; sleeping on the side after 28 weeks (research links back-sleeping with stillbirth, written here as 'safer for the baby'); sleeplessness with hopelessness or loss of interest can be depression."
+      },
+      {
+        "point": "NHS statement that tiredness is commonest in the first 12 weeks",
+        "verdict": "unconfirmed",
+        "note": "web search 17 of this session, 2026-12-09 found these words on NHS trust pages, not on the nhs.uk page, so the statement is left out."
+      },
+      {
+        "point": "H-NHS-DVT-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 9 of this session, 2026-12-09. Extract: pain, swelling or tenderness in one leg, usually the calf, warm or heavy feeling, red skin at the back of the leg below the knee; usually one leg but not always; contact GP, midwife or 111 straight away; call 999 for sudden difficulty breathing, chest or upper back pain or tightness, coughing up blood."
+      },
+      {
+        "point": "H-NICE-NG201-ANTENATAL-CARE",
+        "verdict": "confirmed",
+        "note": "Title and the same address in web search 14 of this session, 2026-12-09. Extract: suggest ginger for mild to moderate nausea when a non-drug option is preferred; consider a trial of an antacid or alginate for heartburn; consider physiotherapy referral for exercise advice or a non-rigid lumbopelvic belt, or both, for pelvic girdle pain."
+      },
+      {
+        "point": "H-RCOG-GTG69-NAUSEA-VOMITING",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 38311315 read on 2026-12-09 (abstract): first-line antiemetics are antihistamines, phenothiazines and doxylamine with pyridoxine; ondansetron and metoclopramide second line. The brand name in the abstract is not repeated."
+      },
+      {
+        "point": "H-UKTIS-NAUSEA-VOMITING",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 12 of this session, 2026-12-09. Extract agrees with the RCOG first-line and second-line groups."
+      },
+      {
+        "point": "H-UKTIS-PPIS",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 13 of this session, 2026-12-09. Extract: omeprazole generally preferred because more safety data exist; lifestyle measures and antacids or alginates can be tried first."
+      },
+      {
+        "point": "H-UKTIS-CONSTIPATION-MONOGRAPH",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 13 of this session, 2026-12-09. Extract: non-drug measures first; lactulose and macrogols are not absorbed; laxatives generally for short periods."
+      },
+      {
+        "point": "H-UKTIS-MACROGOLS",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 13 of this session, 2026-12-09. The sentence that a laxative can be used if a pharmacist, midwife or doctor recommends one came from the bumps patient pages in the same search; which of the leaflets carries it was not shown, so the monograph and this leaflet are cited together."
+      },
+      {
+        "point": "H-ACOG-MORNING-SICKNESS",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 11 of this session, 2026-12-09. Extract: usually starts before 9 weeks and goes away by 14 weeks for most women; vitamin B6 first, doxylamine added; both found safe in pregnancy. The FAQ's position on ginger was not shown, so ginger is not attributed to ACOG."
+      },
+      {
+        "point": "H-ACOG-PB189-NAUSEA-VOMITING",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 29266076 read on 2026-12-09 (abstract): safe and effective treatments are available; early treatment may prevent more serious complications, including hospitalisation."
+      },
+      {
+        "point": "H-ACOG-BACK-PAIN",
+        "verdict": "confirmed",
+        "note": "Title and address in web search 11 of this session, 2026-12-09. Extract: side sleeping, heat or cold packs; call for severe back pain or pain lasting more than two weeks."
+      },
+      {
+        "point": "H-CDC-MATERNAL-WARNING-SIGNS",
+        "verdict": "confirmed",
+        "note": "Title and the same address in web search 10 of this session, 2026-12-09. Extract: severe nausea and throwing up (unable to drink for more than 8 hours or eat for more than 24 hours); severe swelling, redness or pain of your leg or arm (any time in pregnancy or up to 6 weeks after birth); list not exhaustive; applies in pregnancy and within the last year."
+      },
+      {
+        "point": "H-COCHRANE-LEG-CRAMPS-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 33275278 read on 2026-12-09 (abstract): eight small studies, 576 women; unclear whether any intervention is effective."
+      },
+      {
+        "point": "H-MIDWIFERY-JORDAN-HEARTBURN",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 21146263 read on 2026-12-09 (abstract): 235 women from the three regions of Jordan; diet and lifestyle changes, antacids, home remedies. The abstract also names baking powder in liquid form, lentil seeds and dry tea leaves; these are not repeated in the topic."
+      },
+      {
+        "point": "H-PRP-JORDAN-SELF-MEDICATION",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 33641261 (PMC7914772) read on 2026-12-09 (abstract): 1,313 pregnant women, December 2019 to September 2020; self-medication 33.10%, herbal remedies 32.14%."
+      },
+      {
+        "point": "H-IJPP-JORDAN-PHARMACISTS-PREGNANCY",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 36929412 read on 2026-12-09 (abstract): 340 community pharmacists, August to December 2020; most frequent complaints in pregnancy were gastrointestinal and urinary symptoms."
+      },
+      {
+        "point": "H-PLOSONE-JORDAN-PHARMACISTS-NVP",
+        "verdict": "confirmed",
+        "note": "PubMed record PMID 41433249 read on 2026-12-09 (abstract): 380 community pharmacies; pharmacists often the first point of contact; 56.8% referred the severe case, 43.2% sold a non-prescription medicine instead."
+      },
+      {
+        "point": "H-MOH-JO-REPRODUCTIVE-HEALTH-NEWS",
+        "verdict": "confirmed",
+        "note": "Title and the same address in web search 19 of this session, 2026-12-09. Extract: maternal and child health and family planning services are free in the Ministry's centres, including care in pregnancy and after birth. The figure of about 520 centres is left out because the news item's date was not shown."
+      },
+      {
+        "point": "Jordanian Ministry of Health advice on pregnancy discomforts",
+        "verdict": "unconfirmed",
+        "note": "web search 15 of this session, 2026-12-09 on moh.gov.jo returned no Ministry page on nausea, heartburn, constipation or swelling in pregnancy. The topic therefore rests on WHO, the NHS and the other named bodies."
+      },
+      {
+        "point": "Two rules (tell every doctor and pharmacist; never start or stop on your own)",
+        "verdict": "adjusted",
+        "note": "This is the project's own safety rule. It is attached to the NHS and bumps pages that say to check with a pharmacist and to use a laxative only when a professional recommends it; it is not a sentence from those pages."
+      },
+      {
+        "point": "Not covered",
+        "verdict": "adjusted",
+        "note": "Piles, itching, urinary symptoms, feeling faint, anaemia as a cause of tiredness, and the place of acupressure are not covered: no search was spent on them. The national emergency number is not given because it was not confirmed in this session."
+      }
+    ]
+  }
+}
